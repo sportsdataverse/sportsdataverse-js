@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@162457499026b2cf06ab979302a7ffc34b1f357e
+# VENDORED from sportsdataverse/sportsdataverse-py@9e69a41eb27ecc445184898d711a308236d75261
 # tools/codegen/endpoints/leagues.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/leagues.yaml; shared changes land in sdv-py first.
@@ -57,3 +57,113 @@ leagues:
 - { prefix: wc, sport: soccer, league: fifa.world, scopes: [ universal ], group: soccer }
 # --- Cricket: param-mode catch-all (headline cricket aliases land later after slug discovery) ---
 - { prefix: cricket, sport: cricket, league: eng.1, league_param: true, scopes: [ universal ] }
+# --- Lacrosse: param-mode family over league=pll | nll | mens-college-lacrosse | womens-college-lacrosse.
+# ESPN's lacrosse surface is thin (no athletes, rosters, play-by-play or player box scores), so
+# ``endpoints`` allowlists the shorts a live probe (2026-11-25, real event and team ids) saw return
+# data for at least one of the four. College-only: rankings, season_week_rankings (the poll week comes
+# from the league rankings, e.g. week 17 for the men in 2026; Core v2 lists no weeks). PLL-only: draft.
+# PLL and NLL: teams_site, standings, franchises, franchise. nll answers no other short the PLL does
+# not. season_group_teams answers for pll and the women, season_group_children for the men (checked
+# with each league's own group id). The examples carry those
+# probed ids (``league_example_args: lacrosse`` in espn_site_v2 / espn_core_v2; the college-only routes name
+# a college league), and tests/test_espn_live.py runs every one. ---
+- prefix: lacrosse
+  sport: lacrosse
+  league: pll
+  league_param: true
+  scopes: [ universal, ncaa ]
+  endpoints:
+  - scoreboard
+  - summary
+  - news
+  - draft
+  - teams_site
+  - team
+  - team_schedule
+  - standings
+  - conferences
+  - rankings
+  - league_root
+  - season_pointer
+  - seasons
+  - season_info
+  - season_types
+  - season_type
+  - season_groups
+  - season_group
+  - season_group_teams
+  - season_group_children
+  - season_teams
+  - season_team
+  - events
+  - event
+  - event_competition
+  - event_competitors
+  - event_competitor
+  - event_competitor_linescores
+  - event_status
+  - event_broadcasts
+  - teams_core
+  - team_core
+  - season_week_rankings
+  - franchises
+  - franchise
+# --- Golf: param-mode family over league=pga | lpga | liv | eur | champions-tour | ntw (Korn Ferry) |
+# tgl | wtgl | mens-olympics-golf | womens-olympics-golf. A stroke-play event is a field of players (no
+# teams, rosters or standings), so ``endpoints`` allowlists the shorts a live probe (2026-11-25, the
+# 2026 Masters and CME Group Tour Championship) saw return data; the golf-scoped ``leaderboard`` adds
+# the full field with positions and player status. ``leaders`` answered for pga only. tgl and wtgl are
+# team match play: the team, group, standings and season-week shorts below answer only for them
+# (probed on the 2026 TGL finals and a 2026 WTGL match). ---
+- prefix: golf
+  sport: golf
+  league: pga
+  league_param: true
+  scopes: [ universal, golf ]
+  endpoints:
+  - scoreboard
+  - leaderboard
+  - news
+  - statistics_league
+  - athlete_overview
+  - leaders
+  - league_root
+  - season_pointer
+  - seasons
+  - season_info
+  - season_types
+  - season_type
+  - season_type_leaders
+  - season_athletes
+  - athletes_index
+  - athlete_core
+  - athlete_statisticslog
+  - athlete_seasons
+  - events
+  - event
+  - event_competition
+  - event_competitors
+  - event_competitor
+  - event_competitor_linescores
+  - event_competitor_statistics
+  - event_status
+  - event_broadcasts
+  - event_leaders
+  - venues
+  - venue
+  - tournaments
+  - teams_site
+  - team
+  - team_schedule
+  - conferences
+  - standings
+  - season_groups
+  - season_group
+  - season_group_children
+  - season_teams
+  - season_team
+  - season_weeks
+  - season_week
+  - season_week_events
+  - teams_core
+  - team_core

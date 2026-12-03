@@ -41,11 +41,18 @@ Flat (non-ESPN) wrappers for the modern NHL game-feed API. Host: `https://api-we
 | `nhl_draft_tracker_picks_now` / `nhlDraftTrackerPicksNow` *(was `nhl_api_web_draft_tracker_picks_now`)* | `https://api-web.nhle.com/v1/draft-tracker/picks/now` | — | — | `parse_nhl_web_draft_picks` | — |
 | `nhl_goalie_leaders` / `nhlGoalieLeaders` *(was `nhl_api_web_goalie_leaders`)* | `https://api-web.nhle.com/v1/goalie-stats-leaders/{season}/{game_type}` | `season`, `game_type` | — | `parse_nhl_web_leaders` | — |
 | `nhl_landing` / `nhlLanding` *(was `nhl_api_web_landing`)* | `https://api-web.nhle.com/v1/gamecenter/{game_id}/landing` | `game_id`\* | — | `parse_nhl_web_landing` | — |
+| `nhl_location` / `nhlLocation` | `https://api-web.nhle.com/v1/location` | — | — | `parse_nhl_web_flat` | — |
+| `nhl_partner_game_odds` / `nhlPartnerGameOdds` | `https://api-web.nhle.com/v1/partner-game/{country_code}/now` | `country_code` | — | `parse_nhl_web_partner_game_odds` | — |
 | `nhl_web_pbp` / `nhlWebPbp` *(was `nhl_api_web_pbp`)* | `https://api-web.nhle.com/v1/gamecenter/{game_id}/play-by-play` | `game_id`\* | — | `parse_nhl_web_pbp` | — |
 | `nhl_player_game_log` / `nhlPlayerGameLog` *(was `nhl_api_web_player_game_log`)* | `https://api-web.nhle.com/v1/player/{player_id}/game-log/{season}/{game_type}` | `player_id`\*, `season`, `game_type` | — | `parse_nhl_web_player_game_log` | — |
 | `nhl_player_landing` / `nhlPlayerLanding` *(was `nhl_api_web_player_landing`)* | `https://api-web.nhle.com/v1/player/{player_id}/landing` | `player_id`\* | — | `parse_nhl_web_player_landing` | — |
 | `nhl_player_spotlight` / `nhlPlayerSpotlight` *(was `nhl_api_web_player_spotlight`)* | `https://api-web.nhle.com/v1/player-spotlight` | — | — | `parse_nhl_web_player_spotlight` | — |
+| `nhl_playoff_bracket` / `nhlPlayoffBracket` | `https://api-web.nhle.com/v1/playoff-bracket/{year}` | `year`\* | — | `parse_nhl_web_playoff_bracket` | — |
+| `nhl_playoff_carousel` / `nhlPlayoffCarousel` | `https://api-web.nhle.com/v1/playoff-series/carousel/{season}` | `season`\* | — | `parse_nhl_web_playoff_carousel` | — |
 | `nhl_playoff_series` / `nhlPlayoffSeries` *(was `nhl_api_web_playoff_series`)* | `https://api-web.nhle.com/v1/schedule/playoff-series/{season}/{series_letter}` | `season`\*, `series_letter`\* | — | `parse_nhl_web_playoff_series` | — |
+| `nhl_postal_lookup` / `nhlPostalLookup` | `https://api-web.nhle.com/v1/postal-lookup/{postal_code}` | `postal_code`\* | — | `parse_nhl_web_flat` | — |
+| `nhl_ppt_replay` / `nhlPptReplay` | `https://api-web.nhle.com/v1/ppt-replay/{game_id}/{event_number}` | `game_id`\*, `event_number`\* | — | `parse_nhl_web_ppt_replay` | — |
+| `nhl_ppt_replay_goal` / `nhlPptReplayGoal` | `https://api-web.nhle.com/v1/ppt-replay/goal/{game_id}/{event_number}` | `game_id`\*, `event_number`\* | — | `parse_nhl_web_ppt_replay` | — |
 | `nhl_right_rail` / `nhlRightRail` *(was `nhl_api_web_right_rail`)* | `https://api-web.nhle.com/v1/gamecenter/{game_id}/right-rail` | `game_id`\* | — | `parse_nhl_web_right_rail` — multi-table: `section` = `season_series` (default), `shots_by_period`, `team_game_stats`, `game_info`, `linescore_by_period`, `season_series_wins` | — |
 | `nhl_roster` / `nhlRoster` *(was `nhl_api_web_roster`)* | `https://api-web.nhle.com/v1/roster/{team}/{season}` | `team`\*, `season` | — | `parse_nhl_web_roster` | — |
 | `nhl_roster_season` / `nhlRosterSeason` *(was `nhl_api_web_roster_season`)* | `https://api-web.nhle.com/v1/roster-season/{team}` | `team`\* | — | `parse_nhl_web_roster` | — |
@@ -53,8 +60,12 @@ Flat (non-ESPN) wrappers for the modern NHL game-feed API. Host: `https://api-we
 | `nhl_schedule_calendar` / `nhlScheduleCalendar` *(was `nhl_api_web_schedule_calendar`)* | `https://api-web.nhle.com/v1/schedule-calendar/{date}` | `date` | — | `parse_nhl_web_schedule` | — |
 | `nhl_score` / `nhlScore` *(was `nhl_api_web_score`)* | `https://api-web.nhle.com/v1/score/{date}` | `date` | — | `parse_nhl_web_score` | — |
 | `nhl_skater_leaders` / `nhlSkaterLeaders` *(was `nhl_api_web_skater_leaders`)* | `https://api-web.nhle.com/v1/skater-stats-leaders/{season}/{game_type}` | `season`, `game_type` | — | `parse_nhl_web_leaders` | — |
+| `nhl_smartlinks` / `nhlSmartlinks` | `https://api-web.nhle.com/v1/smartlinks` | — | `handle` | `parse_nhl_web_flat` | — |
 | `nhl_standings` / `nhlStandings` *(was `nhl_api_web_standings`)* | `https://api-web.nhle.com/v1/standings/{date}` | `date` | — | `parse_nhl_web_standings` | — |
 | `nhl_standings_season` / `nhlStandingsSeason` *(was `nhl_api_web_standings_season`)* | `https://api-web.nhle.com/v1/standings-season` | — | — | `parse_nhl_web_standings_season` | — |
+| `nhl_team_prospects` / `nhlTeamProspects` | `https://api-web.nhle.com/v1/prospects/{team}` | `team`\* | — | `parse_nhl_web_team_prospects` | — |
+| `nhl_tv_schedule` / `nhlTvSchedule` | `https://api-web.nhle.com/v1/network/tv-schedule/{date}` | `date` | — | `parse_nhl_web_tv_schedule` | — |
+| `nhl_where_to_watch` / `nhlWhereToWatch` | `https://api-web.nhle.com/v1/where-to-watch` | — | — | `parse_nhl_web_flat` | — |
 
 ### Returns — `nhl_boxscore` / `nhlBoxscore`
 
@@ -449,6 +460,43 @@ With `{ parsed: true }`: an object of tables, one per key below.
 
 **Row type:** `NhlApiWebLandingRow` (exported from the package root).
 
+### Returns — `nhl_location` / `nhlLocation`
+
+| col_name | type | description |
+|---|---|---|
+| `country` | character | Country the requesting IP address resolves to, ISO alpha-2 (e.g. "US"). |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+### Returns — `nhl_partner_game_odds` / `nhlPartnerGameOdds`
+
+| col_name | type | description |
+|---|---|---|
+| `current_odds_date` | character | Date (YYYY-MM-DD) the NHL betting partner's odds board covers. |
+| `last_updated_utc` | character | UTC timestamp at which the betting partner last refreshed the odds board. |
+| `game_id` | integer | Unique game identifier. |
+| `game_type` | integer | Game type the row belongs to. |
+| `start_time_utc` | character | Scheduled start time in UTC. |
+| `home_away` | character | Home or away indicator. |
+| `odds_description` | character | Market the odds line belongs to (e.g., 'MONEY_LINE_2_WAY', 'MONEY_LINE_2_WAY_TNB', 'MONEY_LINE_3_WAY', 'PUCK_LINE', 'OVER_UNDER'); null when the team carries no lines. |
+| `odds_value` | double | American odds for the line (e.g., -145 or 114); null when the team carries no lines. |
+| `odds_qualifier` | character | Qualifier of the line: the puck-line spread (e.g., '+1.5'), the over/under total (e.g., 'O6.5'), 'Draw' for the three-way draw price, or empty. |
+| `betting_partner_accent_color` | character | Accent color (hex) of the betting partner's branding. |
+| `betting_partner_bg_color` | character | Background color (hex) of the betting partner's branding. |
+| `betting_partner_country` | character | Country the betting partner's odds board is published for (e.g., 'USA'). |
+| `betting_partner_image_url` | character | URL of the betting partner's logo image. |
+| `betting_partner_name` | character | Name of the NHL's official betting partner for the country (e.g., 'DraftKings'). |
+| `betting_partner_partner_id` | integer | NHL api-web identifier of the betting partner. |
+| `betting_partner_site_url` | character | Affiliate link to the betting partner's site. |
+| `betting_partner_text_color` | character | Text color (hex) of the betting partner's branding. |
+| `team_abbrev` | character | Team abbreviation. |
+| `team_id` | integer | Unique team identifier. |
+| `team_logo` | character | URL to the team logo image. |
+| `team_name_default` | character | Team name (default locale). |
+| `team_name_fr` | character | Team name (French locale). |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
 ### Returns — `nhl_web_pbp` / `nhlWebPbp`
 
 | col_name | type | description |
@@ -690,6 +738,77 @@ With `{ parsed: true }`: an object of tables, one per key below.
 
 **Row type:** `NhlApiWebPlayerSpotlightRow` (exported from the package root).
 
+### Returns — `nhl_playoff_bracket` / `nhlPlayoffBracket`
+
+| col_name | type | description |
+|---|---|---|
+| `bottom_seed_rank` | integer | Seed rank of the lower-seeded team. |
+| `bottom_seed_rank_abbrev` | character | Seed abbreviation of the lower-seeded team (e.g., 'D1', 'WC1'). |
+| `bottom_seed_wins` | integer | Series wins by the lower-seeded team. |
+| `losing_team_id` | integer | NHL team id of the team that lost the series; null while the series is undecided. |
+| `playoff_round` | integer | Playoff round the series belongs to. |
+| `series_abbrev` | character | Short series label (e.g. "R1", "SCF"). |
+| `series_letter` | character | Letter identifying the series within the bracket (A-H first round, I-L second round, M-N conference finals, O the Stanley Cup Final). |
+| `series_title` | character | Series title (e.g. "1st Round", "Stanley Cup Final"). |
+| `series_url` | character | NHL.com path of the series page. |
+| `top_seed_rank` | integer | Seed rank of the higher-seeded team. |
+| `top_seed_rank_abbrev` | character | Seed abbreviation of the higher-seeded team (e.g., 'D1', 'WC1'). |
+| `top_seed_wins` | integer | Series wins by the higher-seeded team. |
+| `winning_team_id` | integer | NHL team id of the series winner; null while the series is undecided. |
+| `bottom_seed_team_abbrev` | character | Abbreviation of the lower-seeded team. |
+| `bottom_seed_team_common_name_default` | character | Common name of the lower-seeded team (default locale). |
+| `bottom_seed_team_common_name_fr` | character | Common name of the lower-seeded team (French). |
+| `bottom_seed_team_dark_logo` | character | URL of the lower-seeded team's dark-background logo. |
+| `bottom_seed_team_id` | integer | NHL team id of the lower-seeded team. |
+| `bottom_seed_team_logo` | character | URL of the lower-seeded team's logo. |
+| `bottom_seed_team_name_default` | character | Full name of the lower-seeded team (default locale). |
+| `bottom_seed_team_name_fr` | character | Full name of the lower-seeded team (French). |
+| `bottom_seed_team_place_name_with_preposition_default` | character | Place name of the lower-seeded team (default locale). |
+| `bottom_seed_team_place_name_with_preposition_fr` | character | Place name of the lower-seeded team with its French preposition (e.g., "d'Ottawa"). |
+| `top_seed_team_abbrev` | character | Abbreviation of the higher-seeded team. |
+| `top_seed_team_common_name_default` | character | Common name of the higher-seeded team (default locale). |
+| `top_seed_team_dark_logo` | character | URL of the higher-seeded team's dark-background logo. |
+| `top_seed_team_id` | integer | NHL team id of the higher-seeded team. |
+| `top_seed_team_logo` | character | URL of the higher-seeded team's logo. |
+| `top_seed_team_name_default` | character | Full name of the higher-seeded team (default locale). |
+| `top_seed_team_name_fr` | character | Full name of the higher-seeded team (French). |
+| `top_seed_team_place_name_with_preposition_default` | character | Place name of the higher-seeded team (default locale). |
+| `top_seed_team_place_name_with_preposition_fr` | character | Place name of the higher-seeded team with its French preposition (e.g., "d'Ottawa"). |
+| `conference_abbrev` | character | Conference abbreviation. |
+| `conference_name` | character | Conference name. |
+| `series_logo` | character | URL of the series logo; set on the conference final and Stanley Cup Final rows only. |
+| `series_logo_fr` | character | URL of the French series logo; set on the conference final and Stanley Cup Final rows only. |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+### Returns — `nhl_playoff_carousel` / `nhlPlayoffCarousel`
+
+| col_name | type | description |
+|---|---|---|
+| `season_id` | integer | NHL season id, 8 digits (e.g. 20242025). |
+| `current_round` | integer | Playoff round in progress (the last round played once the playoffs end). |
+| `round_label` | character | Slug label of the series' round (e.g., '1st-round', 'stanley-cup-final'). |
+| `round_abbrev` | character | Abbreviation of the series' round ('R1', 'R2', 'CF' or 'SCF'). |
+| `round_number` | integer | Playoff round number (1-4). |
+| `losing_team_id` | integer | NHL team id of the team that lost the series; null while the series is undecided. |
+| `needed_to_win` | integer | Wins needed to take the series. |
+| `series_label` | character | Slug label of the series' round as the series carries it (e.g., '1st-round'). |
+| `series_letter` | character | Letter identifying the series within its round (e.g., 'A'). |
+| `series_link` | character | NHL.com path of the series page. |
+| `winning_team_id` | integer | NHL team id of the series winner; null while the series is undecided. |
+| `bottom_seed_abbrev` | character | Abbreviation of the lower-seeded team. |
+| `bottom_seed_dark_logo` | character | URL of the lower-seeded team's dark-background logo. |
+| `bottom_seed_id` | integer | NHL team id of the lower-seeded team. |
+| `bottom_seed_logo` | character | URL of the lower-seeded team's logo. |
+| `bottom_seed_wins` | integer | Series wins by the lower-seeded team. |
+| `top_seed_abbrev` | character | Abbreviation of the higher-seeded team. |
+| `top_seed_dark_logo` | character | URL of the higher-seeded team's dark-background logo. |
+| `top_seed_id` | integer | NHL team id of the higher-seeded team. |
+| `top_seed_logo` | character | URL of the higher-seeded team's logo. |
+| `top_seed_wins` | integer | Series wins by the higher-seeded team. |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
 ### Returns — `nhl_playoff_series` / `nhlPlayoffSeries`
 
 | col_name | type | description |
@@ -740,6 +859,133 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `away_team_place_name_fr` | character | Away team place name (French). |
 
 **Row type:** `NhlApiWebPlayoffSeriesRow` (exported from the package root).
+
+### Returns — `nhl_postal_lookup` / `nhlPostalLookup`
+
+| col_name | type | description |
+|---|---|---|
+| `city` | character | City of the looked-up postal code. |
+| `country` | character | Country of the postal code, ISO alpha-2 (e.g. "US"). |
+| `county` | character | County of the postal code. |
+| `network_type` | character | Regional broadcast network code the NHL assigns to the postal code (e.g., '50 MHT'). |
+| `postal_code` | character | The postal code looked up. |
+| `state_province` | character | State or province of the postal code. |
+| `team_name_default` | character | Club whose regional broadcasts reach this postal code (English name); one row per club. |
+| `team_name_fr` | character | Same club name in French. |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+### Returns — `nhl_ppt_replay` / `nhlPptReplay`
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | integer | Unique game identifier. |
+| `game_date` | character | Game date. |
+| `game_state` | character | Game state (e.g., FINAL, LIVE). |
+| `game_type` | integer | Game type the row belongs to. |
+| `away_team_abbrev` | character | Away team abbreviation. |
+| `away_team_dark_logo` | character | URL to the away team dark logo. |
+| `away_team_id` | integer | Away team identifier. |
+| `away_team_logo` | character | URL to the away team logo. |
+| `away_team_name_default` | character | Away team common name (default locale, e.g., 'Canadiens'). |
+| `away_team_place_name_default` | character | Away team place name (default language). |
+| `away_team_place_name_with_preposition_default` | character | Away team place name with preposition (default). |
+| `away_team_place_name_with_preposition_fr` | character | Away team place name with preposition (French). |
+| `goal_assists` | character | Goal events only (a non-goal event's frame has no goal_* columns). JSON-encoded list of the goal's assists (player id, names, assists to date, sweater number). |
+| `goal_away_score` | integer | Goal events only (a non-goal event's frame has no goal_* columns). Away team's score after the goal. |
+| `goal_event_id` | integer | Goal events only (a non-goal event's frame has no goal_* columns). Play-by-play event id of the goal. |
+| `goal_first_name_default` | character | Goal events only (a non-goal event's frame has no goal_* columns). Goal scorer's first name (default locale). |
+| `goal_goal_modifier` | character | Goal events only (a non-goal event's frame has no goal_* columns). Modifier the feed attaches to the goal (e.g., 'none'). |
+| `goal_goals_to_date` | integer | Goal events only (a non-goal event's frame has no goal_* columns). Goal scorer's season goal total, counting this goal. |
+| `goal_headshot` | character | Goal events only (a non-goal event's frame has no goal_* columns). URL of the goal scorer's headshot image. |
+| `goal_highlight_clip` | integer | Goal events only (a non-goal event's frame has no goal_* columns). Video id of the goal's English highlight clip. |
+| `goal_highlight_clip_fr` | integer | Goal events only (a non-goal event's frame has no goal_* columns). Video id of the goal's French highlight clip. |
+| `goal_highlight_clip_sharing_url` | character | Goal events only (a non-goal event's frame has no goal_* columns). NHL.com sharing URL of the goal's English highlight clip. |
+| `goal_highlight_clip_sharing_url_fr` | character | Goal events only (a non-goal event's frame has no goal_* columns). NHL.com sharing URL of the goal's French highlight clip. |
+| `goal_home_score` | integer | Goal events only (a non-goal event's frame has no goal_* columns). Home team's score after the goal. |
+| `goal_home_team_defending_side` | character | Goal events only (a non-goal event's frame has no goal_* columns). Side of the rink ('left' or 'right') the home team defends in the goal's period. |
+| `goal_is_home` | logical | Goal events only (a non-goal event's frame has no goal_* columns). True when the scoring team is the home team. |
+| `goal_last_name_default` | character | Goal events only (a non-goal event's frame has no goal_* columns). Goal scorer's last name (default locale). |
+| `goal_leading_team_abbrev_default` | character | Goal events only (a non-goal event's frame has no goal_* columns). Abbreviation of the team leading after the goal. |
+| `goal_logo_url` | character | Goal events only (a non-goal event's frame has no goal_* columns). URL of the scoring team's logo. |
+| `goal_name_default` | character | Goal events only (a non-goal event's frame has no goal_* columns). Goal scorer's display name (default locale, e.g., 'Z. Bolduc'). |
+| `goal_period_descriptor_max_regulation_periods` | integer | Goal events only (a non-goal event's frame has no goal_* columns). Number of regulation periods in the game (3). |
+| `goal_period_descriptor_number` | integer | Goal events only (a non-goal event's frame has no goal_* columns). Period the goal was scored in. |
+| `goal_period_descriptor_period_type` | character | Goal events only (a non-goal event's frame has no goal_* columns). Type of the period the goal was scored in ('REG', 'OT' or 'SO'). |
+| `goal_player_id` | integer | Goal events only (a non-goal event's frame has no goal_* columns). NHL player id of the goal scorer. |
+| `goal_ppt_replay_url` | character | Goal events only (a non-goal event's frame has no goal_* columns). URL of the goal's puck-and-player tracking replay sprite file. |
+| `goal_shot_type` | character | Goal events only (a non-goal event's frame has no goal_* columns). Shot type of the goal (e.g., 'wrist', 'snap', 'slap'). |
+| `goal_situation_code` | character | Goal events only (a non-goal event's frame has no goal_* columns). Four-digit on-ice situation code at the goal: away goalie, away skaters, home skaters, home goalie (e.g., '1551'). |
+| `goal_strength` | character | Goal events only (a non-goal event's frame has no goal_* columns). Strength the goal was scored at ('ev', 'pp' or 'sh'). |
+| `goal_sweater_number` | integer | Goal events only (a non-goal event's frame has no goal_* columns). Goal scorer's sweater number. |
+| `goal_team_abbrev_default` | character | Goal events only (a non-goal event's frame has no goal_* columns). Abbreviation of the scoring team. |
+| `goal_time_in_period` | character | Goal events only (a non-goal event's frame has no goal_* columns). Elapsed time in the period at the goal (MM:SS). |
+| `home_team_abbrev` | character | Home team abbreviation. |
+| `home_team_dark_logo` | character | URL to the home team dark logo. |
+| `home_team_id` | integer | Home team identifier. |
+| `home_team_logo` | character | URL to the home team logo. |
+| `home_team_name_default` | character | Home team common name (default locale, e.g., 'Rangers'). |
+| `home_team_place_name_default` | character | Home team place name (default language). |
+| `home_team_place_name_with_preposition_default` | character | Home team place name with preposition (default). |
+| `home_team_place_name_with_preposition_fr` | character | Home team place name with preposition (French). |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+### Returns — `nhl_ppt_replay_goal` / `nhlPptReplayGoal`
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | integer | Unique game identifier. |
+| `game_date` | character | Game date. |
+| `game_state` | character | Game state (e.g., FINAL, LIVE). |
+| `game_type` | integer | Game type the row belongs to. |
+| `away_team_abbrev` | character | Away team abbreviation. |
+| `away_team_dark_logo` | character | URL to the away team dark logo. |
+| `away_team_id` | integer | Away team identifier. |
+| `away_team_logo` | character | URL to the away team logo. |
+| `away_team_name_default` | character | Away team common name (default locale, e.g., 'Canadiens'). |
+| `away_team_place_name_default` | character | Away team place name (default language). |
+| `away_team_place_name_with_preposition_default` | character | Away team place name with preposition (default). |
+| `away_team_place_name_with_preposition_fr` | character | Away team place name with preposition (French). |
+| `goal_assists` | character | JSON-encoded list of the goal's assists (player id, names, assists to date, sweater number). |
+| `goal_away_score` | integer | Away team's score after the goal. |
+| `goal_event_id` | integer | Play-by-play event id of the goal. |
+| `goal_first_name_default` | character | Goal scorer's first name (default locale). |
+| `goal_goal_modifier` | character | Modifier the feed attaches to the goal (e.g., 'none'). |
+| `goal_goals_to_date` | integer | Goal scorer's season goal total, counting this goal. |
+| `goal_headshot` | character | URL of the goal scorer's headshot image. |
+| `goal_highlight_clip` | integer | Video id of the goal's English highlight clip. |
+| `goal_highlight_clip_fr` | integer | Video id of the goal's French highlight clip. |
+| `goal_highlight_clip_sharing_url` | character | NHL.com sharing URL of the goal's English highlight clip. |
+| `goal_highlight_clip_sharing_url_fr` | character | NHL.com sharing URL of the goal's French highlight clip. |
+| `goal_home_score` | integer | Home team's score after the goal. |
+| `goal_home_team_defending_side` | character | Side of the rink ('left' or 'right') the home team defends in the goal's period. |
+| `goal_is_home` | logical | True when the scoring team is the home team. |
+| `goal_last_name_default` | character | Goal scorer's last name (default locale). |
+| `goal_leading_team_abbrev_default` | character | Abbreviation of the team leading after the goal. |
+| `goal_logo_url` | character | URL of the scoring team's logo. |
+| `goal_name_default` | character | Goal scorer's display name (default locale, e.g., 'Z. Bolduc'). |
+| `goal_period_descriptor_max_regulation_periods` | integer | Number of regulation periods in the game (3). |
+| `goal_period_descriptor_number` | integer | Period the goal was scored in. |
+| `goal_period_descriptor_period_type` | character | Type of the period the goal was scored in ('REG', 'OT' or 'SO'). |
+| `goal_player_id` | integer | NHL player id of the goal scorer. |
+| `goal_ppt_replay_url` | character | URL of the goal's puck-and-player tracking replay sprite file. |
+| `goal_shot_type` | character | Shot type of the goal (e.g., 'wrist', 'snap', 'slap'). |
+| `goal_situation_code` | character | Four-digit on-ice situation code at the goal: away goalie, away skaters, home skaters, home goalie (e.g., '1551'). |
+| `goal_strength` | character | Strength the goal was scored at ('ev', 'pp' or 'sh'). |
+| `goal_sweater_number` | integer | Goal scorer's sweater number. |
+| `goal_team_abbrev_default` | character | Abbreviation of the scoring team. |
+| `goal_time_in_period` | character | Elapsed time in the period at the goal (MM:SS). |
+| `home_team_abbrev` | character | Home team abbreviation. |
+| `home_team_dark_logo` | character | URL to the home team dark logo. |
+| `home_team_id` | integer | Home team identifier. |
+| `home_team_logo` | character | URL to the home team logo. |
+| `home_team_name_default` | character | Home team common name (default locale, e.g., 'Rangers'). |
+| `home_team_place_name_default` | character | Home team place name (default language). |
+| `home_team_place_name_with_preposition_default` | character | Home team place name with preposition (default). |
+| `home_team_place_name_with_preposition_fr` | character | Home team place name with preposition (French). |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `nhl_right_rail` / `nhlRightRail`
 
@@ -998,6 +1244,12 @@ With `{ parsed: true }`: an object of tables, one per key below.
 
 **Row type:** `NhlApiWebSkaterLeadersRow` (exported from the package root).
 
+### Returns — `nhl_smartlinks` / `nhlSmartlinks`
+
+No returns table is published for this endpoint: no capture: api-web.nhle.com answers an empty array for /v1/smartlinks, with or without a handle (2026-11-30)
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
 ### Returns — `nhl_standings` / `nhlStandings`
 
 | col_name | type | description |
@@ -1105,6 +1357,56 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `wildcard_in_use` | logical | Whether the wild-card playoff format was in use this season. |
 
 **Row type:** `NhlApiWebStandingsSeasonRow` (exported from the package root).
+
+### Returns — `nhl_team_prospects` / `nhlTeamProspects`
+
+| col_name | type | description |
+|---|---|---|
+| `birth_country` | character | Player birth country. |
+| `birth_date` | character | Player birth date. |
+| `headshot` | character | URL to the player headshot image. |
+| `height_in_centimeters` | integer | Height in centimeters. |
+| `height_in_inches` | integer | Height in inches. |
+| `id` | integer | Unique player identifier. |
+| `position_code` | character | Player position code. |
+| `shoots_catches` | character | Handedness (shoots/catches). |
+| `weight_in_kilograms` | integer | Weight in kilograms. |
+| `weight_in_pounds` | integer | Weight in pounds. |
+| `prospect_group` | character | Prospect position group the player belongs to. |
+| `birth_city_default` | character | Birth city (default localization). |
+| `first_name_default` | character | Player first name (default language). |
+| `last_name_default` | character | Player last name (default language). |
+| `sweater_number` | double | Jersey number. |
+| `birth_state_province_default` | character | Birth state/province (default localization). |
+| `birth_city_cs` | character | Birth city (Czech localization). |
+| `birth_city_fi` | character | Birth city (Finnish localization). |
+| `birth_city_sk` | character | Birth city (Slovak localization). |
+| `birth_city_sv` | character | Birth city (Swedish localization). |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+### Returns — `nhl_tv_schedule` / `nhlTvSchedule`
+
+| col_name | type | description |
+|---|---|---|
+| `schedule_date` | character | Day the TV schedule was requested for (YYYY-MM-DD). |
+| `broadcast_image_url` | character | Image file name of the program's artwork (e.g., 'onthefly.png'). |
+| `broadcast_status` | character | Airing status of the program (e.g., 'LIVE'); empty for a non-live airing. |
+| `broadcast_type` | character | Broadcast format of the airing (e.g., 'HD'). |
+| `description` | character | Program synopsis. |
+| `duration_seconds` | integer | Airing length in seconds. |
+| `end_time` | character | Airing end, ISO 8601 local time without offset (e.g. "2025-04-01T01:00:00"). |
+| `house_number` | character | NHL Network's internal house number for the airing. |
+| `start_time` | character | Airing start, ISO 8601 local time without offset (e.g. "2025-04-01T00:00:00"). |
+| `title` | character | Title of the program airing in this slot (e.g. "On The Fly"). |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+### Returns — `nhl_where_to_watch` / `nhlWhereToWatch`
+
+No returns table is published for this endpoint: no capture: api-web.nhle.com answers 404 for /v1/where-to-watch with and without query arguments (2026-11-30)
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
 
 ## Native API — NHL EDGE (player tracking)
 

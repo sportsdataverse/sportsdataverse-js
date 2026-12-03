@@ -322,3 +322,124 @@ export function parse_nhl_web_playoff_series(raw: any): ParserRow[] {
   const rows = (raw.games ?? []).map((game: any) => ({ ...base, ...(game ?? {}) }));
   return normalize(rows);
 }
+
+/**
+ * Parse `nhl_partner_game_odds()` into one row per (game, team, odds line).
+ *
+ * Input: `{currentOddsDate, lastUpdatedUTC, bettingPartner: {...}, games:
+ * [{gameId, gameType, startTimeUTC, homeTeam: {id, name, abbrev, logo, odds:
+ * [{description, value, qualifier}, ...]}, awayTeam: {...}}]}`. Each team's
+ * `odds[]` line becomes one row tagged `home_away` and prefixed with the game and
+ * betting-partner context. A team carrying no odds lines still gives one row
+ * (null `odds_*`), so no game drops out.
+ */
+export function parse_nhl_web_partner_game_odds(raw: any): ParserRow[] {
+  if (!isPlainObject(raw)) return [];
+  const base = {
+    currentOddsDate: raw.currentOddsDate,
+    lastUpdatedUTC: raw.lastUpdatedUTC,
+    bettingPartner: raw.bettingPartner || {},
+  };
+  const rows: Record<string, any>[] = [];
+  for (const game of Array.isArray(raw.games) ? raw.games : []) {
+    if (!isPlainObject(game)) continue;
+    const gameCtx = { ...base, gameId: game.gameId, gameType: game.gameType, startTimeUTC: game.startTimeUTC };
+    for (const [side, homeAway] of [["homeTeam", "home"], ["awayTeam", "away"]] as const) {
+      const team = game[side];
+      if (!isPlainObject(team)) continue;
+      const { odds, ...teamInfo } = team;
+      const lines = (Array.isArray(odds) ? odds : []).filter(isPlainObject);
+      for (const line of lines.length ? lines : [{}]) {
+        rows.push({
+          ...gameCtx,
+          home_away: homeAway,
+          team: teamInfo,
+          odds_description: line.description,
+          odds_value: line.value,
+          odds_qualifier: line.qualifier,
+        });
+      }
+    }
+  }
+  return normalize(rows);
+}
+
+/**
+ * Parse a small api-web lookup payload as it stands (`nhl_postal_lookup()`,
+ * `nhl_location()`, `nhl_smartlinks()`, `nhl_where_to_watch()`). A JSON object
+ * gives one row (nested objects flatten to `parent_child` columns); a top-level
+ * array gives one row per element; anything else gives `[]`.
+ */
+export function parse_nhl_web_flat(raw: any): ParserRow[] {
+  if (Array.isArray(raw)) return normalize(raw.filter(isPlainObject));
+  if (!isPlainObject(raw) || !Object.keys(raw).length) return [];
+  return normalize([raw]);
+}
+
+/**
+ * Parse `nhl_playoff_bracket()` into one row per playoff series. Input:
+ * `{bracketLogo, bracketLogoFr, series: [...]}`; the nested `topSeedTeam` /
+ * `bottomSeedTeam` objects flatten to `top_seed_team_*` / `bottom_seed_team_*`.
+ */
+export function parse_nhl_web_playoff_bracket(raw: any): ParserRow[] {
+  if (!isPlainObject(raw) || !Array.isArray(raw.series)) return [];
+  return normalize(raw.series.filter(isPlainObject));
+}
+
+/**
+ * Parse `nhl_playoff_carousel()` into one row per playoff series. Walks every
+ * `rounds[].series[]` and prefixes the season, current round and the round's
+ * number / label / abbreviation onto each series row.
+ */
+export function parse_nhl_web_playoff_carousel(raw: any): ParserRow[] {
+  if (!isPlainObject(raw)) return [];
+  const base = { seasonId: raw.seasonId, currentRound: raw.currentRound };
+  const rows: Record<string, any>[] = [];
+  for (const rnd of Array.isArray(raw.rounds) ? raw.rounds : []) {
+    if (!isPlainObject(rnd) || !Array.isArray(rnd.series)) continue;
+    const ctx = { ...base, roundLabel: rnd.roundLabel, roundAbbrev: rnd.roundAbbrev };
+    for (const series of rnd.series) {
+      if (isPlainObject(series)) rows.push({ ...ctx, roundNumber: rnd.roundNumber, ...series });
+    }
+  }
+  return normalize(rows);
+}
+
+/**
+ * Parse `nhl_ppt_replay()` / `nhl_ppt_replay_goal()` into a single row: the game
+ * header with `id` emitted as `game_id`, nested objects flattened to
+ * `away_team_*` / `home_team_*` / `goal_*`. A non-goal event carries the header only.
+ */
+export function parse_nhl_web_ppt_replay(raw: any): ParserRow[] {
+  if (!isPlainObject(raw) || !Object.keys(raw).length) return [];
+  const { id, ...rest } = raw;
+  return normalize([{ gameId: id, ...rest }]);
+}
+
+/**
+ * Parse `nhl_team_prospects()` into one row per prospect: the `forwards`,
+ * `defensemen` and `goalies` groups merged with a `prospect_group` column.
+ */
+export function parse_nhl_web_team_prospects(raw: any): ParserRow[] {
+  if (!isPlainObject(raw)) return [];
+  const rows: Record<string, any>[] = [];
+  for (const group of ["forwards", "defensemen", "goalies"]) {
+    const players = raw[group];
+    if (!Array.isArray(players)) continue;
+    for (const p of players) if (isPlainObject(p)) rows.push({ ...p, prospect_group: group });
+  }
+  return normalize(rows);
+}
+
+/**
+ * Parse `nhl_tv_schedule()` into one row per NHL Network broadcast, each prefixed
+ * with the requested day as `schedule_date`.
+ */
+export function parse_nhl_web_tv_schedule(raw: any): ParserRow[] {
+  if (!isPlainObject(raw)) return [];
+  const rows: Record<string, any>[] = [];
+  for (const b of Array.isArray(raw.broadcasts) ? raw.broadcasts : []) {
+    if (isPlainObject(b)) rows.push({ schedule_date: raw.date, ...b });
+  }
+  return normalize(rows);
+}

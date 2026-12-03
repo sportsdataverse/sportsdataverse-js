@@ -68,6 +68,7 @@ endpoints:
   franchise: parse_single_entity
   franchises: parse_items
   injuries: parse_injuries
+  leaderboard: parse_leaderboard
   leaders: parse_leaders
   leaders_core: parse_items
   league_notes: parse_items

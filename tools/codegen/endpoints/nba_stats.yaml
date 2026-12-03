@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@162457499026b2cf06ab979302a7ffc34b1f357e
+# VENDORED from sportsdataverse/sportsdataverse-py@9e69a41eb27ecc445184898d711a308236d75261
 # tools/codegen/endpoints/nba_stats.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/nba_stats.yaml; shared changes land in sdv-py first.
@@ -4034,7 +4034,7 @@ endpoints:
     name: def_player_id_nullable
     query_key: DefPlayerID
     type: str
-  - default: '0'
+  - default: ''
     name: def_team_id_nullable
     query_key: DefTeamID
     type: str
@@ -4046,7 +4046,7 @@ endpoints:
     name: off_player_id_nullable
     query_key: OffPlayerID
     type: str
-  - default: '0'
+  - default: ''
     name: off_team_id_nullable
     query_key: OffTeamID
     type: str

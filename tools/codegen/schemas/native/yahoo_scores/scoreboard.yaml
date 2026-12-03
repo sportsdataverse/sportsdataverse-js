@@ -6,315 +6,315 @@
 schema: scoreboard
 kind: dataframe
 columns:
-- name: entity_id
-  type: character
-  description: ""
-- name: gameid
-  type: character
-  description: ""
-- name: global_gameid
-  type: character
-  description: ""
-- name: start_time
-  type: character
-  description: ""
-- name: is_time_tba
-  type: logical
-  description: ""
-- name: season_phase_id
-  type: character
-  description: ""
-- name: game_type
-  type: character
-  description: ""
-- name: winning_team_id
-  type: character
-  description: ""
-- name: is_rank_upset
-  type: character
-  description: ""
-- name: is_spread_upset
-  type: character
-  description: ""
-- name: outcome_type
-  type: character
-  description: ""
-- name: home_team_id
-  type: character
-  description: ""
-- name: away_team_id
-  type: character
-  description: ""
-- name: week_number
-  type: character
-  description: ""
-- name: sportacular_url
-  type: character
-  description: ""
-- name: status_display_name
-  type: character
-  description: ""
-- name: status_description
-  type: character
-  description: ""
-- name: status_type
-  type: character
-  description: ""
-- name: total_away_points
-  type: character
-  description: ""
-- name: current_period_id
-  type: character
-  description: ""
-- name: total_home_points
-  type: character
-  description: ""
-- name: total_away_shootout_points
-  type: character
-  description: ""
-- name: total_home_shootout_points
-  type: character
-  description: ""
-- name: home_team_stats
-  type: character
-  description: ""
-- name: away_team_stats
-  type: character
-  description: ""
-- name: game_period_balls
-  type: character
-  description: ""
-- name: game_period_strikes
-  type: character
-  description: ""
-- name: game_period_outs
-  type: character
-  description: ""
-- name: yards_to_endzone
-  type: character
-  description: ""
-- name: start_yardline
-  type: character
-  description: ""
-- name: distance
-  type: character
-  description: ""
-- name: down
-  type: character
-  description: ""
-- name: team_in_possession
-  type: character
-  description: ""
-- name: power_play_strength_home
-  type: character
-  description: ""
-- name: power_play_strength_away
-  type: character
-  description: ""
-- name: game_time_elapsed
-  type: character
-  description: ""
-- name: game_time_elapsed_display
-  type: character
-  description: ""
-- name: inning_status
-  type: character
-  description: ""
-- name: away_timeouts
-  type: character
-  description: ""
-- name: home_timeouts
-  type: character
-  description: ""
-- name: is_halftime
-  type: character
-  description: ""
-- name: minimum_periods
-  type: character
-  description: ""
-- name: game_periods
-  type: character
-  description: ""
-- name: baserunners
-  type: character
-  description: ""
-- name: season
-  type: character
-  description: ""
-- name: subleague
-  type: character
-  description: ""
-- name: subleague_display_name
-  type: character
-  description: ""
-- name: agg_score
-  type: character
-  description: ""
-- name: leg_number
-  type: character
-  description: ""
-- name: tv_coverage
-  type: character
-  description: ""
-- name: seatgeek_id
-  type: character
-  description: ""
-- name: last_updated
-  type: logical
-  description: ""
-- name: teams
-  type: character
-  description: ""
-- name: play_by_play
-  type: character
-  description: ""
-- name: pitches
-  type: character
-  description: ""
-- name: at_bat
-  type: character
-  description: ""
-- name: penalty_summary
-  type: character
-  description: ""
-- name: scoring_summary
-  type: character
-  description: ""
-- name: stat_categories
-  type: character
-  description: ""
-- name: stadium
-  type: character
-  description: ""
-- name: stadium_id
-  type: character
-  description: ""
-- name: stadium_image
-  type: character
-  description: ""
-- name: attendance
-  type: character
-  description: ""
-- name: lineups
-  type: character
-  description: ""
-- name: top_performer
-  type: character
-  description: ""
-- name: players
-  type: character
-  description: ""
-- name: byline
-  type: character
-  description: ""
-- name: highlight
-  type: character
-  description: ""
-- name: highlights
-  type: character
-  description: ""
-- name: live_video
-  type: character
-  description: ""
-- name: odds
-  type: character
-  description: ""
-- name: current_players
-  type: character
-  description: ""
-- name: last_play
-  type: character
-  description: ""
-- name: series_type
-  type: character
-  description: ""
-- name: series_status
-  type: character
-  description: ""
-- name: games
-  type: character
-  description: ""
-- name: series_games
-  type: character
-  description: ""
-- name: game_details
-  type: character
-  description: ""
-- name: section_notes
-  type: character
-  description: ""
-- name: articles
-  type: character
-  description: ""
-- name: tweets
-  type: character
-  description: ""
-- name: playoff_round
-  type: character
-  description: ""
-- name: media_stream
-  type: character
-  description: ""
-- name: playoff_series_status
-  type: character
-  description: ""
-- name: playoff_series_details
-  type: character
-  description: ""
-- name: drives
-  type: character
-  description: ""
-- name: user_teams_game
-  type: character
-  description: ""
-- name: page_metadata
-  type: character
-  description: ""
-- name: penalty_box
-  type: character
-  description: ""
-- name: starting_pitchers
-  type: character
-  description: ""
-- name: unrestricted_streams
-  type: character
-  description: ""
-- name: tv_details
-  type: character
-  description: ""
-- name: away_seed
-  type: character
-  description: ""
-- name: home_seed
-  type: character
-  description: ""
-- name: navigation_links_tickets_url
-  type: character
-  description: ""
-- name: navigation_links_boxscore_url
-  type: character
-  description: ""
-- name: navigation_links_match_page_url
-  type: character
-  description: ""
-- name: navigation_links_league_home_url
-  type: character
-  description: ""
-- name: navigation_links_league_scores_url
-  type: character
-  description: ""
-- name: provider_coverage_score_update_frequency_in_minutes
-  type: character
-  description: ""
-- name: provider_coverage_has_plays
-  type: character
-  description: ""
-- name: provider_coverage_has_stats
-  type: character
-  description: ""
-- name: provider_coverage_has_extended_stats
-  type: character
-  description: ""
-- name: provider_coverage_has_final_stats
-  type: character
-  description: ""
+  - name: entity_id
+    type: character
+    description: ""
+  - name: gameid
+    type: character
+    description: ""
+  - name: global_gameid
+    type: character
+    description: "Yahoo cross-provider game id, distinct from the date-encoded gameid (e.g., \"ncaaf.g.13556882\")."
+  - name: start_time
+    type: character
+    description: ""
+  - name: is_time_tba
+    type: logical
+    description: "Flag indicating that the scheduled start time has not yet been announced."
+  - name: season_phase_id
+    type: character
+    description: "Identifier of the season phase the game falls in (e.g., \"season.phase.season\")."
+  - name: game_type
+    type: character
+    description: ""
+  - name: winning_team_id
+    type: character
+    description: ""
+  - name: is_rank_upset
+    type: character
+    description: "Flag indicating that the lower-ranked side won, judged against the teams' poll rankings."
+  - name: is_spread_upset
+    type: character
+    description: "Flag indicating that the winning side was the betting underdog against the closing spread."
+  - name: outcome_type
+    type: character
+    description: "Outcome classification for a completed game (e.g., \"outcome.type.won\", \"outcome.type.tied\")."
+  - name: home_team_id
+    type: character
+    description: ""
+  - name: away_team_id
+    type: character
+    description: ""
+  - name: week_number
+    type: character
+    description: ""
+  - name: sportacular_url
+    type: character
+    description: "Deep link into the Yahoo Sportacular mobile app for this game (a \"ysportacular://\" URL)."
+  - name: status_display_name
+    type: character
+    description: ""
+  - name: status_description
+    type: character
+    description: ""
+  - name: status_type
+    type: character
+    description: ""
+  - name: total_away_points
+    type: character
+    description: "Points scored by the away team in the game."
+  - name: current_period_id
+    type: character
+    description: "Ordinal number of the period currently in progress, counting from 1."
+  - name: total_home_points
+    type: character
+    description: "Points scored by the home team in the game."
+  - name: total_away_shootout_points
+    type: character
+    description: "Shootout goals converted by the away team, populated only for sports that break ties by shootout."
+  - name: total_home_shootout_points
+    type: character
+    description: "Shootout goals converted by the home team, populated only for sports that break ties by shootout."
+  - name: home_team_stats
+    type: character
+    description: "JSON-encoded team-stat block for the home team, populated once the game is under way."
+  - name: away_team_stats
+    type: character
+    description: "JSON-encoded team-stat block for the away team, populated once the game is under way."
+  - name: game_period_balls
+    type: character
+    description: "Balls in the count for the at-bat in progress; baseball only."
+  - name: game_period_strikes
+    type: character
+    description: "Strikes in the count for the at-bat in progress; baseball only."
+  - name: game_period_outs
+    type: character
+    description: "Outs recorded so far in the current half-inning; baseball only."
+  - name: yards_to_endzone
+    type: character
+    description: "Distance from the current ball spot to the opponent's goal line, in yards."
+  - name: start_yardline
+    type: character
+    description: ""
+  - name: distance
+    type: character
+    description: ""
+  - name: down
+    type: character
+    description: ""
+  - name: team_in_possession
+    type: character
+    description: ""
+  - name: power_play_strength_home
+    type: character
+    description: "Number of skaters the home team has on the ice during special-teams play; hockey only."
+  - name: power_play_strength_away
+    type: character
+    description: "Number of skaters the away team has on the ice during special-teams play; hockey only."
+  - name: game_time_elapsed
+    type: character
+    description: "Playing time elapsed in the game, in seconds."
+  - name: game_time_elapsed_display
+    type: character
+    description: "Playing time elapsed formatted for display (e.g., \"67:12\"), used by sports whose clock counts up."
+  - name: inning_status
+    type: character
+    description: "Half-inning indicator for a game in progress (e.g., \"Top\", \"Bottom\"); baseball only."
+  - name: away_timeouts
+    type: character
+    description: ""
+  - name: home_timeouts
+    type: character
+    description: ""
+  - name: is_halftime
+    type: character
+    description: ""
+  - name: minimum_periods
+    type: character
+    description: "Number of periods a game of this sport runs before overtime is required (4 for football, 9 for baseball)."
+  - name: game_periods
+    type: character
+    description: "JSON-encoded list of the game's period nodes, each carrying a period number and its display names."
+  - name: baserunners
+    type: character
+    description: "JSON-encoded baserunner occupancy for the game in progress; baseball only."
+  - name: season
+    type: character
+    description: ""
+  - name: subleague
+    type: character
+    description: "Sub-league the game belongs to, for leagues split into constituent circuits."
+  - name: subleague_display_name
+    type: character
+    description: "Display name of the sub-league the game belongs to."
+  - name: agg_score
+    type: character
+    description: "Aggregate score across the legs of a two-leg tie, populated only for competitions decided on aggregate."
+  - name: leg_number
+    type: character
+    description: ""
+  - name: tv_coverage
+    type: character
+    description: ""
+  - name: seatgeek_id
+    type: character
+    description: ""
+  - name: last_updated
+    type: logical
+    description: ""
+  - name: teams
+    type: character
+    description: ""
+  - name: play_by_play
+    type: character
+    description: ""
+  - name: pitches
+    type: character
+    description: ""
+  - name: at_bat
+    type: character
+    description: "JSON-encoded data-island pointer to the game's current at-bat feed; baseball only."
+  - name: penalty_summary
+    type: character
+    description: ""
+  - name: scoring_summary
+    type: character
+    description: ""
+  - name: stat_categories
+    type: character
+    description: "JSON-encoded pointer to the stat-category dictionary that groups this feed's statistics."
+  - name: stadium
+    type: character
+    description: ""
+  - name: stadium_id
+    type: character
+    description: ""
+  - name: stadium_image
+    type: character
+    description: "JSON-encoded data-island pointer to the venue photograph used on the game page."
+  - name: attendance
+    type: character
+    description: ""
+  - name: lineups
+    type: character
+    description: "JSON-encoded data-island pointer to the game's lineup collection."
+  - name: top_performer
+    type: character
+    description: "JSON-encoded data-island pointer to the game's top-performing players."
+  - name: players
+    type: character
+    description: ""
+  - name: byline
+    type: character
+    description: ""
+  - name: highlight
+    type: character
+    description: "JSON-encoded data-island pointer to the game's highlight video."
+  - name: highlights
+    type: character
+    description: ""
+  - name: live_video
+    type: character
+    description: "JSON-encoded data-island pointer to the live video stream for the game."
+  - name: odds
+    type: character
+    description: ""
+  - name: current_players
+    type: character
+    description: "JSON-encoded data-island pointer to the players currently on the field, ice or court."
+  - name: last_play
+    type: character
+    description: ""
+  - name: series_type
+    type: character
+    description: ""
+  - name: series_status
+    type: character
+    description: "JSON-encoded data-island pointer to the current state of the series the game belongs to."
+  - name: games
+    type: character
+    description: ""
+  - name: series_games
+    type: character
+    description: "JSON-encoded data-island pointer to the games making up the series."
+  - name: game_details
+    type: character
+    description: "JSON-encoded data-island pointer to supplementary detail notes for the game."
+  - name: section_notes
+    type: character
+    description: "JSON-encoded data-island pointer to editorial section notes attached to the game page."
+  - name: articles
+    type: character
+    description: "JSON-encoded data-island pointer to the editorial articles attached to the game."
+  - name: tweets
+    type: character
+    description: "JSON-encoded data-island pointer to the social posts attached to the game page."
+  - name: playoff_round
+    type: character
+    description: ""
+  - name: media_stream
+    type: character
+    description: "JSON-encoded data-island pointer to the game's media-stream collection."
+  - name: playoff_series_status
+    type: character
+    description: "JSON-encoded data-island pointer to the current state of the playoff series the game belongs to."
+  - name: playoff_series_details
+    type: character
+    description: "JSON-encoded data-island pointer to detail about the playoff series the game belongs to."
+  - name: drives
+    type: character
+    description: ""
+  - name: user_teams_game
+    type: character
+    description: "JSON-encoded data-island pointer to the viewer's followed-team context for the game."
+  - name: page_metadata
+    type: character
+    description: "JSON-encoded data-island pointer to the SEO and page metadata for the entity."
+  - name: penalty_box
+    type: character
+    description: "JSON-encoded data-island pointer to the game's penalty-box feed; hockey only."
+  - name: starting_pitchers
+    type: character
+    description: "JSON-encoded data-island pointer to the game's announced starting pitchers; baseball only."
+  - name: unrestricted_streams
+    type: character
+    description: "JSON-encoded data-island pointer to the streams viewable without a subscription."
+  - name: tv_details
+    type: character
+    description: "JSON-encoded list of broadcast entries for the game, each carrying a network abbreviation and full channel name (e.g., [{\"abbr\": \"NBC\", \"name\": \"NBC/Peacock\"}])."
+  - name: away_seed
+    type: character
+    description: ""
+  - name: home_seed
+    type: character
+    description: ""
+  - name: navigation_links_tickets_url
+    type: character
+    description: "Affiliate ticket-purchase URL for the game, pointing at the SeatGeek marketplace."
+  - name: navigation_links_boxscore_url
+    type: character
+    description: "Site-relative URL of the game's boxscore page on sports.yahoo.com."
+  - name: navigation_links_match_page_url
+    type: character
+    description: "Site-relative URL of the game's match page on sports.yahoo.com."
+  - name: navigation_links_league_home_url
+    type: character
+    description: "Site-relative URL of the league's home page on sports.yahoo.com."
+  - name: navigation_links_league_scores_url
+    type: character
+    description: "Site-relative URL of the league's scoreboard page on sports.yahoo.com."
+  - name: provider_coverage_score_update_frequency_in_minutes
+    type: character
+    description: "How often, in minutes, the data provider refreshes the score for this game."
+  - name: provider_coverage_has_plays
+    type: character
+    description: "Flag indicating that the data provider supplies play-by-play for this game."
+  - name: provider_coverage_has_stats
+    type: character
+    description: "Flag indicating that the data provider supplies box-score statistics for this game."
+  - name: provider_coverage_has_extended_stats
+    type: character
+    description: "Flag indicating that the data provider supplies extended statistics beyond the standard box score."
+  - name: provider_coverage_has_final_stats
+    type: character
+    description: "Flag indicating that the data provider has published final, official statistics for the game."

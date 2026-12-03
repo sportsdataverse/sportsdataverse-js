@@ -1,16 +1,16 @@
 {
   "_doc": "Parser-parity coverage of the vendored py returns tables, written by test/parsers/parity.test.js (SDV_PARITY_WRITE=1). py_tables = documented (attached, with columns) + no_schema (attached, missing or empty schema file) + incompatible (schema_compatible: false or schema_incompatible) + overridden (parser_overrides) + overlay_schema (the overlay attaches a JS-owned schema) + undeclared (no declaration). verified = documented endpoints checked on a real sdv-py capture; generated row types are emitted only for verified_endpoints, and each listed unexercised column (null in every capture, so its type is unchecked) must be typed unknown. A kind: frames schema counts the columns of every frame, and lists its unexercised ones as <section>.<column>. One with frames_by (a single table, the frame a request parameter picks) is always unverified: a capture records no request parameter to pick it by.",
-  "source_ref": "162457499026b2cf06ab979302a7ffc34b1f357e",
+  "source_ref": "9e69a41eb27ecc445184898d711a308236d75261",
   "totals": {
-    "py_tables": 1114,
-    "documented": 627,
+    "py_tables": 1124,
+    "documented": 638,
     "no_schema": 79,
     "incompatible": 215,
-    "overridden": 28,
+    "overridden": 26,
     "overlay_schema": 0,
-    "undeclared": 165,
-    "verified": 440,
-    "unverified": 187,
+    "undeclared": 166,
+    "verified": 449,
+    "unverified": 189,
     "unexercised_columns": 1819
   },
   "families": {
@@ -123,13 +123,13 @@
       "verified_endpoints": {}
     },
     "espn_site_v2": {
-      "py_tables": 25,
+      "py_tables": 26,
       "documented": 0,
       "no_schema": 0,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
-      "undeclared": 25,
+      "undeclared": 26,
       "verified": 0,
       "unverified": 0,
       "verified_endpoints": {}
@@ -491,14 +491,14 @@
     },
     "nba_stats": {
       "py_tables": 128,
-      "documented": 126,
-      "no_schema": 1,
+      "documented": 127,
+      "no_schema": 0,
       "incompatible": 1,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 126,
-      "unverified": 0,
+      "unverified": 1,
       "verified_endpoints": {
         "alltimeleadersgrids": {
           "columns": 95,
@@ -2021,14 +2021,14 @@
       "verified_endpoints": {}
     },
     "nhl_api_web": {
-      "py_tables": 27,
-      "documented": 22,
-      "no_schema": 5,
+      "py_tables": 38,
+      "documented": 31,
+      "no_schema": 7,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 22,
+      "verified": 31,
       "unverified": 0,
       "verified_endpoints": {
         "boxscore": {
@@ -2081,6 +2081,16 @@
           "exercised": 49,
           "unexercised_columns": []
         },
+        "location": {
+          "columns": 1,
+          "exercised": 1,
+          "unexercised_columns": []
+        },
+        "partner_game_odds": {
+          "columns": 22,
+          "exercised": 22,
+          "unexercised_columns": []
+        },
         "pbp": {
           "columns": 48,
           "exercised": 48,
@@ -2101,9 +2111,34 @@
           "exercised": 13,
           "unexercised_columns": []
         },
+        "playoff_bracket": {
+          "columns": 36,
+          "exercised": 36,
+          "unexercised_columns": []
+        },
+        "playoff_carousel": {
+          "columns": 21,
+          "exercised": 21,
+          "unexercised_columns": []
+        },
         "playoff_series": {
           "columns": 44,
           "exercised": 44,
+          "unexercised_columns": []
+        },
+        "postal_lookup": {
+          "columns": 8,
+          "exercised": 8,
+          "unexercised_columns": []
+        },
+        "ppt_replay": {
+          "columns": 49,
+          "exercised": 49,
+          "unexercised_columns": []
+        },
+        "ppt_replay_goal": {
+          "columns": 49,
+          "exercised": 49,
           "unexercised_columns": []
         },
         "right_rail": {
@@ -2137,6 +2172,16 @@
           "unexercised_columns": []
         },
         "standings_season": {
+          "columns": 10,
+          "exercised": 10,
+          "unexercised_columns": []
+        },
+        "team_prospects": {
+          "columns": 20,
+          "exercised": 20,
+          "unexercised_columns": []
+        },
+        "tv_schedule": {
           "columns": 10,
           "exercised": 10,
           "unexercised_columns": []
@@ -3257,14 +3302,14 @@
     },
     "wnba_stats": {
       "py_tables": 111,
-      "documented": 110,
-      "no_schema": 1,
+      "documented": 111,
+      "no_schema": 0,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 110,
-      "unverified": 0,
+      "unverified": 1,
       "verified_endpoints": {
         "alltimeleadersgrids": {
           "columns": 95,
@@ -4453,11 +4498,11 @@
       }
     },
     "yahoo": {
-      "py_tables": 107,
+      "py_tables": 105,
       "documented": 0,
       "no_schema": 0,
       "incompatible": 95,
-      "overridden": 12,
+      "overridden": 10,
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 0,

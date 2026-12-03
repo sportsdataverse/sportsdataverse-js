@@ -48,6 +48,12 @@ export type NhlGoalieLeadersParams = OptionalParams<{ season: number | string; g
 /** Params of `nhl_landing` (`GET https://api-web.nhle.com/v1/gamecenter/{game_id}/landing`). */
 export type NhlLandingParams = RequiredParam<"game_id", number | string> & NhlApiWebControls;
 
+/** Params of `nhl_location` (`GET https://api-web.nhle.com/v1/location`). */
+export type NhlLocationParams = NoParams & NhlApiWebControls;
+
+/** Params of `nhl_partner_game_odds` (`GET https://api-web.nhle.com/v1/partner-game/{country_code}/now`). */
+export type NhlPartnerGameOddsParams = OptionalParams<{ country_code: number | string }> & NhlApiWebControls;
+
 /** Params of `nhl_web_pbp` (`GET https://api-web.nhle.com/v1/gamecenter/{game_id}/play-by-play`). */
 export type NhlWebPbpParams = RequiredParam<"game_id", number | string> & NhlApiWebControls;
 
@@ -60,8 +66,23 @@ export type NhlPlayerLandingParams = RequiredParam<"player_id", number | string>
 /** Params of `nhl_player_spotlight` (`GET https://api-web.nhle.com/v1/player-spotlight`). */
 export type NhlPlayerSpotlightParams = NoParams & NhlApiWebControls;
 
+/** Params of `nhl_playoff_bracket` (`GET https://api-web.nhle.com/v1/playoff-bracket/{year}`). */
+export type NhlPlayoffBracketParams = RequiredParam<"year", number | string> & NhlApiWebControls;
+
+/** Params of `nhl_playoff_carousel` (`GET https://api-web.nhle.com/v1/playoff-series/carousel/{season}`). */
+export type NhlPlayoffCarouselParams = RequiredParam<"season", number | string> & NhlApiWebControls;
+
 /** Params of `nhl_playoff_series` (`GET https://api-web.nhle.com/v1/schedule/playoff-series/{season}/{series_letter}`). */
 export type NhlPlayoffSeriesParams = RequiredParam<"season", number | string> & RequiredParam<"series_letter", number | string> & NhlApiWebControls;
+
+/** Params of `nhl_postal_lookup` (`GET https://api-web.nhle.com/v1/postal-lookup/{postal_code}`). */
+export type NhlPostalLookupParams = RequiredParam<"postal_code", number | string> & NhlApiWebControls;
+
+/** Params of `nhl_ppt_replay` (`GET https://api-web.nhle.com/v1/ppt-replay/{game_id}/{event_number}`). */
+export type NhlPptReplayParams = RequiredParam<"game_id", number | string> & RequiredParam<"event_number", number | string> & NhlApiWebControls;
+
+/** Params of `nhl_ppt_replay_goal` (`GET https://api-web.nhle.com/v1/ppt-replay/goal/{game_id}/{event_number}`). */
+export type NhlPptReplayGoalParams = RequiredParam<"game_id", number | string> & RequiredParam<"event_number", number | string> & NhlApiWebControls;
 
 /** Params of `nhl_right_rail` (`GET https://api-web.nhle.com/v1/gamecenter/{game_id}/right-rail`). */
 export type NhlRightRailParams = RequiredParam<"game_id", number | string> & NhlApiWebControls;
@@ -84,8 +105,20 @@ export type NhlScoreParams = OptionalParams<{ date: number | string }> & NhlApiW
 /** Params of `nhl_skater_leaders` (`GET https://api-web.nhle.com/v1/skater-stats-leaders/{season}/{game_type}`). */
 export type NhlSkaterLeadersParams = OptionalParams<{ season: number | string; game_type: number | string }> & NhlApiWebControls;
 
+/** Params of `nhl_smartlinks` (`GET https://api-web.nhle.com/v1/smartlinks`). */
+export type NhlSmartlinksParams = OptionalParams<{ handle: number | string }> & NhlApiWebControls;
+
 /** Params of `nhl_standings` (`GET https://api-web.nhle.com/v1/standings/{date}`). */
 export type NhlStandingsParams = OptionalParams<{ date: number | string }> & NhlApiWebControls;
 
 /** Params of `nhl_standings_season` (`GET https://api-web.nhle.com/v1/standings-season`). */
 export type NhlStandingsSeasonParams = NoParams & NhlApiWebControls;
+
+/** Params of `nhl_team_prospects` (`GET https://api-web.nhle.com/v1/prospects/{team}`). */
+export type NhlTeamProspectsParams = RequiredParam<"team", number | string> & NhlApiWebControls;
+
+/** Params of `nhl_tv_schedule` (`GET https://api-web.nhle.com/v1/network/tv-schedule/{date}`). */
+export type NhlTvScheduleParams = OptionalParams<{ date: number | string }> & NhlApiWebControls;
+
+/** Params of `nhl_where_to_watch` (`GET https://api-web.nhle.com/v1/where-to-watch`). */
+export type NhlWhereToWatchParams = NoParams & NhlApiWebControls;

@@ -1382,6 +1382,130 @@ export function parse_rankings(payload: unknown): ParserRow[] {
 // Endpoint -> parser registry
 // ===========================================================================
 //
+// ---------------------------------------------------------------------------
+// Golf (scope: golf). A golf event is a field of players, not a home/away pair, so
+// the generic scoreboard parser does not fit. Port of sdv-py
+// `golf_espn_parsers.parse_golf_leaderboard` (registry entry `parse_leaderboard`).
+// ---------------------------------------------------------------------------
+
+/** Rounds kept as columns; a 54-hole event (LIV) leaves `round_4` null. */
+const GOLF_ROUNDS = 4;
+const GOLF_ROUND_KEYS = Array.from({ length: GOLF_ROUNDS }, (_, i) => `round_${i + 1}`);
+const golfObj = (v: any): Record<string, any> => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+
+/** `"-12"` -> -12, `"E"` -> 0, `"+3"` -> 3; anything else (`"-"`, `"--"`, null) -> null. */
+function golfToPar(display: unknown): number | null {
+  if (typeof display !== "string") return null;
+  const text = display.trim();
+  if (text.toUpperCase() === "E") return 0;
+  return /^[+-]?\d+$/.test(text) ? parseInt(text.replace(/^\+/, ""), 10) : null;
+}
+
+/** `round_<n>` strokes + `round_<n>_to_par`; an unplayed round (value 0, to-par "-") is null, playoff lines skipped. */
+function golfRounds(linescores: unknown): Record<string, any> {
+  const out: Record<string, any> = {};
+  for (const line of Array.isArray(linescores) ? linescores : []) {
+    if (!line || typeof line !== "object" || line.isPlayoff === true) continue;
+    const period = line.period;
+    if (!Number.isInteger(period) || period < 1 || period > GOLF_ROUNDS) continue;
+    const value = line.value;
+    const played = typeof value === "number" && value > 0;
+    out[`round_${period}`] = played ? Math.trunc(value) : null;
+    out[`round_${period}_to_par`] = played ? line.displayValue : null;
+  }
+  return out;
+}
+
+/** Holes completed in the current round (`thru`, else from `hole`/`startHole`; 18 for a playoff player). */
+function golfThru(status: Record<string, any>, inPlayoff: boolean): any {
+  if (inPlayoff) return 18;
+  if ("thru" in status) return status.thru;
+  const { hole, startHole } = status;
+  if (Number.isInteger(hole) && Number.isInteger(startHole) && startHole >= 1 && startHole <= 18) {
+    return ((((hole - startHole) % 18) + 18) % 18) + 1;
+  }
+  return hole;
+}
+
+function golfStat(statistics: unknown, name: string): any {
+  for (const s of Array.isArray(statistics) ? statistics : []) {
+    if (s && typeof s === "object" && s.name === name) return s.value;
+  }
+  return null;
+}
+
+function golfPlayerRow(event: Record<string, any>, comp: Record<string, any>): ParserRow {
+  const athlete = golfObj(comp.athlete);
+  const status = golfObj(comp.status);
+  const position = golfObj(status.position);
+  // A player off the board (missed cut, withdrawn) is listed as "-": no position, no tie.
+  const shown = position.displayName;
+  const onBoard = typeof shown === "string" && shown !== "" && shown !== "-";
+  const score = comp.score;
+  // scoreboard ships `score` as the to-par string; leaderboard as {value: strokes, displayValue: to-par}
+  const isScoreObj = score && typeof score === "object" && !Array.isArray(score);
+  const toParDisplay = isScoreObj ? score.displayValue : score;
+  const rounds = golfRounds(comp.linescores);
+  let strokes = isScoreObj ? score.value : null;
+  if (strokes == null) {
+    const played = GOLF_ROUND_KEYS.map((k) => rounds[k]).filter((v) => v != null);
+    strokes = played.length ? played.reduce((a, b) => a + b, 0) : null;
+  }
+  const playerId = comp.id || athlete.id;
+  const inPlayoff = status.playoff === true;
+  const statusType = golfObj(status.type);
+  const row: ParserRow = {
+    event_id: event.id != null ? String(event.id) : null,
+    event_name: event.name ?? null,
+    event_date: event.date ?? null,
+    event_status: golfObj(golfObj(event.status).type).name ?? null,
+    player_id: playerId != null ? String(playerId) : null,
+    player_name: athlete.displayName || athlete.fullName || null,
+    player_short_name: athlete.shortName ?? null,
+    country: golfObj(athlete.flag).alt ?? null,
+    amateur: ("amateur" in comp ? comp.amateur : athlete.amateur) ?? null,
+    sort_order: ("sortOrder" in comp ? comp.sortOrder : comp.order) ?? null,
+    position: onBoard ? shown : null,
+    position_is_tie: onBoard ? position.isTie ?? null : null,
+    player_status: statusType.name ?? null,
+    player_status_abbr: statusType.shortDetail ?? null,
+    playoff: Object.keys(status).length ? inPlayoff : null,
+    thru: golfThru(status, inPlayoff) ?? null,
+    to_par: golfToPar(toParDisplay),
+    to_par_display: typeof toParDisplay === "string" ? toParDisplay : null,
+    total_strokes: typeof strokes === "number" && strokes > 0 ? Math.trunc(strokes) : null,
+  };
+  for (const k of GOLF_ROUND_KEYS) row[k] = rounds[k] ?? null;
+  for (const k of GOLF_ROUND_KEYS) row[`${k}_to_par`] = rounds[`${k}_to_par`] ?? null;
+  row.earnings = comp.earnings ?? null;
+  row.cup_points = golfStat(comp.statistics, "cupPoints");
+  return row;
+}
+
+/**
+ * Golf `leaderboard` (and golf `scoreboard`) payload -> one row per player per event,
+ * sorted by `event_id` then `sort_order` (nulls last). The leaderboard adds the displayed
+ * position (`T5`), tie flag, player status, holes completed, playoff flag, total strokes,
+ * earnings and cup points; columns the payload does not carry are null. ESPN files a WD and
+ * a DQ under `STATUS_CUT`: only `player_status_abbr` tells them apart. Never throws.
+ */
+export function parse_leaderboard(payload: any): ParserRow[] {
+  const rows: ParserRow[] = [];
+  const events = payload && typeof payload === "object" ? payload.events : null;
+  for (const event of Array.isArray(events) ? events : []) {
+    if (!event || typeof event !== "object" || Array.isArray(event)) continue;
+    for (const competition of Array.isArray(event.competitions) ? event.competitions : []) {
+      const competitors = golfObj(competition).competitors;
+      for (const comp of Array.isArray(competitors) ? competitors : []) {
+        if (comp && typeof comp === "object" && !Array.isArray(comp)) rows.push(golfPlayerRow(event, comp));
+      }
+    }
+  }
+  const cmp = (a: any, b: any): number => (a == null ? (b == null ? 0 : 1) : b == null ? -1 : a < b ? -1 : a > b ? 1 : 0);
+  rows.sort((a, b) => cmp(a.event_id, b.event_id) || cmp(a.sort_order, b.sort_order));
+  return rows;
+}
+
 // Maps the *short name* used in the ESPN cross-league wrapper tables to the
 // parser that turns its raw payload into tidy rows. Mirrors the Python
 // `ENDPOINT_PARSERS` registry verbatim. Most short names map to
@@ -1392,6 +1516,8 @@ export function parse_rankings(payload: unknown): ParserRow[] {
 export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summary> = {
   // Site v2 (rich nested)
   scoreboard: parse_scoreboard,
+  // golf-only (scope: golf): the golf field-of-players parser
+  leaderboard: parse_leaderboard,
   teams_site: parse_teams,
   // summary is the dispatcher — returns an object of sub-frames by default
   summary: parse_summary,

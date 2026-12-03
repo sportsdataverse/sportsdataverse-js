@@ -393,7 +393,7 @@ function mapPathParams(ep, api) {
 function mapQueryParams(ep, api) {
   return (ep.extra_params ?? []).map((p) => ({
     name: p.name,
-    queryKey: p.query_key,
+    queryKey: p.query_key ?? p.name, // sdv-py spec.py: a param with no query_key sends its own name
     ...(p.default !== undefined ? { default: p.default } : {}),
     ...mapTransform(ep, p, api),
   }));
@@ -655,6 +655,8 @@ function loadLeagues(doc) {
     league: l.league,
     scopes: l.scopes,
     ...(l.league_param ? { leagueParam: true } : {}),
+    // sdv-py's per-league short allowlist (spec.py League.emits); carried on the runtime LeagueConfig for makeLeagueModule
+    ...(l.endpoints?.length ? { endpoints: l.endpoints } : {}),
   }));
 }
 
@@ -663,22 +665,29 @@ function loadLeagues(doc) {
 // ---------------------------------------------------------------------------
 
 /**
- * Wrappers applicable to a league = those whose scope is in the league's scopes
- * and, when the wrapper carries an `includePrefixes` allowlist, that list it.
+ * Wrappers applicable to a league = those whose scope is in the league's scopes,
+ * when the wrapper carries an `includePrefixes` allowlist, that list it, and when
+ * the league carries an `endpoints` allowlist, that list names the wrapper's short
+ * (sdv-py spec.py `League.emits`).
  */
 function wrappersForLeague(league, wrappers) {
   const scopes = new Set(league.scopes);
+  const allow = league.endpoints ? new Set(league.endpoints) : null;
   return wrappers.filter(
-    (w) => scopes.has(w.scope) && (!w.includePrefixes || w.includePrefixes.includes(league.prefix))
+    (w) =>
+      scopes.has(w.scope) &&
+      (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+      (!allow || allow.has(w.short))
   );
 }
 
-const SCOPE_ORDER = ["universal", "ncaa", "football", "mlb"];
+const SCOPE_ORDER = ["universal", "ncaa", "football", "mlb", "golf"];
 const SCOPE_LABEL = {
   universal: "Universal",
   ncaa: "NCAA",
   football: "Football",
   mlb: "MLB",
+  golf: "Golf",
 };
 
 // Deterministic display order + human label for the sport groups in the

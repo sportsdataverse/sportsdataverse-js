@@ -216,14 +216,19 @@ describe('vendor: transforms (offline, committed upstream copies)', () => {
     ep('teams_stats').parser.should.equal('parse_mlb_person_stats');
   });
 
-  it('yahoo: keeps the per-endpoint editorial host + rewrites the stem', () => {
+  it('yahoo: rewrites the stem; the editorial routes sdv-py retired are JS-owned overlay additions', () => {
     const { doc, ep } = family('yahoo');
     doc.api.should.equal('yahoo');
     doc.host.should.equal('https://graphite-secure.sports.yahoo.com/v1/query/shangrila');
-    ep('editorial_boxscore').host.should.equal('https://api-secure.sports.yahoo.com/v1/editorial/s');
-    ep('editorial_boxscore').parser.should.equal('parse_yahoo_scores_boxscore');
-    family('yahoo', overlay('yahoo')).ep('editorial_boxscore').returns_schema.should.equal('native/yahoo_scores/boxscore');
+    doc.endpoints.some((e) => e.short.startsWith('editorial_')).should.be.false();
     ep('league_stats_individual').parser.should.equal('parse_yahoo_stats');
+    const withOverlay = family('yahoo', overlay('yahoo'));
+    for (const short of ['editorial_boxscore', 'editorial_scoreboard']) {
+      const kind = short.replace('editorial_', '');
+      withOverlay.ep(short).host.should.equal('https://api-secure.sports.yahoo.com/v1/editorial/s');
+      withOverlay.ep(short).parser.should.equal(`parse_yahoo_scores_${kind}`);
+      withOverlay.ep(short).returns_schema.should.equal(`native/yahoo_scores/${kind}`);
+    }
   });
 
   it('marks every vendored file with a do-not-edit header naming the pin', () => {

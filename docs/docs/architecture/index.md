@@ -28,13 +28,13 @@ codegen:check` (every generated output, this site's pages included), `npm run ap
 <!-- gen:status -->
 | Surface | Source of truth | Generated | Count |
 |---|---|---|---:|
-| [ESPN (vendored)](./espn-vendored) | sdv-py `espn_*.yaml` at the pin | `src/generated/espn/*.ts`, `docs/docs/<league>/` | 126 endpoints × 40 leagues |
+| [ESPN (vendored)](./espn-vendored) | sdv-py `espn_*.yaml` at the pin | `src/generated/espn/*.ts`, `docs/docs/<league>/` | 127 endpoints × 42 leagues |
 | [Native, vendored](./flat-vendored) | sdv-py `<family>.yaml` at the pin | `src/generated/flat/*.ts` | 23 families |
 | [Native, JS-owned](./flat-js-owned) | `tools/codegen/endpoints/<family>.yaml` in this repo | `src/generated/flat/*.ts` | 4 families |
-| [Dataset loaders](./loaders) | sdv-py `releases.yaml` + `loader_schemas.yaml` | `src/generated/loaders/*.ts` | 341 loaders |
+| [Dataset loaders](./loaders) | sdv-py `releases.yaml` + `loader_schemas.yaml` | `src/generated/loaders/*.ts` | 353 loaders |
 | [Hand-written](./hand-written) | TypeScript under `src/` | `src/generated/utilities.ts`, `docs/docs/utilities/` | 208 utility exports |
 
-sdv-py pin: [`162457499026`](https://github.com/sportsdataverse/sportsdataverse-py/commit/162457499026b2cf06ab979302a7ffc34b1f357e). 1060 native wrappers in total; 440 verified endpoints carry row types; 25 breaking changes on record.
+sdv-py pin: [`9e69a41eb27e`](https://github.com/sportsdataverse/sportsdataverse-py/commit/9e69a41eb27ecc445184898d711a308236d75261). 1071 native wrappers in total; 440 verified endpoints carry row types; 25 breaking changes on record.
 <!-- /gen:status -->
 
 ## The surfaces

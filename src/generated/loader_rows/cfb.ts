@@ -69,7 +69,7 @@ export interface LoadCfbPbpRow {
   scoring_opp?: boolean | null;
   /** TRUE for plays in the middle-8 window (final 4 min of 1H, first 4 min of 2H). `Boolean` */
   middle_8?: boolean | null;
-  /** Binary flag for a stuffed run (zero or negative yards gained). `Boolean` */
+  /** True on a rush (any play type the processor counts as a rush, not a kneel) that gained zero or fewer yards; its mean over scrimmage rushes (rush and scrimmage_play) is the stuff rate. `Boolean` */
   stuffed_run?: boolean | null;
   /** Binary flag for change of possession-team on the play. `Boolean` */
   change_of_pos_team?: boolean | null;
@@ -243,6 +243,8 @@ export interface LoadCfbPbpRow {
   lead_pos_team2?: number | bigint | null;
   /** 247Sports referencing id for the recruit. `Int64` (an id) */
   id?: string | null;
+  /** ESPN play id, the same value as id as an Int64, under the name the game-story and win-probability frames use; sdv-py adds it at load when the release does not ship it. `Int64` (an id) */
+  play_id?: string | null;
   /** `Int64` */
   sequenceNumber?: number | bigint | null;
   /** Full play description. `String` */
@@ -259,7 +261,7 @@ export interface LoadCfbPbpRow {
   modified?: string | null;
   /** Real-world ISO timestamp of the play. `String` */
   wallclock?: string | null;
-  /** Raw ESPN team-level participants payload carried through from the plays feed (stringified). `String` */
+  /** Raw ESPN team-level participants payload carried through from the plays feed, a list as the live feed sends it, stringified in the release files. `String` */
   teamParticipants?: string | null;
   /** ESPN's per-play flag that a penalty occurred on the play. `Boolean` */
   isPenalty?: boolean | null;
@@ -569,8 +571,168 @@ export interface LoadCfbPbpRow {
   pass_direction?: string | null;
   /** Rush direction parsed from ESPN play text ("left", "middle", or "right"); null when the text omits it. `String` */
   rush_direction?: string | null;
-  /** Whether ESPN's play text says the quarterback was hurried into the throw ("hurried by ..."). `Boolean` */
+  /** Whether ESPN's play text says the quarterback was hurried into the throw ("hurried by ..."). It records hurried incompletions, not every pressure: on 2026 FBS Weeks 1-12 it is on 8.6% of dropbacks (7.7-9.7% by conference), 21.8% of incompletions, 1.0% of completions and 2.8% of sacks, and 236 of 1,517 FBS defense-games have none. A count of it is a floor, not a pressure rate. `Boolean` */
   qb_hurry?: boolean | null;
+  /** Player the play text says hurried the throw, as written: "B.Mohr" (2025+) or a full name ("Kalvin Cressel", pre-2014); null on a play without the phrase or whose phrase names no one. Same coverage caveat as qb_hurry: the phrase is on 8.6% of 2026 FBS dropbacks, mostly incompletions. `String` */
+  qb_hurry_player_name?: string | null;
+  /** Jersey number the play text gives the hurrier ("#94 B.Mohr" -> "94"), as text, else the game roster's or box score's for qb_hurry_player_id; null when neither has one. `String` */
+  qb_hurry_player_jersey?: string | null;
+  /** ESPN athlete id of the hurrier, the defense's player with that jersey and surname in the game roster or box score (98.5% of 2026 FBS hurriers), else a name match on the defense; null when neither finds one. Same coverage caveat as qb_hurry. `Int64` (an id) */
+  qb_hurry_player_id?: string | null;
+  /** Second hurrier on a play that names two ("hurried by #8 J.Fedd and #59 J.Lopez"); no play names three. `String` */
+  qb_hurry_player_name2?: string | null;
+  /** Jersey number of the second hurrier ("... and #59 J.Lopez" -> "59"). `String` */
+  qb_hurry_player_jersey2?: string | null;
+  /** ESPN athlete id of the second hurrier, matched as qb_hurry_player_id. `Int64` (an id) */
+  qb_hurry_player_id2?: string | null;
+  /** 1 when the play text opens with a shotgun formation ("Shotgun", "No Huddle-Shotgun", or the 2019-era codes "SH," / "SG," / "SHOT," / "SGUN," / "NHSG,"), else 0. Only the vendor text states the formation: every 2026 FBS game (71.3% of plays), 17 of 45 sampled 2025 games and a few earlier ones. ESPN-plain text never does, so a 0 there means unknown, not under center. `Int64` */
+  shotgun?: number | bigint | null;
+  /** 1 when the play text opens with a no-huddle formation ("No Huddle", "No Huddle-Shotgun", or the 2019-era "NH," / "NHSG,"), else 0 (44.9% of 2026 FBS plays). Same caveat as shotgun: a 0 in a text that never states the formation means unknown. `Int64` */
+  no_huddle?: number | bigint | null;
+  /** 1 when the play text says the ball or its carrier went out of bounds (", out of bounds at ARK50"), kicks included, else 0 (6.6% of 2026 FBS plays). The hyphenated "punt out-of-bounds" of ESPN-plain text is punt_oob, not this. `Int64` */
+  out_of_bounds?: number | bigint | null;
+  /** Spot the penalty was enforced from ("10 yards from UCF37 to UCF27" -> UCF37), as yards from the end zone the team with the ball at the snap (start.pos_team) is going toward, 0-100. The "to" spot is penalty_spot_yardsToEndzone, in the same convention. Vendor text only (7.0% of 2026 FBS plays): ESPN-plain text gives the "to" spot alone. Null when the side code matches neither team. `Int64` */
+  penalty_from_yardline?: number | bigint | null;
+  /** Spot of the interception ("intercepted by #1 E.Ellis Jr. at MEM15"; "at the LaMon30" in 2005-13), as yards from the throwing offense's target end zone (start.pos_team), 0-100; start.yardsToEndzone minus it is how far downfield the pass was picked. Null when the text gives no spot, as 2014-24 ESPN-plain text ("pass intercepted Dashawn Spears return ...") does not. `Int64` */
+  int_spot_yardline?: number | bigint | null;
+  /** 1 when the play text carries a replay review ("under automatic review", "CALL UPHELD", "CALL OVERTURNED. (Original Play: ...)"), else 0 (0.8% of 2026 FBS plays). `Int64` */
+  replay_or_challenge?: number | bigint | null;
+  /** "reversed" (CALL OVERTURNED), "upheld" (CALL UPHELD or STANDS) or "confirmed" (CALL CONFIRMED) on a reviewed play; null on a play not reviewed or whose text states no ruling. There is no "denied", the nflverse value for a lost challenge. `String` */
+  replay_or_challenge_result?: string | null;
+  /** Holder on a field goal or extra point, as the text writes the name without its jersey ("(H: #39 A.Ruggles, LS: #59 M.Allen)" -> "A.Ruggles"; "McCann,Riley" in the Last,First form). Text only, as ESPN's CFB participants have no holder: 5.0% of 2026 FBS plays, and null in ESPN-plain text, which omits the kick crew. `String` */
+  holder_player_name?: string | null;
+  /** Long snapper on a field goal or extra point ("LS: #59 M.Allen" -> "M.Allen"), read as holder_player_name is. `String` */
+  long_snapper_player_name?: string | null;
+  /** First tackler the play text names, from its last parenthesised group before any penalty note, without the jersey ("(#22 L.Overton; #17 L.Brooks)" -> "L.Overton", "(Campbell,Neil)", "(Jonathan Jones)"). Text only, the fallback for plays whose ESPN participants name no tackler; a sack's group (the sacker) and an incompletion's (the pass defender) are not read. On 2026 FBS plays it is filled on 56.8%, and where the participants also name tacklers the count agrees on 99.7%. `String` */
+  text_tackler_1_player_name?: string | null;
+  /** Second tackler in the same group ("#17 L.Brooks"); null when the group names one. `String` */
+  text_tackler_2_player_name?: string | null;
+  /** First penalized player the play text names, without the jersey ("PENALTY UCF Holding (#73 H.Tabansi)" -> "H.Tabansi", "LSU Penalty, Personal Foul (Whit Weeks)", "(Norfleet,Trace)"); null on a team foul or a "(5 Yards)" note. Text only, the fallback for plays whose ESPN participants name no penalized player (6.3% of 2026 FBS plays). `String` */
+  text_penalty_player_name?: string | null;
+  /** Jersey number of the passer, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for passer_player_id; null when neither has one. `String` */
+  passer_player_jersey?: string | null;
+  /** ESPN position abbreviation of the passer ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for passer_player_id. `String` */
+  passer_player_position?: string | null;
+  /** Jersey number of the rusher, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for rusher_player_id; null when neither has one. `String` */
+  rusher_player_jersey?: string | null;
+  /** ESPN position abbreviation of the rusher ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for rusher_player_id. `String` */
+  rusher_player_position?: string | null;
+  /** Jersey number of the receiver, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for receiver_player_id; null when neither has one. `String` */
+  receiver_player_jersey?: string | null;
+  /** ESPN position abbreviation of the receiver ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for receiver_player_id. `String` */
+  receiver_player_position?: string | null;
+  /** Jersey number of the fumbler, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for fumble_player_id; null when neither has one. `String` */
+  fumble_player_jersey?: string | null;
+  /** ESPN position abbreviation of the fumbler ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for fumble_player_id. `String` */
+  fumble_player_position?: string | null;
+  /** Jersey number of the sacker, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for sack_player_id; null when neither has one. `String` */
+  sack_player_jersey?: string | null;
+  /** ESPN position abbreviation of the sacker ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for sack_player_id. `String` */
+  sack_player_position?: string | null;
+  /** Jersey number of the second sacker on a split sack, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for sack_player_id2; null when neither has one. `String` */
+  sack_player_jersey2?: string | null;
+  /** ESPN position abbreviation of the second sacker on a split sack ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for sack_player_id2. `String` */
+  sack_player_position2?: string | null;
+  /** Jersey number of the interceptor, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for interception_player_id; null when neither has one. `String` */
+  interception_player_jersey?: string | null;
+  /** ESPN position abbreviation of the interceptor ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for interception_player_id. `String` */
+  interception_player_position?: string | null;
+  /** Jersey number of the defender who broke up the pass, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for pass_breakup_player_id; null when neither has one. `String` */
+  pass_breakup_player_jersey?: string | null;
+  /** ESPN position abbreviation of the defender who broke up the pass ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for pass_breakup_player_id. `String` */
+  pass_breakup_player_position?: string | null;
+  /** Jersey number of the player who forced the fumble, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for fumble_forced_player_id; null when neither has one. `String` */
+  fumble_forced_player_jersey?: string | null;
+  /** ESPN position abbreviation of the player who forced the fumble ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for fumble_forced_player_id. `String` */
+  fumble_forced_player_position?: string | null;
+  /** Jersey number of the fumble recoverer, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for fumble_recovered_player_id; null when neither has one. `String` */
+  fumble_recovered_player_jersey?: string | null;
+  /** ESPN position abbreviation of the fumble recoverer ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for fumble_recovered_player_id. `String` */
+  fumble_recovered_player_position?: string | null;
+  /** ESPN position abbreviation of the hurrier ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for qb_hurry_player_id. `String` */
+  qb_hurry_player_position?: string | null;
+  /** ESPN position abbreviation of the second hurrier ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for qb_hurry_player_id2. `String` */
+  qb_hurry_player_position2?: string | null;
+  /** Jersey number of the field-goal kicker, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for fg_kicker_player_id; null when neither has one. `String` */
+  fg_kicker_player_jersey?: string | null;
+  /** ESPN position abbreviation of the field-goal kicker ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for fg_kicker_player_id. `String` */
+  fg_kicker_player_position?: string | null;
+  /** Jersey number of the punter, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for punter_player_id; null when neither has one. `String` */
+  punter_player_jersey?: string | null;
+  /** ESPN position abbreviation of the punter ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for punter_player_id. `String` */
+  punter_player_position?: string | null;
+  /** Jersey number of the kickoff kicker, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for kickoff_player_id; null when neither has one. `String` */
+  kickoff_player_jersey?: string | null;
+  /** ESPN position abbreviation of the kickoff kicker ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for kickoff_player_id. `String` */
+  kickoff_player_position?: string | null;
+  /** Jersey number of the kickoff returner, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for kickoff_return_player_id; null when neither has one. `String` */
+  kickoff_return_player_jersey?: string | null;
+  /** ESPN position abbreviation of the kickoff returner ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for kickoff_return_player_id. `String` */
+  kickoff_return_player_position?: string | null;
+  /** Jersey number of the punt returner, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for punt_return_player_id; null when neither has one. `String` */
+  punt_return_player_jersey?: string | null;
+  /** ESPN position abbreviation of the punt returner ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for punt_return_player_id. `String` */
+  punt_return_player_position?: string | null;
+  /** Jersey number of the solo tackler, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for solo_tackle_1_player_id; null when neither has one. `String` */
+  solo_tackle_1_player_jersey?: string | null;
+  /** ESPN position abbreviation of the solo tackler ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for solo_tackle_1_player_id. `String` */
+  solo_tackle_1_player_position?: string | null;
+  /** Jersey number of the tackler credited with an assisted tackle, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for tackle_with_assist_1_player_id; null when neither has one. `String` */
+  tackle_with_assist_1_player_jersey?: string | null;
+  /** ESPN position abbreviation of the tackler credited with an assisted tackle ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for tackle_with_assist_1_player_id. `String` */
+  tackle_with_assist_1_player_position?: string | null;
+  /** Jersey number of the first assisting tackler, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for assist_tackle_1_player_id; null when neither has one. `String` */
+  assist_tackle_1_player_jersey?: string | null;
+  /** ESPN position abbreviation of the first assisting tackler ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for assist_tackle_1_player_id. `String` */
+  assist_tackle_1_player_position?: string | null;
+  /** Jersey number of the second assisting tackler, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for assist_tackle_2_player_id; null when neither has one. `String` */
+  assist_tackle_2_player_jersey?: string | null;
+  /** ESPN position abbreviation of the second assisting tackler ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for assist_tackle_2_player_id. `String` */
+  assist_tackle_2_player_position?: string | null;
+  /** Jersey number of the first player credited with the tackle for loss, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for tackle_for_loss_1_player_id; null when neither has one. `String` */
+  tackle_for_loss_1_player_jersey?: string | null;
+  /** ESPN position abbreviation of the first player credited with the tackle for loss ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for tackle_for_loss_1_player_id. `String` */
+  tackle_for_loss_1_player_position?: string | null;
+  /** Jersey number of the second player credited with the tackle for loss, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for tackle_for_loss_2_player_id; null when neither has one. `String` */
+  tackle_for_loss_2_player_jersey?: string | null;
+  /** ESPN position abbreviation of the second player credited with the tackle for loss ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for tackle_for_loss_2_player_id. `String` */
+  tackle_for_loss_2_player_position?: string | null;
+  /** Jersey number of the penalized player, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for penalty_player_id; null when neither has one. `String` */
+  penalty_player_jersey?: string | null;
+  /** ESPN position abbreviation of the penalized player ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for penalty_player_id. `String` */
+  penalty_player_position?: string | null;
+  /** Jersey number of the touchdown scorer, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for td_player_id; null when neither has one. `String` */
+  td_player_jersey?: string | null;
+  /** ESPN position abbreviation of the touchdown scorer ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for td_player_id. `String` */
+  td_player_position?: string | null;
+  /** Jersey number of the two-point conversion passer, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for two_point_passer_player_id; null when neither has one. `String` */
+  two_point_passer_player_jersey?: string | null;
+  /** ESPN position abbreviation of the two-point conversion passer ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for two_point_passer_player_id. `String` */
+  two_point_passer_player_position?: string | null;
+  /** Jersey number of the two-point conversion rusher, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for two_point_rusher_player_id; null when neither has one. `String` */
+  two_point_rusher_player_jersey?: string | null;
+  /** ESPN position abbreviation of the two-point conversion rusher ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for two_point_rusher_player_id. `String` */
+  two_point_rusher_player_position?: string | null;
+  /** Jersey number of the two-point conversion receiver, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for two_point_receiver_player_id; null when neither has one. `String` */
+  two_point_receiver_player_jersey?: string | null;
+  /** ESPN position abbreviation of the two-point conversion receiver ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for two_point_receiver_player_id. `String` */
+  two_point_receiver_player_position?: string | null;
+  /** Jersey number of the extra-point kicker, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for xp_kicker_player_id; null when neither has one. `String` */
+  xp_kicker_player_jersey?: string | null;
+  /** ESPN position abbreviation of the extra-point kicker ("QB", "WR", "CB", ...): the play participant's position, else the game roster's for xp_kicker_player_id. `String` */
+  xp_kicker_player_position?: string | null;
+  /** ESPN athlete id of the holder named in the kick-crew text ("(H: #39 A.Ruggles, LS: #59 M.Allen)"): the kicking team's athlete (the team with the ball on an extra point) with that jersey and surname in the game roster or box score. Null where no single athlete matches, and in ESPN-plain text, which omits the kick crew. `Int64` (an id) */
+  holder_player_id?: string | null;
+  /** Jersey number of the holder, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for holder_player_id; null when neither has one. `String` */
+  holder_player_jersey?: string | null;
+  /** ESPN position abbreviation of the holder ("QB", "P", "LS", ...): ESPN has no holder participant, so it is the athlete's position as a participant elsewhere in the game, else the game roster's. `String` */
+  holder_player_position?: string | null;
+  /** ESPN athlete id of the long snapper named in the kick-crew text ("(H: #39 A.Ruggles, LS: #59 M.Allen)"): the kicking team's athlete (the team with the ball on an extra point) with that jersey and surname in the game roster or box score. Null where no single athlete matches, and in ESPN-plain text, which omits the kick crew. `Int64` (an id) */
+  long_snapper_player_id?: string | null;
+  /** Jersey number of the long snapper, as text: the play text's ("#12 K.Russell" -> "12"), else the game roster's or box score's for long_snapper_player_id; null when neither has one. `String` */
+  long_snapper_player_jersey?: string | null;
+  /** ESPN position abbreviation of the long snapper ("QB", "P", "LS", ...): ESPN has no long snapper participant, so it is the athlete's position as a participant elsewhere in the game, else the game roster's. `String` */
+  long_snapper_player_position?: string | null;
   /** True when the play was a field-goal attempt. `Boolean` */
   fg_attempt?: boolean | null;
   /** Possession-team unit label (offense or special teams). `String` */
@@ -625,6 +787,52 @@ export interface LoadCfbPbpRow {
   xp_made?: boolean | null;
   /** Name of the kicker attempting the extra point. `String` */
   xp_kicker_player_name?: string | null;
+  /** ESPN athlete id of the extra-point kicker (ESPN `patScorer` on the touchdown row's extra point). Null before 2014 and on a no-play. `Int64` (an id) */
+  xp_kicker_player_id?: string | null;
+  /** ESPN athlete id of the tackler on a play where ESPN names a `tackler` and no `assistedBy`, or the lone sacker. Null before 2014 (no ESPN participants) and on a no-play. `Int64` (an id) */
+  solo_tackle_1_player_id?: string | null;
+  /** Name of the tackler on a play where ESPN names a `tackler` and no `assistedBy`, or the lone sacker. Where ESPN names no tackler and no penalty wiped the play out, the name is the play text's (`text_tackler_1/2_player_name`: one name the solo tackler, two the assisting pair) and the id is the tackling team's athlete with the text's jersey and surname, where one matches. Before 2014 (no ESPN participants) only the text's; null on a no-play. `String` */
+  solo_tackle_1_player_name?: string | null;
+  /** ESPN athlete id of the `tackler` when ESPN also names `assistedBy` (from 2025; ESPN mostly lists the tackler under `assistedBy` too, and there he is left out); null on CFB's usual shared tackle, two `assistedBy` and no `tackler`. Null before 2014 (no ESPN participants) and on a no-play. `Int64` (an id) */
+  tackle_with_assist_1_player_id?: string | null;
+  /** Name of the `tackler` when ESPN also names `assistedBy` (from 2025; ESPN mostly lists the tackler under `assistedBy` too, and there he is left out); null on CFB's usual shared tackle, two `assistedBy` and no `tackler`. Null before 2014 (no ESPN participants) and on a no-play. `String` */
+  tackle_with_assist_1_player_name?: string | null;
+  /** ESPN athlete id of the first assisting tackler (ESPN `assistedBy`), or the first sacker on a split sack. Null before 2014 (no ESPN participants) and on a no-play. `Int64` (an id) */
+  assist_tackle_1_player_id?: string | null;
+  /** Name of the first assisting tackler (ESPN `assistedBy`), or the first sacker on a split sack. Where ESPN names no tackler and no penalty wiped the play out, the name is the play text's (`text_tackler_1/2_player_name`: one name the solo tackler, two the assisting pair) and the id is the tackling team's athlete with the text's jersey and surname, where one matches. Before 2014 (no ESPN participants) only the text's; null on a no-play. `String` */
+  assist_tackle_1_player_name?: string | null;
+  /** ESPN athlete id of the second assisting tackler (ESPN `assistedBy`), or the second sacker on a split sack. Null before 2014 (no ESPN participants) and on a no-play. `Int64` (an id) */
+  assist_tackle_2_player_id?: string | null;
+  /** Name of the second assisting tackler (ESPN `assistedBy`), or the second sacker on a split sack. Where ESPN names no tackler and no penalty wiped the play out, the name is the play text's (`text_tackler_1/2_player_name`: one name the solo tackler, two the assisting pair) and the id is the tackling team's athlete with the text's jersey and surname, where one matches. Before 2014 (no ESPN participants) only the text's; null on a no-play. `String` */
+  assist_tackle_2_player_name?: string | null;
+  /** ESPN athlete id of the player credited with the tackle for loss: the sacker (the first of two on a split sack), or on a rush or reception that lost yards the tackler, else the first assistant. Null before 2014 (no ESPN participants) and on a no-play. `Int64` (an id) */
+  tackle_for_loss_1_player_id?: string | null;
+  /** Name of the player credited with the tackle for loss: the sacker (the first of two on a split sack), or on a rush or reception that lost yards the tackler, else the first assistant. Where ESPN names no tackler and no penalty wiped the play out, the name is the play text's (`text_tackler_1/2_player_name`: one name the solo tackler, two the assisting pair) and the id is the tackling team's athlete with the text's jersey and surname, where one matches. Before 2014 (no ESPN participants) only the text's; null on a no-play. `String` */
+  tackle_for_loss_1_player_name?: string | null;
+  /** ESPN athlete id of the second player sharing a tackle for loss: the second sacker on a split sack; on a rush or reception that lost yards, the first assistant when ESPN names a `tackler`, else the second assistant. Null before 2014 (no ESPN participants) and on a no-play. `Int64` (an id) */
+  tackle_for_loss_2_player_id?: string | null;
+  /** Name of the second player sharing a tackle for loss: the second sacker on a split sack; on a rush or reception that lost yards, the first assistant when ESPN names a `tackler`, else the second assistant. Where ESPN names no tackler and no penalty wiped the play out, the name is the play text's (`text_tackler_1/2_player_name`: one name the solo tackler, two the assisting pair) and the id is the tackling team's athlete with the text's jersey and surname, where one matches. Before 2014 (no ESPN participants) only the text's; null on a no-play. `String` */
+  tackle_for_loss_2_player_name?: string | null;
+  /** ESPN athlete id of the penalized player (ESPN `penalized`; never more than one a play). Kept on a no-play; null before 2014 and when the flag has no participant. `Int64` (an id) */
+  penalty_player_id?: string | null;
+  /** Name of the penalized player: ESPN's `penalized` participant, else the penalty text's (`text_penalty_player_name`: `PENALTY UCF Holding (#73 H.Tabansi)` gives `H.Tabansi`), whose id then stays null. `String` */
+  penalty_player_name?: string | null;
+  /** ESPN athlete id of the player who scored the touchdown (ESPN `scorer`). Null before 2014. `Int64` (an id) */
+  td_player_id?: string | null;
+  /** Name of the player who scored the touchdown (ESPN `scorer`). Null before 2014. `String` */
+  td_player_name?: string | null;
+  /** ESPN athlete id of the passer on the two-point try (ESPN `patPasser`, on the touchdown row). Null before 2014. `Int64` (an id) */
+  two_point_passer_player_id?: string | null;
+  /** Name of the passer on the two-point try (ESPN `patPasser`, on the touchdown row). Null before 2014. `String` */
+  two_point_passer_player_name?: string | null;
+  /** ESPN athlete id of the ball carrier on a two-point run (ESPN `patScorer`, on the touchdown row). Null before 2014. `Int64` (an id) */
+  two_point_rusher_player_id?: string | null;
+  /** Name of the ball carrier on a two-point run (ESPN `patScorer`, on the touchdown row). Null before 2014. `String` */
+  two_point_rusher_player_name?: string | null;
+  /** ESPN athlete id of the receiver ESPN names on a two-point pass (`patScorer`, on the touchdown row). Null before 2014. `Int64` (an id) */
+  two_point_receiver_player_id?: string | null;
+  /** Name of the receiver ESPN names on a two-point pass (`patScorer`, on the touchdown row). Null before 2014. `String` */
+  two_point_receiver_player_name?: string | null;
   /** Team id of the kicking team on kickoff, punt, and field-goal plays. `Int64` */
   kicking_team?: number | bigint | null;
   /** Team id of the returning side; set on interception, fumble, kickoff, punt, and blocked-kick returns. `Int64` */
@@ -699,7 +907,7 @@ export interface LoadCfbPbpRow {
   under_2?: boolean | null;
   /** `Boolean` */
   goal_to_go?: boolean | null;
-  /** True when the rush was stopped at or behind the line of scrimmage. `Boolean` */
+  /** True on a rush (any play type the processor counts as a rush, not a kneel) that gained two or fewer yards; a rushing touchdown of one or two yards counts. `Boolean` */
   stopped_run?: boolean | null;
   /** True when a rush reached 4 yards -- the carries on which the blocking did its job. Matches cfbfastR's espn_cfb_15 definition. Assets published before the 2026-08 fix carry the inverted (4 yards or fewer) flag. `Boolean` */
   opportunity_run?: boolean | null;
@@ -969,11 +1177,11 @@ export interface LoadCfbPbpRow {
   fg_kicker_player_id?: string | null;
   /** `Int64` (an id) */
   punter_player_id?: string | null;
-  /** ESPN athlete id of the player kicking off. `Int64` (an id) */
+  /** ESPN athlete id of the player kicking off. An onside kicker ("#91 P.Woodring onside kickoff"), whom the participants feed omits, is matched by name first, then as the kicking team's athlete with that jersey and surname. `Int64` (an id) */
   kickoff_player_id?: string | null;
-  /** ESPN athlete id of the kickoff returner. `Int64` (an id) */
+  /** ESPN athlete id of the kickoff returner. A fair catcher, whom the participants feed omits, is matched by name first, then as the receiving team's athlete with the text's jersey and surname. `Int64` (an id) */
   kickoff_return_player_id?: string | null;
-  /** ESPN athlete id of the punt returner. `Int64` (an id) */
+  /** ESPN athlete id of the punt returner. A fair catcher, whom the participants feed omits, is matched by name first, then as the receiving team's athlete with the text's jersey and surname. `Int64` (an id) */
   punt_return_player_id?: string | null;
   /** ESPN athlete id of the player who blocked the field goal. `Int64` (an id) */
   fg_block_player_id?: string | null;
@@ -1021,6 +1229,12 @@ export interface LoadCfbPbpRow {
   two_pt_wp_diff?: number | null;
   /** Identifier of the ESPN media item (video clip) attached to the play in ESPN's play feed, passed through as published; null when no clip is attached. `String` (an id) */
   mediaId?: string | null;
+  /** The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". ESPN restarts week at 1 for the postseason, so filter season_type in ("regular", "spring_regular") before a week <= N cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
+  season_type?: string | null;
+  /** load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. Equals seasonType; a game the schedule lacks takes seasonType's value. `Int64` (an id) */
+  season_type_id?: string | null;
+  /** True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. Null only for a game neither the schedule nor seasonType types. Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
+  is_postseason?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -1357,7 +1571,7 @@ export interface LoadCfbScheduleRow {
   season?: number | bigint | null;
   /** Week number within the season as ESPN numbers it, restarting at 1 for the postseason. Pair it with season_type before using it as a sort or join key -- week 1 is ambiguous on its own. `Int64` */
   week?: number | bigint | null;
-  /** ESPN's season-type label, snake_cased: "regular", "postseason", "offseason" (all-star games), and 2020's COVID-only "spring_regular" / "spring_postseason". Always agrees with season_type_id; use whichever reads better in your code. `String` */
+  /** ESPN's season-type label, snake_cased: "regular", "postseason", "offseason" (all-star games), and 2020's COVID-only "spring_regular" / "spring_postseason". Always agrees with season_type_id; use whichever reads better in your code. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), and some Division II and III rounds too, so season_type == "postseason" misses them. notes names the round; load_cfb_pbp, load_cfb_model_pbp, load_cfb_drives, load_cfb_team_box and load_cfb_player_box carry an is_postseason flag built from it. `String` */
   season_type?: string | null;
   /** ESPN's season-type integer, the canonical form ESPN publishes at /seasons/{year}/types: 1 preseason, 2 regular, 3 postseason, 4 offseason, 5 spring regular and 6 spring postseason (2020 only). A strict 1:1 partner to season_type, and the value to filter on when joining ESPN endpoints that take a numeric season type. `Int64` (an id) */
   season_type_id?: string | null;
@@ -1415,7 +1629,7 @@ export interface LoadCfbScheduleRow {
   fbs_participant?: boolean | null;
   /** Link to ESPN's highlight package for the game, where one was published. Null for most games and for the whole early history. `String` */
   highlights?: string | null;
-  /** Free-text note ESPN attaches to the game -- typically the bowl or event name, occasionally a weather or relocation note. Unstructured; do not parse it for bowl identity, use playoff_bowl_name. `String` */
+  /** Free-text note ESPN attaches to the game -- typically the bowl or event name, occasionally a weather or relocation note. Unstructured; do not parse it for bowl identity; for a playoff game use playoff_bowl_name (no field names an ordinary bowl). It is also the only schedule field that names an FCS, Division II or Division III playoff round (e.g. "FCS Championship - Quarterfinals"), rounds season_type can label "regular". `String` */
   notes?: string | null;
   /** Playoff competition the game belongs to (e.g. "cfp"). Null for every non-playoff game, which makes is_not_null() the playoff filter. `String` */
   playoff_competition?: string | null;
@@ -1729,7 +1943,7 @@ export interface LoadCfbScheduleCrosswalkRow {
   fox_game_id?: string | null;
   /** Yahoo Sports game id for the same game. `String` (an id) */
   yahoo_game_id?: string | null;
-  /** Yahoo's cross-season global game key in ncaaf.g.<number> form, distinct from the date-encoded yahoo_game_id. `String` (an id) */
+  /** Yahoo's cross-season global game key in ncaaf.g.<number> form, distinct from the date-encoded yahoo_game_id. It came from Yahoo's editorial feed, retired 2026-11-20, so builds after that date leave it null. `String` (an id) */
   yahoo_global_game_id?: string | null;
   /** Home team name. `String` */
   home_team?: string | null;
@@ -1739,7 +1953,7 @@ export interface LoadCfbScheduleCrosswalkRow {
   espn_date?: string | null;
   /** Kickoff date as YYYY-MM-DD taken from the Fox Sports schedule, null on games that matched no Fox row. `String` */
   fox_date?: string | null;
-  /** Kickoff date as YYYY-MM-DD, parsed from Yahoo's RFC-2822 start_time string. `String` */
+  /** Kickoff date as YYYY-MM-DD in UTC, taken from Yahoo's kickoff time. `String` */
   yahoo_date?: string | null;
   /** Plus-joined provenance tag naming which of espn, fox, and yahoo actually supplied a row for this game. `String` */
   matched_sources?: string | null;
@@ -1791,6 +2005,12 @@ export interface LoadCfbTeamBoxRow {
   game_id?: string | null;
   /** Season (4-digit year). `Int64` */
   season?: number | bigint | null;
+  /** The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. The table has no week column; join the schedule's week and filter season_type in ("regular", "spring_regular") before a through-week cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
+  season_type?: string | null;
+  /** load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
+  season_type_id?: string | null;
+  /** True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
+  is_postseason?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -1919,6 +2139,12 @@ export interface LoadCfbPlayerBoxRow {
   passingTouchdowns?: string | null;
   /** Adjusted Total QBR for the quarterback. `String` */
   adjQBR?: string | null;
+  /** The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. The table has no week column; join the schedule's week and filter season_type in ("regular", "spring_regular") before a through-week cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
+  season_type?: string | null;
+  /** load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
+  season_type_id?: string | null;
+  /** True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
+  is_postseason?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -1965,6 +2191,12 @@ export interface LoadCfbDrivesRow {
   game_id?: string | null;
   /** Season (4-digit year). `Int64` */
   season?: number | bigint | null;
+  /** The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. The table has no week column; join the schedule's week and filter season_type in ("regular", "spring_regular") before a through-week cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
+  season_type?: string | null;
+  /** load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
+  season_type_id?: string | null;
+  /** True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
+  is_postseason?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -2521,9 +2753,9 @@ export interface LoadCfbAdvTeamRow {
   kickoff_plays?: number | bigint | null;
   /** Total EPA on kickoff plays. `Float64` */
   EPA_kickoff?: number | null;
-  /** Number of rushing attempts. `Int64` */
+  /** Number of designed rushing attempts (sacks and kneel-downs excluded); the per-rush rates (`yards_per_rush`, `EPA_rushing_per_play`, `rushing_first_downs_created_rate`) divide by it. `Int64` */
   rushes?: number | bigint | null;
-  /** Total yards the team gained on rush plays. `Float64` */
+  /** Yards the team gained on designed rushes (sacks and kneel-downs excluded). `Float64` */
   rush_yards?: number | null;
   /** Yards gained per rushing attempt. `Float64` */
   yards_per_rush?: number | null;
@@ -2737,21 +2969,21 @@ export interface LoadCfbAdvRushingRow {
   pos_team?: string | null;
   /** Display name of the ball carrier on a rush -- the FIRST participant in that role on the play. `String` */
   rusher_player_name?: string | null;
-  /** Rushing attempts credited to this ball carrier in the game. `Int64` */
+  /** Rushing attempts credited to this ball carrier in the game, by the NCAA box convention ESPN's box uses -- a passer's sacks are his rushes and kneel-downs are rushes by `TEAM` (builds before 2026-11 count designed rushes only). `Int64` */
   Car?: number | bigint | null;
-  /** Passing yards from the advanced box score. `Float64` */
+  /** Rushing yards on the carrier's `Car` attempts, sack yardage included. `Float64` */
   Yds?: number | null;
   /** Rushing touchdowns scored by this ball carrier in the game. `Int64` */
   Rush_TD?: number | bigint | null;
-  /** Yards per carry, the mean rushing yardage across the player's attempts in the game. `Float64` */
+  /** Yards per carry, `Yds` over `Car`. `Float64` */
   YPC?: number | null;
   /** Expected Points Added on the play (cfbfastR EPA model output). `Float64` */
   EPA?: number | null;
-  /** EPA per play on the passer's plays. `Float64` */
+  /** EPA per play on the carrier's designed rushes (sacks and kneel-downs excluded). `Float64` */
   EPA_per_Play?: number | null;
   /** `Float64` */
   WPA?: number | null;
-  /** Success rate on the passer's plays. `Float64` */
+  /** Success rate on the carrier's designed rushes (sacks and kneel-downs excluded). `Float64` */
   SR?: number | null;
   /** Count of the carrier's rush attempts whose play text mentions a fumble; it is a play-level flag, not a fumble charged to this player. `Int64` */
   Fum?: number | bigint | null;
@@ -3181,6 +3413,8 @@ export interface LoadCfbModelPbpRow {
   game_id?: string | null;
   /** 247Sports referencing id for the recruit. `String` (an id) */
   id?: string | null;
+  /** ESPN play id, the same value as id as an Int64, under the name the game-story and win-probability frames use; sdv-py adds it at load when the release does not ship it. `Int64` (an id) */
+  play_id?: string | null;
   /** `String` */
   sequenceNumber?: string | null;
   /** Sequential play number within the game (excludes timeouts/end markers). `Int64` */
@@ -3263,6 +3497,12 @@ export interface LoadCfbModelPbpRow {
   wp_model_version?: string | null;
   /** Date on which the play was scored by the models. `String` */
   scored_date?: string | null;
+  /** The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. ESPN restarts week at 1 for the postseason, so filter season_type in ("regular", "spring_regular") before a week <= N cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
+  season_type?: string | null;
+  /** load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
+  season_type_id?: string | null;
+  /** True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
+  is_postseason?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -3471,7 +3711,7 @@ export interface LoadCfbPassingRow {
 
 /** One row of `sdv.cfb.loadCfbPercentiles` (`espn_cfb_percentiles`; sdv-py loader schema `load_cfb_percentiles`). */
 export interface LoadCfbPercentilesRow {
-  /** Percentile bucket the row reports, from 0 to 100. `Float64` */
+  /** Percentile level of the row, 0.01 to 0.99 (the 1st to 99th percentile). `Float64` */
   pctile?: number | null;
   /** Value of game excitement index at the percentile this row reports. `Float64` */
   GEI?: number | null;
@@ -3525,6 +3765,10 @@ export interface LoadCfbPercentilesRow {
   opportunity_run?: number | null;
   /** Value of average yards to go on third down at the percentile this row reports. `Float64` */
   third_down_distance?: number | null;
+  /** Value of the run-stop rate at the percentile this row reports. A team-game's rate is its share of rushes that sdv-py flags stopped_run (2 yards or fewer; a rushing touchdown, fumbled run or safety is not a stop), the box score's rushing_stopped_rate. `Float64` */
+  run_stopped?: number | null;
+  /** Value of the power success rate at the percentile this row reports. A team-game's rate is its successful power-situation rushes over its power-situation rushes (the box score's rushing_power_success_rate); team-games with fewer than 2 power attempts are left out. `Float64` */
+  power_success?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -5497,9 +5741,9 @@ export interface LoadCfbAdvTeamGamelogRow {
   kickoff_plays?: number | bigint | null;
   /** Total EPA on kickoff plays. `Float64` */
   EPA_kickoff?: number | null;
-  /** Number of rushing attempts. `Int64` */
+  /** Number of designed rushing attempts (sacks and kneel-downs excluded); the per-rush rates (`yards_per_rush`, `EPA_rushing_per_play`, `rushing_first_downs_created_rate`) divide by it. `Int64` */
   rushes?: number | bigint | null;
-  /** Total yards the team gained on rush plays. `Float64` */
+  /** Yards the team gained on designed rushes (sacks and kneel-downs excluded). `Float64` */
   rush_yards?: number | null;
   /** Yards gained per rushing attempt. `Float64` */
   yards_per_rush?: number | null;
@@ -7243,6 +7487,404 @@ export interface LoadCfbTeamSummariesWeeklyRow {
   paper_index_span?: string | null;
   /** Regular-season week this cumulative snapshot covers -- the row reflects the team's state through the end of that week. One asset holds every week, so filter on this column. `Int32` */
   through_week?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbTeamAdjustmentLedger` (`cfb_team_adjustment_ledger`; sdv-py loader schema `load_cfb_team_adjustment_ledger`). */
+export interface LoadCfbTeamAdjustmentLedgerRow {
+  /** Season of the game (the year the season starts). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN game id of the team-game (the play-by-play game_id). `Int64` (an id) */
+  game_id?: string | null;
+  /** ESPN week; the postseason restarts at 1. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season type of the game: 2 regular season, 3 postseason. `Int64` */
+  season_type?: number | bigint | null;
+  /** ESPN team id of the rated team (the pos_team_id the fit uses). `Int64` (an id) */
+  team_id?: string | null;
+  /** The team's name as the play-by-play carries it. `String` */
+  pos_team?: string | null;
+  /** ESPN team id of the opponent. `Int64` (an id) */
+  opponent_id?: string | null;
+  /** home, away or neutral, for the team. `String` */
+  site?: string | null;
+  /** The team's offensive plays in the adjusted-EPA fit that game (FBS-vs-FBS passes and rushes that are not garbage time by the score-margin rule). `Int64` */
+  off_plays?: number | bigint | null;
+  /** The team's defensive plays in the fit that game; 0 when it had none, and its defense mean then skips the game. `Int64` */
+  def_plays?: number | bigint | null;
+  /** The team's EPA per offensive play that game, on the fit's plays. `Float64` */
+  raw_off_epa?: number | null;
+  /** EPA per play the team's defense allowed that game, on the fit's plays; null when def_plays is 0. `Float64` */
+  raw_def_epa?: number | null;
+  /** raw_off_epa minus raw_def_epa; null when def_plays is 0. `Float64` */
+  raw_net_epa?: number | null;
+  /** The opponent's fitted offense, EPA per play. `Float64` */
+  off_strength_faced?: number | null;
+  /** The opponent's fitted defense, EPA per play allowed. `Float64` */
+  def_strength_faced?: number | null;
+  /** off_strength_faced minus def_strength_faced: what the schedule term adds to the game's raw net EPA. `Float64` */
+  schedule_adj?: number | null;
+  /** raw_off_epa minus def_strength_faced. `Float64` */
+  adj_off_epa?: number | null;
+  /** raw_def_epa minus off_strength_faced; null when def_plays is 0. `Float64` */
+  adj_def_epa?: number | null;
+  /** adj_off_epa minus adj_def_epa, which equals raw_net_epa plus schedule_adj; null when def_plays is 0. `Float64` */
+  adj_net_epa?: number | null;
+  /** The game's weight in the season offense mean: 1 over the team's games with offensive plays in the fit. `Float64` */
+  off_weight?: number | null;
+  /** The game's weight in the season defense mean: 1 over the team's games with defensive plays in the fit. Null when def_plays is 0. `Float64` */
+  def_weight?: number | null;
+  /** The game's raw part of the season value: off_weight times raw_off_epa minus def_weight times raw_def_epa. `Float64` */
+  raw_contribution?: number | null;
+  /** The game's schedule part of the season value: def_weight times off_strength_faced minus off_weight times def_strength_faced. `Float64` */
+  schedule_contribution?: number | null;
+  /** raw_contribution plus schedule_contribution; a team's rows sum to its net_adj_epa. `Float64` */
+  contribution?: number | null;
+  /** The team's season opponent-adjusted net EPA per play, as cfb_team_summaries publishes it, repeated on each row. `Float64` */
+  net_adj_epa?: number | null;
+  /** The season value refit as if this game had never been played; null when the team would keep fewer than two valid games. `Float64` */
+  loo_net_adj_epa?: number | null;
+  /** net_adj_epa minus loo_net_adj_epa: how far this game moved the season value. Null when loo_net_adj_epa is null. `Float64` */
+  game_influence?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdjustedBreakdowns` (`cfb_adjusted_breakdowns`; sdv-py loader schema `load_cfb_adjusted_breakdowns`). */
+export interface LoadCfbAdjustedBreakdownsRow {
+  /** Season the breakdowns cover (the year the season starts); every value uses the whole season. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN team id of the rated team (Int64). `Int64` (an id) */
+  team_id?: string | null;
+  /** The team's name as the play-by-play carries it. `String` */
+  pos_team?: string | null;
+  /** Raw EPA per play gained by the team's offense on all its kept plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_all_off_raw?: number | null;
+  /** Opponent-adjusted EPA per play gained by the team's offense on all its kept plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  epa_all_off_adj?: number | null;
+  /** Display value of EPA per play gained by the team's offense on all its kept plays: m + n / (n + 222.5) * (v - m), with v the adjusted value, m the league mean of the slice and n = epa_all_off_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_all_off_shrunk?: number | null;
+  /** Plays behind the epa_all_off values: the kept plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_all_off_n?: number | bigint | null;
+  /** Rank of epa_all_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_all_off_rank?: number | null;
+  /** Raw EPA per play allowed by the team's defense on all its kept plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_all_def_raw?: number | null;
+  /** Opponent-adjusted EPA per play allowed by the team's defense on all its kept plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  epa_all_def_adj?: number | null;
+  /** Display value of EPA per play allowed by the team's defense on all its kept plays: m + n / (n + 244.2) * (v - m), with v the adjusted value, m the league mean of the slice and n = epa_all_def_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_all_def_shrunk?: number | null;
+  /** Plays behind the epa_all_def values: the kept plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_all_def_n?: number | bigint | null;
+  /** Rank of epa_all_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_all_def_rank?: number | null;
+  /** Raw success rate (share of plays the EPA success flag marks successful) gained by the team's offense on all its kept plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  success_all_off_raw?: number | null;
+  /** Opponent-adjusted success rate (share of plays the EPA success flag marks successful) gained by the team's offense on all its kept plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  success_all_off_adj?: number | null;
+  /** Display value of success rate (share of plays the EPA success flag marks successful) gained by the team's offense on all its kept plays: m + n / (n + 199.4) * (v - m), with v the adjusted value, m the league mean of the slice and n = success_all_off_n; null when the team is not rated in this breakdown. `Float64` */
+  success_all_off_shrunk?: number | null;
+  /** Plays behind the success_all_off values: the kept plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  success_all_off_n?: number | bigint | null;
+  /** Rank of success_all_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  success_all_off_rank?: number | null;
+  /** Raw success rate (share of plays the EPA success flag marks successful) allowed by the team's defense on all its kept plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  success_all_def_raw?: number | null;
+  /** Opponent-adjusted success rate (share of plays the EPA success flag marks successful) allowed by the team's defense on all its kept plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  success_all_def_adj?: number | null;
+  /** Display value of success rate (share of plays the EPA success flag marks successful) allowed by the team's defense on all its kept plays: m + n / (n + 229.4) * (v - m), with v the adjusted value, m the league mean of the slice and n = success_all_def_n; null when the team is not rated in this breakdown. `Float64` */
+  success_all_def_shrunk?: number | null;
+  /** Plays behind the success_all_def values: the kept plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  success_all_def_n?: number | bigint | null;
+  /** Rank of success_all_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  success_all_def_rank?: number | null;
+  /** Raw EPA per play gained by the team's offense on first- and second-down plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_early_down_off_raw?: number | null;
+  /** Opponent-adjusted EPA per play gained by the team's offense on first- and second-down plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  epa_early_down_off_adj?: number | null;
+  /** Display value of EPA per play gained by the team's offense on first- and second-down plays: m + n / (n + 205.8) * (v - m), with v the adjusted value, m the league mean of the slice and n = epa_early_down_off_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_early_down_off_shrunk?: number | null;
+  /** Plays behind the epa_early_down_off values: the first- and second-down plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_early_down_off_n?: number | bigint | null;
+  /** Rank of epa_early_down_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_early_down_off_rank?: number | null;
+  /** Raw EPA per play allowed by the team's defense on first- and second-down plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_early_down_def_raw?: number | null;
+  /** Opponent-adjusted EPA per play allowed by the team's defense on first- and second-down plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  epa_early_down_def_adj?: number | null;
+  /** Display value of EPA per play allowed by the team's defense on first- and second-down plays: m + n / (n + 233.3) * (v - m), with v the adjusted value, m the league mean of the slice and n = epa_early_down_def_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_early_down_def_shrunk?: number | null;
+  /** Plays behind the epa_early_down_def values: the first- and second-down plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_early_down_def_n?: number | bigint | null;
+  /** Rank of epa_early_down_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_early_down_def_rank?: number | null;
+  /** Raw EPA per play gained by the team's offense on standard-down plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_standard_down_off_raw?: number | null;
+  /** Opponent-adjusted EPA per play gained by the team's offense on standard-down plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  epa_standard_down_off_adj?: number | null;
+  /** Display value of EPA per play gained by the team's offense on standard-down plays: m + n / (n + 252.8) * (v - m), with v the adjusted value, m the league mean of the slice and n = epa_standard_down_off_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_standard_down_off_shrunk?: number | null;
+  /** Plays behind the epa_standard_down_off values: the standard-down plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_standard_down_off_n?: number | bigint | null;
+  /** Rank of epa_standard_down_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_standard_down_off_rank?: number | null;
+  /** Raw EPA per play allowed by the team's defense on standard-down plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_standard_down_def_raw?: number | null;
+  /** Opponent-adjusted EPA per play allowed by the team's defense on standard-down plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  epa_standard_down_def_adj?: number | null;
+  /** Display value of EPA per play allowed by the team's defense on standard-down plays: m + n / (n + 233.7) * (v - m), with v the adjusted value, m the league mean of the slice and n = epa_standard_down_def_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_standard_down_def_shrunk?: number | null;
+  /** Plays behind the epa_standard_down_def values: the standard-down plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_standard_down_def_n?: number | bigint | null;
+  /** Rank of epa_standard_down_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_standard_down_def_rank?: number | null;
+  /** Raw EPA per play gained by the team's offense on first-half plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_first_half_off_raw?: number | null;
+  /** Always null: epa_first_half for the team's offense is published raw (adjusting did not make it more reliable). `Float64` */
+  epa_first_half_off_adj?: number | null;
+  /** Display value of EPA per play gained by the team's offense on first-half plays: m + n / (n + 216.5) * (v - m), with v the raw value, m the league mean of the slice and n = epa_first_half_off_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_first_half_off_shrunk?: number | null;
+  /** Plays behind the epa_first_half_off values: the first-half plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_first_half_off_n?: number | bigint | null;
+  /** Rank of epa_first_half_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_first_half_off_rank?: number | null;
+  /** Raw EPA per play allowed by the team's defense on first-half plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_first_half_def_raw?: number | null;
+  /** Always null: epa_first_half for the team's defense is published raw (adjusting did not make it more reliable). `Float64` */
+  epa_first_half_def_adj?: number | null;
+  /** Display value of EPA per play allowed by the team's defense on first-half plays: m + n / (n + 280.3) * (v - m), with v the raw value, m the league mean of the slice and n = epa_first_half_def_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_first_half_def_shrunk?: number | null;
+  /** Plays behind the epa_first_half_def values: the first-half plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_first_half_def_n?: number | bigint | null;
+  /** Rank of epa_first_half_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_first_half_def_rank?: number | null;
+  /** Raw EPA per play gained by the team's offense on pass plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_pass_off_raw?: number | null;
+  /** Always null: epa_pass for the team's offense is published raw (adjusting did not make it more reliable). `Float64` */
+  epa_pass_off_adj?: number | null;
+  /** Display value of EPA per play gained by the team's offense on pass plays: m + n / (n + 183.4) * (v - m), with v the raw value, m the league mean of the slice and n = epa_pass_off_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_pass_off_shrunk?: number | null;
+  /** Plays behind the epa_pass_off values: the pass plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_pass_off_n?: number | bigint | null;
+  /** Rank of epa_pass_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_pass_off_rank?: number | null;
+  /** Raw success rate gained by the team's offense on pass plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  success_pass_off_raw?: number | null;
+  /** Opponent-adjusted success rate gained by the team's offense on pass plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  success_pass_off_adj?: number | null;
+  /** Display value of success rate gained by the team's offense on pass plays: m + n / (n + 133) * (v - m), with v the adjusted value, m the league mean of the slice and n = success_pass_off_n; null when the team is not rated in this breakdown. `Float64` */
+  success_pass_off_shrunk?: number | null;
+  /** Plays behind the success_pass_off values: the pass plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  success_pass_off_n?: number | bigint | null;
+  /** Rank of success_pass_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  success_pass_off_rank?: number | null;
+  /** Raw EPA per play gained by the team's offense on rush plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_rush_off_raw?: number | null;
+  /** Always null: epa_rush for the team's offense is published raw (adjusting did not make it more reliable). `Float64` */
+  epa_rush_off_adj?: number | null;
+  /** Display value of EPA per play gained by the team's offense on rush plays: m + n / (n + 293.1) * (v - m), with v the raw value, m the league mean of the slice and n = epa_rush_off_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_rush_off_shrunk?: number | null;
+  /** Plays behind the epa_rush_off values: the rush plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_rush_off_n?: number | bigint | null;
+  /** Rank of epa_rush_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_rush_off_rank?: number | null;
+  /** Raw EPA per play allowed by the team's defense on rush plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_rush_def_raw?: number | null;
+  /** Always null: epa_rush for the team's defense is published raw (adjusting did not make it more reliable). `Float64` */
+  epa_rush_def_adj?: number | null;
+  /** Display value of EPA per play allowed by the team's defense on rush plays: m + n / (n + 275.9) * (v - m), with v the raw value, m the league mean of the slice and n = epa_rush_def_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_rush_def_shrunk?: number | null;
+  /** Plays behind the epa_rush_def values: the rush plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_rush_def_n?: number | bigint | null;
+  /** Rank of epa_rush_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_rush_def_rank?: number | null;
+  /** Raw success rate gained by the team's offense on rush plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  success_rush_off_raw?: number | null;
+  /** Opponent-adjusted success rate gained by the team's offense on rush plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  success_rush_off_adj?: number | null;
+  /** Display value of success rate gained by the team's offense on rush plays: m + n / (n + 210) * (v - m), with v the adjusted value, m the league mean of the slice and n = success_rush_off_n; null when the team is not rated in this breakdown. `Float64` */
+  success_rush_off_shrunk?: number | null;
+  /** Plays behind the success_rush_off values: the rush plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  success_rush_off_n?: number | bigint | null;
+  /** Rank of success_rush_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  success_rush_off_rank?: number | null;
+  /** Raw success rate allowed by the team's defense on rush plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  success_rush_def_raw?: number | null;
+  /** Opponent-adjusted success rate allowed by the team's defense on rush plays, on the same scale (league mean plus the team's residual after removing each opponent's fitted level); null when the team is not rated in this breakdown. `Float64` */
+  success_rush_def_adj?: number | null;
+  /** Display value of success rate allowed by the team's defense on rush plays: m + n / (n + 169) * (v - m), with v the adjusted value, m the league mean of the slice and n = success_rush_def_n; null when the team is not rated in this breakdown. `Float64` */
+  success_rush_def_shrunk?: number | null;
+  /** Plays behind the success_rush_def values: the rush plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  success_rush_def_n?: number | bigint | null;
+  /** Rank of success_rush_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  success_rush_def_rank?: number | null;
+  /** Raw EPA per play allowed by the team's defense on pass plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_pass_def_raw?: number | null;
+  /** Always null: epa_pass for the team's defense is published raw (adjusting did not make it more reliable). `Float64` */
+  epa_pass_def_adj?: number | null;
+  /** Display value of EPA per play allowed by the team's defense on pass plays: m + n / (n + 387.6) * (v - m), with v the raw value, m the league mean of the slice and n = epa_pass_def_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_pass_def_shrunk?: number | null;
+  /** Plays behind the epa_pass_def values: the pass plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_pass_def_n?: number | bigint | null;
+  /** Rank of epa_pass_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_pass_def_rank?: number | null;
+  /** Raw success rate allowed by the team's defense on pass plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  success_pass_def_raw?: number | null;
+  /** Always null: success_pass for the team's defense is published raw (adjusting did not make it more reliable). `Float64` */
+  success_pass_def_adj?: number | null;
+  /** Display value of success rate allowed by the team's defense on pass plays: m + n / (n + 335.2) * (v - m), with v the raw value, m the league mean of the slice and n = success_pass_def_n; null when the team is not rated in this breakdown. `Float64` */
+  success_pass_def_shrunk?: number | null;
+  /** Plays behind the success_pass_def values: the pass plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  success_pass_def_n?: number | bigint | null;
+  /** Rank of success_pass_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  success_pass_def_rank?: number | null;
+  /** Raw EPA per play gained by the team's offense on passing-down plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_passing_down_off_raw?: number | null;
+  /** Always null: epa_passing_down for the team's offense is published raw (adjusting did not make it more reliable). `Float64` */
+  epa_passing_down_off_adj?: number | null;
+  /** Display value of EPA per play gained by the team's offense on passing-down plays: m + n / (n + 245.3) * (v - m), with v the raw value, m the league mean of the slice and n = epa_passing_down_off_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_passing_down_off_shrunk?: number | null;
+  /** Plays behind the epa_passing_down_off values: the passing-down plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_passing_down_off_n?: number | bigint | null;
+  /** Rank of epa_passing_down_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_passing_down_off_rank?: number | null;
+  /** Raw EPA per play gained by the team's offense on first-quarter plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_q1_off_raw?: number | null;
+  /** Always null: epa_q1 for the team's offense is published raw (adjusting did not make it more reliable). `Float64` */
+  epa_q1_off_adj?: number | null;
+  /** Display value of EPA per play gained by the team's offense on first-quarter plays: m + n / (n + 165.2) * (v - m), with v the raw value, m the league mean of the slice and n = epa_q1_off_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_q1_off_shrunk?: number | null;
+  /** Plays behind the epa_q1_off values: the first-quarter plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_q1_off_n?: number | bigint | null;
+  /** Rank of epa_q1_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_q1_off_rank?: number | null;
+  /** Raw explosive-play rate (share of plays the EPA explosive flag marks) gained by the team's offense on all its kept plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  explosive_rate_off_raw?: number | null;
+  /** Always null: explosive_rate for the team's offense is published raw (adjusting did not make it more reliable). `Float64` */
+  explosive_rate_off_adj?: number | null;
+  /** Display value of explosive-play rate (share of plays the EPA explosive flag marks) gained by the team's offense on all its kept plays: m + n / (n + 799.6) * (v - m), with v the raw value, m the league mean of the slice and n = explosive_rate_off_n; null when the team is not rated in this breakdown. `Float64` */
+  explosive_rate_off_shrunk?: number | null;
+  /** Plays behind the explosive_rate_off values: the kept plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  explosive_rate_off_n?: number | bigint | null;
+  /** Rank of explosive_rate_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  explosive_rate_off_rank?: number | null;
+  /** Raw success rate gained by the team's offense on third- and fourth-down plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  success_late_down_off_raw?: number | null;
+  /** Always null: success_late_down for the team's offense is published raw (adjusting did not make it more reliable). `Float64` */
+  success_late_down_off_adj?: number | null;
+  /** Display value of success rate gained by the team's offense on third- and fourth-down plays: m + n / (n + 164.1) * (v - m), with v the raw value, m the league mean of the slice and n = success_late_down_off_n; null when the team is not rated in this breakdown. `Float64` */
+  success_late_down_off_shrunk?: number | null;
+  /** Plays behind the success_late_down_off values: the third- and fourth-down plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  success_late_down_off_n?: number | bigint | null;
+  /** Rank of success_late_down_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  success_late_down_off_rank?: number | null;
+  /** Raw success rate allowed by the team's defense on third- and fourth-down plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  success_late_down_def_raw?: number | null;
+  /** Always null: success_late_down for the team's defense is published raw (adjusting did not make it more reliable). `Float64` */
+  success_late_down_def_adj?: number | null;
+  /** Display value of success rate allowed by the team's defense on third- and fourth-down plays: m + n / (n + 184.9) * (v - m), with v the raw value, m the league mean of the slice and n = success_late_down_def_n; null when the team is not rated in this breakdown. `Float64` */
+  success_late_down_def_shrunk?: number | null;
+  /** Plays behind the success_late_down_def values: the third- and fourth-down plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  success_late_down_def_n?: number | bigint | null;
+  /** Rank of success_late_down_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  success_late_down_def_rank?: number | null;
+  /** Raw EPA per play gained by the team's offense on second-quarter plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_q2_off_raw?: number | null;
+  /** Always null: epa_q2 for the team's offense is published raw (adjusting did not make it more reliable). `Float64` */
+  epa_q2_off_adj?: number | null;
+  /** Display value of EPA per play gained by the team's offense on second-quarter plays: m + n / (n + 237.9) * (v - m), with v the raw value, m the league mean of the slice and n = epa_q2_off_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_q2_off_shrunk?: number | null;
+  /** Plays behind the epa_q2_off values: the second-quarter plays of the team's offense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_q2_off_n?: number | bigint | null;
+  /** Rank of epa_q2_off_shrunk among the season's rated teams, 1 = best (highest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_q2_off_rank?: number | null;
+  /** Raw EPA per play allowed by the team's defense on second-quarter plays: the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  epa_q2_def_raw?: number | null;
+  /** Always null: epa_q2 for the team's defense is published raw (adjusting did not make it more reliable). `Float64` */
+  epa_q2_def_adj?: number | null;
+  /** Display value of EPA per play allowed by the team's defense on second-quarter plays: m + n / (n + 287.8) * (v - m), with v the raw value, m the league mean of the slice and n = epa_q2_def_n; null when the team is not rated in this breakdown. `Float64` */
+  epa_q2_def_shrunk?: number | null;
+  /** Plays behind the epa_q2_def values: the second-quarter plays of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  epa_q2_def_n?: number | bigint | null;
+  /** Rank of epa_q2_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  epa_q2_def_rank?: number | null;
+  /** Raw EPA per play allowed by the team's defense on its opponents' successful plays (isolated points per play): the plain mean over those plays, every game; null when the team is not rated in this breakdown. `Float64` */
+  iso_ppp_def_raw?: number | null;
+  /** Always null: iso_ppp for the team's defense is published raw (adjusting did not make it more reliable). `Float64` */
+  iso_ppp_def_adj?: number | null;
+  /** Display value of EPA per play allowed by the team's defense on its opponents' successful plays (isolated points per play): m + n / (n + 299.2) * (v - m), with v the raw value, m the league mean of the slice and n = iso_ppp_def_n; null when the team is not rated in this breakdown. `Float64` */
+  iso_ppp_def_shrunk?: number | null;
+  /** Plays behind the iso_ppp_def values: the opponents' successful plays (isolated points per play) of the team's defense in the fit; null when the team is not rated in this breakdown. `Int64` */
+  iso_ppp_def_n?: number | bigint | null;
+  /** Rank of iso_ppp_def_shrunk among the season's rated teams, 1 = best (lowest); average ties; null when the team is not rated in this breakdown. `Float64` */
+  iso_ppp_def_rank?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbSpecialTeamsPhase` (`cfb_special_teams_phase`; sdv-py loader schema `load_cfb_special_teams_phase`). */
+export interface LoadCfbSpecialTeamsPhaseRow {
+  /** Season the values cover (the year the season starts): its FBS-vs-FBS games in the released play-by-play when the release was built. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN team id of the rated team (Int64). `Int64` (an id) */
+  team_id?: string | null;
+  /** The team's name as the play-by-play carries it. `String` */
+  pos_team?: string | null;
+  /** The team's FBS-vs-FBS games in the season's play-by-play (FCS opponents and one corrupt 2024 game are not counted): the per-game denominator. `Int64` */
+  games?: number | bigint | null;
+  /** Opportunities in the phase: punts with EPA outside garbage time (the n in the shrinkage); null when none. `Int64` */
+  punt_n?: number | bigint | null;
+  /** Raw value: the punting team's EPA per punt, mean over its opportunities outside garbage time; null when none. `Float64` */
+  punt_epa_raw?: number | null;
+  /** Display value: punt EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 63.1); null when none. `Float64` */
+  punt_epa_shrunk?: number | null;
+  /** The shrunk punt EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. `Float64` */
+  punt_epa_per_game?: number | null;
+  /** Rank of punt_epa_shrunk among the season's rated teams (highest = 1, ties averaged); a team with no opportunity gets a trailing rank with no meaning, so filter on punt_n not null. `Float64` */
+  punt_rank?: number | null;
+  /** Opportunities in the phase: kickoffs with EPA outside garbage time (the n in the shrinkage); null when none. `Int64` */
+  kickoff_n?: number | bigint | null;
+  /** Raw value: the kicking team's EPA per kickoff (the negative of the receiving team's EPA on the play), mean over its opportunities outside garbage time; null when none. `Float64` */
+  kickoff_epa_raw?: number | null;
+  /** Display value: kickoff EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 160.2); null when none. `Float64` */
+  kickoff_epa_shrunk?: number | null;
+  /** The shrunk kickoff EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. `Float64` */
+  kickoff_epa_per_game?: number | null;
+  /** Rank of kickoff_epa_shrunk among the season's rated teams (highest = 1, ties averaged); a team with no opportunity gets a trailing rank with no meaning, so filter on kickoff_n not null. `Float64` */
+  kickoff_rank?: number | null;
+  /** Opportunities in the phase: opponent punts received with EPA outside garbage time (the n in the shrinkage); null when none. `Int64` */
+  punt_return_n?: number | bigint | null;
+  /** Raw value: the receiving team's EPA per punt received (the negative of the punting team's EPA), mean over its opportunities outside garbage time; null when none. `Float64` */
+  punt_return_epa_raw?: number | null;
+  /** Display value: punt return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 215.6); null when none. `Float64` */
+  punt_return_epa_shrunk?: number | null;
+  /** The shrunk punt return EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. `Float64` */
+  punt_return_epa_per_game?: number | null;
+  /** Rank of punt_return_epa_shrunk among the season's rated teams (highest = 1, ties averaged); a team with no opportunity gets a trailing rank with no meaning, so filter on punt_return_n not null. `Float64` */
+  punt_return_rank?: number | null;
+  /** Opportunities in the phase: opponent kickoffs received with EPA outside garbage time (the n in the shrinkage); null when none. `Int64` */
+  kick_return_n?: number | bigint | null;
+  /** Raw value: the receiving team's EPA per kickoff received, mean over its opportunities outside garbage time; null when none. `Float64` */
+  kick_return_epa_raw?: number | null;
+  /** Display value: kick return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 119.5); null when none. Labelled noisier: kick returns are the one phase whose shrunk value was less reliable split-half than the raw value on 2014-2023 (.259 vs .267), so read it as a weak signal. `Float64` */
+  kick_return_epa_shrunk?: number | null;
+  /** The shrunk kick return EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. Noisier phase: see kick_return_epa_shrunk. `Float64` */
+  kick_return_epa_per_game?: number | null;
+  /** Rank of kick_return_epa_shrunk among the season's rated teams (highest = 1, ties averaged); a team with no opportunity gets a trailing rank with no meaning, so filter on kick_return_n not null. Noisier phase: see kick_return_epa_shrunk. `Float64` */
+  kick_return_rank?: number | null;
+  /** Special-teams EPA per game: the sum of the four phases' per-game values (a phase with no opportunities adds 0), kick returns included. Field goals are not included. `Float64` */
+  st_epa_per_game?: number | null;
+  /** Rank of st_epa_per_game (highest = 1, ties averaged). `Float64` */
+  st_rank?: number | null;
+  /** Field-goal attempts rated: attempts outside garbage time with EPA, a make probability and a kicker id; null when none. `Int64` */
+  fg_att?: number | bigint | null;
+  /** Raw field-goal makes over expected per attempt: mean of fg_made minus fg_make_prob over the team's rated attempts; null when none. `Float64` */
+  fg_moe_raw?: number | null;
+  /** Display value: each kicker's makes over expected per attempt shrunk toward the season's league mean with a beta-binomial prior of 118.6 attempts (n / (n + 118.6)), averaged over the team's kickers by attempts; null when none. `Float64` */
+  fg_moe_shrunk?: number | null;
+  /** Rank of fg_moe_shrunk (highest = 1, ties averaged); a team with no rated attempt gets a trailing rank with no meaning, so filter on fg_att not null. `Float64` */
+  fg_rank?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -12315,6 +12957,18 @@ export interface LoadNcaaMfbPbpRow {
   tackler_1?: string | null;
   /** Name of the secondary (assisting) tackler on the play, when the narrative credits an assist. `String` */
   tackler_2?: string | null;
+  /** Name of the defender the text says hurried the quarterback ("QB hurried by Last,First"). It records a hurried throw, not every pressure. `String` */
+  hurrier_1?: string | null;
+  /** Name of the second hurrier, when the text names two ("QB hurried by A and B"); null otherwise. `String` */
+  hurrier_2?: string | null;
+  /** Name of the defender the text says broke up the pass ("broken up by Last,First"), as the page prints it. `String` */
+  broken_up_by?: string | null;
+  /** Name of the defender the text says forced the fumble ("forced by Last,First"), as the page prints it. `String` */
+  forced_by?: string | null;
+  /** Name of the holder on a kick try or field goal, from the text's "(H: Last,First, LS: ...)" note. `String` */
+  holder?: string | null;
+  /** Name of the long snapper on a kick try or field goal, from the text's "(H: ..., LS: Last,First)" note. `String` */
+  long_snapper?: string | null;
   /** Yards traveled on a kickoff. `Int64` */
   kick_yards?: number | bigint | null;
   /** `Int64` */
@@ -12533,6 +13187,34 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
   kickoff_player_name?: string | null;
   /** Name of the kickoff returner. `String` */
   kickoff_returner_player_name?: string | null;
+  /** The tackler, when the text names exactly one on a non-sack play, as "First Last" (ESPN's CFB encoding of a solo tackle). `String` */
+  solo_tackle_1_player_name?: string | null;
+  /** First of two tacklers the text names on a non-sack play ("First Last"). ESPN's CFB feed encodes a shared tackle as two assisted tackles, so two names fill assist_tackle_1/2 and leave solo_tackle_1 null. `String` */
+  assist_tackle_1_player_name?: string | null;
+  /** Second of two tacklers the text names on a non-sack play ("First Last"); see assist_tackle_1_player_name. `String` */
+  assist_tackle_2_player_name?: string | null;
+  /** The sacker -- the first name in a sack's tackler parentheses -- as "First Last". A sack's names are never also counted in the tackle columns. `String` */
+  sack_player_name?: string | null;
+  /** The second sacker on a split sack (two names in a sack's parentheses), as "First Last". `String` */
+  sack_player_name2?: string | null;
+  /** Defender the text says hurried the quarterback ("QB hurried by ..."), as "First Last". It records a hurried throw, not every pressure. `String` */
+  qb_hurry_player_name?: string | null;
+  /** Second hurrier, when the text names two ("QB hurried by A and B"); null otherwise. `String` */
+  qb_hurry_player_name2?: string | null;
+  /** Defender the text says broke up the pass ("broken up by ..."), as "First Last". An interceptor is in interception_player_name instead. `String` */
+  pass_breakup_player_name?: string | null;
+  /** Defender the text says forced the fumble ("forced by ..."), as "First Last". `String` */
+  fumble_forced_player_name?: string | null;
+  /** Player the text names as penalized ("PENALTY TEAM Holding (Last,First) ..."), as "First Last"; null on a team penalty or a play without one. `String` */
+  penalty_player_name?: string | null;
+  /** Holder on a kick try or field goal, from the text's "(H: ..., LS: ...)" note, as "First Last". The try is its own row here, so the holder sits on the try row. `String` */
+  holder_player_name?: string | null;
+  /** Long snapper on a kick try or field goal, from the text's "(H: ..., LS: ...)" note, as "First Last". `String` */
+  long_snapper_player_name?: string | null;
+  /** The page's own formation label at the start of the play text ('Shotgun', 'No Huddle-Shotgun', 'Wildcat', 'Pistol', ...); null when the text names none. `String` */
+  formation?: string | null;
+  /** Whether the play text says the ball carrier went out of bounds. `Boolean` */
+  out_of_bounds?: boolean | null;
   /** Rushing yards gained on the play. `Int64` */
   yds_rushed?: number | bigint | null;
   /** Receiving yards gained on the play. `Int64` */

@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 35 dataset loaders for `sdv.mlb`: each reads a published
+// 36 dataset loaders for `sdv.mlb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -14,6 +14,7 @@ import type {
   LoadMlbRe24MatrixRow,
   LoadMlbWeTableRow,
   LoadMlbWpaRow,
+  LoadMlbLeverageIndexRow,
   LoadMlbPbpRow,
   LoadMlbPitchesRow,
   LoadMlbRunnersRow,
@@ -55,6 +56,8 @@ const LOAD_MLB_RE24_MATRIX: ReleaseLoaderDef = {"fn":"load_mlb_re24_matrix","url
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state
  *
+ * Note: One row per base-out state with at least one eligible plate appearance (the bottom of the 9th and later are excluded); every published season has all 24. A state with none would have no row, never a 0: joining plays onto it leaves re null, and sdv-py treats an unseen state as missing (run_value returns NaN).
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
@@ -76,6 +79,8 @@ const LOAD_MLB_WE_TABLE: ReleaseLoaderDef = {"fn":"load_mlb_we_table","url":"htt
  * Load `mlb_game_state` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state
+ *
+ * Note: One row per observed state bucket (inning capped at 9, half, base state, outs, score difference clipped to +-6); a bucket no plate appearance reached has no row (2026: 4,970 of 5,616). sdv-py's WE lookup (mlb_win_expectancy, leverage_index) scores a bucket missing from the table it is given with a logistic prior in the score difference, not null.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -99,6 +104,8 @@ const LOAD_MLB_WPA: ReleaseLoaderDef = {"fn":"load_mlb_wpa","url":"https://githu
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state
  *
+ * Note: One row per plate appearance plus one terminal row per game. Each value is the change in home win expectancy read from that season's own load_mlb_we_table; the producer takes each game's result from its own play-by-play, so every play's bucket is in that table and no value falls back to the prior (the published files have no nulls).
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
@@ -113,6 +120,30 @@ const LOAD_MLB_WPA: ReleaseLoaderDef = {"fn":"load_mlb_wpa","url":"https://githu
 export const loadMlbWpa = seasonLoader<LoadMlbWpaRow>(LOAD_MLB_WPA);
 /** snake_case alias of {@link loadMlbWpa} (py/R parity). */
 export const load_mlb_wpa = loadMlbWpa;
+
+const LOAD_MLB_LEVERAGE_INDEX: ReleaseLoaderDef = {"fn":"load_mlb_leverage_index","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_game_state/mlb_leverage_index_{season}.parquet","minSeason":2020};
+
+/**
+ * Load `mlb_game_state` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state
+ *
+ * Note: Published 2020-2026, one row per load_mlb_we_table state bucket; extra half-innings open with the automatic runner on 2nd. Each PA's swing is the WE change it causes, with WE read from one table pooled over the 2015-2026 regular seasons and averaged over the season's own PAs (rebuilt 2026-11-27).
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2020); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2020.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLeverageIndex({ seasons: 2024 });
+ */
+export const loadMlbLeverageIndex = seasonLoader<LoadMlbLeverageIndexRow>(LOAD_MLB_LEVERAGE_INDEX);
+/** snake_case alias of {@link loadMlbLeverageIndex} (py/R parity). */
+export const load_mlb_leverage_index = loadMlbLeverageIndex;
 
 const LOAD_MLB_PBP: ReleaseLoaderDef = {"fn":"load_mlb_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pbp/mlb_pbp_{season}.parquet","minSeason":1988};
 
@@ -400,34 +431,12 @@ export const loadMlbCommandPlus = seasonLoader<LoadMlbCommandPlusRow>(LOAD_MLB_C
 /** snake_case alias of {@link loadMlbCommandPlus} (py/R parity). */
 export const load_mlb_command_plus = loadMlbCommandPlus;
 
-const LOAD_NCAA_BASEBALL_PBP: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_pbp/ncaa_baseball_pbp_{season}.parquet","minSeason":2016};
+const LOAD_NCAA_BASEBALL_PBP: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_pbp/ncaa_baseball_pbp_{season}.parquet","minSeason":2012};
 
 /**
  * Load `ncaa_baseball_pbp` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_pbp
- *
- * @param opts.seasons - a season or a list of seasons (>= 2016); one with no published asset is skipped with a warning.
- * @param opts.columns - read only these columns (default: all).
- * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
- * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
- * @param opts.timeoutMs - download timeout in ms (default 300000).
- * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2016.
- * @throws SdvError if the data is over `maxCells` (checked before decoding).
- * @throws AssetFetchError if a download fails (never reported as an empty season).
- * @example await sdv.mlb.loadNcaaBaseballPbp({ seasons: 2023, columns: ['contest_id', 'inning', 'play_type', 'description'] });
- */
-export const loadNcaaBaseballPbp = seasonLoader<LoadNcaaBaseballPbpRow>(LOAD_NCAA_BASEBALL_PBP);
-/** snake_case alias of {@link loadNcaaBaseballPbp} (py/R parity). */
-export const load_ncaa_baseball_pbp = loadNcaaBaseballPbp;
-
-const LOAD_NCAA_BASEBALL_SCHEDULE: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_schedule","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_schedules/ncaa_baseball_schedule_{season}.parquet","minSeason":2012};
-
-/**
- * Load `ncaa_baseball_schedules` (sportsdataverse-data releases).
- *
- * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_schedules
  *
  * @param opts.seasons - a season or a list of seasons (>= 2012); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -438,26 +447,48 @@ const LOAD_NCAA_BASEBALL_SCHEDULE: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_
  * @throws SeasonNotFoundError if a season is below 2012.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadNcaaBaseballPbp({ seasons: 2023, columns: ['contest_id', 'inning', 'play_type', 'description'] });
+ */
+export const loadNcaaBaseballPbp = seasonLoader<LoadNcaaBaseballPbpRow>(LOAD_NCAA_BASEBALL_PBP);
+/** snake_case alias of {@link loadNcaaBaseballPbp} (py/R parity). */
+export const load_ncaa_baseball_pbp = loadNcaaBaseballPbp;
+
+const LOAD_NCAA_BASEBALL_SCHEDULE: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_schedule","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_schedules/ncaa_baseball_schedule_{season}.parquet","minSeason":2011};
+
+/**
+ * Load `ncaa_baseball_schedules` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_schedules
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2011); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2011.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadNcaaBaseballSchedule({ seasons: 2023 });
  */
 export const loadNcaaBaseballSchedule = seasonLoader<LoadNcaaBaseballScheduleRow>(LOAD_NCAA_BASEBALL_SCHEDULE);
 /** snake_case alias of {@link loadNcaaBaseballSchedule} (py/R parity). */
 export const load_ncaa_baseball_schedule = loadNcaaBaseballSchedule;
 
-const LOAD_NCAA_BASEBALL_TEAMS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_teams","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_teams/ncaa_baseball_teams_{season}.parquet","minSeason":2016};
+const LOAD_NCAA_BASEBALL_TEAMS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_teams","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_teams/ncaa_baseball_teams_{season}.parquet","minSeason":2011};
 
 /**
  * Load `ncaa_baseball_teams` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_teams
  *
- * @param opts.seasons - a season or a list of seasons (>= 2016); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2011); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2016.
+ * @throws SeasonNotFoundError if a season is below 2011.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadNcaaBaseballTeams({ seasons: 2025 });
@@ -466,20 +497,20 @@ export const loadNcaaBaseballTeams = seasonLoader<LoadNcaaBaseballTeamsRow>(LOAD
 /** snake_case alias of {@link loadNcaaBaseballTeams} (py/R parity). */
 export const load_ncaa_baseball_teams = loadNcaaBaseballTeams;
 
-const LOAD_NCAA_BASEBALL_ROSTERS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_rosters","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_rosters/ncaa_baseball_rosters_{season}.parquet","minSeason":2016};
+const LOAD_NCAA_BASEBALL_ROSTERS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_rosters","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_rosters/ncaa_baseball_rosters_{season}.parquet","minSeason":2011};
 
 /**
  * Load `ncaa_baseball_rosters` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_rosters
  *
- * @param opts.seasons - a season or a list of seasons (>= 2016); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2011); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2016.
+ * @throws SeasonNotFoundError if a season is below 2011.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadNcaaBaseballRosters({ seasons: 2025 });
@@ -488,20 +519,20 @@ export const loadNcaaBaseballRosters = seasonLoader<LoadNcaaBaseballRostersRow>(
 /** snake_case alias of {@link loadNcaaBaseballRosters} (py/R parity). */
 export const load_ncaa_baseball_rosters = loadNcaaBaseballRosters;
 
-const LOAD_NCAA_BASEBALL_LINESCORE: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_linescore","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_linescore/ncaa_baseball_linescore_{season}.parquet","minSeason":2016};
+const LOAD_NCAA_BASEBALL_LINESCORE: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_linescore","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_linescore/ncaa_baseball_linescore_{season}.parquet","minSeason":2012};
 
 /**
  * Load `ncaa_baseball_linescore` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_linescore
  *
- * @param opts.seasons - a season or a list of seasons (>= 2016); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2012); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2016.
+ * @throws SeasonNotFoundError if a season is below 2012.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadNcaaBaseballLinescore({ seasons: 2025 });
@@ -510,20 +541,20 @@ export const loadNcaaBaseballLinescore = seasonLoader<LoadNcaaBaseballLinescoreR
 /** snake_case alias of {@link loadNcaaBaseballLinescore} (py/R parity). */
 export const load_ncaa_baseball_linescore = loadNcaaBaseballLinescore;
 
-const LOAD_NCAA_BASEBALL_TEAM_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_team_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_team_stats/ncaa_baseball_team_stats_{season}.parquet","minSeason":2016};
+const LOAD_NCAA_BASEBALL_TEAM_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_team_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_team_stats/ncaa_baseball_team_stats_{season}.parquet","minSeason":2012};
 
 /**
  * Load `ncaa_baseball_team_stats` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_team_stats
  *
- * @param opts.seasons - a season or a list of seasons (>= 2016); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2012); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2016.
+ * @throws SeasonNotFoundError if a season is below 2012.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadNcaaBaseballTeamStats({ seasons: 2025, columns: ['contest_id', 'category', 'stat', 'away_value', 'home_value'] });
@@ -532,20 +563,20 @@ export const loadNcaaBaseballTeamStats = seasonLoader<LoadNcaaBaseballTeamStatsR
 /** snake_case alias of {@link loadNcaaBaseballTeamStats} (py/R parity). */
 export const load_ncaa_baseball_team_stats = loadNcaaBaseballTeamStats;
 
-const LOAD_NCAA_BASEBALL_PLAYER_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_player_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_player_stats/ncaa_baseball_player_stats_{season}.parquet","minSeason":2016};
+const LOAD_NCAA_BASEBALL_PLAYER_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_player_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_player_stats/ncaa_baseball_player_stats_{season}.parquet","minSeason":2012};
 
 /**
  * Load `ncaa_baseball_player_stats` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_player_stats
  *
- * @param opts.seasons - a season or a list of seasons (>= 2016); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2012); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2016.
+ * @throws SeasonNotFoundError if a season is below 2012.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadNcaaBaseballPlayerStats({ seasons: 2025 });
@@ -554,20 +585,20 @@ export const loadNcaaBaseballPlayerStats = seasonLoader<LoadNcaaBaseballPlayerSt
 /** snake_case alias of {@link loadNcaaBaseballPlayerStats} (py/R parity). */
 export const load_ncaa_baseball_player_stats = loadNcaaBaseballPlayerStats;
 
-const LOAD_NCAA_BASEBALL_SITUATIONAL_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_situational_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_situational_stats/ncaa_baseball_situational_stats_{season}.parquet","minSeason":2016};
+const LOAD_NCAA_BASEBALL_SITUATIONAL_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_situational_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_situational_stats/ncaa_baseball_situational_stats_{season}.parquet","minSeason":2012};
 
 /**
  * Load `ncaa_baseball_situational_stats` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_situational_stats
  *
- * @param opts.seasons - a season or a list of seasons (>= 2016); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2012); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2016.
+ * @throws SeasonNotFoundError if a season is below 2012.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadNcaaBaseballSituationalStats({ seasons: 2025 });
@@ -576,20 +607,20 @@ export const loadNcaaBaseballSituationalStats = seasonLoader<LoadNcaaBaseballSit
 /** snake_case alias of {@link loadNcaaBaseballSituationalStats} (py/R parity). */
 export const load_ncaa_baseball_situational_stats = loadNcaaBaseballSituationalStats;
 
-const LOAD_NCAA_BASEBALL_GAMES: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_games","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_games/ncaa_baseball_games_{season}.parquet","minSeason":2016};
+const LOAD_NCAA_BASEBALL_GAMES: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_games","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_games/ncaa_baseball_games_{season}.parquet","minSeason":2012};
 
 /**
  * Load `ncaa_baseball_games` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_games
  *
- * @param opts.seasons - a season or a list of seasons (>= 2016); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2012); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2016.
+ * @throws SeasonNotFoundError if a season is below 2012.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadNcaaBaseballGames({ seasons: 2024 });

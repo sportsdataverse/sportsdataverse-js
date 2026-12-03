@@ -7,7 +7,7 @@
 
 /** One row of `sdv.nhl.loadNhlPbp` (`nhl_pbp_full`; sdv-py loader schema `load_nhl_pbp`). */
 export interface LoadNhlPbpRow {
-  /** Standardized event type code. `String` */
+  /** Normalized NHL event type: GOAL, SHOT, MISSED_SHOT, BLOCKED_SHOT, FACEOFF, HIT, GIVEAWAY, TAKEAWAY, PENALTY, DELAYED_PENALTY, FAILED_SHOT_ATTEMPT, STOP, PERIOD_START, PERIOD_END, SHOOTOUT_COMPLETE, GAME_END, and CHANGE (shift changes, which load_nhl_pbp_lite drops). A shootout attempt that scores is GOAL with period_type SHOOTOUT; exclude period_type == "SHOOTOUT" to count goals. `String` */
   event_type?: string | null;
   /** Event description label. `String` */
   event?: string | null;
@@ -21,7 +21,7 @@ export interface LoadNhlPbpRow {
   description?: string | null;
   /** Period number. `Int64` */
   period?: number | bigint | null;
-  /** Period type (REG/OT/SO). `String` */
+  /** REGULAR, OVERTIME or SHOOTOUT. Shootouts are regular season only and are period 5 (a playoff overtime can also reach period 5, as OVERTIME); every shootout row has a null xg, and strength_state is "1v0" or "0v1" (a few 2010 and 2020 rows read null or a skater count such as "5v5"). `String` */
   period_type?: string | null;
   /** Elapsed time in the period (MM:SS). `String` */
   period_time?: string | null;
@@ -35,9 +35,9 @@ export interface LoadNhlPbpRow {
   game_seconds?: number | bigint | null;
   /** Seconds remaining in regulation. `Int64` */
   game_seconds_remaining?: number | bigint | null;
-  /** Home team final score. `Int64` */
+  /** Home goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. `Int64` */
   home_score?: number | bigint | null;
-  /** Away team final score. `Int64` */
+  /** Away goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. `Int64` */
   away_score?: number | bigint | null;
   /** Name of the primary event player. `String` */
   event_player_1_name?: string | null;
@@ -553,7 +553,7 @@ export interface LoadNhlOfficialsRow {
 
 /** One row of `sdv.nhl.loadNhlPbpFull` (`nhl_pbp_full`; sdv-py loader schema `load_nhl_pbp_full`). */
 export interface LoadNhlPbpFullRow {
-  /** Standardized event type code. `String` */
+  /** Normalized NHL event type: GOAL, SHOT, MISSED_SHOT, BLOCKED_SHOT, FACEOFF, HIT, GIVEAWAY, TAKEAWAY, PENALTY, DELAYED_PENALTY, FAILED_SHOT_ATTEMPT, STOP, PERIOD_START, PERIOD_END, SHOOTOUT_COMPLETE, GAME_END, and CHANGE (shift changes, which load_nhl_pbp_lite drops). A shootout attempt that scores is GOAL with period_type SHOOTOUT; exclude period_type == "SHOOTOUT" to count goals. `String` */
   event_type?: string | null;
   /** Event description label. `String` */
   event?: string | null;
@@ -567,7 +567,7 @@ export interface LoadNhlPbpFullRow {
   description?: string | null;
   /** Period number. `Int64` */
   period?: number | bigint | null;
-  /** Period type (REG/OT/SO). `String` */
+  /** REGULAR, OVERTIME or SHOOTOUT. Shootouts are regular season only and are period 5 (a playoff overtime can also reach period 5, as OVERTIME); every shootout row has a null xg, and strength_state is "1v0" or "0v1" (a few 2010 and 2020 rows read null or a skater count such as "5v5"). `String` */
   period_type?: string | null;
   /** Elapsed time in the period (MM:SS). `String` */
   period_time?: string | null;
@@ -581,9 +581,9 @@ export interface LoadNhlPbpFullRow {
   game_seconds?: number | bigint | null;
   /** Seconds remaining in regulation. `Int64` */
   game_seconds_remaining?: number | bigint | null;
-  /** Home team final score. `Int64` */
+  /** Home goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. `Int64` */
   home_score?: number | bigint | null;
-  /** Away team final score. `Int64` */
+  /** Away goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. `Int64` */
   away_score?: number | bigint | null;
   /** Name of the primary event player. `String` */
   event_player_1_name?: string | null;
@@ -747,7 +747,7 @@ export interface LoadNhlPbpFullRow {
 
 /** One row of `sdv.nhl.loadNhlPbpLite` (`nhl_pbp_lite`; sdv-py loader schema `load_nhl_pbp_lite`). */
 export interface LoadNhlPbpLiteRow {
-  /** Standardized event type code. `String` */
+  /** Normalized NHL event type: GOAL, SHOT, MISSED_SHOT, BLOCKED_SHOT, FACEOFF, HIT, GIVEAWAY, TAKEAWAY, PENALTY, DELAYED_PENALTY, FAILED_SHOT_ATTEMPT, STOP, PERIOD_START, PERIOD_END, SHOOTOUT_COMPLETE, GAME_END (the lite release drops the CHANGE shift rows that load_nhl_pbp_full carries). A shootout attempt that scores is GOAL with period_type SHOOTOUT; exclude period_type == "SHOOTOUT" to count goals. `String` */
   event_type?: string | null;
   /** Event description label. `String` */
   event?: string | null;
@@ -761,7 +761,7 @@ export interface LoadNhlPbpLiteRow {
   description?: string | null;
   /** Period number. `Int32` */
   period?: number | null;
-  /** Period type (REG/OT/SO). `String` */
+  /** REGULAR, OVERTIME or SHOOTOUT. Shootouts are regular season only and are period 5 (a playoff overtime can also reach period 5, as OVERTIME); every shootout row has a null xg, and strength_state is "1v0" or "0v1" (a few 2010 and 2020 rows read null or a skater count such as "5v5"). `String` */
   period_type?: string | null;
   /** Elapsed time in the period (MM:SS). `String` */
   period_time?: string | null;
@@ -775,9 +775,9 @@ export interface LoadNhlPbpLiteRow {
   game_seconds?: number | null;
   /** Seconds remaining in regulation. `Int32` */
   game_seconds_remaining?: number | null;
-  /** Home team final score. `Int32` */
+  /** Home goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. `Int32` */
   home_score?: number | null;
-  /** Away team final score. `Int32` */
+  /** Away goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. `Int32` */
   away_score?: number | null;
   /** Name of the primary event player. `String` */
   event_player_1_name?: string | null;
@@ -1117,6 +1117,42 @@ export interface LoadNhlPlayerBoxscoresRow {
   shots_against?: number | bigint | null;
   /** Saves made. `Int64` */
   saves?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlPregameSnapshots` (`nhl_pregame_snapshots`; sdv-py loader schema `load_nhl_pregame_snapshots`). */
+export interface LoadNhlPregameSnapshotsRow {
+  /** NHL season, the ENDING year (2027 = 2026-27). `Int32` */
+  season?: number | null;
+  /** ET game date (YYYY-MM-DD) of the game the state belongs to. `String` */
+  game_date?: string | null;
+  /** NHL game id, bridged from the ESPN event by ET date and both team abbreviations; null when the bridge fails. `Int64` (an id) */
+  game_id?: string | null;
+  /** ESPN event id of the game. `Int64` (an id) */
+  espn_event_id?: string | null;
+  /** Scheduled puck drop (UTC) as ESPN lists it; subtract a lead (e.g. 3 hours) to get a decision time. `Datetime(time_unit='us', time_zone='UTC')` */
+  start_time_utc?: Date | null;
+  /** NHL team id of the team the state belongs to. `Int64` (an id) */
+  team_id?: string | null;
+  /** NHL team abbreviation (NJD, TBL, SJS, LAK where ESPN writes NJ, TB, SJ, LA). `String` */
+  team_abbr?: string | null;
+  /** 'probable_goalie' (the listed starting goalie) or 'injury' (a player on the ESPN injury list). `String` */
+  kind?: string | null;
+  /** NHL player id, matched by folded name against the season roster, then any season's when the name is unique league-wide; null when ambiguous or unknown. `Int64` (an id) */
+  player_id?: string | null;
+  /** ESPN athlete id; always present, also where player_id is null. `Int64` (an id) */
+  espn_athlete_id?: string | null;
+  /** Player name as ESPN lists it. `String` */
+  player_name?: string | null;
+  /** For a goalie, ESPN's 'Expected' or 'Confirmed'; for an injury, ESPN's status ('Out', 'Day-To-Day', 'Injured Reserve', 'Suspension', ...). `String` */
+  status?: string | null;
+  /** First capture (UTC) that showed this state; the state was not known before it. `Datetime(time_unit='us', time_zone='UTC')` */
+  valid_from?: Date | null;
+  /** First capture (UTC) that no longer showed this state; null while it is still current. The interval is half-open: valid_from <= t < valid_to. `Datetime(time_unit='us', time_zone='UTC')` */
+  valid_to?: Date | null;
+  /** 'espn_scoreboard' (probable goalies) or 'espn_injuries' (the league injury list). `String` */
+  source?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

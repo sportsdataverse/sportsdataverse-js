@@ -1220,6 +1220,7 @@ import type {
   EspnFranchiseParams,
   EspnFranchisesParams,
   EspnInjuriesParams,
+  EspnLeaderboardParams,
   EspnLeadersCoreParams,
   EspnLeadersParams,
   EspnLeagueNotesParams,
@@ -1715,10 +1716,17 @@ import type {
   NhlEdgeTeamZoneTimeTop10Params,
   NhlGoalieLeadersParams,
   NhlLandingParams,
+  NhlLocationParams,
+  NhlPartnerGameOddsParams,
   NhlPlayerGameLogParams,
   NhlPlayerLandingParams,
   NhlPlayerSpotlightParams,
+  NhlPlayoffBracketParams,
+  NhlPlayoffCarouselParams,
   NhlPlayoffSeriesParams,
+  NhlPostalLookupParams,
+  NhlPptReplayGoalParams,
+  NhlPptReplayParams,
   NhlRecordsAllTimeRecordVsFranchiseParams,
   NhlRecordsAllstarCoachCareerParams,
   NhlRecordsAllstarGoalieCareerParams,
@@ -1770,6 +1778,7 @@ import type {
   NhlScheduleCalendarParams,
   NhlScoreParams,
   NhlSkaterLeadersParams,
+  NhlSmartlinksParams,
   NhlStandingsParams,
   NhlStandingsSeasonParams,
   NhlStatsRestComponentSeasonParams,
@@ -1794,8 +1803,11 @@ import type {
   NhlStatsRestTeamByIdParams,
   NhlStatsRestTeamParams,
   NhlStatsRestTeamReportParams,
+  NhlTeamProspectsParams,
+  NhlTvScheduleParams,
   NhlWebPbpParams,
   NhlWebScheduleParams,
+  NhlWhereToWatchParams,
   NwslApiControls,
   NwslCompetitionsParams,
   NwslMatchLineupsParams,
@@ -8584,6 +8596,194 @@ export interface FoxWrappers {
   foxTrendingVideos: Wrapper<Row[], FoxApiTrendingVideosParams>;
 }
 
+/** The generated wrappers of `sdv.golf` (and their deprecated pre-v4 names). */
+export interface GolfWrappers {
+  /** GOLF — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/groups` */
+  espn_golf_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** GOLF — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}` */
+  espn_golf_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** GOLF — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espn_golf_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** GOLF — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_golf_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** GOLF — game leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/leaders` */
+  espn_golf_game_leaders: Wrapper<Row[], EspnEventLeadersParams & LeagueParam>;
+  /** GOLF — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_golf_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** GOLF — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_golf_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** GOLF — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espn_golf_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** GOLF — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espn_golf_game_team_statistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** GOLF — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_golf_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** GOLF — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events` */
+  espn_golf_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** GOLF — leaderboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/leaderboard` */
+  espn_golf_leaderboard: Wrapper<Row[], EspnLeaderboardParams & LeagueParam>;
+  /** GOLF — leaders (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/golf/{league}/statistics/byathlete` */
+  espn_golf_leaders: Wrapper<Row[], EspnLeadersParams & LeagueParam>;
+  /** GOLF — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}` */
+  espn_golf_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** GOLF — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/news` */
+  espn_golf_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** GOLF — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes/{athlete_id}` */
+  espn_golf_player_core: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** GOLF — player overview (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/golf/{league}/athletes/{athlete_id}/overview` */
+  espn_golf_player_overview: Wrapper<Row[], EspnAthleteOverviewParams & LeagueParam>;
+  /** GOLF — player seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes/{athlete_id}/seasons` */
+  espn_golf_player_seasons: Wrapper<Row[], EspnAthleteSeasonsParams & LeagueParam>;
+  /** GOLF — player statisticslog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes/{athlete_id}/statisticslog` */
+  espn_golf_player_statisticslog: Wrapper<Row[], EspnAthleteStatisticslogParams & LeagueParam>;
+  /** GOLF — players index (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes` */
+  espn_golf_players_index: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
+  /** GOLF — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/scoreboard` */
+  espn_golf_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** GOLF — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espn_golf_season_group: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** GOLF — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espn_golf_season_group_children: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** GOLF — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espn_golf_season_groups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** GOLF — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}` */
+  espn_golf_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** GOLF — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/athletes` */
+  espn_golf_season_players: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+  /** GOLF — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/season` */
+  espn_golf_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** GOLF — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espn_golf_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** GOLF — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/teams` */
+  espn_golf_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** GOLF — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_golf_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** GOLF — season type leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/leaders` */
+  espn_golf_season_type_leaders: Wrapper<Row[], EspnSeasonTypeLeadersParams & LeagueParam>;
+  /** GOLF — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types` */
+  espn_golf_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** GOLF — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` */
+  espn_golf_season_week: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
+  /** GOLF — season week games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events` */
+  espn_golf_season_week_games: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+  /** GOLF — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/weeks` */
+  espn_golf_season_weeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+  /** GOLF — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons` */
+  espn_golf_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** GOLF — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/golf/{league}/standings` */
+  espn_golf_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** GOLF — statistics league (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/statistics` */
+  espn_golf_statistics_league: Wrapper<Row[], EspnStatisticsLeagueParams & LeagueParam>;
+  /** GOLF — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/teams/{team_id}` */
+  espn_golf_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** GOLF — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/teams/{team_id}` */
+  espn_golf_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** GOLF — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/teams/{team_id}/schedule` */
+  espn_golf_team_schedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** GOLF — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/teams` */
+  espn_golf_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** GOLF — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/teams` */
+  espn_golf_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** GOLF — tournaments (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/tournaments` */
+  espn_golf_tournaments: Wrapper<Row[], EspnTournamentsParams & LeagueParam>;
+  /** GOLF — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/venues/{venue_id}` */
+  espn_golf_venue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** GOLF — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/venues` */
+  espn_golf_venues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** GOLF — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/groups` */
+  espnGolfConferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** GOLF — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}` */
+  espnGolfGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** GOLF — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espnGolfGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** GOLF — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnGolfGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** GOLF — game leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/leaders` */
+  espnGolfGameLeaders: Wrapper<Row[], EspnEventLeadersParams & LeagueParam>;
+  /** GOLF — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events` */
+  espnGolfGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** GOLF — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnGolfGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** GOLF — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnGolfGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** GOLF — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espnGolfGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** GOLF — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnGolfGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** GOLF — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espnGolfGameTeamStatistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** GOLF — leaderboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/leaderboard` */
+  espnGolfLeaderboard: Wrapper<Row[], EspnLeaderboardParams & LeagueParam>;
+  /** GOLF — leaders (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/golf/{league}/statistics/byathlete` */
+  espnGolfLeaders: Wrapper<Row[], EspnLeadersParams & LeagueParam>;
+  /** GOLF — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}` */
+  espnGolfLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** GOLF — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/news` */
+  espnGolfNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** GOLF — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes/{athlete_id}` */
+  espnGolfPlayerCore: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** GOLF — player overview (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/golf/{league}/athletes/{athlete_id}/overview` */
+  espnGolfPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams & LeagueParam>;
+  /** GOLF — player seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes/{athlete_id}/seasons` */
+  espnGolfPlayerSeasons: Wrapper<Row[], EspnAthleteSeasonsParams & LeagueParam>;
+  /** GOLF — players index (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes` */
+  espnGolfPlayersIndex: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
+  /** GOLF — player statisticslog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes/{athlete_id}/statisticslog` */
+  espnGolfPlayerStatisticslog: Wrapper<Row[], EspnAthleteStatisticslogParams & LeagueParam>;
+  /** GOLF — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/scoreboard` */
+  espnGolfScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** GOLF — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espnGolfSeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** GOLF — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espnGolfSeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** GOLF — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espnGolfSeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** GOLF — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}` */
+  espnGolfSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** GOLF — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/athletes` */
+  espnGolfSeasonPlayers: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+  /** GOLF — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/season` */
+  espnGolfSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** GOLF — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons` */
+  espnGolfSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** GOLF — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espnGolfSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** GOLF — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/teams` */
+  espnGolfSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** GOLF — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnGolfSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** GOLF — season type leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/leaders` */
+  espnGolfSeasonTypeLeaders: Wrapper<Row[], EspnSeasonTypeLeadersParams & LeagueParam>;
+  /** GOLF — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types` */
+  espnGolfSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** GOLF — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` */
+  espnGolfSeasonWeek: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
+  /** GOLF — season week games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events` */
+  espnGolfSeasonWeekGames: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+  /** GOLF — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/weeks` */
+  espnGolfSeasonWeeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+  /** GOLF — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/golf/{league}/standings` */
+  espnGolfStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** GOLF — statistics league (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/statistics` */
+  espnGolfStatisticsLeague: Wrapper<Row[], EspnStatisticsLeagueParams & LeagueParam>;
+  /** GOLF — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/teams/{team_id}` */
+  espnGolfTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** GOLF — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/teams/{team_id}` */
+  espnGolfTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** GOLF — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/teams/{team_id}/schedule` */
+  espnGolfTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** GOLF — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/teams` */
+  espnGolfTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** GOLF — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/golf/{league}/teams` */
+  espnGolfTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** GOLF — tournaments (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/tournaments` */
+  espnGolfTournaments: Wrapper<Row[], EspnTournamentsParams & LeagueParam>;
+  /** GOLF — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/venues/{venue_id}` */
+  espnGolfVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** GOLF — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/venues` */
+  espnGolfVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+}
+
 /** The generated wrappers of `sdv.hockeytech` (and their deprecated pre-v4 names). */
 export interface HockeytechWrappers {
   /** HockeyTech / LeagueStat — game shifts. `GET https://lscluster.hockeytech.com/feed/index.php` */
@@ -8650,6 +8850,150 @@ export interface HockeytechWrappers {
   hockeytechTeams: Wrapper<Row[], HockeytechTeamsParams>;
   /** HockeyTech / LeagueStat — transactions. `GET https://lscluster.hockeytech.com/feed/index.php` */
   hockeytechTransactions: Wrapper<Row[], HockeytechTransactionsParams>;
+}
+
+/** The generated wrappers of `sdv.lacrosse` (and their deprecated pre-v4 names). */
+export interface LacrosseWrappers {
+  /** LACROSSE — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/groups` */
+  espn_lacrosse_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** LACROSSE — draft (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/draft` */
+  espn_lacrosse_draft: Wrapper<Row[], EspnDraftParams & LeagueParam>;
+  /** LACROSSE — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/franchises/{franchise_id}` */
+  espn_lacrosse_franchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+  /** LACROSSE — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/franchises` */
+  espn_lacrosse_franchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+  /** LACROSSE — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}` */
+  espn_lacrosse_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** LACROSSE — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espn_lacrosse_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** LACROSSE — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_lacrosse_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** LACROSSE — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_lacrosse_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** LACROSSE — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_lacrosse_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** LACROSSE — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espn_lacrosse_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** LACROSSE — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_lacrosse_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** LACROSSE — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events` */
+  espn_lacrosse_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** LACROSSE — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}` */
+  espn_lacrosse_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** LACROSSE — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/news` */
+  espn_lacrosse_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** LACROSSE — rankings (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/rankings` */
+  espn_lacrosse_rankings: Wrapper<Row[], EspnRankingsParams & LeagueParam>;
+  /** LACROSSE — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/scoreboard` */
+  espn_lacrosse_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** LACROSSE — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espn_lacrosse_season_group: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** LACROSSE — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espn_lacrosse_season_group_children: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** LACROSSE — season group teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/teams` */
+  espn_lacrosse_season_group_teams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam>;
+  /** LACROSSE — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espn_lacrosse_season_groups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** LACROSSE — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}` */
+  espn_lacrosse_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** LACROSSE — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/season` */
+  espn_lacrosse_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** LACROSSE — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espn_lacrosse_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** LACROSSE — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/teams` */
+  espn_lacrosse_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** LACROSSE — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_lacrosse_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** LACROSSE — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types` */
+  espn_lacrosse_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** LACROSSE — season week rankings (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings` */
+  espn_lacrosse_season_week_rankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam>;
+  /** LACROSSE — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons` */
+  espn_lacrosse_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** LACROSSE — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/lacrosse/{league}/standings` */
+  espn_lacrosse_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** LACROSSE — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/summary` */
+  espn_lacrosse_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** LACROSSE — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/teams/{team_id}` */
+  espn_lacrosse_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** LACROSSE — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/teams/{team_id}` */
+  espn_lacrosse_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** LACROSSE — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/teams/{team_id}/schedule` */
+  espn_lacrosse_team_schedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** LACROSSE — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/teams` */
+  espn_lacrosse_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** LACROSSE — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/teams` */
+  espn_lacrosse_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** LACROSSE — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/groups` */
+  espnLacrosseConferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** LACROSSE — draft (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/draft` */
+  espnLacrosseDraft: Wrapper<Row[], EspnDraftParams & LeagueParam>;
+  /** LACROSSE — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/franchises/{franchise_id}` */
+  espnLacrosseFranchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+  /** LACROSSE — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/franchises` */
+  espnLacrosseFranchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+  /** LACROSSE — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}` */
+  espnLacrosseGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** LACROSSE — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espnLacrosseGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** LACROSSE — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnLacrosseGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** LACROSSE — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events` */
+  espnLacrosseGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** LACROSSE — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnLacrosseGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** LACROSSE — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnLacrosseGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** LACROSSE — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espnLacrosseGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** LACROSSE — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnLacrosseGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** LACROSSE — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}` */
+  espnLacrosseLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** LACROSSE — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/news` */
+  espnLacrosseNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** LACROSSE — rankings (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/rankings` */
+  espnLacrosseRankings: Wrapper<Row[], EspnRankingsParams & LeagueParam>;
+  /** LACROSSE — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/scoreboard` */
+  espnLacrosseScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** LACROSSE — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espnLacrosseSeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** LACROSSE — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espnLacrosseSeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** LACROSSE — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espnLacrosseSeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** LACROSSE — season group teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/teams` */
+  espnLacrosseSeasonGroupTeams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam>;
+  /** LACROSSE — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}` */
+  espnLacrosseSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** LACROSSE — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/season` */
+  espnLacrosseSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** LACROSSE — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons` */
+  espnLacrosseSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** LACROSSE — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espnLacrosseSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** LACROSSE — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/teams` */
+  espnLacrosseSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** LACROSSE — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnLacrosseSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** LACROSSE — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types` */
+  espnLacrosseSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** LACROSSE — season week rankings (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings` */
+  espnLacrosseSeasonWeekRankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam>;
+  /** LACROSSE — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/lacrosse/{league}/standings` */
+  espnLacrosseStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** LACROSSE — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/summary` */
+  espnLacrosseSummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** LACROSSE — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/teams/{team_id}` */
+  espnLacrosseTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** LACROSSE — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/teams/{team_id}` */
+  espnLacrosseTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** LACROSSE — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/teams/{team_id}/schedule` */
+  espnLacrosseTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** LACROSSE — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/lacrosse/leagues/{league}/teams` */
+  espnLacrosseTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** LACROSSE — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/lacrosse/{league}/teams` */
+  espnLacrosseTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
 }
 
 /** The generated wrappers of `sdv.laliga` (and their deprecated pre-v4 names). */
@@ -20852,14 +21196,28 @@ export interface NhlWrappers {
   nhl_goalie_leaders: Wrapper<NhlApiWebGoalieLeadersRow[], NhlGoalieLeadersParams>;
   /** NHL api-web (game feed) — landing. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/landing` */
   nhl_landing: Wrapper<NhlApiWebLandingRow[], NhlLandingParams>;
+  /** NHL api-web (game feed) — location. `GET https://api-web.nhle.com/v1/location` */
+  nhl_location: Wrapper<Row[], NhlLocationParams>;
+  /** NHL api-web (game feed) — partner game odds. `GET https://api-web.nhle.com/v1/partner-game/{country_code}/now` */
+  nhl_partner_game_odds: Wrapper<Row[], NhlPartnerGameOddsParams>;
   /** NHL api-web (game feed) — player game log. `GET https://api-web.nhle.com/v1/player/{player_id}/game-log/{season}/{game_type}` */
   nhl_player_game_log: Wrapper<NhlApiWebPlayerGameLogRow[], NhlPlayerGameLogParams>;
   /** NHL api-web (game feed) — player landing. `GET https://api-web.nhle.com/v1/player/{player_id}/landing` */
   nhl_player_landing: Wrapper<NhlApiWebPlayerLandingRow[], NhlPlayerLandingParams>;
   /** NHL api-web (game feed) — player spotlight. `GET https://api-web.nhle.com/v1/player-spotlight` */
   nhl_player_spotlight: Wrapper<NhlApiWebPlayerSpotlightRow[], NhlPlayerSpotlightParams>;
+  /** NHL api-web (game feed) — playoff bracket. `GET https://api-web.nhle.com/v1/playoff-bracket/{year}` */
+  nhl_playoff_bracket: Wrapper<Row[], NhlPlayoffBracketParams>;
+  /** NHL api-web (game feed) — playoff carousel. `GET https://api-web.nhle.com/v1/playoff-series/carousel/{season}` */
+  nhl_playoff_carousel: Wrapper<Row[], NhlPlayoffCarouselParams>;
   /** NHL api-web (game feed) — playoff series. `GET https://api-web.nhle.com/v1/schedule/playoff-series/{season}/{series_letter}` */
   nhl_playoff_series: Wrapper<NhlApiWebPlayoffSeriesRow[], NhlPlayoffSeriesParams>;
+  /** NHL api-web (game feed) — postal lookup. `GET https://api-web.nhle.com/v1/postal-lookup/{postal_code}` */
+  nhl_postal_lookup: Wrapper<Row[], NhlPostalLookupParams>;
+  /** NHL api-web (game feed) — ppt replay. `GET https://api-web.nhle.com/v1/ppt-replay/{game_id}/{event_number}` */
+  nhl_ppt_replay: Wrapper<Row[], NhlPptReplayParams>;
+  /** NHL api-web (game feed) — ppt replay goal. `GET https://api-web.nhle.com/v1/ppt-replay/goal/{game_id}/{event_number}` */
+  nhl_ppt_replay_goal: Wrapper<Row[], NhlPptReplayGoalParams>;
   /** NHL Records — all time record vs franchise. `GET https://records.nhl.com/site/api/all-time-record-vs-franchise` */
   nhl_records_all_time_record_vs_franchise: Wrapper<NhlRecordsAllTimeRecordVsFranchiseRow[], NhlRecordsAllTimeRecordVsFranchiseParams>;
   /** NHL Records — allstar coach career. `GET https://records.nhl.com/site/api/all-star-coach-career-stats` */
@@ -20960,6 +21318,8 @@ export interface NhlWrappers {
   nhl_score: Wrapper<NhlApiWebScoreRow[], NhlScoreParams>;
   /** NHL api-web (game feed) — skater leaders. `GET https://api-web.nhle.com/v1/skater-stats-leaders/{season}/{game_type}` */
   nhl_skater_leaders: Wrapper<NhlApiWebSkaterLeadersRow[], NhlSkaterLeadersParams>;
+  /** NHL api-web (game feed) — smartlinks. `GET https://api-web.nhle.com/v1/smartlinks` */
+  nhl_smartlinks: Wrapper<Row[], NhlSmartlinksParams>;
   /** NHL api-web (game feed) — standings. `GET https://api-web.nhle.com/v1/standings/{date}` */
   nhl_standings: Wrapper<NhlApiWebStandingsRow[], NhlStandingsParams>;
   /** NHL api-web (game feed) — standings season. `GET https://api-web.nhle.com/v1/standings-season` */
@@ -21006,10 +21366,16 @@ export interface NhlWrappers {
   nhl_stats_rest_team_by_id: Wrapper<NhlStatsRestTeamByIdRow[], NhlStatsRestTeamByIdParams>;
   /** NHL Stats REST — team report. `GET https://api.nhle.com/stats/rest/{lang}/team/{report}` */
   nhl_stats_rest_team_report: Wrapper<NhlStatsRestTeamReportRow[], NhlStatsRestTeamReportParams>;
+  /** NHL api-web (game feed) — team prospects. `GET https://api-web.nhle.com/v1/prospects/{team}` */
+  nhl_team_prospects: Wrapper<Row[], NhlTeamProspectsParams>;
+  /** NHL api-web (game feed) — tv schedule. `GET https://api-web.nhle.com/v1/network/tv-schedule/{date}` */
+  nhl_tv_schedule: Wrapper<Row[], NhlTvScheduleParams>;
   /** NHL api-web (game feed) — pbp. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/play-by-play` */
   nhl_web_pbp: Wrapper<NhlApiWebPbpRow[], NhlWebPbpParams>;
   /** NHL api-web (game feed) — schedule. `GET https://api-web.nhle.com/v1/schedule/{date}` */
   nhl_web_schedule: Wrapper<NhlApiWebScheduleRow[], NhlWebScheduleParams>;
+  /** NHL api-web (game feed) — where to watch. `GET https://api-web.nhle.com/v1/where-to-watch` */
+  nhl_where_to_watch: Wrapper<Row[], NhlWhereToWatchParams>;
   /** Pre-v4 name of `nhlBoxscore`: forwards to it and warns once per process. @deprecated Renamed `nhlBoxscore` in v4. */
   nhlApiWebBoxscore: Wrapper<NhlApiWebBoxscoreRow[], NhlBoxscoreParams>;
   /** Pre-v4 name of `nhlClubScheduleMonth`: forwards to it and warns once per process. @deprecated Renamed `nhlClubScheduleMonth` in v4. */
@@ -21160,14 +21526,28 @@ export interface NhlWrappers {
   nhlGoalieLeaders: Wrapper<NhlApiWebGoalieLeadersRow[], NhlGoalieLeadersParams>;
   /** NHL api-web (game feed) — landing. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/landing` */
   nhlLanding: Wrapper<NhlApiWebLandingRow[], NhlLandingParams>;
+  /** NHL api-web (game feed) — location. `GET https://api-web.nhle.com/v1/location` */
+  nhlLocation: Wrapper<Row[], NhlLocationParams>;
+  /** NHL api-web (game feed) — partner game odds. `GET https://api-web.nhle.com/v1/partner-game/{country_code}/now` */
+  nhlPartnerGameOdds: Wrapper<Row[], NhlPartnerGameOddsParams>;
   /** NHL api-web (game feed) — player game log. `GET https://api-web.nhle.com/v1/player/{player_id}/game-log/{season}/{game_type}` */
   nhlPlayerGameLog: Wrapper<NhlApiWebPlayerGameLogRow[], NhlPlayerGameLogParams>;
   /** NHL api-web (game feed) — player landing. `GET https://api-web.nhle.com/v1/player/{player_id}/landing` */
   nhlPlayerLanding: Wrapper<NhlApiWebPlayerLandingRow[], NhlPlayerLandingParams>;
   /** NHL api-web (game feed) — player spotlight. `GET https://api-web.nhle.com/v1/player-spotlight` */
   nhlPlayerSpotlight: Wrapper<NhlApiWebPlayerSpotlightRow[], NhlPlayerSpotlightParams>;
+  /** NHL api-web (game feed) — playoff bracket. `GET https://api-web.nhle.com/v1/playoff-bracket/{year}` */
+  nhlPlayoffBracket: Wrapper<Row[], NhlPlayoffBracketParams>;
+  /** NHL api-web (game feed) — playoff carousel. `GET https://api-web.nhle.com/v1/playoff-series/carousel/{season}` */
+  nhlPlayoffCarousel: Wrapper<Row[], NhlPlayoffCarouselParams>;
   /** NHL api-web (game feed) — playoff series. `GET https://api-web.nhle.com/v1/schedule/playoff-series/{season}/{series_letter}` */
   nhlPlayoffSeries: Wrapper<NhlApiWebPlayoffSeriesRow[], NhlPlayoffSeriesParams>;
+  /** NHL api-web (game feed) — postal lookup. `GET https://api-web.nhle.com/v1/postal-lookup/{postal_code}` */
+  nhlPostalLookup: Wrapper<Row[], NhlPostalLookupParams>;
+  /** NHL api-web (game feed) — ppt replay. `GET https://api-web.nhle.com/v1/ppt-replay/{game_id}/{event_number}` */
+  nhlPptReplay: Wrapper<Row[], NhlPptReplayParams>;
+  /** NHL api-web (game feed) — ppt replay goal. `GET https://api-web.nhle.com/v1/ppt-replay/goal/{game_id}/{event_number}` */
+  nhlPptReplayGoal: Wrapper<Row[], NhlPptReplayGoalParams>;
   /** NHL Records — allstar coach career. `GET https://records.nhl.com/site/api/all-star-coach-career-stats` */
   nhlRecordsAllstarCoachCareer: Wrapper<NhlRecordsAllstarCoachCareerRow[], NhlRecordsAllstarCoachCareerParams>;
   /** NHL Records — allstar goalie career. `GET https://records.nhl.com/site/api/all-star-goaltender-career-stats` */
@@ -21268,6 +21648,8 @@ export interface NhlWrappers {
   nhlScore: Wrapper<NhlApiWebScoreRow[], NhlScoreParams>;
   /** NHL api-web (game feed) — skater leaders. `GET https://api-web.nhle.com/v1/skater-stats-leaders/{season}/{game_type}` */
   nhlSkaterLeaders: Wrapper<NhlApiWebSkaterLeadersRow[], NhlSkaterLeadersParams>;
+  /** NHL api-web (game feed) — smartlinks. `GET https://api-web.nhle.com/v1/smartlinks` */
+  nhlSmartlinks: Wrapper<Row[], NhlSmartlinksParams>;
   /** NHL api-web (game feed) — standings. `GET https://api-web.nhle.com/v1/standings/{date}` */
   nhlStandings: Wrapper<NhlApiWebStandingsRow[], NhlStandingsParams>;
   /** NHL api-web (game feed) — standings season. `GET https://api-web.nhle.com/v1/standings-season` */
@@ -21314,10 +21696,16 @@ export interface NhlWrappers {
   nhlStatsRestTeamById: Wrapper<NhlStatsRestTeamByIdRow[], NhlStatsRestTeamByIdParams>;
   /** NHL Stats REST — team report. `GET https://api.nhle.com/stats/rest/{lang}/team/{report}` */
   nhlStatsRestTeamReport: Wrapper<NhlStatsRestTeamReportRow[], NhlStatsRestTeamReportParams>;
+  /** NHL api-web (game feed) — team prospects. `GET https://api-web.nhle.com/v1/prospects/{team}` */
+  nhlTeamProspects: Wrapper<Row[], NhlTeamProspectsParams>;
+  /** NHL api-web (game feed) — tv schedule. `GET https://api-web.nhle.com/v1/network/tv-schedule/{date}` */
+  nhlTvSchedule: Wrapper<Row[], NhlTvScheduleParams>;
   /** NHL api-web (game feed) — pbp. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/play-by-play` */
   nhlWebPbp: Wrapper<NhlApiWebPbpRow[], NhlWebPbpParams>;
   /** NHL api-web (game feed) — schedule. `GET https://api-web.nhle.com/v1/schedule/{date}` */
   nhlWebSchedule: Wrapper<NhlApiWebScheduleRow[], NhlWebScheduleParams>;
+  /** NHL api-web (game feed) — where to watch. `GET https://api-web.nhle.com/v1/where-to-watch` */
+  nhlWhereToWatch: Wrapper<Row[], NhlWhereToWatchParams>;
 }
 
 /** The generated wrappers of `sdv.nwsl` (and their deprecated pre-v4 names). */
@@ -32132,8 +32520,12 @@ export interface GeneratedNamespaces {
   fiba: FibaWrappers;
   /** `sdv.fox`. */
   fox: FoxWrappers;
+  /** `sdv.golf`. */
+  golf: GolfWrappers;
   /** `sdv.hockeytech`. */
   hockeytech: HockeytechWrappers;
+  /** `sdv.lacrosse`. */
+  lacrosse: LacrosseWrappers;
   /** `sdv.laliga`. */
   laliga: LaligaWrappers;
   /** `sdv.ligamx`. */

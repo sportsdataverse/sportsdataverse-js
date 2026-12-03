@@ -15,7 +15,7 @@ returns schemas (`tools/codegen/schemas/espn/*.yaml`) are JS-owned: the JS parse
 `src/parsers/espn.ts` are ports of sdv-py's, and their columns were captured from real payloads.
 
 <!-- gen:status -->
-sdv-py pin: [`162457499026`](https://github.com/sportsdataverse/sportsdataverse-py/commit/162457499026b2cf06ab979302a7ffc34b1f357e).
+sdv-py pin: [`9e69a41eb27e`](https://github.com/sportsdataverse/sportsdataverse-py/commit/9e69a41eb27ecc445184898d711a308236d75261).
 
 | Family YAML | Host |
 |---|---|
@@ -25,7 +25,7 @@ sdv-py pin: [`162457499026`](https://github.com/sportsdataverse/sportsdataverse-
 | `tools/codegen/endpoints/espn_fitt_v3.yaml` | `site.web.api.espn.com` (FPI) |
 | `tools/codegen/endpoints/espn_cdn.yaml` | `cdn.espn.com` |
 
-126 endpoint shorts bound on 40 leagues.
+127 endpoint shorts bound on 42 leagues.
 <!-- /gen:status -->
 
 **Generator step:** `generate.mjs` loads the family YAML, applies sdv-py's emit-time naming

@@ -943,8 +943,8 @@ export interface LoadNflModelPbpRow {
   kick_distance?: number | bigint | null;
   /** Yards gained by the return team. Returns may occur on any of: interception, fumble, kickoff, punt, or blocked kicks. `Int64` */
   return_yards?: number | bigint | null;
-  /** Numeric yards by the `lateral_rusher_player_name` in run plays with laterals. Please see the description of `lateral_rusher_player_name` for further information. `Null` */
-  lateral_rushing_yards?: unknown;
+  /** Numeric yards by the `lateral_rusher_player_name` in run plays with laterals. Please see the description of `lateral_rusher_player_name` for further information. `Int64` */
+  lateral_rushing_yards?: number | bigint | null;
   /** Numeric yards by the `lateral_receiver_player_name` in pass plays with laterals. Please see the description of `lateral_receiver_player_name` for further information. `Int64` */
   lateral_receiving_yards?: number | bigint | null;
   /** Unique identifier for the player that attempted the pass. `String` (an id) */
@@ -995,10 +995,10 @@ export interface LoadNflModelPbpRow {
   sack_player_id?: string | null;
   /** String name of the player who recorded a solo sack. `String` */
   sack_player_name?: string | null;
-  /** Unique identifier for the player who scored a safety. `Null` (an id) */
-  safety_player_id?: unknown;
-  /** String name for the player who scored a safety. `Null` */
-  safety_player_name?: unknown;
+  /** Unique identifier for the player who scored a safety. `String` (an id) */
+  safety_player_id?: string | null;
+  /** String name for the player who scored a safety. `String` */
+  safety_player_name?: string | null;
   /** Unique identifier for the player that blocked the punt or FG. `String` (an id) */
   blocked_player_id?: string | null;
   /** String name for the player that blocked the punt or FG. `String` */
@@ -1031,38 +1031,38 @@ export interface LoadNflModelPbpRow {
   assist_tackle_2_player_name?: string | null;
   /** Team of one of the players with a tackle assist. `String` */
   assist_tackle_2_team?: string | null;
-  /** Unique identifier of one of the players with a tackle assist. `Null` (an id) */
-  assist_tackle_3_player_id?: unknown;
-  /** String name of one of the players with a tackle assist. `Null` */
-  assist_tackle_3_player_name?: unknown;
-  /** Team of one of the players with a tackle assist. `Null` */
-  assist_tackle_3_team?: unknown;
-  /** Unique identifier of one of the players with a tackle assist. `Null` (an id) */
-  assist_tackle_4_player_id?: unknown;
-  /** String name of one of the players with a tackle assist. `Null` */
-  assist_tackle_4_player_name?: unknown;
-  /** Team of one of the players with a tackle assist. `Null` */
-  assist_tackle_4_team?: unknown;
+  /** Unique identifier of one of the players with a tackle assist. `String` (an id) */
+  assist_tackle_3_player_id?: string | null;
+  /** String name of one of the players with a tackle assist. `String` */
+  assist_tackle_3_player_name?: string | null;
+  /** Team of one of the players with a tackle assist. `String` */
+  assist_tackle_3_team?: string | null;
+  /** Unique identifier of one of the players with a tackle assist. `String` (an id) */
+  assist_tackle_4_player_id?: string | null;
+  /** String name of one of the players with a tackle assist. `String` */
+  assist_tackle_4_player_name?: string | null;
+  /** Team of one of the players with a tackle assist. `String` */
+  assist_tackle_4_team?: string | null;
   /** Unique identifier of one of the players with a tackle with assist. `String` (an id) */
   tackle_with_assist_1_player_id?: string | null;
   /** String name of one of the players with a tackle with assist. `String` */
   tackle_with_assist_1_player_name?: string | null;
   /** Team of one of the players with a tackle with assist. `String` */
   tackle_with_assist_1_team?: string | null;
-  /** Unique identifier of one of the players with a tackle with assist. `Null` (an id) */
-  tackle_with_assist_2_player_id?: unknown;
-  /** String name of one of the players with a tackle with assist. `Null` */
-  tackle_with_assist_2_player_name?: unknown;
-  /** Team of one of the players with a tackle with assist. `Null` */
-  tackle_with_assist_2_team?: unknown;
+  /** Unique identifier of one of the players with a tackle with assist. `String` (an id) */
+  tackle_with_assist_2_player_id?: string | null;
+  /** String name of one of the players with a tackle with assist. `String` */
+  tackle_with_assist_2_player_name?: string | null;
+  /** Team of one of the players with a tackle with assist. `String` */
+  tackle_with_assist_2_team?: string | null;
   /** Unique identifier for one of the potential players with the tackle for loss. `String` (an id) */
   tackle_for_loss_1_player_id?: string | null;
   /** String name for one of the potential players with the tackle for loss. `String` */
   tackle_for_loss_1_player_name?: string | null;
-  /** Unique identifier for one of the potential players with the tackle for loss. `Null` (an id) */
-  tackle_for_loss_2_player_id?: unknown;
-  /** String name for one of the potential players with the tackle for loss. `Null` */
-  tackle_for_loss_2_player_name?: unknown;
+  /** Unique identifier for one of the potential players with the tackle for loss. `String` (an id) */
+  tackle_for_loss_2_player_id?: string | null;
+  /** String name for one of the potential players with the tackle for loss. `String` */
+  tackle_for_loss_2_player_name?: string | null;
   /** Unique identifier of the first player who recorded half a sack. `String` (an id) */
   half_sack_1_player_id?: string | null;
   /** String name of the first player who recorded half a sack. `String` */
@@ -1225,6 +1225,18 @@ export interface LoadNflModelPbpRow {
   series_result?: string | null;
   /** 1: scored touchdown, gained enough yards for first down. `Int32` */
   series_success?: number | null;
+  /** Name of the passer as nflfastR clean_pbp derives it (scrambles included) -- parsed from desc, then the name its id carries most often; on a 1999-2005 charted scramble the scrambling QB (nflfastR PR 536). `String` */
+  passer?: string | null;
+  /** GSIS id of the passer as nflfastR clean_pbp derives it -- the most frequent passer_player_id of that name within the possession team and season. `String` (an id) */
+  passer_id?: string | null;
+  /** Name of the rusher as nflfastR clean_pbp derives it (no scrambles) -- parsed from desc, null when the play has a passer. `String` */
+  rusher?: string | null;
+  /** GSIS id of the rusher as nflfastR clean_pbp derives it -- the most frequent rusher_player_id of that name within the possession team and season; on an aborted snap, the player charged with the fumble. `String` (an id) */
+  rusher_id?: string | null;
+  /** Name of the targeted receiver as nflfastR clean_pbp derives it -- parsed from desc, then the name the id carries most often; also set on 2003-2008 incompletions, whose NFL.com stats name no target. Null when no pass names one, or when no play of that name in the possession team's season carries a receiver_player_id. `String` */
+  receiver?: string | null;
+  /** GSIS id of the targeted receiver as nflfastR clean_pbp derives it -- the most frequent receiver_player_id of that name within the possession team and season, so it is filled where receiver_player_id is null as long as another play of that name carries one (otherwise null, and receiver with it). `String` (an id) */
+  receiver_id?: string | null;
   /** Using the scoring event probabilities, the estimated expected points with respect to the possession team for the given play. `Float64` */
   ep?: number | null;
   /** Predicted probability of the posteam scoring a TD next. 'Next' in this context means the next score in the same game half. `Float64` */
@@ -1381,6 +1393,10 @@ export interface LoadNflModelPbpRow {
   pen_weight?: number | null;
   /** Whether the row is an action play -- a live-ball play rather than a timeout, penalty-only or administrative row. `Boolean` */
   action_play?: boolean | null;
+  /** Binary indicator whether epa > 0 in the given play. `Float64` */
+  success?: number | null;
+  /** Binary indicator if the play ended in a first down. `Float64` */
+  first_down?: number | null;
   /** 1 if the home team received the opening kickoff, 0 otherwise. `Float64` */
   home_opening_kickoff?: number | null;
   /** Probability-weighted win probability of going for it on fourth down, first_down_prob * wp_succeed + (1 - first_down_prob) * wp_fail. `Float64` */
@@ -1441,6 +1457,72 @@ export interface LoadNflRatingsWeeklyRow {
   net_z?: number | null;
   /** Week through which the rating was computed; the row is the team's standing at that point in the season. `Int32` */
   as_of_week?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflPercentiles` (`nfl_percentiles`; sdv-py loader schema `load_nfl_percentiles`). */
+export interface LoadNflPercentilesRow {
+  /** Percentile level of the row, 0.01 to 0.99 (the 1st to 99th percentile). `Float64` */
+  pctile?: number | null;
+  /** Value of game excitement index at the percentile this row reports. `Float64` */
+  GEI?: number | null;
+  /** Value of EPA generated per play at the percentile this row reports. `Float64` */
+  EPAplay?: number | null;
+  /** Value of success rate on pass plays at the percentile this row reports. `Float64` */
+  pass_success?: number | null;
+  /** Value of success rate on rush plays at the percentile this row reports. `Float64` */
+  rush_success?: number | null;
+  /** Value of success rate on early downs at the percentile this row reports. `Float64` */
+  early_down_success?: number | null;
+  /** Value of EPA per early-down play at the percentile this row reports. `Float64` */
+  early_down_EPA?: number | null;
+  /** Value of success rate on late downs at the percentile this row reports. `Float64` */
+  late_down_success?: number | null;
+  /** Value of success rate across the team plays at the percentile this row reports. `Float64` */
+  success?: number | null;
+  /** Value of yards per play (an interception counts as 0 yards) at the percentile this row reports. `Float64` */
+  yardsplay?: number | null;
+  /** Value of dropbacks taken by the passer at the percentile this row reports. `Float64` */
+  dropbacks?: number | null;
+  /** Value of rushing attempts at the percentile this row reports. `Float64` */
+  rushes?: number | null;
+  /** Value of EPA generated per dropback at the percentile this row reports. `Float64` */
+  EPAdropback?: number | null;
+  /** Value of EPA generated per rushing attempt at the percentile this row reports. `Float64` */
+  EPArush?: number | null;
+  /** Value of yards per dropback at the percentile this row reports. `Float64` */
+  yardsdropback?: number | null;
+  /** Value of explosive-play rate on pass plays at the percentile this row reports. `Float64` */
+  pass_explosive?: number | null;
+  /** Value of explosive-play rate on rush plays at the percentile this row reports. `Float64` */
+  rush_explosive?: number | null;
+  /** Value of explosive-play rate at the percentile this row reports. `Float64` */
+  explosive?: number | null;
+  /** Value of success rate on third down at the percentile this row reports. `Float64` */
+  third_down_success?: number | null;
+  /** Value of success rate in the red zone at the percentile this row reports. `Float64` */
+  red_zone_success?: number | null;
+  /** Value of run-stuff rate (the share of rushes stopped for 0 or fewer yards) at the percentile this row reports. `Float64` */
+  play_stuffed?: number | null;
+  /** Value of EPA per play excluding explosive plays at the percentile this row reports. `Float64` */
+  nonExplosiveEpaPerPlay?: number | null;
+  /** Value of havoc rate at the percentile this row reports. `Float64` */
+  havoc?: number | null;
+  /** Value of yards per rush at the percentile this row reports. `Float64` */
+  yardsrush?: number | null;
+  /** Value of line yards per rush at the percentile this row reports. `Float64` */
+  lineyards?: number | null;
+  /** Value of opportunity-run rate (the share of rushes gaining 4 or more yards) at the percentile this row reports. `Float64` */
+  opportunity_run?: number | null;
+  /** Value of average yards to go on third down at the percentile this row reports. `Float64` */
+  third_down_distance?: number | null;
+  /** Value of the run-stop rate at the percentile this row reports. A team-game's rate is its share of carries (a QB scramble counts as a carry, as in sdv-py's box score) that gain 2 yards or fewer, the box score's rushing_stopped_rate. `Float64` */
+  run_stopped?: number | null;
+  /** Value of the power success rate at the percentile this row reports. A team-game's rate is its 3rd- and 4th-down carries with under 2 yards to go that gain the distance, over those carries (the box score's rushing_power_success_rate); team-games with fewer than 2 such attempts are left out. `Float64` */
+  power_success?: number | null;
+  /** Season of the ladder (the regular season the team-games come from). `Int64` */
+  season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

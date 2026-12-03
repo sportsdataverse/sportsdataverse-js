@@ -14,7 +14,7 @@ sidebar_position: 50
 
 # `sdv.nfl` — dataset loaders
 
-31 loaders reading the published nflverse data releases / sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+32 loaders reading the published nflverse data releases / sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -26,6 +26,7 @@ sidebar_position: 50
 | [`loadNflPbp`](#loadnflpbp) | [pbp](https://github.com/nflverse/nflverse-data/releases/tag/pbp) | 1999+ |
 | [`loadNflModelPbp`](#loadnflmodelpbp) | [nfl_model_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_model_pbp) | 1999+ |
 | [`loadNflRatingsWeekly`](#loadnflratingsweekly) | [nfl_ratings_weekly](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_ratings_weekly) | 1999+ |
+| [`loadNflPercentiles`](#loadnflpercentiles) | [nfl_percentiles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_percentiles) | 1999+ |
 | [`loadNflNgs`](#loadnflngs) | [nfl_ngs_passing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_ngs_passing) | 2009+ |
 | [`loadNflRosters`](#loadnflrosters) | [rosters](https://github.com/nflverse/nflverse-data/releases/tag/rosters) | 1920+ |
 | [`loadNflWeeklyRosters`](#loadnflweeklyrosters) | [weekly_rosters](https://github.com/nflverse/nflverse-data/releases/tag/weekly_rosters) | 2002+ |
@@ -567,7 +568,7 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `penalty_yards` | `number \| bigint` | Yards gained (or lost) by the posteam from the penalty. |
 | `kick_distance` | `number \| bigint` | Numeric distance in yards for kickoffs, field goals, and punts. |
 | `return_yards` | `number \| bigint` | Yards gained by the return team. Returns may occur on any of: interception, fumble, kickoff, punt, or blocked kicks. |
-| `lateral_rushing_yards` | `unknown` | Numeric yards by the `lateral_rusher_player_name` in run plays with laterals. Please see the description of `lateral_rusher_player_name` for further information. |
+| `lateral_rushing_yards` | `number \| bigint` | Numeric yards by the `lateral_rusher_player_name` in run plays with laterals. Please see the description of `lateral_rusher_player_name` for further information. |
 | `lateral_receiving_yards` | `number \| bigint` | Numeric yards by the `lateral_receiver_player_name` in pass plays with laterals. Please see the description of `lateral_receiver_player_name` for further information. |
 | `passer_player_id` | `string` | Unique identifier for the player that attempted the pass. |
 | `passer_player_name` | `string` | String name for the player that attempted the pass. |
@@ -593,8 +594,8 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `interception_player_name` | `string` | String name for the player that intercepted the pass. |
 | `sack_player_id` | `string` | Unique identifier of the player who recorded a solo sack. |
 | `sack_player_name` | `string` | String name of the player who recorded a solo sack. |
-| `safety_player_id` | `unknown` | Unique identifier for the player who scored a safety. |
-| `safety_player_name` | `unknown` | String name for the player who scored a safety. |
+| `safety_player_id` | `string` | Unique identifier for the player who scored a safety. |
+| `safety_player_name` | `string` | String name for the player who scored a safety. |
 | `blocked_player_id` | `string` | Unique identifier for the player that blocked the punt or FG. |
 | `blocked_player_name` | `string` | String name for the player that blocked the punt or FG. |
 | `penalty_player_id` | `string` | Unique identifier for the player with the penalty. |
@@ -611,22 +612,22 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `assist_tackle_2_player_id` | `string` | Unique identifier of one of the players with a tackle assist. |
 | `assist_tackle_2_player_name` | `string` | String name of one of the players with a tackle assist. |
 | `assist_tackle_2_team` | `string` | Team of one of the players with a tackle assist. |
-| `assist_tackle_3_player_id` | `unknown` | Unique identifier of one of the players with a tackle assist. |
-| `assist_tackle_3_player_name` | `unknown` | String name of one of the players with a tackle assist. |
-| `assist_tackle_3_team` | `unknown` | Team of one of the players with a tackle assist. |
-| `assist_tackle_4_player_id` | `unknown` | Unique identifier of one of the players with a tackle assist. |
-| `assist_tackle_4_player_name` | `unknown` | String name of one of the players with a tackle assist. |
-| `assist_tackle_4_team` | `unknown` | Team of one of the players with a tackle assist. |
+| `assist_tackle_3_player_id` | `string` | Unique identifier of one of the players with a tackle assist. |
+| `assist_tackle_3_player_name` | `string` | String name of one of the players with a tackle assist. |
+| `assist_tackle_3_team` | `string` | Team of one of the players with a tackle assist. |
+| `assist_tackle_4_player_id` | `string` | Unique identifier of one of the players with a tackle assist. |
+| `assist_tackle_4_player_name` | `string` | String name of one of the players with a tackle assist. |
+| `assist_tackle_4_team` | `string` | Team of one of the players with a tackle assist. |
 | `tackle_with_assist_1_player_id` | `string` | Unique identifier of one of the players with a tackle with assist. |
 | `tackle_with_assist_1_player_name` | `string` | String name of one of the players with a tackle with assist. |
 | `tackle_with_assist_1_team` | `string` | Team of one of the players with a tackle with assist. |
-| `tackle_with_assist_2_player_id` | `unknown` | Unique identifier of one of the players with a tackle with assist. |
-| `tackle_with_assist_2_player_name` | `unknown` | String name of one of the players with a tackle with assist. |
-| `tackle_with_assist_2_team` | `unknown` | Team of one of the players with a tackle with assist. |
+| `tackle_with_assist_2_player_id` | `string` | Unique identifier of one of the players with a tackle with assist. |
+| `tackle_with_assist_2_player_name` | `string` | String name of one of the players with a tackle with assist. |
+| `tackle_with_assist_2_team` | `string` | Team of one of the players with a tackle with assist. |
 | `tackle_for_loss_1_player_id` | `string` | Unique identifier for one of the potential players with the tackle for loss. |
 | `tackle_for_loss_1_player_name` | `string` | String name for one of the potential players with the tackle for loss. |
-| `tackle_for_loss_2_player_id` | `unknown` | Unique identifier for one of the potential players with the tackle for loss. |
-| `tackle_for_loss_2_player_name` | `unknown` | String name for one of the potential players with the tackle for loss. |
+| `tackle_for_loss_2_player_id` | `string` | Unique identifier for one of the potential players with the tackle for loss. |
+| `tackle_for_loss_2_player_name` | `string` | String name for one of the potential players with the tackle for loss. |
 | `half_sack_1_player_id` | `string` | Unique identifier of the first player who recorded half a sack. |
 | `half_sack_1_player_name` | `string` | String name of the first player who recorded half a sack. |
 | `half_sack_2_player_id` | `string` | Unique identifier of the second player who recorded half a sack. |
@@ -708,6 +709,12 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `series` | `number` | Starts at 1, each new first down increments, numbers shared across both teams NA: kickoffs, extra point/two point conversion attempts, non-plays, no posteam |
 | `series_result` | `string` | Possible values: First down, Touchdown, Opp touchdown, Field goal, Missed field goal, Safety, Turnover, Punt, Turnover on downs, QB kneel, End of half |
 | `series_success` | `number` | 1: scored touchdown, gained enough yards for first down. |
+| `passer` | `string` | Name of the passer as nflfastR clean_pbp derives it (scrambles included) -- parsed from desc, then the name its id carries most often; on a 1999-2005 charted scramble the scrambling QB (nflfastR PR 536). |
+| `passer_id` | `string` | GSIS id of the passer as nflfastR clean_pbp derives it -- the most frequent passer_player_id of that name within the possession team and season. |
+| `rusher` | `string` | Name of the rusher as nflfastR clean_pbp derives it (no scrambles) -- parsed from desc, null when the play has a passer. |
+| `rusher_id` | `string` | GSIS id of the rusher as nflfastR clean_pbp derives it -- the most frequent rusher_player_id of that name within the possession team and season; on an aborted snap, the player charged with the fumble. |
+| `receiver` | `string` | Name of the targeted receiver as nflfastR clean_pbp derives it -- parsed from desc, then the name the id carries most often; also set on 2003-2008 incompletions, whose NFL.com stats name no target. Null when no pass names one, or when no play of that name in the possession team's season carries a receiver_player_id. |
+| `receiver_id` | `string` | GSIS id of the targeted receiver as nflfastR clean_pbp derives it -- the most frequent receiver_player_id of that name within the possession team and season, so it is filled where receiver_player_id is null as long as another play of that name carries one (otherwise null, and receiver with it). |
 | `ep` | `number` | Using the scoring event probabilities, the estimated expected points with respect to the possession team for the given play. |
 | `td_prob` | `number` | Predicted probability of the posteam scoring a TD next. 'Next' in this context means the next score in the same game half. |
 | `opp_td_prob` | `number` | Predicted probability of the defteam scoring a TD next. 'Next' in this context means the next score in the same game half. |
@@ -786,6 +793,8 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `rush_weight` | `number` | Weight applied to the paired EPA term when aggregating (observed 0.6, 0.9, 1.0). |
 | `pen_weight` | `number` | Weight applied to the paired EPA term when aggregating (observed 0.6, 0.9, 1.0). |
 | `action_play` | `boolean` | Whether the row is an action play -- a live-ball play rather than a timeout, penalty-only or administrative row. |
+| `success` | `number` | Binary indicator whether epa \> 0 in the given play. |
+| `first_down` | `number` | Binary indicator if the play ended in a first down. |
 | `home_opening_kickoff` | `number` | 1 if the home team received the opening kickoff, 0 otherwise. |
 | `go_wp` | `number` | Probability-weighted win probability of going for it on fourth down, first_down_prob * wp_succeed + (1 - first_down_prob) * wp_fail. |
 | `first_down_prob` | `number` | Modeled probability of converting the fourth down if the offense goes for it. |
@@ -837,6 +846,60 @@ const rows = await sdv.nfl.loadNflRatingsWeekly({ seasons: 2024 });
 | `net_rank` | `number \| bigint` | Team's rank (1-32) on adjusted net EPA as of this week. |
 | `net_z` | `number` | Adjusted net rating expressed as a z-score across the league that week. |
 | `as_of_week` | `number` | Week through which the rating was computed; the row is the team's standing at that point in the season. |
+
+## `loadNflPercentiles`
+
+Release: [nfl_percentiles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_percentiles) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_percentiles/percentiles_{season}.parquet`
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflPercentiles({ seasons: 2024 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_percentiles(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflPercentilesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pctile` | `number` | Percentile level of the row, 0.01 to 0.99 (the 1st to 99th percentile). |
+| `GEI` | `number` | Value of game excitement index at the percentile this row reports. |
+| `EPAplay` | `number` | Value of EPA generated per play at the percentile this row reports. |
+| `pass_success` | `number` | Value of success rate on pass plays at the percentile this row reports. |
+| `rush_success` | `number` | Value of success rate on rush plays at the percentile this row reports. |
+| `early_down_success` | `number` | Value of success rate on early downs at the percentile this row reports. |
+| `early_down_EPA` | `number` | Value of EPA per early-down play at the percentile this row reports. |
+| `late_down_success` | `number` | Value of success rate on late downs at the percentile this row reports. |
+| `success` | `number` | Value of success rate across the team plays at the percentile this row reports. |
+| `yardsplay` | `number` | Value of yards per play (an interception counts as 0 yards) at the percentile this row reports. |
+| `dropbacks` | `number` | Value of dropbacks taken by the passer at the percentile this row reports. |
+| `rushes` | `number` | Value of rushing attempts at the percentile this row reports. |
+| `EPAdropback` | `number` | Value of EPA generated per dropback at the percentile this row reports. |
+| `EPArush` | `number` | Value of EPA generated per rushing attempt at the percentile this row reports. |
+| `yardsdropback` | `number` | Value of yards per dropback at the percentile this row reports. |
+| `pass_explosive` | `number` | Value of explosive-play rate on pass plays at the percentile this row reports. |
+| `rush_explosive` | `number` | Value of explosive-play rate on rush plays at the percentile this row reports. |
+| `explosive` | `number` | Value of explosive-play rate at the percentile this row reports. |
+| `third_down_success` | `number` | Value of success rate on third down at the percentile this row reports. |
+| `red_zone_success` | `number` | Value of success rate in the red zone at the percentile this row reports. |
+| `play_stuffed` | `number` | Value of run-stuff rate (the share of rushes stopped for 0 or fewer yards) at the percentile this row reports. |
+| `nonExplosiveEpaPerPlay` | `number` | Value of EPA per play excluding explosive plays at the percentile this row reports. |
+| `havoc` | `number` | Value of havoc rate at the percentile this row reports. |
+| `yardsrush` | `number` | Value of yards per rush at the percentile this row reports. |
+| `lineyards` | `number` | Value of line yards per rush at the percentile this row reports. |
+| `opportunity_run` | `number` | Value of opportunity-run rate (the share of rushes gaining 4 or more yards) at the percentile this row reports. |
+| `third_down_distance` | `number` | Value of average yards to go on third down at the percentile this row reports. |
+| `run_stopped` | `number` | Value of the run-stop rate at the percentile this row reports. A team-game's rate is its share of carries (a QB scramble counts as a carry, as in sdv-py's box score) that gain 2 yards or fewer, the box score's rushing_stopped_rate. |
+| `power_success` | `number` | Value of the power success rate at the percentile this row reports. A team-game's rate is its 3rd- and 4th-down carries with under 2 yards to go that gain the distance, over those carries (the box score's rushing_power_success_rate); team-games with fewer than 2 such attempts are left out. |
+| `season` | `number \| bigint` | Season of the ladder (the regular season the team-games come from). |
 
 ## `loadNflNgs`
 

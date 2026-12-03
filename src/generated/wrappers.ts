@@ -35,6 +35,19 @@ export const WRAPPERS: WrapperDef[] = [
     ]
   },
   {
+    "short": "leaderboard",
+    "family": "site_v2",
+    "scope": "golf",
+    "path": "/{sport}/leaderboard",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "event_id",
+        "queryKey": "event"
+      }
+    ]
+  },
+  {
     "short": "summary",
     "family": "site_v2",
     "scope": "universal",
@@ -6146,6 +6159,198 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "queryParams": [],
     "parser": "parse_nhl_web_draft_picks",
     "returnsSchema": "native/nhl_api_web/draft_tracker_picks_now"
+  },
+  {
+    "short": "partner_game_odds",
+    "publicName": "nhl_partner_game_odds",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/partner-game/{country_code}/now",
+    "pathParams": [
+      {
+        "name": "country_code",
+        "required": false,
+        "default": "US"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nhl_web_partner_game_odds",
+    "returnsSchema": "native/nhl_api_web/partner_game_odds"
+  },
+  {
+    "short": "playoff_bracket",
+    "publicName": "nhl_playoff_bracket",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/playoff-bracket/{year}",
+    "pathParams": [
+      {
+        "name": "year"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nhl_web_playoff_bracket",
+    "returnsSchema": "native/nhl_api_web/playoff_bracket"
+  },
+  {
+    "short": "playoff_carousel",
+    "publicName": "nhl_playoff_carousel",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/playoff-series/carousel/{season}",
+    "pathParams": [
+      {
+        "name": "season",
+        "transform": "format_nhl_season"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nhl_web_playoff_carousel",
+    "returnsSchema": "native/nhl_api_web/playoff_carousel"
+  },
+  {
+    "short": "ppt_replay",
+    "publicName": "nhl_ppt_replay",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/ppt-replay/{game_id}/{event_number}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      },
+      {
+        "name": "event_number"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nhl_web_ppt_replay",
+    "returnsSchema": "native/nhl_api_web/ppt_replay"
+  },
+  {
+    "short": "ppt_replay_goal",
+    "publicName": "nhl_ppt_replay_goal",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/ppt-replay/goal/{game_id}/{event_number}",
+    "pathParams": [
+      {
+        "name": "game_id"
+      },
+      {
+        "name": "event_number"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nhl_web_ppt_replay",
+    "returnsSchema": "native/nhl_api_web/ppt_replay_goal"
+  },
+  {
+    "short": "team_prospects",
+    "publicName": "nhl_team_prospects",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/prospects/{team}",
+    "pathParams": [
+      {
+        "name": "team"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nhl_web_team_prospects",
+    "returnsSchema": "native/nhl_api_web/team_prospects"
+  },
+  {
+    "short": "tv_schedule",
+    "publicName": "nhl_tv_schedule",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/network/tv-schedule/{date}",
+    "nowVariant": "/v1/network/tv-schedule/now",
+    "nowToggle": "date",
+    "pathParams": [
+      {
+        "name": "date",
+        "required": false
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nhl_web_tv_schedule",
+    "returnsSchema": "native/nhl_api_web/tv_schedule"
+  },
+  {
+    "short": "where_to_watch",
+    "publicName": "nhl_where_to_watch",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/where-to-watch",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_nhl_web_flat",
+    "returnsSchema": "native/nhl_api_web/where_to_watch"
+  },
+  {
+    "short": "postal_lookup",
+    "publicName": "nhl_postal_lookup",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/postal-lookup/{postal_code}",
+    "pathParams": [
+      {
+        "name": "postal_code"
+      }
+    ],
+    "queryParams": [],
+    "parser": "parse_nhl_web_flat",
+    "returnsSchema": "native/nhl_api_web/postal_lookup"
+  },
+  {
+    "short": "location",
+    "publicName": "nhl_location",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/location",
+    "pathParams": [],
+    "queryParams": [],
+    "parser": "parse_nhl_web_flat",
+    "returnsSchema": "native/nhl_api_web/location"
+  },
+  {
+    "short": "smartlinks",
+    "publicName": "nhl_smartlinks",
+    "flat": true,
+    "api": "nhl_api_web",
+    "host": "https://api-web.nhle.com",
+    "scope": "universal",
+    "path": "/v1/smartlinks",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "handle",
+        "queryKey": "handle"
+      }
+    ],
+    "parser": "parse_nhl_web_flat",
+    "returnsSchema": "native/nhl_api_web/smartlinks"
   },
   {
     "short": "skater_detail",
@@ -29394,7 +29599,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "def_team_id_nullable",
         "queryKey": "DefTeamID",
-        "default": "0"
+        "default": ""
       },
       {
         "name": "league_id",
@@ -29409,7 +29614,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "off_team_id_nullable",
         "queryKey": "OffTeamID",
-        "default": "0"
+        "default": ""
       },
       {
         "name": "per_mode_simple",
@@ -39252,7 +39457,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "def_team_id_nullable",
         "queryKey": "DefTeamID",
-        "default": "0"
+        "default": ""
       },
       {
         "name": "league_id",
@@ -39267,7 +39472,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "off_team_id_nullable",
         "queryKey": "OffTeamID",
-        "default": "0"
+        "default": ""
       },
       {
         "name": "per_mode_simple",

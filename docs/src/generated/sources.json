@@ -2,11 +2,11 @@
   "_generated": "tools/codegen/generate.mjs (tools/codegen/sources.mjs) — do not edit by hand",
   "totals": {
     "sources": 23,
-    "espnShorts": 126,
-    "espnLeagues": 40,
-    "flatWrappers": 1060,
+    "espnShorts": 127,
+    "espnLeagues": 42,
+    "flatWrappers": 1071,
     "flatFamilies": 27,
-    "loaders": 341
+    "loaders": 353
   },
   "sources": [
     {
@@ -18,7 +18,7 @@
           "api": "espn_site_v2",
           "label": "ESPN site v2",
           "host": "site.api.espn.com",
-          "count": 25,
+          "count": 26,
           "ownership": "vendored"
         },
         {
@@ -90,18 +90,20 @@
         "nwsl",
         "wwc",
         "wc",
-        "cricket"
+        "cricket",
+        "lacrosse",
+        "golf"
       ],
       "namespaces": [
         "<league>"
       ],
-      "wrapperCount": 126,
+      "wrapperCount": 127,
       "auth": "none",
       "ownership": "vendored",
       "parity": null,
       "descriptionFill": {
-        "filled": 6311,
-        "total": 9442
+        "filled": 6444,
+        "total": 9691
       },
       "docsPath": "/docs/reference/",
       "note": "Site v2 / Core v2 / Web v3 / FPI / CDN, one wrapper set bound on every league."
@@ -130,11 +132,11 @@
       "ownership": "vendored",
       "parity": {
         "verified": 126,
-        "total": 126
+        "total": 127
       },
       "descriptionFill": {
-        "filled": 10597,
-        "total": 10909
+        "filled": 10623,
+        "total": 10933
       },
       "docsPath": "/docs/nba/reference/native",
       "note": "NBA, G League and Summer League by `league_id`; TLS-impersonating transport, residential IP."
@@ -163,11 +165,11 @@
       "ownership": "vendored",
       "parity": {
         "verified": 110,
-        "total": 110
+        "total": 111
       },
       "descriptionFill": {
-        "filled": 9828,
-        "total": 10097
+        "filled": 9852,
+        "total": 10121
       },
       "docsPath": "/docs/wnba/reference/native",
       "note": "Same transport as stats.nba.com."
@@ -246,7 +248,7 @@
           "api": "nhl_api_web",
           "label": "NHL api-web (game feed)",
           "host": "api-web.nhle.com",
-          "count": 27,
+          "count": 38,
           "ownership": "vendored"
         },
         {
@@ -277,16 +279,16 @@
       "namespaces": [
         "nhl"
       ],
-      "wrapperCount": 127,
+      "wrapperCount": 138,
       "auth": "none",
       "ownership": "vendored",
       "parity": {
         "verified": 100,
-        "total": 108
+        "total": 117
       },
       "descriptionFill": {
-        "filled": 2993,
-        "total": 3105
+        "filled": 3209,
+        "total": 3321
       },
       "docsPath": "/docs/nhl/reference/native",
       "note": "api-web game feed, EDGE tracking, Stats REST and Records."
@@ -383,8 +385,8 @@
         "total": 67
       },
       "descriptionFill": {
-        "filled": 7905,
-        "total": 7905
+        "filled": 8009,
+        "total": 8009
       },
       "docsPath": "/docs/nfl/reference/native"
     },
@@ -793,7 +795,7 @@
           "api": "loaders:cfb",
           "label": "sdv.cfb loaders",
           "host": "github.com",
-          "count": 73,
+          "count": 76,
           "ownership": "loaders"
         },
         {
@@ -807,28 +809,28 @@
           "api": "loaders:mlb",
           "label": "sdv.mlb loaders",
           "host": "github.com",
-          "count": 35,
+          "count": 36,
           "ownership": "loaders"
         },
         {
           "api": "loaders:nba",
           "label": "sdv.nba loaders",
           "host": "github.com",
-          "count": 45,
+          "count": 49,
           "ownership": "loaders"
         },
         {
           "api": "loaders:nfl",
           "label": "sdv.nfl loaders",
           "host": "github.com",
-          "count": 31,
+          "count": 32,
           "ownership": "loaders"
         },
         {
           "api": "loaders:nhl",
           "label": "sdv.nhl loaders",
           "host": "github.com",
-          "count": 28,
+          "count": 29,
           "ownership": "loaders"
         },
         {
@@ -849,7 +851,7 @@
           "api": "loaders:wnba",
           "label": "sdv.wnba loaders",
           "host": "github.com",
-          "count": 36,
+          "count": 38,
           "ownership": "loaders"
         }
       ],
@@ -875,13 +877,13 @@
         "wbb",
         "wnba"
       ],
-      "wrapperCount": 341,
+      "wrapperCount": 353,
       "auth": "none",
       "ownership": "loaders",
       "parity": null,
       "descriptionFill": {
-        "filled": 15976,
-        "total": 16232
+        "filled": 16510,
+        "total": 16766
       },
       "docsPath": "/docs/reference/#dataset-loaders",
       "note": "Pre-built parquet datasets (`load*`) published as GitHub release assets."

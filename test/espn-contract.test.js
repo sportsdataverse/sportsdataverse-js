@@ -12,12 +12,17 @@ const toCamel = (s) => s.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase());
 const FAMILIES = new Set(['site_v2', 'site_v2_alt', 'web_v3', 'core_v2', 'fitt_v3', 'cdn']);
 // cdn.espn.com/core/{league}/{page}: keyed by the league slug only (no {sport}).
 const NO_SPORT = new Set(['cdn']);
-const SCOPES = new Set(['universal', 'ncaa', 'football', 'mlb']);
+const SCOPES = new Set(['universal', 'ncaa', 'football', 'mlb', 'golf']);
 
 /** Wrappers applicable to a league = scope in the league's scopes, and on its includePrefixes allowlist if any. */
 function applicable(league) {
   const scopes = new Set(league.scopes);
-  return WRAPPERS.filter((w) => scopes.has(w.scope) && (!w.includePrefixes || w.includePrefixes.includes(league.prefix)));
+  return WRAPPERS.filter(
+    (w) =>
+      scopes.has(w.scope) &&
+      (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+      (!league.endpoints || league.endpoints.includes(w.short))
+  );
 }
 
 /** Fill every path param that has no other resolution source, so URLs fully resolve. */

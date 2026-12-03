@@ -37,6 +37,13 @@ import {
   parse_nhl_web_player_spotlight,
   parse_nhl_web_draft_rankings,
   parse_nhl_web_playoff_series,
+  parse_nhl_web_partner_game_odds,
+  parse_nhl_web_flat,
+  parse_nhl_web_playoff_bracket,
+  parse_nhl_web_playoff_carousel,
+  parse_nhl_web_ppt_replay,
+  parse_nhl_web_team_prospects,
+  parse_nhl_web_tv_schedule,
 } from "./nhl_api_web.js";
 import {
   parse_edge_top10,
@@ -223,6 +230,13 @@ export const PARSERS: Record<string, FlatParserFn> = {
   parse_nhl_web_player_spotlight,
   parse_nhl_web_draft_rankings,
   parse_nhl_web_playoff_series,
+  parse_nhl_web_partner_game_odds,
+  parse_nhl_web_flat,
+  parse_nhl_web_playoff_bracket,
+  parse_nhl_web_playoff_carousel,
+  parse_nhl_web_ppt_replay,
+  parse_nhl_web_team_prospects,
+  parse_nhl_web_tv_schedule,
   // ---- NHL EDGE (player/team tracking) ----
   parse_edge_top10,
   parse_edge_detail,

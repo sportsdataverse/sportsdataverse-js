@@ -56,3 +56,15 @@ season (73, of which 71 count), play-in and postseason blocks. Served to
 `examples/97_sdvplot_player_gamelog.mjs` by `examples/_offline.mjs`;
 `test/tutorial-fixtures.test.js` checks the sha256 and re-derives the official
 regular season (71 games, 1,822 points).
+
+## golf/
+
+sportsdataverse-py's real ESPN golf captures (`tests/fixtures/espn/golf/` at
+`9e69a41eb27ecc445184898d711a308236d75261`; capture dates, URLs and the two trimmed
+scoreboards are described in that directory's README), each file byte for byte,
+gzipped (`gzip -9 -n`) and renamed `<league>_<file>.json.gz`. The four
+`*_leaderboard_<event id>` files pin a WD and a DQ filed as `STATUS_CUT` (2024 Genesis),
+PGA and LIV playoffs (2024 Sony Open, LIV Hong Kong), split-tee starts and a no-cut event
+(LIV Houston). `oracle.json.gz` is sdv-py's `parse_golf_leaderboard` output on each one,
+written by `tools/parity/golf_oracle.py` at the vendor pin; `test/parsers/golf.test.js`
+holds `parse_leaderboard` to it cell by cell. Regenerate it when the pin moves.

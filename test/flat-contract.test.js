@@ -83,7 +83,7 @@ describe('flat-API wrapper metadata invariants', () => {
 
   it('registers all four NHL native-API families with their endpoint counts', () => {
     const countFor = (api) => FLAT_WRAPPERS.filter((w) => w.api === api).length;
-    countFor('nhl_api_web').should.equal(27);
+    countFor('nhl_api_web').should.equal(38);
     countFor('nhl_edge').should.equal(35);
     countFor('nhl_stats_rest').should.equal(21);
     countFor('nhl_records').should.equal(44);

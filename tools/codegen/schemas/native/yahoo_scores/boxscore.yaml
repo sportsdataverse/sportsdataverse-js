@@ -6,102 +6,102 @@
 schema: boxscore
 kind: dataframe
 columns:
-- name: entity_id
-  type: character
-  description: ""
-- name: sub_id
-  type: character
-  description: ""
-- name: ncaaf_stat_type_102
-  type: character
-  description: ""
-- name: ncaaf_stat_type_103
-  type: character
-  description: ""
-- name: ncaaf_stat_type_105
-  type: character
-  description: ""
-- name: ncaaf_stat_type_104
-  type: character
-  description: ""
-- name: ncaaf_stat_type_106
-  type: character
-  description: ""
-- name: ncaaf_stat_type_111
-  type: character
-  description: ""
-- name: ncaaf_stat_type_112
-  type: character
-  description: ""
-- name: ncaaf_stat_type_108
-  type: character
-  description: ""
-- name: ncaaf_stat_type_109
-  type: character
-  description: ""
-- name: ncaaf_stat_type_113
-  type: character
-  description: ""
-- name: ncaaf_stat_type_202
-  type: character
-  description: ""
-- name: ncaaf_stat_type_203
-  type: character
-  description: ""
-- name: ncaaf_stat_type_205
-  type: character
-  description: ""
-- name: ncaaf_stat_type_206
-  type: character
-  description: ""
-- name: ncaaf_stat_type_207
-  type: character
-  description: ""
-- name: ncaaf_stat_type_411
-  type: character
-  description: ""
-- name: ncaaf_stat_type_412
-  type: character
-  description: ""
-- name: ncaaf_stat_type_407
-  type: character
-  description: ""
-- name: ncaaf_stat_type_408
-  type: character
-  description: ""
-- name: ncaaf_stat_type_410
-  type: character
-  description: ""
-- name: ncaaf_stat_type_409
-  type: character
-  description: ""
-- name: ncaaf_stat_type_502
-  type: character
-  description: ""
-- name: ncaaf_stat_type_503
-  type: character
-  description: ""
-- name: ncaaf_stat_type_505
-  type: character
-  description: ""
-- name: ncaaf_stat_type_506
-  type: character
-  description: ""
-- name: ncaaf_stat_type_507
-  type: character
-  description: ""
-- name: ncaaf_stat_type_508
-  type: character
-  description: ""
-- name: ncaaf_stat_type_509
-  type: character
-  description: ""
-- name: ncaaf_stat_type_511
-  type: character
-  description: ""
-- name: ncaaf_stat_type_512
-  type: character
-  description: ""
-- name: ncaaf_stat_type_513
-  type: character
-  description: ""
+  - name: entity_id
+    type: character
+    description: ""
+  - name: sub_id
+    type: character
+    description: "Second-level key of an id-keyed editorial collection, present when one entity holds many sub-records — a play id, a scoring-play id, or a stat variation such as \"ncaaf.stat_variation.2\"."
+  - name: ncaaf_stat_type_102
+    type: character
+    description: "Value recorded for the \"Completions\" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.102, abbreviated \"Comp\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_103
+    type: character
+    description: "Value recorded for the \"Attempts\" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.103, abbreviated \"Att\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_105
+    type: character
+    description: "Value recorded for the \"Yards\" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.105, abbreviated \"Yds\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_104
+    type: character
+    description: "Value recorded for the \"Completion Percentage\" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.104, abbreviated \"Pct\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_106
+    type: character
+    description: "Value recorded for the \"Yards per Attempt\" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.106, abbreviated \"Y/A\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_111
+    type: character
+    description: "Value recorded for the \"Sacks\" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.111, abbreviated \"Sack\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_112
+    type: character
+    description: "Value recorded for the \"Yards Lost\" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.112, abbreviated \"YdsL\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_108
+    type: character
+    description: "Value recorded for the \"Touchdowns\" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.108, abbreviated \"TD\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_109
+    type: character
+    description: "Value recorded for the \"Interceptions\" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.109, abbreviated \"Int\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_113
+    type: character
+    description: "Value recorded for the \"QB Rating\" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.113, abbreviated \"QBRat\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_202
+    type: character
+    description: "Value recorded for the \"Rushes\" statistic in Yahoo's Rushing category (stat type ncaaf.stat_type.202, abbreviated \"Rush\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_203
+    type: character
+    description: "Value recorded for the \"Yards\" statistic in Yahoo's Rushing category (stat type ncaaf.stat_type.203, abbreviated \"Yds\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_205
+    type: character
+    description: "Value recorded for the \"Average\" statistic in Yahoo's Rushing category (stat type ncaaf.stat_type.205, abbreviated \"Avg\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_206
+    type: character
+    description: "Value recorded for the \"Longest\" statistic in Yahoo's Rushing category (stat type ncaaf.stat_type.206, abbreviated \"Long\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_207
+    type: character
+    description: "Value recorded for the \"Touchdowns\" statistic in Yahoo's Rushing category (stat type ncaaf.stat_type.207, abbreviated \"TD\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_411
+    type: character
+    description: "Value recorded for the \"Extra Points Made\" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.411, abbreviated \"XPM\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_412
+    type: character
+    description: "Value recorded for the \"Extra Points Attempted\" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.412, abbreviated \"XPA\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_407
+    type: character
+    description: "Value recorded for the \"Total Made\" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.407, abbreviated \"FGM\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_408
+    type: character
+    description: "Value recorded for the \"Total Attempted\" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.408, abbreviated \"FGA\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_410
+    type: character
+    description: "Value recorded for the \"Long\" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.410, abbreviated \"Long\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_409
+    type: character
+    description: "Value recorded for the \"Percent\" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.409, abbreviated \"Pct\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_502
+    type: character
+    description: "Value recorded for the \"Kickoff Returns\" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.502, abbreviated \"KR\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_503
+    type: character
+    description: "Value recorded for the \"Yards\" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.503, abbreviated \"Yds\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_505
+    type: character
+    description: "Value recorded for the \"Average\" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.505, abbreviated \"Avg\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_506
+    type: character
+    description: "Value recorded for the \"Longest\" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.506, abbreviated \"Long\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_507
+    type: character
+    description: "Value recorded for the \"Touchdowns\" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.507, abbreviated \"TD\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_508
+    type: character
+    description: "Value recorded for the \"Punt Returns\" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.508, abbreviated \"PR\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_509
+    type: character
+    description: "Value recorded for the \"Yards\" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.509, abbreviated \"Yds\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_511
+    type: character
+    description: "Value recorded for the \"Average\" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.511, abbreviated \"Avg\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_512
+    type: character
+    description: "Value recorded for the \"Longest\" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.512, abbreviated \"Long\"), for the player or team on this boxscore row."
+  - name: ncaaf_stat_type_513
+    type: character
+    description: "Value recorded for the \"Touchdowns\" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.513, abbreviated \"TD\"), for the player or team on this boxscore row."

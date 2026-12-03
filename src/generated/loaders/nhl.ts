@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 28 dataset loaders for `sdv.nhl`: each reads a published
+// 29 dataset loaders for `sdv.nhl`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -24,6 +24,7 @@ import type {
   LoadNhlPbpLiteRow,
   LoadNhlPenaltiesRow,
   LoadNhlPlayerBoxscoresRow,
+  LoadNhlPregameSnapshotsRow,
   LoadNhlRostersRow,
   LoadNhlSchedulesRow,
   LoadNhlScoringRow,
@@ -47,6 +48,8 @@ const LOAD_NHL_PBP: ReleaseLoaderDef = {"fn":"load_nhl_pbp","url":"https://githu
  * Load `nhl_pbp_full` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_pbp_full
+ *
+ * Note: Shootouts: each attempt is a row with ``period_type == "SHOOTOUT"`` (period 5; shootouts are regular season only), a null ``xg`` and ``strength_state`` ``"1v0"`` or ``"0v1"`` (a few 2010 and 2020 rows read null or a skater count such as ``"5v5"``); an attempt that scores has ``event_type == "GOAL"``, as the NHL API reports it. From season 2015 (2014-15) on, those goals leave ``home_score`` / ``away_score`` level (in every game since 2021, and in all but at most two a season from 2015 to 2020), and the goal the official final credits the shootout winner is on no row. Earlier, the deciding goal's row often adds that one goal instead: every game in 2011-2013, 120 of 183 in 2010 and 29 of 178 in 2014. Count goals with ``pl.col("period_type") != "SHOOTOUT"`` (a penalty shot is also ``"1v0"``) and take a shootout game's final score from ``load_nhl_schedule()``.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -246,6 +249,8 @@ const LOAD_NHL_PBP_FULL: ReleaseLoaderDef = {"fn":"load_nhl_pbp_full","url":"htt
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_pbp_full
  *
+ * Note: Shootouts: each attempt is a row with ``period_type == "SHOOTOUT"`` (period 5; shootouts are regular season only), a null ``xg`` and ``strength_state`` ``"1v0"`` or ``"0v1"`` (a few 2010 and 2020 rows read null or a skater count such as ``"5v5"``); an attempt that scores has ``event_type == "GOAL"``, as the NHL API reports it. From season 2015 (2014-15) on, those goals leave ``home_score`` / ``away_score`` level (in every game since 2021, and in all but at most two a season from 2015 to 2020), and the goal the official final credits the shootout winner is on no row. Earlier, the deciding goal's row often adds that one goal instead: every game in 2011-2013, 120 of 183 in 2010 and 29 of 178 in 2014. Count goals with ``pl.col("period_type") != "SHOOTOUT"`` (a penalty shot is also ``"1v0"``) and take a shootout game's final score from ``load_nhl_schedule()``.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
@@ -267,6 +272,8 @@ const LOAD_NHL_PBP_LITE: ReleaseLoaderDef = {"fn":"load_nhl_pbp_lite","url":"htt
  * Load `nhl_pbp_lite` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_pbp_lite
+ *
+ * Note: Shootouts: each attempt is a row with ``period_type == "SHOOTOUT"`` (period 5; shootouts are regular season only), a null ``xg`` and ``strength_state`` ``"1v0"`` or ``"0v1"`` (a few 2010 and 2020 rows read null or a skater count such as ``"5v5"``); an attempt that scores has ``event_type == "GOAL"``, as the NHL API reports it. From season 2015 (2014-15) on, those goals leave ``home_score`` / ``away_score`` level (in every game since 2021, and in all but at most two a season from 2015 to 2020), and the goal the official final credits the shootout winner is on no row. Earlier, the deciding goal's row often adds that one goal instead: every game in 2011-2013, 120 of 183 in 2010 and 29 of 178 in 2014. Count goals with ``pl.col("period_type") != "SHOOTOUT"`` (a penalty shot is also ``"1v0"``) and take a shootout game's final score from ``load_nhl_schedule()``.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -326,6 +333,30 @@ const LOAD_NHL_PLAYER_BOXSCORES: ReleaseLoaderDef = {"fn":"load_nhl_player_boxsc
 export const loadNhlPlayerBoxscores = seasonLoader<LoadNhlPlayerBoxscoresRow>(LOAD_NHL_PLAYER_BOXSCORES);
 /** snake_case alias of {@link loadNhlPlayerBoxscores} (py/R parity). */
 export const load_nhl_player_boxscores = loadNhlPlayerBoxscores;
+
+const LOAD_NHL_PREGAME_SNAPSHOTS: ReleaseLoaderDef = {"fn":"load_nhl_pregame_snapshots","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_pregame_snapshots/nhl_pregame_snapshots_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `nhl_pregame_snapshots` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_pregame_snapshots
+ *
+ * Note: Pregame state captured every 30 minutes on game days (probable goalies with ESPN's Expected / Confirmed status, and the ESPN injury list), one row per state interval. Read it as of a decision time t with pregame_state_as_of (valid_from <= t < valid_to, null valid_to = still current), never past it: a row whose valid_from is after t was not known at t. Capture began 2026-11-25 (season 2027) and cannot be backfilled.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlPregameSnapshots({ seasons: 2027 });
+ */
+export const loadNhlPregameSnapshots = seasonLoader<LoadNhlPregameSnapshotsRow>(LOAD_NHL_PREGAME_SNAPSHOTS);
+/** snake_case alias of {@link loadNhlPregameSnapshots} (py/R parity). */
+export const load_nhl_pregame_snapshots = loadNhlPregameSnapshots;
 
 const LOAD_NHL_ROSTERS: ReleaseLoaderDef = {"fn":"load_nhl_rosters","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_rosters/rosters_{season}.parquet","minSeason":2010};
 

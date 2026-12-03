@@ -210,8 +210,21 @@ function flattenHeaders(headers: unknown): string[] {
   return out.concat(flat.slice(idx));
 }
 
+// Headers the API spells two ways for the same column, mapped to the spelling the
+// returns tables document (sdv-py `_HEADER_ALIASES`). The `SeasonHighs` /
+// `CareerHighs` sets of `playerprofilev2` and `playercareerstats` carry `STAT_VALUE`
+// for a player with games that season and `STATS_VALUE` in an older layout. A set
+// that already has the documented spelling keeps both columns as sent.
+const HEADER_ALIASES: Record<string, string> = { stats_value: "stat_value" };
+
+/** sdv-py `_canonical_headers`: rename the `HEADER_ALIASES` spellings to the documented ones. */
+function canonicalHeaders(headers: string[]): string[] {
+  const present = new Set(headers);
+  return headers.map((h) => (h in HEADER_ALIASES && !present.has(HEADER_ALIASES[h]) ? HEADER_ALIASES[h] : h));
+}
+
 function toRows(rs: ResultSet): Row[] {
-  const headers = flattenHeaders(rs.headers).map((h) => underscore(String(h)));
+  const headers = canonicalHeaders(flattenHeaders(rs.headers).map((h) => underscore(String(h))));
   if (!headers.length) return [];
   const rows = Array.isArray(rs.rowSet) ? rs.rowSet : [];
   const out: Row[] = [];

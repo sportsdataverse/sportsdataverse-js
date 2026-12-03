@@ -81,6 +81,15 @@ nhl_api_web:
   py/nhl_api_web/draft_rankings_now.json.gz: draft_rankings_now
   py/nhl_api_web/draft_rankings_2024_1.json.gz: draft_rankings
   py/nhl_api_web/playoff_series_20232024_a.json: playoff_series
+  py/nhl_api_web/partner_game_odds.json: partner_game_odds
+  py/nhl_api_web/playoff_bracket.json: playoff_bracket
+  py/nhl_api_web/playoff_carousel.json: playoff_carousel
+  py/nhl_api_web/ppt_replay.json: ppt_replay
+  py/nhl_api_web/ppt_replay_goal.json: ppt_replay_goal
+  py/nhl_api_web/team_prospects.json: team_prospects
+  py/nhl_api_web/tv_schedule.json: tv_schedule
+  py/nhl_api_web/postal_lookup.json: postal_lookup
+  py/nhl_api_web/location.json: location
 nhl_edge:
   py/nhl_edge/skater_detail.json: skater_detail
   py/nhl_edge/skater_comparison.json.gz: skater_comparison
@@ -531,6 +540,3 @@ fox:
   fox/cbk_event_data_pbp_first_half.json: event_data
 yahoo:
   yahoo/shangrila_season_stats_football_passing_ncaaf.json: season_stats_football_passing_ncaaf
-  yahoo/editorial_boxscore_ncaaf.json: editorial_boxscore
-  yahoo/editorial_boxscore_ncaaf_ala_at_uk.json: editorial_boxscore
-  yahoo/editorial_scoreboard_ncaaf.json: editorial_scoreboard

@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@162457499026b2cf06ab979302a7ffc34b1f357e
+# VENDORED from sportsdataverse/sportsdataverse-py@9e69a41eb27ecc445184898d711a308236d75261
 # tools/codegen/endpoints/espn_core_v2.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/espn_core_v2.yaml; shared changes land in sdv-py first.
@@ -34,6 +34,9 @@ endpoints:
   parser: parse_single_entity
   example_args:
     season: 2024
+  league_example_args:
+    lacrosse:
+      season: 2026
 - short: season_types
   scope: universal
   path: /{sport}/leagues/{league}/seasons/{season}/types
@@ -44,6 +47,9 @@ endpoints:
   parser: parse_items
   example_args:
     season: 2024
+  league_example_args:
+    lacrosse:
+      season: 2026
 - short: season_type
   scope: universal
   path: /{sport}/leagues/{league}/seasons/{season}/types/{season_type}
@@ -58,6 +64,10 @@ endpoints:
   example_args:
     season: 2024
     season_type: 2
+  league_example_args:
+    lacrosse:
+      season: 2026
+      season_type: 2
 - short: season_group
   scope: universal
   path: /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}
@@ -76,6 +86,11 @@ endpoints:
     season: 2024
     season_type: 2
     group_id: 80
+  league_example_args:
+    lacrosse:
+      season: 2026
+      season_type: 2
+      group_id: 118
 - short: season_groups
   scope: universal
   path: /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/groups
@@ -90,6 +105,10 @@ endpoints:
   example_args:
     season: 2024
     season_type: 2
+  league_example_args:
+    lacrosse:
+      season: 2026
+      season_type: 2
 - short: season_group_teams
   scope: universal
   path: /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/teams
@@ -113,6 +132,11 @@ endpoints:
     season: 2024
     season_type: 2
     group_id: 80
+  league_example_args:
+    lacrosse:
+      season: 2026
+      season_type: 2
+      group_id: 118
 - short: season_group_children
   scope: universal
   path: /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children
@@ -141,6 +165,12 @@ endpoints:
     season: 2024
     season_type: 2
     group_id: 80
+  league_example_args:
+    lacrosse:
+      league: 'mens-college-lacrosse'
+      season: 2026
+      season_type: 2
+      group_id: 90
 - short: season_type_leaders
   scope: universal
   path: /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/leaders
@@ -152,6 +182,10 @@ endpoints:
     type: int|str
     required: true
   parser: parse_items
+  docstring:
+    notes:
+    - >-
+      Soccer publishes its season leaders under season type 1, not 2 (eng.1 2025: type 1 answered, type 2 was 404, 2026-11-17).
   example_args:
     season: 2024
     season_type: 2
@@ -275,6 +309,9 @@ endpoints:
   parser: parse_items
   example_args:
     season: 2024
+  league_example_args:
+    lacrosse:
+      season: 2026
 - short: season_team
   scope: universal
   path: /{sport}/leagues/{league}/seasons/{season}/teams/{team_id}
@@ -289,6 +326,10 @@ endpoints:
   example_args:
     season: 2024
     team_id: '4'
+  league_example_args:
+    lacrosse:
+      season: 2026
+      team_id: '122896'
 - short: season_athletes
   scope: universal
   path: /{sport}/leagues/{league}/seasons/{season}/athletes
@@ -565,6 +606,9 @@ endpoints:
   parser: parse_single_entity
   example_args:
     event_id: '401584793'
+  league_example_args:
+    lacrosse:
+      event_id: '401867221'
 - short: event_competition
   scope: universal
   path: /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}
@@ -579,6 +623,9 @@ endpoints:
   parser: parse_single_entity
   example_args:
     event_id: '401584793'
+  league_example_args:
+    lacrosse:
+      event_id: '401867221'
 - short: event_competitors
   scope: universal
   path: /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors
@@ -593,6 +640,9 @@ endpoints:
   parser: parse_items
   example_args:
     event_id: '401584793'
+  league_example_args:
+    lacrosse:
+      event_id: '401867221'
 - short: event_competitor
   scope: universal
   path: /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}
@@ -612,6 +662,9 @@ endpoints:
     event_id: '401584793'
     team_id: '4'
   league_example_args:
+    lacrosse:
+      event_id: '401867221'
+      team_id: '122896'
     nba:
       event_id: '401584793'
       team_id: '15'
@@ -655,6 +708,10 @@ endpoints:
   example_args:
     event_id: '401584793'
     team_id: '4'
+  league_example_args:
+    lacrosse:
+      event_id: '401867221'
+      team_id: '122896'
 - short: event_competitor_statistics
   scope: universal
   path: /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics
@@ -744,6 +801,10 @@ endpoints:
     type: int
     default: 300
   parser: parse_items
+  docstring:
+    notes:
+    - >-
+      ESPN answers HTTP 400 "Probabilities are not supported" for a game that has not started (nba, nfl, college football) and for NHL and soccer games even when final (checked 2026-11-17). That answer raises ``NoDataError``, like a 404.
   example_args:
     event_id: '401584793'
 - short: event_plays
@@ -837,6 +898,9 @@ endpoints:
   parser: parse_single_entity
   example_args:
     event_id: '401584793'
+  league_example_args:
+    lacrosse:
+      event_id: '401867221'
 - short: event_officials
   scope: universal
   path: /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/officials
@@ -865,6 +929,9 @@ endpoints:
   parser: parse_items
   example_args:
     event_id: '401584793'
+  league_example_args:
+    lacrosse:
+      event_id: '401867221'
 - short: event_predictor
   scope: universal
   path: /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/predictor
@@ -968,6 +1035,10 @@ endpoints:
     type: int
     default: 1
   parser: parse_teams
+  league_example_args:
+    golf:
+      # the team shorts answer only for the team match-play leagues
+      league: tgl
 - short: team_core
   scope: universal
   path: /{sport}/leagues/{league}/teams/{team_id}
@@ -978,6 +1049,13 @@ endpoints:
   parser: parse_single_entity
   example_args:
     team_id: '4'
+  league_example_args:
+    lacrosse:
+      team_id: '122896'
+    golf:
+      # a team match-play league (pga answers 400); probed 2026-11-26
+      league: tgl
+      team_id: '130349'
 - short: venues
   scope: universal
   path: /{sport}/leagues/{league}/venues
@@ -1018,6 +1096,9 @@ endpoints:
   parser: parse_single_entity
   example_args:
     franchise_id: '2'
+  league_example_args:
+    lacrosse:
+      franchise_id: '122896'
 # The season-less /leagues/{league}/coaches list 404s at ESPN for every league
 # (verified nfl/nba/cfb) -- removed. The season-scoped `season_coaches`
 # (/seasons/{season}/coaches) is the working coaches list; the coach-detail
@@ -1114,7 +1195,13 @@ endpoints:
 - short: leaders_core
   scope: universal
   path: /{sport}/leagues/{league}/leaders
+  summary: >-
+    All-time league leaders. ESPN ignores ``season`` here (nba with and without ``season=2015`` returned the same career totals, 2026-11-17).
   parser: parse_items
+  docstring:
+    notes:
+    - >-
+      Published for nba, nfl, nhl and mlb. College football, college basketball and soccer answer HTTP 400 ("getLeadersAllTime not supported") and the WNBA 404, both raised as ``NoDataError``. For one season use the ``season_type_leaders`` wrapper.
 - short: league_notes
   scope: universal
   path: /{sport}/leagues/{league}/notes
@@ -1197,6 +1284,12 @@ endpoints:
     season: 2024
     season_type: 2
     week: 1
+  league_example_args:
+    lacrosse:
+      league: 'mens-college-lacrosse'
+      season: 2026
+      season_type: 2
+      week: 1
 - short: season_qbr
   scope: football
   path: /{sport}/leagues/{league}/seasons/{season}/types/{season_type}[/groups/{group_id}]/qbr/{split}
