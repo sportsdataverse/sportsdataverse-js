@@ -24,7 +24,7 @@ const TYPE_ONLY = [
 // floors when each report landed; they are only ever raised
 const GATE_MIN = { lines: 94, functions: 95, branches: 84 }; // hand-written (.c8rc.json)
 const ALL_MIN = { lines: 99 }; // Codecov, 99.74% measured: a tripwire for a counted type-only module
-const GENERATED_MIN = { lines: 99, functions: 31 }; // functions 31.78%: 1818 of 5720 generated functions
+const GENERATED_MIN = { lines: 99, functions: 88 }; // functions 88.56%: 5066 of 5720 (31.78% before every ESPN wrapper was called)
 
 // a c8 exclude glob as a RegExp over a repo-relative posix path (`**` any depth, `*` within a segment)
 const globRe = (g) =>

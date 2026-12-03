@@ -12,5 +12,5 @@
   "temp-directory": "coverage/tmp",
   "check-coverage": true,
   "lines": 99,
-  "functions": 31
+  "functions": 88
 }
