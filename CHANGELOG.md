@@ -8,6 +8,10 @@ and renders at <https://js.sportsdataverse.org/CHANGELOG>.
 
 ### Changed
 
+#### Vendor sync to sportsdataverse-py `c8151bdea1`
+
+- The vendored sdv-py codegen YAML follows sportsdataverse-py@c8151bdea148 (was 9e69a41eb2). Only the pin moves: the two upstream commits (`mbb_ncaa_*` play-by-play order repairs, `wexp` Elo) change no codegen YAML, schema or `releases.yaml`.
+
 #### Vendor sync to sportsdataverse-py `9e69a41eb2` (fixes the weekly vendor-sync, #137)
 
 - The vendored sdv-py codegen YAML, returns schemas and `releases.yaml` follow sportsdataverse-py@9e69a41eb27ecc445184898d711a308236d75261 (was 162457499026).
