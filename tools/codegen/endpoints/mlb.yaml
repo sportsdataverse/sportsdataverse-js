@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@9e69a41eb27ecc445184898d711a308236d75261
+# VENDORED from sportsdataverse/sportsdataverse-py@c8151bdea148483c12483cb2ad44b8f1612559b7
 # tools/codegen/endpoints/mlb_api.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/mlb.yaml; shared changes land in sdv-py first.
