@@ -9,12 +9,17 @@ import { ESPN_ENDPOINT_PARSERS, SECTIONED_ENDPOINTS, parserForEndpoint } from '.
 // Every exported ESPN wrapper, on every league that exposes it, CALLED (no network). espn-contract.test.js
 // checks the wrapper table through resolveRequest(def, ...); this calls the generated functions themselves,
 // through a stub transport, so a wrapper bound to the wrong definition or league config fails here:
-//   - raw mode: the request is exactly resolveRequest(def, league, params), and the payload comes back as served
+//   - raw mode: the request is exactly resolveRequest(def, league, params), and the payload comes back as served.
+//     Each wrapper is called twice: with the required path params only (a league-param league left on its own
+//     default league), and with every declared query and path param set to a non-default value (a league-param
+//     league overridden), so a wrapper that drops, renames or mis-defaults a param fails.
 //   - parsed mode (an endpoint with a recorded capture, on a league that uses the shared parser): the answer
-//     equals that parser applied to the same capture, and holds rows. Only the CAPTURES endpoints below have a
+//     equals that parser applied to the same capture, and holds rows. Only the 9 CAPTURES endpoints below have a
 //     recording; every other ESPN_ENDPOINT_PARSERS entry is checked in raw mode only (its request, not its parse).
-// Payloads are recorded ESPN responses in test/fixtures/espn. The *_nba.json set came with the parser layer
-// (#37, 2026-06-17); README.md there gives the request of teams_site_nba.json, the cdn/ set and the rest.
+//     Golf's sport-specific scoreboard/leaderboard parsers are checked in test/parsers/golf.test.js.
+// Payloads are recorded ESPN responses in test/fixtures/espn: scoreboard, standings, summary, news, injuries,
+// leaders and team_roster _nba.json came with the parser layer (#37, 2026-06-17); README.md there gives the
+// request of teams_site_nba.json (#72) and of rankings_mbb.json.gz (trimmed by sdv-py, as it notes).
 
 const load = (name) => {
   const buf = readFileSync(fileURLToPath(new URL(`fixtures/espn/${name}`, import.meta.url)));
@@ -44,11 +49,28 @@ const applicable = (league) => {
       (!league.endpoints || league.endpoints.includes(w.short))
   );
 };
+// required path params only; a league-param league keeps its own default league
 const minimalParams = (league, def) => {
   const params = {};
-  if (league.leagueParam) params.league = league.league;
   for (const p of def.pathParams || []) {
     if (p.default === undefined && p.defaultFrom === undefined) params[p.name] = 12345;
+  }
+  return params;
+};
+// a value no declared default equals
+const other = (dflt, name) =>
+  typeof dflt === 'number' ? dflt + 7 : typeof dflt === 'boolean' ? !dflt : dflt === undefined ? `v_${name}` : `${dflt}_x`;
+// every declared param set to a non-default value: query params, path params (a `defaultFrom` path param is
+// left to its source), and the league of a league-param league
+const fullParams = (league, def) => {
+  const params = minimalParams(league, def);
+  if (league.leagueParam) params.league = 'zz.9';
+  for (const q of def.queryParams || []) params[q.name] = q.transform === 'bool_str' ? !q.default : other(q.default, q.name);
+  for (const p of def.pathParams || []) {
+    if (p.defaultFrom === undefined && p.default !== undefined) params[p.name] = other(p.default, p.name);
+  }
+  for (const p of def.pathParams || []) {
+    if (p.defaultFrom !== undefined && params[p.defaultFrom] === undefined) params[p.defaultFrom] = 2031;
   }
   return params;
 };
@@ -80,14 +102,18 @@ describe('every generated ESPN wrapper, called through a stub transport', () => 
         const pub = league.publicShorts?.[w.short] ?? w.publicShort ?? w.short;
         const fn = ns[toCamel(`espn_${league.prefix}_${pub}`)];
         (typeof fn).should.equal('function', `${league.prefix}.${pub}`);
-        const params = minimalParams(league, w);
-        const want = resolveRequest(w, league, params);
-        seen = null;
-        const got = await fn(params);
-        should.exist(seen, `${w.short}: no request`);
-        seen.url.should.equal(want.url, `${w.short}: url`);
-        defined(seen.query).should.eql(defined(want.query), `${w.short}: query`);
-        got.should.eql(RAW, `${w.short}: raw payload`);
+        for (const [kind, params] of [
+          ['minimal', minimalParams(league, w)],
+          ['every param', fullParams(league, w)],
+        ]) {
+          const want = resolveRequest(w, league, params);
+          seen = null;
+          const got = await fn(structuredClone(params));
+          should.exist(seen, `${w.short} (${kind}): no request`);
+          seen.url.should.equal(want.url, `${w.short} (${kind}): url`);
+          defined(seen.query).should.eql(defined(want.query), `${w.short} (${kind}): query`);
+          got.should.eql(RAW, `${w.short} (${kind}): raw payload`);
+        }
       }
     });
   }
@@ -96,8 +122,8 @@ describe('every generated ESPN wrapper, called through a stub transport', () => 
     const parsed = applicable(league).filter(
       (w) => CAPTURES[w.short] && parserForEndpoint(w.short, league.sport) === ESPN_ENDPOINT_PARSERS[w.short]
     );
-    if (!parsed.length) continue;
     it(`${league.prefix}: { parsed: true } returns the shared parser's answer on a recorded capture`, async () => {
+      parsed.length.should.be.above(0, `${league.prefix}: no captured endpoint uses the shared parser`);
       const ns = sdv[league.prefix];
       for (const w of parsed) {
         const pub = league.publicShorts?.[w.short] ?? w.publicShort ?? w.short;
