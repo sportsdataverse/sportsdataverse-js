@@ -56,7 +56,8 @@ Useful scripts:
 | `npm run build` | compile TypeScript to `dist/` |
 | `npm run typecheck:strict` | `tsc -p tsconfig.strict.json` (equals the build; CI) |
 | `npm test` | Mocha suite over `test/**/*.test.js` under **c8** (no network; coverage thresholds enforced) |
-| `npm run coverage:generated` | re-report the last run over `dist/generated/**` alone (not gated) |
+| `npm run coverage:generated` | re-report the last run over the generated runtime modules alone (`.c8rc.generated.json`; fails below its functions floor) |
+| `npm run coverage:all` | re-report the last run with generated runtime code counted (`.c8rc.all.json`, the Codecov report; function floor) |
 | `npm run docs:examples` / `docs:examples:check` | refresh / **gate** the frozen guide + tutorial outputs and `examples-source.json` |
 | `npm run api:report` | rewrite the API Extractor reports `etc/*.api.md` from the built `.d.ts`; commit them with any public-API change |
 | `npm run api:check` | **API gate** (CI) — fails if `etc/*.api.md` is stale |
@@ -358,8 +359,18 @@ for the wire cases the tests replay.
   generated modules are contract-tested by the codegen suites) and `npm test` fails
   below **lines 94 / functions 95 / branches 84** — the measured baseline at the time
   the gate landed. The thresholds are never lowered; raise them when the measured
-  number rises. `npm run coverage:generated` reports the generated tree separately.
-  CI uploads `coverage/lcov.info`.
+  number rises.
+- **Codecov counts generated code.** After `npm test`, `npm run coverage:all` re-reports
+  the same run with `.c8rc.all.json`: `dist/**` minus only the type-only emit of
+  `dist/generated/{rows,loader_rows,params}` (it compiles to `export {};`, which
+  `test/coverage-config.test.js` checks). CI uploads that report, `coverage-all/lcov.info`,
+  to Codecov.
+- **Generated code is tracked by function coverage.** A generated wrapper is a one-line
+  arrow function, so its line reads covered whether it was called or not. `npm run
+  coverage:generated` (`.c8rc.generated.json`) re-reports the same run over the generated
+  runtime modules alone and fails CI below its **functions** floor. The README's
+  "generated fns" badge reads that floor from `main`. Raise it when the measured number
+  rises; never lower it.
 - Live suites are gated: `SDV_LIVE=1` (ESPN + keyless families, run by the weekly
   `live-smoke.yml`); `SDV_NBA_STATS_LIVE=1` (stats.nba.com / stats.wnba.com),
   `SDV_TORVIK_LIVE=1` (barttorvik.com 403s datacenter IPs) and

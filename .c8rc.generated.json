@@ -1,0 +1,10 @@
+{
+  "all": true,
+  "include": ["dist/generated/**"],
+  "exclude": ["dist/generated/rows/**", "dist/generated/loader_rows/**", "dist/generated/params/**"],
+  "reporter": ["text-summary"],
+  "report-dir": "coverage-generated",
+  "temp-directory": "coverage/tmp",
+  "check-coverage": true,
+  "functions": 31
+}

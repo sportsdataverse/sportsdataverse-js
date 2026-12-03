@@ -4,6 +4,11 @@
 
 ### Changed
 
+#### Codecov counts generated code
+
+- CI re-reports the test run with `.c8rc.all.json` (`npm run coverage:all`) and uploads that to Codecov: the generated runtime modules now count, and only the type-only emit of `dist/generated/{rows,loader_rows,params}` is left out. The hand-written gate in `.c8rc.json` is unchanged.
+- `npm run coverage:generated` now re-reports over the generated runtime modules alone (`.c8rc.generated.json`) and fails below a **functions** floor, 31% (measured 31.78%: 1,818 of 5,720 generated functions are called by the suite). A generated wrapper is a one-line arrow function, so its line coverage reads 100% whether it was called or not; function coverage is the number that tracks generated code. The README shows the floor as a badge next to the Codecov badge.
+
 #### Vendor sync to sportsdataverse-py `c8151bdea1`
 
 - The vendored sdv-py codegen YAML follows sportsdataverse-py@c8151bdea148 (was 9e69a41eb2). Only the pin moves: the two upstream commits (`mbb_ncaa_*` play-by-play order repairs, `wexp` Elo) change no codegen YAML, schema or `releases.yaml`.

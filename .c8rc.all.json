@@ -1,0 +1,21 @@
+{
+  "all": true,
+  "include": [
+    "dist/**"
+  ],
+  "exclude": [
+    "dist/generated/rows/**",
+    "dist/generated/loader_rows/**",
+    "dist/generated/params/**"
+  ],
+  "reporter": [
+    "text-summary",
+    "lcov"
+  ],
+  "report-dir": "coverage-all",
+  "temp-directory": "coverage/tmp",
+  "check-coverage": true,
+  "lines": 99,
+  "functions": 40,
+  "branches": 88
+}
