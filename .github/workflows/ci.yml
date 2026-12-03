@@ -74,12 +74,14 @@ jobs:
       # functions floor, which the README badge shows.
       - name: Coverage incl. generated code (Codecov report, generated function floor)
         shell: bash
+        # bash runs with -eo pipefail: a c8 threshold failure fails the step; 2>&1 puts c8's
+        # threshold message in the step summary too
         run: |
           set -o pipefail
-          npm run -s coverage:all | tee -a "$GITHUB_STEP_SUMMARY"
-          npm run -s coverage:generated | tee -a "$GITHUB_STEP_SUMMARY"
-      # `npm test` runs mocha under c8 (.c8rc.json: dist/** minus dist/generated/**,
-      # thresholds fail the run). Keep the lcov report for inspection.
+          npm run -s coverage:all 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          npm run -s coverage:generated 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      # The hand-written report of `npm test` (.c8rc.json: dist/** minus dist/generated/**,
+      # thresholds fail the run). Keep its lcov report for inspection.
       - name: Upload coverage (lcov)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         if: always()
@@ -87,7 +89,7 @@ jobs:
           name: coverage-node-${{ matrix.node-version }}
           path: coverage/lcov.info
           if-no-files-found: error
-      # Codecov (the README badge), generated code included (coverage-all/, the step above). c8 remaps dist/
+      # Codecov (the README badge), generated code included (coverage-all/, from the coverage step). c8 remaps dist/
       # to src/ through the tsc source maps. The org CODECOV_TOKEN;
       # a fork's pull request gets an empty one, which Codecov accepts for forks. fail_ci_if_error stops the
       # uploader on a failed signature or checksum check (it would otherwise run the downloaded binary);

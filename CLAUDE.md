@@ -93,6 +93,8 @@ npm run build           # tsc -> dist/
 npm run typecheck       # tsc --noEmit
 npm test                # c8 + mocha (no network) — runs `npm run build` first via pretest;
                         # c8 thresholds (lines / functions / branches) are a GATE: never lower them
+npm run coverage:all    # re-report that run with generated runtime code counted (.c8rc.all.json, Codecov)
+npm run coverage:generated  # the generated runtime modules alone; GATE on their functions floor
 
 npm run codegen         # regenerate src/generated + docs/docs/reference + playground JSON
 npm run codegen:check   # DRIFT GATE — fails if committed generated output is stale
