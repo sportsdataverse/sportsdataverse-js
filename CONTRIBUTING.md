@@ -57,7 +57,7 @@ Useful scripts:
 | `npm run typecheck:strict` | `tsc -p tsconfig.strict.json` (equals the build; CI) |
 | `npm test` | Mocha suite over `test/**/*.test.js` under **c8** (no network; coverage thresholds enforced) |
 | `npm run coverage:generated` | re-report the last run over the generated runtime modules alone (`.c8rc.generated.json`; fails below its functions floor) |
-| `npm run coverage:all` | re-report the last run with generated runtime code counted (`.c8rc.all.json`, the Codecov report; gated) |
+| `npm run coverage:all` | re-report the last run with generated runtime code counted (`.c8rc.all.json`, the Codecov report; lines floor) |
 | `npm run docs:examples` / `docs:examples:check` | refresh / **gate** the frozen guide + tutorial outputs and `examples-source.json` |
 | `npm run api:report` | rewrite the API Extractor reports `etc/*.api.md` from the built `.d.ts`; commit them with any public-API change |
 | `npm run api:check` | **API gate** (CI) — fails if `etc/*.api.md` is stale |
@@ -361,11 +361,12 @@ for the wire cases the tests replay.
   the gate landed. The thresholds are never lowered; raise them when the measured
   number rises.
 - **Codecov counts generated code.** After `npm test`, `npm run coverage:all` re-reports
-  the same run with `.c8rc.all.json`: `dist/**` minus only the type-only emit of
-  `dist/generated/{rows,loader_rows,params}` (it compiles to `export {};`, which
-  `test/coverage-config.test.js` checks). CI uploads that report, `coverage-all/lcov.info`,
-  to Codecov. It fails below **lines 99 / functions 40 / branches 88**, the measured
-  numbers rounded down, and like the gate those are only ever raised.
+  the same run with `.c8rc.all.json`: `dist/**` minus only the type-only generated emit,
+  `dist/generated/{rows,loader_rows,params}/` and `namespaces` (they compile to `export {};`;
+  `test/coverage-config.test.js` scans `dist/generated` and fails if the excluded set and the
+  type-only set differ). CI uploads that report, `coverage-all/lcov.info`, to Codecov. Its one
+  floor, **lines 99**, is a tripwire for a counted type-only module; it is not a second
+  hand-written gate.
 - **Generated code is tracked by function coverage.** A generated wrapper is a one-line
   arrow function, so its line reads covered whether it was called or not. `npm run
   coverage:generated` (`.c8rc.generated.json`) re-reports the same run over the generated

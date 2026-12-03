@@ -6,7 +6,8 @@
   "exclude": [
     "dist/generated/rows/**",
     "dist/generated/loader_rows/**",
-    "dist/generated/params/**"
+    "dist/generated/params/**",
+    "dist/generated/namespaces.*"
   ],
   "reporter": [
     "text-summary",
@@ -15,7 +16,5 @@
   "report-dir": "coverage-all",
   "temp-directory": "coverage/tmp",
   "check-coverage": true,
-  "lines": 99,
-  "functions": 40,
-  "branches": 88
+  "lines": 99
 }

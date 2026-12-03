@@ -66,7 +66,8 @@ sportsdataverse-py's. `CLAUDE.md` is the deep-dive; this file is the short versi
 - **Coverage thresholds are never lowered.** `npm test` runs mocha under c8
   (`.c8rc.json`: lines 94 / functions 95 / branches 84 over `dist/**` minus
   `dist/generated/**`); a measured rise may raise them. Codecov gets `npm run coverage:all`
-  (`.c8rc.all.json`, generated runtime modules counted). Generated code is tracked by function
+  (`.c8rc.all.json`, generated runtime modules counted, type-only emit excluded, lines floor 99).
+  Generated code is tracked by function
   coverage: `npm run coverage:generated` (`.c8rc.generated.json`) gates its functions floor (the
   README badge), never lowered either.
 - **Tests are no-network.** Mocha + `should`; live suites sit behind `SDV_LIVE=1`

@@ -67,19 +67,21 @@ jobs:
       - name: Test
         run: npm test
       # The same run re-reported with the generated runtime modules counted (.c8rc.all.json: dist/** minus
-      # the type-only emit of dist/generated/{rows,loader_rows,params}, which compiles to `export {};`).
-      # This is what Codecov gets. Generated wrappers are one-line arrow functions, so their line coverage
-      # reads 100% whether called or not: function coverage is the number that tracks them, and
-      # coverage:generated (.c8rc.generated.json, the generated runtime modules alone) fails below its
-      # functions floor, which the README badge shows.
-      - name: Coverage incl. generated code (Codecov report, generated function floor)
+      # the type-only generated emit, rows/ loader_rows/ params/ and namespaces, which compiles to
+      # `export {};`). This is what Codecov gets; its one floor, lines 99, trips if a type-only module is
+      # counted. Generated wrappers are one-line arrow functions, so their line coverage reads 100% whether
+      # called or not: function coverage is the number that tracks them, and coverage:generated
+      # (.c8rc.generated.json, the generated runtime modules alone) fails below its functions floor, which
+      # the README badge shows. test/coverage-config.test.js keeps this step enforcing.
+      - name: Coverage incl. generated code (Codecov report + generated functions gate)
         shell: bash
         # bash runs with -eo pipefail: a c8 threshold failure fails the step; 2>&1 puts c8's
-        # threshold message in the step summary too
+        # threshold message in the step summary too, fenced so its ==== rule is not a heading
         run: |
-          set -o pipefail
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
           npm run -s coverage:all 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           npm run -s coverage:generated 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
       # The hand-written report of `npm test` (.c8rc.json: dist/** minus dist/generated/**,
       # thresholds fail the run). Keep its lcov report for inspection.
       - name: Upload coverage (lcov)
@@ -87,7 +89,9 @@ jobs:
         if: always()
         with:
           name: coverage-node-${{ matrix.node-version }}
-          path: coverage/lcov.info
+          path: |
+            coverage/lcov.info
+            coverage-all/lcov.info
           if-no-files-found: error
       # Codecov (the README badge), generated code included (coverage-all/, from the coverage step). c8 remaps dist/
       # to src/ through the tsc source maps. The org CODECOV_TOKEN;

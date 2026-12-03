@@ -10,8 +10,8 @@ and renders at <https://js.sportsdataverse.org/CHANGELOG>.
 
 #### Codecov counts generated code
 
-- CI re-reports the test run with `.c8rc.all.json` (`npm run coverage:all`) and uploads that to Codecov: the generated runtime modules now count, and only the type-only emit of `dist/generated/{rows,loader_rows,params}` is left out. The hand-written gate in `.c8rc.json` is unchanged.
-- `npm run coverage:generated` now re-reports over the generated runtime modules alone (`.c8rc.generated.json`) and fails below a **functions** floor, 31% (measured 31.78%: 1,818 of 5,720 generated functions are called by the suite). A generated wrapper is a one-line arrow function, so its line coverage reads 100% whether it was called or not; function coverage is the number that tracks generated code. The README shows the floor as a badge next to the Codecov badge.
+- CI re-reports the test run with `.c8rc.all.json` (`npm run coverage:all`) and uploads that to Codecov: the generated runtime modules now count, and only the type-only generated emit is left out (`dist/generated/{rows,loader_rows,params}/` and `namespaces`, which compile to `export {};`; `test/coverage-config.test.js` scans for them). Its one floor, lines 99, trips if a type-only module is counted. The hand-written gate in `.c8rc.json` is unchanged.
+- `npm run coverage:generated` now re-reports over the generated runtime modules alone (`.c8rc.generated.json`) and fails below a **functions** floor, 31% (measured 31.78%: 1,818 of 5,720 generated functions are called by the suite). A generated wrapper is a one-line arrow function, so its line coverage reads 100% whether it was called or not; function coverage is the number that tracks generated code. The README shows the floor as a badge next to the Codecov badge, now labelled "coverage (lines, incl. generated)".
 
 #### Vendor sync to sportsdataverse-py `c8151bdea1`
 

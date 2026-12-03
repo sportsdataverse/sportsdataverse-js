@@ -1,10 +1,16 @@
 {
   "all": true,
   "include": ["dist/generated/**"],
-  "exclude": ["dist/generated/rows/**", "dist/generated/loader_rows/**", "dist/generated/params/**"],
+  "exclude": [
+    "dist/generated/rows/**",
+    "dist/generated/loader_rows/**",
+    "dist/generated/params/**",
+    "dist/generated/namespaces.*"
+  ],
   "reporter": ["text-summary"],
   "report-dir": "coverage-generated",
   "temp-directory": "coverage/tmp",
   "check-coverage": true,
+  "lines": 99,
   "functions": 31
 }
