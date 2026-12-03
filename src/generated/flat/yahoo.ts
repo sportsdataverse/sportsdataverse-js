@@ -644,7 +644,8 @@ const EDITORIAL_BOXSCORE_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_yahoo_scores_boxscore",
-  "returnsSchema": "native/yahoo_scores/boxscore"
+  "returnsSchema": "native/yahoo_scores/boxscore",
+  "deprecated": "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0."
 };
 
 /**
@@ -659,9 +660,13 @@ const EDITORIAL_BOXSCORE_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooEditorialBoxscore({ game_id: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports
+ * @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
  */
 export const yahooEditorialBoxscore: Wrapper<Row[], YahooEditorialBoxscoreParams> = (params: WrapperParams = {}) => callFlat(EDITORIAL_BOXSCORE_DEF, params);
-/** snake_case alias of {@link yahooEditorialBoxscore} (py/R parity). */
+/**
+ * snake_case alias of {@link yahooEditorialBoxscore} (py/R parity).
+ * @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
+ */
 export const yahoo_editorial_boxscore = yahooEditorialBoxscore;
 
 const EDITORIAL_SCOREBOARD_DEF: WrapperDef = {
@@ -699,7 +704,8 @@ const EDITORIAL_SCOREBOARD_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_yahoo_scores_scoreboard",
-  "returnsSchema": "native/yahoo_scores/scoreboard"
+  "returnsSchema": "native/yahoo_scores/scoreboard",
+  "deprecated": "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0."
 };
 
 /**
@@ -717,9 +723,13 @@ const EDITORIAL_SCOREBOARD_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooEditorialScoreboard({});
  * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports
+ * @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
  */
 export const yahooEditorialScoreboard: Wrapper<Row[], YahooEditorialScoreboardParams> = (params: WrapperParams = {}) => callFlat(EDITORIAL_SCOREBOARD_DEF, params);
-/** snake_case alias of {@link yahooEditorialScoreboard} (py/R parity). */
+/**
+ * snake_case alias of {@link yahooEditorialScoreboard} (py/R parity).
+ * @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
+ */
 export const yahoo_editorial_scoreboard = yahooEditorialScoreboard;
 
 const FEATURED_GAME_IDS_DEF: WrapperDef = {

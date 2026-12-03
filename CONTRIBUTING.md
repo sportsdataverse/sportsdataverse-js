@@ -83,9 +83,9 @@ Three kinds of callables:
 
 - **ESPN** (`espn_site_v2.yaml`, `espn_core_v2.yaml`, `espn_web_v3.yaml`,
   `espn_fitt_v3.yaml`, `espn_cdn.yaml`) — one core, parameterized on `(sport, league)`
-  slugs: **126 endpoint short names** exposed across **40 leagues** as
+  slugs: **127 endpoint short names** exposed across **42 leagues** as
   `espn_<league>_<short>` + `espn<League><Short>`.
-- **Flat APIs** (non-ESPN absolute hosts) — **1060 wrappers across 27 families**:
+- **Flat APIs** (non-ESPN absolute hosts) — **1071 wrappers across 27 families**:
   **14 league families** (MLB Stats, Statcast, NHL ×4, NFL.com, PFF API, NFL Pro,
   KenPom, MLS, NWSL, stats.nba.com, stats.wnba.com) merged onto their league
   namespace, and **13 provider families** (Odds / 247 RDB + site pages / old 247 /
@@ -93,7 +93,7 @@ Three kinds of callables:
   standalone `sdv.<provider>.*` namespaces. `npm run codegen` prints the current
   counts.
 
-- **Release loaders** — **341 `load*` functions**, one per entry of sdv-py's
+- **Release loaders** — **353 `load*` functions**, one per entry of sdv-py's
   `releases.yaml` (see [Release dataset loaders](#release-dataset-loaders)).
 
 Every wrapper returns raw JSON by default; `{ parsed: true }` runs it through a
@@ -134,6 +134,8 @@ The ESPN family files are **vendored from sdv-py** (see the next section), so:
    sync PR).
 3. Register its parser in `ESPN_ENDPOINT_PARSERS` (`src/parsers/espn.ts`) and
    `tools/codegen/endpoints/espn_parser_map.yaml` (the coverage test requires one).
+   If one sport parses it differently, add the pair to `ESPN_SPORT_PARSER_OVERRIDES`
+   and the map's `sport_overrides:` block too.
 4. `npm run codegen` and commit the regenerated output.
 5. Add or extend a Mocha test under `test/`.
 
@@ -257,7 +259,7 @@ npm run codegen                 # then regenerate as usual
 
 ## Release dataset loaders
 
-The 341 `load*` functions read the published SportsDataverse / nflverse release
+The 353 `load*` functions read the published SportsDataverse / nflverse release
 parquet. They are generated, not hand-written:
 
 - **Source of truth:** sdv-py's `releases.yaml` (vendored verbatim to

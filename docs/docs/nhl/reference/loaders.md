@@ -14,7 +14,7 @@ sidebar_position: 50
 
 # `sdv.nhl` — dataset loaders
 
-28 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+29 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -36,6 +36,7 @@ sidebar_position: 50
 | [`loadNhlPbpLite`](#loadnhlpbplite) | [nhl_pbp_lite](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_pbp_lite) | 2010+ |
 | [`loadNhlPenalties`](#loadnhlpenalties) | [nhl_penalties](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_penalties) | 2010+ |
 | [`loadNhlPlayerBoxscores`](#loadnhlplayerboxscores) | [nhl_player_boxscores](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_boxscores) | 2010+ |
+| [`loadNhlPregameSnapshots`](#loadnhlpregamesnapshots) | [nhl_pregame_snapshots](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_pregame_snapshots) | 2027+ |
 | [`loadNhlRosters`](#loadnhlrosters) | [nhl_rosters](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_rosters) | 2010+ |
 | [`loadNhlSchedules`](#loadnhlschedules) | [nhl_schedules](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_schedules) | 2010+ |
 | [`loadNhlScoring`](#loadnhlscoring) | [nhl_scoring](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_scoring) | 2010+ |
@@ -56,6 +57,10 @@ sidebar_position: 50
 
 Release: [nhl_pbp_full](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_pbp_full) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_pbp_full/play_by_play_{season}.parquet`
 
+:::caution[Coverage]
+Shootouts: each attempt is a row with ``period_type == "SHOOTOUT"`` (period 5; shootouts are regular season only), a null ``xg`` and ``strength_state`` ``"1v0"`` or ``"0v1"`` (a few 2010 and 2020 rows read null or a skater count such as ``"5v5"``); an attempt that scores has ``event_type == "GOAL"``, as the NHL API reports it. From season 2015 (2014-15) on, those goals leave ``home_score`` / ``away_score`` level (in every game since 2021, and in all but at most two a season from 2015 to 2020), and the goal the official final credits the shootout winner is on no row. Earlier, the deciding goal's row often adds that one goal instead: every game in 2011-2013, 120 of 183 in 2010 and 29 of 178 in 2014. Count goals with ``pl.col("period_type") != "SHOOTOUT"`` (a penalty shot is also ``"1v0"``) and take a shootout game's final score from ``load_nhl_schedule()``.
+:::
+
 | option | type | required | description |
 |---|---|---|---|
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
@@ -75,22 +80,22 @@ const rows = await sdv.nhl.loadNhlPbp({ seasons: 2024, columns: ['game_id', 'per
 
 | col_name | type | description |
 |---|---|---|
-| `event_type` | `string` | Standardized event type code. |
+| `event_type` | `string` | Normalized NHL event type: GOAL, SHOT, MISSED_SHOT, BLOCKED_SHOT, FACEOFF, HIT, GIVEAWAY, TAKEAWAY, PENALTY, DELAYED_PENALTY, FAILED_SHOT_ATTEMPT, STOP, PERIOD_START, PERIOD_END, SHOOTOUT_COMPLETE, GAME_END, and CHANGE (shift changes, which load_nhl_pbp_lite drops). A shootout attempt that scores is GOAL with period_type SHOOTOUT; exclude period_type == "SHOOTOUT" to count goals. |
 | `event` | `string` | Event description label. |
 | `secondary_type` | `string` | Secondary event type (e.g. shot type). |
 | `event_team_abbr` | `string` | Abbreviation of the team credited with the event. |
 | `event_team_type` | `string` | Whether the event team is home or away. |
 | `description` | `string` | Full text description of the event. |
 | `period` | `number \| bigint` | Period number. |
-| `period_type` | `string` | Period type (REG/OT/SO). |
+| `period_type` | `string` | REGULAR, OVERTIME or SHOOTOUT. Shootouts are regular season only and are period 5 (a playoff overtime can also reach period 5, as OVERTIME); every shootout row has a null xg, and strength_state is "1v0" or "0v1" (a few 2010 and 2020 rows read null or a skater count such as "5v5"). |
 | `period_time` | `string` | Elapsed time in the period (MM:SS). |
 | `period_seconds` | `number \| bigint` | Elapsed seconds in the period. |
 | `period_seconds_remaining` | `number \| bigint` | Seconds remaining in the period. |
 | `period_time_remaining` | `string` | Time remaining in the period (MM:SS). |
 | `game_seconds` | `number \| bigint` | Elapsed seconds in the game. |
 | `game_seconds_remaining` | `number \| bigint` | Seconds remaining in regulation. |
-| `home_score` | `number \| bigint` | Home team final score. |
-| `away_score` | `number \| bigint` | Away team final score. |
+| `home_score` | `number \| bigint` | Home goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. |
+| `away_score` | `number \| bigint` | Away goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. |
 | `event_player_1_name` | `string` | Name of the primary event player. |
 | `event_player_1_type` | `string` | Role of the primary event player. |
 | `event_player_1_id` | `string` | Player id of the primary event player. |
@@ -518,6 +523,10 @@ const rows = await sdv.nhl.loadNhlOfficials({ seasons: 2025 });
 
 Release: [nhl_pbp_full](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_pbp_full) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_pbp_full/play_by_play_{season}.parquet`
 
+:::caution[Coverage]
+Shootouts: each attempt is a row with ``period_type == "SHOOTOUT"`` (period 5; shootouts are regular season only), a null ``xg`` and ``strength_state`` ``"1v0"`` or ``"0v1"`` (a few 2010 and 2020 rows read null or a skater count such as ``"5v5"``); an attempt that scores has ``event_type == "GOAL"``, as the NHL API reports it. From season 2015 (2014-15) on, those goals leave ``home_score`` / ``away_score`` level (in every game since 2021, and in all but at most two a season from 2015 to 2020), and the goal the official final credits the shootout winner is on no row. Earlier, the deciding goal's row often adds that one goal instead: every game in 2011-2013, 120 of 183 in 2010 and 29 of 178 in 2014. Count goals with ``pl.col("period_type") != "SHOOTOUT"`` (a penalty shot is also ``"1v0"``) and take a shootout game's final score from ``load_nhl_schedule()``.
+:::
+
 | option | type | required | description |
 |---|---|---|---|
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
@@ -537,22 +546,22 @@ const rows = await sdv.nhl.loadNhlPbpFull({ seasons: 2010, columns: ['game_id', 
 
 | col_name | type | description |
 |---|---|---|
-| `event_type` | `string` | Standardized event type code. |
+| `event_type` | `string` | Normalized NHL event type: GOAL, SHOT, MISSED_SHOT, BLOCKED_SHOT, FACEOFF, HIT, GIVEAWAY, TAKEAWAY, PENALTY, DELAYED_PENALTY, FAILED_SHOT_ATTEMPT, STOP, PERIOD_START, PERIOD_END, SHOOTOUT_COMPLETE, GAME_END, and CHANGE (shift changes, which load_nhl_pbp_lite drops). A shootout attempt that scores is GOAL with period_type SHOOTOUT; exclude period_type == "SHOOTOUT" to count goals. |
 | `event` | `string` | Event description label. |
 | `secondary_type` | `string` | Secondary event type (e.g. shot type). |
 | `event_team_abbr` | `string` | Abbreviation of the team credited with the event. |
 | `event_team_type` | `string` | Whether the event team is home or away. |
 | `description` | `string` | Full text description of the event. |
 | `period` | `number \| bigint` | Period number. |
-| `period_type` | `string` | Period type (REG/OT/SO). |
+| `period_type` | `string` | REGULAR, OVERTIME or SHOOTOUT. Shootouts are regular season only and are period 5 (a playoff overtime can also reach period 5, as OVERTIME); every shootout row has a null xg, and strength_state is "1v0" or "0v1" (a few 2010 and 2020 rows read null or a skater count such as "5v5"). |
 | `period_time` | `string` | Elapsed time in the period (MM:SS). |
 | `period_seconds` | `number \| bigint` | Elapsed seconds in the period. |
 | `period_seconds_remaining` | `number \| bigint` | Seconds remaining in the period. |
 | `period_time_remaining` | `string` | Time remaining in the period (MM:SS). |
 | `game_seconds` | `number \| bigint` | Elapsed seconds in the game. |
 | `game_seconds_remaining` | `number \| bigint` | Seconds remaining in regulation. |
-| `home_score` | `number \| bigint` | Home team final score. |
-| `away_score` | `number \| bigint` | Away team final score. |
+| `home_score` | `number \| bigint` | Home goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. |
+| `away_score` | `number \| bigint` | Away goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. |
 | `event_player_1_name` | `string` | Name of the primary event player. |
 | `event_player_1_type` | `string` | Role of the primary event player. |
 | `event_player_1_id` | `string` | Player id of the primary event player. |
@@ -636,6 +645,10 @@ const rows = await sdv.nhl.loadNhlPbpFull({ seasons: 2010, columns: ['game_id', 
 
 Release: [nhl_pbp_lite](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_pbp_lite) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_pbp_lite/play_by_play_lite_{season}.parquet`
 
+:::caution[Coverage]
+Shootouts: each attempt is a row with ``period_type == "SHOOTOUT"`` (period 5; shootouts are regular season only), a null ``xg`` and ``strength_state`` ``"1v0"`` or ``"0v1"`` (a few 2010 and 2020 rows read null or a skater count such as ``"5v5"``); an attempt that scores has ``event_type == "GOAL"``, as the NHL API reports it. From season 2015 (2014-15) on, those goals leave ``home_score`` / ``away_score`` level (in every game since 2021, and in all but at most two a season from 2015 to 2020), and the goal the official final credits the shootout winner is on no row. Earlier, the deciding goal's row often adds that one goal instead: every game in 2011-2013, 120 of 183 in 2010 and 29 of 178 in 2014. Count goals with ``pl.col("period_type") != "SHOOTOUT"`` (a penalty shot is also ``"1v0"``) and take a shootout game's final score from ``load_nhl_schedule()``.
+:::
+
 | option | type | required | description |
 |---|---|---|---|
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
@@ -655,22 +668,22 @@ const rows = await sdv.nhl.loadNhlPbpLite({ seasons: 2010, columns: ['game_id', 
 
 | col_name | type | description |
 |---|---|---|
-| `event_type` | `string` | Standardized event type code. |
+| `event_type` | `string` | Normalized NHL event type: GOAL, SHOT, MISSED_SHOT, BLOCKED_SHOT, FACEOFF, HIT, GIVEAWAY, TAKEAWAY, PENALTY, DELAYED_PENALTY, FAILED_SHOT_ATTEMPT, STOP, PERIOD_START, PERIOD_END, SHOOTOUT_COMPLETE, GAME_END (the lite release drops the CHANGE shift rows that load_nhl_pbp_full carries). A shootout attempt that scores is GOAL with period_type SHOOTOUT; exclude period_type == "SHOOTOUT" to count goals. |
 | `event` | `string` | Event description label. |
 | `secondary_type` | `string` | Secondary event type (e.g. shot type). |
 | `event_team_abbr` | `string` | Abbreviation of the team credited with the event. |
 | `event_team_type` | `string` | Whether the event team is home or away. |
 | `description` | `string` | Full text description of the event. |
 | `period` | `number` | Period number. |
-| `period_type` | `string` | Period type (REG/OT/SO). |
+| `period_type` | `string` | REGULAR, OVERTIME or SHOOTOUT. Shootouts are regular season only and are period 5 (a playoff overtime can also reach period 5, as OVERTIME); every shootout row has a null xg, and strength_state is "1v0" or "0v1" (a few 2010 and 2020 rows read null or a skater count such as "5v5"). |
 | `period_time` | `string` | Elapsed time in the period (MM:SS). |
 | `period_seconds` | `number` | Elapsed seconds in the period. |
 | `period_seconds_remaining` | `number` | Seconds remaining in the period. |
 | `period_time_remaining` | `string` | Time remaining in the period (MM:SS). |
 | `game_seconds` | `number` | Elapsed seconds in the game. |
 | `game_seconds_remaining` | `number` | Seconds remaining in regulation. |
-| `home_score` | `number` | Home team final score. |
-| `away_score` | `number` | Away team final score. |
+| `home_score` | `number` | Home goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. |
+| `away_score` | `number` | Away goals after the event (a GOAL row includes its own goal). From season 2015 on, shootout goals are not counted, so the score stays level through the shootout and the goal the official final credits the winner is on no row; in earlier seasons the deciding shootout goal often adds it. Take a shootout game's final score from load_nhl_schedule. |
 | `event_player_1_name` | `string` | Name of the primary event player. |
 | `event_player_1_type` | `string` | Role of the primary event player. |
 | `event_player_1_id` | `string` | Player id of the primary event player. |
@@ -882,6 +895,49 @@ const rows = await sdv.nhl.loadNhlPlayerBoxscores({ seasons: 2010 });
 | `decision` | `string` | Goalie decision (W/L/O). |
 | `shots_against` | `number \| bigint` | Shots faced. |
 | `saves` | `number \| bigint` | Saves made. |
+
+## `loadNhlPregameSnapshots`
+
+Release: [nhl_pregame_snapshots](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_pregame_snapshots) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_pregame_snapshots/nhl_pregame_snapshots_{season}.parquet`
+
+:::caution[Coverage]
+Pregame state captured every 30 minutes on game days (probable goalies with ESPN's Expected / Confirmed status, and the ESPN injury list), one row per state interval. Read it as of a decision time t with pregame_state_as_of (valid_from \<= t \< valid_to, null valid_to = still current), never past it: a row whose valid_from is after t was not known at t. Capture began 2026-11-25 (season 2027) and cannot be backfilled.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlPregameSnapshots({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_pregame_snapshots(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlPregameSnapshotsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number` | NHL season, the ENDING year (2027 = 2026-27). |
+| `game_date` | `string` | ET game date (YYYY-MM-DD) of the game the state belongs to. |
+| `game_id` | `string` | NHL game id, bridged from the ESPN event by ET date and both team abbreviations; null when the bridge fails. |
+| `espn_event_id` | `string` | ESPN event id of the game. |
+| `start_time_utc` | `Date` | Scheduled puck drop (UTC) as ESPN lists it; subtract a lead (e.g. 3 hours) to get a decision time. |
+| `team_id` | `string` | NHL team id of the team the state belongs to. |
+| `team_abbr` | `string` | NHL team abbreviation (NJD, TBL, SJS, LAK where ESPN writes NJ, TB, SJ, LA). |
+| `kind` | `string` | 'probable_goalie' (the listed starting goalie) or 'injury' (a player on the ESPN injury list). |
+| `player_id` | `string` | NHL player id, matched by folded name against the season roster, then any season's when the name is unique league-wide; null when ambiguous or unknown. |
+| `espn_athlete_id` | `string` | ESPN athlete id; always present, also where player_id is null. |
+| `player_name` | `string` | Player name as ESPN lists it. |
+| `status` | `string` | For a goalie, ESPN's 'Expected' or 'Confirmed'; for an injury, ESPN's status ('Out', 'Day-To-Day', 'Injured Reserve', 'Suspension', ...). |
+| `valid_from` | `Date` | First capture (UTC) that showed this state; the state was not known before it. |
+| `valid_to` | `Date` | First capture (UTC) that no longer showed this state; null while it is still current. The interval is half-open: valid_from \<= t \< valid_to. |
+| `source` | `string` | 'espn_scoreboard' (probable goalies) or 'espn_injuries' (the league injury list). |
 
 ## `loadNhlRosters`
 

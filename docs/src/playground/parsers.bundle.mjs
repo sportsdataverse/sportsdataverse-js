@@ -788,6 +788,13 @@ function pickSection(parser, tables2, section) {
 function isPlainObject4(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v);
 }
+function isErrorEnvelope(raw) {
+  const keys = Object.keys(raw);
+  return keys.length === 2 && "code" in raw && "message" in raw && Number.isInteger(raw.code) && raw.code >= 400 && raw.code <= 599;
+}
+function isRowObject(v) {
+  return isPlainObject4(v) && Object.keys(v).length > 0 && !isErrorEnvelope(v);
+}
 function parse_nhl_web_pbp(raw) {
   return normalize((raw ?? {})?.plays ?? []);
 }
@@ -807,7 +814,7 @@ function parse_nhl_web_boxscore(raw) {
   return normalize(rows);
 }
 function parse_nhl_web_landing(raw) {
-  if (!isPlainObject4(raw) || Object.keys(raw).length === 0) return [];
+  if (!isRowObject(raw)) return [];
   return normalize([raw]);
 }
 function stringifyMixed(rows) {
@@ -820,7 +827,7 @@ function stringifyMixed(rows) {
   return rows;
 }
 function singleRow(v) {
-  return isPlainObject4(v) && Object.keys(v).length ? normalize([v]) : [];
+  return isRowObject(v) ? normalize([v]) : [];
 }
 function parse_nhl_web_right_rail_tables(raw) {
   const p = isPlainObject4(raw) ? raw : {};
@@ -886,7 +893,7 @@ function parse_nhl_web_roster(raw) {
   return normalize(rows);
 }
 function parse_nhl_web_player_landing(raw) {
-  if (!isPlainObject4(raw) || Object.keys(raw).length === 0) return [];
+  if (!isRowObject(raw)) return [];
   return normalize([raw]);
 }
 function parse_nhl_web_player_game_log(raw) {
@@ -934,6 +941,86 @@ function parse_nhl_web_playoff_series(raw) {
     bottom_seed_team_abbrev: bottom.abbrev
   };
   const rows = (raw.games ?? []).map((game) => ({ ...base, ...game ?? {} }));
+  return normalize(rows);
+}
+function parse_nhl_web_partner_game_odds(raw) {
+  if (!isPlainObject4(raw)) return [];
+  const base = {
+    currentOddsDate: raw.currentOddsDate ?? null,
+    lastUpdatedUTC: raw.lastUpdatedUTC ?? null,
+    bettingPartner: raw.bettingPartner || {}
+  };
+  const rows = [];
+  for (const game of Array.isArray(raw.games) ? raw.games : []) {
+    if (!isPlainObject4(game)) continue;
+    const gameCtx = {
+      ...base,
+      gameId: game.gameId ?? null,
+      gameType: game.gameType ?? null,
+      startTimeUTC: game.startTimeUTC ?? null
+    };
+    for (const [side, homeAway] of [["homeTeam", "home"], ["awayTeam", "away"]]) {
+      const team = game[side];
+      if (!isPlainObject4(team)) continue;
+      const { odds, ...teamInfo } = team;
+      const lines = (Array.isArray(odds) ? odds : []).filter(isPlainObject4);
+      for (const line of lines.length ? lines : [{}]) {
+        rows.push({
+          ...gameCtx,
+          home_away: homeAway,
+          team: teamInfo,
+          odds_description: line.description ?? null,
+          odds_value: line.value ?? null,
+          odds_qualifier: line.qualifier ?? null
+        });
+      }
+    }
+  }
+  return normalize(rows);
+}
+function parse_nhl_web_flat(raw) {
+  if (Array.isArray(raw)) return normalize(raw.filter((r) => isPlainObject4(r) && Object.keys(r).length > 0));
+  if (!isRowObject(raw)) return [];
+  return normalize([raw]);
+}
+function parse_nhl_web_playoff_bracket(raw) {
+  if (!isPlainObject4(raw) || isErrorEnvelope(raw) || !Array.isArray(raw.series)) return [];
+  return normalize(raw.series.filter((s) => isPlainObject4(s) && Object.keys(s).length > 0));
+}
+function parse_nhl_web_playoff_carousel(raw) {
+  if (!isPlainObject4(raw)) return [];
+  const base = { seasonId: raw.seasonId, currentRound: raw.currentRound };
+  const rows = [];
+  for (const rnd of Array.isArray(raw.rounds) ? raw.rounds : []) {
+    if (!isPlainObject4(rnd) || !Array.isArray(rnd.series)) continue;
+    const ctx = { ...base, roundLabel: rnd.roundLabel, roundAbbrev: rnd.roundAbbrev };
+    for (const series of rnd.series) {
+      if (isPlainObject4(series)) rows.push({ ...ctx, roundNumber: rnd.roundNumber, ...series });
+    }
+  }
+  return normalize(rows);
+}
+function parse_nhl_web_ppt_replay(raw) {
+  if (!isRowObject(raw)) return [];
+  const { id, ...rest } = raw;
+  return normalize([{ gameId: id, ...rest }]);
+}
+function parse_nhl_web_team_prospects(raw) {
+  if (!isPlainObject4(raw)) return [];
+  const rows = [];
+  for (const group of ["forwards", "defensemen", "goalies"]) {
+    const players = raw[group];
+    if (!Array.isArray(players)) continue;
+    for (const p of players) if (isPlainObject4(p)) rows.push({ ...p, prospect_group: group });
+  }
+  return normalize(rows);
+}
+function parse_nhl_web_tv_schedule(raw) {
+  if (!isPlainObject4(raw)) return [];
+  const rows = [];
+  for (const b of Array.isArray(raw.broadcasts) ? raw.broadcasts : []) {
+    if (isPlainObject4(b)) rows.push({ schedule_date: raw.date, ...b });
+  }
   return normalize(rows);
 }
 
@@ -1593,11 +1680,11 @@ function parse_sports247_site_page(raw) {
 
 // src/parsers/cbs.ts
 var ERROR_KEYS = ["error", "errors", "warnings"];
-var isErrorEnvelope = (obj2) => ERROR_KEYS.some((k) => k in obj2);
+var isErrorEnvelope2 = (obj2) => ERROR_KEYS.some((k) => k in obj2);
 function unwrapData(raw) {
   if (isPlainObject3(raw)) {
     if ("data" in raw) return raw.data;
-    if (isErrorEnvelope(raw)) return null;
+    if (isErrorEnvelope2(raw)) return null;
   }
   return raw;
 }
@@ -1638,7 +1725,7 @@ function envelopeRows(raw) {
     if (Array.isArray(data)) return data;
     return isPlainObject3(data) && Object.keys(data).length > 0 ? [data] : [];
   }
-  if (isErrorEnvelope(raw)) return [];
+  if (isErrorEnvelope2(raw)) return [];
   const values = Object.values(raw);
   if (values.every(isPlainObject3)) {
     return Object.entries(raw).map(([key, value]) => ({ key, ...value }));
@@ -1789,7 +1876,7 @@ function parse_cbs_scoreboard(raw) {
   return [];
 }
 function parse_cbs_standings(raw) {
-  if (!isPlainObject3(raw) || Object.keys(raw).length === 0 || isErrorEnvelope(raw)) return [];
+  if (!isPlainObject3(raw) || Object.keys(raw).length === 0 || isErrorEnvelope2(raw)) return [];
   const numericYears = Object.keys(raw).every((y) => /^\d+$/.test(y));
   const rows = [];
   for (const [year, byType] of Object.entries(raw)) {
@@ -3418,8 +3505,13 @@ function flattenHeaders(headers) {
   }
   return out.concat(flat.slice(idx));
 }
+var HEADER_ALIASES = { stats_value: "stat_value" };
+function canonicalHeaders(headers) {
+  const present = new Set(headers);
+  return headers.map((h) => Object.hasOwn(HEADER_ALIASES, h) && !present.has(HEADER_ALIASES[h]) ? HEADER_ALIASES[h] : h);
+}
 function toRows(rs) {
-  const headers = flattenHeaders(rs.headers).map((h) => underscore3(String(h)));
+  const headers = canonicalHeaders(flattenHeaders(rs.headers).map((h) => underscore3(String(h))));
   if (!headers.length) return [];
   const rows = Array.isArray(rs.rowSet) ? rs.rowSet : [];
   const out = [];
@@ -3496,6 +3588,13 @@ var PARSERS = {
   parse_nhl_web_player_spotlight,
   parse_nhl_web_draft_rankings,
   parse_nhl_web_playoff_series,
+  parse_nhl_web_partner_game_odds,
+  parse_nhl_web_flat,
+  parse_nhl_web_playoff_bracket,
+  parse_nhl_web_playoff_carousel,
+  parse_nhl_web_ppt_replay,
+  parse_nhl_web_team_prospects,
+  parse_nhl_web_tv_schedule,
   // ---- NHL EDGE (player/team tracking) ----
   parse_edge_top10,
   parse_edge_detail,
@@ -4655,9 +4754,109 @@ function parse_rankings(payload) {
   }
   return idColumnsToStrings(rows);
 }
+var GOLF_ROUNDS = 4;
+var GOLF_ROUND_KEYS = Array.from({ length: GOLF_ROUNDS }, (_, i) => `round_${i + 1}`);
+var golfObj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+function golfToPar(display) {
+  if (typeof display !== "string") return null;
+  const text = display.trim();
+  if (text.toUpperCase() === "E") return 0;
+  return /^[+-]?\d+$/.test(text) ? parseInt(text.replace(/^\+/, ""), 10) : null;
+}
+function golfRounds(linescores) {
+  const out = {};
+  for (const line of Array.isArray(linescores) ? linescores : []) {
+    if (!line || typeof line !== "object" || line.isPlayoff === true) continue;
+    const period = line.period;
+    if (!Number.isInteger(period) || period < 1 || period > GOLF_ROUNDS) continue;
+    const value = line.value;
+    const played = typeof value === "number" && value > 0;
+    out[`round_${period}`] = played ? Math.trunc(value) : null;
+    out[`round_${period}_to_par`] = played ? line.displayValue : null;
+  }
+  return out;
+}
+function golfThru(status, inPlayoff) {
+  if (inPlayoff) return 18;
+  if ("thru" in status) return status.thru;
+  const { hole, startHole } = status;
+  if (Number.isInteger(hole) && Number.isInteger(startHole) && startHole >= 1 && startHole <= 18) {
+    return ((hole - startHole) % 18 + 18) % 18 + 1;
+  }
+  return hole;
+}
+function golfStat(statistics, name) {
+  for (const s of Array.isArray(statistics) ? statistics : []) {
+    if (s && typeof s === "object" && s.name === name) return s.value;
+  }
+  return null;
+}
+function golfPlayerRow(event, comp) {
+  const athlete = golfObj(comp.athlete);
+  const status = golfObj(comp.status);
+  const position = golfObj(status.position);
+  const shown = position.displayName;
+  const onBoard = typeof shown === "string" && shown !== "" && shown !== "-";
+  const score = comp.score;
+  const isScoreObj = score && typeof score === "object" && !Array.isArray(score);
+  const toParDisplay = isScoreObj ? score.displayValue : score;
+  const rounds = golfRounds(comp.linescores);
+  let strokes = isScoreObj ? score.value : null;
+  if (strokes == null) {
+    const played = GOLF_ROUND_KEYS.map((k) => rounds[k]).filter((v) => v != null);
+    strokes = played.length ? played.reduce((a, b) => a + b, 0) : null;
+  }
+  const playerId = comp.id || athlete.id;
+  const inPlayoff = status.playoff === true;
+  const statusType = golfObj(status.type);
+  const row = {
+    event_id: event.id != null ? String(event.id) : null,
+    event_name: event.name ?? null,
+    event_date: event.date ?? null,
+    event_status: golfObj(golfObj(event.status).type).name ?? null,
+    player_id: playerId != null ? String(playerId) : null,
+    player_name: athlete.displayName || athlete.fullName || null,
+    player_short_name: athlete.shortName ?? null,
+    country: golfObj(athlete.flag).alt ?? null,
+    amateur: ("amateur" in comp ? comp.amateur : athlete.amateur) ?? null,
+    sort_order: ("sortOrder" in comp ? comp.sortOrder : comp.order) ?? null,
+    position: onBoard ? shown : null,
+    position_is_tie: onBoard ? position.isTie ?? null : null,
+    player_status: statusType.name ?? null,
+    player_status_abbr: statusType.shortDetail ?? null,
+    playoff: Object.keys(status).length ? inPlayoff : null,
+    thru: golfThru(status, inPlayoff) ?? null,
+    to_par: golfToPar(toParDisplay),
+    to_par_display: typeof toParDisplay === "string" ? toParDisplay : null,
+    total_strokes: typeof strokes === "number" && strokes > 0 ? Math.trunc(strokes) : null
+  };
+  for (const k of GOLF_ROUND_KEYS) row[k] = rounds[k] ?? null;
+  for (const k of GOLF_ROUND_KEYS) row[`${k}_to_par`] = rounds[`${k}_to_par`] ?? null;
+  row.earnings = comp.earnings ?? null;
+  row.cup_points = golfStat(comp.statistics, "cupPoints");
+  return row;
+}
+function parse_leaderboard(payload) {
+  const rows = [];
+  const events = payload && typeof payload === "object" ? payload.events : null;
+  for (const event of Array.isArray(events) ? events : []) {
+    if (!event || typeof event !== "object" || Array.isArray(event)) continue;
+    for (const competition of Array.isArray(event.competitions) ? event.competitions : []) {
+      const competitors = golfObj(competition).competitors;
+      for (const comp of Array.isArray(competitors) ? competitors : []) {
+        if (comp && typeof comp === "object" && !Array.isArray(comp)) rows.push(golfPlayerRow(event, comp));
+      }
+    }
+  }
+  const cmp = (a, b) => a == null ? b == null ? 0 : 1 : b == null ? -1 : a < b ? -1 : a > b ? 1 : 0;
+  rows.sort((a, b) => cmp(a.event_id, b.event_id) || cmp(a.sort_order, b.sort_order));
+  return rows;
+}
 var ESPN_ENDPOINT_PARSERS = {
   // Site v2 (rich nested)
   scoreboard: parse_scoreboard,
+  // golf-only (scope: golf): the golf field-of-players parser
+  leaderboard: parse_leaderboard,
   teams_site: parse_teams,
   // summary is the dispatcher — returns an object of sub-frames by default
   summary: parse_summary,
@@ -4813,16 +5012,19 @@ var SUMMARY_DISPATCHERS = /* @__PURE__ */ new Set([parse_summary, parse_cdn_game
 var SECTIONED_ENDPOINTS = new Set(
   Object.keys(ESPN_ENDPOINT_PARSERS).filter((k) => SUMMARY_DISPATCHERS.has(ESPN_ENDPOINT_PARSERS[k]))
 );
-function parserForEndpoint(short) {
-  return ESPN_ENDPOINT_PARSERS[short];
+var ESPN_SPORT_PARSER_OVERRIDES = {
+  golf: { scoreboard: parse_leaderboard, leaderboard: parse_leaderboard }
+};
+function parserForEndpoint(short, sport) {
+  return (sport ? ESPN_SPORT_PARSER_OVERRIDES[sport]?.[short] : void 0) ?? ESPN_ENDPOINT_PARSERS[short];
 }
 
 // src/parsers/browser.ts
-function parseEndpoint(kind, key, raw, section) {
+function parseEndpoint(kind, key, raw, section, sport) {
   if (kind === "espn") {
-    const fn2 = parserForEndpoint(key);
+    const fn2 = parserForEndpoint(key, sport);
     if (!fn2) return null;
-    if (SECTIONED_ENDPOINTS.has(key)) return fn2(raw, section);
+    if (SECTIONED_ENDPOINTS.has(key) && fn2 === ESPN_ENDPOINT_PARSERS[key]) return fn2(raw, section);
     return fn2(raw);
   }
   const fn = parserFor(key);
@@ -4831,6 +5033,7 @@ function parseEndpoint(kind, key, raw, section) {
 }
 export {
   ESPN_ENDPOINT_PARSERS,
+  ESPN_SPORT_PARSER_OVERRIDES,
   MULTI_TABLE_SECTIONS,
   PARSERS,
   SECTIONED_ENDPOINTS,

@@ -6597,6 +6597,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `accuracy_oe` | numeric | Accuracy percentage over expectation, in percentage points (PFF-charted accuracy minus its expected value). |
 | `offense_pos_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded positively. |
 | `offense_neg_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded negatively. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `passing-depth`**
 
@@ -7437,6 +7443,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `lined_up_vs_lb` | numeric | Percentage of the player's charted matchups in which he lined up across from a linebacker; with lined_up_vs_cb and lined_up_vs_s it sums to 100 where populated (null for many players). |
 | `offense_pos_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded positively. |
 | `offense_neg_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded negatively. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `receiving-depth`**
 
@@ -7603,6 +7615,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `carry_share` | numeric | Percentage of the team's carries taken by the player. |
 | `offense_pos_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded positively. |
 | `offense_neg_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded negatively. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `blocking`**
 
@@ -7641,6 +7659,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `snap_counts_rg` | integer | Snaps aligned at right guard. |
 | `snap_counts_rt` | integer | Snaps aligned at right tackle. |
 | `snap_counts_te` | integer | Snaps aligned at tight end. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `pass-blocking`**
 
@@ -7696,6 +7720,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `island_pass_block_win_rate` | numeric | Pass-block win rate, in percent, on the player's island (isolated, one-on-one) pass-blocking snaps. |
 | `offense_pos_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded positively. |
 | `offense_neg_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded negatively. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `run-blocking`**
 
@@ -7740,6 +7770,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `gap_neg_graded_rate` | numeric | Percentage of the player's gap-scheme run-blocking plays that PFF graded negatively. |
 | `offense_pos_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded positively. |
 | `offense_neg_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded negatively. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `defense`**
 
@@ -7804,6 +7840,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `snap_counts_fs` | integer | Snaps aligned at free safety. |
 | `touchdowns` | integer | Touchdowns: passing touchdowns thrown (passing), receiving and rushing touchdowns scored (receiving, rushing), or touchdowns allowed into the player's coverage (coverage, defense). |
 | `snap_counts_dl_outside_t` | integer | Defensive-line snaps aligned outside the offensive tackle. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `run-defense`**
 
@@ -7839,6 +7881,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `team_name` | character | Team name/abbreviation the player is credited to for the range. |
 | `pos_graded_rate` | numeric | Percentage of the player's plays in the report's phase (run blocking or run defense) that PFF graded positively. |
 | `neg_graded_rate` | numeric | Percentage of the player's plays in the report's phase (run blocking or run defense) that PFF graded negatively. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `pass-rush`**
 
@@ -7914,6 +7962,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `rhs_misses` | integer | Missed tackles on snaps rushing from the right-hand side (RHS). |
 | `pass_rush_grade_oe_percentile` | numeric | Percentile (0-100) of the player's pass-rush grade over expectation, as reported by PFF. |
 | `double_team_rate` | numeric | Percentage of the player's pass-rush snaps on which he was double-teamed. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `coverage`**
 
@@ -7963,6 +8017,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `assists` | integer | Assisted tackles credited to the player. |
 | `grades_pass_rush_defense` | numeric | PFF pass-rush grade, 0-100. |
 | `touchdowns` | integer | Touchdowns: passing touchdowns thrown (passing), receiving and rushing touchdowns scored (receiving, rushing), or touchdowns allowed into the player's coverage (coverage, defense). |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `special-teams`**
 
@@ -8076,6 +8136,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `thirty_made` | integer | Field goals made from 30-39 yards. |
 | `field_goal_oe` | numeric | Field-goal percentage over expectation, in percentage points (made rate minus PFF's expected make rate). |
 | `field_goal_oe_total` | numeric | Field goals made over expectation in total (makes minus PFF-expected makes). |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `punting`**
 
@@ -8114,6 +8180,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `return_yards` | integer | Return yards gained by the return team on the player's kicks: kickoffs on the kickoffs report, punts on the punting report. |
 | `downeds` | integer | Punts downed by the coverage unit. |
 | `snaps` | integer | Punting snaps played. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
+| `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
+| `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
+| `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
 **When `report` is `kickoffs`**
 
@@ -8503,6 +8575,14 @@ With `{ parsed: true }`: a single table, whose columns depend on `group` (one se
 | `grade_pass_block_rank` | integer | Player's rank on PFF pass-blocking grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
 | `grade_pass_block_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF pass-blocking grade, the pool grade_pass_block_rank is out of; null when the player is below his position's qualifying volume. |
 | `grade_pass_block_percentile` | integer | Player's percentile (0-100, higher = better) on PFF pass-blocking grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure; whole-season windows only). PFF documents war for the NFL and waa for college; on NCAA rows use waa. |
+| `war_rank` | integer | Player's rank on war among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
+| `war_rank_of` | integer | Number of qualified players at his position league-wide ranked on war, the pool war_rank is out of; null when the player is below his position's qualifying volume. |
+| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | Player's rank on waa among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
+| `waa_rank_of` | integer | Number of qualified players at his position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below his position's qualifying volume. |
+| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
 
 **When `group` is `passing`**
 
@@ -8560,6 +8640,14 @@ With `{ parsed: true }`: a single table, whose columns depend on `group` (one se
 | `grade_fumble_rank` | integer | Player's rank on PFF ball-security grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
 | `grade_fumble_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF ball-security grade, the pool grade_fumble_rank is out of; null when the player is below his position's qualifying volume. |
 | `grade_fumble_percentile` | integer | Player's percentile (0-100, higher = better) on PFF ball-security grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure; whole-season windows only). PFF documents war for the NFL and waa for college; on NCAA rows use waa. |
+| `war_rank` | integer | Player's rank on war among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
+| `war_rank_of` | integer | Number of qualified players at his position league-wide ranked on war, the pool war_rank is out of; null when the player is below his position's qualifying volume. |
+| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | Player's rank on waa among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
+| `waa_rank_of` | integer | Number of qualified players at his position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below his position's qualifying volume. |
+| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
 
 **When `group` is `rushing`**
 
@@ -8617,6 +8705,14 @@ With `{ parsed: true }`: a single table, whose columns depend on `group` (one se
 | `grade_pass_block_rank` | integer | Player's rank on PFF pass-blocking grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
 | `grade_pass_block_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF pass-blocking grade, the pool grade_pass_block_rank is out of; null when the player is below his position's qualifying volume. |
 | `grade_pass_block_percentile` | integer | Player's percentile (0-100, higher = better) on PFF pass-blocking grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure; whole-season windows only). PFF documents war for the NFL and waa for college; on NCAA rows use waa. |
+| `war_rank` | integer | Player's rank on war among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
+| `war_rank_of` | integer | Number of qualified players at his position league-wide ranked on war, the pool war_rank is out of; null when the player is below his position's qualifying volume. |
+| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | Player's rank on waa among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
+| `waa_rank_of` | integer | Number of qualified players at his position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below his position's qualifying volume. |
+| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
 
 **When `group` is `defense`**
 
@@ -8674,6 +8770,14 @@ With `{ parsed: true }`: a single table, whose columns depend on `group` (one se
 | `grade_coverage_rank` | integer | Player's rank on PFF coverage grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
 | `grade_coverage_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF coverage grade, the pool grade_coverage_rank is out of; null when the player is below his position's qualifying volume. |
 | `grade_coverage_percentile` | integer | Player's percentile (0-100, higher = better) on PFF coverage grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure; whole-season windows only). PFF documents war for the NFL and waa for college; on NCAA rows use waa. |
+| `war_rank` | integer | Player's rank on war among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
+| `war_rank_of` | integer | Number of qualified players at his position league-wide ranked on war, the pool war_rank is out of; null when the player is below his position's qualifying volume. |
+| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | Player's rank on waa among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
+| `waa_rank_of` | integer | Number of qualified players at his position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below his position's qualifying volume. |
+| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 

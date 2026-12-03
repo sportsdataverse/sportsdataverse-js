@@ -61,7 +61,7 @@ The parser layer: every registered parser, the ESPN endpoint -\> parser map and 
 Run the parser registered for an endpoint over its raw payload — tidy rows, a dict of sub-frames (the ESPN `summary` dispatcher, a dict-default multi-table parser), or `null` when no parser is registered.
 
 ```ts
-export function parseEndpoint( kind: "espn" | "flat", key: string, raw: unknown, section?: string ): ParsedResult
+export function parseEndpoint( kind: "espn" | "flat", key: string, raw: unknown, section?: string, sport?: string ): ParsedResult
 ```
 
 **Example:**
@@ -132,7 +132,7 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
 The parser registered for an ESPN endpoint short.
 
 ```ts
-export function parserForEndpoint( short: string ): ParserFn | typeof parse_summary | undefined
+export function parserForEndpoint( short: string, sport?: string ): ParserFn | typeof parse_summary | undefined
 ```
 
 ### `parse_summary`

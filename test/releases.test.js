@@ -76,7 +76,7 @@ describe('release loaders', () => {
 
   describe('release loaders: surface', () => {
     it('generates one loader per releases.yaml entry on its league namespace (camel + snake)', () => {
-      MANIFEST.loaders.length.should.equal(341);
+      MANIFEST.loaders.length.should.equal(353);
       for (const ld of MANIFEST.loaders) {
         const camel = ld.fn.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase());
         should(sdv[ld.league]).be.ok();
@@ -237,7 +237,7 @@ describe('release loaders', () => {
 
     it('on_missing: the generated defs raise exactly where releases.yaml says (others skip)', () => {
       const raise = MANIFEST.loaders.filter((ld) => ld.on_missing === 'raise').map((ld) => ld.fn).sort();
-      raise.length.should.equal(25);
+      raise.length.should.equal(26);
       raise.should.containEql('load_nfl_usage_players');
       raise.should.containEql('load_nfl_coach_tendencies');
       const views = loadReleaseLoaders(new URL('../tools/codegen/endpoints/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));

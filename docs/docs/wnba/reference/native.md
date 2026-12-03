@@ -3470,7 +3470,32 @@ With `{ parsed: true }`: an object of tables, one per key below.
 
 ### Returns — `wnba_stats_playbyplayv3` / `wnbaStatsPlaybyplayv3`
 
-No returns table is published for this endpoint: the committed capture tests/fixtures/wnba_stats/endpoints/playbyplayv3.json is not a resultSets envelope (top-level keys: game, meta), which parse_nba_stats_result_sets does not read, so the parsed output is empty; use return_parsed=False for the raw payload
+| col_name | type | description |
+|---|---|---|
+| `game_id` | character | Ten-character stats API game id (e.g. "0022500100"), shared by every action in the game. |
+| `video_available` | integer | 1 when the stats site has video of the action, else 0. |
+| `action_number` | integer | Stats API action number of the event within the game; gaps mark actions the feed removed. |
+| `clock` | character | Game clock remaining in the period as an ISO-8601 duration (e.g. PT11M42.00S). |
+| `period` | integer | Period of the action (1-4 regulation, 5+ overtime). |
+| `team_id` | integer | Stats API team id of the action's team; 0 for neutral actions. |
+| `team_tricode` | character | Three-letter code of the action's team (e.g. GSW); empty for neutral actions. |
+| `person_id` | integer | Stats API person id of the action's primary player; 0 for team and neutral actions. |
+| `player_name` | character | Last name of the action's primary player; empty for team and neutral actions. |
+| `player_name_i` | character | Initial-and-last-name form of the primary player (e.g. "S. Curry"). |
+| `x_legacy` | integer | Shot x coordinate on the legacy stats court grid (tenths of a foot from the basket); 0 off shots. |
+| `y_legacy` | integer | Shot y coordinate on the legacy stats court grid (tenths of a foot from the basket); 0 off shots. |
+| `shot_distance` | integer | Shot distance in feet; 0 on non-shot actions. |
+| `shot_result` | character | Made or Missed on a shot; empty otherwise. |
+| `is_field_goal` | integer | 1 when the action is a field-goal attempt, else 0. |
+| `score_home` | character | Home score after the action, as text; empty on non-scoring actions. |
+| `score_away` | character | Visitor score after the action, as text; empty on non-scoring actions. |
+| `points_total` | integer | Combined home + visitor score after the action (running game total). |
+| `location` | character | Side of the action, h (home) or v (visitor); empty for neutral actions. |
+| `description` | character | Text description of the action (e.g. "Curry 26' 3PT Jump Shot (3 PTS)"). |
+| `action_type` | character | Action family (e.g. Made Shot, Missed Shot, Free Throw, Rebound, Turnover, Foul, Substitution, period). |
+| `sub_type` | character | Action subtype (e.g. Jump Shot, Driving Layup, Personal, Bad Pass, start, end). |
+| `shot_value` | integer | Points a field-goal attempt was worth (2 or 3); 0 on free throws and non-shot actions. |
+| `action_id` | integer | Sequential id of the action in the feed's order (1-based); unlike action_number it has no gaps. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 

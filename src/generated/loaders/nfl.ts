@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 31 dataset loaders for `sdv.nfl`: each reads a published
+// 32 dataset loaders for `sdv.nfl`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -14,6 +14,7 @@ import type {
   LoadNflPbpRow,
   LoadNflModelPbpRow,
   LoadNflRatingsWeeklyRow,
+  LoadNflPercentilesRow,
   LoadNflNgsRow,
   LoadNflRostersRow,
   LoadNflWeeklyRostersRow,
@@ -112,6 +113,29 @@ const LOAD_NFL_RATINGS_WEEKLY: ReleaseLoaderDef = {"fn":"load_nfl_ratings_weekly
 export const loadNflRatingsWeekly = seasonLoader<LoadNflRatingsWeeklyRow>(LOAD_NFL_RATINGS_WEEKLY);
 /** snake_case alias of {@link loadNflRatingsWeekly} (py/R parity). */
 export const load_nfl_ratings_weekly = loadNflRatingsWeekly;
+
+const LOAD_NFL_PERCENTILES: ReleaseLoaderDef = {"fn":"load_nfl_percentiles","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_percentiles/percentiles_{season}.parquet","minSeason":1999,"onMissing":"raise"};
+
+/**
+ * Load `nfl_percentiles` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_percentiles
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1999); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1999.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflPercentiles({ seasons: 2024 });
+ */
+export const loadNflPercentiles = seasonLoader<LoadNflPercentilesRow>(LOAD_NFL_PERCENTILES);
+/** snake_case alias of {@link loadNflPercentiles} (py/R parity). */
+export const load_nfl_percentiles = loadNflPercentiles;
 
 const LOAD_NFL_NGS: ReleaseLoaderDef = {"fn":"load_nfl_ngs","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_ngs_passing/ngs_passing_{season}.parquet","minSeason":2009,"onMissing":"raise"};
 

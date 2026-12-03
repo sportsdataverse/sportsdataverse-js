@@ -1,0 +1,942 @@
+---
+title: Core API
+sidebar_label: Core API
+sidebar_position: 2
+---
+
+:::danger Breaking in 4.0.0
+
+- **Public names are sportsdataverse-py's** — `athlete` → `player`, `event` → `game` on every ESPN league; sdv-py's `name_pattern` on the native families (`nhlApiWeb*` → `nhl*`, `nflApi*` → `nfl*`, CBS's 16 shorts, the 3.0.0 file-stem names). Every pre-v4 name still works as a deprecated alias that warns once. ([changelog](/CHANGELOG#public-names-are-sportsdataverse-pys-every-pre-v4-and-300-name-is-a-deprecated-alias))
+- **Integer id columns are decimal strings** — Every id column of integers (`id`, `*_id`, `game_pk`, `playerId`, …) comes back as exact decimal strings on every surface — parsers, producers, loaders, HockeyTech analytics. Compare and join ids as strings; `Number(row.game_id)` for a safe number back. ([changelog](/CHANGELOG#integer-id-columns-are-decimal-strings-everywhere))
+- **400 / 422 raise `InvalidParameterError`** — For every family (it was `AssetFetchError`), never retried; the message names host, path and status with a redacted excerpt of the body. ([changelog](/CHANGELOG#a-failed-fetch-never-comes-back-as-empty-data-400--422-raise-invalidparametererror-sdv-py-696--700))
+- **Typed returns — generated row types for `parsed: true`** — TypeScript only. A wrapper's raw payload resolves to `unknown` (was `any`); verified endpoints resolve to their row interfaces; the summary dispatchers to `ParsedTables`. Narrow or cast a raw payload. ([changelog](/CHANGELOG#typescript--typed-returns-generated-row-types-for-parsed-true))
+- **Typed wrapper params and loader rows; `strict` mode** — TypeScript only. A param the endpoint does not have, a missing required path param or a non-boolean `bool` param is a type error; parser rows are `Record<string, unknown>`; loader rows are their generated row types. ([changelog](/CHANGELOG#typescript--typed-wrapper-params-and-loader-rows-strict-mode))
+- **Wrapper failures raise `NoDataError` / `AssetFetchError`** — Instead of raw axios errors. `NoDataError` = the fetch worked and there is nothing there (404, ESPN `{ code: 404 }`); `AssetFetchError` = the fetch failed (403 / 429 / 5xx after retries, network). Retries follow `DEFAULT_RETRY_STATUSES` with backoff. ([changelog](/CHANGELOG#error-vocabulary-pluggable-transport--auth))
+
+:::
+
+
+# `golf` — Core API
+
+35 endpoints on `sdv.golf`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+
+## `espnGolfPlayerCore`
+
+GOLF — player core (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes/{athlete_id}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 41 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfPlayerCore({ athlete_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_player_core(...)
+```
+
+## `espnGolfPlayerSeasons`
+
+GOLF — player seasons (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes/{athlete_id}/seasons`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfPlayerSeasons({ athlete_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_player_seasons(...)
+```
+
+## `espnGolfPlayerStatisticslog`
+
+GOLF — player statisticslog (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes/{athlete_id}/statisticslog`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfPlayerStatisticslog({ athlete_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_player_statisticslog(...)
+```
+
+## `espnGolfPlayersIndex`
+
+GOLF — players index (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/athletes`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `active` | `active` | no | `boolean` — the `active` ESPN query parameter; default `true` |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `100` |
+| `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfPlayersIndex({ league: 'pga' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_players_index(...)
+```
+
+## `espnGolfGame`
+
+GOLF — game (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfGame({ event_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_game(...)
+```
+
+## `espnGolfGameBroadcasts`
+
+GOLF — game broadcasts (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
+| `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfGameBroadcasts({ event_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_game_broadcasts(...)
+```
+
+## `espnGolfGameCompetition`
+
+GOLF — game competition (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
+| `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfGameCompetition({ event_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_game_competition(...)
+```
+
+## `espnGolfGameTeam`
+
+GOLF — game team (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
+| `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
+| `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfGameTeam({ event_id: '…', team_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_game_team(...)
+```
+
+## `espnGolfGameTeamLinescores`
+
+GOLF — game team linescores (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
+| `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
+| `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_event_competitor_linescores`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_event_competitor_linescores`](../../reference/espn-parsed-returns#parse_event_competitor_linescores) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfGameTeamLinescores({ event_id: '…', team_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_game_team_linescores(...)
+```
+
+## `espnGolfGameTeamStatistics`
+
+GOLF — game team statistics (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
+| `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
+| `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_event_competitor_statistics`):
+
+| col_name | type | description |
+|---|---|---|
+| `split_name` | character | Split / season-segment name |
+| `category_name` | character | Statistic category name |
+| `stat_name` | character | Statistic name |
+| `stat_abbreviation` | character | Statistic abbreviation |
+| `stat_value` | number | Numeric statistic value |
+| `stat_display_value` | character | Formatted statistic value |
+| `stat_description` | character | Statistic description |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfGameTeamStatistics({ event_id: '…', team_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_game_team_statistics(...)
+```
+
+## `espnGolfGameTeams`
+
+GOLF — game teams (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/competitors`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
+| `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfGameTeams({ event_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_game_teams(...)
+```
+
+## `espnGolfGameLeaders`
+
+GOLF — game leaders (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/leaders`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
+| `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfGameLeaders({ event_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_game_leaders(...)
+```
+
+## `espnGolfGameStatus`
+
+GOLF — game status (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events/{event_id}/competitions/{cid}/status`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
+| `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfGameStatus({ event_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_game_status(...)
+```
+
+## `espnGolfGames`
+
+GOLF — games (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/events`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `dates` | `dates` | no | `number \| string` — a date `YYYYMMDD`, a range `YYYYMMDD-YYYYMMDD` or a season year `YYYY` |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfGames({ league: 'pga' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_games(...)
+```
+
+## `espnGolfLeagueRoot`
+
+GOLF — league root (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfLeagueRoot({ league: 'pga' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_league_root(...)
+```
+
+## `espnGolfSeasonPlayers`
+
+GOLF — season players (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/athletes`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `100` |
+| `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonPlayers({ season: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_players(...)
+```
+
+## `espnGolfSeasonGroup`
+
+GOLF — season group (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
+| `{group_id}` | `group_id` | yes | `number \| string` — the `{group_id}` path segment |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonGroup({ season: '…', season_type: '…', group_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_group(...)
+```
+
+## `espnGolfSeasonGroupChildren`
+
+GOLF — season group children (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
+| `{group_id}` | `group_id` | yes | `number \| string` — the `{group_id}` path segment |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonGroupChildren({ season: '…', season_type: '…', group_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_group_children(...)
+```
+
+## `espnGolfSeasonGroups`
+
+GOLF — season groups (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/groups`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonGroups({ season: '…', season_type: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_groups(...)
+```
+
+## `espnGolfSeasonInfo`
+
+GOLF — season info (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonInfo({ season: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_info(...)
+```
+
+## `espnGolfSeasonPointer`
+
+GOLF — season pointer (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/season`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonPointer({ league: 'pga' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_pointer(...)
+```
+
+## `espnGolfSeasonTeam`
+
+GOLF — season team (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/teams/{team_id}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonTeam({ season: '…', team_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_team(...)
+```
+
+## `espnGolfSeasonTeams`
+
+GOLF — season teams (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/teams`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
+| `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonTeams({ season: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_teams(...)
+```
+
+## `espnGolfSeasonType`
+
+GOLF — season type (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonType({ season: '…', season_type: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_type(...)
+```
+
+## `espnGolfSeasonTypeLeaders`
+
+GOLF — season type leaders (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/leaders`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonTypeLeaders({ season: '…', season_type: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_type_leaders(...)
+```
+
+## `espnGolfSeasonTypes`
+
+GOLF — season types (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonTypes({ season: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_types(...)
+```
+
+## `espnGolfSeasonWeek`
+
+GOLF — season week (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
+| `{week}` | `week` | yes | `number \| string` — the week of the season (football) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 41 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonWeek({ season: '…', season_type: '…', week: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_week(...)
+```
+
+## `espnGolfSeasonWeekGames`
+
+GOLF — season week games (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
+| `{week}` | `week` | yes | `number \| string` — the week of the season (football) |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonWeekGames({ season: '…', season_type: '…', week: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_week_games(...)
+```
+
+## `espnGolfSeasonWeeks`
+
+GOLF — season weeks (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons/{season}/types/{season_type}/weeks`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasonWeeks({ season: '…', season_type: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_season_weeks(...)
+```
+
+## `espnGolfSeasons`
+
+GOLF — seasons (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/seasons`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfSeasons({ league: 'pga' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_seasons(...)
+```
+
+## `espnGolfTeamCore`
+
+GOLF — team core (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/teams/{team_id}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfTeamCore({ team_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_team_core(...)
+```
+
+## `espnGolfTeamsCore`
+
+GOLF — teams core (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/teams`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
+| `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_teams`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_teams`](../../reference/espn-parsed-returns#parse_teams) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfTeamsCore({ league: 'pga' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_teams_core(...)
+```
+
+## `espnGolfTournaments`
+
+GOLF — tournaments (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/tournaments`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfTournaments({ league: 'pga' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_tournaments(...)
+```
+
+## `espnGolfVenue`
+
+GOLF — venue (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/venues/{venue_id}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `{venue_id}` | `venue_id` | yes | `number \| string` — the ESPN venue id |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 41 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfVenue({ venue_id: '…' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_venue(...)
+```
+
+## `espnGolfVenues`
+
+GOLF — venues (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/golf/leagues/{league}/venues`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `pga`) |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+**Example:**
+
+```js
+await sdv.golf.espnGolfVenues({ league: 'pga' });
+// snake_case alias (py/R parity): sdv.golf.espn_golf_venues(...)
+```
+
+_Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/espn_*.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/espn-vendored)._

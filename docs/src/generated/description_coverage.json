@@ -13,9 +13,9 @@
       "rate": 0.957
     },
     "espn": {
-      "filled": 6311,
-      "total": 9442,
-      "rate": 0.6684
+      "filled": 6489,
+      "total": 9699,
+      "rate": 0.669
     },
     "fox": {
       "filled": 193,
@@ -28,9 +28,9 @@
       "rate": 1
     },
     "loaders": {
-      "filled": 15976,
-      "total": 16232,
-      "rate": 0.9842
+      "filled": 16510,
+      "total": 16766,
+      "rate": 0.9847
     },
     "mlb": {
       "filled": 1605,
@@ -48,9 +48,9 @@
       "rate": 0.9796
     },
     "nba_stats": {
-      "filled": 10597,
-      "total": 10909,
-      "rate": 0.9714
+      "filled": 10623,
+      "total": 10933,
+      "rate": 0.9716
     },
     "nfl_api": {
       "filled": 304,
@@ -63,9 +63,9 @@
       "rate": 0.971
     },
     "nhl_api_web": {
-      "filled": 841,
-      "total": 858,
-      "rate": 0.9802
+      "filled": 1057,
+      "total": 1074,
+      "rate": 0.9842
     },
     "nhl_edge": {
       "filled": 1035,
@@ -98,8 +98,8 @@
       "rate": 1
     },
     "pff_api": {
-      "filled": 7905,
-      "total": 7905,
+      "filled": 8009,
+      "total": 8009,
       "rate": 1
     },
     "recruiting": {
@@ -123,8 +123,8 @@
       "rate": 1
     },
     "wnba_stats": {
-      "filled": 9828,
-      "total": 10097,
+      "filled": 9852,
+      "total": 10121,
       "rate": 0.9734
     },
     "yahoo": {
@@ -139,9 +139,9 @@
     }
   },
   "totals": {
-    "filled": 62609,
-    "total": 67205,
+    "filled": 63691,
+    "total": 68364,
     "rate": 0.9316
   },
-  "breaking_pages": 263
+  "breaking_pages": 271
 }

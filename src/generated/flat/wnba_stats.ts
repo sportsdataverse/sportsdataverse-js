@@ -6192,7 +6192,7 @@ const LEAGUESEASONMATCHUPS_DEF: WrapperDef = {
     {
       "name": "def_team_id_nullable",
       "queryKey": "DefTeamID",
-      "default": "0"
+      "default": ""
     },
     {
       "name": "league_id",
@@ -6207,7 +6207,7 @@ const LEAGUESEASONMATCHUPS_DEF: WrapperDef = {
     {
       "name": "off_team_id_nullable",
       "queryKey": "OffTeamID",
-      "default": "0"
+      "default": ""
     },
     {
       "name": "per_mode_simple",
@@ -6236,10 +6236,10 @@ const LEAGUESEASONMATCHUPS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://stats.wnba.com/stats/leagueseasonmatchups`
  *
  * @param params.def_player_id_nullable - `number | string` — the `DefPlayerID` query parameter; default ``.
- * @param params.def_team_id_nullable - `number | string` — the `DefTeamID` query parameter; default `0`.
+ * @param params.def_team_id_nullable - `number | string` — the `DefTeamID` query parameter; default ``.
  * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `10`.
  * @param params.off_player_id_nullable - `number | string` — the `OffPlayerID` query parameter; default ``.
- * @param params.off_team_id_nullable - `number | string` — the `OffTeamID` query parameter; default `0`.
+ * @param params.off_team_id_nullable - `number | string` — the `OffTeamID` query parameter; default ``.
  * @param params.per_mode_simple - `number | string` — the `PerMode` query parameter; default `Totals`.
  * @param params.season - `number | string` — Season year, e.g. `2024`. Defaults at call time by a calendar cutoff, the month after a season's first games, so it can lag the newest rows by a few weeks. A WNBA season tips off in mid-May and becomes the default in June (`2025` through May 2026, `2026` from June 2026); a draft (`drafthistory`, mid-April) in May. With season type `Playoffs` (or `commonplayoffseries`) the WNBA rolls over in October, after its mid-September playoffs start; with `All Star` in August, after the July game. A month table cannot follow a lockout or pandemic calendar: pass a season then. Without one stats.wnba.com answers an empty HTTP 500 or every season summed; default `null`.
  * @param params.season_type_playoffs - `number | string` — Season type, a label: `Regular Season`, `Pre Season`, `Playoffs` or `All Star` (each endpoint takes a subset). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` rolls over in October, `All Star` in August; default `Regular Season`.

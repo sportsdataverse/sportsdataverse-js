@@ -12,12 +12,17 @@ const toCamel = (s) => s.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase());
 const FAMILIES = new Set(['site_v2', 'site_v2_alt', 'web_v3', 'core_v2', 'fitt_v3', 'cdn']);
 // cdn.espn.com/core/{league}/{page}: keyed by the league slug only (no {sport}).
 const NO_SPORT = new Set(['cdn']);
-const SCOPES = new Set(['universal', 'ncaa', 'football', 'mlb']);
+const SCOPES = new Set(['universal', 'ncaa', 'football', 'mlb', 'golf']);
 
 /** Wrappers applicable to a league = scope in the league's scopes, and on its includePrefixes allowlist if any. */
 function applicable(league) {
   const scopes = new Set(league.scopes);
-  return WRAPPERS.filter((w) => scopes.has(w.scope) && (!w.includePrefixes || w.includePrefixes.includes(league.prefix)));
+  return WRAPPERS.filter(
+    (w) =>
+      scopes.has(w.scope) &&
+      (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+      (!league.endpoints || league.endpoints.includes(w.short))
+  );
 }
 
 /** Fill every path param that has no other resolution source, so URLs fully resolve. */
@@ -74,22 +79,55 @@ describe('every wrapper is exposed under both names on every applicable league',
       }
     });
   }
+
+  // sdv-py leagues.yaml `endpoints:` (League.emits): an allowlisted league exposes
+  // none of the in-scope wrappers left off its list.
+  for (const league of LEAGUES.filter((l) => l.endpoints)) {
+    it(`${league.prefix}: exposes only its leagues.yaml endpoints allowlist`, () => {
+      const scopes = new Set(league.scopes);
+      const left = WRAPPERS.filter(
+        (w) =>
+          scopes.has(w.scope) &&
+          (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+          !league.endpoints.includes(w.short)
+      );
+      left.length.should.be.above(0);
+      for (const w of left) {
+        const pub = league.publicShorts?.[w.short] ?? w.publicShort ?? w.short;
+        (sdv[league.prefix][`espn_${league.prefix}_${pub}`] === undefined).should.be.true(`${w.short} is not on the allowlist`);
+      }
+    });
+  }
 });
 
 describe('every wrapper builds a well-formed ESPN URL (no network)', () => {
   for (const league of LEAGUES) {
     it(`${league.prefix}: all wrappers resolve to a valid URL`, () => {
       for (const w of applicable(league)) {
-        const { url } = resolveRequest(w, league, minimalParams(league, w));
+        const { url, query } = resolveRequest(w, league, minimalParams(league, w));
         url.should.startWith(HOSTS[w.family], `${w.short}: wrong host`);
         if (!NO_SPORT.has(w.family)) url.should.containEql(`/${league.sport}/`, `${w.short}: missing sport slug`);
-        if (!league.leagueParam) {
+        if (w.leagueQuery) {
+          // sdv-py league_query: the slug travels in the query, not the path
+          should(query?.[w.leagueQuery]).equal(league.league, `${w.short}: missing ?${w.leagueQuery}=`);
+        } else if (!league.leagueParam) {
           url.should.containEql(`/${league.league}`, `${w.short}: missing league slug`);
         }
         url.should.not.match(/[{}]/, `${w.short}: unresolved token in ${url}`);
       }
     });
   }
+});
+
+describe('league_query (golf leaderboard)', () => {
+  const golf = LEAGUES.find((l) => l.prefix === 'golf');
+  const def = WRAPPERS.find((w) => w.short === 'leaderboard');
+  it('sends the league slug as ?league=, and a league override replaces it', () => {
+    def.leagueQuery.should.equal('league');
+    resolveRequest(def, golf, {}).query.should.eql({ league: golf.league });
+    resolveRequest(def, golf, { league: 'lpga', event_id: 401580335 }).query.should.eql({ league: 'lpga', event: 401580335 });
+    resolveRequest(def, golf, {}).url.should.endWith('/golf/leaderboard');
+  });
 });
 
 describe('path-param resolution rules', () => {

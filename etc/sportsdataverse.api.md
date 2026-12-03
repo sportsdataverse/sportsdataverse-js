@@ -4595,6 +4595,11 @@ export type EspnFranchisesParams = OptionalParams<{
 export type EspnInjuriesParams = NoParams;
 
 // @public
+export type EspnLeaderboardParams = OptionalParams<{
+    event_id: number | string;
+}>;
+
+// @public
 export type EspnLeadersCoreParams = NoParams;
 
 // @public
@@ -5788,7 +5793,9 @@ export interface GeneratedNamespaces {
     epl: EplWrappers;
     fiba: FibaWrappers;
     fox: FoxWrappers;
+    golf: GolfWrappers;
     hockeytech: HockeytechWrappers;
+    lacrosse: LacrosseWrappers;
     laliga: LaligaWrappers;
     ligamx: LigamxWrappers;
     ligue1: Ligue1Wrappers;
@@ -5832,6 +5839,102 @@ export interface GeneratedNamespaces {
 
 // @public
 export function getConfig(): SdvConfig;
+
+// @public
+export interface GolfWrappers {
+    espn_golf_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+    espn_golf_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+    espn_golf_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+    espn_golf_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+    espn_golf_game_leaders: Wrapper<Row[], EspnEventLeadersParams & LeagueParam>;
+    espn_golf_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+    espn_golf_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+    espn_golf_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+    espn_golf_game_team_statistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+    espn_golf_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+    espn_golf_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+    espn_golf_leaderboard: Wrapper<Row[], EspnLeaderboardParams & LeagueParam>;
+    espn_golf_leaders: Wrapper<Row[], EspnLeadersParams & LeagueParam>;
+    espn_golf_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+    espn_golf_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+    espn_golf_player_core: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+    espn_golf_player_overview: Wrapper<Row[], EspnAthleteOverviewParams & LeagueParam>;
+    espn_golf_player_seasons: Wrapper<Row[], EspnAthleteSeasonsParams & LeagueParam>;
+    espn_golf_player_statisticslog: Wrapper<Row[], EspnAthleteStatisticslogParams & LeagueParam>;
+    espn_golf_players_index: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
+    espn_golf_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+    espn_golf_season_group: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+    espn_golf_season_group_children: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+    espn_golf_season_groups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+    espn_golf_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+    espn_golf_season_players: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+    espn_golf_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+    espn_golf_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+    espn_golf_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+    espn_golf_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+    espn_golf_season_type_leaders: Wrapper<Row[], EspnSeasonTypeLeadersParams & LeagueParam>;
+    espn_golf_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+    espn_golf_season_week: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
+    espn_golf_season_week_games: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+    espn_golf_season_weeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+    espn_golf_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+    espn_golf_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+    espn_golf_statistics_league: Wrapper<Row[], EspnStatisticsLeagueParams & LeagueParam>;
+    espn_golf_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+    espn_golf_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+    espn_golf_team_schedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+    espn_golf_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+    espn_golf_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+    espn_golf_tournaments: Wrapper<Row[], EspnTournamentsParams & LeagueParam>;
+    espn_golf_venue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+    espn_golf_venues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+    espnGolfConferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+    espnGolfGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+    espnGolfGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+    espnGolfGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+    espnGolfGameLeaders: Wrapper<Row[], EspnEventLeadersParams & LeagueParam>;
+    espnGolfGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+    espnGolfGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+    espnGolfGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+    espnGolfGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+    espnGolfGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+    espnGolfGameTeamStatistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+    espnGolfLeaderboard: Wrapper<Row[], EspnLeaderboardParams & LeagueParam>;
+    espnGolfLeaders: Wrapper<Row[], EspnLeadersParams & LeagueParam>;
+    espnGolfLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+    espnGolfNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+    espnGolfPlayerCore: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+    espnGolfPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams & LeagueParam>;
+    espnGolfPlayerSeasons: Wrapper<Row[], EspnAthleteSeasonsParams & LeagueParam>;
+    espnGolfPlayersIndex: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
+    espnGolfPlayerStatisticslog: Wrapper<Row[], EspnAthleteStatisticslogParams & LeagueParam>;
+    espnGolfScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+    espnGolfSeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+    espnGolfSeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+    espnGolfSeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+    espnGolfSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+    espnGolfSeasonPlayers: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+    espnGolfSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+    espnGolfSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+    espnGolfSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+    espnGolfSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+    espnGolfSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+    espnGolfSeasonTypeLeaders: Wrapper<Row[], EspnSeasonTypeLeadersParams & LeagueParam>;
+    espnGolfSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+    espnGolfSeasonWeek: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
+    espnGolfSeasonWeekGames: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+    espnGolfSeasonWeeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+    espnGolfStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+    espnGolfStatisticsLeague: Wrapper<Row[], EspnStatisticsLeagueParams & LeagueParam>;
+    espnGolfTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+    espnGolfTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+    espnGolfTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+    espnGolfTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+    espnGolfTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+    espnGolfTournaments: Wrapper<Row[], EspnTournamentsParams & LeagueParam>;
+    espnGolfVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+    espnGolfVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+}
 
 // @public
 export function hasKenpomLogin(): boolean;
@@ -6149,6 +6252,80 @@ export type KenpomTrendsParams = NoParams & KenpomControls;
 
 // @public
 export type KenpomWinProbabilityParams = RequiredParam<"game_id", number | string> & RequiredParam<"year", number | string> & KenpomControls;
+
+// @public
+export interface LacrosseWrappers {
+    espn_lacrosse_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+    espn_lacrosse_draft: Wrapper<Row[], EspnDraftParams & LeagueParam>;
+    espn_lacrosse_franchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+    espn_lacrosse_franchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+    espn_lacrosse_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+    espn_lacrosse_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+    espn_lacrosse_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+    espn_lacrosse_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+    espn_lacrosse_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+    espn_lacrosse_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+    espn_lacrosse_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+    espn_lacrosse_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+    espn_lacrosse_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+    espn_lacrosse_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+    espn_lacrosse_rankings: Wrapper<Row[], EspnRankingsParams & LeagueParam>;
+    espn_lacrosse_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+    espn_lacrosse_season_group: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+    espn_lacrosse_season_group_children: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+    espn_lacrosse_season_group_teams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam>;
+    espn_lacrosse_season_groups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+    espn_lacrosse_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+    espn_lacrosse_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+    espn_lacrosse_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+    espn_lacrosse_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+    espn_lacrosse_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+    espn_lacrosse_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+    espn_lacrosse_season_week_rankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam>;
+    espn_lacrosse_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+    espn_lacrosse_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+    espn_lacrosse_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+    espn_lacrosse_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+    espn_lacrosse_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+    espn_lacrosse_team_schedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+    espn_lacrosse_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+    espn_lacrosse_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+    espnLacrosseConferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+    espnLacrosseDraft: Wrapper<Row[], EspnDraftParams & LeagueParam>;
+    espnLacrosseFranchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+    espnLacrosseFranchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+    espnLacrosseGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+    espnLacrosseGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+    espnLacrosseGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+    espnLacrosseGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+    espnLacrosseGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+    espnLacrosseGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+    espnLacrosseGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+    espnLacrosseGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+    espnLacrosseLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+    espnLacrosseNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+    espnLacrosseRankings: Wrapper<Row[], EspnRankingsParams & LeagueParam>;
+    espnLacrosseScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+    espnLacrosseSeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+    espnLacrosseSeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+    espnLacrosseSeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+    espnLacrosseSeasonGroupTeams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam>;
+    espnLacrosseSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+    espnLacrosseSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+    espnLacrosseSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+    espnLacrosseSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+    espnLacrosseSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+    espnLacrosseSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+    espnLacrosseSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+    espnLacrosseSeasonWeekRankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam>;
+    espnLacrosseStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+    espnLacrosseSummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+    espnLacrosseTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+    espnLacrosseTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+    espnLacrosseTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+    espnLacrosseTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+    espnLacrosseTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+}
 
 // @public
 export interface LaligaWrappers {
@@ -6564,6 +6741,7 @@ export interface LaligaWrappers {
 
 // @public
 export interface LeagueConfig {
+    endpoints?: string[];
     // (undocumented)
     league: string;
     // (undocumented)
@@ -7426,6 +7604,144 @@ export interface ListFunctionsOptions {
     parsersOnly?: boolean;
     search?: string;
     wrappersOnly?: boolean;
+}
+
+// @public
+export interface LoadCfbAdjustedBreakdownsRow {
+    [column: string]: unknown;
+    epa_all_def_adj?: number | null;
+    epa_all_def_n?: number | bigint | null;
+    epa_all_def_rank?: number | null;
+    epa_all_def_raw?: number | null;
+    epa_all_def_shrunk?: number | null;
+    epa_all_off_adj?: number | null;
+    epa_all_off_n?: number | bigint | null;
+    epa_all_off_rank?: number | null;
+    epa_all_off_raw?: number | null;
+    epa_all_off_shrunk?: number | null;
+    epa_early_down_def_adj?: number | null;
+    epa_early_down_def_n?: number | bigint | null;
+    epa_early_down_def_rank?: number | null;
+    epa_early_down_def_raw?: number | null;
+    epa_early_down_def_shrunk?: number | null;
+    epa_early_down_off_adj?: number | null;
+    epa_early_down_off_n?: number | bigint | null;
+    epa_early_down_off_rank?: number | null;
+    epa_early_down_off_raw?: number | null;
+    epa_early_down_off_shrunk?: number | null;
+    epa_first_half_def_adj?: number | null;
+    epa_first_half_def_n?: number | bigint | null;
+    epa_first_half_def_rank?: number | null;
+    epa_first_half_def_raw?: number | null;
+    epa_first_half_def_shrunk?: number | null;
+    epa_first_half_off_adj?: number | null;
+    epa_first_half_off_n?: number | bigint | null;
+    epa_first_half_off_rank?: number | null;
+    epa_first_half_off_raw?: number | null;
+    epa_first_half_off_shrunk?: number | null;
+    epa_pass_def_adj?: number | null;
+    epa_pass_def_n?: number | bigint | null;
+    epa_pass_def_rank?: number | null;
+    epa_pass_def_raw?: number | null;
+    epa_pass_def_shrunk?: number | null;
+    epa_pass_off_adj?: number | null;
+    epa_pass_off_n?: number | bigint | null;
+    epa_pass_off_rank?: number | null;
+    epa_pass_off_raw?: number | null;
+    epa_pass_off_shrunk?: number | null;
+    epa_passing_down_off_adj?: number | null;
+    epa_passing_down_off_n?: number | bigint | null;
+    epa_passing_down_off_rank?: number | null;
+    epa_passing_down_off_raw?: number | null;
+    epa_passing_down_off_shrunk?: number | null;
+    epa_q1_off_adj?: number | null;
+    epa_q1_off_n?: number | bigint | null;
+    epa_q1_off_rank?: number | null;
+    epa_q1_off_raw?: number | null;
+    epa_q1_off_shrunk?: number | null;
+    epa_q2_def_adj?: number | null;
+    epa_q2_def_n?: number | bigint | null;
+    epa_q2_def_rank?: number | null;
+    epa_q2_def_raw?: number | null;
+    epa_q2_def_shrunk?: number | null;
+    epa_q2_off_adj?: number | null;
+    epa_q2_off_n?: number | bigint | null;
+    epa_q2_off_rank?: number | null;
+    epa_q2_off_raw?: number | null;
+    epa_q2_off_shrunk?: number | null;
+    epa_rush_def_adj?: number | null;
+    epa_rush_def_n?: number | bigint | null;
+    epa_rush_def_rank?: number | null;
+    epa_rush_def_raw?: number | null;
+    epa_rush_def_shrunk?: number | null;
+    epa_rush_off_adj?: number | null;
+    epa_rush_off_n?: number | bigint | null;
+    epa_rush_off_rank?: number | null;
+    epa_rush_off_raw?: number | null;
+    epa_rush_off_shrunk?: number | null;
+    epa_standard_down_def_adj?: number | null;
+    epa_standard_down_def_n?: number | bigint | null;
+    epa_standard_down_def_rank?: number | null;
+    epa_standard_down_def_raw?: number | null;
+    epa_standard_down_def_shrunk?: number | null;
+    epa_standard_down_off_adj?: number | null;
+    epa_standard_down_off_n?: number | bigint | null;
+    epa_standard_down_off_rank?: number | null;
+    epa_standard_down_off_raw?: number | null;
+    epa_standard_down_off_shrunk?: number | null;
+    explosive_rate_off_adj?: number | null;
+    explosive_rate_off_n?: number | bigint | null;
+    explosive_rate_off_rank?: number | null;
+    explosive_rate_off_raw?: number | null;
+    explosive_rate_off_shrunk?: number | null;
+    iso_ppp_def_adj?: number | null;
+    iso_ppp_def_n?: number | bigint | null;
+    iso_ppp_def_rank?: number | null;
+    iso_ppp_def_raw?: number | null;
+    iso_ppp_def_shrunk?: number | null;
+    pos_team?: string | null;
+    season?: number | bigint | null;
+    success_all_def_adj?: number | null;
+    success_all_def_n?: number | bigint | null;
+    success_all_def_rank?: number | null;
+    success_all_def_raw?: number | null;
+    success_all_def_shrunk?: number | null;
+    success_all_off_adj?: number | null;
+    success_all_off_n?: number | bigint | null;
+    success_all_off_rank?: number | null;
+    success_all_off_raw?: number | null;
+    success_all_off_shrunk?: number | null;
+    success_late_down_def_adj?: number | null;
+    success_late_down_def_n?: number | bigint | null;
+    success_late_down_def_rank?: number | null;
+    success_late_down_def_raw?: number | null;
+    success_late_down_def_shrunk?: number | null;
+    success_late_down_off_adj?: number | null;
+    success_late_down_off_n?: number | bigint | null;
+    success_late_down_off_rank?: number | null;
+    success_late_down_off_raw?: number | null;
+    success_late_down_off_shrunk?: number | null;
+    success_pass_def_adj?: number | null;
+    success_pass_def_n?: number | bigint | null;
+    success_pass_def_rank?: number | null;
+    success_pass_def_raw?: number | null;
+    success_pass_def_shrunk?: number | null;
+    success_pass_off_adj?: number | null;
+    success_pass_off_n?: number | bigint | null;
+    success_pass_off_rank?: number | null;
+    success_pass_off_raw?: number | null;
+    success_pass_off_shrunk?: number | null;
+    success_rush_def_adj?: number | null;
+    success_rush_def_n?: number | bigint | null;
+    success_rush_def_rank?: number | null;
+    success_rush_def_raw?: number | null;
+    success_rush_def_shrunk?: number | null;
+    success_rush_off_adj?: number | null;
+    success_rush_off_n?: number | bigint | null;
+    success_rush_off_rank?: number | null;
+    success_rush_off_raw?: number | null;
+    success_rush_off_shrunk?: number | null;
+    team_id?: string | null;
 }
 
 // @public
@@ -9124,11 +9440,14 @@ export interface LoadCfbDrivesRow {
     end_period?: number | bigint | null;
     end_yard_line?: number | bigint | null;
     game_id?: string | null;
+    is_postseason?: boolean | null;
     is_score?: boolean | null;
     n_plays?: number | bigint | null;
     offensive_plays?: number | bigint | null;
     result?: string | null;
     season?: number | bigint | null;
+    season_type?: string | null;
+    season_type_id?: string | null;
     short_display_result?: string | null;
     start_clock?: string | null;
     start_period?: number | bigint | null;
@@ -9353,17 +9672,21 @@ export interface LoadCfbModelPbpRow {
     homeTeamId?: string | null;
     homeTeamName?: string | null;
     id?: string | null;
+    is_postseason?: boolean | null;
     model_pbp_version?: string | null;
     pass?: boolean | null;
     passer_player_name?: string | null;
     passing_down?: boolean | null;
     period?: number | bigint | null;
+    play_id?: string | null;
     pos_score_diff_start?: number | bigint | null;
     pos_team?: number | bigint | null;
     rush?: boolean | null;
     scored_date?: string | null;
     scoring_play?: boolean | null;
     season?: number | bigint | null;
+    season_type?: string | null;
+    season_type_id?: string | null;
     sequenceNumber?: string | null;
     statYardage?: number | bigint | null;
     text?: string | null;
@@ -9586,6 +9909,14 @@ export interface LoadCfbPbpRow {
     adj_rush_yardage?: number | bigint | null;
     air_yards?: number | bigint | null;
     air_yardsToEndzone?: number | bigint | null;
+    assist_tackle_1_player_id?: string | null;
+    assist_tackle_1_player_jersey?: string | null;
+    assist_tackle_1_player_name?: string | null;
+    assist_tackle_1_player_position?: string | null;
+    assist_tackle_2_player_id?: string | null;
+    assist_tackle_2_player_jersey?: string | null;
+    assist_tackle_2_player_name?: string | null;
+    assist_tackle_2_player_position?: string | null;
     athlete_name?: string | null;
     away_wp_after?: number | null;
     away_wp_after_naive?: number | null;
@@ -9686,7 +10017,9 @@ export interface LoadCfbPbpRow {
     fg_block_player_id?: string | null;
     fg_block_player_name?: string | null;
     fg_kicker_player_id?: string | null;
+    fg_kicker_player_jersey?: string | null;
     fg_kicker_player_name?: string | null;
+    fg_kicker_player_position?: string | null;
     fg_made?: boolean | null;
     fg_make_prob?: number | null;
     fg_return_player_id?: string | null;
@@ -9709,14 +10042,20 @@ export interface LoadCfbPbpRow {
     forced_fumble_team?: number | bigint | null;
     fourth_down_recommendation?: string | null;
     fumble_forced_player_id?: string | null;
+    fumble_forced_player_jersey?: string | null;
     fumble_forced_player_name?: string | null;
+    fumble_forced_player_position?: string | null;
     fumble_lost?: boolean | null;
     fumble_or_muff?: boolean | null;
     fumble_player_id?: string | null;
+    fumble_player_jersey?: string | null;
     fumble_player_name?: string | null;
+    fumble_player_position?: string | null;
     fumble_recovered?: boolean | null;
     fumble_recovered_player_id?: string | null;
+    fumble_recovered_player_jersey?: string | null;
     fumble_recovered_player_name?: string | null;
+    fumble_recovered_player_position?: string | null;
     fumble_recovery_team?: number | bigint | null;
     fumble_vec?: boolean | null;
     fumbling_team?: number | bigint | null;
@@ -9734,6 +10073,10 @@ export interface LoadCfbPbpRow {
     havoc?: boolean | null;
     highlight_run?: boolean | null;
     highlight_yards?: number | null;
+    holder_player_id?: string | null;
+    holder_player_jersey?: string | null;
+    holder_player_name?: string | null;
+    holder_player_position?: string | null;
     home_wp_after?: number | null;
     home_wp_after_naive?: number | null;
     home_wp_before?: number | null;
@@ -9750,16 +10093,20 @@ export interface LoadCfbPbpRow {
     homeTimeoutCalled?: boolean | null;
     id?: string | null;
     int?: boolean | null;
+    int_spot_yardline?: number | bigint | null;
     int_td?: boolean | null;
     int_turnover?: boolean | null;
     interception_player_id?: string | null;
+    interception_player_jersey?: string | null;
     interception_player_name?: string | null;
+    interception_player_position?: string | null;
     interception_team?: number | bigint | null;
     is_blocked_fg_turnover?: boolean | null;
     is_blocked_punt_turnover?: boolean | null;
     is_def_pos_team_turnover?: boolean | null;
     is_home?: boolean | null;
     is_pos_team_turnover?: boolean | null;
+    is_postseason?: boolean | null;
     is_st_turnover?: boolean | null;
     is_turnover?: boolean | null;
     isPenalty?: boolean | null;
@@ -9772,9 +10119,13 @@ export interface LoadCfbPbpRow {
     kickoff_oob?: boolean | null;
     kickoff_play?: boolean | null;
     kickoff_player_id?: string | null;
+    kickoff_player_jersey?: string | null;
     kickoff_player_name?: string | null;
+    kickoff_player_position?: string | null;
     kickoff_return_player_id?: string | null;
+    kickoff_return_player_jersey?: string | null;
     kickoff_return_player_name?: string | null;
+    kickoff_return_player_position?: string | null;
     kickoff_safety?: boolean | null;
     kickoff_tb?: boolean | null;
     kneel_down?: boolean | null;
@@ -9800,6 +10151,10 @@ export interface LoadCfbPbpRow {
     lead_wp_before2_naive?: number | null;
     lead_wp_before_naive?: number | null;
     line_yards?: number | null;
+    long_snapper_player_id?: string | null;
+    long_snapper_player_jersey?: string | null;
+    long_snapper_player_name?: string | null;
+    long_snapper_player_position?: string | null;
     make_fg_wp?: number | null;
     mediaId?: string | null;
     middle_8?: boolean | null;
@@ -9809,19 +10164,23 @@ export interface LoadCfbPbpRow {
     new_distance?: number | bigint | null;
     new_down?: number | bigint | null;
     new_series?: boolean | null;
+    no_huddle?: number | bigint | null;
     non_fumble_sack?: boolean | null;
     offense_score_play?: boolean | null;
     open_field_yards?: number | bigint | null;
     opp_highlight_yards?: number | null;
     opportunity_run?: boolean | null;
     orig_play_type?: string | null;
+    out_of_bounds?: number | bigint | null;
     overUnder?: number | null;
     overUnderAvailable?: boolean | null;
     pass?: boolean | null;
     pass_attempt?: boolean | null;
     pass_breakup?: boolean | null;
     pass_breakup_player_id?: string | null;
+    pass_breakup_player_jersey?: string | null;
     pass_breakup_player_name?: string | null;
+    pass_breakup_player_position?: string | null;
     pass_breakup_team?: number | bigint | null;
     pass_depth?: string | null;
     pass_direction?: string | null;
@@ -9830,7 +10189,9 @@ export interface LoadCfbPbpRow {
     pass_td?: boolean | null;
     pass_weight?: number | null;
     passer_player_id?: string | null;
+    passer_player_jersey?: string | null;
     passer_player_name?: string | null;
+    passer_player_position?: string | null;
     passing_down?: boolean | null;
     pen_epa?: number | null;
     pen_weight?: number | null;
@@ -9845,10 +10206,15 @@ export interface LoadCfbPbpRow {
     penalty_detail?: string | null;
     penalty_enforcement?: string | null;
     penalty_flag?: boolean | null;
+    penalty_from_yardline?: number | bigint | null;
     penalty_in_text?: boolean | null;
     penalty_negated_play?: boolean | null;
     penalty_no_play?: boolean | null;
     penalty_offset?: boolean | null;
+    penalty_player_id?: string | null;
+    penalty_player_jersey?: string | null;
+    penalty_player_name?: string | null;
+    penalty_player_position?: string | null;
     penalty_safety?: boolean | null;
     penalty_side?: string | null;
     penalty_spot_side?: string | null;
@@ -9860,6 +10226,7 @@ export interface LoadCfbPbpRow {
     penalty_yards_signed?: number | bigint | null;
     period?: number | bigint | null;
     play?: boolean | null;
+    play_id?: string | null;
     pos_fumble_lost?: boolean | null;
     pos_score_diff?: number | bigint | null;
     pos_score_diff_end?: number | bigint | null;
@@ -9886,7 +10253,9 @@ export interface LoadCfbPbpRow {
     punt_oob?: boolean | null;
     punt_play?: boolean | null;
     punt_return_player_id?: string | null;
+    punt_return_player_jersey?: string | null;
     punt_return_player_name?: string | null;
+    punt_return_player_position?: string | null;
     punt_return_team?: number | bigint | null;
     punt_safety?: boolean | null;
     punt_tb?: boolean | null;
@@ -9894,13 +10263,27 @@ export interface LoadCfbPbpRow {
     punt_wp?: number | null;
     punt_wp_diff?: number | null;
     punter_player_id?: string | null;
+    punter_player_jersey?: string | null;
     punter_player_name?: string | null;
+    punter_player_position?: string | null;
     qb_hurry?: boolean | null;
+    qb_hurry_player_id?: string | null;
+    qb_hurry_player_id2?: string | null;
+    qb_hurry_player_jersey?: string | null;
+    qb_hurry_player_jersey2?: string | null;
+    qb_hurry_player_name?: string | null;
+    qb_hurry_player_name2?: string | null;
+    qb_hurry_player_position?: string | null;
+    qb_hurry_player_position2?: string | null;
     qbr_epa?: number | null;
     receiver_player_id?: string | null;
+    receiver_player_jersey?: string | null;
     receiver_player_name?: string | null;
+    receiver_player_position?: string | null;
     recovery_team?: number | bigint | null;
     recovery_team_2?: number | bigint | null;
+    replay_or_challenge?: number | bigint | null;
+    replay_or_challenge_result?: string | null;
     return_team?: number | bigint | null;
     rush?: boolean | null;
     rush_direction?: string | null;
@@ -9908,14 +10291,20 @@ export interface LoadCfbPbpRow {
     rush_td?: boolean | null;
     rush_weight?: number | null;
     rusher_player_id?: string | null;
+    rusher_player_jersey?: string | null;
     rusher_player_name?: string | null;
+    rusher_player_position?: string | null;
     rz_play?: boolean | null;
     sack?: boolean | null;
     sack_epa?: number | null;
     sack_player_id?: string | null;
     sack_player_id2?: string | null;
+    sack_player_jersey?: string | null;
+    sack_player_jersey2?: string | null;
     sack_player_name?: string | null;
     sack_player_name2?: string | null;
+    sack_player_position?: string | null;
+    sack_player_position2?: string | null;
     sack_players?: string | null;
     sack_team?: number | bigint | null;
     sack_weight?: number | null;
@@ -9925,23 +10314,49 @@ export interface LoadCfbPbpRow {
     scoringPlay?: boolean | null;
     scrimmage_play?: boolean | null;
     season?: number | bigint | null;
+    season_type?: string | null;
+    season_type_id?: string | null;
     seasonType?: number | bigint | null;
     second_level_yards?: number | null;
     sequenceNumber?: number | bigint | null;
     short_rush_attempt?: boolean | null;
     short_rush_success?: boolean | null;
+    shotgun?: number | bigint | null;
+    solo_tackle_1_player_id?: string | null;
+    solo_tackle_1_player_jersey?: string | null;
+    solo_tackle_1_player_name?: string | null;
+    solo_tackle_1_player_position?: string | null;
     sp?: boolean | null;
     standard_down?: boolean | null;
     status_type_completed?: boolean | null;
     statYardage?: number | bigint | null;
     stopped_run?: boolean | null;
     stuffed_run?: boolean | null;
+    tackle_for_loss_1_player_id?: string | null;
+    tackle_for_loss_1_player_jersey?: string | null;
+    tackle_for_loss_1_player_name?: string | null;
+    tackle_for_loss_1_player_position?: string | null;
+    tackle_for_loss_2_player_id?: string | null;
+    tackle_for_loss_2_player_jersey?: string | null;
+    tackle_for_loss_2_player_name?: string | null;
+    tackle_for_loss_2_player_position?: string | null;
+    tackle_with_assist_1_player_id?: string | null;
+    tackle_with_assist_1_player_jersey?: string | null;
+    tackle_with_assist_1_player_name?: string | null;
+    tackle_with_assist_1_player_position?: string | null;
     target?: boolean | null;
     td_check?: boolean | null;
     td_play?: boolean | null;
+    td_player_id?: string | null;
+    td_player_jersey?: string | null;
+    td_player_name?: string | null;
+    td_player_position?: string | null;
     teamParticipants?: string | null;
     text?: string | null;
     text_dupe?: boolean | null;
+    text_penalty_player_name?: string | null;
+    text_tackler_1_player_name?: string | null;
+    text_tackler_2_player_name?: string | null;
     TFL?: boolean | null;
     TFL_pass?: boolean | null;
     TFL_rush?: boolean | null;
@@ -9949,6 +10364,18 @@ export interface LoadCfbPbpRow {
     turnover_team?: number | bigint | null;
     turnover_vec?: boolean | null;
     two_point_conv_result?: string | null;
+    two_point_passer_player_id?: string | null;
+    two_point_passer_player_jersey?: string | null;
+    two_point_passer_player_name?: string | null;
+    two_point_passer_player_position?: string | null;
+    two_point_receiver_player_id?: string | null;
+    two_point_receiver_player_jersey?: string | null;
+    two_point_receiver_player_name?: string | null;
+    two_point_receiver_player_position?: string | null;
+    two_point_rusher_player_id?: string | null;
+    two_point_rusher_player_jersey?: string | null;
+    two_point_rusher_player_name?: string | null;
+    two_point_rusher_player_position?: string | null;
     two_pt_recommendation?: string | null;
     two_pt_wp?: number | null;
     two_pt_wp_diff?: number | null;
@@ -9967,7 +10394,10 @@ export interface LoadCfbPbpRow {
     wpa?: number | null;
     wpa_naive?: number | null;
     xp_attempt?: boolean | null;
+    xp_kicker_player_id?: string | null;
+    xp_kicker_player_jersey?: string | null;
     xp_kicker_player_name?: string | null;
+    xp_kicker_player_position?: string | null;
     xp_made?: boolean | null;
     xp_wp?: number | null;
     xpass?: number | null;
@@ -10376,7 +10806,9 @@ export interface LoadCfbPercentilesRow {
     pass_success?: number | null;
     pctile?: number | null;
     play_stuffed?: number | null;
+    power_success?: number | null;
     red_zone_success?: number | null;
+    run_stopped?: number | null;
     rush_explosive?: number | null;
     rush_success?: number | null;
     rushes?: number | null;
@@ -10426,6 +10858,7 @@ export interface LoadCfbPlayerBoxRow {
     interceptions?: string | null;
     interceptionTouchdowns?: string | null;
     interceptionYards?: string | null;
+    is_postseason?: boolean | null;
     jersey?: string | null;
     kickReturns?: string | null;
     kickReturnTouchdowns?: string | null;
@@ -10453,6 +10886,8 @@ export interface LoadCfbPlayerBoxRow {
     rushingYards?: string | null;
     sacks?: string | null;
     season?: number | bigint | null;
+    season_type?: string | null;
+    season_type_id?: string | null;
     soloTackles?: string | null;
     stat_1?: string | null;
     stat_2?: string | null;
@@ -11005,6 +11440,73 @@ export interface LoadCfbScheduleRow {
 }
 
 // @public
+export interface LoadCfbSpecialTeamsPhaseRow {
+    [column: string]: unknown;
+    fg_att?: number | bigint | null;
+    fg_moe_raw?: number | null;
+    fg_moe_shrunk?: number | null;
+    fg_rank?: number | null;
+    games?: number | bigint | null;
+    kick_return_epa_per_game?: number | null;
+    kick_return_epa_raw?: number | null;
+    kick_return_epa_shrunk?: number | null;
+    kick_return_n?: number | bigint | null;
+    kick_return_rank?: number | null;
+    kickoff_epa_per_game?: number | null;
+    kickoff_epa_raw?: number | null;
+    kickoff_epa_shrunk?: number | null;
+    kickoff_n?: number | bigint | null;
+    kickoff_rank?: number | null;
+    pos_team?: string | null;
+    punt_epa_per_game?: number | null;
+    punt_epa_raw?: number | null;
+    punt_epa_shrunk?: number | null;
+    punt_n?: number | bigint | null;
+    punt_rank?: number | null;
+    punt_return_epa_per_game?: number | null;
+    punt_return_epa_raw?: number | null;
+    punt_return_epa_shrunk?: number | null;
+    punt_return_n?: number | bigint | null;
+    punt_return_rank?: number | null;
+    season?: number | bigint | null;
+    st_epa_per_game?: number | null;
+    st_rank?: number | null;
+    team_id?: string | null;
+}
+
+// @public
+export interface LoadCfbTeamAdjustmentLedgerRow {
+    [column: string]: unknown;
+    adj_def_epa?: number | null;
+    adj_net_epa?: number | null;
+    adj_off_epa?: number | null;
+    contribution?: number | null;
+    def_plays?: number | bigint | null;
+    def_strength_faced?: number | null;
+    def_weight?: number | null;
+    game_id?: string | null;
+    game_influence?: number | null;
+    loo_net_adj_epa?: number | null;
+    net_adj_epa?: number | null;
+    off_plays?: number | bigint | null;
+    off_strength_faced?: number | null;
+    off_weight?: number | null;
+    opponent_id?: string | null;
+    pos_team?: string | null;
+    raw_contribution?: number | null;
+    raw_def_epa?: number | null;
+    raw_net_epa?: number | null;
+    raw_off_epa?: number | null;
+    schedule_adj?: number | null;
+    schedule_contribution?: number | null;
+    season?: number | bigint | null;
+    season_type?: number | bigint | null;
+    site?: string | null;
+    team_id?: string | null;
+    week?: number | bigint | null;
+}
+
+// @public
 export interface LoadCfbTeamAliasesRow {
     [column: string]: unknown;
     evidence?: string | null;
@@ -11031,11 +11533,14 @@ export interface LoadCfbTeamBoxRow {
     game_id?: string | null;
     home_away?: string | null;
     interceptions?: string | null;
+    is_postseason?: boolean | null;
     netPassingYards?: string | null;
     possessionTime?: string | null;
     rushingAttempts?: string | null;
     rushingYards?: string | null;
     season?: number | bigint | null;
+    season_type?: string | null;
+    season_type_id?: string | null;
     team_abbreviation?: string | null;
     team_id?: string | null;
     team_name?: string | null;
@@ -13882,6 +14387,7 @@ export interface LoadMbbPbpRow {
     media_id?: string | null;
     period_display_value?: string | null;
     period_number?: number | null;
+    play_id?: string | null;
     points_attempted?: number | null;
     pregame_home_prob?: number | null;
     score_source?: string | null;
@@ -14036,6 +14542,7 @@ export interface LoadMbbPlayerCrosswalkRow {
     match_confidence?: number | null;
     match_keys?: string | null;
     match_method?: string | null;
+    ncaa_player_id?: string | null;
     player_name?: string | null;
     season?: number | null;
     team_abbreviation?: string | null;
@@ -14081,12 +14588,17 @@ export interface LoadMbbPlayerValueRow {
 export interface LoadMbbRatingsRow {
     [column: string]: unknown;
     adj_d?: number | null;
+    adj_d_blend?: number | null;
     adj_em?: number | null;
+    adj_em_blend?: number | null;
     adj_em_z?: number | null;
     adj_o?: number | null;
+    adj_o_blend?: number | null;
     adj_tempo?: number | null;
     games?: number | bigint | null;
+    prior_games?: number | null;
     rank?: number | bigint | null;
+    rank_blend?: number | bigint | null;
     raw_d?: number | null;
     raw_o?: number | null;
     season?: number | bigint | null;
@@ -14149,6 +14661,7 @@ export interface LoadMbbScheduleCrosswalkRow {
     kp_game_id?: string | null;
     match_confidence?: number | null;
     match_method?: string | null;
+    ncaa_contest_id?: string | null;
     season?: number | null;
     yahoo_game_id?: string | null;
 }
@@ -14535,6 +15048,20 @@ export interface LoadMlbGroupsRow {
 }
 
 // @public
+export interface LoadMlbLeverageIndexRow {
+    [column: string]: unknown;
+    base_state?: string | null;
+    half?: string | null;
+    inning_capped?: number | bigint | null;
+    leverage_index?: number | null;
+    n?: number | null;
+    outs_start?: number | bigint | null;
+    score_diff_bucket?: number | bigint | null;
+    season?: number | bigint | null;
+    thin?: boolean | null;
+}
+
+// @public
 export interface LoadMlbOaaRow {
     [column: string]: unknown;
     fielder_id?: string | null;
@@ -14879,6 +15406,29 @@ export interface LoadMlbXeraRow {
 }
 
 // @public
+export interface LoadNbaDepthChartsRow {
+    [column: string]: unknown;
+    as_of_date?: Date | null;
+    athlete_display_name?: string | null;
+    athlete_id?: string | null;
+    athlete_short_name?: string | null;
+    depth_rank?: number | bigint | null;
+    espn_timestamp?: string | null;
+    group_id?: string | null;
+    group_name?: string | null;
+    league?: string | null;
+    position_abbreviation?: string | null;
+    position_id?: string | null;
+    position_name?: string | null;
+    position_slot?: string | null;
+    season?: number | bigint | null;
+    season_type?: number | bigint | null;
+    team_abbreviation?: string | null;
+    team_display_name?: string | null;
+    team_id?: string | null;
+}
+
+// @public
 export interface LoadNbaDraftRow {
     [column: string]: unknown;
     athlete_display_name?: string | null;
@@ -15046,6 +15596,7 @@ export interface LoadNbaPbpRow {
     period?: number | null;
     period_display_value?: string | null;
     period_number?: number | null;
+    play_id?: string | null;
     points_attempted?: number | null;
     qtr?: number | null;
     score_source?: string | null;
@@ -15851,6 +16402,25 @@ export interface LoadNbaStatsLineupsRow {
 }
 
 // @public
+export interface LoadNbaStatsMetricCurvesRow {
+    [column: string]: unknown;
+    attempts?: number | bigint | null;
+    down?: number | bigint | null;
+    entity_id?: string | null;
+    entity_name?: string | null;
+    entity_type?: string | null;
+    epa_per_att?: number | null;
+    id_source?: string | null;
+    metric?: string | null;
+    rate?: number | null;
+    season?: number | bigint | null;
+    successes?: number | bigint | null;
+    team_id?: string | null;
+    x_hi?: number | null;
+    x_lo?: number | null;
+}
+
+// @public
 export interface LoadNbaStatsOfficialsRow {
     [column: string]: unknown;
     first_name?: string | null;
@@ -15964,6 +16534,7 @@ export interface LoadNbaStatsPlayerGameLogsRow {
     ast?: number | bigint | null;
     blk?: number | bigint | null;
     dreb?: number | bigint | null;
+    fantasy_pts?: number | null;
     fg3_pct?: number | null;
     fg3a?: number | bigint | null;
     fg3m?: number | bigint | null;
@@ -15979,6 +16550,8 @@ export interface LoadNbaStatsPlayerGameLogsRow {
     min?: number | bigint | null;
     oreb?: number | bigint | null;
     pf?: number | bigint | null;
+    player_id?: string | null;
+    player_name?: string | null;
     plus_minus?: number | bigint | null;
     pts?: number | bigint | null;
     reb?: number | bigint | null;
@@ -16250,6 +16823,32 @@ export interface LoadNbaStatsPossessionsRow {
 }
 
 // @public
+export interface LoadNbaStatsRollingWindowsRow {
+    [column: string]: unknown;
+    as_of_date?: Date | null;
+    career_baseline?: number | null;
+    cur?: number | null;
+    delta_career?: number | null;
+    delta_prev?: number | null;
+    delta_prev_rank?: number | bigint | null;
+    delta_season?: number | null;
+    entity_id?: string | null;
+    entity_name?: string | null;
+    entity_type?: string | null;
+    id_source?: string | null;
+    last_event_date?: Date | null;
+    metric?: string | null;
+    n?: number | bigint | null;
+    prev?: number | null;
+    qualified?: boolean | null;
+    season?: number | bigint | null;
+    season_start?: number | null;
+    team_id?: string | null;
+    window_n?: number | bigint | null;
+    window_unit?: string | null;
+}
+
+// @public
 export interface LoadNbaStatsRostersRow {
     [column: string]: unknown;
     age?: number | null;
@@ -16447,6 +17046,42 @@ export interface LoadNbaStatsTeamBoxscoresRow {
     three_pointers_made?: number | bigint | null;
     three_pointers_percentage?: number | null;
     turnovers?: number | bigint | null;
+}
+
+// @public
+export interface LoadNbaStatsTeamGameLogsRow {
+    [column: string]: unknown;
+    ast?: number | bigint | null;
+    blk?: number | bigint | null;
+    dreb?: number | bigint | null;
+    fg3_pct?: number | null;
+    fg3a?: number | bigint | null;
+    fg3m?: number | bigint | null;
+    fg_pct?: number | null;
+    fga?: number | bigint | null;
+    fgm?: number | bigint | null;
+    ft_pct?: number | null;
+    fta?: number | bigint | null;
+    ftm?: number | bigint | null;
+    game_date?: string | null;
+    game_id?: string | null;
+    matchup?: string | null;
+    min?: number | bigint | null;
+    oreb?: number | bigint | null;
+    pf?: number | bigint | null;
+    plus_minus?: number | bigint | null;
+    pts?: number | bigint | null;
+    reb?: number | bigint | null;
+    season?: number | null;
+    season_id?: string | null;
+    season_type?: string | null;
+    stl?: number | bigint | null;
+    team_abbreviation?: string | null;
+    team_id?: string | null;
+    team_name?: string | null;
+    tov?: number | bigint | null;
+    video_available?: number | bigint | null;
+    wl?: string | null;
 }
 
 // @public
@@ -17727,6 +18362,8 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
     "clock.minutes"?: number | bigint | null;
     "clock.seconds"?: number | bigint | null;
     [column: string]: unknown;
+    assist_tackle_1_player_name?: string | null;
+    assist_tackle_2_player_name?: string | null;
     away?: string | null;
     change_of_pos_team?: boolean | null;
     completion?: boolean | null;
@@ -17748,12 +18385,15 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
     fg_made?: boolean | null;
     firstD_by_penalty?: boolean | null;
     firstD_by_yards?: boolean | null;
+    formation?: string | null;
+    fumble_forced_player_name?: string | null;
     fumble_vec?: boolean | null;
     game_id?: string | null;
     game_play_number?: number | bigint | null;
     Goal_To_Go?: boolean | null;
     half?: number | bigint | null;
     half_play_number?: number | bigint | null;
+    holder_player_name?: string | null;
     home?: string | null;
     id_play?: string | null;
     int?: boolean | null;
@@ -17770,19 +18410,23 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
     lead_play_type?: string | null;
     lead_pos_team?: string | null;
     log_ydstogo?: number | null;
+    long_snapper_player_name?: string | null;
     n_plays_in_game?: number | null;
     offense_play?: string | null;
     offense_score?: number | bigint | null;
     orig_play_type?: string | null;
     ot_synthesized?: boolean | null;
+    out_of_bounds?: boolean | null;
     pass?: boolean | null;
     pass_attempt?: boolean | null;
+    pass_breakup_player_name?: string | null;
     pass_td?: boolean | null;
     passer_player_name?: string | null;
     penalty_declined?: boolean | null;
     penalty_flag?: boolean | null;
     penalty_no_play?: boolean | null;
     penalty_offset?: boolean | null;
+    penalty_player_name?: string | null;
     penalty_text?: string | null;
     period?: number | bigint | null;
     play_after_turnover?: boolean | null;
@@ -17797,17 +18441,22 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
     punt_play?: boolean | null;
     punt_returner_player_name?: string | null;
     punter_player_name?: string | null;
+    qb_hurry_player_name?: string | null;
+    qb_hurry_player_name2?: string | null;
     receiver_player_name?: string | null;
     rush?: boolean | null;
     rush_td?: boolean | null;
     rusher_player_name?: string | null;
     sack?: boolean | null;
+    sack_player_name?: string | null;
+    sack_player_name2?: string | null;
     sack_vec?: boolean | null;
     safety?: boolean | null;
     score_pts?: number | bigint | null;
     scoring?: boolean | null;
     scoring_play?: boolean | null;
     season?: number | bigint | null;
+    solo_tackle_1_player_name?: string | null;
     target?: boolean | null;
     td_play?: boolean | null;
     TimeSecsRem?: number | bigint | null;
@@ -17835,6 +18484,7 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
 // @public
 export interface LoadNcaaMfbPbpRow {
     [column: string]: unknown;
+    broken_up_by?: string | null;
     clock?: string | null;
     contest_id?: string | null;
     distance?: number | bigint | null;
@@ -17847,7 +18497,11 @@ export interface LoadNcaaMfbPbpRow {
     fair_catch?: boolean | null;
     fg_distance?: number | bigint | null;
     fg_made?: boolean | null;
+    forced_by?: string | null;
     formation?: string | null;
+    holder?: string | null;
+    hurrier_1?: string | null;
+    hurrier_2?: string | null;
     is_first_down?: boolean | null;
     is_fumble?: boolean | null;
     is_safety?: boolean | null;
@@ -17855,6 +18509,7 @@ export interface LoadNcaaMfbPbpRow {
     is_turnover?: boolean | null;
     kick_yards?: number | bigint | null;
     kicker?: string | null;
+    long_snapper?: string | null;
     no_play?: boolean | null;
     offense?: string | null;
     out_of_bounds?: boolean | null;
@@ -19899,12 +20554,12 @@ export interface LoadNflModelPbpRow {
     assist_tackle_2_player_id?: string | null;
     assist_tackle_2_player_name?: string | null;
     assist_tackle_2_team?: string | null;
-    assist_tackle_3_player_id?: unknown;
-    assist_tackle_3_player_name?: unknown;
-    assist_tackle_3_team?: unknown;
-    assist_tackle_4_player_id?: unknown;
-    assist_tackle_4_player_name?: unknown;
-    assist_tackle_4_team?: unknown;
+    assist_tackle_3_player_id?: string | null;
+    assist_tackle_3_player_name?: string | null;
+    assist_tackle_3_team?: string | null;
+    assist_tackle_4_player_id?: string | null;
+    assist_tackle_4_player_name?: string | null;
+    assist_tackle_4_team?: string | null;
     away_score?: number | bigint | null;
     away_team?: string | null;
     away_wp?: number | null;
@@ -19962,6 +20617,7 @@ export interface LoadNflModelPbpRow {
     field_goal_made?: number | bigint | null;
     field_goal_missed?: number | bigint | null;
     field_goal_result?: string | null;
+    first_down?: number | null;
     first_down_pass?: number | bigint | null;
     first_down_penalty?: number | bigint | null;
     first_down_prob?: number | null;
@@ -20026,7 +20682,7 @@ export interface LoadNflModelPbpRow {
     kickoff_returner_player_id?: string | null;
     kickoff_returner_player_name?: string | null;
     lateral_receiving_yards?: number | bigint | null;
-    lateral_rushing_yards?: unknown;
+    lateral_rushing_yards?: number | bigint | null;
     make_fg_wp?: number | null;
     misc_yards?: number | bigint | null;
     miss_fg_wp?: number | null;
@@ -20048,6 +20704,8 @@ export interface LoadNflModelPbpRow {
     pass_oe?: number | null;
     pass_touchdown?: number | bigint | null;
     pass_weight?: number | null;
+    passer?: string | null;
+    passer_id?: string | null;
     passer_player_id?: string | null;
     passer_player_name?: string | null;
     passing_yards?: number | bigint | null;
@@ -20089,6 +20747,8 @@ export interface LoadNflModelPbpRow {
     qtr?: number | bigint | null;
     quarter_seconds_remaining?: number | bigint | null;
     receive_2h_ko?: number | null;
+    receiver?: string | null;
+    receiver_id?: string | null;
     receiver_player_id?: string | null;
     receiver_player_name?: string | null;
     receiving_yards?: number | bigint | null;
@@ -20104,6 +20764,8 @@ export interface LoadNflModelPbpRow {
     rush_epa?: number | null;
     rush_touchdown?: number | bigint | null;
     rush_weight?: number | null;
+    rusher?: string | null;
+    rusher_id?: string | null;
     rusher_player_id?: string | null;
     rusher_player_name?: string | null;
     rushing_yards?: number | bigint | null;
@@ -20113,8 +20775,8 @@ export interface LoadNflModelPbpRow {
     sack_player_name?: string | null;
     sack_weight?: number | null;
     safety?: number | bigint | null;
-    safety_player_id?: unknown;
-    safety_player_name?: unknown;
+    safety_player_id?: string | null;
+    safety_player_name?: string | null;
     safety_prob?: number | null;
     score_differential?: number | bigint | null;
     season?: number | bigint | null;
@@ -20136,17 +20798,18 @@ export interface LoadNflModelPbpRow {
     special_teams_play_type?: string | null;
     spread_line?: number | null;
     spread_time?: number | null;
+    success?: number | null;
     tackle_for_loss_1_player_id?: string | null;
     tackle_for_loss_1_player_name?: string | null;
-    tackle_for_loss_2_player_id?: unknown;
-    tackle_for_loss_2_player_name?: unknown;
+    tackle_for_loss_2_player_id?: string | null;
+    tackle_for_loss_2_player_name?: string | null;
     tackle_with_assist?: number | bigint | null;
     tackle_with_assist_1_player_id?: string | null;
     tackle_with_assist_1_player_name?: string | null;
     tackle_with_assist_1_team?: string | null;
-    tackle_with_assist_2_player_id?: unknown;
-    tackle_with_assist_2_player_name?: unknown;
-    tackle_with_assist_2_team?: unknown;
+    tackle_with_assist_2_player_id?: string | null;
+    tackle_with_assist_2_player_name?: string | null;
+    tackle_with_assist_2_team?: string | null;
     tackled_for_loss?: number | bigint | null;
     td_ids_touchdown?: number | bigint | null;
     td_player_id?: string | null;
@@ -20676,6 +21339,41 @@ export interface LoadNflPbpRow {
     ydsnet?: number | null;
     ydstogo?: number | null;
     yrdln?: string | null;
+}
+
+// @public
+export interface LoadNflPercentilesRow {
+    [column: string]: unknown;
+    dropbacks?: number | null;
+    early_down_EPA?: number | null;
+    early_down_success?: number | null;
+    EPAdropback?: number | null;
+    EPAplay?: number | null;
+    EPArush?: number | null;
+    explosive?: number | null;
+    GEI?: number | null;
+    havoc?: number | null;
+    late_down_success?: number | null;
+    lineyards?: number | null;
+    nonExplosiveEpaPerPlay?: number | null;
+    opportunity_run?: number | null;
+    pass_explosive?: number | null;
+    pass_success?: number | null;
+    pctile?: number | null;
+    play_stuffed?: number | null;
+    power_success?: number | null;
+    red_zone_success?: number | null;
+    run_stopped?: number | null;
+    rush_explosive?: number | null;
+    rush_success?: number | null;
+    rushes?: number | null;
+    season?: number | bigint | null;
+    success?: number | null;
+    third_down_distance?: number | null;
+    third_down_success?: number | null;
+    yardsdropback?: number | null;
+    yardsplay?: number | null;
+    yardsrush?: number | null;
 }
 
 // @public
@@ -22348,6 +23046,26 @@ export interface LoadNhlPlayerBoxscoresRow {
 }
 
 // @public
+export interface LoadNhlPregameSnapshotsRow {
+    [column: string]: unknown;
+    espn_athlete_id?: string | null;
+    espn_event_id?: string | null;
+    game_date?: string | null;
+    game_id?: string | null;
+    kind?: string | null;
+    player_id?: string | null;
+    player_name?: string | null;
+    season?: number | null;
+    source?: string | null;
+    start_time_utc?: Date | null;
+    status?: string | null;
+    team_abbr?: string | null;
+    team_id?: string | null;
+    valid_from?: Date | null;
+    valid_to?: Date | null;
+}
+
+// @public
 export interface LoadNhlRostersRow {
     [column: string]: unknown;
     first_name?: string | null;
@@ -23563,6 +24281,7 @@ export interface LoadWbbPbpRow {
     period?: number | null;
     period_display_value?: string | null;
     period_number?: number | null;
+    play_id?: string | null;
     points_attempted?: number | null;
     pregame_home_prob?: number | null;
     qtr?: number | null;
@@ -23718,6 +24437,7 @@ export interface LoadWbbPlayerCrosswalkRow {
     match_confidence?: number | null;
     match_keys?: string | null;
     match_method?: string | null;
+    ncaa_player_id?: string | null;
     player_name?: string | null;
     season?: number | null;
     team_abbreviation?: string | null;
@@ -23764,12 +24484,17 @@ export interface LoadWbbPlayerValueRow {
 export interface LoadWbbRatingsRow {
     [column: string]: unknown;
     adj_d?: number | null;
+    adj_d_blend?: number | null;
     adj_em?: number | null;
+    adj_em_blend?: number | null;
     adj_em_z?: number | null;
     adj_o?: number | null;
+    adj_o_blend?: number | null;
     adj_tempo?: number | null;
     games?: number | bigint | null;
+    prior_games?: number | null;
     rank?: number | bigint | null;
+    rank_blend?: number | bigint | null;
     raw_d?: number | null;
     raw_o?: number | null;
     season?: number | bigint | null;
@@ -23831,6 +24556,7 @@ export interface LoadWbbScheduleCrosswalkRow {
     home_espn_team_id?: string | null;
     match_confidence?: number | null;
     match_method?: string | null;
+    ncaa_contest_id?: string | null;
     season?: number | null;
     yahoo_game_id?: string | null;
 }
@@ -24301,6 +25027,7 @@ export interface LoadWnbaPbpRow {
     period?: number | null;
     period_display_value?: string | null;
     period_number?: number | null;
+    play_id?: string | null;
     points_attempted?: number | null;
     qtr?: number | null;
     score_source?: string | null;
@@ -24842,6 +25569,25 @@ export interface LoadWnbaStatsGameRostersRow {
 }
 
 // @public
+export interface LoadWnbaStatsMetricCurvesRow {
+    [column: string]: unknown;
+    attempts?: number | bigint | null;
+    down?: number | bigint | null;
+    entity_id?: string | null;
+    entity_name?: string | null;
+    entity_type?: string | null;
+    epa_per_att?: number | null;
+    id_source?: string | null;
+    metric?: string | null;
+    rate?: number | null;
+    season?: number | bigint | null;
+    successes?: number | bigint | null;
+    team_id?: string | null;
+    x_hi?: number | null;
+    x_lo?: number | null;
+}
+
+// @public
 export interface LoadWnbaStatsOfficialsRow {
     [column: string]: unknown;
     first_name?: string | null;
@@ -25011,6 +25757,32 @@ export interface LoadWnbaStatsPossessionsRow {
     start_order_index?: number | bigint | null;
     start_seconds_remaining?: number | null;
     tov?: number | bigint | null;
+}
+
+// @public
+export interface LoadWnbaStatsRollingWindowsRow {
+    [column: string]: unknown;
+    as_of_date?: Date | null;
+    career_baseline?: number | null;
+    cur?: number | null;
+    delta_career?: number | null;
+    delta_prev?: number | null;
+    delta_prev_rank?: number | bigint | null;
+    delta_season?: number | null;
+    entity_id?: string | null;
+    entity_name?: string | null;
+    entity_type?: string | null;
+    id_source?: string | null;
+    last_event_date?: Date | null;
+    metric?: string | null;
+    n?: number | bigint | null;
+    prev?: number | null;
+    qualified?: boolean | null;
+    season?: number | bigint | null;
+    season_start?: number | null;
+    team_id?: string | null;
+    window_n?: number | bigint | null;
+    window_unit?: string | null;
 }
 
 // @public
@@ -37064,7 +37836,7 @@ export interface NbaStatsPlayercareerstatsCareerHighsRow {
     player_id?: string | null;
     stat?: string | null;
     stat_order?: number | null;
-    stats_value?: number | null;
+    stat_value?: number | null;
     vs_team_abbreviation?: string | null;
     vs_team_city?: string | null;
     vs_team_id?: string | null;
@@ -37225,7 +37997,7 @@ export interface NbaStatsPlayercareerstatsSeasonHighsRow {
     player_id?: string | null;
     stat?: string | null;
     stat_order?: number | null;
-    stats_value?: number | null;
+    stat_value?: number | null;
     vs_team_abbreviation?: string | null;
     vs_team_city?: string | null;
     vs_team_id?: string | null;
@@ -50066,6 +50838,37 @@ export interface NhlApiWebLandingRow {
 }
 
 // @public
+export interface NhlApiWebLocationRow {
+    country?: string | null;
+}
+
+// @public
+export interface NhlApiWebPartnerGameOddsRow {
+    betting_partner_accent_color?: string | null;
+    betting_partner_bg_color?: string | null;
+    betting_partner_country?: string | null;
+    betting_partner_image_url?: string | null;
+    betting_partner_name?: string | null;
+    betting_partner_partner_id?: string | null;
+    betting_partner_site_url?: string | null;
+    betting_partner_text_color?: string | null;
+    current_odds_date?: string | null;
+    game_id?: string | null;
+    game_type?: number | null;
+    home_away?: string | null;
+    last_updated_utc?: string | null;
+    odds_description?: string | null;
+    odds_qualifier?: string | null;
+    odds_value?: number | null;
+    start_time_utc?: string | null;
+    team_abbrev?: string | null;
+    team_id?: string | null;
+    team_logo?: string | null;
+    team_name_default?: string | null;
+    team_name_fr?: string | null;
+}
+
+// @public
 export interface NhlApiWebPbpRow {
     details_assist1_player_id?: string | null;
     details_assist1_player_total?: number | null;
@@ -50295,6 +51098,71 @@ export interface NhlApiWebPlayerSpotlightRow {
 }
 
 // @public
+export interface NhlApiWebPlayoffBracketRow {
+    bottom_seed_rank?: number | null;
+    bottom_seed_rank_abbrev?: string | null;
+    bottom_seed_team_abbrev?: string | null;
+    bottom_seed_team_common_name_default?: string | null;
+    bottom_seed_team_common_name_fr?: string | null;
+    bottom_seed_team_dark_logo?: string | null;
+    bottom_seed_team_id?: string | null;
+    bottom_seed_team_logo?: string | null;
+    bottom_seed_team_name_default?: string | null;
+    bottom_seed_team_name_fr?: string | null;
+    bottom_seed_team_place_name_with_preposition_default?: string | null;
+    bottom_seed_team_place_name_with_preposition_fr?: string | null;
+    bottom_seed_wins?: number | null;
+    conference_abbrev?: string | null;
+    conference_name?: string | null;
+    losing_team_id?: string | null;
+    playoff_round?: number | null;
+    series_abbrev?: string | null;
+    series_letter?: string | null;
+    series_logo?: string | null;
+    series_logo_fr?: string | null;
+    series_title?: string | null;
+    series_url?: string | null;
+    top_seed_rank?: number | null;
+    top_seed_rank_abbrev?: string | null;
+    top_seed_team_abbrev?: string | null;
+    top_seed_team_common_name_default?: string | null;
+    top_seed_team_dark_logo?: string | null;
+    top_seed_team_id?: string | null;
+    top_seed_team_logo?: string | null;
+    top_seed_team_name_default?: string | null;
+    top_seed_team_name_fr?: string | null;
+    top_seed_team_place_name_with_preposition_default?: string | null;
+    top_seed_team_place_name_with_preposition_fr?: string | null;
+    top_seed_wins?: number | null;
+    winning_team_id?: string | null;
+}
+
+// @public
+export interface NhlApiWebPlayoffCarouselRow {
+    bottom_seed_abbrev?: string | null;
+    bottom_seed_dark_logo?: string | null;
+    bottom_seed_id?: string | null;
+    bottom_seed_logo?: string | null;
+    bottom_seed_wins?: number | null;
+    current_round?: number | null;
+    losing_team_id?: string | null;
+    needed_to_win?: number | null;
+    round_abbrev?: string | null;
+    round_label?: string | null;
+    round_number?: number | null;
+    season_id?: string | null;
+    series_label?: string | null;
+    series_letter?: string | null;
+    series_link?: string | null;
+    top_seed_abbrev?: string | null;
+    top_seed_dark_logo?: string | null;
+    top_seed_id?: string | null;
+    top_seed_logo?: string | null;
+    top_seed_wins?: number | null;
+    winning_team_id?: string | null;
+}
+
+// @public
 export interface NhlApiWebPlayoffSeriesRow {
     away_team_abbrev?: string | null;
     away_team_common_name_default?: string | null;
@@ -50340,6 +51208,124 @@ export interface NhlApiWebPlayoffSeriesRow {
     venue_default?: string | null;
     venue_timezone?: string | null;
     venue_utc_offset?: string | null;
+}
+
+// @public
+export interface NhlApiWebPostalLookupRow {
+    city?: string | null;
+    country?: string | null;
+    county?: string | null;
+    network_type?: string | null;
+    postal_code?: string | null;
+    state_province?: string | null;
+    team_name_default?: string | null;
+    team_name_fr?: string | null;
+}
+
+// @public
+export interface NhlApiWebPptReplayGoalRow {
+    away_team_abbrev?: string | null;
+    away_team_dark_logo?: string | null;
+    away_team_id?: string | null;
+    away_team_logo?: string | null;
+    away_team_name_default?: string | null;
+    away_team_place_name_default?: string | null;
+    away_team_place_name_with_preposition_default?: string | null;
+    away_team_place_name_with_preposition_fr?: string | null;
+    game_date?: string | null;
+    game_id?: string | null;
+    game_state?: string | null;
+    game_type?: number | null;
+    goal_assists?: string | null;
+    goal_away_score?: number | null;
+    goal_event_id?: string | null;
+    goal_first_name_default?: string | null;
+    goal_goal_modifier?: string | null;
+    goal_goals_to_date?: number | null;
+    goal_headshot?: string | null;
+    goal_highlight_clip?: number | null;
+    goal_highlight_clip_fr?: number | null;
+    goal_highlight_clip_sharing_url?: string | null;
+    goal_highlight_clip_sharing_url_fr?: string | null;
+    goal_home_score?: number | null;
+    goal_home_team_defending_side?: string | null;
+    goal_is_home?: boolean | null;
+    goal_last_name_default?: string | null;
+    goal_leading_team_abbrev_default?: string | null;
+    goal_logo_url?: string | null;
+    goal_name_default?: string | null;
+    goal_period_descriptor_max_regulation_periods?: number | null;
+    goal_period_descriptor_number?: number | null;
+    goal_period_descriptor_period_type?: string | null;
+    goal_player_id?: string | null;
+    goal_ppt_replay_url?: string | null;
+    goal_shot_type?: string | null;
+    goal_situation_code?: string | null;
+    goal_strength?: string | null;
+    goal_sweater_number?: number | null;
+    goal_team_abbrev_default?: string | null;
+    goal_time_in_period?: string | null;
+    home_team_abbrev?: string | null;
+    home_team_dark_logo?: string | null;
+    home_team_id?: string | null;
+    home_team_logo?: string | null;
+    home_team_name_default?: string | null;
+    home_team_place_name_default?: string | null;
+    home_team_place_name_with_preposition_default?: string | null;
+    home_team_place_name_with_preposition_fr?: string | null;
+}
+
+// @public
+export interface NhlApiWebPptReplayRow {
+    away_team_abbrev?: string | null;
+    away_team_dark_logo?: string | null;
+    away_team_id?: string | null;
+    away_team_logo?: string | null;
+    away_team_name_default?: string | null;
+    away_team_place_name_default?: string | null;
+    away_team_place_name_with_preposition_default?: string | null;
+    away_team_place_name_with_preposition_fr?: string | null;
+    game_date?: string | null;
+    game_id?: string | null;
+    game_state?: string | null;
+    game_type?: number | null;
+    goal_assists?: string | null;
+    goal_away_score?: number | null;
+    goal_event_id?: string | null;
+    goal_first_name_default?: string | null;
+    goal_goal_modifier?: string | null;
+    goal_goals_to_date?: number | null;
+    goal_headshot?: string | null;
+    goal_highlight_clip?: number | null;
+    goal_highlight_clip_fr?: number | null;
+    goal_highlight_clip_sharing_url?: string | null;
+    goal_highlight_clip_sharing_url_fr?: string | null;
+    goal_home_score?: number | null;
+    goal_home_team_defending_side?: string | null;
+    goal_is_home?: boolean | null;
+    goal_last_name_default?: string | null;
+    goal_leading_team_abbrev_default?: string | null;
+    goal_logo_url?: string | null;
+    goal_name_default?: string | null;
+    goal_period_descriptor_max_regulation_periods?: number | null;
+    goal_period_descriptor_number?: number | null;
+    goal_period_descriptor_period_type?: string | null;
+    goal_player_id?: string | null;
+    goal_ppt_replay_url?: string | null;
+    goal_shot_type?: string | null;
+    goal_situation_code?: string | null;
+    goal_strength?: string | null;
+    goal_sweater_number?: number | null;
+    goal_team_abbrev_default?: string | null;
+    goal_time_in_period?: string | null;
+    home_team_abbrev?: string | null;
+    home_team_dark_logo?: string | null;
+    home_team_id?: string | null;
+    home_team_logo?: string | null;
+    home_team_name_default?: string | null;
+    home_team_place_name_default?: string | null;
+    home_team_place_name_with_preposition_default?: string | null;
+    home_team_place_name_with_preposition_fr?: string | null;
 }
 
 // @public
@@ -50685,6 +51671,44 @@ export interface NhlApiWebStandingsSeasonRow {
     standings_start?: string | null;
     ties_in_use?: boolean | null;
     wildcard_in_use?: boolean | null;
+}
+
+// @public
+export interface NhlApiWebTeamProspectsRow {
+    birth_city_cs?: string | null;
+    birth_city_default?: string | null;
+    birth_city_fi?: string | null;
+    birth_city_sk?: string | null;
+    birth_city_sv?: string | null;
+    birth_country?: string | null;
+    birth_date?: string | null;
+    birth_state_province_default?: string | null;
+    first_name_default?: string | null;
+    headshot?: string | null;
+    height_in_centimeters?: number | null;
+    height_in_inches?: number | null;
+    id?: string | null;
+    last_name_default?: string | null;
+    position_code?: string | null;
+    prospect_group?: string | null;
+    shoots_catches?: string | null;
+    sweater_number?: number | null;
+    weight_in_kilograms?: number | null;
+    weight_in_pounds?: number | null;
+}
+
+// @public
+export interface NhlApiWebTvScheduleRow {
+    broadcast_image_url?: string | null;
+    broadcast_status?: string | null;
+    broadcast_type?: string | null;
+    description?: string | null;
+    duration_seconds?: number | null;
+    end_time?: string | null;
+    house_number?: string | null;
+    schedule_date?: string | null;
+    start_time?: string | null;
+    title?: string | null;
 }
 
 // @public
@@ -51925,6 +52949,14 @@ export type NhlGoalieLeadersParams = OptionalParams<{
 export type NhlLandingParams = RequiredParam<"game_id", number | string> & NhlApiWebControls;
 
 // @public
+export type NhlLocationParams = NoParams & NhlApiWebControls;
+
+// @public
+export type NhlPartnerGameOddsParams = OptionalParams<{
+    country_code: number | string;
+}> & NhlApiWebControls;
+
+// @public
 export type NhlPlayerGameLogParams = RequiredParam<"player_id", number | string> & OptionalParams<{
     season: number | string;
     game_type: number | string;
@@ -51937,7 +52969,22 @@ export type NhlPlayerLandingParams = RequiredParam<"player_id", number | string>
 export type NhlPlayerSpotlightParams = NoParams & NhlApiWebControls;
 
 // @public
+export type NhlPlayoffBracketParams = RequiredParam<"year", number | string> & NhlApiWebControls;
+
+// @public
+export type NhlPlayoffCarouselParams = RequiredParam<"season", number | string> & NhlApiWebControls;
+
+// @public
 export type NhlPlayoffSeriesParams = RequiredParam<"season", number | string> & RequiredParam<"series_letter", number | string> & NhlApiWebControls;
+
+// @public
+export type NhlPostalLookupParams = RequiredParam<"postal_code", number | string> & NhlApiWebControls;
+
+// @public
+export type NhlPptReplayGoalParams = RequiredParam<"game_id", number | string> & RequiredParam<"event_number", number | string> & NhlApiWebControls;
+
+// @public
+export type NhlPptReplayParams = RequiredParam<"game_id", number | string> & RequiredParam<"event_number", number | string> & NhlApiWebControls;
 
 // @public
 export type NhlRecordsAllstarCoachCareerParams = NoParams & NhlRecordsControls;
@@ -53186,6 +54233,11 @@ export type NhlSkaterLeadersParams = OptionalParams<{
 }> & NhlApiWebControls;
 
 // @public
+export type NhlSmartlinksParams = OptionalParams<{
+    handle: number | string;
+}> & NhlApiWebControls;
+
+// @public
 export type NhlStandingsParams = OptionalParams<{
     date: number | string;
 }> & NhlApiWebControls;
@@ -53596,12 +54648,23 @@ export interface NhlStatsRestTeamRow {
 }
 
 // @public
+export type NhlTeamProspectsParams = RequiredParam<"team", number | string> & NhlApiWebControls;
+
+// @public
+export type NhlTvScheduleParams = OptionalParams<{
+    date: number | string;
+}> & NhlApiWebControls;
+
+// @public
 export type NhlWebPbpParams = RequiredParam<"game_id", number | string> & NhlApiWebControls;
 
 // @public
 export type NhlWebScheduleParams = OptionalParams<{
     date: number | string;
 }> & NhlApiWebControls;
+
+// @public
+export type NhlWhereToWatchParams = NoParams & NhlApiWebControls;
 
 // @public
 export interface NhlWrappers {
@@ -54117,10 +55180,17 @@ export interface NhlWrappers {
     nhl_edge_team_zone_time_top_10: Wrapper<Row[], NhlEdgeTeamZoneTimeTop10Params>;
     nhl_goalie_leaders: Wrapper<NhlApiWebGoalieLeadersRow[], NhlGoalieLeadersParams>;
     nhl_landing: Wrapper<NhlApiWebLandingRow[], NhlLandingParams>;
+    nhl_location: Wrapper<NhlApiWebLocationRow[], NhlLocationParams>;
+    nhl_partner_game_odds: Wrapper<NhlApiWebPartnerGameOddsRow[], NhlPartnerGameOddsParams>;
     nhl_player_game_log: Wrapper<NhlApiWebPlayerGameLogRow[], NhlPlayerGameLogParams>;
     nhl_player_landing: Wrapper<NhlApiWebPlayerLandingRow[], NhlPlayerLandingParams>;
     nhl_player_spotlight: Wrapper<NhlApiWebPlayerSpotlightRow[], NhlPlayerSpotlightParams>;
+    nhl_playoff_bracket: Wrapper<NhlApiWebPlayoffBracketRow[], NhlPlayoffBracketParams>;
+    nhl_playoff_carousel: Wrapper<NhlApiWebPlayoffCarouselRow[], NhlPlayoffCarouselParams>;
     nhl_playoff_series: Wrapper<NhlApiWebPlayoffSeriesRow[], NhlPlayoffSeriesParams>;
+    nhl_postal_lookup: Wrapper<NhlApiWebPostalLookupRow[], NhlPostalLookupParams>;
+    nhl_ppt_replay: Wrapper<NhlApiWebPptReplayRow[], NhlPptReplayParams>;
+    nhl_ppt_replay_goal: Wrapper<NhlApiWebPptReplayGoalRow[], NhlPptReplayGoalParams>;
     nhl_records_all_time_record_vs_franchise: Wrapper<NhlRecordsAllTimeRecordVsFranchiseRow[], NhlRecordsAllTimeRecordVsFranchiseParams>;
     nhl_records_allstar_coach_career: Wrapper<NhlRecordsAllstarCoachCareerRow[], NhlRecordsAllstarCoachCareerParams>;
     nhl_records_allstar_goalie_career: Wrapper<NhlRecordsAllstarGoalieCareerRow[], NhlRecordsAllstarGoalieCareerParams>;
@@ -54171,6 +55241,7 @@ export interface NhlWrappers {
     nhl_schedule_calendar: Wrapper<Row[], NhlScheduleCalendarParams>;
     nhl_score: Wrapper<NhlApiWebScoreRow[], NhlScoreParams>;
     nhl_skater_leaders: Wrapper<NhlApiWebSkaterLeadersRow[], NhlSkaterLeadersParams>;
+    nhl_smartlinks: Wrapper<Row[], NhlSmartlinksParams>;
     nhl_standings: Wrapper<NhlApiWebStandingsRow[], NhlStandingsParams>;
     nhl_standings_season: Wrapper<NhlApiWebStandingsSeasonRow[], NhlStandingsSeasonParams>;
     nhl_stats_rest_component_season: Wrapper<unknown, NhlStatsRestComponentSeasonParams>;
@@ -54194,8 +55265,11 @@ export interface NhlWrappers {
     nhl_stats_rest_team: Wrapper<NhlStatsRestTeamRow[], NhlStatsRestTeamParams>;
     nhl_stats_rest_team_by_id: Wrapper<NhlStatsRestTeamByIdRow[], NhlStatsRestTeamByIdParams>;
     nhl_stats_rest_team_report: Wrapper<NhlStatsRestTeamReportRow[], NhlStatsRestTeamReportParams>;
+    nhl_team_prospects: Wrapper<NhlApiWebTeamProspectsRow[], NhlTeamProspectsParams>;
+    nhl_tv_schedule: Wrapper<NhlApiWebTvScheduleRow[], NhlTvScheduleParams>;
     nhl_web_pbp: Wrapper<NhlApiWebPbpRow[], NhlWebPbpParams>;
     nhl_web_schedule: Wrapper<NhlApiWebScheduleRow[], NhlWebScheduleParams>;
+    nhl_where_to_watch: Wrapper<Row[], NhlWhereToWatchParams>;
     // @deprecated
     nhlApiWebBoxscore: Wrapper<NhlApiWebBoxscoreRow[], NhlBoxscoreParams>;
     // @deprecated
@@ -54298,10 +55372,17 @@ export interface NhlWrappers {
     nhlEdgeTeamZoneTimeTop10: Wrapper<Row[], NhlEdgeTeamZoneTimeTop10Params>;
     nhlGoalieLeaders: Wrapper<NhlApiWebGoalieLeadersRow[], NhlGoalieLeadersParams>;
     nhlLanding: Wrapper<NhlApiWebLandingRow[], NhlLandingParams>;
+    nhlLocation: Wrapper<NhlApiWebLocationRow[], NhlLocationParams>;
+    nhlPartnerGameOdds: Wrapper<NhlApiWebPartnerGameOddsRow[], NhlPartnerGameOddsParams>;
     nhlPlayerGameLog: Wrapper<NhlApiWebPlayerGameLogRow[], NhlPlayerGameLogParams>;
     nhlPlayerLanding: Wrapper<NhlApiWebPlayerLandingRow[], NhlPlayerLandingParams>;
     nhlPlayerSpotlight: Wrapper<NhlApiWebPlayerSpotlightRow[], NhlPlayerSpotlightParams>;
+    nhlPlayoffBracket: Wrapper<NhlApiWebPlayoffBracketRow[], NhlPlayoffBracketParams>;
+    nhlPlayoffCarousel: Wrapper<NhlApiWebPlayoffCarouselRow[], NhlPlayoffCarouselParams>;
     nhlPlayoffSeries: Wrapper<NhlApiWebPlayoffSeriesRow[], NhlPlayoffSeriesParams>;
+    nhlPostalLookup: Wrapper<NhlApiWebPostalLookupRow[], NhlPostalLookupParams>;
+    nhlPptReplay: Wrapper<NhlApiWebPptReplayRow[], NhlPptReplayParams>;
+    nhlPptReplayGoal: Wrapper<NhlApiWebPptReplayGoalRow[], NhlPptReplayGoalParams>;
     nhlRecordsAllstarCoachCareer: Wrapper<NhlRecordsAllstarCoachCareerRow[], NhlRecordsAllstarCoachCareerParams>;
     nhlRecordsAllstarGoalieCareer: Wrapper<NhlRecordsAllstarGoalieCareerRow[], NhlRecordsAllstarGoalieCareerParams>;
     nhlRecordsAllstarGoalieGame: Wrapper<NhlRecordsAllstarGoalieGameRow[], NhlRecordsAllstarGoalieGameParams>;
@@ -54352,6 +55433,7 @@ export interface NhlWrappers {
     nhlScheduleCalendar: Wrapper<Row[], NhlScheduleCalendarParams>;
     nhlScore: Wrapper<NhlApiWebScoreRow[], NhlScoreParams>;
     nhlSkaterLeaders: Wrapper<NhlApiWebSkaterLeadersRow[], NhlSkaterLeadersParams>;
+    nhlSmartlinks: Wrapper<Row[], NhlSmartlinksParams>;
     nhlStandings: Wrapper<NhlApiWebStandingsRow[], NhlStandingsParams>;
     nhlStandingsSeason: Wrapper<NhlApiWebStandingsSeasonRow[], NhlStandingsSeasonParams>;
     nhlStatsRestComponentSeason: Wrapper<unknown, NhlStatsRestComponentSeasonParams>;
@@ -54375,8 +55457,11 @@ export interface NhlWrappers {
     nhlStatsRestTeam: Wrapper<NhlStatsRestTeamRow[], NhlStatsRestTeamParams>;
     nhlStatsRestTeamById: Wrapper<NhlStatsRestTeamByIdRow[], NhlStatsRestTeamByIdParams>;
     nhlStatsRestTeamReport: Wrapper<NhlStatsRestTeamReportRow[], NhlStatsRestTeamReportParams>;
+    nhlTeamProspects: Wrapper<NhlApiWebTeamProspectsRow[], NhlTeamProspectsParams>;
+    nhlTvSchedule: Wrapper<NhlApiWebTvScheduleRow[], NhlTvScheduleParams>;
     nhlWebPbp: Wrapper<NhlApiWebPbpRow[], NhlWebPbpParams>;
     nhlWebSchedule: Wrapper<NhlApiWebScheduleRow[], NhlWebScheduleParams>;
+    nhlWhereToWatch: Wrapper<Row[], NhlWhereToWatchParams>;
 }
 
 // @public
@@ -58477,7 +59562,7 @@ export function resolvePffApiKey(apiKey?: string): string | undefined;
 export type Row = Record<string, unknown>;
 
 // @public
-export type Scope = "universal" | "ncaa" | "football" | "mlb";
+export type Scope = "universal" | "ncaa" | "football" | "mlb" | "golf";
 
 // @public
 export type Sdv = MergeNamespaces<MergeNamespaces<GeneratedNamespaces, LegacyNamespaces>, HandWrittenNamespaces>;
@@ -77159,6 +78244,7 @@ export interface WrapperDef {
     flat?: boolean;
     host?: string;
     includePrefixes?: string[];
+    leagueQuery?: string;
     legacyShort?: string;
     nowToggle?: string;
     nowVariant?: string;
@@ -79047,7 +80133,9 @@ export interface YahooWrappers {
     yahoo_draft_prospects: Wrapper<Row[], YahooDraftProspectsParams>;
     yahoo_driver_results: Wrapper<Row[], YahooDriverResultsParams>;
     yahoo_driver_splits: Wrapper<Row[], YahooDriverSplitsParams>;
+    // @deprecated
     yahoo_editorial_boxscore: Wrapper<Row[], YahooEditorialBoxscoreParams>;
+    // @deprecated
     yahoo_editorial_scoreboard: Wrapper<Row[], YahooEditorialScoreboardParams>;
     yahoo_featured_game_ids: Wrapper<Row[], YahooFeaturedGameIdsParams>;
     yahoo_game_prop_bets: Wrapper<Row[], YahooGamePropBetsParams>;
@@ -79366,7 +80454,9 @@ export interface YahooWrappers {
     yahooDraftProspects: Wrapper<Row[], YahooDraftProspectsParams>;
     yahooDriverResults: Wrapper<Row[], YahooDriverResultsParams>;
     yahooDriverSplits: Wrapper<Row[], YahooDriverSplitsParams>;
+    // @deprecated
     yahooEditorialBoxscore: Wrapper<Row[], YahooEditorialBoxscoreParams>;
+    // @deprecated
     yahooEditorialScoreboard: Wrapper<Row[], YahooEditorialScoreboardParams>;
     yahooFeaturedGameIds: Wrapper<Row[], YahooFeaturedGameIdsParams>;
     yahooGamePropBets: Wrapper<Row[], YahooGamePropBetsParams>;

@@ -2,7 +2,7 @@
 export type EspnFamily = "site_v2" | "site_v2_alt" | "web_v3" | "core_v2" | "fitt_v3" | "cdn";
 
 /** Which wrapper tables apply to a league (mirrors sdv-py's scope flags). */
-export type Scope = "universal" | "ncaa" | "football" | "mlb";
+export type Scope = "universal" | "ncaa" | "football" | "mlb" | "golf";
 
 /**
  * A league's binding into the ESPN core: the ESPN `(sport, league)` slugs plus
@@ -15,6 +15,12 @@ export interface LeagueConfig {
   league: string;
   scopes: Scope[];
   leagueParam?: boolean;
+  /**
+   * Wrapper `short`s this league exposes, when sdv-py's leagues.yaml restricts it
+   * (`endpoints:`): a league whose ESPN coverage is partial (lacrosse, golf) gets
+   * only the listed in-scope wrappers. Absent means every in-scope wrapper.
+   */
+  endpoints?: string[];
   /**
    * League-specific v4 public shorts, keyed by wrapper `short`, where they
    * differ from the wrapper's own `publicShort` (sdv-py's curated renames and
@@ -95,6 +101,11 @@ export interface WrapperDef {
    * in-scope league.
    */
   includePrefixes?: string[];
+  /**
+   * sdv-py `league_query`: the query param that carries the league slug when the
+   * path has no `{league}` token (golf `leaderboard` sends `?league=pga`).
+   */
+  leagueQuery?: string;
   path: string;
   /** Flat only (sdv-py `now_variant`): path used when the `nowToggle` param is absent. */
   nowVariant?: string;

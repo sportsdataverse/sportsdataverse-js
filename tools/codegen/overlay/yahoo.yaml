@@ -6,7 +6,9 @@
 # schema_compatible: false). Each endpoint keeps the JS-owned schema it had
 # before vendoring (tools/codegen/schemas/native/yahoo/, not vendored); the two
 # editorial routes run through the yahoo_scores parsers, so they take those
-# parsers' schemas. Edit here, then `npm run vendor -- --offline`.
+# parsers' schemas. sdv-py retired the two editorial routes (#1250: Yahoo switched the
+# editorial API off on 2026-11-20), so they are JS-owned additions at the end of this
+# file: 4.x keeps every published name. Remove them in the next major. Edit here, then `npm run vendor -- --offline`.
 endpoints:
 - short: alias
   returns_schema: native/yahoo/alias
@@ -218,7 +220,53 @@ endpoints:
   returns_schema: native/yahoo/trending_event_ids
 - short: trending_game_ids
   returns_schema: native/yahoo/trending_game_ids
-- short: editorial_boxscore
+- docstring:
+    parsed_doc: A dict of polars/pandas DataFrames keyed by the feed's id-keyed collections
+  example_args:
+    game_id: ncaaf.g.202509200023
+  extra_params:
+  - name: v
+    query_key: v
+    type: int
+  - name: polling
+    query_key: polling
+    type: int
+  host: https://api-secure.sports.yahoo.com/v1/editorial/s
+  parser: parse_yahoo_scores_boxscore
+  path: /boxscore/{game_id}
+  path_params:
+  - name: game_id
+    required: true
+    type: str
   returns_schema: native/yahoo_scores/boxscore
-- short: editorial_scoreboard
+  short: editorial_boxscore
+  deprecated: Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
+  summary: Full game box score + play-by-play (normalized stat dictionaries)
+- docstring:
+    parsed_doc: A dict of polars/pandas DataFrames keyed by the feed's id-keyed collections
+  extra_params:
+  - name: leagues
+    query_key: leagues
+    type: str
+  - name: week
+    query_key: week
+    type: int
+  - name: season
+    query_key: season
+    type: int
+  - name: conferences
+    query_key: conferences
+    type: str
+  - name: count
+    query_key: count
+    type: int
+  - name: v
+    query_key: v
+    type: int
+  host: https://api-secure.sports.yahoo.com/v1/editorial/s
+  parser: parse_yahoo_scores_scoreboard
+  path: /scoreboard
   returns_schema: native/yahoo_scores/scoreboard
+  short: editorial_scoreboard
+  deprecated: Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
+  summary: 'Scoreboard: games + teams + leagues + odds (fat payload)'

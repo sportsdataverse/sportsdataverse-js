@@ -75,11 +75,19 @@ const flatMethodName = (api, short) => {
 const espnId = (short) => `espn:${short}`;
 const flatId = (api, short) => `flat:${api}:${short}`;
 
-/** ESPN endpoints applicable to a league = scope in its scopes, and on the endpoint's includePrefixes allowlist if any. */
+/**
+ * ESPN endpoints applicable to a league = scope in its scopes, on the endpoint's
+ * includePrefixes allowlist if any, and on the league's own `endpoints` allowlist if any.
+ */
 function espnEndpointsFor(league) {
   const scopes = new Set(league.scopes);
   return endpoints.endpoints
-    .filter((e) => scopes.has(e.scope) && (!e.includePrefixes || e.includePrefixes.includes(league.prefix)))
+    .filter(
+      (e) =>
+        scopes.has(e.scope) &&
+        (!e.includePrefixes || e.includePrefixes.includes(league.prefix)) &&
+        (!league.endpoints || league.endpoints.includes(e.short))
+    )
     .sort((a, b) => a.short.localeCompare(b.short));
 }
 
@@ -344,7 +352,7 @@ export default function Playground() {
         const active = section && sections.includes(section) ? section : spec.default ?? sections[0];
         return { kind: 'sections', sections, active, rows: parseEndpoint('flat', key, rawData, active) };
       }
-      const out = parseEndpoint(sel.kind, key, rawData);
+      const out = parseEndpoint(sel.kind, key, rawData, undefined, league.sport);
       if (out == null) return { error: 'No parser registered for this endpoint.' };
       return { kind: 'table', rows: out };
     } catch (e) {

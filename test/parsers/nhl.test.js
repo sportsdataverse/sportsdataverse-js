@@ -22,6 +22,7 @@ import {
   parse_edge_payload,
 } from '../../dist/parsers/nhl_edge.js';
 import { parse_nhl_stats_rest } from '../../dist/parsers/nhl_stats_rest.js';
+import * as web from '../../dist/parsers/nhl_api_web.js';
 import { parse_nhl_records } from '../../dist/parsers/nhl_records.js';
 import { isIdColumn } from '../../dist/core/int64.js';
 import { parserFor, PARSERS } from '../../dist/parsers/_registry.js';
@@ -682,5 +683,39 @@ describe('parsers/nhl_api_web: dispatchers return every sub-frame via `section` 
     ]);
     (() => parse_nhl_web_club_stats(raw, 'bench')).should.throw(/Choose one of \["skaters","goalies"\]/);
     parse_nhl_web_club_stats(null, 'goalies').should.eql([]);
+  });
+});
+
+// The api-web parsers sdv-py 9e69a41e added (real-capture parity in
+// test/fixtures/py/manifest.yaml). Edge cases sdv-py's `_as_dict` /
+// `_flatten_rows` define: an HTTP error envelope and an empty object carry no row.
+describe('nhl_api_web: error envelopes and empty rows (sdv-py _as_dict / _flatten_rows)', () => {
+  const envelope = { code: 404, message: 'Not Found' };
+
+  it('an HTTP {code, message} envelope is zero rows on every single-row parser', () => {
+    for (const fn of ['parse_nhl_web_flat', 'parse_nhl_web_ppt_replay', 'parse_nhl_web_landing', 'parse_nhl_web_player_landing', 'parse_nhl_web_playoff_bracket']) {
+      web[fn](envelope).should.eql([], fn);
+    }
+  });
+
+  it('a non-HTTP code, or a code next to data, is still a row', () => {
+    web.parse_nhl_web_flat({ code: 1001, message: 'x' }).should.have.length(1);
+    web.parse_nhl_web_flat({ code: 404, message: 'x', zip: '02110' }).should.have.length(1);
+  });
+
+  it('parse_nhl_web_flat drops empty objects from a top-level array', () => {
+    web.parse_nhl_web_flat([{}, { teamAbbrev: 'BOS' }, null]).should.eql([{ team_abbrev: 'BOS' }]);
+  });
+
+  it('partner odds: a team with no odds lines is one row with null odds_*', () => {
+    const rows = web.parse_nhl_web_partner_game_odds({
+      games: [{ gameId: 1, homeTeam: { abbrev: 'BOS' }, awayTeam: { abbrev: 'TOR', odds: [{ description: 'MONEY_LINE_2_WAY', value: '-110' }] } }],
+    });
+    rows.should.have.length(2);
+    should(rows[0].odds_description).be.null();
+    should(rows[0].odds_value).be.null();
+    rows[1].odds_value.should.equal('-110');
+    should(rows[1].odds_qualifier).be.null();
+    should(rows[0].game_type).be.null();
   });
 });

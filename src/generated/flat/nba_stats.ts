@@ -7434,7 +7434,7 @@ const LEAGUESEASONMATCHUPS_DEF: WrapperDef = {
     {
       "name": "def_team_id_nullable",
       "queryKey": "DefTeamID",
-      "default": "0"
+      "default": ""
     },
     {
       "name": "league_id",
@@ -7449,7 +7449,7 @@ const LEAGUESEASONMATCHUPS_DEF: WrapperDef = {
     {
       "name": "off_team_id_nullable",
       "queryKey": "OffTeamID",
-      "default": "0"
+      "default": ""
     },
     {
       "name": "per_mode_simple",
@@ -7478,10 +7478,10 @@ const LEAGUESEASONMATCHUPS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://stats.nba.com/stats/leagueseasonmatchups`
  *
  * @param params.def_player_id_nullable - `number | string` — the `DefPlayerID` query parameter; default ``.
- * @param params.def_team_id_nullable - `number | string` — the `DefTeamID` query parameter; default `0`.
+ * @param params.def_team_id_nullable - `number | string` — the `DefTeamID` query parameter; default ``.
  * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `00`.
  * @param params.off_player_id_nullable - `number | string` — the `OffPlayerID` query parameter; default ``.
- * @param params.off_team_id_nullable - `number | string` — the `OffTeamID` query parameter; default `0`.
+ * @param params.off_team_id_nullable - `number | string` — the `OffTeamID` query parameter; default ``.
  * @param params.per_mode_simple - `number | string` — the `PerMode` query parameter; default `Totals`.
  * @param params.season - `number | string` — Season label, e.g. `2024-25`. Defaults at call time by a calendar cutoff, the month after a season's first games, so it can lag the newest rows by a few weeks. An NBA season tips off in late October and becomes the default in November (`2025-26` through October 2026, `2026-27` from November 2026); a G League season (regular season from late December) in January; a Summer League (played in July, which stats.nba.com labels `2026-27` in 2026) in August; a draft combine (May) in June; a draft (`drafthistory`, a year; late June) in July. With season type `Playoffs` / `PlayIn` (or `commonplayoffseries`) the NBA and the G League roll over in May, after their playoffs start; with `All Star` the NBA rolls over in March, after the February game (the G League has no All-Star rows and keeps its own rule). A month table cannot follow a lockout or pandemic calendar (1998-99, 2011-12, 2020-21): pass a season then. Without one stats.nba.com answers an empty HTTP 500 or every season summed; default `null`.
  * @param params.season_type_playoffs - `number | string` — Season type, a label: `Regular Season`, `Pre Season`, `Playoffs`, `PlayIn` or `All Star` (each endpoint takes a subset). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` / `PlayIn` roll over in May (NBA, G League), `All Star` in March (NBA); default `Regular Season`.

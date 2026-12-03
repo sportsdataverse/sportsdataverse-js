@@ -8,6 +8,9 @@
 export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summary>;
 
 // @public
+export const ESPN_SPORT_PARSER_OVERRIDES: Readonly<Record<string, Readonly<Record<string, ParserFn>>>>;
+
+// @public
 export type FlatParserFn = (raw: unknown, section?: string) => ParserRow[] | ParsedTables;
 
 // @public
@@ -66,7 +69,7 @@ export type ParsedResult = ParserRow[] | Record<string, ParserRow[]> | null;
 export type ParsedTables = Record<string, Row[]>;
 
 // @public
-export function parseEndpoint(kind: "espn" | "flat", key: string, raw: unknown, section?: string): ParsedResult;
+export function parseEndpoint(kind: "espn" | "flat", key: string, raw: unknown, section?: string, sport?: string): ParsedResult;
 
 // @public
 export type ParserFn = (raw: unknown, section?: string) => ParserRow[];
@@ -75,7 +78,7 @@ export type ParserFn = (raw: unknown, section?: string) => ParserRow[];
 export function parserFor(name?: string): FlatParserFn | undefined;
 
 // @public
-export function parserForEndpoint(short: string): ParserFn | typeof parse_summary | undefined;
+export function parserForEndpoint(short: string, sport?: string): ParserFn | typeof parse_summary | undefined;
 
 // @public
 export const PARSERS: Record<string, FlatParserFn>;

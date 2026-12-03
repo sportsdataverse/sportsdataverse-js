@@ -13,6 +13,8 @@ import * as collegeSoftballEspn from "./college_softball.js";
 import * as cricketEspn from "./cricket.js";
 import * as eplEspn from "./epl.js";
 import * as fibaEspn from "./fiba.js";
+import * as golfEspn from "./golf.js";
+import * as lacrosseEspn from "./lacrosse.js";
 import * as laligaEspn from "./laliga.js";
 import * as ligamxEspn from "./ligamx.js";
 import * as ligue1Espn from "./ligue1.js";
@@ -55,6 +57,8 @@ export const WRITTEN_ESPN: Record<string, Record<string, WrapperFn>> = {
   cricket: cricketEspn,
   epl: eplEspn,
   fiba: fibaEspn,
+  golf: golfEspn,
+  lacrosse: lacrosseEspn,
   laliga: laligaEspn,
   ligamx: ligamxEspn,
   ligue1: ligue1Espn,

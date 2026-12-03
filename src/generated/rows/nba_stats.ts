@@ -7279,8 +7279,8 @@ export interface NbaStatsPlayercareerstatsSeasonHighsRow {
   vs_team_abbreviation?: string | null;
   /** Stat. Schema `character`. */
   stat?: string | null;
-  /** Schema `integer`. */
-  stats_value?: number | null;
+  /** Stat value. Schema `integer`. */
+  stat_value?: number | null;
   /** Schema `integer`. */
   stat_order?: number | null;
   /** Schema `character`. */
@@ -7305,8 +7305,8 @@ export interface NbaStatsPlayercareerstatsCareerHighsRow {
   vs_team_abbreviation?: string | null;
   /** Stat. Schema `character`. */
   stat?: string | null;
-  /** Schema `integer`. */
-  stats_value?: number | null;
+  /** Stat value. Schema `integer`. */
+  stat_value?: number | null;
   /** Schema `integer`. */
   stat_order?: number | null;
   /** Schema `character`. */

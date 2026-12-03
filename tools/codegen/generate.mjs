@@ -393,7 +393,7 @@ function mapPathParams(ep, api) {
 function mapQueryParams(ep, api) {
   return (ep.extra_params ?? []).map((p) => ({
     name: p.name,
-    queryKey: p.query_key,
+    queryKey: p.query_key ?? p.name, // sdv-py spec.py: a param with no query_key sends its own name
     ...(p.default !== undefined ? { default: p.default } : {}),
     ...mapTransform(ep, p, api),
   }));
@@ -569,6 +569,8 @@ function loadWrappers() {
         pathParams: mapPathParams(ep),
         queryParams: mapQueryParams(ep),
         ...(Object.keys(fixedParams).length ? { fixedParams } : {}),
+        // sdv-py league_query: the league slug travels as this query param (no `{league}` in the path).
+        ...(ep.league_query ? { leagueQuery: ep.league_query } : {}),
       });
     }
   }
@@ -655,6 +657,8 @@ function loadLeagues(doc) {
     league: l.league,
     scopes: l.scopes,
     ...(l.league_param ? { leagueParam: true } : {}),
+    // sdv-py's per-league short allowlist (spec.py League.emits); carried on the runtime LeagueConfig for makeLeagueModule
+    ...(l.endpoints?.length ? { endpoints: l.endpoints } : {}),
   }));
 }
 
@@ -663,22 +667,29 @@ function loadLeagues(doc) {
 // ---------------------------------------------------------------------------
 
 /**
- * Wrappers applicable to a league = those whose scope is in the league's scopes
- * and, when the wrapper carries an `includePrefixes` allowlist, that list it.
+ * Wrappers applicable to a league = those whose scope is in the league's scopes,
+ * when the wrapper carries an `includePrefixes` allowlist, that list it, and when
+ * the league carries an `endpoints` allowlist, that list names the wrapper's short
+ * (sdv-py spec.py `League.emits`).
  */
 function wrappersForLeague(league, wrappers) {
   const scopes = new Set(league.scopes);
+  const allow = league.endpoints ? new Set(league.endpoints) : null;
   return wrappers.filter(
-    (w) => scopes.has(w.scope) && (!w.includePrefixes || w.includePrefixes.includes(league.prefix))
+    (w) =>
+      scopes.has(w.scope) &&
+      (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+      (!allow || allow.has(w.short))
   );
 }
 
-const SCOPE_ORDER = ["universal", "ncaa", "football", "mlb"];
+const SCOPE_ORDER = ["universal", "ncaa", "football", "mlb", "golf"];
 const SCOPE_LABEL = {
   universal: "Universal",
   ncaa: "NCAA",
   football: "Football",
   mlb: "MLB",
+  golf: "Golf",
 };
 
 // Deterministic display order + human label for the sport groups in the
@@ -750,6 +761,9 @@ const fixedQuery = (w) =>
 // One source: espn_parser_map.yaml `dispatchers` (test/espn-parser-map.test.js holds
 // it equal to the runtime's SECTIONED_ENDPOINTS).
 const ESPN_PARSER_MAP_DOC = parse(readFileSync(join(endpointsDir, "espn_parser_map.yaml"), "utf8")) ?? {};
+// Per-sport parser overrides (`sport_overrides`: the runtime's ESPN_SPORT_PARSER_OVERRIDES
+// in src/parsers/espn.ts; test/espn-parser-map.test.js holds the two equal).
+const ESPN_SPORT_PARSER_DOC = ESPN_PARSER_MAP_DOC.sport_overrides ?? {};
 // Parsers that run the summary dispatcher (an object of sub-frames, no one table).
 const SUMMARY_DISPATCH = new Set(ESPN_PARSER_MAP_DOC.dispatchers ?? []);
 const SECTIONED_SHORTS = new Set(
@@ -898,6 +912,7 @@ function renderWrittenEspnModule(league, wrappers) {
         pathParams: w.pathParams,
         queryParams: w.queryParams,
         ...(w.fixedParams ? { fixedParams: w.fixedParams } : {}),
+        ...(w.leagueQuery ? { leagueQuery: w.leagueQuery } : {}),
       },
       null,
       2
@@ -1498,7 +1513,7 @@ function renderFunctionBlock(league, wrapper, parserMap) {
 
   // Returns: reuse the returns-schema (endpoint short -> parser -> espn/<stem>)
   // when one exists; otherwise the raw-JSON note.
-  const parser = parserMap[wrapper.short];
+  const parser = ESPN_SPORT_PARSER_DOC[league.sport]?.[wrapper.short] ?? parserMap[wrapper.short];
   let cols = null;
   if (parser && !SUMMARY_DISPATCH.has(parser)) {
     cols = espnColumns(parser, league.prefix, wrapper.short, espnPublicShort(league, wrapper));
@@ -1637,7 +1652,8 @@ function writtenLeagueGroups(league, wrappers) {
   const groups = [];
   for (const g of REFERENCE_FAMILY_GROUPS) {
     const rows = applicable.filter(
-      (w) => w.scope === "universal" && g.families.includes(w.family)
+      // golf-scope wrappers (golf leaderboard) sit with the universal ones of their family
+      (w) => (w.scope === "universal" || w.scope === "golf") && g.families.includes(w.family)
     );
     if (rows.length) groups.push({ ...g, rows });
   }
@@ -1745,7 +1761,7 @@ const ESPN_PARSER_ORDER = [
   "parse_leaders", "parse_coaches", "parse_draft",
   "parse_event_competitor_roster", "parse_event_competitor_statistics",
   "parse_event_competitor_linescores", "parse_event_plays",
-  "parse_team_schedule", "parse_team_roster", "parse_news", "parse_injuries", "parse_rankings",
+  "parse_team_schedule", "parse_team_roster", "parse_news", "parse_injuries", "parse_rankings", "parse_leaderboard",
   "parse_summary", "parse_items", "parse_single_entity",
   "parse_cdn_game", "parse_cdn_scoreboard", "parse_cdn_schedule", "parse_cdn_rankings",
 ];

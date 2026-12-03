@@ -712,6 +712,64 @@ export interface NhlApiWebLandingRow {
 }
 
 /**
+ * One row of `sdv.nhl.nhl_location({ parsed: true })` (returns schema `native/nhl_api_web/location`, verified on a real sdv-py capture).
+ */
+export interface NhlApiWebLocationRow {
+  /** Country the requesting IP address resolves to, ISO alpha-2 (e.g. "US"). Schema `character`. */
+  country?: string | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_partner_game_odds({ parsed: true })` (returns schema `native/nhl_api_web/partner_game_odds`, verified on a real sdv-py capture).
+ */
+export interface NhlApiWebPartnerGameOddsRow {
+  /** Date (YYYY-MM-DD) the NHL betting partner's odds board covers. Schema `character`. */
+  current_odds_date?: string | null;
+  /** UTC timestamp at which the betting partner last refreshed the odds board. Schema `character`. */
+  last_updated_utc?: string | null;
+  /** Unique game identifier. Schema `integer` (an id). */
+  game_id?: string | null;
+  /** Game type the row belongs to. Schema `integer`. */
+  game_type?: number | null;
+  /** Scheduled start time in UTC. Schema `character`. */
+  start_time_utc?: string | null;
+  /** Home or away indicator. Schema `character`. */
+  home_away?: string | null;
+  /** Market the odds line belongs to (e.g., 'MONEY_LINE_2_WAY', 'MONEY_LINE_2_WAY_TNB', 'MONEY_LINE_3_WAY', 'PUCK_LINE', 'OVER_UNDER'); null when the team carries no lines. Schema `character`. */
+  odds_description?: string | null;
+  /** American odds for the line (e.g., -145 or 114); null when the team carries no lines. Schema `double`. */
+  odds_value?: number | null;
+  /** Qualifier of the line: the puck-line spread (e.g., '+1.5'), the over/under total (e.g., 'O6.5'), 'Draw' for the three-way draw price, or empty. Schema `character`. */
+  odds_qualifier?: string | null;
+  /** Accent color (hex) of the betting partner's branding. Schema `character`. */
+  betting_partner_accent_color?: string | null;
+  /** Background color (hex) of the betting partner's branding. Schema `character`. */
+  betting_partner_bg_color?: string | null;
+  /** Country the betting partner's odds board is published for (e.g., 'USA'). Schema `character`. */
+  betting_partner_country?: string | null;
+  /** URL of the betting partner's logo image. Schema `character`. */
+  betting_partner_image_url?: string | null;
+  /** Name of the NHL's official betting partner for the country (e.g., 'DraftKings'). Schema `character`. */
+  betting_partner_name?: string | null;
+  /** NHL api-web identifier of the betting partner. Schema `integer` (an id). */
+  betting_partner_partner_id?: string | null;
+  /** Affiliate link to the betting partner's site. Schema `character`. */
+  betting_partner_site_url?: string | null;
+  /** Text color (hex) of the betting partner's branding. Schema `character`. */
+  betting_partner_text_color?: string | null;
+  /** Team abbreviation. Schema `character`. */
+  team_abbrev?: string | null;
+  /** Unique team identifier. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** URL to the team logo image. Schema `character`. */
+  team_logo?: string | null;
+  /** Team name (default locale). Schema `character`. */
+  team_name_default?: string | null;
+  /** Team name (French locale). Schema `character`. */
+  team_name_fr?: string | null;
+}
+
+/**
  * One row of `sdv.nhl.nhl_web_pbp({ parsed: true })` (returns schema `native/nhl_api_web/pbp`, verified on a real sdv-py capture).
  */
 export interface NhlApiWebPbpRow {
@@ -1162,6 +1220,132 @@ export interface NhlApiWebPlayerSpotlightRow {
 }
 
 /**
+ * One row of `sdv.nhl.nhl_playoff_bracket({ parsed: true })` (returns schema `native/nhl_api_web/playoff_bracket`, verified on a real sdv-py capture).
+ */
+export interface NhlApiWebPlayoffBracketRow {
+  /** Seed rank of the lower-seeded team. Schema `integer`. */
+  bottom_seed_rank?: number | null;
+  /** Seed abbreviation of the lower-seeded team (e.g., 'D1', 'WC1'). Schema `character`. */
+  bottom_seed_rank_abbrev?: string | null;
+  /** Series wins by the lower-seeded team. Schema `integer`. */
+  bottom_seed_wins?: number | null;
+  /** NHL team id of the team that lost the series; null while the series is undecided. Schema `integer` (an id). */
+  losing_team_id?: string | null;
+  /** Playoff round the series belongs to. Schema `integer`. */
+  playoff_round?: number | null;
+  /** Short series label (e.g. "R1", "SCF"). Schema `character`. */
+  series_abbrev?: string | null;
+  /** Letter identifying the series within the bracket (A-H first round, I-L second round, M-N conference finals, O the Stanley Cup Final). Schema `character`. */
+  series_letter?: string | null;
+  /** Series title (e.g. "1st Round", "Stanley Cup Final"). Schema `character`. */
+  series_title?: string | null;
+  /** NHL.com path of the series page. Schema `character`. */
+  series_url?: string | null;
+  /** Seed rank of the higher-seeded team. Schema `integer`. */
+  top_seed_rank?: number | null;
+  /** Seed abbreviation of the higher-seeded team (e.g., 'D1', 'WC1'). Schema `character`. */
+  top_seed_rank_abbrev?: string | null;
+  /** Series wins by the higher-seeded team. Schema `integer`. */
+  top_seed_wins?: number | null;
+  /** NHL team id of the series winner; null while the series is undecided. Schema `integer` (an id). */
+  winning_team_id?: string | null;
+  /** Abbreviation of the lower-seeded team. Schema `character`. */
+  bottom_seed_team_abbrev?: string | null;
+  /** Common name of the lower-seeded team (default locale). Schema `character`. */
+  bottom_seed_team_common_name_default?: string | null;
+  /** Common name of the lower-seeded team (French). Schema `character`. */
+  bottom_seed_team_common_name_fr?: string | null;
+  /** URL of the lower-seeded team's dark-background logo. Schema `character`. */
+  bottom_seed_team_dark_logo?: string | null;
+  /** NHL team id of the lower-seeded team. Schema `integer` (an id). */
+  bottom_seed_team_id?: string | null;
+  /** URL of the lower-seeded team's logo. Schema `character`. */
+  bottom_seed_team_logo?: string | null;
+  /** Full name of the lower-seeded team (default locale). Schema `character`. */
+  bottom_seed_team_name_default?: string | null;
+  /** Full name of the lower-seeded team (French). Schema `character`. */
+  bottom_seed_team_name_fr?: string | null;
+  /** Place name of the lower-seeded team (default locale). Schema `character`. */
+  bottom_seed_team_place_name_with_preposition_default?: string | null;
+  /** Place name of the lower-seeded team with its French preposition (e.g., "d'Ottawa"). Schema `character`. */
+  bottom_seed_team_place_name_with_preposition_fr?: string | null;
+  /** Abbreviation of the higher-seeded team. Schema `character`. */
+  top_seed_team_abbrev?: string | null;
+  /** Common name of the higher-seeded team (default locale). Schema `character`. */
+  top_seed_team_common_name_default?: string | null;
+  /** URL of the higher-seeded team's dark-background logo. Schema `character`. */
+  top_seed_team_dark_logo?: string | null;
+  /** NHL team id of the higher-seeded team. Schema `integer` (an id). */
+  top_seed_team_id?: string | null;
+  /** URL of the higher-seeded team's logo. Schema `character`. */
+  top_seed_team_logo?: string | null;
+  /** Full name of the higher-seeded team (default locale). Schema `character`. */
+  top_seed_team_name_default?: string | null;
+  /** Full name of the higher-seeded team (French). Schema `character`. */
+  top_seed_team_name_fr?: string | null;
+  /** Place name of the higher-seeded team (default locale). Schema `character`. */
+  top_seed_team_place_name_with_preposition_default?: string | null;
+  /** Place name of the higher-seeded team with its French preposition (e.g., "d'Ottawa"). Schema `character`. */
+  top_seed_team_place_name_with_preposition_fr?: string | null;
+  /** Conference abbreviation. Schema `character`. */
+  conference_abbrev?: string | null;
+  /** Conference name. Schema `character`. */
+  conference_name?: string | null;
+  /** URL of the series logo; set on the conference final and Stanley Cup Final rows only. Schema `character`. */
+  series_logo?: string | null;
+  /** URL of the French series logo; set on the conference final and Stanley Cup Final rows only. Schema `character`. */
+  series_logo_fr?: string | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_playoff_carousel({ parsed: true })` (returns schema `native/nhl_api_web/playoff_carousel`, verified on a real sdv-py capture).
+ */
+export interface NhlApiWebPlayoffCarouselRow {
+  /** NHL season id, 8 digits (e.g. 20242025). Schema `integer` (an id). */
+  season_id?: string | null;
+  /** Playoff round in progress (the last round played once the playoffs end). Schema `integer`. */
+  current_round?: number | null;
+  /** Slug label of the series' round (e.g., '1st-round', 'stanley-cup-final'). Schema `character`. */
+  round_label?: string | null;
+  /** Abbreviation of the series' round ('R1', 'R2', 'CF' or 'SCF'). Schema `character`. */
+  round_abbrev?: string | null;
+  /** Playoff round number (1-4). Schema `integer`. */
+  round_number?: number | null;
+  /** NHL team id of the team that lost the series; null while the series is undecided. Schema `integer` (an id). */
+  losing_team_id?: string | null;
+  /** Wins needed to take the series. Schema `integer`. */
+  needed_to_win?: number | null;
+  /** Slug label of the series' round as the series carries it (e.g., '1st-round'). Schema `character`. */
+  series_label?: string | null;
+  /** Letter identifying the series within its round (e.g., 'A'). Schema `character`. */
+  series_letter?: string | null;
+  /** NHL.com path of the series page. Schema `character`. */
+  series_link?: string | null;
+  /** NHL team id of the series winner; null while the series is undecided. Schema `integer` (an id). */
+  winning_team_id?: string | null;
+  /** Abbreviation of the lower-seeded team. Schema `character`. */
+  bottom_seed_abbrev?: string | null;
+  /** URL of the lower-seeded team's dark-background logo. Schema `character`. */
+  bottom_seed_dark_logo?: string | null;
+  /** NHL team id of the lower-seeded team. Schema `integer` (an id). */
+  bottom_seed_id?: string | null;
+  /** URL of the lower-seeded team's logo. Schema `character`. */
+  bottom_seed_logo?: string | null;
+  /** Series wins by the lower-seeded team. Schema `integer`. */
+  bottom_seed_wins?: number | null;
+  /** Abbreviation of the higher-seeded team. Schema `character`. */
+  top_seed_abbrev?: string | null;
+  /** URL of the higher-seeded team's dark-background logo. Schema `character`. */
+  top_seed_dark_logo?: string | null;
+  /** NHL team id of the higher-seeded team. Schema `integer` (an id). */
+  top_seed_id?: string | null;
+  /** URL of the higher-seeded team's logo. Schema `character`. */
+  top_seed_logo?: string | null;
+  /** Series wins by the higher-seeded team. Schema `integer`. */
+  top_seed_wins?: number | null;
+}
+
+/**
  * One row of `sdv.nhl.nhl_playoff_series({ parsed: true })` (returns schema `native/nhl_api_web/playoff_series`, verified on a real sdv-py capture).
  */
 export interface NhlApiWebPlayoffSeriesRow {
@@ -1253,6 +1437,236 @@ export interface NhlApiWebPlayoffSeriesRow {
   game_outcome_ot_periods?: number | null;
   /** Away team place name (French). Schema `character`. */
   away_team_place_name_fr?: string | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_postal_lookup({ parsed: true })` (returns schema `native/nhl_api_web/postal_lookup`, verified on a real sdv-py capture).
+ */
+export interface NhlApiWebPostalLookupRow {
+  /** City of the looked-up postal code. Schema `character`. */
+  city?: string | null;
+  /** Country of the postal code, ISO alpha-2 (e.g. "US"). Schema `character`. */
+  country?: string | null;
+  /** County of the postal code. Schema `character`. */
+  county?: string | null;
+  /** Regional broadcast network code the NHL assigns to the postal code (e.g., '50 MHT'). Schema `character`. */
+  network_type?: string | null;
+  /** The postal code looked up. Schema `character`. */
+  postal_code?: string | null;
+  /** State or province of the postal code. Schema `character`. */
+  state_province?: string | null;
+  /** Club whose regional broadcasts reach this postal code (English name); one row per club. Schema `character`. */
+  team_name_default?: string | null;
+  /** Same club name in French. Schema `character`. */
+  team_name_fr?: string | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_ppt_replay({ parsed: true })` (returns schema `native/nhl_api_web/ppt_replay`, verified on a real sdv-py capture).
+ */
+export interface NhlApiWebPptReplayRow {
+  /** Unique game identifier. Schema `integer` (an id). */
+  game_id?: string | null;
+  /** Game date. Schema `character`. */
+  game_date?: string | null;
+  /** Game state (e.g., FINAL, LIVE). Schema `character`. */
+  game_state?: string | null;
+  /** Game type the row belongs to. Schema `integer`. */
+  game_type?: number | null;
+  /** Away team abbreviation. Schema `character`. */
+  away_team_abbrev?: string | null;
+  /** URL to the away team dark logo. Schema `character`. */
+  away_team_dark_logo?: string | null;
+  /** Away team identifier. Schema `integer` (an id). */
+  away_team_id?: string | null;
+  /** URL to the away team logo. Schema `character`. */
+  away_team_logo?: string | null;
+  /** Away team common name (default locale, e.g., 'Canadiens'). Schema `character`. */
+  away_team_name_default?: string | null;
+  /** Away team place name (default language). Schema `character`. */
+  away_team_place_name_default?: string | null;
+  /** Away team place name with preposition (default). Schema `character`. */
+  away_team_place_name_with_preposition_default?: string | null;
+  /** Away team place name with preposition (French). Schema `character`. */
+  away_team_place_name_with_preposition_fr?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). JSON-encoded list of the goal's assists (player id, names, assists to date, sweater number). Schema `character`. */
+  goal_assists?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Away team's score after the goal. Schema `integer`. */
+  goal_away_score?: number | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Play-by-play event id of the goal. Schema `integer` (an id). */
+  goal_event_id?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Goal scorer's first name (default locale). Schema `character`. */
+  goal_first_name_default?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Modifier the feed attaches to the goal (e.g., 'none'). Schema `character`. */
+  goal_goal_modifier?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Goal scorer's season goal total, counting this goal. Schema `integer`. */
+  goal_goals_to_date?: number | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). URL of the goal scorer's headshot image. Schema `character`. */
+  goal_headshot?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Video id of the goal's English highlight clip. Schema `integer`. */
+  goal_highlight_clip?: number | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Video id of the goal's French highlight clip. Schema `integer`. */
+  goal_highlight_clip_fr?: number | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). NHL.com sharing URL of the goal's English highlight clip. Schema `character`. */
+  goal_highlight_clip_sharing_url?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). NHL.com sharing URL of the goal's French highlight clip. Schema `character`. */
+  goal_highlight_clip_sharing_url_fr?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Home team's score after the goal. Schema `integer`. */
+  goal_home_score?: number | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Side of the rink ('left' or 'right') the home team defends in the goal's period. Schema `character`. */
+  goal_home_team_defending_side?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). True when the scoring team is the home team. Schema `logical`. */
+  goal_is_home?: boolean | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Goal scorer's last name (default locale). Schema `character`. */
+  goal_last_name_default?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Abbreviation of the team leading after the goal. Schema `character`. */
+  goal_leading_team_abbrev_default?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). URL of the scoring team's logo. Schema `character`. */
+  goal_logo_url?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Goal scorer's display name (default locale, e.g., 'Z. Bolduc'). Schema `character`. */
+  goal_name_default?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Number of regulation periods in the game (3). Schema `integer`. */
+  goal_period_descriptor_max_regulation_periods?: number | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Period the goal was scored in. Schema `integer`. */
+  goal_period_descriptor_number?: number | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Type of the period the goal was scored in ('REG', 'OT' or 'SO'). Schema `character`. */
+  goal_period_descriptor_period_type?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). NHL player id of the goal scorer. Schema `integer` (an id). */
+  goal_player_id?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). URL of the goal's puck-and-player tracking replay sprite file. Schema `character`. */
+  goal_ppt_replay_url?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Shot type of the goal (e.g., 'wrist', 'snap', 'slap'). Schema `character`. */
+  goal_shot_type?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Four-digit on-ice situation code at the goal: away goalie, away skaters, home skaters, home goalie (e.g., '1551'). Schema `character`. */
+  goal_situation_code?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Strength the goal was scored at ('ev', 'pp' or 'sh'). Schema `character`. */
+  goal_strength?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Goal scorer's sweater number. Schema `integer`. */
+  goal_sweater_number?: number | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Abbreviation of the scoring team. Schema `character`. */
+  goal_team_abbrev_default?: string | null;
+  /** Goal events only (a non-goal event's frame has no goal_* columns). Elapsed time in the period at the goal (MM:SS). Schema `character`. */
+  goal_time_in_period?: string | null;
+  /** Home team abbreviation. Schema `character`. */
+  home_team_abbrev?: string | null;
+  /** URL to the home team dark logo. Schema `character`. */
+  home_team_dark_logo?: string | null;
+  /** Home team identifier. Schema `integer` (an id). */
+  home_team_id?: string | null;
+  /** URL to the home team logo. Schema `character`. */
+  home_team_logo?: string | null;
+  /** Home team common name (default locale, e.g., 'Rangers'). Schema `character`. */
+  home_team_name_default?: string | null;
+  /** Home team place name (default language). Schema `character`. */
+  home_team_place_name_default?: string | null;
+  /** Home team place name with preposition (default). Schema `character`. */
+  home_team_place_name_with_preposition_default?: string | null;
+  /** Home team place name with preposition (French). Schema `character`. */
+  home_team_place_name_with_preposition_fr?: string | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_ppt_replay_goal({ parsed: true })` (returns schema `native/nhl_api_web/ppt_replay_goal`, verified on a real sdv-py capture).
+ */
+export interface NhlApiWebPptReplayGoalRow {
+  /** Unique game identifier. Schema `integer` (an id). */
+  game_id?: string | null;
+  /** Game date. Schema `character`. */
+  game_date?: string | null;
+  /** Game state (e.g., FINAL, LIVE). Schema `character`. */
+  game_state?: string | null;
+  /** Game type the row belongs to. Schema `integer`. */
+  game_type?: number | null;
+  /** Away team abbreviation. Schema `character`. */
+  away_team_abbrev?: string | null;
+  /** URL to the away team dark logo. Schema `character`. */
+  away_team_dark_logo?: string | null;
+  /** Away team identifier. Schema `integer` (an id). */
+  away_team_id?: string | null;
+  /** URL to the away team logo. Schema `character`. */
+  away_team_logo?: string | null;
+  /** Away team common name (default locale, e.g., 'Canadiens'). Schema `character`. */
+  away_team_name_default?: string | null;
+  /** Away team place name (default language). Schema `character`. */
+  away_team_place_name_default?: string | null;
+  /** Away team place name with preposition (default). Schema `character`. */
+  away_team_place_name_with_preposition_default?: string | null;
+  /** Away team place name with preposition (French). Schema `character`. */
+  away_team_place_name_with_preposition_fr?: string | null;
+  /** JSON-encoded list of the goal's assists (player id, names, assists to date, sweater number). Schema `character`. */
+  goal_assists?: string | null;
+  /** Away team's score after the goal. Schema `integer`. */
+  goal_away_score?: number | null;
+  /** Play-by-play event id of the goal. Schema `integer` (an id). */
+  goal_event_id?: string | null;
+  /** Goal scorer's first name (default locale). Schema `character`. */
+  goal_first_name_default?: string | null;
+  /** Modifier the feed attaches to the goal (e.g., 'none'). Schema `character`. */
+  goal_goal_modifier?: string | null;
+  /** Goal scorer's season goal total, counting this goal. Schema `integer`. */
+  goal_goals_to_date?: number | null;
+  /** URL of the goal scorer's headshot image. Schema `character`. */
+  goal_headshot?: string | null;
+  /** Video id of the goal's English highlight clip. Schema `integer`. */
+  goal_highlight_clip?: number | null;
+  /** Video id of the goal's French highlight clip. Schema `integer`. */
+  goal_highlight_clip_fr?: number | null;
+  /** NHL.com sharing URL of the goal's English highlight clip. Schema `character`. */
+  goal_highlight_clip_sharing_url?: string | null;
+  /** NHL.com sharing URL of the goal's French highlight clip. Schema `character`. */
+  goal_highlight_clip_sharing_url_fr?: string | null;
+  /** Home team's score after the goal. Schema `integer`. */
+  goal_home_score?: number | null;
+  /** Side of the rink ('left' or 'right') the home team defends in the goal's period. Schema `character`. */
+  goal_home_team_defending_side?: string | null;
+  /** True when the scoring team is the home team. Schema `logical`. */
+  goal_is_home?: boolean | null;
+  /** Goal scorer's last name (default locale). Schema `character`. */
+  goal_last_name_default?: string | null;
+  /** Abbreviation of the team leading after the goal. Schema `character`. */
+  goal_leading_team_abbrev_default?: string | null;
+  /** URL of the scoring team's logo. Schema `character`. */
+  goal_logo_url?: string | null;
+  /** Goal scorer's display name (default locale, e.g., 'Z. Bolduc'). Schema `character`. */
+  goal_name_default?: string | null;
+  /** Number of regulation periods in the game (3). Schema `integer`. */
+  goal_period_descriptor_max_regulation_periods?: number | null;
+  /** Period the goal was scored in. Schema `integer`. */
+  goal_period_descriptor_number?: number | null;
+  /** Type of the period the goal was scored in ('REG', 'OT' or 'SO'). Schema `character`. */
+  goal_period_descriptor_period_type?: string | null;
+  /** NHL player id of the goal scorer. Schema `integer` (an id). */
+  goal_player_id?: string | null;
+  /** URL of the goal's puck-and-player tracking replay sprite file. Schema `character`. */
+  goal_ppt_replay_url?: string | null;
+  /** Shot type of the goal (e.g., 'wrist', 'snap', 'slap'). Schema `character`. */
+  goal_shot_type?: string | null;
+  /** Four-digit on-ice situation code at the goal: away goalie, away skaters, home skaters, home goalie (e.g., '1551'). Schema `character`. */
+  goal_situation_code?: string | null;
+  /** Strength the goal was scored at ('ev', 'pp' or 'sh'). Schema `character`. */
+  goal_strength?: string | null;
+  /** Goal scorer's sweater number. Schema `integer`. */
+  goal_sweater_number?: number | null;
+  /** Abbreviation of the scoring team. Schema `character`. */
+  goal_team_abbrev_default?: string | null;
+  /** Elapsed time in the period at the goal (MM:SS). Schema `character`. */
+  goal_time_in_period?: string | null;
+  /** Home team abbreviation. Schema `character`. */
+  home_team_abbrev?: string | null;
+  /** URL to the home team dark logo. Schema `character`. */
+  home_team_dark_logo?: string | null;
+  /** Home team identifier. Schema `integer` (an id). */
+  home_team_id?: string | null;
+  /** URL to the home team logo. Schema `character`. */
+  home_team_logo?: string | null;
+  /** Home team common name (default locale, e.g., 'Rangers'). Schema `character`. */
+  home_team_name_default?: string | null;
+  /** Home team place name (default language). Schema `character`. */
+  home_team_place_name_default?: string | null;
+  /** Home team place name with preposition (default). Schema `character`. */
+  home_team_place_name_with_preposition_default?: string | null;
+  /** Home team place name with preposition (French). Schema `character`. */
+  home_team_place_name_with_preposition_fr?: string | null;
 }
 
 /**
@@ -1918,4 +2332,76 @@ export interface NhlApiWebStandingsSeasonRow {
   ties_in_use?: boolean | null;
   /** Whether the wild-card playoff format was in use this season. Schema `logical`. */
   wildcard_in_use?: boolean | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_team_prospects({ parsed: true })` (returns schema `native/nhl_api_web/team_prospects`, verified on a real sdv-py capture).
+ */
+export interface NhlApiWebTeamProspectsRow {
+  /** Player birth country. Schema `character`. */
+  birth_country?: string | null;
+  /** Player birth date. Schema `character`. */
+  birth_date?: string | null;
+  /** URL to the player headshot image. Schema `character`. */
+  headshot?: string | null;
+  /** Height in centimeters. Schema `integer`. */
+  height_in_centimeters?: number | null;
+  /** Height in inches. Schema `integer`. */
+  height_in_inches?: number | null;
+  /** Unique player identifier. Schema `integer` (an id). */
+  id?: string | null;
+  /** Player position code. Schema `character`. */
+  position_code?: string | null;
+  /** Handedness (shoots/catches). Schema `character`. */
+  shoots_catches?: string | null;
+  /** Weight in kilograms. Schema `integer`. */
+  weight_in_kilograms?: number | null;
+  /** Weight in pounds. Schema `integer`. */
+  weight_in_pounds?: number | null;
+  /** Prospect position group the player belongs to. Schema `character`. */
+  prospect_group?: string | null;
+  /** Birth city (default localization). Schema `character`. */
+  birth_city_default?: string | null;
+  /** Player first name (default language). Schema `character`. */
+  first_name_default?: string | null;
+  /** Player last name (default language). Schema `character`. */
+  last_name_default?: string | null;
+  /** Jersey number. Schema `double`. */
+  sweater_number?: number | null;
+  /** Birth state/province (default localization). Schema `character`. */
+  birth_state_province_default?: string | null;
+  /** Birth city (Czech localization). Schema `character`. */
+  birth_city_cs?: string | null;
+  /** Birth city (Finnish localization). Schema `character`. */
+  birth_city_fi?: string | null;
+  /** Birth city (Slovak localization). Schema `character`. */
+  birth_city_sk?: string | null;
+  /** Birth city (Swedish localization). Schema `character`. */
+  birth_city_sv?: string | null;
+}
+
+/**
+ * One row of `sdv.nhl.nhl_tv_schedule({ parsed: true })` (returns schema `native/nhl_api_web/tv_schedule`, verified on a real sdv-py capture).
+ */
+export interface NhlApiWebTvScheduleRow {
+  /** Day the TV schedule was requested for (YYYY-MM-DD). Schema `character`. */
+  schedule_date?: string | null;
+  /** Image file name of the program's artwork (e.g., 'onthefly.png'). Schema `character`. */
+  broadcast_image_url?: string | null;
+  /** Airing status of the program (e.g., 'LIVE'); empty for a non-live airing. Schema `character`. */
+  broadcast_status?: string | null;
+  /** Broadcast format of the airing (e.g., 'HD'). Schema `character`. */
+  broadcast_type?: string | null;
+  /** Program synopsis. Schema `character`. */
+  description?: string | null;
+  /** Airing length in seconds. Schema `integer`. */
+  duration_seconds?: number | null;
+  /** Airing end, ISO 8601 local time without offset (e.g. "2025-04-01T01:00:00"). Schema `character`. */
+  end_time?: string | null;
+  /** NHL Network's internal house number for the airing. Schema `character`. */
+  house_number?: string | null;
+  /** Airing start, ISO 8601 local time without offset (e.g. "2025-04-01T00:00:00"). Schema `character`. */
+  start_time?: string | null;
+  /** Title of the program airing in this slot (e.g. "On The Fly"). Schema `character`. */
+  title?: string | null;
 }

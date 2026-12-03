@@ -1,7 +1,7 @@
 {
   "_generated": "tools/codegen/generate.mjs — do not edit by hand",
-  "leagueCount": 40,
-  "sportCount": 6,
+  "leagueCount": 42,
+  "sportCount": 8,
   "sports": [
     {
       "sport": "basketball",
@@ -85,6 +85,20 @@
       "sport": "cricket",
       "prefixes": [
         "cricket"
+      ],
+      "providers": []
+    },
+    {
+      "sport": "golf",
+      "prefixes": [
+        "golf"
+      ],
+      "providers": []
+    },
+    {
+      "sport": "lacrosse",
+      "prefixes": [
+        "lacrosse"
       ],
       "providers": []
     }

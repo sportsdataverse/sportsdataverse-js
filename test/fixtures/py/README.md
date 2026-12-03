@@ -110,6 +110,15 @@ and `mlb_statcast/leaderboard_xstats.csv` (a hand-written one-row stub, not a ca
 | `nhl_api_web/draft_rankings_now.json.gz` | `tests/fixtures/nhl_api_web/draft_rankings_now.json` | gzipped |
 | `nhl_api_web/draft_rankings_2024_1.json.gz` | `tests/fixtures/nhl_api_web/draft_rankings_2024_1.json` | gzipped |
 | `nhl_api_web/playoff_series_20232024_a.json` | `tests/fixtures/nhl_api_web/playoff_series_20232024_a.json` | |
+| `nhl_api_web/partner_game_odds.json` | `tests/fixtures/nhl_api_web/partner_game_odds.json` (sdv-py `9e69a41eb27e`) | |
+| `nhl_api_web/playoff_bracket.json` | `tests/fixtures/nhl_api_web/playoff_bracket.json` (sdv-py `9e69a41eb27e`) | |
+| `nhl_api_web/playoff_carousel.json` | `tests/fixtures/nhl_api_web/playoff_carousel.json` (sdv-py `9e69a41eb27e`) | |
+| `nhl_api_web/ppt_replay.json` | `tests/fixtures/nhl_api_web/ppt_replay.json` (sdv-py `9e69a41eb27e`) | |
+| `nhl_api_web/ppt_replay_goal.json` | `tests/fixtures/nhl_api_web/ppt_replay_goal.json` (sdv-py `9e69a41eb27e`) | |
+| `nhl_api_web/team_prospects.json` | `tests/fixtures/nhl_api_web/team_prospects.json` (sdv-py `9e69a41eb27e`) | |
+| `nhl_api_web/tv_schedule.json` | `tests/fixtures/nhl_api_web/tv_schedule.json` (sdv-py `9e69a41eb27e`) | |
+| `nhl_api_web/postal_lookup.json` | `tests/fixtures/nhl_api_web/postal_lookup.json` (sdv-py `9e69a41eb27e`) | |
+| `nhl_api_web/location.json` | `tests/fixtures/nhl_api_web/location.json` (sdv-py `9e69a41eb27e`) | |
 | `nhl_edge/skater_detail.json` | `tests/fixtures/nhl_edge/skater_detail.json` | |
 | `nhl_edge/skater_comparison.json.gz` | `tests/fixtures/nhl_edge/skater_comparison.json` | gzipped |
 | `nhl_edge/skater_shot_loc_detail.json` | `tests/fixtures/nhl_edge/skater_shot_loc_detail.json` | |

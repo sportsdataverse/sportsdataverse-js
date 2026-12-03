@@ -192,6 +192,9 @@ export type EspnFranchisesParams = OptionalParams<{ limit: number | string }>;
 /** Params of the ESPN `injuries` endpoint (`GET /{sport}/{league}/injuries`), on every league that has it. */
 export type EspnInjuriesParams = NoParams;
 
+/** Params of the ESPN `leaderboard` endpoint (`GET /{sport}/leaderboard`), on every league that has it. */
+export type EspnLeaderboardParams = OptionalParams<{ event_id: number | string }>;
+
 /** Params of the ESPN `leaders` endpoint (`GET /{sport}/{league}/statistics/byathlete`), on every league that has it. */
 export type EspnLeadersParams = OptionalParams<{ category: number | string; season: number | string; season_type: number | string; limit: number | string; page: number | string; sort: number | string }>;
 

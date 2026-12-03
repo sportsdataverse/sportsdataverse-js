@@ -59,6 +59,30 @@ export interface LoadMlbWpaRow {
   [column: string]: unknown;
 }
 
+/** One row of `sdv.mlb.loadMlbLeverageIndex` (`mlb_game_state`; sdv-py loader schema `load_mlb_leverage_index`). */
+export interface LoadMlbLeverageIndexRow {
+  /** Inning number with the ninth and every extra inning collapsed into 9, the same buckets as load_mlb_we_table. `Int64` */
+  inning_capped?: number | bigint | null;
+  /** Half-inning, top (away team batting) or bottom (home team batting). `String` */
+  half?: string | null;
+  /** Three-character pre-play base occupancy where each slot carries its base number when occupied and an underscore when empty, so ___ is bases empty and _2_ is a runner on second only. `String` */
+  base_state?: string | null;
+  /** Outs already recorded when the plate appearance began (0-2). `Int64` */
+  outs_start?: number | bigint | null;
+  /** Home score minus away score before the play, clipped to the range -6 through +6. `Int64` */
+  score_diff_bucket?: number | bigint | null;
+  /** Expected absolute change in home win expectancy that a plate appearance starting in this state causes (WE read from one table pooled over the 2015-2026 regular seasons; the game's result after its last PA), divided by the season's plate-appearance-weighted average of that quantity, so 1.0 is an average situation and 2.0 twice as pivotal. `Float64` */
+  leverage_index?: number | null;
+  /** Plate appearances observed in this state bucket that season, the sample behind leverage_index. `UInt32` */
+  n?: number | null;
+  /** True when n is below 50, a small-sample flag; larger buckets also vary noticeably from one season to the next. `Boolean` */
+  thin?: boolean | null;
+  /** MLB season (calendar year). `Int64` */
+  season?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
 /** One row of `sdv.mlb.loadMlbPbp` (`mlb_pbp`; sdv-py loader schema `load_mlb_pbp`). */
 export interface LoadMlbPbpRow {
   /** statsapi game identifier; the join key to every other MLB release. `Int64` (an id) */

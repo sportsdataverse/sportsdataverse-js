@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@162457499026b2cf06ab979302a7ffc34b1f357e
+# VENDORED from sportsdataverse/sportsdataverse-py@9e69a41eb27ecc445184898d711a308236d75261
 # tools/codegen/endpoints/yahoo_shangrila.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/yahoo.yaml; shared changes land in sdv-py first.
@@ -2371,9 +2371,10 @@ endpoints:
   - name: game_id
     required: true
     type: str
-  short: editorial_boxscore
-  summary: Full game box score + play-by-play (normalized stat dictionaries)
   returns_schema: native/yahoo_scores/boxscore
+  short: editorial_boxscore
+  deprecated: Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
+  summary: Full game box score + play-by-play (normalized stat dictionaries)
 - docstring:
     parsed_doc: A dict of polars/pandas DataFrames keyed by the feed's id-keyed collections
   extra_params:
@@ -2398,9 +2399,10 @@ endpoints:
   host: https://api-secure.sports.yahoo.com/v1/editorial/s
   parser: parse_yahoo_scores_scoreboard
   path: /scoreboard
-  short: editorial_scoreboard
-  summary: 'Scoreboard: games + teams + leagues + odds (fat payload)'
   returns_schema: native/yahoo_scores/scoreboard
+  short: editorial_scoreboard
+  deprecated: Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
+  summary: 'Scoreboard: games + teams + leagues + odds (fat payload)'
 getter_module: sportsdataverse.providers.yahoo.yahoo_shangrila_runtime
 host: https://graphite-secure.sports.yahoo.com/v1/query/shangrila
 module: yahoo_shangrila

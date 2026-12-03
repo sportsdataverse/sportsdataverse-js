@@ -166,21 +166,22 @@ Output of `node examples/13_discover_and_utilities.mjs` (offline, against the co
 ## Largest namespaces (functionCount)
 | namespace | functions |
 | --------- | --------- |
-| sdv.mlb   | 412       |
-| sdv.nba   | 353       |
-| sdv.nhl   | 351       |
-| sdv.wnba  | 329       |
-| sdv.nfl   | 321       |
-| sdv.cfb   | 266       |
+| sdv.mlb   | 413       |
+| sdv.nhl   | 363       |
+| sdv.nba   | 357       |
+| sdv.wnba  | 331       |
+| sdv.nfl   | 322       |
+| sdv.cfb   | 269       |
 | sdv.mbb   | 257       |
 | sdv.wbb   | 225       |
 | sdv.yahoo | 214       |
 | sdv.cbs   | 180       |
-(53 rows, first 10 shown)
+(55 rows, first 10 shown)
 
-## sdv.nhl functions matching "shot" (10)
+## sdv.nhl functions matching "shot" (11)
 | name                       |
 | -------------------------- |
+| load_nhl_pregame_snapshots |
 | load_nhl_shots_by_period   |
 | nhl_edge_goalie_shot_loca… |
 | nhl_edge_goalie_shot_loca… |
@@ -190,15 +191,14 @@ Output of `node examples/13_discover_and_utilities.mjs` (offline, against the co
 | nhl_edge_skater_shot_spee… |
 | nhl_edge_team_shot_locati… |
 | nhl_edge_team_shot_locati… |
-| nhl_edge_team_shot_speed_… |
-(10 rows, all shown)
+(11 rows, first 10 shown)
 
 ## findTeam('Celtics', 'nba')
 | id | abbreviation | displayName    | color  | slug           |
 | -- | ------------ | -------------- | ------ | -------------- |
 | 2  | BOS          | Boston Celtics | 008348 | boston-celtics |
 (1 rows, all shown)
-PARSERS: 128 flat parsers registered; parseEndpoint('espn', 'scoreboard', raw) → 10 rows, 50 columns
+PARSERS: 135 flat parsers registered; parseEndpoint('espn', 'scoreboard', raw) → 10 rows, 50 columns
 
 ## parseEndpoint("espn", "scoreboard", raw) on a saved payload
 | game_id   | short_name | status_type_description | home_score | away_score |
@@ -209,7 +209,7 @@ PARSERS: 128 flat parsers registered; parseEndpoint('espn', 'scoreboard', raw) �
 | 401704874 | NO @ NY    | Final                   | 118        | 85         |
 (10 rows, first 4 shown)
 
-## LEAGUES (40 entries)
+## LEAGUES (42 entries)
 | prefix       | sport      | league                     | scopes    |
 | ------------ | ---------- | -------------------------- | --------- |
 | nba          | basketball | nba                        | universal |
@@ -220,7 +220,7 @@ PARSERS: 128 flat parsers registered; parseEndpoint('espn', 'scoreboard', raw) �
 | olympics_mbk | basketball | mens-olympics-basketball   | universal |
 | olympics_wbk | basketball | womens-olympics-basketball | universal |
 | nbasl_lv     | basketball | nba-summer-las-vegas       | universal |
-(40 rows, first 8 shown)
+(42 rows, first 8 shown)
 ```
 
 <!-- /inject -->
