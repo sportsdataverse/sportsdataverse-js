@@ -251,7 +251,7 @@ function RunCellInner({ league, endpoint, params: seedParams, parsed, section: i
       }
       const key = sel.kind === 'espn' ? sel.short : sel.def.parser;
       if (!key) return { error: 'No parser registered for this endpoint.' };
-      const out = parseEndpoint(sel.kind, key, rawData);
+      const out = parseEndpoint(sel.kind, key, rawData, undefined, sel.lg?.sport);
       if (out == null) return { error: 'No parser registered for this endpoint.' };
       return { kind: 'table', rows: out };
     } catch (e) {

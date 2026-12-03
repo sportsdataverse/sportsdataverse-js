@@ -25,6 +25,7 @@ export {
 export { parse_nfl_pro_stats } from "./nfl_pro.js";
 export {
   ESPN_ENDPOINT_PARSERS,
+  ESPN_SPORT_PARSER_OVERRIDES,
   parserForEndpoint,
   parse_summary,
   SECTIONED_ENDPOINTS,
@@ -34,7 +35,7 @@ export {
 import { parserFor } from "./_registry.js";
 import type { ParserRow } from "../core/types.js";
 import { MULTI_TABLE_SECTIONS } from "./_frames.js";
-import { SECTIONED_ENDPOINTS, parserForEndpoint } from "./espn.js";
+import { ESPN_ENDPOINT_PARSERS, SECTIONED_ENDPOINTS, parserForEndpoint } from "./espn.js";
 
 /**
  * Tidy rows, or — for the ESPN `summary` dispatcher, or a dict-default flat
@@ -70,6 +71,9 @@ export type ParsedResult = ParserRow[] | Record<string, ParserRow[]> | null;
  *   (`SECTIONED_ENDPOINTS`) or a flat parser listed in `MULTI_TABLE_SECTIONS`; otherwise
  *   ignored. Omitted = the parser's default (a dict of every sub-frame for the ESPN
  *   `summary` dispatcher and the dict-default flat parsers).
+ * @param sport - ESPN only: the league's sport slug (`LeagueConfig.sport`), so a per-sport
+ *   parser (`ESPN_SPORT_PARSER_OVERRIDES`: golf's `scoreboard`) is used as the league's
+ *   wrapper uses it. Omitted = the cross-league parser.
  * @returns Rows, a dict of row arrays, or `null` when `key` has no parser of that `kind`.
  * @remarks
  * This function throws nothing itself, but a multi-table flat parser rejects an unknown
@@ -85,12 +89,14 @@ export function parseEndpoint(
   kind: "espn" | "flat",
   key: string,
   raw: unknown,
-  section?: string
+  section?: string,
+  sport?: string
 ): ParsedResult {
   if (kind === "espn") {
-    const fn = parserForEndpoint(key);
+    const fn = parserForEndpoint(key, sport);
     if (!fn) return null;
-    if (SECTIONED_ENDPOINTS.has(key)) return (fn as (p: unknown, s?: string) => ParsedResult)(raw, section);
+    // sectioned only when the cross-league dispatcher runs (a sport override is a plain parser)
+    if (SECTIONED_ENDPOINTS.has(key) && fn === ESPN_ENDPOINT_PARSERS[key]) return (fn as (p: unknown, s?: string) => ParsedResult)(raw, section);
     return (fn as (p: unknown) => ParserRow[])(raw);
   }
   const fn = parserFor(key);

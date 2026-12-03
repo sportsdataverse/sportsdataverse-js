@@ -1761,7 +1761,7 @@ const ESPN_PARSER_ORDER = [
   "parse_leaders", "parse_coaches", "parse_draft",
   "parse_event_competitor_roster", "parse_event_competitor_statistics",
   "parse_event_competitor_linescores", "parse_event_plays",
-  "parse_team_schedule", "parse_team_roster", "parse_news", "parse_injuries", "parse_rankings",
+  "parse_team_schedule", "parse_team_roster", "parse_news", "parse_injuries", "parse_rankings", "parse_leaderboard",
   "parse_summary", "parse_items", "parse_single_entity",
   "parse_cdn_game", "parse_cdn_scoreboard", "parse_cdn_schedule", "parse_cdn_rankings",
 ];

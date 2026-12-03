@@ -17457,7 +17457,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_yahoo_scores_boxscore",
-    "returnsSchema": "native/yahoo_scores/boxscore"
+    "returnsSchema": "native/yahoo_scores/boxscore",
+    "deprecated": "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0."
   },
   {
     "short": "editorial_scoreboard",
@@ -17494,7 +17495,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_yahoo_scores_scoreboard",
-    "returnsSchema": "native/yahoo_scores/scoreboard"
+    "returnsSchema": "native/yahoo_scores/scoreboard",
+    "deprecated": "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0."
   },
   {
     "short": "seasons",

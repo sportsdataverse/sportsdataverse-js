@@ -39,6 +39,9 @@ describe('playground resolve.mjs matches the package resolver', () => {
     // CDN: league-slug path, fixed xhr=1 before the caller's params
     ['nba', 'cdn_schedule', { date: '20250115' }],
     ['cfb', 'cdn_rankings', { season: 2024, week: 5 }],
+    // sdv-py league_query: the tour travels as ?league=, and a league override replaces it
+    ['golf', 'leaderboard', { league: 'lpga', event_id: 401580335 }],
+    ['golf', 'leaderboard', {}],
   ];
   for (const [prefix, short, params] of cases) {
     it(`${prefix}.${short} resolves to an identical URL`, () => {

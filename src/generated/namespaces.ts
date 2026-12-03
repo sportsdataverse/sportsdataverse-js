@@ -31673,9 +31673,9 @@ export interface YahooWrappers {
   yahoo_driver_results: Wrapper<Row[], YahooDriverResultsParams>;
   /** Yahoo Sports — driver splits. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/driverSplits` */
   yahoo_driver_splits: Wrapper<Row[], YahooDriverSplitsParams>;
-  /** Yahoo Sports — editorial boxscore. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` */
+  /** Yahoo Sports — editorial boxscore. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0. */
   yahoo_editorial_boxscore: Wrapper<Row[], YahooEditorialBoxscoreParams>;
-  /** Yahoo Sports — editorial scoreboard. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` */
+  /** Yahoo Sports — editorial scoreboard. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0. */
   yahoo_editorial_scoreboard: Wrapper<Row[], YahooEditorialScoreboardParams>;
   /** Yahoo Sports — featured game ids. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/featuredGameIds` */
   yahoo_featured_game_ids: Wrapper<Row[], YahooFeaturedGameIdsParams>;
@@ -32101,9 +32101,9 @@ export interface YahooWrappers {
   yahooDriverResults: Wrapper<Row[], YahooDriverResultsParams>;
   /** Yahoo Sports — driver splits. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/driverSplits` */
   yahooDriverSplits: Wrapper<Row[], YahooDriverSplitsParams>;
-  /** Yahoo Sports — editorial boxscore. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` */
+  /** Yahoo Sports — editorial boxscore. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0. */
   yahooEditorialBoxscore: Wrapper<Row[], YahooEditorialBoxscoreParams>;
-  /** Yahoo Sports — editorial scoreboard. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` */
+  /** Yahoo Sports — editorial scoreboard. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0. */
   yahooEditorialScoreboard: Wrapper<Row[], YahooEditorialScoreboardParams>;
   /** Yahoo Sports — featured game ids. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/featuredGameIds` */
   yahooFeaturedGameIds: Wrapper<Row[], YahooFeaturedGameIdsParams>;

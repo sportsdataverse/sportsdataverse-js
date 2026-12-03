@@ -17,6 +17,8 @@ and renders at <https://js.sportsdataverse.org/CHANGELOG>.
 - A vendored query param with no `query_key` now sends its own name, as sdv-py's `spec.py` does.
 - `parse_nba_stats_result_sets` renames the older `STATS_VALUE` header of the `SeasonHighs` / `CareerHighs` sets to the documented `stat_value` (mirrors sdv-py #1434); a set that sends both keeps both.
 - sdv-py removed its Yahoo editorial wrappers (#1250: Yahoo switched the editorial API off on 2026-11-20). `yahoo_editorial_boxscore` and `yahoo_editorial_scoreboard` stay in 4.x as JS-owned overlay additions, so no published name disappears; both are marked deprecated (every call fails against the dead API) and will be removed in the next major. Their column descriptions now live in the JS-owned `yahoo_scores` schemas.
+- The browser bundle and the docs playground follow the same routing: `parseEndpoint` takes an optional `sport` (golf payloads go through `parse_leaderboard`), the playground lists only a league's allowlisted wrappers and sends golf's `?league=`. The golf `leaderboard` returns table is published in the parsed-returns reference.
+- The ported NHL api-web parsers treat sdv-py's error envelope (a body of exactly `{code, message}` with a 4xx/5xx code) and an empty object as no row, in every single-row parser as sdv-py's `_as_dict` does; the lookup parsers drop `{}` rows, and partner odds keep a missing price as `null`.
 
 #### Vendor sync to sportsdataverse-py `1624574990`
 

@@ -26,6 +26,23 @@ function isPlainObject(v: any): boolean {
   return v !== null && typeof v === "object" && !Array.isArray(v);
 }
 
+/**
+ * sdv-py `_error_envelope_code`: a body of exactly `{code, message}` with an HTTP
+ * 4xx/5xx `code` is an error, not data.
+ */
+function isErrorEnvelope(raw: Record<string, any>): boolean {
+  const keys = Object.keys(raw);
+  return (
+    keys.length === 2 && "code" in raw && "message" in raw &&
+    Number.isInteger(raw.code) && raw.code >= 400 && raw.code <= 599
+  );
+}
+
+/** A data object for a single-row parser: not empty and not an error envelope (py `_as_dict`). */
+function isRowObject(v: any): boolean {
+  return isPlainObject(v) && Object.keys(v).length > 0 && !isErrorEnvelope(v);
+}
+
 // ---------------------------------------------------------------------------
 // 1. Game-center
 // ---------------------------------------------------------------------------
@@ -71,7 +88,7 @@ export function parse_nhl_web_boxscore(raw: any): ParserRow[] {
  * the output one row per call.
  */
 export function parse_nhl_web_landing(raw: any): ParserRow[] {
-  if (!isPlainObject(raw) || Object.keys(raw).length === 0) return [];
+  if (!isRowObject(raw)) return [];
   return normalize([raw]);
 }
 
@@ -93,7 +110,7 @@ function stringifyMixed(rows: ParserRow[]): ParserRow[] {
 
 /** A non-empty dict as a one-row frame, else `[]` (py `_single_row`). */
 function singleRow(v: any): ParserRow[] {
-  return isPlainObject(v) && Object.keys(v).length ? normalize([v]) : [];
+  return isRowObject(v) ? normalize([v]) : [];
 }
 
 /**
@@ -230,7 +247,7 @@ export function parse_nhl_web_roster(raw: any): ParserRow[] {
  * `featuredStats` / `careerTotals` / `last5Games` sub-frames are stringified.
  */
 export function parse_nhl_web_player_landing(raw: any): ParserRow[] {
-  if (!isPlainObject(raw) || Object.keys(raw).length === 0) return [];
+  if (!isRowObject(raw)) return [];
   return normalize([raw]);
 }
 
@@ -375,21 +392,9 @@ export function parse_nhl_web_partner_game_odds(raw: any): ParserRow[] {
  * gives one row (nested objects flatten to `parent_child` columns); a top-level
  * array gives one row per element; anything else gives `[]`.
  */
-/**
- * sdv-py `_error_envelope_code`: a body of exactly `{code, message}` with an HTTP
- * 4xx/5xx `code` is an error, not data.
- */
-function isErrorEnvelope(raw: Record<string, any>): boolean {
-  const keys = Object.keys(raw);
-  return (
-    keys.length === 2 && "code" in raw && "message" in raw &&
-    Number.isInteger(raw.code) && raw.code >= 400 && raw.code <= 599
-  );
-}
-
 export function parse_nhl_web_flat(raw: any): ParserRow[] {
   if (Array.isArray(raw)) return normalize(raw.filter((r) => isPlainObject(r) && Object.keys(r).length > 0));
-  if (!isPlainObject(raw) || !Object.keys(raw).length || isErrorEnvelope(raw)) return [];
+  if (!isRowObject(raw)) return [];
   return normalize([raw]);
 }
 
@@ -428,7 +433,7 @@ export function parse_nhl_web_playoff_carousel(raw: any): ParserRow[] {
  * `away_team_*` / `home_team_*` / `goal_*`. A non-goal event carries the header only.
  */
 export function parse_nhl_web_ppt_replay(raw: any): ParserRow[] {
-  if (!isPlainObject(raw) || !Object.keys(raw).length || isErrorEnvelope(raw)) return [];
+  if (!isRowObject(raw)) return [];
   const { id, ...rest } = raw;
   return normalize([{ gameId: id, ...rest }]);
 }

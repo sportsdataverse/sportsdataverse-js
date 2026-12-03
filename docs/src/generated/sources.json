@@ -102,8 +102,8 @@
       "ownership": "vendored",
       "parity": null,
       "descriptionFill": {
-        "filled": 6431,
-        "total": 9641
+        "filled": 6489,
+        "total": 9699
       },
       "docsPath": "/docs/reference/",
       "note": "Site v2 / Core v2 / Web v3 / FPI / CDN, one wrapper set bound on every league."

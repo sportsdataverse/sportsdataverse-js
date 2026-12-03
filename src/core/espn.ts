@@ -2,7 +2,7 @@ import { HOSTS, get } from "./client.js";
 import type { LeagueConfig, Scope, WrapperDef } from "./types.js";
 import { applyTransform } from "./transforms.js";
 import { WRAPPERS } from "../generated/wrappers.js";
-import { SECTIONED_ENDPOINTS, parserForEndpoint } from "../parsers/espn.js";
+import { ESPN_ENDPOINT_PARSERS, SECTIONED_ENDPOINTS, parserForEndpoint } from "../parsers/espn.js";
 
 /** snake_case -> camelCase (e.g. `event_id` -> `eventId`, `espn_nba_scoreboard` -> `espnNbaScoreboard`). */
 export function toCamel(s: string): string {
@@ -143,7 +143,8 @@ export async function callWrapper(
   if (!params.parsed) return raw;
   const parser = parserForEndpoint(def.short, cfg.sport);
   if (!parser) return raw;
-  if (SECTIONED_ENDPOINTS.has(def.short)) {
+  // sectioned only when the cross-league dispatcher runs (a sport override is a plain parser)
+  if (SECTIONED_ENDPOINTS.has(def.short) && parser === ESPN_ENDPOINT_PARSERS[def.short]) {
     return (parser as (p: any, section?: string) => any)(raw, params.section);
   }
   return (parser as (p: any) => any)(raw);

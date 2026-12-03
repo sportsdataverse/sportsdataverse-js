@@ -80133,7 +80133,9 @@ export interface YahooWrappers {
     yahoo_draft_prospects: Wrapper<Row[], YahooDraftProspectsParams>;
     yahoo_driver_results: Wrapper<Row[], YahooDriverResultsParams>;
     yahoo_driver_splits: Wrapper<Row[], YahooDriverSplitsParams>;
+    // @deprecated
     yahoo_editorial_boxscore: Wrapper<Row[], YahooEditorialBoxscoreParams>;
+    // @deprecated
     yahoo_editorial_scoreboard: Wrapper<Row[], YahooEditorialScoreboardParams>;
     yahoo_featured_game_ids: Wrapper<Row[], YahooFeaturedGameIdsParams>;
     yahoo_game_prop_bets: Wrapper<Row[], YahooGamePropBetsParams>;
@@ -80452,7 +80454,9 @@ export interface YahooWrappers {
     yahooDraftProspects: Wrapper<Row[], YahooDraftProspectsParams>;
     yahooDriverResults: Wrapper<Row[], YahooDriverResultsParams>;
     yahooDriverSplits: Wrapper<Row[], YahooDriverSplitsParams>;
+    // @deprecated
     yahooEditorialBoxscore: Wrapper<Row[], YahooEditorialBoxscoreParams>;
+    // @deprecated
     yahooEditorialScoreboard: Wrapper<Row[], YahooEditorialScoreboardParams>;
     yahooFeaturedGameIds: Wrapper<Row[], YahooFeaturedGameIdsParams>;
     yahooGamePropBets: Wrapper<Row[], YahooGamePropBetsParams>;

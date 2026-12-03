@@ -243,6 +243,10 @@ pinned sdv-py commit:
 - New or changed shared endpoints land in **sdv-py first**. A new py parser name
   needs a `parsers` mapping (the flat-contract test fails on an unregistered name);
   a new ESPN short needs an `ESPN_ENDPOINT_PARSERS` entry + `espn_parser_map.yaml`.
+  A sport that parses a short differently (sdv-py `_SPORT_PARSER_OVERRIDES`, e.g.
+  golf scoreboard → `parse_leaderboard`) goes in `ESPN_SPORT_PARSER_OVERRIDES` and
+  the map's `sport_overrides:` block; a per-league `endpoints:` allowlist in
+  `leagues.yaml` limits which wrappers a league gets.
 - CBS and Yahoo schemas (`schemas/native/{cbs,yahoo}/`) stay JS-owned (their parsers
   aren't py ports), so `_enrich_cbs_napi_schemas.mjs` / `gen-yahoo-schemas.mjs` still
   apply there.

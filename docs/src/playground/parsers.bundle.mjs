@@ -788,6 +788,13 @@ function pickSection(parser, tables2, section) {
 function isPlainObject4(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v);
 }
+function isErrorEnvelope(raw) {
+  const keys = Object.keys(raw);
+  return keys.length === 2 && "code" in raw && "message" in raw && Number.isInteger(raw.code) && raw.code >= 400 && raw.code <= 599;
+}
+function isRowObject(v) {
+  return isPlainObject4(v) && Object.keys(v).length > 0 && !isErrorEnvelope(v);
+}
 function parse_nhl_web_pbp(raw) {
   return normalize((raw ?? {})?.plays ?? []);
 }
@@ -807,7 +814,7 @@ function parse_nhl_web_boxscore(raw) {
   return normalize(rows);
 }
 function parse_nhl_web_landing(raw) {
-  if (!isPlainObject4(raw) || Object.keys(raw).length === 0) return [];
+  if (!isRowObject(raw)) return [];
   return normalize([raw]);
 }
 function stringifyMixed(rows) {
@@ -820,7 +827,7 @@ function stringifyMixed(rows) {
   return rows;
 }
 function singleRow(v) {
-  return isPlainObject4(v) && Object.keys(v).length ? normalize([v]) : [];
+  return isRowObject(v) ? normalize([v]) : [];
 }
 function parse_nhl_web_right_rail_tables(raw) {
   const p = isPlainObject4(raw) ? raw : {};
@@ -886,7 +893,7 @@ function parse_nhl_web_roster(raw) {
   return normalize(rows);
 }
 function parse_nhl_web_player_landing(raw) {
-  if (!isPlainObject4(raw) || Object.keys(raw).length === 0) return [];
+  if (!isRowObject(raw)) return [];
   return normalize([raw]);
 }
 function parse_nhl_web_player_game_log(raw) {
@@ -971,13 +978,9 @@ function parse_nhl_web_partner_game_odds(raw) {
   }
   return normalize(rows);
 }
-function isErrorEnvelope(raw) {
-  const keys = Object.keys(raw);
-  return keys.length === 2 && "code" in raw && "message" in raw && Number.isInteger(raw.code) && raw.code >= 400 && raw.code <= 599;
-}
 function parse_nhl_web_flat(raw) {
   if (Array.isArray(raw)) return normalize(raw.filter((r) => isPlainObject4(r) && Object.keys(r).length > 0));
-  if (!isPlainObject4(raw) || !Object.keys(raw).length || isErrorEnvelope(raw)) return [];
+  if (!isRowObject(raw)) return [];
   return normalize([raw]);
 }
 function parse_nhl_web_playoff_bracket(raw) {
@@ -998,7 +1001,7 @@ function parse_nhl_web_playoff_carousel(raw) {
   return normalize(rows);
 }
 function parse_nhl_web_ppt_replay(raw) {
-  if (!isPlainObject4(raw) || !Object.keys(raw).length || isErrorEnvelope(raw)) return [];
+  if (!isRowObject(raw)) return [];
   const { id, ...rest } = raw;
   return normalize([{ gameId: id, ...rest }]);
 }
@@ -5017,11 +5020,11 @@ function parserForEndpoint(short, sport) {
 }
 
 // src/parsers/browser.ts
-function parseEndpoint(kind, key, raw, section) {
+function parseEndpoint(kind, key, raw, section, sport) {
   if (kind === "espn") {
-    const fn2 = parserForEndpoint(key);
+    const fn2 = parserForEndpoint(key, sport);
     if (!fn2) return null;
-    if (SECTIONED_ENDPOINTS.has(key)) return fn2(raw, section);
+    if (SECTIONED_ENDPOINTS.has(key) && fn2 === ESPN_ENDPOINT_PARSERS[key]) return fn2(raw, section);
     return fn2(raw);
   }
   const fn = parserFor(key);
@@ -5030,6 +5033,7 @@ function parseEndpoint(kind, key, raw, section) {
 }
 export {
   ESPN_ENDPOINT_PARSERS,
+  ESPN_SPORT_PARSER_OVERRIDES,
   MULTI_TABLE_SECTIONS,
   PARSERS,
   SECTIONED_ENDPOINTS,

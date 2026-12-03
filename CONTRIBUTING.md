@@ -134,6 +134,8 @@ The ESPN family files are **vendored from sdv-py** (see the next section), so:
    sync PR).
 3. Register its parser in `ESPN_ENDPOINT_PARSERS` (`src/parsers/espn.ts`) and
    `tools/codegen/endpoints/espn_parser_map.yaml` (the coverage test requires one).
+   If one sport parses it differently, add the pair to `ESPN_SPORT_PARSER_OVERRIDES`
+   and the map's `sport_overrides:` block too.
 4. `npm run codegen` and commit the regenerated output.
 5. Add or extend a Mocha test under `test/`.
 

@@ -54,7 +54,39 @@ GOLF — leaderboard (ESPN site.api.espn.com).
 | `event` | `event_id` | no | `number \| string` — ESPN event (tournament) id; omitted, the tour's current or most recent event |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_leaderboard`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 1 league (`golf`) — see [`parse_leaderboard`](../../reference/espn-parsed-returns#parse_leaderboard) for the shared parser note.
+**Returns** (with `{ parsed: true }`, via `parse_leaderboard`):
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | ESPN event (tournament) id, as a string. |
+| `event_name` | character | Tournament name (e.g. "Masters Tournament"). |
+| `event_date` | character | Tournament start date, ISO 8601 UTC as ESPN sends it. |
+| `event_status` | character | Tournament status name (e.g. "STATUS_FINAL", "STATUS_IN_PROGRESS", "STATUS_SCHEDULED"). |
+| `player_id` | character | ESPN golfer (athlete) id, as a string. |
+| `player_name` | character | Golfer's display name. |
+| `player_short_name` | character | Golfer's short name (e.g. "R. McIlroy"). |
+| `country` | character | Country the golfer represents, from the flag ESPN shows beside the name. |
+| `amateur` | logical | True for an amateur in the field. Null on the scoreboard, which does not carry it. |
+| `sort_order` | integer | Leaderboard order (1 = leader). Players tied on score keep distinct values here. |
+| `position` | character | Displayed position, with a "T" prefix for a tie (e.g. "1", "T3"). Null for a player off the board (missed cut, withdrawn) and on the scoreboard. |
+| `position_is_tie` | logical | True when the position is shared. Null for a player off the board and on the scoreboard. |
+| `player_status` | character | Player status name (e.g. "STATUS_FINISH", "STATUS_CUT", "STATUS_IN_PROGRESS"). ESPN files a withdrawal and a disqualification under "STATUS_CUT" too; player_status_abbr separates them. Null on the scoreboard. |
+| `player_status_abbr` | character | Player status as ESPN abbreviates it ("F" finished, "CUT" missed cut, "WD" withdrawn, "DQ" disqualified). Null on the scoreboard. |
+| `playoff` | logical | True for a player who was in the event's playoff, False otherwise. Null on the scoreboard. |
+| `thru` | integer | Holes completed in the current round (18 when the round is done), whatever hole the round started on. 18 for a playoff player (playoff holes are not a round). Null on the scoreboard. |
+| `to_par` | integer | Total score relative to par as an integer ("E" is 0, "-12" is -12); null when no score is posted. |
+| `to_par_display` | character | Total score relative to par as ESPN displays it (e.g. "-12", "E", "+3"). |
+| `total_strokes` | integer | Total strokes over the rounds played. On the scoreboard it is summed from round_1 to round_4. |
+| `round_1` | integer | Strokes in round 1; null when the round was not played. A round in progress holds the strokes so far (see thru); a playoff is never a round. |
+| `round_2` | integer | Strokes in round 2; null when the round was not played. |
+| `round_3` | integer | Strokes in round 3; null when the round was not played (a missed cut, or not started). |
+| `round_4` | integer | Strokes in round 4; null when the round was not played (a missed cut, a 54-hole event, or not started). |
+| `round_1_to_par` | character | Round 1 score relative to par as ESPN displays it (e.g. "-5"); null when the round was not played. |
+| `round_2_to_par` | character | Round 2 score relative to par as ESPN displays it; null when the round was not played. |
+| `round_3_to_par` | character | Round 3 score relative to par as ESPN displays it; null when the round was not played. |
+| `round_4_to_par` | character | Round 4 score relative to par as ESPN displays it; null when the round was not played. |
+| `earnings` | numeric | Prize money won, in the tour's currency (0.0 for a missed cut). Null on the scoreboard. |
+| `cup_points` | numeric | Season-long points earned at the event (FedExCup on the PGA Tour, the Race to the CME Globe on the LPGA). Null on the scoreboard. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -124,7 +156,39 @@ GOLF — scoreboard (ESPN site.api.espn.com).
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_leaderboard`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_leaderboard`](../../reference/espn-parsed-returns#parse_leaderboard) for the shared parser note.
+**Returns** (with `{ parsed: true }`, via `parse_leaderboard`):
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | ESPN event (tournament) id, as a string. |
+| `event_name` | character | Tournament name (e.g. "Masters Tournament"). |
+| `event_date` | character | Tournament start date, ISO 8601 UTC as ESPN sends it. |
+| `event_status` | character | Tournament status name (e.g. "STATUS_FINAL", "STATUS_IN_PROGRESS", "STATUS_SCHEDULED"). |
+| `player_id` | character | ESPN golfer (athlete) id, as a string. |
+| `player_name` | character | Golfer's display name. |
+| `player_short_name` | character | Golfer's short name (e.g. "R. McIlroy"). |
+| `country` | character | Country the golfer represents, from the flag ESPN shows beside the name. |
+| `amateur` | logical | True for an amateur in the field. Null on the scoreboard, which does not carry it. |
+| `sort_order` | integer | Leaderboard order (1 = leader). Players tied on score keep distinct values here. |
+| `position` | character | Displayed position, with a "T" prefix for a tie (e.g. "1", "T3"). Null for a player off the board (missed cut, withdrawn) and on the scoreboard. |
+| `position_is_tie` | logical | True when the position is shared. Null for a player off the board and on the scoreboard. |
+| `player_status` | character | Player status name (e.g. "STATUS_FINISH", "STATUS_CUT", "STATUS_IN_PROGRESS"). ESPN files a withdrawal and a disqualification under "STATUS_CUT" too; player_status_abbr separates them. Null on the scoreboard. |
+| `player_status_abbr` | character | Player status as ESPN abbreviates it ("F" finished, "CUT" missed cut, "WD" withdrawn, "DQ" disqualified). Null on the scoreboard. |
+| `playoff` | logical | True for a player who was in the event's playoff, False otherwise. Null on the scoreboard. |
+| `thru` | integer | Holes completed in the current round (18 when the round is done), whatever hole the round started on. 18 for a playoff player (playoff holes are not a round). Null on the scoreboard. |
+| `to_par` | integer | Total score relative to par as an integer ("E" is 0, "-12" is -12); null when no score is posted. |
+| `to_par_display` | character | Total score relative to par as ESPN displays it (e.g. "-12", "E", "+3"). |
+| `total_strokes` | integer | Total strokes over the rounds played. On the scoreboard it is summed from round_1 to round_4. |
+| `round_1` | integer | Strokes in round 1; null when the round was not played. A round in progress holds the strokes so far (see thru); a playoff is never a round. |
+| `round_2` | integer | Strokes in round 2; null when the round was not played. |
+| `round_3` | integer | Strokes in round 3; null when the round was not played (a missed cut, or not started). |
+| `round_4` | integer | Strokes in round 4; null when the round was not played (a missed cut, a 54-hole event, or not started). |
+| `round_1_to_par` | character | Round 1 score relative to par as ESPN displays it (e.g. "-5"); null when the round was not played. |
+| `round_2_to_par` | character | Round 2 score relative to par as ESPN displays it; null when the round was not played. |
+| `round_3_to_par` | character | Round 3 score relative to par as ESPN displays it; null when the round was not played. |
+| `round_4_to_par` | character | Round 4 score relative to par as ESPN displays it; null when the round was not played. |
+| `earnings` | numeric | Prize money won, in the tour's currency (0.0 for a missed cut). Null on the scoreboard. |
+| `cup_points` | numeric | Season-long points earned at the event (FedExCup on the PGA Tour, the Race to the CME Globe on the LPGA). Null on the scoreboard. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
