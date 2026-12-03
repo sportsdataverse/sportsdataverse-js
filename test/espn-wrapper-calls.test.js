@@ -1,5 +1,6 @@
 import should from 'should';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import sdv, { LEAGUES, WRAPPERS, configure, resetConfig } from '../dist/index.js';
 import { resolveRequest } from '../dist/core/espn.js';
@@ -10,11 +11,13 @@ import { ESPN_ENDPOINT_PARSERS, SECTIONED_ENDPOINTS, parserForEndpoint } from '.
 // through a stub transport, so a wrapper bound to the wrong definition or league config fails here:
 //   - raw mode: the request is exactly resolveRequest(def, league, params), and the payload comes back as served
 //   - parsed mode (an endpoint with a recorded capture, on a league that uses the shared parser): the answer
-//     equals that parser applied to the same capture, and holds rows
-// Payloads are real ESPN captures from test/fixtures/espn (README.md there gives each one's request).
+//     equals that parser applied to the same capture, and holds rows. Only the CAPTURES endpoints below have a
+//     recording; every other ESPN_ENDPOINT_PARSERS entry is checked in raw mode only (its request, not its parse).
+// Payloads are recorded ESPN responses in test/fixtures/espn. The *_nba.json set came with the parser layer
+// (#37, 2026-06-17); README.md there gives the request of teams_site_nba.json, the cdn/ set and the rest.
 
 const load = (name) => {
-  const buf = readFileSync(`test/fixtures/espn/${name}`);
+  const buf = readFileSync(fileURLToPath(new URL(`fixtures/espn/${name}`, import.meta.url)));
   return JSON.parse(name.endsWith('.gz') ? gunzipSync(buf).toString('utf8') : buf.toString('utf8'));
 };
 // endpoint short -> the recorded capture its parser reads (NBA unless noted)
@@ -70,6 +73,7 @@ describe('every generated ESPN wrapper, called through a stub transport', () => 
   for (const league of LEAGUES) {
     const wrappers = applicable(league);
     it(`${league.prefix}: ${wrappers.length} wrappers request their own URL and return the payload`, async () => {
+      wrappers.length.should.be.above(0, `${league.prefix}: no applicable wrappers`); // never passes vacuously
       const ns = sdv[league.prefix];
       served = RAW;
       for (const w of wrappers) {
