@@ -11,6 +11,7 @@ const tools = fileURLToPath(new URL('../tools/', import.meta.url));
 const PIN = {
   'parity/espn_basketball_box_oracle.py': 'PORT_PIN',
   'parity/espn_basketball_pbp_oracle.py': 'BASKETBALL_PBP_PIN',
+  'parity/golf_oracle.py': 'vendor_pin()', // parse_golf_leaderboard rides in with the vendored YAML
   'parity/keyless_oracle.py': 'PORT_PIN',
   'parity/py_oracle.py': 'vendor_pin()',
   'parity/season_oracle.py': 'vendor_pin()', // the season transform rides in with the vendored YAML
