@@ -20,11 +20,18 @@ import type {
   NhlApiWebDraftTrackerPicksNowRow,
   NhlApiWebGoalieLeadersRow,
   NhlApiWebLandingRow,
+  NhlApiWebLocationRow,
+  NhlApiWebPartnerGameOddsRow,
   NhlApiWebPbpRow,
   NhlApiWebPlayerGameLogRow,
   NhlApiWebPlayerLandingRow,
   NhlApiWebPlayerSpotlightRow,
+  NhlApiWebPlayoffBracketRow,
+  NhlApiWebPlayoffCarouselRow,
   NhlApiWebPlayoffSeriesRow,
+  NhlApiWebPostalLookupRow,
+  NhlApiWebPptReplayRow,
+  NhlApiWebPptReplayGoalRow,
   NhlApiWebRightRailTables,
   NhlApiWebRightRailSeasonSeriesRow,
   NhlApiWebRightRailShotsByPeriodRow,
@@ -38,6 +45,8 @@ import type {
   NhlApiWebSkaterLeadersRow,
   NhlApiWebStandingsRow,
   NhlApiWebStandingsSeasonRow,
+  NhlApiWebTeamProspectsRow,
+  NhlApiWebTvScheduleRow,
 } from "../rows/nhl_api_web.js";
 import type {
   NhlBoxscoreParams,
@@ -574,11 +583,11 @@ const LOCATION_DEF: WrapperDef = {
  * **Endpoint:** `GET https://api-web.nhle.com/v1/location`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlApiWebLocationRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlLocation({});
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
  */
-export const nhlLocation: Wrapper<Row[], NhlLocationParams> = (params: WrapperParams = {}) => callFlat(LOCATION_DEF, params);
+export const nhlLocation: Wrapper<NhlApiWebLocationRow[], NhlLocationParams> = (params: WrapperParams = {}) => callFlat(LOCATION_DEF, params);
 /** snake_case alias of {@link nhlLocation} (py/R parity). */
 export const nhl_location = nhlLocation;
 
@@ -609,11 +618,11 @@ const PARTNER_GAME_ODDS_DEF: WrapperDef = {
  *
  * @param params.country_code - `number | string` — Two-letter country code whose betting partner's board to read (e.g. "US", "CA"); optional; default `US`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlApiWebPartnerGameOddsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlPartnerGameOdds({});
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
  */
-export const nhlPartnerGameOdds: Wrapper<Row[], NhlPartnerGameOddsParams> = (params: WrapperParams = {}) => callFlat(PARTNER_GAME_ODDS_DEF, params);
+export const nhlPartnerGameOdds: Wrapper<NhlApiWebPartnerGameOddsRow[], NhlPartnerGameOddsParams> = (params: WrapperParams = {}) => callFlat(PARTNER_GAME_ODDS_DEF, params);
 /** snake_case alias of {@link nhlPartnerGameOdds} (py/R parity). */
 export const nhl_partner_game_odds = nhlPartnerGameOdds;
 
@@ -783,11 +792,11 @@ const PLAYOFF_BRACKET_DEF: WrapperDef = {
  *
  * @param params.year - `number | string` — Four-digit year the playoffs were played in (2025 for the 2025 playoffs).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlApiWebPlayoffBracketRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlPlayoffBracket({ year: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
  */
-export const nhlPlayoffBracket: Wrapper<Row[], NhlPlayoffBracketParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_BRACKET_DEF, params);
+export const nhlPlayoffBracket: Wrapper<NhlApiWebPlayoffBracketRow[], NhlPlayoffBracketParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_BRACKET_DEF, params);
 /** snake_case alias of {@link nhlPlayoffBracket} (py/R parity). */
 export const nhl_playoff_bracket = nhlPlayoffBracket;
 
@@ -817,11 +826,11 @@ const PLAYOFF_CAROUSEL_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the `{season}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlApiWebPlayoffCarouselRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlPlayoffCarousel({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
  */
-export const nhlPlayoffCarousel: Wrapper<Row[], NhlPlayoffCarouselParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_CAROUSEL_DEF, params);
+export const nhlPlayoffCarousel: Wrapper<NhlApiWebPlayoffCarouselRow[], NhlPlayoffCarouselParams> = (params: WrapperParams = {}) => callFlat(PLAYOFF_CAROUSEL_DEF, params);
 /** snake_case alias of {@link nhlPlayoffCarousel} (py/R parity). */
 export const nhl_playoff_carousel = nhlPlayoffCarousel;
 
@@ -888,11 +897,11 @@ const POSTAL_LOOKUP_DEF: WrapperDef = {
  *
  * @param params.postal_code - `number | string` — Postal or ZIP code to look up (e.g. "10001").
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlApiWebPostalLookupRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlPostalLookup({ postal_code: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
  */
-export const nhlPostalLookup: Wrapper<Row[], NhlPostalLookupParams> = (params: WrapperParams = {}) => callFlat(POSTAL_LOOKUP_DEF, params);
+export const nhlPostalLookup: Wrapper<NhlApiWebPostalLookupRow[], NhlPostalLookupParams> = (params: WrapperParams = {}) => callFlat(POSTAL_LOOKUP_DEF, params);
 /** snake_case alias of {@link nhlPostalLookup} (py/R parity). */
 export const nhl_postal_lookup = nhlPostalLookup;
 
@@ -925,11 +934,11 @@ const PPT_REPLAY_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — the `{game_id}` path segment.
  * @param params.event_number - `number | string` — Event id of the play within the game (the play-by-play `event_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlApiWebPptReplayRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlPptReplay({ game_id: '…', event_number: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
  */
-export const nhlPptReplay: Wrapper<Row[], NhlPptReplayParams> = (params: WrapperParams = {}) => callFlat(PPT_REPLAY_DEF, params);
+export const nhlPptReplay: Wrapper<NhlApiWebPptReplayRow[], NhlPptReplayParams> = (params: WrapperParams = {}) => callFlat(PPT_REPLAY_DEF, params);
 /** snake_case alias of {@link nhlPptReplay} (py/R parity). */
 export const nhl_ppt_replay = nhlPptReplay;
 
@@ -962,11 +971,11 @@ const PPT_REPLAY_GOAL_DEF: WrapperDef = {
  * @param params.game_id - `number | string` — the `{game_id}` path segment.
  * @param params.event_number - `number | string` — Event id of the goal within the game (the play-by-play `event_id`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlApiWebPptReplayGoalRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlPptReplayGoal({ game_id: '…', event_number: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
  */
-export const nhlPptReplayGoal: Wrapper<Row[], NhlPptReplayGoalParams> = (params: WrapperParams = {}) => callFlat(PPT_REPLAY_GOAL_DEF, params);
+export const nhlPptReplayGoal: Wrapper<NhlApiWebPptReplayGoalRow[], NhlPptReplayGoalParams> = (params: WrapperParams = {}) => callFlat(PPT_REPLAY_GOAL_DEF, params);
 /** snake_case alias of {@link nhlPptReplayGoal} (py/R parity). */
 export const nhl_ppt_replay_goal = nhlPptReplayGoal;
 
@@ -1352,11 +1361,11 @@ const TEAM_PROSPECTS_DEF: WrapperDef = {
  *
  * @param params.team - `number | string` — the `{team}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlApiWebTeamProspectsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlTeamProspects({ team: '…' });
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
  */
-export const nhlTeamProspects: Wrapper<Row[], NhlTeamProspectsParams> = (params: WrapperParams = {}) => callFlat(TEAM_PROSPECTS_DEF, params);
+export const nhlTeamProspects: Wrapper<NhlApiWebTeamProspectsRow[], NhlTeamProspectsParams> = (params: WrapperParams = {}) => callFlat(TEAM_PROSPECTS_DEF, params);
 /** snake_case alias of {@link nhlTeamProspects} (py/R parity). */
 export const nhl_team_prospects = nhlTeamProspects;
 
@@ -1388,11 +1397,11 @@ const TV_SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.date - `number | string` — the `{date}` path segment; optional.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<NhlApiWebTvScheduleRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlTvSchedule({});
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
  */
-export const nhlTvSchedule: Wrapper<Row[], NhlTvScheduleParams> = (params: WrapperParams = {}) => callFlat(TV_SCHEDULE_DEF, params);
+export const nhlTvSchedule: Wrapper<NhlApiWebTvScheduleRow[], NhlTvScheduleParams> = (params: WrapperParams = {}) => callFlat(TV_SCHEDULE_DEF, params);
 /** snake_case alias of {@link nhlTvSchedule} (py/R parity). */
 export const nhl_tv_schedule = nhlTvSchedule;
 

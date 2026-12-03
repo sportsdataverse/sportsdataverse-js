@@ -3,6 +3,7 @@ import { gunzipSync } from 'node:zlib';
 import should from 'should';
 import { parse_leaderboard, ESPN_ENDPOINT_PARSERS } from '../../dist/parsers/espn.js';
 import sdv from '../../dist/index.js';
+import { configure, resetConfig } from '../../dist/core/config.js';
 
 // ESPN golf `leaderboard` parser (`parse_leaderboard`, a port of sdv-py's
 // `parse_golf_leaderboard`) held to sdv-py's own output on seven REAL captures
@@ -51,6 +52,28 @@ describe('golf: parse_leaderboard matches sdv-py parse_golf_leaderboard', () => 
     }
     parse_leaderboard({ events: [{ id: 1, competitions: [{ competitors: [{ status: 'x', score: 7, linescores: 'x' }] }] }] })
       .length.should.equal(1);
+  });
+
+  it('espn_golf_scoreboard / espn_golf_leaderboard ({ parsed: true }) give the golf rows (sport override, ?league=)', async () => {
+    const calls = [];
+    const body = { scoreboard: load('pga_scoreboard.json.gz'), leaderboard: load('pga_leaderboard_401580335.json.gz') };
+    configure({
+      transport: async (req) => {
+        calls.push(req);
+        return { status: 200, headers: {}, url: req.url, data: req.url.includes('/leaderboard') ? body.leaderboard : body.scoreboard };
+      },
+    });
+    try {
+      const sb = await sdv.golf.espn_golf_scoreboard({ parsed: true });
+      sb.should.eql(parse_leaderboard(body.scoreboard));
+      sb.length.should.equal(oracle['pga_scoreboard.json.gz'].rows.length);
+      const lb = await sdv.golf.espnGolfLeaderboard({ league: 'pga', event_id: '401580335', parsed: true });
+      lb.length.should.equal(oracle['pga_leaderboard_401580335.json.gz'].rows.length);
+      calls[1].url.should.endWith('/golf/leaderboard');
+      calls[1].query.should.eql({ league: 'pga', event: '401580335' });
+    } finally {
+      resetConfig();
+    }
   });
 
   it('is the registered parser for the golf-only leaderboard short', () => {

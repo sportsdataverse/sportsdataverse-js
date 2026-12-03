@@ -532,11 +532,18 @@ export type {
   NhlApiWebDraftTrackerPicksNowRow,
   NhlApiWebGoalieLeadersRow,
   NhlApiWebLandingRow,
+  NhlApiWebLocationRow,
+  NhlApiWebPartnerGameOddsRow,
   NhlApiWebPbpRow,
   NhlApiWebPlayerGameLogRow,
   NhlApiWebPlayerLandingRow,
   NhlApiWebPlayerSpotlightRow,
+  NhlApiWebPlayoffBracketRow,
+  NhlApiWebPlayoffCarouselRow,
   NhlApiWebPlayoffSeriesRow,
+  NhlApiWebPostalLookupRow,
+  NhlApiWebPptReplayRow,
+  NhlApiWebPptReplayGoalRow,
   NhlApiWebRightRailSeasonSeriesRow,
   NhlApiWebRightRailShotsByPeriodRow,
   NhlApiWebRightRailTeamGameStatsRow,
@@ -550,6 +557,8 @@ export type {
   NhlApiWebSkaterLeadersRow,
   NhlApiWebStandingsRow,
   NhlApiWebStandingsSeasonRow,
+  NhlApiWebTeamProspectsRow,
+  NhlApiWebTvScheduleRow,
 } from "./nhl_api_web.js";
 
 export type {

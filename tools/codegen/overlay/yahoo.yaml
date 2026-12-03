@@ -240,6 +240,7 @@ endpoints:
     type: str
   returns_schema: native/yahoo_scores/boxscore
   short: editorial_boxscore
+  deprecated: Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
   summary: Full game box score + play-by-play (normalized stat dictionaries)
 - docstring:
     parsed_doc: A dict of polars/pandas DataFrames keyed by the feed's id-keyed collections
@@ -267,4 +268,5 @@ endpoints:
   path: /scoreboard
   returns_schema: native/yahoo_scores/scoreboard
   short: editorial_scoreboard
+  deprecated: Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
   summary: 'Scoreboard: games + teams + leagues + odds (fat payload)'

@@ -25,12 +25,15 @@ function lookup(params: Record<string, any>, name: string): any {
 /** Drop undefined/null query values so we don't send `?dates=undefined`. */
 function cleanQuery(
   def: WrapperDef,
+  cfg: LeagueConfig,
   params: Record<string, any>
 ): Record<string, any> | undefined {
   const out: Record<string, any> = {};
   // Constant params first (sdv-py renders them before the caller's), so a caller
   // param of the same name still overrides one.
   for (const [k, v] of Object.entries(def.fixedParams ?? {})) out[k] = lookup(params, k) ?? v;
+  // sdv-py league_query: the league slug as a query param (a leagueParam league honours a `league` override).
+  if (def.leagueQuery) out[def.leagueQuery] = (cfg.leagueParam ? lookup(params, "league") : undefined) ?? cfg.league;
   for (const qp of def.queryParams) {
     const v = applyTransform(qp.transform, lookup(params, qp.name) ?? qp.default);
     if (v !== undefined && v !== null) out[qp.queryKey] = v;
@@ -112,7 +115,7 @@ export function resolveRequest(
   return {
     // ESPN defs always carry their family (codegen); only flat defs omit it.
     url: `${HOSTS[def.family!]}${buildPath(def, cfg, params)}`,
-    query: cleanQuery(def, params),
+    query: cleanQuery(def, cfg, params),
   };
 }
 
@@ -138,7 +141,7 @@ export async function callWrapper(
   const { url, query } = resolveRequest(def, cfg, params);
   const raw = await get(url, { params: query, family: def.family! });
   if (!params.parsed) return raw;
-  const parser = parserForEndpoint(def.short);
+  const parser = parserForEndpoint(def.short, cfg.sport);
   if (!parser) return raw;
   if (SECTIONED_ENDPOINTS.has(def.short)) {
     return (parser as (p: any, section?: string) => any)(raw, params.section);

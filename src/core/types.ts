@@ -101,6 +101,11 @@ export interface WrapperDef {
    * in-scope league.
    */
   includePrefixes?: string[];
+  /**
+   * sdv-py `league_query`: the query param that carries the league slug when the
+   * path has no `{league}` token (golf `leaderboard` sends `?league=pga`).
+   */
+  leagueQuery?: string;
   path: string;
   /** Flat only (sdv-py `now_variant`): path used when the `nowToggle` param is absent. */
   nowVariant?: string;

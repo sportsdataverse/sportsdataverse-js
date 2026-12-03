@@ -1683,11 +1683,22 @@ export const SECTIONED_ENDPOINTS: ReadonlySet<string> = new Set(
 );
 
 /**
- * Return the registered parser for an endpoint short name, or `undefined`.
- * Mirrors the Python `parser_for`.
+ * Per-sport parser overrides, applied before `ESPN_ENDPOINT_PARSERS` (sdv-py
+ * `generate._SPORT_PARSER_OVERRIDES`). A golf event is a field of players, so golf's
+ * `scoreboard` and `leaderboard` both parse with `parse_leaderboard`. sdv-py's
+ * soccer and cricket overrides are not ported yet: those sports use the generic parsers.
+ */
+export const ESPN_SPORT_PARSER_OVERRIDES: Readonly<Record<string, Readonly<Record<string, ParserFn>>>> = {
+  golf: { scoreboard: parse_leaderboard, leaderboard: parse_leaderboard },
+};
+
+/**
+ * Return the registered parser for an endpoint short name (on `sport`, when given:
+ * its `ESPN_SPORT_PARSER_OVERRIDES` entry wins), or `undefined`. Mirrors the Python `parser_for`.
  */
 export function parserForEndpoint(
-  short: string
+  short: string,
+  sport?: string
 ): ParserFn | typeof parse_summary | undefined {
-  return ESPN_ENDPOINT_PARSERS[short];
+  return (sport ? ESPN_SPORT_PARSER_OVERRIDES[sport]?.[short] : undefined) ?? ESPN_ENDPOINT_PARSERS[short];
 }

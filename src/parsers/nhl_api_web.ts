@@ -336,14 +336,19 @@ export function parse_nhl_web_playoff_series(raw: any): ParserRow[] {
 export function parse_nhl_web_partner_game_odds(raw: any): ParserRow[] {
   if (!isPlainObject(raw)) return [];
   const base = {
-    currentOddsDate: raw.currentOddsDate,
-    lastUpdatedUTC: raw.lastUpdatedUTC,
+    currentOddsDate: raw.currentOddsDate ?? null,
+    lastUpdatedUTC: raw.lastUpdatedUTC ?? null,
     bettingPartner: raw.bettingPartner || {},
   };
   const rows: Record<string, any>[] = [];
   for (const game of Array.isArray(raw.games) ? raw.games : []) {
     if (!isPlainObject(game)) continue;
-    const gameCtx = { ...base, gameId: game.gameId, gameType: game.gameType, startTimeUTC: game.startTimeUTC };
+    const gameCtx = {
+      ...base,
+      gameId: game.gameId ?? null,
+      gameType: game.gameType ?? null,
+      startTimeUTC: game.startTimeUTC ?? null,
+    };
     for (const [side, homeAway] of [["homeTeam", "home"], ["awayTeam", "away"]] as const) {
       const team = game[side];
       if (!isPlainObject(team)) continue;
@@ -354,9 +359,9 @@ export function parse_nhl_web_partner_game_odds(raw: any): ParserRow[] {
           ...gameCtx,
           home_away: homeAway,
           team: teamInfo,
-          odds_description: line.description,
-          odds_value: line.value,
-          odds_qualifier: line.qualifier,
+          odds_description: line.description ?? null,
+          odds_value: line.value ?? null,
+          odds_qualifier: line.qualifier ?? null,
         });
       }
     }
@@ -370,9 +375,21 @@ export function parse_nhl_web_partner_game_odds(raw: any): ParserRow[] {
  * gives one row (nested objects flatten to `parent_child` columns); a top-level
  * array gives one row per element; anything else gives `[]`.
  */
+/**
+ * sdv-py `_error_envelope_code`: a body of exactly `{code, message}` with an HTTP
+ * 4xx/5xx `code` is an error, not data.
+ */
+function isErrorEnvelope(raw: Record<string, any>): boolean {
+  const keys = Object.keys(raw);
+  return (
+    keys.length === 2 && "code" in raw && "message" in raw &&
+    Number.isInteger(raw.code) && raw.code >= 400 && raw.code <= 599
+  );
+}
+
 export function parse_nhl_web_flat(raw: any): ParserRow[] {
-  if (Array.isArray(raw)) return normalize(raw.filter(isPlainObject));
-  if (!isPlainObject(raw) || !Object.keys(raw).length) return [];
+  if (Array.isArray(raw)) return normalize(raw.filter((r) => isPlainObject(r) && Object.keys(r).length > 0));
+  if (!isPlainObject(raw) || !Object.keys(raw).length || isErrorEnvelope(raw)) return [];
   return normalize([raw]);
 }
 
@@ -382,8 +399,8 @@ export function parse_nhl_web_flat(raw: any): ParserRow[] {
  * `bottomSeedTeam` objects flatten to `top_seed_team_*` / `bottom_seed_team_*`.
  */
 export function parse_nhl_web_playoff_bracket(raw: any): ParserRow[] {
-  if (!isPlainObject(raw) || !Array.isArray(raw.series)) return [];
-  return normalize(raw.series.filter(isPlainObject));
+  if (!isPlainObject(raw) || isErrorEnvelope(raw) || !Array.isArray(raw.series)) return [];
+  return normalize(raw.series.filter((s: any) => isPlainObject(s) && Object.keys(s).length > 0));
 }
 
 /**
@@ -411,7 +428,7 @@ export function parse_nhl_web_playoff_carousel(raw: any): ParserRow[] {
  * `away_team_*` / `home_team_*` / `goal_*`. A non-goal event carries the header only.
  */
 export function parse_nhl_web_ppt_replay(raw: any): ParserRow[] {
-  if (!isPlainObject(raw) || !Object.keys(raw).length) return [];
+  if (!isPlainObject(raw) || !Object.keys(raw).length || isErrorEnvelope(raw)) return [];
   const { id, ...rest } = raw;
   return normalize([{ gameId: id, ...rest }]);
 }

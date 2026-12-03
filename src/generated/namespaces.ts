@@ -521,11 +521,18 @@ import type {
   NhlApiWebDraftTrackerPicksNowRow,
   NhlApiWebGoalieLeadersRow,
   NhlApiWebLandingRow,
+  NhlApiWebLocationRow,
+  NhlApiWebPartnerGameOddsRow,
   NhlApiWebPbpRow,
   NhlApiWebPlayerGameLogRow,
   NhlApiWebPlayerLandingRow,
   NhlApiWebPlayerSpotlightRow,
+  NhlApiWebPlayoffBracketRow,
+  NhlApiWebPlayoffCarouselRow,
   NhlApiWebPlayoffSeriesRow,
+  NhlApiWebPostalLookupRow,
+  NhlApiWebPptReplayGoalRow,
+  NhlApiWebPptReplayRow,
   NhlApiWebRightRailGameInfoRow,
   NhlApiWebRightRailLinescoreByPeriodRow,
   NhlApiWebRightRailSeasonSeriesRow,
@@ -539,6 +546,8 @@ import type {
   NhlApiWebSkaterLeadersRow,
   NhlApiWebStandingsRow,
   NhlApiWebStandingsSeasonRow,
+  NhlApiWebTeamProspectsRow,
+  NhlApiWebTvScheduleRow,
   NhlEdgeCatGoalieDetailRow,
   NhlEdgeCatSkaterDetailRow,
   NhlEdgeGoalie5v5DetailRow,
@@ -21197,9 +21206,9 @@ export interface NhlWrappers {
   /** NHL api-web (game feed) — landing. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/landing` */
   nhl_landing: Wrapper<NhlApiWebLandingRow[], NhlLandingParams>;
   /** NHL api-web (game feed) — location. `GET https://api-web.nhle.com/v1/location` */
-  nhl_location: Wrapper<Row[], NhlLocationParams>;
+  nhl_location: Wrapper<NhlApiWebLocationRow[], NhlLocationParams>;
   /** NHL api-web (game feed) — partner game odds. `GET https://api-web.nhle.com/v1/partner-game/{country_code}/now` */
-  nhl_partner_game_odds: Wrapper<Row[], NhlPartnerGameOddsParams>;
+  nhl_partner_game_odds: Wrapper<NhlApiWebPartnerGameOddsRow[], NhlPartnerGameOddsParams>;
   /** NHL api-web (game feed) — player game log. `GET https://api-web.nhle.com/v1/player/{player_id}/game-log/{season}/{game_type}` */
   nhl_player_game_log: Wrapper<NhlApiWebPlayerGameLogRow[], NhlPlayerGameLogParams>;
   /** NHL api-web (game feed) — player landing. `GET https://api-web.nhle.com/v1/player/{player_id}/landing` */
@@ -21207,17 +21216,17 @@ export interface NhlWrappers {
   /** NHL api-web (game feed) — player spotlight. `GET https://api-web.nhle.com/v1/player-spotlight` */
   nhl_player_spotlight: Wrapper<NhlApiWebPlayerSpotlightRow[], NhlPlayerSpotlightParams>;
   /** NHL api-web (game feed) — playoff bracket. `GET https://api-web.nhle.com/v1/playoff-bracket/{year}` */
-  nhl_playoff_bracket: Wrapper<Row[], NhlPlayoffBracketParams>;
+  nhl_playoff_bracket: Wrapper<NhlApiWebPlayoffBracketRow[], NhlPlayoffBracketParams>;
   /** NHL api-web (game feed) — playoff carousel. `GET https://api-web.nhle.com/v1/playoff-series/carousel/{season}` */
-  nhl_playoff_carousel: Wrapper<Row[], NhlPlayoffCarouselParams>;
+  nhl_playoff_carousel: Wrapper<NhlApiWebPlayoffCarouselRow[], NhlPlayoffCarouselParams>;
   /** NHL api-web (game feed) — playoff series. `GET https://api-web.nhle.com/v1/schedule/playoff-series/{season}/{series_letter}` */
   nhl_playoff_series: Wrapper<NhlApiWebPlayoffSeriesRow[], NhlPlayoffSeriesParams>;
   /** NHL api-web (game feed) — postal lookup. `GET https://api-web.nhle.com/v1/postal-lookup/{postal_code}` */
-  nhl_postal_lookup: Wrapper<Row[], NhlPostalLookupParams>;
+  nhl_postal_lookup: Wrapper<NhlApiWebPostalLookupRow[], NhlPostalLookupParams>;
   /** NHL api-web (game feed) — ppt replay. `GET https://api-web.nhle.com/v1/ppt-replay/{game_id}/{event_number}` */
-  nhl_ppt_replay: Wrapper<Row[], NhlPptReplayParams>;
+  nhl_ppt_replay: Wrapper<NhlApiWebPptReplayRow[], NhlPptReplayParams>;
   /** NHL api-web (game feed) — ppt replay goal. `GET https://api-web.nhle.com/v1/ppt-replay/goal/{game_id}/{event_number}` */
-  nhl_ppt_replay_goal: Wrapper<Row[], NhlPptReplayGoalParams>;
+  nhl_ppt_replay_goal: Wrapper<NhlApiWebPptReplayGoalRow[], NhlPptReplayGoalParams>;
   /** NHL Records — all time record vs franchise. `GET https://records.nhl.com/site/api/all-time-record-vs-franchise` */
   nhl_records_all_time_record_vs_franchise: Wrapper<NhlRecordsAllTimeRecordVsFranchiseRow[], NhlRecordsAllTimeRecordVsFranchiseParams>;
   /** NHL Records — allstar coach career. `GET https://records.nhl.com/site/api/all-star-coach-career-stats` */
@@ -21367,9 +21376,9 @@ export interface NhlWrappers {
   /** NHL Stats REST — team report. `GET https://api.nhle.com/stats/rest/{lang}/team/{report}` */
   nhl_stats_rest_team_report: Wrapper<NhlStatsRestTeamReportRow[], NhlStatsRestTeamReportParams>;
   /** NHL api-web (game feed) — team prospects. `GET https://api-web.nhle.com/v1/prospects/{team}` */
-  nhl_team_prospects: Wrapper<Row[], NhlTeamProspectsParams>;
+  nhl_team_prospects: Wrapper<NhlApiWebTeamProspectsRow[], NhlTeamProspectsParams>;
   /** NHL api-web (game feed) — tv schedule. `GET https://api-web.nhle.com/v1/network/tv-schedule/{date}` */
-  nhl_tv_schedule: Wrapper<Row[], NhlTvScheduleParams>;
+  nhl_tv_schedule: Wrapper<NhlApiWebTvScheduleRow[], NhlTvScheduleParams>;
   /** NHL api-web (game feed) — pbp. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/play-by-play` */
   nhl_web_pbp: Wrapper<NhlApiWebPbpRow[], NhlWebPbpParams>;
   /** NHL api-web (game feed) — schedule. `GET https://api-web.nhle.com/v1/schedule/{date}` */
@@ -21527,9 +21536,9 @@ export interface NhlWrappers {
   /** NHL api-web (game feed) — landing. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/landing` */
   nhlLanding: Wrapper<NhlApiWebLandingRow[], NhlLandingParams>;
   /** NHL api-web (game feed) — location. `GET https://api-web.nhle.com/v1/location` */
-  nhlLocation: Wrapper<Row[], NhlLocationParams>;
+  nhlLocation: Wrapper<NhlApiWebLocationRow[], NhlLocationParams>;
   /** NHL api-web (game feed) — partner game odds. `GET https://api-web.nhle.com/v1/partner-game/{country_code}/now` */
-  nhlPartnerGameOdds: Wrapper<Row[], NhlPartnerGameOddsParams>;
+  nhlPartnerGameOdds: Wrapper<NhlApiWebPartnerGameOddsRow[], NhlPartnerGameOddsParams>;
   /** NHL api-web (game feed) — player game log. `GET https://api-web.nhle.com/v1/player/{player_id}/game-log/{season}/{game_type}` */
   nhlPlayerGameLog: Wrapper<NhlApiWebPlayerGameLogRow[], NhlPlayerGameLogParams>;
   /** NHL api-web (game feed) — player landing. `GET https://api-web.nhle.com/v1/player/{player_id}/landing` */
@@ -21537,17 +21546,17 @@ export interface NhlWrappers {
   /** NHL api-web (game feed) — player spotlight. `GET https://api-web.nhle.com/v1/player-spotlight` */
   nhlPlayerSpotlight: Wrapper<NhlApiWebPlayerSpotlightRow[], NhlPlayerSpotlightParams>;
   /** NHL api-web (game feed) — playoff bracket. `GET https://api-web.nhle.com/v1/playoff-bracket/{year}` */
-  nhlPlayoffBracket: Wrapper<Row[], NhlPlayoffBracketParams>;
+  nhlPlayoffBracket: Wrapper<NhlApiWebPlayoffBracketRow[], NhlPlayoffBracketParams>;
   /** NHL api-web (game feed) — playoff carousel. `GET https://api-web.nhle.com/v1/playoff-series/carousel/{season}` */
-  nhlPlayoffCarousel: Wrapper<Row[], NhlPlayoffCarouselParams>;
+  nhlPlayoffCarousel: Wrapper<NhlApiWebPlayoffCarouselRow[], NhlPlayoffCarouselParams>;
   /** NHL api-web (game feed) — playoff series. `GET https://api-web.nhle.com/v1/schedule/playoff-series/{season}/{series_letter}` */
   nhlPlayoffSeries: Wrapper<NhlApiWebPlayoffSeriesRow[], NhlPlayoffSeriesParams>;
   /** NHL api-web (game feed) — postal lookup. `GET https://api-web.nhle.com/v1/postal-lookup/{postal_code}` */
-  nhlPostalLookup: Wrapper<Row[], NhlPostalLookupParams>;
+  nhlPostalLookup: Wrapper<NhlApiWebPostalLookupRow[], NhlPostalLookupParams>;
   /** NHL api-web (game feed) — ppt replay. `GET https://api-web.nhle.com/v1/ppt-replay/{game_id}/{event_number}` */
-  nhlPptReplay: Wrapper<Row[], NhlPptReplayParams>;
+  nhlPptReplay: Wrapper<NhlApiWebPptReplayRow[], NhlPptReplayParams>;
   /** NHL api-web (game feed) — ppt replay goal. `GET https://api-web.nhle.com/v1/ppt-replay/goal/{game_id}/{event_number}` */
-  nhlPptReplayGoal: Wrapper<Row[], NhlPptReplayGoalParams>;
+  nhlPptReplayGoal: Wrapper<NhlApiWebPptReplayGoalRow[], NhlPptReplayGoalParams>;
   /** NHL Records — allstar coach career. `GET https://records.nhl.com/site/api/all-star-coach-career-stats` */
   nhlRecordsAllstarCoachCareer: Wrapper<NhlRecordsAllstarCoachCareerRow[], NhlRecordsAllstarCoachCareerParams>;
   /** NHL Records — allstar goalie career. `GET https://records.nhl.com/site/api/all-star-goaltender-career-stats` */
@@ -21697,9 +21706,9 @@ export interface NhlWrappers {
   /** NHL Stats REST — team report. `GET https://api.nhle.com/stats/rest/{lang}/team/{report}` */
   nhlStatsRestTeamReport: Wrapper<NhlStatsRestTeamReportRow[], NhlStatsRestTeamReportParams>;
   /** NHL api-web (game feed) — team prospects. `GET https://api-web.nhle.com/v1/prospects/{team}` */
-  nhlTeamProspects: Wrapper<Row[], NhlTeamProspectsParams>;
+  nhlTeamProspects: Wrapper<NhlApiWebTeamProspectsRow[], NhlTeamProspectsParams>;
   /** NHL api-web (game feed) — tv schedule. `GET https://api-web.nhle.com/v1/network/tv-schedule/{date}` */
-  nhlTvSchedule: Wrapper<Row[], NhlTvScheduleParams>;
+  nhlTvSchedule: Wrapper<NhlApiWebTvScheduleRow[], NhlTvScheduleParams>;
   /** NHL api-web (game feed) — pbp. `GET https://api-web.nhle.com/v1/gamecenter/{game_id}/play-by-play` */
   nhlWebPbp: Wrapper<NhlApiWebPbpRow[], NhlWebPbpParams>;
   /** NHL api-web (game feed) — schedule. `GET https://api-web.nhle.com/v1/schedule/{date}` */

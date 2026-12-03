@@ -75,7 +75,7 @@ export type ParserFn = (raw: unknown, section?: string) => ParserRow[];
 export function parserFor(name?: string): FlatParserFn | undefined;
 
 // @public
-export function parserForEndpoint(short: string): ParserFn | typeof parse_summary | undefined;
+export function parserForEndpoint(short: string, sport?: string): ParserFn | typeof parse_summary | undefined;
 
 // @public
 export const PARSERS: Record<string, FlatParserFn>;

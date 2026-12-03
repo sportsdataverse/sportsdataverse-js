@@ -466,7 +466,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 |---|---|---|
 | `country` | character | Country the requesting IP address resolves to, ISO alpha-2 (e.g. "US"). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlApiWebLocationRow` (exported from the package root).
 
 ### Returns — `nhl_partner_game_odds` / `nhlPartnerGameOdds`
 
@@ -495,7 +495,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_name_default` | character | Team name (default locale). |
 | `team_name_fr` | character | Team name (French locale). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlApiWebPartnerGameOddsRow` (exported from the package root).
 
 ### Returns — `nhl_web_pbp` / `nhlWebPbp`
 
@@ -779,7 +779,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `series_logo` | character | URL of the series logo; set on the conference final and Stanley Cup Final rows only. |
 | `series_logo_fr` | character | URL of the French series logo; set on the conference final and Stanley Cup Final rows only. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlApiWebPlayoffBracketRow` (exported from the package root).
 
 ### Returns — `nhl_playoff_carousel` / `nhlPlayoffCarousel`
 
@@ -807,7 +807,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `top_seed_logo` | character | URL of the higher-seeded team's logo. |
 | `top_seed_wins` | integer | Series wins by the higher-seeded team. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlApiWebPlayoffCarouselRow` (exported from the package root).
 
 ### Returns — `nhl_playoff_series` / `nhlPlayoffSeries`
 
@@ -873,7 +873,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_name_default` | character | Club whose regional broadcasts reach this postal code (English name); one row per club. |
 | `team_name_fr` | character | Same club name in French. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlApiWebPostalLookupRow` (exported from the package root).
 
 ### Returns — `nhl_ppt_replay` / `nhlPptReplay`
 
@@ -929,7 +929,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_team_place_name_with_preposition_default` | character | Home team place name with preposition (default). |
 | `home_team_place_name_with_preposition_fr` | character | Home team place name with preposition (French). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlApiWebPptReplayRow` (exported from the package root).
 
 ### Returns — `nhl_ppt_replay_goal` / `nhlPptReplayGoal`
 
@@ -985,7 +985,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_team_place_name_with_preposition_default` | character | Home team place name with preposition (default). |
 | `home_team_place_name_with_preposition_fr` | character | Home team place name with preposition (French). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlApiWebPptReplayGoalRow` (exported from the package root).
 
 ### Returns — `nhl_right_rail` / `nhlRightRail`
 
@@ -1383,7 +1383,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `birth_city_sk` | character | Birth city (Slovak localization). |
 | `birth_city_sv` | character | Birth city (Swedish localization). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlApiWebTeamProspectsRow` (exported from the package root).
 
 ### Returns — `nhl_tv_schedule` / `nhlTvSchedule`
 
@@ -1400,7 +1400,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `start_time` | character | Airing start, ISO 8601 local time without offset (e.g. "2025-04-01T00:00:00"). |
 | `title` | character | Title of the program airing in this slot (e.g. "On The Fly"). |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NhlApiWebTvScheduleRow` (exported from the package root).
 
 ### Returns — `nhl_where_to_watch` / `nhlWhereToWatch`
 

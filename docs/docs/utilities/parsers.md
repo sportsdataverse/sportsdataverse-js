@@ -132,7 +132,7 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
 The parser registered for an ESPN endpoint short.
 
 ```ts
-export function parserForEndpoint( short: string ): ParserFn | typeof parse_summary | undefined
+export function parserForEndpoint( short: string, sport?: string ): ParserFn | typeof parse_summary | undefined
 ```
 
 ### `parse_summary`

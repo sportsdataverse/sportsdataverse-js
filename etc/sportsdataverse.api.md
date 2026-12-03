@@ -50838,6 +50838,37 @@ export interface NhlApiWebLandingRow {
 }
 
 // @public
+export interface NhlApiWebLocationRow {
+    country?: string | null;
+}
+
+// @public
+export interface NhlApiWebPartnerGameOddsRow {
+    betting_partner_accent_color?: string | null;
+    betting_partner_bg_color?: string | null;
+    betting_partner_country?: string | null;
+    betting_partner_image_url?: string | null;
+    betting_partner_name?: string | null;
+    betting_partner_partner_id?: string | null;
+    betting_partner_site_url?: string | null;
+    betting_partner_text_color?: string | null;
+    current_odds_date?: string | null;
+    game_id?: string | null;
+    game_type?: number | null;
+    home_away?: string | null;
+    last_updated_utc?: string | null;
+    odds_description?: string | null;
+    odds_qualifier?: string | null;
+    odds_value?: number | null;
+    start_time_utc?: string | null;
+    team_abbrev?: string | null;
+    team_id?: string | null;
+    team_logo?: string | null;
+    team_name_default?: string | null;
+    team_name_fr?: string | null;
+}
+
+// @public
 export interface NhlApiWebPbpRow {
     details_assist1_player_id?: string | null;
     details_assist1_player_total?: number | null;
@@ -51067,6 +51098,71 @@ export interface NhlApiWebPlayerSpotlightRow {
 }
 
 // @public
+export interface NhlApiWebPlayoffBracketRow {
+    bottom_seed_rank?: number | null;
+    bottom_seed_rank_abbrev?: string | null;
+    bottom_seed_team_abbrev?: string | null;
+    bottom_seed_team_common_name_default?: string | null;
+    bottom_seed_team_common_name_fr?: string | null;
+    bottom_seed_team_dark_logo?: string | null;
+    bottom_seed_team_id?: string | null;
+    bottom_seed_team_logo?: string | null;
+    bottom_seed_team_name_default?: string | null;
+    bottom_seed_team_name_fr?: string | null;
+    bottom_seed_team_place_name_with_preposition_default?: string | null;
+    bottom_seed_team_place_name_with_preposition_fr?: string | null;
+    bottom_seed_wins?: number | null;
+    conference_abbrev?: string | null;
+    conference_name?: string | null;
+    losing_team_id?: string | null;
+    playoff_round?: number | null;
+    series_abbrev?: string | null;
+    series_letter?: string | null;
+    series_logo?: string | null;
+    series_logo_fr?: string | null;
+    series_title?: string | null;
+    series_url?: string | null;
+    top_seed_rank?: number | null;
+    top_seed_rank_abbrev?: string | null;
+    top_seed_team_abbrev?: string | null;
+    top_seed_team_common_name_default?: string | null;
+    top_seed_team_dark_logo?: string | null;
+    top_seed_team_id?: string | null;
+    top_seed_team_logo?: string | null;
+    top_seed_team_name_default?: string | null;
+    top_seed_team_name_fr?: string | null;
+    top_seed_team_place_name_with_preposition_default?: string | null;
+    top_seed_team_place_name_with_preposition_fr?: string | null;
+    top_seed_wins?: number | null;
+    winning_team_id?: string | null;
+}
+
+// @public
+export interface NhlApiWebPlayoffCarouselRow {
+    bottom_seed_abbrev?: string | null;
+    bottom_seed_dark_logo?: string | null;
+    bottom_seed_id?: string | null;
+    bottom_seed_logo?: string | null;
+    bottom_seed_wins?: number | null;
+    current_round?: number | null;
+    losing_team_id?: string | null;
+    needed_to_win?: number | null;
+    round_abbrev?: string | null;
+    round_label?: string | null;
+    round_number?: number | null;
+    season_id?: string | null;
+    series_label?: string | null;
+    series_letter?: string | null;
+    series_link?: string | null;
+    top_seed_abbrev?: string | null;
+    top_seed_dark_logo?: string | null;
+    top_seed_id?: string | null;
+    top_seed_logo?: string | null;
+    top_seed_wins?: number | null;
+    winning_team_id?: string | null;
+}
+
+// @public
 export interface NhlApiWebPlayoffSeriesRow {
     away_team_abbrev?: string | null;
     away_team_common_name_default?: string | null;
@@ -51112,6 +51208,124 @@ export interface NhlApiWebPlayoffSeriesRow {
     venue_default?: string | null;
     venue_timezone?: string | null;
     venue_utc_offset?: string | null;
+}
+
+// @public
+export interface NhlApiWebPostalLookupRow {
+    city?: string | null;
+    country?: string | null;
+    county?: string | null;
+    network_type?: string | null;
+    postal_code?: string | null;
+    state_province?: string | null;
+    team_name_default?: string | null;
+    team_name_fr?: string | null;
+}
+
+// @public
+export interface NhlApiWebPptReplayGoalRow {
+    away_team_abbrev?: string | null;
+    away_team_dark_logo?: string | null;
+    away_team_id?: string | null;
+    away_team_logo?: string | null;
+    away_team_name_default?: string | null;
+    away_team_place_name_default?: string | null;
+    away_team_place_name_with_preposition_default?: string | null;
+    away_team_place_name_with_preposition_fr?: string | null;
+    game_date?: string | null;
+    game_id?: string | null;
+    game_state?: string | null;
+    game_type?: number | null;
+    goal_assists?: string | null;
+    goal_away_score?: number | null;
+    goal_event_id?: string | null;
+    goal_first_name_default?: string | null;
+    goal_goal_modifier?: string | null;
+    goal_goals_to_date?: number | null;
+    goal_headshot?: string | null;
+    goal_highlight_clip?: number | null;
+    goal_highlight_clip_fr?: number | null;
+    goal_highlight_clip_sharing_url?: string | null;
+    goal_highlight_clip_sharing_url_fr?: string | null;
+    goal_home_score?: number | null;
+    goal_home_team_defending_side?: string | null;
+    goal_is_home?: boolean | null;
+    goal_last_name_default?: string | null;
+    goal_leading_team_abbrev_default?: string | null;
+    goal_logo_url?: string | null;
+    goal_name_default?: string | null;
+    goal_period_descriptor_max_regulation_periods?: number | null;
+    goal_period_descriptor_number?: number | null;
+    goal_period_descriptor_period_type?: string | null;
+    goal_player_id?: string | null;
+    goal_ppt_replay_url?: string | null;
+    goal_shot_type?: string | null;
+    goal_situation_code?: string | null;
+    goal_strength?: string | null;
+    goal_sweater_number?: number | null;
+    goal_team_abbrev_default?: string | null;
+    goal_time_in_period?: string | null;
+    home_team_abbrev?: string | null;
+    home_team_dark_logo?: string | null;
+    home_team_id?: string | null;
+    home_team_logo?: string | null;
+    home_team_name_default?: string | null;
+    home_team_place_name_default?: string | null;
+    home_team_place_name_with_preposition_default?: string | null;
+    home_team_place_name_with_preposition_fr?: string | null;
+}
+
+// @public
+export interface NhlApiWebPptReplayRow {
+    away_team_abbrev?: string | null;
+    away_team_dark_logo?: string | null;
+    away_team_id?: string | null;
+    away_team_logo?: string | null;
+    away_team_name_default?: string | null;
+    away_team_place_name_default?: string | null;
+    away_team_place_name_with_preposition_default?: string | null;
+    away_team_place_name_with_preposition_fr?: string | null;
+    game_date?: string | null;
+    game_id?: string | null;
+    game_state?: string | null;
+    game_type?: number | null;
+    goal_assists?: string | null;
+    goal_away_score?: number | null;
+    goal_event_id?: string | null;
+    goal_first_name_default?: string | null;
+    goal_goal_modifier?: string | null;
+    goal_goals_to_date?: number | null;
+    goal_headshot?: string | null;
+    goal_highlight_clip?: number | null;
+    goal_highlight_clip_fr?: number | null;
+    goal_highlight_clip_sharing_url?: string | null;
+    goal_highlight_clip_sharing_url_fr?: string | null;
+    goal_home_score?: number | null;
+    goal_home_team_defending_side?: string | null;
+    goal_is_home?: boolean | null;
+    goal_last_name_default?: string | null;
+    goal_leading_team_abbrev_default?: string | null;
+    goal_logo_url?: string | null;
+    goal_name_default?: string | null;
+    goal_period_descriptor_max_regulation_periods?: number | null;
+    goal_period_descriptor_number?: number | null;
+    goal_period_descriptor_period_type?: string | null;
+    goal_player_id?: string | null;
+    goal_ppt_replay_url?: string | null;
+    goal_shot_type?: string | null;
+    goal_situation_code?: string | null;
+    goal_strength?: string | null;
+    goal_sweater_number?: number | null;
+    goal_team_abbrev_default?: string | null;
+    goal_time_in_period?: string | null;
+    home_team_abbrev?: string | null;
+    home_team_dark_logo?: string | null;
+    home_team_id?: string | null;
+    home_team_logo?: string | null;
+    home_team_name_default?: string | null;
+    home_team_place_name_default?: string | null;
+    home_team_place_name_with_preposition_default?: string | null;
+    home_team_place_name_with_preposition_fr?: string | null;
 }
 
 // @public
@@ -51457,6 +51671,44 @@ export interface NhlApiWebStandingsSeasonRow {
     standings_start?: string | null;
     ties_in_use?: boolean | null;
     wildcard_in_use?: boolean | null;
+}
+
+// @public
+export interface NhlApiWebTeamProspectsRow {
+    birth_city_cs?: string | null;
+    birth_city_default?: string | null;
+    birth_city_fi?: string | null;
+    birth_city_sk?: string | null;
+    birth_city_sv?: string | null;
+    birth_country?: string | null;
+    birth_date?: string | null;
+    birth_state_province_default?: string | null;
+    first_name_default?: string | null;
+    headshot?: string | null;
+    height_in_centimeters?: number | null;
+    height_in_inches?: number | null;
+    id?: string | null;
+    last_name_default?: string | null;
+    position_code?: string | null;
+    prospect_group?: string | null;
+    shoots_catches?: string | null;
+    sweater_number?: number | null;
+    weight_in_kilograms?: number | null;
+    weight_in_pounds?: number | null;
+}
+
+// @public
+export interface NhlApiWebTvScheduleRow {
+    broadcast_image_url?: string | null;
+    broadcast_status?: string | null;
+    broadcast_type?: string | null;
+    description?: string | null;
+    duration_seconds?: number | null;
+    end_time?: string | null;
+    house_number?: string | null;
+    schedule_date?: string | null;
+    start_time?: string | null;
+    title?: string | null;
 }
 
 // @public
@@ -54928,17 +55180,17 @@ export interface NhlWrappers {
     nhl_edge_team_zone_time_top_10: Wrapper<Row[], NhlEdgeTeamZoneTimeTop10Params>;
     nhl_goalie_leaders: Wrapper<NhlApiWebGoalieLeadersRow[], NhlGoalieLeadersParams>;
     nhl_landing: Wrapper<NhlApiWebLandingRow[], NhlLandingParams>;
-    nhl_location: Wrapper<Row[], NhlLocationParams>;
-    nhl_partner_game_odds: Wrapper<Row[], NhlPartnerGameOddsParams>;
+    nhl_location: Wrapper<NhlApiWebLocationRow[], NhlLocationParams>;
+    nhl_partner_game_odds: Wrapper<NhlApiWebPartnerGameOddsRow[], NhlPartnerGameOddsParams>;
     nhl_player_game_log: Wrapper<NhlApiWebPlayerGameLogRow[], NhlPlayerGameLogParams>;
     nhl_player_landing: Wrapper<NhlApiWebPlayerLandingRow[], NhlPlayerLandingParams>;
     nhl_player_spotlight: Wrapper<NhlApiWebPlayerSpotlightRow[], NhlPlayerSpotlightParams>;
-    nhl_playoff_bracket: Wrapper<Row[], NhlPlayoffBracketParams>;
-    nhl_playoff_carousel: Wrapper<Row[], NhlPlayoffCarouselParams>;
+    nhl_playoff_bracket: Wrapper<NhlApiWebPlayoffBracketRow[], NhlPlayoffBracketParams>;
+    nhl_playoff_carousel: Wrapper<NhlApiWebPlayoffCarouselRow[], NhlPlayoffCarouselParams>;
     nhl_playoff_series: Wrapper<NhlApiWebPlayoffSeriesRow[], NhlPlayoffSeriesParams>;
-    nhl_postal_lookup: Wrapper<Row[], NhlPostalLookupParams>;
-    nhl_ppt_replay: Wrapper<Row[], NhlPptReplayParams>;
-    nhl_ppt_replay_goal: Wrapper<Row[], NhlPptReplayGoalParams>;
+    nhl_postal_lookup: Wrapper<NhlApiWebPostalLookupRow[], NhlPostalLookupParams>;
+    nhl_ppt_replay: Wrapper<NhlApiWebPptReplayRow[], NhlPptReplayParams>;
+    nhl_ppt_replay_goal: Wrapper<NhlApiWebPptReplayGoalRow[], NhlPptReplayGoalParams>;
     nhl_records_all_time_record_vs_franchise: Wrapper<NhlRecordsAllTimeRecordVsFranchiseRow[], NhlRecordsAllTimeRecordVsFranchiseParams>;
     nhl_records_allstar_coach_career: Wrapper<NhlRecordsAllstarCoachCareerRow[], NhlRecordsAllstarCoachCareerParams>;
     nhl_records_allstar_goalie_career: Wrapper<NhlRecordsAllstarGoalieCareerRow[], NhlRecordsAllstarGoalieCareerParams>;
@@ -55013,8 +55265,8 @@ export interface NhlWrappers {
     nhl_stats_rest_team: Wrapper<NhlStatsRestTeamRow[], NhlStatsRestTeamParams>;
     nhl_stats_rest_team_by_id: Wrapper<NhlStatsRestTeamByIdRow[], NhlStatsRestTeamByIdParams>;
     nhl_stats_rest_team_report: Wrapper<NhlStatsRestTeamReportRow[], NhlStatsRestTeamReportParams>;
-    nhl_team_prospects: Wrapper<Row[], NhlTeamProspectsParams>;
-    nhl_tv_schedule: Wrapper<Row[], NhlTvScheduleParams>;
+    nhl_team_prospects: Wrapper<NhlApiWebTeamProspectsRow[], NhlTeamProspectsParams>;
+    nhl_tv_schedule: Wrapper<NhlApiWebTvScheduleRow[], NhlTvScheduleParams>;
     nhl_web_pbp: Wrapper<NhlApiWebPbpRow[], NhlWebPbpParams>;
     nhl_web_schedule: Wrapper<NhlApiWebScheduleRow[], NhlWebScheduleParams>;
     nhl_where_to_watch: Wrapper<Row[], NhlWhereToWatchParams>;
@@ -55120,17 +55372,17 @@ export interface NhlWrappers {
     nhlEdgeTeamZoneTimeTop10: Wrapper<Row[], NhlEdgeTeamZoneTimeTop10Params>;
     nhlGoalieLeaders: Wrapper<NhlApiWebGoalieLeadersRow[], NhlGoalieLeadersParams>;
     nhlLanding: Wrapper<NhlApiWebLandingRow[], NhlLandingParams>;
-    nhlLocation: Wrapper<Row[], NhlLocationParams>;
-    nhlPartnerGameOdds: Wrapper<Row[], NhlPartnerGameOddsParams>;
+    nhlLocation: Wrapper<NhlApiWebLocationRow[], NhlLocationParams>;
+    nhlPartnerGameOdds: Wrapper<NhlApiWebPartnerGameOddsRow[], NhlPartnerGameOddsParams>;
     nhlPlayerGameLog: Wrapper<NhlApiWebPlayerGameLogRow[], NhlPlayerGameLogParams>;
     nhlPlayerLanding: Wrapper<NhlApiWebPlayerLandingRow[], NhlPlayerLandingParams>;
     nhlPlayerSpotlight: Wrapper<NhlApiWebPlayerSpotlightRow[], NhlPlayerSpotlightParams>;
-    nhlPlayoffBracket: Wrapper<Row[], NhlPlayoffBracketParams>;
-    nhlPlayoffCarousel: Wrapper<Row[], NhlPlayoffCarouselParams>;
+    nhlPlayoffBracket: Wrapper<NhlApiWebPlayoffBracketRow[], NhlPlayoffBracketParams>;
+    nhlPlayoffCarousel: Wrapper<NhlApiWebPlayoffCarouselRow[], NhlPlayoffCarouselParams>;
     nhlPlayoffSeries: Wrapper<NhlApiWebPlayoffSeriesRow[], NhlPlayoffSeriesParams>;
-    nhlPostalLookup: Wrapper<Row[], NhlPostalLookupParams>;
-    nhlPptReplay: Wrapper<Row[], NhlPptReplayParams>;
-    nhlPptReplayGoal: Wrapper<Row[], NhlPptReplayGoalParams>;
+    nhlPostalLookup: Wrapper<NhlApiWebPostalLookupRow[], NhlPostalLookupParams>;
+    nhlPptReplay: Wrapper<NhlApiWebPptReplayRow[], NhlPptReplayParams>;
+    nhlPptReplayGoal: Wrapper<NhlApiWebPptReplayGoalRow[], NhlPptReplayGoalParams>;
     nhlRecordsAllstarCoachCareer: Wrapper<NhlRecordsAllstarCoachCareerRow[], NhlRecordsAllstarCoachCareerParams>;
     nhlRecordsAllstarGoalieCareer: Wrapper<NhlRecordsAllstarGoalieCareerRow[], NhlRecordsAllstarGoalieCareerParams>;
     nhlRecordsAllstarGoalieGame: Wrapper<NhlRecordsAllstarGoalieGameRow[], NhlRecordsAllstarGoalieGameParams>;
@@ -55205,8 +55457,8 @@ export interface NhlWrappers {
     nhlStatsRestTeam: Wrapper<NhlStatsRestTeamRow[], NhlStatsRestTeamParams>;
     nhlStatsRestTeamById: Wrapper<NhlStatsRestTeamByIdRow[], NhlStatsRestTeamByIdParams>;
     nhlStatsRestTeamReport: Wrapper<NhlStatsRestTeamReportRow[], NhlStatsRestTeamReportParams>;
-    nhlTeamProspects: Wrapper<Row[], NhlTeamProspectsParams>;
-    nhlTvSchedule: Wrapper<Row[], NhlTvScheduleParams>;
+    nhlTeamProspects: Wrapper<NhlApiWebTeamProspectsRow[], NhlTeamProspectsParams>;
+    nhlTvSchedule: Wrapper<NhlApiWebTvScheduleRow[], NhlTvScheduleParams>;
     nhlWebPbp: Wrapper<NhlApiWebPbpRow[], NhlWebPbpParams>;
     nhlWebSchedule: Wrapper<NhlApiWebScheduleRow[], NhlWebScheduleParams>;
     nhlWhereToWatch: Wrapper<Row[], NhlWhereToWatchParams>;
@@ -77992,6 +78244,7 @@ export interface WrapperDef {
     flat?: boolean;
     host?: string;
     includePrefixes?: string[];
+    leagueQuery?: string;
     legacyShort?: string;
     nowToggle?: string;
     nowVariant?: string;

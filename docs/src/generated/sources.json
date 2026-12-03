@@ -102,8 +102,8 @@
       "ownership": "vendored",
       "parity": null,
       "descriptionFill": {
-        "filled": 6444,
-        "total": 9691
+        "filled": 6431,
+        "total": 9641
       },
       "docsPath": "/docs/reference/",
       "note": "Site v2 / Core v2 / Web v3 / FPI / CDN, one wrapper set bound on every league."
@@ -283,7 +283,7 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 100,
+        "verified": 109,
         "total": 117
       },
       "descriptionFill": {

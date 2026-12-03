@@ -622,7 +622,8 @@ const LEADERBOARD_DEF: WrapperDef = {
       "name": "event_id",
       "queryKey": "event"
     }
-  ]
+  ],
+  "leagueQuery": "league"
 };
 /**
  * GOLF — leaderboard (ESPN site.api.espn.com).

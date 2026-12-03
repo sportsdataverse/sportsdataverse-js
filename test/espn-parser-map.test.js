@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parse } from 'yaml';
-import { ESPN_ENDPOINT_PARSERS, SECTIONED_ENDPOINTS } from '../dist/parsers/espn.js';
+import { ESPN_ENDPOINT_PARSERS, ESPN_SPORT_PARSER_OVERRIDES, SECTIONED_ENDPOINTS, parserForEndpoint } from '../dist/parsers/espn.js';
 import { WRAPPERS } from '../dist/generated/wrappers.js';
 
 // Drift guard: tools/codegen/endpoints/espn_parser_map.yaml is committed metadata
@@ -40,6 +40,17 @@ describe('codegen: espn_parser_map.yaml matches the runtime registry', () => {
     codegen.should.eql(['cdn_boxscore', 'cdn_playbyplay', 'summary']);
     // ... and the dispatcher names are exactly the runtime parsers behind them
     [...new Set([...SECTIONED_ENDPOINTS].map((s) => ESPN_ENDPOINT_PARSERS[s].name))].sort().should.eql([...dispatchers].sort());
+  });
+
+  it('sport_overrides (codegen) == the runtime ESPN_SPORT_PARSER_OVERRIDES, and win on their sport', () => {
+    const doc = parse(readFileSync(mapFile, 'utf8')).sport_overrides;
+    const runtime = Object.fromEntries(
+      Object.entries(ESPN_SPORT_PARSER_OVERRIDES).map(([sport, m]) => [sport, Object.fromEntries(Object.entries(m).map(([s, fn]) => [s, fn.name]))])
+    );
+    runtime.should.eql(doc);
+    parserForEndpoint('scoreboard', 'golf').name.should.equal('parse_leaderboard');
+    parserForEndpoint('scoreboard', 'basketball').should.equal(ESPN_ENDPOINT_PARSERS.scoreboard);
+    parserForEndpoint('scoreboard').should.equal(ESPN_ENDPOINT_PARSERS.scoreboard);
   });
 
   it('every ESPN wrapper short has a parser (ENDPOINT_PARSERS coverage invariant)', () => {

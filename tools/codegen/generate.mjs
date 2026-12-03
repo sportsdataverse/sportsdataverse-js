@@ -569,6 +569,8 @@ function loadWrappers() {
         pathParams: mapPathParams(ep),
         queryParams: mapQueryParams(ep),
         ...(Object.keys(fixedParams).length ? { fixedParams } : {}),
+        // sdv-py league_query: the league slug travels as this query param (no `{league}` in the path).
+        ...(ep.league_query ? { leagueQuery: ep.league_query } : {}),
       });
     }
   }
@@ -759,6 +761,9 @@ const fixedQuery = (w) =>
 // One source: espn_parser_map.yaml `dispatchers` (test/espn-parser-map.test.js holds
 // it equal to the runtime's SECTIONED_ENDPOINTS).
 const ESPN_PARSER_MAP_DOC = parse(readFileSync(join(endpointsDir, "espn_parser_map.yaml"), "utf8")) ?? {};
+// Per-sport parser overrides (`sport_overrides`: the runtime's ESPN_SPORT_PARSER_OVERRIDES
+// in src/parsers/espn.ts; test/espn-parser-map.test.js holds the two equal).
+const ESPN_SPORT_PARSER_DOC = ESPN_PARSER_MAP_DOC.sport_overrides ?? {};
 // Parsers that run the summary dispatcher (an object of sub-frames, no one table).
 const SUMMARY_DISPATCH = new Set(ESPN_PARSER_MAP_DOC.dispatchers ?? []);
 const SECTIONED_SHORTS = new Set(
@@ -907,6 +912,7 @@ function renderWrittenEspnModule(league, wrappers) {
         pathParams: w.pathParams,
         queryParams: w.queryParams,
         ...(w.fixedParams ? { fixedParams: w.fixedParams } : {}),
+        ...(w.leagueQuery ? { leagueQuery: w.leagueQuery } : {}),
       },
       null,
       2
@@ -1507,7 +1513,7 @@ function renderFunctionBlock(league, wrapper, parserMap) {
 
   // Returns: reuse the returns-schema (endpoint short -> parser -> espn/<stem>)
   // when one exists; otherwise the raw-JSON note.
-  const parser = parserMap[wrapper.short];
+  const parser = ESPN_SPORT_PARSER_DOC[league.sport]?.[wrapper.short] ?? parserMap[wrapper.short];
   let cols = null;
   if (parser && !SUMMARY_DISPATCH.has(parser)) {
     cols = espnColumns(parser, league.prefix, wrapper.short, espnPublicShort(league, wrapper));
@@ -1646,7 +1652,8 @@ function writtenLeagueGroups(league, wrappers) {
   const groups = [];
   for (const g of REFERENCE_FAMILY_GROUPS) {
     const rows = applicable.filter(
-      (w) => w.scope === "universal" && g.families.includes(w.family)
+      // golf-scope wrappers (golf leaderboard) sit with the universal ones of their family
+      (w) => (w.scope === "universal" || w.scope === "golf") && g.families.includes(w.family)
     );
     if (rows.length) groups.push({ ...g, rows });
   }

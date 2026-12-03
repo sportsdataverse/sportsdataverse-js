@@ -220,7 +220,7 @@ const HEADER_ALIASES: Record<string, string> = { stats_value: "stat_value" };
 /** sdv-py `_canonical_headers`: rename the `HEADER_ALIASES` spellings to the documented ones. */
 function canonicalHeaders(headers: string[]): string[] {
   const present = new Set(headers);
-  return headers.map((h) => (h in HEADER_ALIASES && !present.has(HEADER_ALIASES[h]) ? HEADER_ALIASES[h] : h));
+  return headers.map((h) => (Object.hasOwn(HEADER_ALIASES, h) && !present.has(HEADER_ALIASES[h]) ? HEADER_ALIASES[h] : h));
 }
 
 function toRows(rs: ResultSet): Row[] {

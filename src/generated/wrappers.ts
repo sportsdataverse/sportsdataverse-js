@@ -45,7 +45,8 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "event_id",
         "queryKey": "event"
       }
-    ]
+    ],
+    "leagueQuery": "league"
   },
   {
     "short": "summary",

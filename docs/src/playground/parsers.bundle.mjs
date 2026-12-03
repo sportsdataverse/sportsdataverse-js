@@ -939,14 +939,19 @@ function parse_nhl_web_playoff_series(raw) {
 function parse_nhl_web_partner_game_odds(raw) {
   if (!isPlainObject4(raw)) return [];
   const base = {
-    currentOddsDate: raw.currentOddsDate,
-    lastUpdatedUTC: raw.lastUpdatedUTC,
+    currentOddsDate: raw.currentOddsDate ?? null,
+    lastUpdatedUTC: raw.lastUpdatedUTC ?? null,
     bettingPartner: raw.bettingPartner || {}
   };
   const rows = [];
   for (const game of Array.isArray(raw.games) ? raw.games : []) {
     if (!isPlainObject4(game)) continue;
-    const gameCtx = { ...base, gameId: game.gameId, gameType: game.gameType, startTimeUTC: game.startTimeUTC };
+    const gameCtx = {
+      ...base,
+      gameId: game.gameId ?? null,
+      gameType: game.gameType ?? null,
+      startTimeUTC: game.startTimeUTC ?? null
+    };
     for (const [side, homeAway] of [["homeTeam", "home"], ["awayTeam", "away"]]) {
       const team = game[side];
       if (!isPlainObject4(team)) continue;
@@ -957,23 +962,27 @@ function parse_nhl_web_partner_game_odds(raw) {
           ...gameCtx,
           home_away: homeAway,
           team: teamInfo,
-          odds_description: line.description,
-          odds_value: line.value,
-          odds_qualifier: line.qualifier
+          odds_description: line.description ?? null,
+          odds_value: line.value ?? null,
+          odds_qualifier: line.qualifier ?? null
         });
       }
     }
   }
   return normalize(rows);
 }
+function isErrorEnvelope(raw) {
+  const keys = Object.keys(raw);
+  return keys.length === 2 && "code" in raw && "message" in raw && Number.isInteger(raw.code) && raw.code >= 400 && raw.code <= 599;
+}
 function parse_nhl_web_flat(raw) {
-  if (Array.isArray(raw)) return normalize(raw.filter(isPlainObject4));
-  if (!isPlainObject4(raw) || !Object.keys(raw).length) return [];
+  if (Array.isArray(raw)) return normalize(raw.filter((r) => isPlainObject4(r) && Object.keys(r).length > 0));
+  if (!isPlainObject4(raw) || !Object.keys(raw).length || isErrorEnvelope(raw)) return [];
   return normalize([raw]);
 }
 function parse_nhl_web_playoff_bracket(raw) {
-  if (!isPlainObject4(raw) || !Array.isArray(raw.series)) return [];
-  return normalize(raw.series.filter(isPlainObject4));
+  if (!isPlainObject4(raw) || isErrorEnvelope(raw) || !Array.isArray(raw.series)) return [];
+  return normalize(raw.series.filter((s) => isPlainObject4(s) && Object.keys(s).length > 0));
 }
 function parse_nhl_web_playoff_carousel(raw) {
   if (!isPlainObject4(raw)) return [];
@@ -989,7 +998,7 @@ function parse_nhl_web_playoff_carousel(raw) {
   return normalize(rows);
 }
 function parse_nhl_web_ppt_replay(raw) {
-  if (!isPlainObject4(raw) || !Object.keys(raw).length) return [];
+  if (!isPlainObject4(raw) || !Object.keys(raw).length || isErrorEnvelope(raw)) return [];
   const { id, ...rest } = raw;
   return normalize([{ gameId: id, ...rest }]);
 }
@@ -1668,11 +1677,11 @@ function parse_sports247_site_page(raw) {
 
 // src/parsers/cbs.ts
 var ERROR_KEYS = ["error", "errors", "warnings"];
-var isErrorEnvelope = (obj2) => ERROR_KEYS.some((k) => k in obj2);
+var isErrorEnvelope2 = (obj2) => ERROR_KEYS.some((k) => k in obj2);
 function unwrapData(raw) {
   if (isPlainObject3(raw)) {
     if ("data" in raw) return raw.data;
-    if (isErrorEnvelope(raw)) return null;
+    if (isErrorEnvelope2(raw)) return null;
   }
   return raw;
 }
@@ -1713,7 +1722,7 @@ function envelopeRows(raw) {
     if (Array.isArray(data)) return data;
     return isPlainObject3(data) && Object.keys(data).length > 0 ? [data] : [];
   }
-  if (isErrorEnvelope(raw)) return [];
+  if (isErrorEnvelope2(raw)) return [];
   const values = Object.values(raw);
   if (values.every(isPlainObject3)) {
     return Object.entries(raw).map(([key, value]) => ({ key, ...value }));
@@ -1864,7 +1873,7 @@ function parse_cbs_scoreboard(raw) {
   return [];
 }
 function parse_cbs_standings(raw) {
-  if (!isPlainObject3(raw) || Object.keys(raw).length === 0 || isErrorEnvelope(raw)) return [];
+  if (!isPlainObject3(raw) || Object.keys(raw).length === 0 || isErrorEnvelope2(raw)) return [];
   const numericYears = Object.keys(raw).every((y) => /^\d+$/.test(y));
   const rows = [];
   for (const [year, byType] of Object.entries(raw)) {
@@ -3496,7 +3505,7 @@ function flattenHeaders(headers) {
 var HEADER_ALIASES = { stats_value: "stat_value" };
 function canonicalHeaders(headers) {
   const present = new Set(headers);
-  return headers.map((h) => h in HEADER_ALIASES && !present.has(HEADER_ALIASES[h]) ? HEADER_ALIASES[h] : h);
+  return headers.map((h) => Object.hasOwn(HEADER_ALIASES, h) && !present.has(HEADER_ALIASES[h]) ? HEADER_ALIASES[h] : h);
 }
 function toRows(rs) {
   const headers = canonicalHeaders(flattenHeaders(rs.headers).map((h) => underscore3(String(h))));
@@ -5000,8 +5009,11 @@ var SUMMARY_DISPATCHERS = /* @__PURE__ */ new Set([parse_summary, parse_cdn_game
 var SECTIONED_ENDPOINTS = new Set(
   Object.keys(ESPN_ENDPOINT_PARSERS).filter((k) => SUMMARY_DISPATCHERS.has(ESPN_ENDPOINT_PARSERS[k]))
 );
-function parserForEndpoint(short) {
-  return ESPN_ENDPOINT_PARSERS[short];
+var ESPN_SPORT_PARSER_OVERRIDES = {
+  golf: { scoreboard: parse_leaderboard, leaderboard: parse_leaderboard }
+};
+function parserForEndpoint(short, sport) {
+  return (sport ? ESPN_SPORT_PARSER_OVERRIDES[sport]?.[short] : void 0) ?? ESPN_ENDPOINT_PARSERS[short];
 }
 
 // src/parsers/browser.ts

@@ -5,6 +5,12 @@
 # `dispatchers`: the parsers that run the summary dispatcher; their endpoints take
 # `section` (a drift test holds this equal to SECTIONED_ENDPOINTS in src/parsers/espn.ts).
 dispatchers: [parse_cdn_game, parse_summary]
+# `sport_overrides`: per-sport parsers that win over `endpoints` on that sport's leagues
+# (sdv-py generate._SPORT_PARSER_OVERRIDES); drift-tested against ESPN_SPORT_PARSER_OVERRIDES.
+sport_overrides:
+  golf:
+    leaderboard: parse_leaderboard
+    scoreboard: parse_leaderboard
 endpoints:
   athlete_awards: parse_items
   athlete_bio: parse_single_entity

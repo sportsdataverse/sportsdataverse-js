@@ -530,7 +530,8 @@
           "name": "event_id",
           "queryKey": "event"
         }
-      ]
+      ],
+      "leagueQuery": "league"
     },
     {
       "short": "summary",
