@@ -60,8 +60,9 @@ const minimalParams = (league, def) => {
 // a value no declared default equals
 const other = (dflt, name) =>
   typeof dflt === 'number' ? dflt + 7 : typeof dflt === 'boolean' ? !dflt : dflt === undefined ? `v_${name}` : `${dflt}_x`;
-// every declared param set to a non-default value: query params, path params (a `defaultFrom` path param is
-// left to its source), and the league of a league-param league
+// every declared param set to a non-default value: query params, path params, and the league of a
+// league-param league. A `defaultFrom` path param gets its own value, distinct from its source's, so a wrapper
+// that drops the explicit value fails; minimalParams leaves it unset, so its fallback to the source is checked too.
 const fullParams = (league, def) => {
   const params = minimalParams(league, def);
   if (league.leagueParam) params.league = 'zz.9';
@@ -70,7 +71,9 @@ const fullParams = (league, def) => {
     if (p.defaultFrom === undefined && p.default !== undefined) params[p.name] = other(p.default, p.name);
   }
   for (const p of def.pathParams || []) {
-    if (p.defaultFrom !== undefined && params[p.defaultFrom] === undefined) params[p.defaultFrom] = 2031;
+    if (p.defaultFrom === undefined) continue;
+    if (params[p.defaultFrom] === undefined) params[p.defaultFrom] = 2031;
+    params[p.name] = 67890;
   }
   return params;
 };
