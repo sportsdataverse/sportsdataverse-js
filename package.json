@@ -89,7 +89,8 @@
     "bundle:parsers": "esbuild src/parsers/browser.ts --bundle --format=esm --platform=browser --legal-comments=eof --outfile=docs/src/playground/parsers.bundle.mjs",
     "docs:examples": "node tools/docs/inject-outputs.mjs && node tools/docs/examples-source.mjs",
     "docs:examples:check": "node tools/docs/inject-outputs.mjs --check && node tools/docs/examples-source.mjs --check",
-    "coverage:generated": "c8 report --include=\"dist/generated/**\" --exclude=\"\" --check-coverage=false --reporter=text-summary"
+    "coverage:generated": "c8 report --config .c8rc.generated.json",
+    "coverage:all": "c8 report --config .c8rc.all.json"
   },
   "repository": {
     "type": "git",

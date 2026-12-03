@@ -2,6 +2,8 @@ node_modules
 .vscode
 mochawesome-report
 coverage/
+coverage-all/
+coverage-generated/
 dist/
 # Local-only TypeDoc HTML (`npm run docs`). The DEPLOYED API reference is
 # generated into the Docusaurus site by docusaurus-plugin-typedoc instead.
