@@ -3269,7 +3269,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `teams_home_spring_league_link` | character | Home team spring league link. |
 | `teams_home_spring_league_abbreviation` | character | Home team spring league abbreviation. |
 | `linescore_scheduled_innings` | integer | Linescore scheduled innings. |
-| `linescore_innings` | character | Linescore innings. |
+| `linescore_innings` | list | Linescore innings. |
 | `linescore_defense_team_id` | integer | Linescore defense team id. |
 | `linescore_defense_team_name` | character | Linescore defense team name. |
 | `linescore_defense_team_link` | character | Linescore defense team link. |

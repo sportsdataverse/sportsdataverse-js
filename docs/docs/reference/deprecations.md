@@ -8,6 +8,7 @@ sidebar_position: 2
 
 - **Parsed `espn_<league>_teams_core` names its team URL column `$ref`** — Not `team_$ref`: it reads the Core v2 team index with `parse_items` (sdv-py #1484). Read `row['$ref']`. Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref))
 - **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
+- **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 
 :::
 
@@ -24,10 +25,11 @@ sidebar_position: 2
 
 ## Breaking changes by version
 
-27 breaking changes are on record (tools/codegen/breaking.yaml); each affected reference page carries them as a callout at its top.
+28 breaking changes are on record (tools/codegen/breaking.yaml); each affected reference page carries them as a callout at its top.
 
 | Version | Surface | Change | Changelog |
 |---|---|---|---|
+| Unreleased | `espn` | **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. | [changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues) |
 | Unreleased | `espn` | **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. | [changelog](/CHANGELOG#espn_league_player_injuries-requires-season) |
 | Unreleased | `espn` | **Parsed `espn_<league>_teams_core` names its team URL column `$ref`** — Not `team_$ref`: it reads the Core v2 team index with `parse_items` (sdv-py #1484). Read `row['$ref']`. Raw mode is unchanged. | [changelog](/CHANGELOG#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref) |
 | 4.0.0 | `flat:hockeytech` | **`hockeytech_resolve_season_id` skips one-off events and ranks what is left** — All-star games, showcases, combines, exhibitions and play-ins are dropped for a regular season or playoffs; the rest rank by league code, named game type, two-year span, feed order. | [changelog](/CHANGELOG#hockeytech-season-years-and-season-resolution-sdv-py-parity) |
@@ -67,7 +69,7 @@ v4 renamed the generated wrappers to **sdv-py's names**, so the same endpoint ha
 - CBS: sdv-py's 16 short names replace the ones JS had picked.
 - 3.0.0 (the last published 3.x) named five native families by their sdv-py file stem: `mlb_api_*`, `cbs_napi_*`, `fox_bifrost_*`, `yahoo_shangrila_*` and `sdv.recruiting.sports247_*`. Each forwards to the same endpoint's v4 name.
 
-Every pre-v4 name below still works: it forwards to the new function and emits one `DeprecationWarning` per name per process. The aliases will be removed in a future major release. **1778** names are deprecated, each in both its snake_case and camelCase form.
+Every pre-v4 name below still works: it forwards to the new function and emits one `DeprecationWarning` per name per process. The aliases will be removed in a future major release. **1768** names are deprecated, each in both its snake_case and camelCase form.
 
 ## `sdv.bundesliga`
 
@@ -293,7 +295,6 @@ Every pre-v4 name below still works: it forwards to the new function and emits o
 | `espn_cfl_athlete_eventlog` / `espnCflAthleteEventlog` | `espn_cfl_player_eventlog` / `espnCflPlayerEventlog` |
 | `espn_cfl_athlete_gamelog` / `espnCflAthleteGamelog` | `espn_cfl_player_gamelog` / `espnCflPlayerGamelog` |
 | `espn_cfl_athlete_info` / `espnCflAthleteInfo` | `espn_cfl_player_info` / `espnCflPlayerInfo` |
-| `espn_cfl_athlete_injuries` / `espnCflAthleteInjuries` | `espn_cfl_player_injuries` / `espnCflPlayerInjuries` |
 | `espn_cfl_athlete_news` / `espnCflAthleteNews` | `espn_cfl_player_news` / `espnCflPlayerNews` |
 | `espn_cfl_athlete_notes` / `espnCflAthleteNotes` | `espn_cfl_player_notes` / `espnCflPlayerNotes` |
 | `espn_cfl_athlete_overview` / `espnCflAthleteOverview` | `espn_cfl_player_overview` / `espnCflPlayerOverview` |
@@ -344,7 +345,6 @@ Every pre-v4 name below still works: it forwards to the new function and emits o
 | `espn_college_baseball_athlete_eventlog` / `espnCollegeBaseballAthleteEventlog` | `espn_college_baseball_player_eventlog` / `espnCollegeBaseballPlayerEventlog` |
 | `espn_college_baseball_athlete_gamelog` / `espnCollegeBaseballAthleteGamelog` | `espn_college_baseball_player_gamelog` / `espnCollegeBaseballPlayerGamelog` |
 | `espn_college_baseball_athlete_info` / `espnCollegeBaseballAthleteInfo` | `espn_college_baseball_player_info` / `espnCollegeBaseballPlayerInfo` |
-| `espn_college_baseball_athlete_injuries` / `espnCollegeBaseballAthleteInjuries` | `espn_college_baseball_player_injuries` / `espnCollegeBaseballPlayerInjuries` |
 | `espn_college_baseball_athlete_news` / `espnCollegeBaseballAthleteNews` | `espn_college_baseball_player_news` / `espnCollegeBaseballPlayerNews` |
 | `espn_college_baseball_athlete_notes` / `espnCollegeBaseballAthleteNotes` | `espn_college_baseball_player_notes` / `espnCollegeBaseballPlayerNotes` |
 | `espn_college_baseball_athlete_overview` / `espnCollegeBaseballAthleteOverview` | `espn_college_baseball_player_overview` / `espnCollegeBaseballPlayerOverview` |
@@ -396,7 +396,6 @@ Every pre-v4 name below still works: it forwards to the new function and emits o
 | `espn_college_softball_athlete_eventlog` / `espnCollegeSoftballAthleteEventlog` | `espn_college_softball_player_eventlog` / `espnCollegeSoftballPlayerEventlog` |
 | `espn_college_softball_athlete_gamelog` / `espnCollegeSoftballAthleteGamelog` | `espn_college_softball_player_gamelog` / `espnCollegeSoftballPlayerGamelog` |
 | `espn_college_softball_athlete_info` / `espnCollegeSoftballAthleteInfo` | `espn_college_softball_player_info` / `espnCollegeSoftballPlayerInfo` |
-| `espn_college_softball_athlete_injuries` / `espnCollegeSoftballAthleteInjuries` | `espn_college_softball_player_injuries` / `espnCollegeSoftballPlayerInjuries` |
 | `espn_college_softball_athlete_news` / `espnCollegeSoftballAthleteNews` | `espn_college_softball_player_news` / `espnCollegeSoftballPlayerNews` |
 | `espn_college_softball_athlete_notes` / `espnCollegeSoftballAthleteNotes` | `espn_college_softball_player_notes` / `espnCollegeSoftballPlayerNotes` |
 | `espn_college_softball_athlete_overview` / `espnCollegeSoftballAthleteOverview` | `espn_college_softball_player_overview` / `espnCollegeSoftballPlayerOverview` |
@@ -677,7 +676,6 @@ Every pre-v4 name below still works: it forwards to the new function and emits o
 | `espn_ligamx_athlete_eventlog` / `espnLigamxAthleteEventlog` | `espn_ligamx_player_eventlog` / `espnLigamxPlayerEventlog` |
 | `espn_ligamx_athlete_gamelog` / `espnLigamxAthleteGamelog` | `espn_ligamx_player_gamelog` / `espnLigamxPlayerGamelog` |
 | `espn_ligamx_athlete_info` / `espnLigamxAthleteInfo` | `espn_ligamx_player_info` / `espnLigamxPlayerInfo` |
-| `espn_ligamx_athlete_injuries` / `espnLigamxAthleteInjuries` | `espn_ligamx_player_injuries` / `espnLigamxPlayerInjuries` |
 | `espn_ligamx_athlete_news` / `espnLigamxAthleteNews` | `espn_ligamx_player_news` / `espnLigamxPlayerNews` |
 | `espn_ligamx_athlete_notes` / `espnLigamxAthleteNotes` | `espn_ligamx_player_notes` / `espnLigamxPlayerNotes` |
 | `espn_ligamx_athlete_overview` / `espnLigamxAthleteOverview` | `espn_ligamx_player_overview` / `espnLigamxPlayerOverview` |
@@ -1015,7 +1013,6 @@ Every pre-v4 name below still works: it forwards to the new function and emits o
 | `espn_mls_athlete_eventlog` / `espnMlsAthleteEventlog` | `espn_mls_player_eventlog` / `espnMlsPlayerEventlog` |
 | `espn_mls_athlete_gamelog` / `espnMlsAthleteGamelog` | `espn_mls_player_gamelog` / `espnMlsPlayerGamelog` |
 | `espn_mls_athlete_info` / `espnMlsAthleteInfo` | `espn_mls_player_info` / `espnMlsPlayerInfo` |
-| `espn_mls_athlete_injuries` / `espnMlsAthleteInjuries` | `espn_mls_player_injuries` / `espnMlsPlayerInjuries` |
 | `espn_mls_athlete_news` / `espnMlsAthleteNews` | `espn_mls_player_news` / `espnMlsPlayerNews` |
 | `espn_mls_athlete_notes` / `espnMlsAthleteNotes` | `espn_mls_player_notes` / `espnMlsPlayerNotes` |
 | `espn_mls_athlete_overview` / `espnMlsAthleteOverview` | `espn_mls_player_overview` / `espnMlsPlayerOverview` |
@@ -1263,7 +1260,6 @@ Every pre-v4 name below still works: it forwards to the new function and emits o
 | `espn_nwsl_athlete_eventlog` / `espnNwslAthleteEventlog` | `espn_nwsl_player_eventlog` / `espnNwslPlayerEventlog` |
 | `espn_nwsl_athlete_gamelog` / `espnNwslAthleteGamelog` | `espn_nwsl_player_gamelog` / `espnNwslPlayerGamelog` |
 | `espn_nwsl_athlete_info` / `espnNwslAthleteInfo` | `espn_nwsl_player_info` / `espnNwslPlayerInfo` |
-| `espn_nwsl_athlete_injuries` / `espnNwslAthleteInjuries` | `espn_nwsl_player_injuries` / `espnNwslPlayerInjuries` |
 | `espn_nwsl_athlete_news` / `espnNwslAthleteNews` | `espn_nwsl_player_news` / `espnNwslPlayerNews` |
 | `espn_nwsl_athlete_notes` / `espnNwslAthleteNotes` | `espn_nwsl_player_notes` / `espnNwslPlayerNotes` |
 | `espn_nwsl_athlete_overview` / `espnNwslAthleteOverview` | `espn_nwsl_player_overview` / `espnNwslPlayerOverview` |
@@ -1446,7 +1442,6 @@ Every pre-v4 name below still works: it forwards to the new function and emits o
 | `espn_ucl_athlete_eventlog` / `espnUclAthleteEventlog` | `espn_ucl_player_eventlog` / `espnUclPlayerEventlog` |
 | `espn_ucl_athlete_gamelog` / `espnUclAthleteGamelog` | `espn_ucl_player_gamelog` / `espnUclPlayerGamelog` |
 | `espn_ucl_athlete_info` / `espnUclAthleteInfo` | `espn_ucl_player_info` / `espnUclPlayerInfo` |
-| `espn_ucl_athlete_injuries` / `espnUclAthleteInjuries` | `espn_ucl_player_injuries` / `espnUclPlayerInjuries` |
 | `espn_ucl_athlete_news` / `espnUclAthleteNews` | `espn_ucl_player_news` / `espnUclPlayerNews` |
 | `espn_ucl_athlete_notes` / `espnUclAthleteNotes` | `espn_ucl_player_notes` / `espnUclPlayerNotes` |
 | `espn_ucl_athlete_overview` / `espnUclAthleteOverview` | `espn_ucl_player_overview` / `espnUclPlayerOverview` |
@@ -1497,7 +1492,6 @@ Every pre-v4 name below still works: it forwards to the new function and emits o
 | `espn_uel_athlete_eventlog` / `espnUelAthleteEventlog` | `espn_uel_player_eventlog` / `espnUelPlayerEventlog` |
 | `espn_uel_athlete_gamelog` / `espnUelAthleteGamelog` | `espn_uel_player_gamelog` / `espnUelPlayerGamelog` |
 | `espn_uel_athlete_info` / `espnUelAthleteInfo` | `espn_uel_player_info` / `espnUelPlayerInfo` |
-| `espn_uel_athlete_injuries` / `espnUelAthleteInjuries` | `espn_uel_player_injuries` / `espnUelPlayerInjuries` |
 | `espn_uel_athlete_news` / `espnUelAthleteNews` | `espn_uel_player_news` / `espnUelPlayerNews` |
 | `espn_uel_athlete_notes` / `espnUelAthleteNotes` | `espn_uel_player_notes` / `espnUelPlayerNotes` |
 | `espn_uel_athlete_overview` / `espnUelAthleteOverview` | `espn_uel_player_overview` / `espnUelPlayerOverview` |
@@ -1654,7 +1648,6 @@ Every pre-v4 name below still works: it forwards to the new function and emits o
 | `espn_wc_athlete_eventlog` / `espnWcAthleteEventlog` | `espn_wc_player_eventlog` / `espnWcPlayerEventlog` |
 | `espn_wc_athlete_gamelog` / `espnWcAthleteGamelog` | `espn_wc_player_gamelog` / `espnWcPlayerGamelog` |
 | `espn_wc_athlete_info` / `espnWcAthleteInfo` | `espn_wc_player_info` / `espnWcPlayerInfo` |
-| `espn_wc_athlete_injuries` / `espnWcAthleteInjuries` | `espn_wc_player_injuries` / `espnWcPlayerInjuries` |
 | `espn_wc_athlete_news` / `espnWcAthleteNews` | `espn_wc_player_news` / `espnWcPlayerNews` |
 | `espn_wc_athlete_notes` / `espnWcAthleteNotes` | `espn_wc_player_notes` / `espnWcPlayerNotes` |
 | `espn_wc_athlete_overview` / `espnWcAthleteOverview` | `espn_wc_player_overview` / `espnWcPlayerOverview` |
@@ -1812,7 +1805,6 @@ Every pre-v4 name below still works: it forwards to the new function and emits o
 | `espn_wwc_athlete_eventlog` / `espnWwcAthleteEventlog` | `espn_wwc_player_eventlog` / `espnWwcPlayerEventlog` |
 | `espn_wwc_athlete_gamelog` / `espnWwcAthleteGamelog` | `espn_wwc_player_gamelog` / `espnWwcPlayerGamelog` |
 | `espn_wwc_athlete_info` / `espnWwcAthleteInfo` | `espn_wwc_player_info` / `espnWwcPlayerInfo` |
-| `espn_wwc_athlete_injuries` / `espnWwcAthleteInjuries` | `espn_wwc_player_injuries` / `espnWwcPlayerInjuries` |
 | `espn_wwc_athlete_news` / `espnWwcAthleteNews` | `espn_wwc_player_news` / `espnWwcPlayerNews` |
 | `espn_wwc_athlete_notes` / `espnWwcAthleteNotes` | `espn_wwc_player_notes` / `espnWwcPlayerNotes` |
 | `espn_wwc_athlete_overview` / `espnWwcAthleteOverview` | `espn_wwc_player_overview` / `espnWwcPlayerOverview` |

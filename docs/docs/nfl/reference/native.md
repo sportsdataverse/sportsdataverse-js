@@ -4070,7 +4070,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `directions` | list | Nested per-direction rushing splits (attempts and results by run direction) as returned by the PFF API. |
+| `directions` | character | Per-direction rushing splits (attempts and results by run direction) as returned by the PFF API, JSON-stringified. |
 | `draft_season` | numeric | Season of the player's NFL draft class, per PFF. |
 | `eligible_season` | numeric | Season of the player's NFL draft eligibility, per PFF. |
 | `franchise_id` | numeric | PFF franchise (team) id (integer join key). |
@@ -8226,15 +8226,15 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `away_franchise_id` | numeric | PFF franchise id of the away team. |
-| `away_team` | list | Away team object (JSON-stringified in the tidy frame). |
+| `away_team` | character | Away team object (JSON-stringified in the tidy frame). |
 | `has_stats` | logical | Whether PFF has published stats for the game. |
 | `home_franchise_id` | numeric | PFF franchise id of the home team. |
-| `home_team` | list | Home team object (JSON-stringified in the tidy frame). |
+| `home_team` | character | Home team object (JSON-stringified in the tidy frame). |
 | `id` | numeric | PFF game id (integer join key). |
-| `league` | list | Nested league object of the game (stringified) with the PFF league id, name and abbreviation (e.g. NFL). |
+| `league` | character | Nested league object of the game (stringified) with the PFF league id, name and abbreviation (e.g. NFL). |
 | `league_id` | numeric | PFF league id (integer). |
 | `lock_status` | character | Data lock/publish status for the game. |
-| `score` | list | Nested final-score object of the game (stringified) with away_team and home_team points. |
+| `score` | character | Nested final-score object of the game (stringified) with away_team and home_team points. |
 | `season` | numeric | Season (starting year) of the game. |
 | `stadium_id` | numeric | PFF stadium identifier for the game venue. |
 | `start` | character | Kickoff timestamp (ISO 8601 string). |
@@ -8252,10 +8252,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `default_week_group` | character | Identifier of the week grouping (e.g., regular season or postseason phase) currently set as the league default. |
 | `id` | numeric | Numeric league id from the source API (PFF: 1 = NFL). |
 | `name` | character | League display name as the source lists it (PFF: 'Pro Football'). |
-| `seasons` | list | Nested list (stringified) of the seasons the source publishes for the league. |
+| `seasons` | character | Nested list (stringified) of the seasons the source publishes for the league. |
 | `slug` | character | URL slug of the league on premium.pff.com (e.g. nfl). |
-| `week_groups` | list | Nested list of week-group objects (phase label and week span) defined for the league. |
-| `weeks` | list | Nested list of week objects available for the league. |
+| `week_groups` | character | Week-group objects (phase label and week span) defined for the league, JSON-stringified. |
+| `weeks` | character | Week objects available for the league, JSON-stringified. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -8267,7 +8267,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `current_class` | character | Player's current college class designation (e.g., Freshman, Senior), per PFF. |
 | `current_eligible_year` | numeric | Year the player is or was first draft-eligible, per PFF. |
 | `dob` | character | Player's date of birth (YYYY-MM-DD). |
-| `draft` | list | Nested draft-selection details for the player (year, round, pick, and franchise) as returned by the source API. |
+| `draft` | character | Draft-selection details for the player (year, round, pick, and franchise) as returned by the source API, JSON-stringified. |
 | `first_name` | character | Player's first name as the source lists it. |
 | `height` | numeric | Player's height as the source encodes it (PFF uses feet and inches without a separator, 602 = 6'02"; others use inches or centimetres). |
 | `id` | numeric | PFF numeric player id, the key of the player-scoped endpoints. |
@@ -8275,7 +8275,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `last_name` | character | Player's last name as the source lists it. |
 | `position` | character | Position abbreviation as the source lists it (e.g. QB, WR). |
 | `speed` | numeric | 40-yard-dash time in seconds as recorded by PFF. |
-| `team` | list | Current team of the player as the source ships it (a nested team object, stringified, or a team code). |
+| `team` | character | Current team of the player as the source ships it (a nested team object, stringified, or a team code). |
 | `weight` | numeric | Player's weight as the source lists it (pounds for US sources). |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -8785,7 +8785,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `heirarchy` | list | Nested hierarchy of franchise groupings as returned by the PFF API; the field name's spelling follows the source. |
+| `heirarchy` | character | Hierarchy of franchise groupings as returned by the PFF API, JSON-stringified; the field name's spelling follows the source. |
 | `id` | numeric | PFF id of the conference, division or tier group (e.g. 1 = AFC, 2 = AFC East). |
 | `name` | character | Group name (e.g. "AFC", "AFC East"; NCAA groups such as "FBS" or "The American"). |
 | `slug` | character | URL-style slug of the group (e.g. "afc-east"). |

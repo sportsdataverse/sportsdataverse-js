@@ -9,6 +9,7 @@ import { HOSTS, FLAT_HOSTS } from '../dist/core/client.js';
 import { resolveUrl, resolveFlat, resolveFlatUrl, findFlatDef } from '../docs/src/playground/resolve.mjs';
 import { nflClearTokenCache } from '../docs/src/playground/nfl_auth.mjs';
 import handler from '../docs/api/run.mjs';
+import { espnEndpointApplies } from '../docs/src/playground/applies.mjs';
 
 const L = Object.fromEntries(LEAGUES.map((l) => [l.prefix, l]));
 const E = Object.fromEntries(WRAPPERS.map((w) => [w.short, w]));
@@ -94,6 +95,22 @@ describe('playground proxy (run.mjs) validation + allowlist', () => {
     const res = mockRes();
     await handler({ method: 'POST', body: { league: 'nba', endpoint: 'cdn_rankings', params: {} } }, res);
     res.statusCode.should.equal(400);
+  });
+
+  it('rejects a league on the endpoint excludeLeagues list with 400 (mls + athlete_injuries); epl gets past the gate', async () => {
+    const original = global.fetch;
+    global.fetch = async () => ({ ok: true, status: 200, headers: new Map([['content-type', 'application/json']]), text: async () => '{}' });
+    try {
+      const mls = mockRes();
+      await handler({ method: 'POST', body: { league: 'mls', endpoint: 'athlete_injuries', params: { athlete_id: 1, season: 2026 } } }, mls);
+      mls.statusCode.should.equal(400);
+      mls.body.error.should.containEql('not available');
+      const epl = mockRes();
+      await handler({ method: 'POST', body: { league: 'epl', endpoint: 'athlete_injuries', params: { athlete_id: 1, season: 2026 } } }, epl);
+      epl.statusCode.should.equal(200);
+    } finally {
+      global.fetch = original;
+    }
   });
 
   it('proxies an allowed ESPN request to the resolved URL (mocked fetch)', async () => {
@@ -435,6 +452,42 @@ describe('playground presets and guide cells point at real endpoints', () => {
     for (const api of ['nba_stats', 'wnba_stats', 'sports247', 'sports247_site_pages', 'pff_api', 'nfl_pro', 'kenpom']) {
       (endpoints.flatLeagues[api] === undefined).should.be.true(api);
       endpoints.flatApis.some((w) => w.api === api).should.be.false(api);
+    }
+  });
+});
+
+describe('playground espnEndpointApplies (UI list and proxy gate share it)', () => {
+  const ENDPOINTS = JSON.parse(readFileSync(new URL('../docs/src/playground/endpoints.json', import.meta.url), 'utf8')).endpoints;
+  const shortsFor = (prefix) => ENDPOINTS.filter((e) => espnEndpointApplies(e, L[prefix])).map((e) => e.short);
+  const def = (short) => ENDPOINTS.find((e) => e.short === short);
+
+  it('mls (slug usa.1) does not get athlete_injuries; epl, soccer and nba do', () => {
+    shortsFor('mls').should.not.containEql('athlete_injuries');
+    for (const prefix of ['epl', 'soccer', 'nba']) shortsFor(prefix).should.containEql('athlete_injuries');
+  });
+
+  it('honours scope, includePrefixes, excludeLeagues (slug, not prefix) and the league endpoints allowlist', () => {
+    const league = { prefix: 'x', league: 'usa.1', scopes: ['universal'] };
+    espnEndpointApplies({ scope: 'universal', short: 's' }, league).should.be.true();
+    espnEndpointApplies({ scope: 'ncaa', short: 's' }, league).should.be.false();
+    espnEndpointApplies({ scope: 'universal', short: 's', includePrefixes: ['y'] }, league).should.be.false();
+    espnEndpointApplies({ scope: 'universal', short: 's', excludeLeagues: ['usa.1'] }, league).should.be.false();
+    espnEndpointApplies({ scope: 'universal', short: 's', excludeLeagues: ['x'] }, league).should.be.true();
+    espnEndpointApplies({ scope: 'universal', short: 's' }, { ...league, endpoints: ['t'] }).should.be.false();
+  });
+
+  it('agrees with the package: every league lists exactly the wrappers it exposes', () => {
+    for (const league of LEAGUES) {
+      const ui = shortsFor(league.prefix).sort();
+      const scopes = new Set(league.scopes);
+      const pkg = WRAPPERS.filter(
+        (w) =>
+          scopes.has(w.scope) &&
+          (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+          !w.excludeLeagues?.includes(league.league) &&
+          (!league.endpoints || league.endpoints.includes(w.short))
+      ).map((w) => w.short);
+      ui.should.eql([...new Set(pkg)].sort(), league.prefix);
     }
   });
 });

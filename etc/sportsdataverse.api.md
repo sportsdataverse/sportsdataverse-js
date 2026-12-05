@@ -2196,8 +2196,6 @@ export interface CflWrappers {
     // @deprecated
     espn_cfl_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_cfl_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_cfl_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_cfl_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -2317,7 +2315,6 @@ export interface CflWrappers {
     espn_cfl_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_cfl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_cfl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_cfl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_cfl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_cfl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_cfl_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -2399,8 +2396,6 @@ export interface CflWrappers {
     espnCflAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnCflAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnCflAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnCflAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -2521,7 +2516,6 @@ export interface CflWrappers {
     espnCflPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnCflPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnCflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnCflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnCflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnCflPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnCflPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -2613,8 +2607,6 @@ export interface CollegeBaseballWrappers {
     espn_college_baseball_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espn_college_baseball_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espn_college_baseball_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espn_college_baseball_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -2739,7 +2731,6 @@ export interface CollegeBaseballWrappers {
     espn_college_baseball_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_college_baseball_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_college_baseball_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_college_baseball_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_college_baseball_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_college_baseball_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_college_baseball_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -2829,8 +2820,6 @@ export interface CollegeBaseballWrappers {
     espnCollegeBaseballAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnCollegeBaseballAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnCollegeBaseballAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnCollegeBaseballAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -2955,7 +2944,6 @@ export interface CollegeBaseballWrappers {
     espnCollegeBaseballPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnCollegeBaseballPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnCollegeBaseballPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnCollegeBaseballPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnCollegeBaseballPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnCollegeBaseballPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnCollegeBaseballPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -3049,8 +3037,6 @@ export interface CollegeSoftballWrappers {
     espn_college_softball_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espn_college_softball_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espn_college_softball_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espn_college_softball_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -3174,7 +3160,6 @@ export interface CollegeSoftballWrappers {
     espn_college_softball_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_college_softball_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_college_softball_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_college_softball_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_college_softball_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_college_softball_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_college_softball_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -3264,8 +3249,6 @@ export interface CollegeSoftballWrappers {
     espnCollegeSoftballAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnCollegeSoftballAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnCollegeSoftballAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnCollegeSoftballAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -3389,7 +3372,6 @@ export interface CollegeSoftballWrappers {
     espnCollegeSoftballPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnCollegeSoftballPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnCollegeSoftballPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnCollegeSoftballPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnCollegeSoftballPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnCollegeSoftballPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnCollegeSoftballPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -6950,8 +6932,6 @@ export interface LigamxWrappers {
     // @deprecated
     espn_ligamx_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_ligamx_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_ligamx_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_ligamx_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -7071,7 +7051,6 @@ export interface LigamxWrappers {
     espn_ligamx_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_ligamx_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_ligamx_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_ligamx_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_ligamx_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_ligamx_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_ligamx_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -7153,8 +7132,6 @@ export interface LigamxWrappers {
     espnLigamxAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnLigamxAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnLigamxAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnLigamxAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -7275,7 +7252,6 @@ export interface LigamxWrappers {
     espnLigamxPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnLigamxPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnLigamxPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnLigamxPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnLigamxPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnLigamxPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnLigamxPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -31406,8 +31382,6 @@ export interface MlsWrappers {
     // @deprecated
     espn_mls_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_mls_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_mls_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_mls_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -31528,7 +31502,6 @@ export interface MlsWrappers {
     espn_mls_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_mls_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_mls_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_mls_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_mls_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_mls_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_mls_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -31610,8 +31583,6 @@ export interface MlsWrappers {
     espnMlsAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnMlsAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnMlsAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnMlsAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -31733,7 +31704,6 @@ export interface MlsWrappers {
     espnMlsPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnMlsPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnMlsPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnMlsPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnMlsPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnMlsPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnMlsPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -56022,8 +55992,6 @@ export interface NwslWrappers {
     // @deprecated
     espn_nwsl_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_nwsl_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_nwsl_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_nwsl_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -56143,7 +56111,6 @@ export interface NwslWrappers {
     espn_nwsl_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_nwsl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_nwsl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_nwsl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_nwsl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_nwsl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_nwsl_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -56225,8 +56192,6 @@ export interface NwslWrappers {
     espnNwslAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnNwslAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnNwslAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnNwslAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -56347,7 +56312,6 @@ export interface NwslWrappers {
     espnNwslPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnNwslPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnNwslPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnNwslPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnNwslPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnNwslPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnNwslPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -61320,8 +61284,6 @@ export interface UclWrappers {
     // @deprecated
     espn_ucl_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_ucl_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_ucl_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_ucl_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -61442,7 +61404,6 @@ export interface UclWrappers {
     espn_ucl_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_ucl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_ucl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_ucl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_ucl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_ucl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_ucl_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -61524,8 +61485,6 @@ export interface UclWrappers {
     espnUclAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnUclAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnUclAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnUclAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -61647,7 +61606,6 @@ export interface UclWrappers {
     espnUclPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnUclPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnUclPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnUclPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnUclPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnUclPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnUclPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -61733,8 +61691,6 @@ export interface UelWrappers {
     espn_uel_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espn_uel_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espn_uel_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espn_uel_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -61855,7 +61811,6 @@ export interface UelWrappers {
     espn_uel_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_uel_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_uel_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_uel_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_uel_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_uel_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_uel_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -61937,8 +61892,6 @@ export interface UelWrappers {
     espnUelAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnUelAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnUelAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnUelAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -62059,7 +62012,6 @@ export interface UelWrappers {
     espnUelPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnUelPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnUelPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnUelPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnUelPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnUelPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnUelPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -63442,8 +63394,6 @@ export interface WcWrappers {
     // @deprecated
     espn_wc_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_wc_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_wc_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_wc_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -63563,7 +63513,6 @@ export interface WcWrappers {
     espn_wc_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_wc_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_wc_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_wc_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_wc_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_wc_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_wc_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -63645,8 +63594,6 @@ export interface WcWrappers {
     espnWcAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnWcAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnWcAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnWcAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -63767,7 +63714,6 @@ export interface WcWrappers {
     espnWcPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnWcPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnWcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnWcPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnWcPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnWcPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnWcPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -78415,6 +78361,7 @@ export interface WrapperDef {
     api?: string;
     auth?: boolean;
     deprecated?: string;
+    excludeLeagues?: string[];
     family?: EspnFamily;
     fixedParams?: Record<string, string | number | boolean>;
     flat?: boolean;
@@ -78468,8 +78415,6 @@ export interface WwcWrappers {
     espn_wwc_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espn_wwc_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espn_wwc_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espn_wwc_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -78590,7 +78535,6 @@ export interface WwcWrappers {
     espn_wwc_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_wwc_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_wwc_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_wwc_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_wwc_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_wwc_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_wwc_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -78672,8 +78616,6 @@ export interface WwcWrappers {
     espnWwcAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnWwcAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnWwcAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnWwcAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -78794,7 +78736,6 @@ export interface WwcWrappers {
     espnWwcPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnWwcPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnWwcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnWwcPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnWwcPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnWwcPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnWwcPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;

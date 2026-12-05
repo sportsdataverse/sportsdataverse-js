@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect, useRef } from 'react';
 import clsx from 'clsx';
 import endpoints from '@site/src/playground/endpoints.json';
 import { resolveUrl, resolveFlatUrl, findFlatDef } from '@site/src/playground/resolve.mjs';
+import { espnEndpointApplies } from '@site/src/playground/applies.mjs';
 import { parseEndpoint, SECTIONED_ENDPOINTS, MULTI_TABLE_SECTIONS } from '@site/src/playground/parsers.bundle.mjs';
 import { EXAMPLES, examplesBySport } from '@site/src/playground/examples.js';
 import styles from './styles.module.css';
@@ -75,19 +76,10 @@ const flatMethodName = (api, short) => {
 const espnId = (short) => `espn:${short}`;
 const flatId = (api, short) => `flat:${api}:${short}`;
 
-/**
- * ESPN endpoints applicable to a league = scope in its scopes, on the endpoint's
- * includePrefixes allowlist if any, and on the league's own `endpoints` allowlist if any.
- */
+/** ESPN endpoints applicable to a league (see espnEndpointApplies). */
 function espnEndpointsFor(league) {
-  const scopes = new Set(league.scopes);
   return endpoints.endpoints
-    .filter(
-      (e) =>
-        scopes.has(e.scope) &&
-        (!e.includePrefixes || e.includePrefixes.includes(league.prefix)) &&
-        (!league.endpoints || league.endpoints.includes(e.short))
-    )
+    .filter((e) => espnEndpointApplies(e, league))
     .sort((a, b) => a.short.localeCompare(b.short));
 }
 

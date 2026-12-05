@@ -18,7 +18,6 @@ import type {
   EspnAthleteEventlogParams,
   EspnAthleteGamelogParams,
   EspnAthleteInfoParams,
-  EspnAthleteInjuriesParams,
   EspnAthleteNewsParams,
   EspnAthleteNotesParams,
   EspnAthleteOverviewParams,
@@ -368,51 +367,6 @@ export const espnWwcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams> = (params:
   callWrapper(ATHLETE_INFO_DEF, CFG, params);
 /** snake_case alias of {@link espnWwcPlayerInfo} (py/R parity). */
 export const espn_wwc_player_info = espnWwcPlayerInfo;
-
-const ATHLETE_INJURIES_DEF: WrapperDef = {
-  "short": "athlete_injuries",
-  "family": "core_v2",
-  "scope": "universal",
-  "path": "/{sport}/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries",
-  "pathParams": [
-    {
-      "name": "athlete_id"
-    },
-    {
-      "name": "season"
-    }
-  ],
-  "queryParams": [
-    {
-      "name": "limit",
-      "queryKey": "limit",
-      "default": 1000
-    },
-    {
-      "name": "page",
-      "queryKey": "page",
-      "default": 1
-    }
-  ]
-};
-/**
- * WWC — player injuries (ESPN sports.core.api.espn.com (core v2)).
- *
- * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/seasons/{season}/athletes/{athlete_id}/injuries`
- *
- * @param params.athlete_id - `number | string` — the ESPN athlete id.
- * @param params.season - `number | string` — The year in the league's Core v2 seasons/{year} paths: the year the season ends for the NBA and NHL (2027 for 2026-27), the year it starts for soccer (2026 for 2026-27), and the calendar year for the NFL, MLB and college football.
- * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
- * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
- * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.wwc.espnWwcPlayerInjuries({ athlete_id: '…', season: '…' });
- * @see https://js.sportsdataverse.org/docs/wwc/reference/core#espnwwcplayerinjuries
- */
-export const espnWwcPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>
-  callWrapper(ATHLETE_INJURIES_DEF, CFG, params);
-/** snake_case alias of {@link espnWwcPlayerInjuries} (py/R parity). */
-export const espn_wwc_player_injuries = espnWwcPlayerInjuries;
 
 const ATHLETE_NEWS_DEF: WrapperDef = {
   "short": "athlete_news",

@@ -925,6 +925,18 @@ export const WRAPPERS: WrapperDef[] = [
     "publicShort": "player_injuries",
     "family": "core_v2",
     "scope": "universal",
+    "excludeLeagues": [
+      "usa.1",
+      "mex.1",
+      "uefa.champions",
+      "uefa.europa",
+      "usa.nwsl",
+      "fifa.wwc",
+      "fifa.world",
+      "college-baseball",
+      "college-softball",
+      "cfl"
+    ],
     "path": "/{sport}/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries",
     "pathParams": [
       {

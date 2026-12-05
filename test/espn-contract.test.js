@@ -14,13 +14,14 @@ const FAMILIES = new Set(['site_v2', 'site_v2_alt', 'web_v3', 'core_v2', 'fitt_v
 const NO_SPORT = new Set(['cdn']);
 const SCOPES = new Set(['universal', 'ncaa', 'football', 'mlb', 'golf']);
 
-/** Wrappers applicable to a league = scope in the league's scopes, and on its includePrefixes allowlist if any. */
+/** Wrappers applicable to a league = scope in its scopes, its includePrefixes / excludeLeagues (slug) lists and its own `endpoints` allowlist. */
 function applicable(league) {
   const scopes = new Set(league.scopes);
   return WRAPPERS.filter(
     (w) =>
       scopes.has(w.scope) &&
       (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+      !w.excludeLeagues?.includes(league.league) &&
       (!league.endpoints || league.endpoints.includes(w.short))
   );
 }
@@ -89,6 +90,7 @@ describe('every wrapper is exposed under both names on every applicable league',
         (w) =>
           scopes.has(w.scope) &&
           (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+          !w.excludeLeagues?.includes(league.league) &&
           !league.endpoints.includes(w.short)
       );
       left.length.should.be.above(0);

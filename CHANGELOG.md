@@ -6,6 +6,8 @@ and renders at <https://js.sportsdataverse.org/CHANGELOG>.
 
 ## Unreleased
 
+> **Breaking changes in this minor release:** [`espn_<league>_teams_core` parsed: `$ref`, not `team_$ref`](#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref), [`espn_<league>_player_injuries` requires `season`](#espn_league_player_injuries-requires-season), [`espn_<league>_player_injuries` is removed for ten leagues](#espn_league_player_injuries-is-removed-for-ten-leagues).
+
 ### BREAKING
 
 #### `espn_<league>_teams_core` parsed: the team URL column is `$ref`, not `team_$ref`
@@ -20,7 +22,20 @@ _#144_
 
 - **ESPN:** `espn_<league>_player_injuries` (Core v2) takes a required `season` and requests `/seasons/{season}/athletes/{athlete_id}/injuries`; the unseasoned path answered 404 (a `NoDataError`). It takes `limit` and `page` (mirrors sdv-py #1484). A call without `season` is now a TypeScript type error and throws a missing-parameter error at runtime; since the old route never answered, no working call breaks.
 
+#### `espn_<league>_player_injuries` is removed for ten leagues
+
+_#146 (mirrors sdv-py #1508)_
+
+- **ESPN:** `espn_{mls,ligamx,ucl,uel,nwsl,wc,wwc,college_baseball,college_softball,cfl}_player_injuries` no longer exist: the ten functions and their camelCase twins (`espnMlsPlayerInjuries` and so on), and the pre-v4 `athlete_injuries` aliases of those ten. Calling one throws a `TypeError` (not a function); `sdv.mls.espn_mls_player_injuries` is `undefined`, and in TypeScript it is a compile error (property does not exist). ESPN Core v2 `/seasons/{season}/athletes/{athlete_id}/injuries` answered HTTP 500 for every athlete tried (2026-12-04/05) in nine leagues (MLS, Liga MX, UEFA Champions League, UEFA Europa League, NWSL, Women's World Cup, World Cup, college baseball, college softball), and lists no CFL athletes. Every other league keeps the wrapper, including `soccer` (the generic catch-all, slug `eng.1`) and `epl`. `espnSoccerPlayerInjuries({ league: 'usa.1', ... })` can still reach the dead route, as in sdv-py. Mirrors sdv-py #1508 (`exclude_leagues` on `athlete_injuries`, matched against the league's ESPN slug).
+
 ### Changed
+
+#### Vendor sync to sportsdataverse-py `89e4273cba` (sdv-py #1508, #146)
+
+- The vendored sdv-py codegen YAML, returns schemas and `releases.yaml` follow sportsdataverse-py@89e4273cba1691ec32f7d89a3624f399b341adbf (was 867313aa541f), the merge commit of sdv-py #1508.
+- `tools/codegen/generate.mjs` honours the endpoint-level `exclude_leagues` (ESPN league slugs, `LeagueConfig.league`, not the prefix), as sdv-py's `League.emits` does, and rejects an `exclude_leagues` entry that is no league's slug (the `exclude_leagues` check of sdv-py's `validate_league_keys`; `tools/codegen/league-keys.mjs`); `makeLeagueModule`, the docs playground (UI and proxy, one shared predicate) and the contract tests apply it too.
+- `WrapperDef.excludeLeagues` (new optional field): consumers that derive a league's endpoints from `WRAPPERS` must honour it.
+- sdv-py #1500 re-captured 14 returns schemas. It retypes 11 `pff_api` columns from `list` to `character`, with "JSON-stringified" descriptions, which is what JS's `scalarize` already produced; and it types the `mlb_statcast` schedule's `linescore_innings` `list` (was `character`). JS carries a nested container as JSON text, so the row-type generator maps a `list` column to `string`: `MlbStatcastScheduleRow` keeps `linescore_innings` as `string | null`.
 
 #### Vendor sync to sportsdataverse-py `867313aa54`
 

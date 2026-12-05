@@ -8,6 +8,7 @@ sidebar_position: 2
 
 - **Parsed `espn_<league>_teams_core` names its team URL column `$ref`** — Not `team_$ref`: it reads the Core v2 team index with `parse_items` (sdv-py #1484). Read `row['$ref']`. Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref))
 - **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
+- **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 
 :::
 
@@ -25,7 +26,7 @@ sidebar_position: 2
 
 # `college_baseball` — Core API
 
-82 endpoints on `sdv.college_baseball`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+81 endpoints on `sdv.college_baseball`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
 
 ## `espnCollegeBaseballPlayerAwards`
 
@@ -162,37 +163,6 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 ```js
 await sdv.college_baseball.espnCollegeBaseballPlayerEventlog({ athlete_id: '…' });
 // snake_case alias (py/R parity): sdv.college_baseball.espn_college_baseball_player_eventlog(...)
-```
-
-## `espnCollegeBaseballPlayerInjuries`
-
-COLLEGE_BASEBALL — player injuries (ESPN sports.core.api.espn.com (core v2)).
-
-**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/{season}/athletes/{athlete_id}/injuries`
-
-**Deprecated aliases (pre-v4 names, still callable):** `espn_college_baseball_athlete_injuries` / `espnCollegeBaseballAthleteInjuries`
-
-| API param | JS | required | description |
-|---|---|---|---|
-| `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
-| `{season}` | `season` | yes | `number \| string` — The year in the league's Core v2 seasons/\{year\} paths: the year the season ends for the NBA and NHL (2027 for 2026-27), the year it starts for soccer (2026 for 2026-27), and the calendar year for the NFL, MLB and college football |
-| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
-| `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
-| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
-
-**Returns** (with `{ parsed: true }`, via `parse_items`):
-
-| col_name | type | description |
-|---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
-
-_Rows are untyped `Row[]` (not parity-verified yet)._
-
-**Example:**
-
-```js
-await sdv.college_baseball.espnCollegeBaseballPlayerInjuries({ athlete_id: '…', season: '…' });
-// snake_case alias (py/R parity): sdv.college_baseball.espn_college_baseball_player_injuries(...)
 ```
 
 ## `espnCollegeBaseballPlayerNotes`
