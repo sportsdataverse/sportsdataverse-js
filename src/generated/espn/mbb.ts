@@ -421,7 +421,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mbb.espnMbbPlayerInjuries({ athlete_id: '…', season: '…' });
+ * @example await sdv.mbb.espnMbbPlayerInjuries({ athlete_id: '5041937', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/mbb/reference/core#espnmbbplayerinjuries
  */
 export const espnMbbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>
@@ -657,7 +657,7 @@ const ATHLETE_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mbb.espnMbbPlayerStatsV3({ athlete_id: '…' });
+ * @example await sdv.mbb.espnMbbPlayerStatsV3({ athlete_id: '4684793' });
  * @see https://js.sportsdataverse.org/docs/mbb/reference/web#espnmbbplayerstatsv3
  */
 export const espnMbbPlayerStatsV3: Wrapper<Row[], EspnAthleteStatsParams> = (params: WrapperParams = {}) =>
@@ -846,7 +846,7 @@ const CDN_BOXSCORE_DEF: WrapperDef = {
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @param params.section - `string` — (with `parsed: true`) return just one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of the object of all summary sub-frames.
  * @returns `Promise<ParsedTables>` with `{ parsed: true }` (an object of sub-frames, or the chosen `section`'s `Row[]`); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mbb.espnMbbCdnBoxscore({});
+ * @example await sdv.mbb.espnMbbCdnBoxscore({ game_id: '401708348' });
  * @see https://js.sportsdataverse.org/docs/mbb/reference/cdn#espnmbbcdnboxscore
  */
 export const espnMbbCdnBoxscore: SectionedWrapper<ParsedTables, {}, EspnCdnBoxscoreParams> = (params: WrapperParams = {}) =>
@@ -879,7 +879,7 @@ const CDN_PLAYBYPLAY_DEF: WrapperDef = {
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @param params.section - `string` — (with `parsed: true`) return just one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of the object of all summary sub-frames.
  * @returns `Promise<ParsedTables>` with `{ parsed: true }` (an object of sub-frames, or the chosen `section`'s `Row[]`); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mbb.espnMbbCdnPlaybyplay({});
+ * @example await sdv.mbb.espnMbbCdnPlaybyplay({ game_id: '401708348' });
  * @see https://js.sportsdataverse.org/docs/mbb/reference/cdn#espnmbbcdnplaybyplay
  */
 export const espnMbbCdnPlaybyplay: SectionedWrapper<ParsedTables, {}, EspnCdnPlaybyplayParams> = (params: WrapperParams = {}) =>
@@ -2492,7 +2492,12 @@ const SCOREBOARD_DEF: WrapperDef = {
       "queryKey": "limit",
       "default": 500
     }
-  ]
+  ],
+  "leagueDefaults": {
+    "mbb": {
+      "groups": 50
+    }
+  }
 };
 /**
  * MBB — scoreboard (ESPN site.api.espn.com).
@@ -2502,7 +2507,7 @@ const SCOREBOARD_DEF: WrapperDef = {
  * @param params.dates - `number | string` — One day (YYYYMMDD) or one calendar year (YYYY). A range (YYYYMMDD-YYYYMMDD) is rejected with HTTP 400; request each day, or use the Core v2 `events` wrapper.
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
- * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of men's college basketball.
+ * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of Division I college basketball; default `50` for this league (`null` omits it).
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.

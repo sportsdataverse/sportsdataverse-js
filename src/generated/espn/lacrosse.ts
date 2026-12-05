@@ -128,7 +128,7 @@ const EVENT_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseGame({ event_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseGame({ event_id: '401867221' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrossegame
  */
 export const espnLacrosseGame: Wrapper<Row[], EspnEventParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -163,7 +163,7 @@ const EVENT_BROADCASTS_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseGameBroadcasts({ event_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseGameBroadcasts({ event_id: '401867221' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrossegamebroadcasts
  */
 export const espnLacrosseGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -198,7 +198,7 @@ const EVENT_COMPETITION_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseGameCompetition({ event_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseGameCompetition({ event_id: '401867221' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrossegamecompetition
  */
 export const espnLacrosseGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -237,7 +237,7 @@ const EVENT_COMPETITOR_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseGameTeam({ event_id: '…', team_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseGameTeam({ event_id: '401867221', team_id: '122896' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrossegameteam
  */
 export const espnLacrosseGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -276,7 +276,7 @@ const EVENT_COMPETITOR_LINESCORES_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseGameTeamLinescores({ event_id: '…', team_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseGameTeamLinescores({ event_id: '401867221', team_id: '122896' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrossegameteamlinescores
  */
 export const espnLacrosseGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -311,7 +311,7 @@ const EVENT_COMPETITORS_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseGameTeams({ event_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseGameTeams({ event_id: '401867221' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrossegameteams
  */
 export const espnLacrosseGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -346,7 +346,7 @@ const EVENT_STATUS_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseGameStatus({ event_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseGameStatus({ event_id: '401867221' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrossegamestatus
  */
 export const espnLacrosseGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -411,7 +411,7 @@ const FRANCHISE_DEF: WrapperDef = {
  * @param params.franchise_id - `number | string` — the ESPN franchise id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseFranchise({ franchise_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseFranchise({ franchise_id: '122896' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrossefranchise
  */
 export const espnLacrosseFranchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -521,7 +521,7 @@ const RANKINGS_DEF: WrapperDef = {
  * @param params.league - ESPN league slug override (default `pll`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseRankings({});
+ * @example await sdv.lacrosse.espnLacrosseRankings({ league: 'mens-college-lacrosse' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/additional#espnlacrosserankings
  */
 export const espnLacrosseRankings: Wrapper<Row[], EspnRankingsParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -568,11 +568,11 @@ const SCOREBOARD_DEF: WrapperDef = {
  * @param params.dates - `number | string` — One day (YYYYMMDD) or one calendar year (YYYY). A range (YYYYMMDD-YYYYMMDD) is rejected with HTTP 400; request each day, or use the Core v2 `events` wrapper.
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
- * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of men's college basketball.
+ * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of Division I college basketball.
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseScoreboard({});
+ * @example await sdv.lacrosse.espnLacrosseScoreboard({ dates: '20260801' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/site#espnlacrossescoreboard
  */
 export const espnLacrosseScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -609,7 +609,7 @@ const SEASON_GROUP_DEF: WrapperDef = {
  * @param params.group_id - `number | string` — the `{group_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSeasonGroup({ season: '…', season_type: '…', group_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseSeasonGroup({ season: 2026, season_type: 2, group_id: 118 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrosseseasongroup
  */
 export const espnLacrosseSeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -653,7 +653,7 @@ const SEASON_GROUP_CHILDREN_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSeasonGroupChildren({ season: '…', season_type: '…', group_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseSeasonGroupChildren({ league: 'mens-college-lacrosse', season: 2026, season_type: 2, group_id: 90 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrosseseasongroupchildren
  */
 export const espnLacrosseSeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -697,7 +697,7 @@ const SEASON_GROUP_TEAMS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSeasonGroupTeams({ season: '…', season_type: '…', group_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseSeasonGroupTeams({ season: 2026, season_type: 2, group_id: 118 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrosseseasongroupteams
  */
 export const espnLacrosseSeasonGroupTeams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -730,7 +730,7 @@ const SEASON_GROUPS_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSeasonGroups({ season: '…', season_type: '…' });
+ * @example await sdv.lacrosse.espnLacrosseSeasonGroups({ season: 2026, season_type: 2 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrosseseasongroups
  */
 export const espnLacrosseSeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -759,7 +759,7 @@ const SEASON_INFO_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSeasonInfo({ season: '…' });
+ * @example await sdv.lacrosse.espnLacrosseSeasonInfo({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrosseseasoninfo
  */
 export const espnLacrosseSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -816,7 +816,7 @@ const SEASON_TEAM_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSeasonTeam({ season: '…', team_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseSeasonTeam({ season: 2026, team_id: '122896' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrosseseasonteam
  */
 export const espnLacrosseSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -858,7 +858,7 @@ const SEASON_TEAMS_DEF: WrapperDef = {
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSeasonTeams({ season: '…' });
+ * @example await sdv.lacrosse.espnLacrosseSeasonTeams({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrosseseasonteams
  */
 export const espnLacrosseSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -891,7 +891,7 @@ const SEASON_TYPE_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSeasonType({ season: '…', season_type: '…' });
+ * @example await sdv.lacrosse.espnLacrosseSeasonType({ season: 2026, season_type: 2 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrosseseasontype
  */
 export const espnLacrosseSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -920,7 +920,7 @@ const SEASON_TYPES_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSeasonTypes({ season: '…' });
+ * @example await sdv.lacrosse.espnLacrosseSeasonTypes({ season: 2026 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrosseseasontypes
  */
 export const espnLacrosseSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -957,7 +957,7 @@ const SEASON_WEEK_RANKINGS_DEF: WrapperDef = {
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSeasonWeekRankings({ season: '…', season_type: '…', week: '…' });
+ * @example await sdv.lacrosse.espnLacrosseSeasonWeekRankings({ league: 'mens-college-lacrosse', season: 2026, season_type: 2, week: 1 });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/additional#espnlacrosseseasonweekrankings
  */
 export const espnLacrosseSeasonWeekRankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -1059,7 +1059,7 @@ const SUMMARY_DEF: WrapperDef = {
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @param params.section - `string` — (with `parsed: true`) return just one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of the object of all summary sub-frames.
  * @returns `Promise<ParsedTables>` with `{ parsed: true }` (an object of sub-frames, or the chosen `section`'s `Row[]`); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseSummary({});
+ * @example await sdv.lacrosse.espnLacrosseSummary({ event_id: '401867221' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/site#espnlacrossesummary
  */
 export const espnLacrosseSummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -1088,7 +1088,7 @@ const TEAM_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseTeam({ team_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseTeam({ team_id: '122896' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/site#espnlacrosseteam
  */
 export const espnLacrosseTeam: Wrapper<Row[], EspnTeamParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -1117,7 +1117,7 @@ const TEAM_CORE_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseTeamCore({ team_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseTeamCore({ team_id: '122896' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/core#espnlacrosseteamcore
  */
 export const espnLacrosseTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam> = (params: WrapperParams = {}) =>
@@ -1152,7 +1152,7 @@ const TEAM_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.lacrosse.espnLacrosseTeamSchedule({ team_id: '…' });
+ * @example await sdv.lacrosse.espnLacrosseTeamSchedule({ team_id: '122896' });
  * @see https://js.sportsdataverse.org/docs/lacrosse/reference/site#espnlacrosseteamschedule
  */
 export const espnLacrosseTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam> = (params: WrapperParams = {}) =>

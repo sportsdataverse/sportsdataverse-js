@@ -9,6 +9,7 @@ sidebar_position: 2
 - **Parsed `espn_<league>_teams_core` names its team URL column `$ref`** — Not `team_$ref`: it reads the Core v2 team index with `parse_items` (sdv-py #1484). Read `row['$ref']`. Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref))
 - **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
+- **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
 
 :::
 
@@ -47,7 +48,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseGame({ event_id: '…' });
+await sdv.lacrosse.espnLacrosseGame({ event_id: '401867221' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_game(...)
 ```
 
@@ -75,7 +76,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseGameBroadcasts({ event_id: '…' });
+await sdv.lacrosse.espnLacrosseGameBroadcasts({ event_id: '401867221' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_game_broadcasts(...)
 ```
 
@@ -99,7 +100,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseGameCompetition({ event_id: '…' });
+await sdv.lacrosse.espnLacrosseGameCompetition({ event_id: '401867221' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_game_competition(...)
 ```
 
@@ -124,7 +125,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseGameTeam({ event_id: '…', team_id: '…' });
+await sdv.lacrosse.espnLacrosseGameTeam({ event_id: '401867221', team_id: '122896' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_game_team(...)
 ```
 
@@ -149,7 +150,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseGameTeamLinescores({ event_id: '…', team_id: '…' });
+await sdv.lacrosse.espnLacrosseGameTeamLinescores({ event_id: '401867221', team_id: '122896' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_game_team_linescores(...)
 ```
 
@@ -177,7 +178,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseGameTeams({ event_id: '…' });
+await sdv.lacrosse.espnLacrosseGameTeams({ event_id: '401867221' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_game_teams(...)
 ```
 
@@ -201,7 +202,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseGameStatus({ event_id: '…' });
+await sdv.lacrosse.espnLacrosseGameStatus({ event_id: '401867221' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_game_status(...)
 ```
 
@@ -252,7 +253,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseFranchise({ franchise_id: '…' });
+await sdv.lacrosse.espnLacrosseFranchise({ franchise_id: '122896' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_franchise(...)
 ```
 
@@ -326,7 +327,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseSeasonGroup({ season: '…', season_type: '…', group_id: '…' });
+await sdv.lacrosse.espnLacrosseSeasonGroup({ season: 2026, season_type: 2, group_id: 118 });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_season_group(...)
 ```
 
@@ -356,7 +357,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseSeasonGroupChildren({ season: '…', season_type: '…', group_id: '…' });
+await sdv.lacrosse.espnLacrosseSeasonGroupChildren({ league: 'mens-college-lacrosse', season: 2026, season_type: 2, group_id: 90 });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_season_group_children(...)
 ```
 
@@ -386,7 +387,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseSeasonGroupTeams({ season: '…', season_type: '…', group_id: '…' });
+await sdv.lacrosse.espnLacrosseSeasonGroupTeams({ season: 2026, season_type: 2, group_id: 118 });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_season_group_teams(...)
 ```
 
@@ -414,7 +415,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseSeasonGroups({ season: '…', season_type: '…' });
+await sdv.lacrosse.espnLacrosseSeasonGroups({ season: 2026, season_type: 2 });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_season_groups(...)
 ```
 
@@ -437,7 +438,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseSeasonInfo({ season: '…' });
+await sdv.lacrosse.espnLacrosseSeasonInfo({ season: 2026 });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_season_info(...)
 ```
 
@@ -483,7 +484,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseSeasonTeam({ season: '…', team_id: '…' });
+await sdv.lacrosse.espnLacrosseSeasonTeam({ season: 2026, team_id: '122896' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_season_team(...)
 ```
 
@@ -512,7 +513,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseSeasonTeams({ season: '…' });
+await sdv.lacrosse.espnLacrosseSeasonTeams({ season: 2026 });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_season_teams(...)
 ```
 
@@ -536,7 +537,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseSeasonType({ season: '…', season_type: '…' });
+await sdv.lacrosse.espnLacrosseSeasonType({ season: 2026, season_type: 2 });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_season_type(...)
 ```
 
@@ -563,7 +564,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseSeasonTypes({ season: '…' });
+await sdv.lacrosse.espnLacrosseSeasonTypes({ season: 2026 });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_season_types(...)
 ```
 
@@ -613,7 +614,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.lacrosse.espnLacrosseTeamCore({ team_id: '…' });
+await sdv.lacrosse.espnLacrosseTeamCore({ team_id: '122896' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_team_core(...)
 ```
 

@@ -444,7 +444,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mlb.espnMlbPlayerInjuries({ athlete_id: '…', season: '…' });
+ * @example await sdv.mlb.espnMlbPlayerInjuries({ athlete_id: '4837406', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/core#espnmlbplayerinjuries
  */
 export const espnMlbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>
@@ -680,7 +680,7 @@ const ATHLETE_STATS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mlb.espnMlbPlayerStatsV3({ athlete_id: '…' });
+ * @example await sdv.mlb.espnMlbPlayerStatsV3({ athlete_id: '39832' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/web#espnmlbplayerstatsv3
  */
 export const espnMlbPlayerStatsV3: Wrapper<Row[], EspnAthleteStatsParams> = (params: WrapperParams = {}) =>
@@ -869,7 +869,7 @@ const CDN_BOXSCORE_DEF: WrapperDef = {
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @param params.section - `string` — (with `parsed: true`) return just one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of the object of all summary sub-frames.
  * @returns `Promise<ParsedTables>` with `{ parsed: true }` (an object of sub-frames, or the chosen `section`'s `Row[]`); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mlb.espnMlbCdnBoxscore({});
+ * @example await sdv.mlb.espnMlbCdnBoxscore({ game_id: '401696358' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/cdn#espnmlbcdnboxscore
  */
 export const espnMlbCdnBoxscore: SectionedWrapper<ParsedTables, {}, EspnCdnBoxscoreParams> = (params: WrapperParams = {}) =>
@@ -902,7 +902,7 @@ const CDN_PLAYBYPLAY_DEF: WrapperDef = {
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @param params.section - `string` — (with `parsed: true`) return just one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of the object of all summary sub-frames.
  * @returns `Promise<ParsedTables>` with `{ parsed: true }` (an object of sub-frames, or the chosen `section`'s `Row[]`); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mlb.espnMlbCdnPlaybyplay({});
+ * @example await sdv.mlb.espnMlbCdnPlaybyplay({ game_id: '401696358' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/cdn#espnmlbcdnplaybyplay
  */
 export const espnMlbCdnPlaybyplay: SectionedWrapper<ParsedTables, {}, EspnCdnPlaybyplayParams> = (params: WrapperParams = {}) =>
@@ -949,7 +949,7 @@ const CDN_SCHEDULE_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mlb.espnMlbCdnSchedule({});
+ * @example await sdv.mlb.espnMlbCdnSchedule({ date: '20250415' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/cdn#espnmlbcdnschedule
  */
 export const espnMlbCdnSchedule: Wrapper<Row[], EspnCdnScheduleParams> = (params: WrapperParams = {}) =>
@@ -996,7 +996,7 @@ const CDN_SCOREBOARD_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mlb.espnMlbCdnScoreboard({});
+ * @example await sdv.mlb.espnMlbCdnScoreboard({ date: '20250415' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/cdn#espnmlbcdnscoreboard
  */
 export const espnMlbCdnScoreboard: Wrapper<Row[], EspnCdnScoreboardParams> = (params: WrapperParams = {}) =>
@@ -2410,7 +2410,7 @@ const SCOREBOARD_DEF: WrapperDef = {
  * @param params.dates - `number | string` — One day (YYYYMMDD) or one calendar year (YYYY). A range (YYYYMMDD-YYYYMMDD) is rejected with HTTP 400; request each day, or use the Core v2 `events` wrapper.
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
- * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of men's college basketball.
+ * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of Division I college basketball.
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.

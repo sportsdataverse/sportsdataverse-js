@@ -36,8 +36,16 @@ function cleanQuery(
   for (const [k, v] of Object.entries(def.fixedParams ?? {})) out[k] = lookup(params, k) ?? v;
   // sdv-py league_query: the league slug as a query param (a leagueParam league honours a `league` override).
   if (def.leagueQuery) out[def.leagueQuery] = (cfg.leagueParam ? lookup(params, "league") : undefined) ?? cfg.league;
+  const leagueDefaults = def.leagueDefaults?.[cfg.prefix];
   for (const qp of def.queryParams) {
-    const v = applyTransform(qp.transform, lookup(params, qp.name) ?? qp.default);
+    // caller's value, else this league's default (sdv-py league_defaults REPLACES the param default), else the param's own default.
+    // For a league-defaulted param an explicit `null` sends nothing (sdv-py `groups=None`) and `''` counts as omitted;
+    // `undefined` is "omitted". A param with no league default keeps the old fallback (null -> its own default).
+    const given = lookup(params, qp.name);
+    const leagueDefault = leagueDefaults?.[qp.name];
+    const optOut = params[qp.name] === null || params[toCamel(qp.name)] === null;
+    const own = leagueDefault !== undefined && given === '' ? undefined : given;
+    const v = applyTransform(qp.transform, own ?? (leagueDefault === undefined ? qp.default : optOut ? undefined : leagueDefault));
     if (v !== undefined && v !== null) out[qp.queryKey] = v;
   }
   return Object.keys(out).length ? out : undefined;

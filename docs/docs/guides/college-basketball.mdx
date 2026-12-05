@@ -30,6 +30,8 @@ const games = await sdv.mbb.espnMbbScoreboard({ parsed: true });
 console.table(games);
 ```
 
+`espnMbbScoreboard` and `espnWbbScoreboard` send `groups=50` (Division I) unless you pass `groups`; ESPN's own default is a short featured list. Pass another group id to change it, or `groups: null` to send none.
+
 Live and inline (men's). Swap `league="wbb"` for the women's board:
 
 <RunCell league="mbb" endpoint="espn:scoreboard" parsed title="Men's CBB scoreboard — live" />

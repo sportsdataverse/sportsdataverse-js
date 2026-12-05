@@ -114,7 +114,7 @@ function fieldsFor(sel) {
     fields.push({
       name: p.name,
       required: false,
-      def: p.default,
+      def: sel.def.leagueDefaults?.[sel.lg?.prefix]?.[p.name] ?? p.default,
       kind: 'query',
       options: ENUM_PARAMS[p.name],
     });
