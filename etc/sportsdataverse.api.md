@@ -6741,6 +6741,7 @@ export interface LaligaWrappers {
 
 // @public
 export interface LeagueConfig {
+    deprecatedApis?: Partial<Record<EspnFamily, string>>;
     endpoints?: string[];
     // (undocumented)
     league: string;

@@ -35,7 +35,7 @@ import SourcesCovered from '@site/src/components/SourcesCovered';
 ```js
 import sdv from 'sportsdataverse';
 
-await sdv.golf.espnGolfScoreboard({});
+await sdv.golf.espnGolfScoreboard({ league: 'pga' });
 ```
 
 ## Reference families

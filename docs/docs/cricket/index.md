@@ -35,7 +35,7 @@ import SourcesCovered from '@site/src/components/SourcesCovered';
 ```js
 import sdv from 'sportsdataverse';
 
-await sdv.cricket.espnCricketScoreboard({});
+await sdv.cricket.espnCricketScoreboard({ league: 'eng.1' });
 ```
 
 ## Reference families

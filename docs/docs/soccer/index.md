@@ -35,7 +35,7 @@ import SourcesCovered from '@site/src/components/SourcesCovered';
 ```js
 import sdv from 'sportsdataverse';
 
-await sdv.soccer.espnSoccerScoreboard({});
+await sdv.soccer.espnSoccerScoreboard({ league: 'eng.1' });
 ```
 
 ## Reference families

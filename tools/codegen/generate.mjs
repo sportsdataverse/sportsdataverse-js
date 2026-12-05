@@ -546,11 +546,21 @@ const FLAT_NAME_RULE = {};
 /** Pre-v4 short per flat endpoint, when JS shipped a different one (`<api>.<short>` -> legacy short). */
 const FLAT_LEGACY_SHORT = new Map();
 
+/**
+ * sdv-py ESPN API name (`doc.api`, e.g. `espn_core_v2`) -> the URL family slugs its
+ * endpoints use (the file `host` plus any per-endpoint `host` override). Filled by
+ * `loadWrappers`; `loadLeagues` maps a league's `deprecated_apis` through it.
+ */
+const ESPN_API_FAMILIES = new Map();
+
 function loadWrappers() {
   const wrappers = [];
   for (const stem of FAMILY_FILES) {
     const doc = parse(readFileSync(join(endpointsDir, `${stem}.yaml`), "utf8"));
     const fileHost = doc.host;
+    const families = new Set([fileHost]);
+    for (const ep of doc.endpoints ?? []) if (ep.host) families.add(ep.host);
+    ESPN_API_FAMILIES.set(doc.api, families);
     for (const ep of doc.endpoints ?? []) {
       const publicShort = conventionRename(ep.short);
       // sdv-py spec.load_espn_api: a family-level fixed_params merges into each
@@ -651,15 +661,64 @@ function loadLeaguesDoc() {
 }
 
 function loadLeagues(doc) {
-  return (doc.leagues ?? []).map((l) => ({
-    prefix: l.prefix,
-    sport: l.sport,
-    league: l.league,
-    scopes: l.scopes,
-    ...(l.league_param ? { leagueParam: true } : {}),
-    // sdv-py's per-league short allowlist (spec.py League.emits); carried on the runtime LeagueConfig for makeLeagueModule
-    ...(l.endpoints?.length ? { endpoints: l.endpoints } : {}),
-  }));
+  return (doc.leagues ?? []).map((l) => {
+    const deprecatedApis = leagueDeprecatedApis(l);
+    return {
+      prefix: l.prefix,
+      sport: l.sport,
+      league: l.league,
+      scopes: l.scopes,
+      ...(l.league_param ? { leagueParam: true } : {}),
+      // sdv-py's per-league short allowlist (spec.py League.emits); carried on the runtime LeagueConfig for makeLeagueModule
+      ...(l.endpoints?.length ? { endpoints: l.endpoints } : {}),
+      ...(deprecatedApis ? { deprecatedApis } : {}),
+    };
+  });
+}
+
+/**
+ * sdv-py leagues.yaml `deprecated_apis` (`{ <ESPN API>: <reason> }`, e.g. cricket's
+ * `espn_core_v2`): every wrapper of that API on this league is deprecated. Returned
+ * keyed by the API's URL family slug(s) (`{ core_v2: reason }`), the key `callWrapper`
+ * reads off `def.family`. Mirrors sdv-py spec.py `_deprecated_apis` + generate.py:
+ * a blank reason or an API that is not an ESPN family file fails; the reason is
+ * whitespace-collapsed. A family shared by two API files would deprecate the other
+ * API's endpoints too, so that fails as well. `undefined` when the league has none.
+ */
+function leagueDeprecatedApis(l) {
+  const raw = l.deprecated_apis;
+  if (raw == null) return undefined;
+  if (typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error(`leagues.yaml ${l.prefix}: deprecated_apis must map an ESPN API to a reason`);
+  }
+  const out = {};
+  for (const [api, reason] of Object.entries(raw)) {
+    const families = ESPN_API_FAMILIES.get(api);
+    if (!families) throw new Error(`leagues.yaml ${l.prefix}: deprecated_apis names no ESPN API: ${api}`);
+    const text = String(reason ?? "").split(/\s+/).filter(Boolean).join(" ");
+    if (!text) throw new Error(`leagues.yaml ${l.prefix}: deprecated_apis.${api} needs a reason`);
+    for (const family of families) {
+      for (const [other, fams] of ESPN_API_FAMILIES) {
+        if (other !== api && fams.has(family)) {
+          throw new Error(`leagues.yaml ${l.prefix}: deprecated_apis.${api}: family ${family} is shared with ${other}`);
+        }
+      }
+      out[family] = text;
+    }
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+/** The deprecation reason of a wrapper on a league (`deprecated_apis`), or `undefined`. */
+function espnDeprecation(league, w) {
+  return league.deprecatedApis?.[w.family];
+}
+
+/** League-page bullet(s) naming each deprecated ESPN API family and why ("" when none). */
+function deprecatedApisLines(league) {
+  return Object.entries(league.deprecatedApis ?? {})
+    .map(([family, reason]) => `- **deprecated:** every ${ESPN_FAMILY_LABEL[family] ?? family} wrapper. ${mdxProse(reason)}\n`)
+    .join("");
 }
 
 // ---------------------------------------------------------------------------
@@ -844,6 +903,17 @@ const ESPN_PARAM_DOC = {
   xhr: "`1`: ask espn.com for the page's JSON instead of HTML (fixed)",
 };
 
+/**
+ * MDX-escape `{ } < >` outside code spans (a bare `{` opens an MDX expression, a `<` a
+ * tag; test/docs-mdx.test.js): sdv-py's ESPN param descriptions name paths like
+ * seasons/{year} in prose.
+ */
+const mdxProse = (s) =>
+  s
+    .split(/(`[^`]*`)/)
+    .map((part, i) => (i % 2 ? part : part.replace(/[{}<>]/g, (c) => `\\${c}`)))
+    .join("");
+
 /** `\`<TS type>\` — <description>` for a `@param` / a docs cell. */
 const paramDoc = (specKey, p, kind, apiLabel) => {
   const { ts, text } = paramDescription(specKey, p, kind, apiLabel);
@@ -871,6 +941,7 @@ function renderWrittenEspnModule(league, wrappers) {
       scopes: league.scopes,
       ...(league.leagueParam ? { leagueParam: true } : {}),
       ...(league.publicShorts ? { publicShorts: league.publicShorts } : {}),
+      ...(league.deprecatedApis ? { deprecatedApis: league.deprecatedApis } : {}),
     },
     null,
     2
@@ -928,6 +999,9 @@ function renderWrittenEspnModule(league, wrappers) {
     jsdoc += ` * **Endpoint:** \`GET ${host}${httpPath}${fixedQuery(w)}\`\n`;
     const pyNote = pyHandwrittenNote(league, w);
     if (pyNote) jsdoc += ` *\n * Note: ${pyNote}\n`;
+    // sdv-py leagues.yaml `deprecated_apis`: callWrapper warns once per process (SDV_DEPRECATED_ENDPOINT).
+    const deprecation = espnDeprecation(league, w);
+    if (deprecation) jsdoc += ` *\n * Deprecated: warns once per process when called. ${deprecation}\n`;
     if (league.leagueParam) {
       jsdoc +=
         ` *\n * @param params.league - ESPN league slug override ` +
@@ -960,19 +1034,22 @@ function renderWrittenEspnModule(league, wrappers) {
           .join(", ")} }`
       : "{}";
     jsdoc += ` * @example await sdv.${league.prefix}.${camel}(${exampleArgs});\n`;
-    jsdoc += ` * @see ${DOCS_URL}/docs/${league.prefix}/reference/${referenceGroupFor(w)}#${slug(camel)}\n */\n`;
+    jsdoc += ` * @see ${DOCS_URL}/docs/${league.prefix}/reference/${referenceGroupFor(w)}#${slug(camel)}\n`;
+    const deprecatedTag = deprecation ? ` @deprecated ${deprecation}` : "";
+    if (deprecation) jsdoc += ` * @deprecated ${deprecation}\n`;
+    jsdoc += ` */\n`;
 
     body += `\nconst ${defConst}: WrapperDef = ${defLiteral};\n`;
     body += jsdoc;
     // The summary dispatcher's parsed result is every sub-frame as a dict; `section` picks one.
     const params = `${espnParamsName(w.short)}${league.leagueParam ? " & LeagueParam" : ""}`;
     const espnType = isSummary ? `SectionedWrapper<ParsedTables, {}, ${params}>` : `Wrapper<Row[], ${params}>`;
-    const memberDoc = `${summary} \`GET ${host}${httpPath}${fixedQuery(w)}\``;
+    const memberDoc = `${summary} \`GET ${host}${httpPath}${fixedQuery(w)}\`${deprecatedTag}`;
     nsMember(league.prefix, camel, espnType, memberDoc);
     nsMember(league.prefix, snake, espnType, memberDoc);
     body += `export const ${camel}: ${espnType} = (params: WrapperParams = {}) =>\n`;
     body += `  callWrapper(${defConst}, CFG, params);\n`;
-    body += `/** snake_case alias of {@link ${camel}} (py/R parity). */\n`;
+    body += `/** snake_case alias of {@link ${camel}} (py/R parity).${deprecatedTag} */\n`;
     body += `export const ${snake} = ${camel};\n`;
   }
 
@@ -1381,6 +1458,7 @@ function renderLeaguePage(league, wrappers, position, flatWrappers = []) {
     `- **sport slug:** \`${league.sport}\`\n` +
     `- **league slug:** \`${league.league}\`${league.leagueParam ? " *(default; override with a `league` param)*" : ""}\n` +
     `- **scopes:** ${league.scopes.map((s) => `\`${s}\``).join(", ")}\n` +
+    deprecatedApisLines(league) +
     `- **wrappers:** ${applicable.length}${flatApplicable.length ? ` *(+ ${flatApplicable.length} native)*` : ""}\n\n` +
     `Every endpoint is called as \`sdv.${league.prefix}.${scoreboard.replace("Scoreboard", "<Endpoint>")}(params)\`. ` +
     `Each method is also available under its snake_case name ` +
@@ -1476,6 +1554,12 @@ function renderFunctionBlock(league, wrapper, parserMap) {
   let body = `\n## \`${camel}\`\n\n`;
   body += `${summary}\n\n`;
   body += `**Endpoint URL:** \`GET ${host}${httpPath}${fixedQuery(wrapper)}\`\n\n`;
+  const deprecation = espnDeprecation(league, wrapper);
+  if (deprecation) {
+    body +=
+      `:::warning Deprecated\n\n\`${camel}\` warns once per process when called ` +
+      `(\`DeprecationWarning\`, code \`SDV_DEPRECATED_ENDPOINT\`). ${mdxProse(deprecation)}\n\n:::\n\n`;
+  }
   body += deprecatedNote(aliasesOf(ALIASES.espn[league.prefix], snake));
   const pyNote = pyHandwrittenNote(league, wrapper);
   if (pyNote) body += `> **Note:** ${pyNote}\n\n`;
@@ -1490,11 +1574,11 @@ function renderFunctionBlock(league, wrapper, parserMap) {
   }
   for (const p of wrapper.pathParams) {
     const req = p.required === false || p.default !== undefined || p.defaultFrom !== undefined ? "no" : "yes";
-    rows.push([`\`{${p.name}}\``, `\`${p.name}\``, req, escapeCell(paramDoc(`espn.${wrapper.short}`, p, "path"))]);
+    rows.push([`\`{${p.name}}\``, `\`${p.name}\``, req, mdxProse(escapeCell(paramDoc(`espn.${wrapper.short}`, p, "path")))]);
   }
   for (const p of wrapper.queryParams) {
     const apiName = p.queryKey || p.name;
-    rows.push([`\`${apiName}\``, `\`${p.name}\``, "no", escapeCell(paramDoc(`espn.${wrapper.short}`, p, "query", "ESPN"))]);
+    rows.push([`\`${apiName}\``, `\`${p.name}\``, "no", mdxProse(escapeCell(paramDoc(`espn.${wrapper.short}`, p, "query", "ESPN")))]);
   }
   rows.push(["—", "`parsed`", "no", "`boolean` — return tidy rows instead of raw JSON"]);
   if (SECTIONED_SHORTS.has(wrapper.short)) {
@@ -1618,6 +1702,7 @@ function renderWrittenLeagueIndex(league, wrappers, groups) {
     `- **sport slug:** \`${league.sport}\`\n` +
     `- **league slug:** \`${league.league}\`\n` +
     `- **scopes:** ${league.scopes.map((s) => `\`${s}\``).join(", ")}\n` +
+    deprecatedApisLines(league) +
     `- **wrappers:** ${applicable.length}\n\n` +
     `\`sdv.${league.prefix}\` is composed from **written, documented source** ` +
     `(\`src/generated/espn/${league.prefix}.ts\`) — a phased proof of converting the ` +
@@ -1628,7 +1713,8 @@ function renderWrittenLeagueIndex(league, wrappers, groups) {
     `parity with the Python / R packages.\n\n` +
     "```js\n" +
     `import sdv from 'sportsdataverse';\n\n` +
-    `await sdv.${league.prefix}.${scoreboard}({});\n` +
+    // a league_param catch-all names its default league, as renderLeaguePage does
+    `await sdv.${league.prefix}.${scoreboard}(${league.leagueParam ? `{ league: '${league.league}' }` : "{}"});\n` +
     "```\n\n" +
     `## Reference families\n\n` +
     `Endpoints are grouped by ESPN API family. Pick a page for its per-function ` +

@@ -1,19 +1,7 @@
-import { WRAPPER_TABLES, callWrapper, toCamel } from "../core/espn.js";
+import { WRAPPER_TABLES, callWrapper, espnPublicName, toCamel } from "../core/espn.js";
 import { aliasesFor, withDeprecatedAliases } from "../core/deprecation.js";
 import { ESPN_DEPRECATED_ALIASES } from "../generated/aliases.js";
-import { LEAGUES } from "../generated/leagues.js";
-import type { LeagueConfig, WrapperDef, WrapperFn } from "../core/types.js";
-
-/**
- * A wrapper's v4 public snake_case name on a league: sdv-py's name
- * (`espn_nba_player_gamelog`, `espn_nba_player_stats_v3`). League-specific
- * overrides come from `cfg.publicShorts`, else from the generated league of the
- * same prefix.
- */
-export function espnPublicName(cfg: LeagueConfig, def: WrapperDef): string {
-  const overrides = cfg.publicShorts ?? LEAGUES.find((l) => l.prefix === cfg.prefix)?.publicShorts;
-  return `espn_${cfg.prefix}_${overrides?.[def.short] ?? def.publicShort ?? def.short}`;
-}
+import type { LeagueConfig, WrapperFn } from "../core/types.js";
 
 /**
  * Build a league's cross-league ESPN surface: for each wrapper in the league's

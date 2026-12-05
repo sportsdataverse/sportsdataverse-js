@@ -2,8 +2,9 @@ import should from 'should';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import sdv, { LEAGUES, WRAPPERS, configure, resetConfig } from '../dist/index.js';
+import sdv, { DEPRECATED_ENDPOINT_CODE, LEAGUES, WRAPPERS, configure, resetConfig } from '../dist/index.js';
 import { resolveRequest } from '../dist/core/espn.js';
+import { captureWarnings } from './helpers/warnings.mjs';
 import { ESPN_ENDPOINT_PARSERS, SECTIONED_ENDPOINTS, parserForEndpoint } from '../dist/parsers/espn.js';
 
 // Every exported ESPN wrapper, on every league that exposes it, CALLED (no network). espn-contract.test.js
@@ -101,22 +102,32 @@ describe('every generated ESPN wrapper, called through a stub transport', () => 
       wrappers.length.should.be.above(0, `${league.prefix}: no applicable wrappers`); // never passes vacuously
       const ns = sdv[league.prefix];
       served = RAW;
-      for (const w of wrappers) {
-        const pub = league.publicShorts?.[w.short] ?? w.publicShort ?? w.short;
-        const fn = ns[toCamel(`espn_${league.prefix}_${pub}`)];
-        (typeof fn).should.equal('function', `${league.prefix}.${pub}`);
-        for (const [kind, params] of [
-          ['minimal', minimalParams(league, w)],
-          ['every param', fullParams(league, w)],
-        ]) {
-          const want = resolveRequest(w, league, params);
-          seen = null;
-          const got = await fn(structuredClone(params));
-          should.exist(seen, `${w.short} (${kind}): no request`);
-          seen.url.should.equal(want.url, `${w.short} (${kind}): url`);
-          defined(seen.query).should.eql(defined(want.query), `${w.short} (${kind}): query`);
-          got.should.eql(RAW, `${w.short} (${kind}): raw payload`);
+      // a wrapper of an API the league deprecates (leagues.yaml deprecated_apis) warns before it fetches
+      const warnings = await captureWarnings(async () => {
+        for (const w of wrappers) {
+          const pub = league.publicShorts?.[w.short] ?? w.publicShort ?? w.short;
+          const fn = ns[toCamel(`espn_${league.prefix}_${pub}`)];
+          (typeof fn).should.equal('function', `${league.prefix}.${pub}`);
+          for (const [kind, params] of [
+            ['minimal', minimalParams(league, w)],
+            ['every param', fullParams(league, w)],
+          ]) {
+            const want = resolveRequest(w, league, params);
+            seen = null;
+            const got = await fn(structuredClone(params));
+            should.exist(seen, `${w.short} (${kind}): no request`);
+            seen.url.should.equal(want.url, `${w.short} (${kind}): url`);
+            defined(seen.query).should.eql(defined(want.query), `${w.short} (${kind}): query`);
+            got.should.eql(RAW, `${w.short} (${kind}): raw payload`);
+          }
         }
+      });
+      for (const warning of warnings) {
+        warning.code.should.equal(DEPRECATED_ENDPOINT_CODE, `${league.prefix}: unexpected warning ${warning.message}`);
+        const name = warning.message.slice(0, warning.message.indexOf('('));
+        const w = wrappers.find((d) => `espn_${league.prefix}_${league.publicShorts?.[d.short] ?? d.publicShort ?? d.short}` === name);
+        should.exist(w, `${league.prefix}: ${name} warned but is no wrapper of this league`);
+        should.exist(league.deprecatedApis?.[w.family], `${league.prefix}: ${name} warned but its API is not deprecated`);
       }
     });
   }

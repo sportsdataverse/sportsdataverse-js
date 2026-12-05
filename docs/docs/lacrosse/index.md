@@ -35,7 +35,7 @@ import SourcesCovered from '@site/src/components/SourcesCovered';
 ```js
 import sdv from 'sportsdataverse';
 
-await sdv.lacrosse.espnLacrosseScoreboard({});
+await sdv.lacrosse.espnLacrosseScoreboard({ league: 'pll' });
 ```
 
 ## Reference families
