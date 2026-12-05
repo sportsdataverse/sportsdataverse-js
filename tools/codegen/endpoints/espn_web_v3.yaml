@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@89e4273cba1691ec32f7d89a3624f399b341adbf
+# VENDORED from sportsdataverse/sportsdataverse-py@40159bbf647daa4971b482c2f559e685ff33b6b2
 # tools/codegen/endpoints/espn_web_v3.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/espn_web_v3.yaml; shared changes land in sdv-py first.
@@ -72,6 +72,8 @@ endpoints:
   example_args:
     athlete_id: '4239'
 - short: leaders
+  related:
+    season_type_leaders: 'Core v2 leaders by category, raw JSON only: pass ``return_parsed=False`` (the parsed frame is empty).'
   scope: universal
   path: /{sport}/{league}/statistics/byathlete
   # Live-probed 2026-10-26 (cfb 2023, nba 2024): football takes category as '<group>:<category>'

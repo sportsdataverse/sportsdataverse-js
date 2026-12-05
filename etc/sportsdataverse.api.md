@@ -11051,6 +11051,21 @@ export interface LoadCfbPlayerBoxRow {
 }
 
 // @public
+export interface LoadCfbPlayersCrosswalkRow {
+    [column: string]: unknown;
+    cbs_player_id?: string | null;
+    cbs_player_name?: string | null;
+    espn_athlete_id?: string | null;
+    espn_player_name?: string | null;
+    espn_team_id?: string | null;
+    fox_athlete_id?: string | null;
+    fox_player_name?: string | null;
+    season?: number | null;
+    yahoo_player_id?: string | null;
+    yahoo_player_name?: string | null;
+}
+
+// @public
 export interface LoadCfbPlayParticipantsRow {
     [column: string]: unknown;
     assisted_by_player_id?: string | null;

@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@89e4273cba1691ec32f7d89a3624f399b341adbf
+# VENDORED from sportsdataverse/sportsdataverse-py@40159bbf647daa4971b482c2f559e685ff33b6b2
 # tools/codegen/endpoints/nhl_api_web.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/nhl_api_web.yaml; shared changes land in sdv-py first.

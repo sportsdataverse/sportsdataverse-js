@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 76 dataset loaders for `sdv.cfb`: each reads a published
+// 77 dataset loaders for `sdv.cfb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -25,6 +25,7 @@ import type {
   LoadCfbTeamTalentRow,
   LoadCfbTeamsCrosswalkRow,
   LoadCfbScheduleCrosswalkRow,
+  LoadCfbPlayersCrosswalkRow,
   LoadCfbTeamBoxRow,
   LoadCfbPlayerBoxRow,
   LoadCfbDrivesRow,
@@ -400,6 +401,30 @@ const LOAD_CFB_SCHEDULE_CROSSWALK: ReleaseLoaderDef = {"fn":"load_cfb_schedule_c
 export const loadCfbScheduleCrosswalk = seasonLoader<LoadCfbScheduleCrosswalkRow>(LOAD_CFB_SCHEDULE_CROSSWALK);
 /** snake_case alias of {@link loadCfbScheduleCrosswalk} (py/R parity). */
 export const load_cfb_schedule_crosswalk = loadCfbScheduleCrosswalk;
+
+const LOAD_CFB_PLAYERS_CROSSWALK: ReleaseLoaderDef = {"fn":"load_cfb_players_crosswalk","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_crosswalk/cfb_players_crosswalk_{season}.parquet","minSeason":2016};
+
+/**
+ * Load `cfb_crosswalk` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_crosswalk
+ *
+ * Note: One row per ESPN athlete and ESPN team in a season that at least one of CBS, Fox or Yahoo matched, from their box scores. 2016 is CBS-only: Fox and Yahoo ids start in 2017. Rarely, one provider id maps to two ESPN athlete ids, so a join from the provider side can return extra rows. For one table across seasons and sources (also NCAA, 247Sports and On3), use load_cfb_player_aliases.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2016); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2016.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbPlayersCrosswalk({ seasons: 2024 });
+ */
+export const loadCfbPlayersCrosswalk = seasonLoader<LoadCfbPlayersCrosswalkRow>(LOAD_CFB_PLAYERS_CROSSWALK);
+/** snake_case alias of {@link loadCfbPlayersCrosswalk} (py/R parity). */
+export const load_cfb_players_crosswalk = loadCfbPlayersCrosswalk;
 
 const LOAD_CFB_TEAM_BOX: ReleaseLoaderDef = {"fn":"load_cfb_team_box","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_team_box/team_box_{season}.parquet","minSeason":2004};
 
@@ -1781,7 +1806,7 @@ const LOAD_CFB_PLAYER_ALIASES: ReleaseLoaderDef = {"fn":"load_cfb_player_aliases
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_groups
  *
- * Note: One season-less file: every player id another source (cbs, fox, ncaa, yahoo) uses for an ESPN athlete (athlete_id, a string; athlete_id_source = espn), with the ESPN team the match was made on (team_id) and the seasons it held (valid_from / valid_to, inclusive). match_method and match_confidence carry the matching leg's own method and score. Filter on source before joining on source_player_id. stats.ncaa.org roster ids (source ncaa) are new every season. Seasons are the STARTING year (2025 = the fall 2025 season).
+ * Note: One season-less file: every player id another source (cbs, fox, ncaa, yahoo, and the 247Sports / On3 recruit ids as sports247 / on3) uses for an ESPN athlete (athlete_id, a string; athlete_id_source = espn), with the ESPN team the match was made on (team_id) and the seasons it held (valid_from / valid_to, inclusive). match_method and match_confidence carry the matching leg's own method and score. Filter on source before joining on source_player_id. stats.ncaa.org roster ids (source ncaa) are new every season. Seasons are the STARTING year (2025 = the fall 2025 season).
  *
  * @param opts - optional `columns` / `timeoutMs`.
  * @param opts.columns - read only these columns (default: all).

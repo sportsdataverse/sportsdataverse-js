@@ -19,6 +19,7 @@ export type {
   LoadCfbTeamTalentRow,
   LoadCfbTeamsCrosswalkRow,
   LoadCfbScheduleCrosswalkRow,
+  LoadCfbPlayersCrosswalkRow,
   LoadCfbTeamBoxRow,
   LoadCfbPlayerBoxRow,
   LoadCfbDrivesRow,
