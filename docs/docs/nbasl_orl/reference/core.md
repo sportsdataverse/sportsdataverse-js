@@ -185,6 +185,10 @@ await sdv.nbasl_orl.espnNbaslOrlPlayerInjuries({ athlete_id: '4066261', season: 
 // snake_case alias (py/R parity): sdv.nbasl_orl.espn_nbasl_orl_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnNbaslOrlInjuries`](./site.md#espnnbaslorlinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnNbaslOrlPlayerNotes`
 
 NBASL_ORL — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1774,6 +1778,10 @@ await sdv.nbasl_orl.espnNbaslOrlSeasonTypeLeaders({ season: '…', season_type: 
 // snake_case alias (py/R parity): sdv.nbasl_orl.espn_nbasl_orl_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnNbaslOrlLeaders`](./web.md#espnnbaslorlleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnNbaslOrlSeasonTypes`
 
 NBASL_ORL — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -1956,6 +1964,10 @@ await sdv.nbasl_orl.espnNbaslOrlStandingsCore({});
 // snake_case alias (py/R parity): sdv.nbasl_orl.espn_nbasl_orl_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnNbaslOrlStandings`](./site.md#espnnbaslorlstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnNbaslOrlTalentpicks`
 
 NBASL_ORL — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2015,10 @@ await sdv.nbasl_orl.espnNbaslOrlTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nbasl_orl.espn_nbasl_orl_team_core(...)
 ```
 
+**See also:**
+
+- [`espnNbaslOrlTeam`](./site.md#espnnbaslorlteam) — the same team from Site v2.
+
 ## `espnNbaslOrlTeamsCore`
 
 NBASL_ORL — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2029,6 +2045,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.nbasl_orl.espnNbaslOrlTeamsCore({});
 // snake_case alias (py/R parity): sdv.nbasl_orl.espn_nbasl_orl_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnNbaslOrlTeamsSite`](./site.md#espnnbaslorlteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnNbaslOrlTournaments`
 

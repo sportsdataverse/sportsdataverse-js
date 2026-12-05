@@ -185,6 +185,10 @@ await sdv.nbagl.espnNbaglPlayerInjuries({ athlete_id: '4701259', season: 2027 })
 // snake_case alias (py/R parity): sdv.nbagl.espn_nbagl_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnNbaglInjuries`](./site.md#espnnbaglinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnNbaglPlayerNotes`
 
 NBAGL — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1774,6 +1778,10 @@ await sdv.nbagl.espnNbaglSeasonTypeLeaders({ season: '…', season_type: '…' }
 // snake_case alias (py/R parity): sdv.nbagl.espn_nbagl_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnNbaglLeaders`](./web.md#espnnbaglleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnNbaglSeasonTypes`
 
 NBAGL — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -1956,6 +1964,10 @@ await sdv.nbagl.espnNbaglStandingsCore({});
 // snake_case alias (py/R parity): sdv.nbagl.espn_nbagl_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnNbaglStandings`](./site.md#espnnbaglstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnNbaglTalentpicks`
 
 NBAGL — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2015,10 @@ await sdv.nbagl.espnNbaglTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nbagl.espn_nbagl_team_core(...)
 ```
 
+**See also:**
+
+- [`espnNbaglTeam`](./site.md#espnnbaglteam) — the same team from Site v2.
+
 ## `espnNbaglTeamsCore`
 
 NBAGL — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2029,6 +2045,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.nbagl.espnNbaglTeamsCore({});
 // snake_case alias (py/R parity): sdv.nbagl.espn_nbagl_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnNbaglTeamsSite`](./site.md#espnnbaglteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnNbaglTournaments`
 

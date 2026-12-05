@@ -398,6 +398,10 @@ await sdv.wwc.espnWwcStandings({});
 // snake_case alias (py/R parity): sdv.wwc.espn_wwc_standings(...)
 ```
 
+**See also:**
+
+- [`espnWwcStandingsCore`](./core.md#espnwwcstandingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnWwcStatisticsLeague`
 
 WWC — statistics league (ESPN site.api.espn.com).
@@ -468,6 +472,10 @@ await sdv.wwc.espnWwcTeam({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wwc.espn_wwc_team(...)
 ```
 
+**See also:**
+
+- [`espnWwcTeamCore`](./core.md#espnwwcteamcore) — the same team from Core v2.
+
 ## `espnWwcTeamDepthcharts`
 
 WWC — team depthcharts (ESPN site.api.espn.com).
@@ -500,6 +508,12 @@ WWC — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnWwcTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -526,6 +540,12 @@ WWC — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnWwcTeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnWwcInjuries`](./site.md#espnwwcinjuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -548,11 +568,21 @@ await sdv.wwc.espnWwcTeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wwc.espn_wwc_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnWwcInjuries`](./site.md#espnwwcinjuries) — its replacement; this wrapper is deprecated.
+
 ## `espnWwcTeamLeaders`
 
 WWC — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/leaders`
+
+:::warning Deprecated
+
+`espnWwcTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnWwcSeasonTypeLeaders`](./core.md#espnwwcseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -574,11 +604,21 @@ await sdv.wwc.espnWwcTeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wwc.espn_wwc_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnWwcSeasonTypeLeaders`](./core.md#espnwwcseasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnWwcTeamNews`
 
 WWC — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/news`
+
+:::warning Deprecated
+
+`espnWwcTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnWwcNews`](./site.md#espnwwcnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -617,11 +657,21 @@ await sdv.wwc.espnWwcTeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wwc.espn_wwc_team_news(...)
 ```
 
+**See also:**
+
+- [`espnWwcNews`](./site.md#espnwwcnews) — its replacement; this wrapper is deprecated.
+
 ## `espnWwcTeamRecord`
 
 WWC — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/record`
+
+:::warning Deprecated
+
+`espnWwcTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnWwcTeam`](./site.md#espnwwcteam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -642,6 +692,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.wwc.espnWwcTeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wwc.espn_wwc_team_record(...)
 ```
+
+**See also:**
+
+- [`espnWwcTeam`](./site.md#espnwwcteam) — its replacement; this wrapper is deprecated.
 
 ## `espnWwcTeamRoster`
 
@@ -766,6 +820,12 @@ WWC — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnWwcTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnWwcTransactions`](./site.md#espnwwctransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -785,6 +845,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.wwc.espnWwcTeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wwc.espn_wwc_team_transactions(...)
 ```
+
+**See also:**
+
+- [`espnWwcTransactions`](./site.md#espnwwctransactions) — its replacement; this wrapper is deprecated.
 
 ## `espnWwcTeamsSite`
 
@@ -807,6 +871,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.wwc.espnWwcTeamsSite({});
 // snake_case alias (py/R parity): sdv.wwc.espn_wwc_teams_site(...)
 ```
+
+**See also:**
+
+- [`espnWwcTeamsCore`](./core.md#espnwwcteamscore) — the Core v2 index of team `$ref` pointers.
 
 ## `espnWwcTransactions`
 

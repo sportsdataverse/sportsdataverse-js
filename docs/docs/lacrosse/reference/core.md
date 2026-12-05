@@ -37,7 +37,7 @@ LACROSSE — game (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -60,7 +60,7 @@ LACROSSE — game broadcasts (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -88,7 +88,7 @@ LACROSSE — game competition (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -112,7 +112,7 @@ LACROSSE — game team (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -137,7 +137,7 @@ LACROSSE — game team linescores (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -162,7 +162,7 @@ LACROSSE — game teams (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -190,7 +190,7 @@ LACROSSE — game status (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -214,7 +214,7 @@ LACROSSE — games (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `dates` | `dates` | no | `number \| string` — a date `YYYYMMDD`, a range `YYYYMMDD-YYYYMMDD` or a season year `YYYY` |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -242,7 +242,7 @@ LACROSSE — franchise (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{franchise_id}` | `franchise_id` | yes | `number \| string` — the ESPN franchise id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -265,7 +265,7 @@ LACROSSE — franchises (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -292,7 +292,7 @@ LACROSSE — league root (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -314,7 +314,7 @@ LACROSSE — season group (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | `{group_id}` | `group_id` | yes | `number \| string` — the `{group_id}` path segment |
@@ -339,7 +339,7 @@ LACROSSE — season group children (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | `{group_id}` | `group_id` | yes | `number \| string` — the `{group_id}` path segment |
@@ -369,7 +369,7 @@ LACROSSE — season group teams (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | `{group_id}` | `group_id` | yes | `number \| string` — the `{group_id}` path segment |
@@ -399,7 +399,7 @@ LACROSSE — season groups (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -427,7 +427,7 @@ LACROSSE — season info (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -450,7 +450,7 @@ LACROSSE — season pointer (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -472,7 +472,7 @@ LACROSSE — season team (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -496,7 +496,7 @@ LACROSSE — season teams (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
@@ -525,7 +525,7 @@ LACROSSE — season type (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -549,7 +549,7 @@ LACROSSE — season types (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -576,7 +576,7 @@ LACROSSE — seasons (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -603,7 +603,7 @@ LACROSSE — team core (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -618,6 +618,10 @@ await sdv.lacrosse.espnLacrosseTeamCore({ team_id: '122896' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_team_core(...)
 ```
 
+**See also:**
+
+- [`espnLacrosseTeam`](./site.md#espnlacrosseteam) — the same team from Site v2.
+
 ## `espnLacrosseTeamsCore`
 
 LACROSSE — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -626,7 +630,7 @@ LACROSSE — teams core (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `pll`) |
+| `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -645,5 +649,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.lacrosse.espnLacrosseTeamsCore({ league: 'pll' });
 // snake_case alias (py/R parity): sdv.lacrosse.espn_lacrosse_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnLacrosseTeamsSite`](./site.md#espnlacrosseteamssite) — the team list itself, with names and ids (Site v2).
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/espn_*.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/espn-vendored)._

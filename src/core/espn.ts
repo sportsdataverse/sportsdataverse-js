@@ -147,6 +147,47 @@ const PUBLIC_SHORTS: ReadonlyMap<string, string> = new Map(
   WRAPPERS.filter((w) => w.publicShort).map((w) => [w.short, w.publicShort!])
 );
 
+/** `short -> def` of every wrapper-table def (shorts are unique there). */
+const BY_SHORT: ReadonlyMap<string, WrapperDef> = new Map(WRAPPERS.map((w) => [w.short, w]));
+
+/**
+ * True when league `cfg` gets a wrapper for `def` (sdv-py `League.emits`): the def's
+ * scope is one of the league's, and its `includePrefixes`, its `excludeLeagues` and
+ * the league's own `endpoints` allowlist all admit it.
+ */
+export function leagueEmits(cfg: LeagueConfig, def: WrapperDef): boolean {
+  return (
+    cfg.scopes.includes(def.scope) &&
+    (!def.includePrefixes || def.includePrefixes.includes(cfg.prefix)) &&
+    !def.excludeLeagues?.includes(cfg.league) &&
+    (!cfg.endpoints || cfg.endpoints.includes(def.short))
+  );
+}
+
+/**
+ * Why a wrapper warns on league `cfg`, or `undefined` when it is current (sdv-py
+ * `_deprecation`): the league's `deprecatedApis` reason for its family, then, for a
+ * deprecated endpoint, "Use <replacement>() instead." and the endpoint's note. The
+ * replacement is named as this league spells it, and only when the league emits it and
+ * does not deprecate its family too. tools/codegen/see-also.mjs renders the same text
+ * into the wrapper's `@deprecated` tag.
+ */
+export function deprecationReason(cfg: LeagueConfig, def: WrapperDef): string | undefined {
+  const leagueNote = def.family ? cfg.deprecatedApis?.[def.family] : undefined;
+  const ep = def.deprecation;
+  if (!ep) return leagueNote;
+  const target = ep.replacement ? BY_SHORT.get(ep.replacement) : undefined;
+  let replacement = target && leagueEmits(cfg, target) ? espnPublicName(cfg, target) : undefined;
+  const parts: string[] = leagueNote ? [leagueNote] : [];
+  if (replacement && target?.family && cfg.deprecatedApis?.[target.family]) {
+    if (!leagueNote) parts.push(`Its replacement ${replacement}() is deprecated for this league too, so there is none here.`);
+    replacement = undefined;
+  }
+  if (replacement) parts.unshift(`Use ${replacement}() instead.`);
+  if (ep.note) parts.push(ep.note);
+  return parts.join(" ") || undefined;
+}
+
 /**
  * Resolve a wrapper for a league, fetch the raw ESPN JSON, and — only when the
  * caller passes `{ parsed: true }` AND a parser is registered for this endpoint's
@@ -166,8 +207,9 @@ export async function callWrapper(
   cfg: LeagueConfig,
   params: Record<string, any> = {}
 ): Promise<any> {
-  // sdv-py leagues.yaml `deprecated_apis`: this league deprecates every wrapper of the API.
-  const deprecated = def.family ? cfg.deprecatedApis?.[def.family] : undefined;
+  // sdv-py leagues.yaml `deprecated_apis` (this league deprecates every wrapper of the API)
+  // and endpoint `deprecated:` (a dead route kept callable).
+  const deprecated = deprecationReason(cfg, def);
   if (deprecated) {
     const name = espnPublicName(cfg, def);
     warnOnce(`endpoint:${name}`, `${name}() is deprecated: ${deprecated}`, {

@@ -37,7 +37,7 @@ CRICKET — fpi (ESPN site.web.api.espn.com (FPI, fitt v3)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `season` | `season` | no | `number \| string` — Season (4-digit year) whose FPI table to return; defaults to the current season |
 | `limit` | `limit` | no | `number \| string` — Page size. The response is a single page for every league observed, so the default suffices |
 | `page` | `page` | no | `number \| string` — Page number, for the paginated envelope |

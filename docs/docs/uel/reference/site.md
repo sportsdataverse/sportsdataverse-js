@@ -398,6 +398,10 @@ await sdv.uel.espnUelStandings({});
 // snake_case alias (py/R parity): sdv.uel.espn_uel_standings(...)
 ```
 
+**See also:**
+
+- [`espnUelStandingsCore`](./core.md#espnuelstandingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnUelStatisticsLeague`
 
 UEL — statistics league (ESPN site.api.espn.com).
@@ -468,6 +472,10 @@ await sdv.uel.espnUelTeam({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.uel.espn_uel_team(...)
 ```
 
+**See also:**
+
+- [`espnUelTeamCore`](./core.md#espnuelteamcore) — the same team from Core v2.
+
 ## `espnUelTeamDepthcharts`
 
 UEL — team depthcharts (ESPN site.api.espn.com).
@@ -500,6 +508,12 @@ UEL — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnUelTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -526,6 +540,12 @@ UEL — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnUelTeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnUelInjuries`](./site.md#espnuelinjuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -548,11 +568,21 @@ await sdv.uel.espnUelTeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.uel.espn_uel_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnUelInjuries`](./site.md#espnuelinjuries) — its replacement; this wrapper is deprecated.
+
 ## `espnUelTeamLeaders`
 
 UEL — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/leaders`
+
+:::warning Deprecated
+
+`espnUelTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnUelSeasonTypeLeaders`](./core.md#espnuelseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -574,11 +604,21 @@ await sdv.uel.espnUelTeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.uel.espn_uel_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnUelSeasonTypeLeaders`](./core.md#espnuelseasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnUelTeamNews`
 
 UEL — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/news`
+
+:::warning Deprecated
+
+`espnUelTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnUelNews`](./site.md#espnuelnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -617,11 +657,21 @@ await sdv.uel.espnUelTeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.uel.espn_uel_team_news(...)
 ```
 
+**See also:**
+
+- [`espnUelNews`](./site.md#espnuelnews) — its replacement; this wrapper is deprecated.
+
 ## `espnUelTeamRecord`
 
 UEL — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/record`
+
+:::warning Deprecated
+
+`espnUelTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnUelTeam`](./site.md#espnuelteam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -642,6 +692,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.uel.espnUelTeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.uel.espn_uel_team_record(...)
 ```
+
+**See also:**
+
+- [`espnUelTeam`](./site.md#espnuelteam) — its replacement; this wrapper is deprecated.
 
 ## `espnUelTeamRoster`
 
@@ -766,6 +820,12 @@ UEL — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnUelTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnUelTransactions`](./site.md#espnueltransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -785,6 +845,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.uel.espnUelTeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.uel.espn_uel_team_transactions(...)
 ```
+
+**See also:**
+
+- [`espnUelTransactions`](./site.md#espnueltransactions) — its replacement; this wrapper is deprecated.
 
 ## `espnUelTeamsSite`
 
@@ -807,6 +871,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.uel.espnUelTeamsSite({});
 // snake_case alias (py/R parity): sdv.uel.espn_uel_teams_site(...)
 ```
+
+**See also:**
+
+- [`espnUelTeamsCore`](./core.md#espnuelteamscore) — the Core v2 index of team `$ref` pointers.
 
 ## `espnUelTransactions`
 

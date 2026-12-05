@@ -1819,6 +1819,10 @@ await sdv.uel.espnUelSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.uel.espn_uel_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnUelLeaders`](./web.md#espnuelleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnUelSeasonTypes`
 
 UEL — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2007,10 @@ await sdv.uel.espnUelStandingsCore({});
 // snake_case alias (py/R parity): sdv.uel.espn_uel_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnUelStandings`](./site.md#espnuelstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnUelTalentpicks`
 
 UEL — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2050,6 +2058,10 @@ await sdv.uel.espnUelTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.uel.espn_uel_team_core(...)
 ```
 
+**See also:**
+
+- [`espnUelTeam`](./site.md#espnuelteam) — the same team from Site v2.
+
 ## `espnUelTeamsCore`
 
 UEL — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2076,6 +2088,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.uel.espnUelTeamsCore({});
 // snake_case alias (py/R parity): sdv.uel.espn_uel_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnUelTeamsSite`](./site.md#espnuelteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnUelTournaments`
 

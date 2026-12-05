@@ -197,6 +197,10 @@ await sdv.wnba.espnWnbaPlayerInjuries({ athlete_id: '5209602', season: 2026 });
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnWnbaInjuries`](./site.md#espnwnbainjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnWnbaPlayerNotes`
 
 WNBA — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1852,6 +1856,10 @@ await sdv.wnba.espnWnbaSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnWnbaLeaders`](./web.md#espnwnbaleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnWnbaSeasonTypes`
 
 WNBA — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2036,6 +2044,10 @@ await sdv.wnba.espnWnbaStandingsCore({});
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnWnbaStandingsSite`](./site.md#espnwnbastandingssite) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnWnbaTalentpicks`
 
 WNBA — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2083,6 +2095,10 @@ await sdv.wnba.espnWnbaTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_team_core(...)
 ```
 
+**See also:**
+
+- [`espnWnbaTeam`](./site.md#espnwnbateam) — the same team from Site v2.
+
 ## `espnWnbaTeamsCore`
 
 WNBA — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2109,6 +2125,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.wnba.espnWnbaTeamsCore({});
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnWnbaTeamsSite`](./site.md#espnwnbateamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnWnbaTournaments`
 

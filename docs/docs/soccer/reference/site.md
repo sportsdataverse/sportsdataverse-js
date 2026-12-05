@@ -39,7 +39,7 @@ SOCCER — player bio (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -64,7 +64,7 @@ SOCCER — player info (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -89,7 +89,7 @@ SOCCER — player news (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -132,7 +132,7 @@ SOCCER — calendar (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -158,7 +158,7 @@ SOCCER — conferences (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_groups`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_groups`](../../reference/espn-parsed-returns#parse_groups) for the shared parser note.
@@ -180,7 +180,7 @@ SOCCER — draft (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -206,7 +206,7 @@ SOCCER — injuries (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_injuries`):
@@ -226,6 +226,10 @@ await sdv.soccer.espnSoccerInjuries({ league: 'eng.1' });
 // snake_case alias (py/R parity): sdv.soccer.espn_soccer_injuries(...)
 ```
 
+**See also:**
+
+- [`espnSoccerPlayerInjuries`](./core.md#espnsoccerplayerinjuries) — one player's current injury report (Core v2).
+
 ## `espnSoccerNews`
 
 SOCCER — news (ESPN site.api.espn.com).
@@ -234,7 +238,7 @@ SOCCER — news (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `50` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -277,7 +281,7 @@ SOCCER — scoreboard (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `dates` | `dates` | no | `number \| string` — One day (YYYYMMDD) or one calendar year (YYYY). A range (YYYYMMDD-YYYYMMDD) is rejected with HTTP 400; request each day, or use the Core v2 `events` wrapper |
 | `week` | `week` | no | `number \| string` — the week of the season (football) |
 | `seasontype` | `season_type` | no | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
@@ -357,7 +361,7 @@ SOCCER — standings (ESPN site.api.espn.com (v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `season` | `season` | no | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `group` | `group` | no | `number \| string` — an ESPN group (conference / division) id |
 | `type` | `standings_type` | no | `number \| string` — the `type` ESPN query parameter |
@@ -408,6 +412,10 @@ await sdv.soccer.espnSoccerStandings({ league: 'eng.1' });
 // snake_case alias (py/R parity): sdv.soccer.espn_soccer_standings(...)
 ```
 
+**See also:**
+
+- [`espnSoccerStandingsCore`](./core.md#espnsoccerstandingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnSoccerStatisticsLeague`
 
 SOCCER — statistics league (ESPN site.api.espn.com).
@@ -416,7 +424,7 @@ SOCCER — statistics league (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -442,7 +450,7 @@ SOCCER — summary (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `event` | `event_id` | no | `number \| string` — the ESPN event (game) id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 | — | `section` | no | with `parsed`, return one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of all |
@@ -466,7 +474,7 @@ SOCCER — team (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -481,6 +489,10 @@ await sdv.soccer.espnSoccerTeam({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.soccer.espn_soccer_team(...)
 ```
 
+**See also:**
+
+- [`espnSoccerTeamCore`](./core.md#espnsoccerteamcore) — the same team from Core v2.
+
 ## `espnSoccerTeamDepthcharts`
 
 SOCCER — team depthcharts (ESPN site.api.espn.com).
@@ -489,7 +501,7 @@ SOCCER — team depthcharts (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -514,9 +526,15 @@ SOCCER — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnSoccerTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -541,9 +559,15 @@ SOCCER — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnSoccerTeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnSoccerInjuries`](./site.md#espnsoccerinjuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -564,15 +588,25 @@ await sdv.soccer.espnSoccerTeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.soccer.espn_soccer_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnSoccerInjuries`](./site.md#espnsoccerinjuries) — its replacement; this wrapper is deprecated.
+
 ## `espnSoccerTeamLeaders`
 
 SOCCER — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/leaders`
 
+:::warning Deprecated
+
+`espnSoccerTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnSoccerSeasonTypeLeaders`](./core.md#espnsoccerseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -591,15 +625,25 @@ await sdv.soccer.espnSoccerTeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.soccer.espn_soccer_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnSoccerSeasonTypeLeaders`](./core.md#espnsoccerseasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnSoccerTeamNews`
 
 SOCCER — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/news`
 
+:::warning Deprecated
+
+`espnSoccerTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnSoccerNews`](./site.md#espnsoccernews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `50` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -635,15 +679,25 @@ await sdv.soccer.espnSoccerTeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.soccer.espn_soccer_team_news(...)
 ```
 
+**See also:**
+
+- [`espnSoccerNews`](./site.md#espnsoccernews) — its replacement; this wrapper is deprecated.
+
 ## `espnSoccerTeamRecord`
 
 SOCCER — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/record`
 
+:::warning Deprecated
+
+`espnSoccerTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnSoccerTeam`](./site.md#espnsoccerteam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -662,6 +716,10 @@ await sdv.soccer.espnSoccerTeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.soccer.espn_soccer_team_record(...)
 ```
 
+**See also:**
+
+- [`espnSoccerTeam`](./site.md#espnsoccerteam) — its replacement; this wrapper is deprecated.
+
 ## `espnSoccerTeamRoster`
 
 SOCCER — team roster (ESPN site.api.espn.com).
@@ -670,7 +728,7 @@ SOCCER — team roster (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -765,7 +823,7 @@ SOCCER — team schedule (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `season` | `season` | no | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -787,9 +845,15 @@ SOCCER — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnSoccerTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnSoccerTransactions`](./site.md#espnsoccertransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -808,6 +872,10 @@ await sdv.soccer.espnSoccerTeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.soccer.espn_soccer_team_transactions(...)
 ```
 
+**See also:**
+
+- [`espnSoccerTransactions`](./site.md#espnsoccertransactions) — its replacement; this wrapper is deprecated.
+
 ## `espnSoccerTeamsSite`
 
 SOCCER — teams site (ESPN site.api.espn.com).
@@ -816,7 +884,7 @@ SOCCER — teams site (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -831,6 +899,10 @@ await sdv.soccer.espnSoccerTeamsSite({ league: 'eng.1' });
 // snake_case alias (py/R parity): sdv.soccer.espn_soccer_teams_site(...)
 ```
 
+**See also:**
+
+- [`espnSoccerTeamsCore`](./core.md#espnsoccerteamscore) — the Core v2 index of team `$ref` pointers.
+
 ## `espnSoccerTransactions`
 
 SOCCER — transactions (ESPN site.api.espn.com).
@@ -839,7 +911,7 @@ SOCCER — transactions (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 

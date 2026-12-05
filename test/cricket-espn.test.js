@@ -73,8 +73,13 @@ describe('cricket ESPN surface (IPL 8048; Core v2 deprecated)', () => {
       const ours = seen.filter((w) => w.code === DEPRECATED_ENDPOINT_CODE);
       ours.length.should.equal(seen.length, 'only endpoint deprecations');
       ours.every((w) => w.name === 'DeprecationWarning').should.be.true();
-      ours.map((w) => w.message.slice(0, w.message.indexOf('('))).sort().should.eql(coreV2.map((w) => espnPublicName(CRICKET, w)).sort());
-      ours.every((w) => w.message.includes('() is deprecated: ESPN Core v2 serves no cricket')).should.be.true();
+      // the Core v2 wrappers, plus the Site v2 team_* routes sdv-py deprecates on every league (endpoint `deprecated:`)
+      const endpointDeprecated = others.filter((w) => w.deprecation);
+      endpointDeprecated.length.should.be.above(0);
+      const name = (w) => w.message.slice(0, w.message.indexOf('('));
+      ours.map(name).sort().should.eql([...coreV2, ...endpointDeprecated].map((w) => espnPublicName(CRICKET, w)).sort());
+      const core = new Set(coreV2.map((w) => espnPublicName(CRICKET, w)));
+      ours.filter((w) => core.has(name(w))).every((w) => w.message.includes('() is deprecated: ESPN Core v2 serves no cricket')).should.be.true();
     } finally {
       resetConfig();
     }

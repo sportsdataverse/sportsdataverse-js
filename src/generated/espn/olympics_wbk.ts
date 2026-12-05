@@ -408,6 +408,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkPlayerInjuries({ athlete_id: '4420318', season: 2024 });
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/core#espnolympicswbkplayerinjuries
+ * @see {@link espnOlympicsWbkInjuries} — the league-wide injury feed, every team in one request (Site v2).
  */
 export const espnOlympicsWbkPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_INJURIES_DEF, CFG, params);
@@ -1955,6 +1956,7 @@ const INJURIES_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkInjuries({});
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/site#espnolympicswbkinjuries
+ * @see {@link espnOlympicsWbkPlayerInjuries} — one player's current injury report (Core v2).
  */
 export const espnOlympicsWbkInjuries: Wrapper<Row[], EspnInjuriesParams> = (params: WrapperParams = {}) =>
   callWrapper(INJURIES_DEF, CFG, params);
@@ -2011,6 +2013,7 @@ const LEADERS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkLeaders({});
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/web#espnolympicswbkleaders
+ * @see {@link espnOlympicsWbkSeasonTypeLeaders} — Core v2 leaders by category, raw JSON only: pass `parsed: false` (the parsed frame is empty).
  */
 export const espnOlympicsWbkLeaders: Wrapper<Row[], EspnLeadersParams> = (params: WrapperParams = {}) =>
   callWrapper(LEADERS_DEF, CFG, params);
@@ -2880,6 +2883,7 @@ const SEASON_TYPE_LEADERS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkSeasonTypeLeaders({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/core#espnolympicswbkseasontypeleaders
+ * @see {@link espnOlympicsWbkLeaders} — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
  */
 export const espnOlympicsWbkSeasonTypeLeaders: Wrapper<Row[], EspnSeasonTypeLeadersParams> = (params: WrapperParams = {}) =>
   callWrapper(SEASON_TYPE_LEADERS_DEF, CFG, params);
@@ -3130,6 +3134,7 @@ const STANDINGS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkStandings({});
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/site#espnolympicswbkstandings
+ * @see {@link espnOlympicsWbkStandingsCore} — the Core v2 `$ref` pointer to the current standings.
  */
 export const espnOlympicsWbkStandings: Wrapper<Row[], EspnStandingsParams> = (params: WrapperParams = {}) =>
   callWrapper(STANDINGS_DEF, CFG, params);
@@ -3153,6 +3158,7 @@ const STANDINGS_CORE_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkStandingsCore({});
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/core#espnolympicswbkstandingscore
+ * @see {@link espnOlympicsWbkStandings} — the standings table itself (ESPN's `/apis/v2` Site host).
  */
 export const espnOlympicsWbkStandingsCore: Wrapper<Row[], EspnStandingsCoreParams> = (params: WrapperParams = {}) =>
   callWrapper(STANDINGS_CORE_DEF, CFG, params);
@@ -3257,6 +3263,7 @@ const TEAM_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkTeam({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/site#espnolympicswbkteam
+ * @see {@link espnOlympicsWbkTeamCore} — the same team from Core v2.
  */
 export const espnOlympicsWbkTeam: Wrapper<Row[], EspnTeamParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_DEF, CFG, params);
@@ -3285,6 +3292,7 @@ const TEAM_CORE_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkTeamCore({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/core#espnolympicswbkteamcore
+ * @see {@link espnOlympicsWbkTeam} — the same team from Site v2.
  */
 export const espnOlympicsWbkTeamCore: Wrapper<Row[], EspnTeamCoreParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_CORE_DEF, CFG, params);
@@ -3329,22 +3337,28 @@ const TEAM_HISTORY_DEF: WrapperDef = {
       "name": "team_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route."
+  }
 };
 /**
  * OLYMPICS_WBK — team history (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/history`
  *
+ * Deprecated: warns once per process when called. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+ *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkTeamHistory({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/site#espnolympicswbkteamhistory
+ * @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
  */
 export const espnOlympicsWbkTeamHistory: Wrapper<Row[], EspnTeamHistoryParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_HISTORY_DEF, CFG, params);
-/** snake_case alias of {@link espnOlympicsWbkTeamHistory} (py/R parity). */
+/** snake_case alias of {@link espnOlympicsWbkTeamHistory} (py/R parity). @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route. */
 export const espn_olympics_wbk_team_history = espnOlympicsWbkTeamHistory;
 
 const TEAM_INJURIES_DEF: WrapperDef = {
@@ -3357,22 +3371,30 @@ const TEAM_INJURIES_DEF: WrapperDef = {
       "name": "team_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "injuries",
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team."
+  }
 };
 /**
  * OLYMPICS_WBK — team injuries (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/injuries`
  *
+ * Deprecated: warns once per process when called. Use {@link espnOlympicsWbkInjuries} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+ *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkTeamInjuries({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/site#espnolympicswbkteaminjuries
+ * @see {@link espnOlympicsWbkInjuries} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnOlympicsWbkInjuries} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
  */
 export const espnOlympicsWbkTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_INJURIES_DEF, CFG, params);
-/** snake_case alias of {@link espnOlympicsWbkTeamInjuries} (py/R parity). */
+/** snake_case alias of {@link espnOlympicsWbkTeamInjuries} (py/R parity). @deprecated Use {@link espnOlympicsWbkInjuries} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team. */
 export const espn_olympics_wbk_team_injuries = espnOlympicsWbkTeamInjuries;
 
 const TEAM_LEADERS_DEF: WrapperDef = {
@@ -3385,22 +3407,30 @@ const TEAM_LEADERS_DEF: WrapperDef = {
       "name": "team_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "season_type_leaders",
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders."
+  }
 };
 /**
  * OLYMPICS_WBK — team leaders (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/leaders`
  *
+ * Deprecated: warns once per process when called. Use {@link espnOlympicsWbkSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
+ *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkTeamLeaders({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/site#espnolympicswbkteamleaders
+ * @see {@link espnOlympicsWbkSeasonTypeLeaders} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnOlympicsWbkSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
  */
 export const espnOlympicsWbkTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_LEADERS_DEF, CFG, params);
-/** snake_case alias of {@link espnOlympicsWbkTeamLeaders} (py/R parity). */
+/** snake_case alias of {@link espnOlympicsWbkTeamLeaders} (py/R parity). @deprecated Use {@link espnOlympicsWbkSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
 export const espn_olympics_wbk_team_leaders = espnOlympicsWbkTeamLeaders;
 
 const TEAM_NEWS_DEF: WrapperDef = {
@@ -3419,12 +3449,18 @@ const TEAM_NEWS_DEF: WrapperDef = {
       "queryKey": "limit",
       "default": 50
     }
-  ]
+  ],
+  "deprecation": {
+    "replacement": "news",
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes params={'team': <team_id>}."
+  }
 };
 /**
  * OLYMPICS_WBK — team news (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/news`
+ *
+ * Deprecated: warns once per process when called. Use {@link espnOlympicsWbkNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.limit - `number | string` — the maximum number of items to return; default `50`.
@@ -3432,10 +3468,12 @@ const TEAM_NEWS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkTeamNews({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/site#espnolympicswbkteamnews
+ * @see {@link espnOlympicsWbkNews} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnOlympicsWbkNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
  */
 export const espnOlympicsWbkTeamNews: Wrapper<Row[], EspnTeamNewsParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_NEWS_DEF, CFG, params);
-/** snake_case alias of {@link espnOlympicsWbkTeamNews} (py/R parity). */
+/** snake_case alias of {@link espnOlympicsWbkTeamNews} (py/R parity). @deprecated Use {@link espnOlympicsWbkNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`. */
 export const espn_olympics_wbk_team_news = espnOlympicsWbkTeamNews;
 
 const TEAM_RECORD_DEF: WrapperDef = {
@@ -3448,22 +3486,30 @@ const TEAM_RECORD_DEF: WrapperDef = {
       "name": "team_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "team",
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its record.items)."
+  }
 };
 /**
  * OLYMPICS_WBK — team record (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/record`
  *
+ * Deprecated: warns once per process when called. Use {@link espnOlympicsWbkTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+ *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkTeamRecord({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/site#espnolympicswbkteamrecord
+ * @see {@link espnOlympicsWbkTeam} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnOlympicsWbkTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
  */
 export const espnOlympicsWbkTeamRecord: Wrapper<Row[], EspnTeamRecordParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_RECORD_DEF, CFG, params);
-/** snake_case alias of {@link espnOlympicsWbkTeamRecord} (py/R parity). */
+/** snake_case alias of {@link espnOlympicsWbkTeamRecord} (py/R parity). @deprecated Use {@link espnOlympicsWbkTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
 export const espn_olympics_wbk_team_record = espnOlympicsWbkTeamRecord;
 
 const TEAM_ROSTER_DEF: WrapperDef = {
@@ -3545,22 +3591,30 @@ const TEAM_TRANSACTIONS_DEF: WrapperDef = {
       "name": "team_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "transactions",
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team."
+  }
 };
 /**
  * OLYMPICS_WBK — team transactions (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/transactions`
  *
+ * Deprecated: warns once per process when called. Use {@link espnOlympicsWbkTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+ *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkTeamTransactions({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/site#espnolympicswbkteamtransactions
+ * @see {@link espnOlympicsWbkTransactions} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnOlympicsWbkTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
  */
 export const espnOlympicsWbkTeamTransactions: Wrapper<Row[], EspnTeamTransactionsParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_TRANSACTIONS_DEF, CFG, params);
-/** snake_case alias of {@link espnOlympicsWbkTeamTransactions} (py/R parity). */
+/** snake_case alias of {@link espnOlympicsWbkTeamTransactions} (py/R parity). @deprecated Use {@link espnOlympicsWbkTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team. */
 export const espn_olympics_wbk_team_transactions = espnOlympicsWbkTeamTransactions;
 
 const TEAMS_CORE_DEF: WrapperDef = {
@@ -3593,6 +3647,7 @@ const TEAMS_CORE_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkTeamsCore({});
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/core#espnolympicswbkteamscore
+ * @see {@link espnOlympicsWbkTeamsSite} — the team list itself, with names and ids (Site v2).
  */
 export const espnOlympicsWbkTeamsCore: Wrapper<Row[], EspnTeamsCoreParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAMS_CORE_DEF, CFG, params);
@@ -3623,6 +3678,7 @@ const TEAMS_SITE_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.olympics_wbk.espnOlympicsWbkTeamsSite({});
  * @see https://js.sportsdataverse.org/docs/olympics_wbk/reference/site#espnolympicswbkteamssite
+ * @see {@link espnOlympicsWbkTeamsCore} — the Core v2 index of team `$ref` pointers.
  */
 export const espnOlympicsWbkTeamsSite: Wrapper<Row[], EspnTeamsSiteParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAMS_SITE_DEF, CFG, params);

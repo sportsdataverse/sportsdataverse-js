@@ -185,6 +185,10 @@ await sdv.nbasl_lv.espnNbaslLvPlayerInjuries({ athlete_id: '4593815', season: 20
 // snake_case alias (py/R parity): sdv.nbasl_lv.espn_nbasl_lv_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnNbaslLvInjuries`](./site.md#espnnbasllvinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnNbaslLvPlayerNotes`
 
 NBASL_LV — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1774,6 +1778,10 @@ await sdv.nbasl_lv.espnNbaslLvSeasonTypeLeaders({ season: '…', season_type: '�
 // snake_case alias (py/R parity): sdv.nbasl_lv.espn_nbasl_lv_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnNbaslLvLeaders`](./web.md#espnnbasllvleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnNbaslLvSeasonTypes`
 
 NBASL_LV — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -1956,6 +1964,10 @@ await sdv.nbasl_lv.espnNbaslLvStandingsCore({});
 // snake_case alias (py/R parity): sdv.nbasl_lv.espn_nbasl_lv_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnNbaslLvStandings`](./site.md#espnnbasllvstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnNbaslLvTalentpicks`
 
 NBASL_LV — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2015,10 @@ await sdv.nbasl_lv.espnNbaslLvTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nbasl_lv.espn_nbasl_lv_team_core(...)
 ```
 
+**See also:**
+
+- [`espnNbaslLvTeam`](./site.md#espnnbasllvteam) — the same team from Site v2.
+
 ## `espnNbaslLvTeamsCore`
 
 NBASL_LV — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2029,6 +2045,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.nbasl_lv.espnNbaslLvTeamsCore({});
 // snake_case alias (py/R parity): sdv.nbasl_lv.espn_nbasl_lv_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnNbaslLvTeamsSite`](./site.md#espnnbasllvteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnNbaslLvTournaments`
 

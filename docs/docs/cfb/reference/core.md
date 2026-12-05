@@ -197,6 +197,10 @@ await sdv.cfb.espnCfbPlayerInjuries({ athlete_id: '4693740', season: 2026 });
 // snake_case alias (py/R parity): sdv.cfb.espn_cfb_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnCfbInjuries`](./site.md#espncfbinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnCfbPlayerNotes`
 
 CFB — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1856,6 +1860,10 @@ await sdv.cfb.espnCfbSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.cfb.espn_cfb_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnCfbLeaders`](./web.md#espncfbleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnCfbSeasonTypes`
 
 CFB — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2040,6 +2048,10 @@ await sdv.cfb.espnCfbStandingsCore({});
 // snake_case alias (py/R parity): sdv.cfb.espn_cfb_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnCfbStandings`](./site.md#espncfbstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnCfbTalentpicks`
 
 CFB — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2087,6 +2099,10 @@ await sdv.cfb.espnCfbTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.cfb.espn_cfb_team_core(...)
 ```
 
+**See also:**
+
+- [`espnCfbTeam`](./site.md#espncfbteam) — the same team from Site v2.
+
 ## `espnCfbTeamsCore`
 
 CFB — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2113,6 +2129,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.cfb.espnCfbTeamsCore({});
 // snake_case alias (py/R parity): sdv.cfb.espn_cfb_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnCfbTeamsSite`](./site.md#espncfbteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnCfbTournaments`
 

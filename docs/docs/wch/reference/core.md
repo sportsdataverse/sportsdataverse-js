@@ -197,6 +197,10 @@ await sdv.wch.espnWchPlayerInjuries({ athlete_id: '5339483', season: 2027 });
 // snake_case alias (py/R parity): sdv.wch.espn_wch_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnWchInjuries`](./site.md#espnwchinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnWchPlayerNotes`
 
 WCH — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1850,6 +1854,10 @@ await sdv.wch.espnWchSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.wch.espn_wch_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnWchLeaders`](./web.md#espnwchleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnWchSeasonTypes`
 
 WCH — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2034,6 +2042,10 @@ await sdv.wch.espnWchStandingsCore({});
 // snake_case alias (py/R parity): sdv.wch.espn_wch_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnWchStandings`](./site.md#espnwchstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnWchTalentpicks`
 
 WCH — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2081,6 +2093,10 @@ await sdv.wch.espnWchTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wch.espn_wch_team_core(...)
 ```
 
+**See also:**
+
+- [`espnWchTeam`](./site.md#espnwchteam) — the same team from Site v2.
+
 ## `espnWchTeamsCore`
 
 WCH — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2107,6 +2123,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.wch.espnWchTeamsCore({});
 // snake_case alias (py/R parity): sdv.wch.espn_wch_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnWchTeamsSite`](./site.md#espnwchteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnWchTournaments`
 

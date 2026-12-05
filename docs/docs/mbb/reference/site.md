@@ -221,6 +221,10 @@ await sdv.mbb.espnMbbInjuries({});
 // snake_case alias (py/R parity): sdv.mbb.espn_mbb_injuries(...)
 ```
 
+**See also:**
+
+- [`espnMbbPlayerInjuries`](./core.md#espnmbbplayerinjuries) — one player's current injury report (Core v2).
+
 ## `espnMbbNews`
 
 MBB — news (ESPN site.api.espn.com).
@@ -400,6 +404,10 @@ await sdv.mbb.espnMbbStandings({});
 // snake_case alias (py/R parity): sdv.mbb.espn_mbb_standings(...)
 ```
 
+**See also:**
+
+- [`espnMbbStandingsCore`](./core.md#espnmbbstandingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnMbbStatisticsLeague`
 
 MBB — statistics league (ESPN site.api.espn.com).
@@ -470,6 +478,10 @@ await sdv.mbb.espnMbbTeam({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mbb.espn_mbb_team(...)
 ```
 
+**See also:**
+
+- [`espnMbbTeamCore`](./core.md#espnmbbteamcore) — the same team from Core v2.
+
 ## `espnMbbTeamDepthcharts`
 
 MBB — team depthcharts (ESPN site.api.espn.com).
@@ -502,6 +514,12 @@ MBB — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnMbbTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -528,6 +546,12 @@ MBB — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnMbbTeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnMbbInjuries`](./site.md#espnmbbinjuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -550,11 +574,21 @@ await sdv.mbb.espnMbbTeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mbb.espn_mbb_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnMbbInjuries`](./site.md#espnmbbinjuries) — its replacement; this wrapper is deprecated.
+
 ## `espnMbbTeamLeaders`
 
 MBB — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/leaders`
+
+:::warning Deprecated
+
+`espnMbbTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnMbbSeasonTypeLeaders`](./core.md#espnmbbseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -576,11 +610,21 @@ await sdv.mbb.espnMbbTeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mbb.espn_mbb_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnMbbSeasonTypeLeaders`](./core.md#espnmbbseasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnMbbTeamNews`
 
 MBB — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/news`
+
+:::warning Deprecated
+
+`espnMbbTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnMbbNews`](./site.md#espnmbbnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -619,11 +663,21 @@ await sdv.mbb.espnMbbTeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mbb.espn_mbb_team_news(...)
 ```
 
+**See also:**
+
+- [`espnMbbNews`](./site.md#espnmbbnews) — its replacement; this wrapper is deprecated.
+
 ## `espnMbbTeamRecord`
 
 MBB — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/record`
+
+:::warning Deprecated
+
+`espnMbbTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnMbbTeam`](./site.md#espnmbbteam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -644,6 +698,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.mbb.espnMbbTeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mbb.espn_mbb_team_record(...)
 ```
+
+**See also:**
+
+- [`espnMbbTeam`](./site.md#espnmbbteam) — its replacement; this wrapper is deprecated.
 
 ## `espnMbbTeamRoster`
 
@@ -768,6 +826,12 @@ MBB — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnMbbTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnMbbTransactions`](./site.md#espnmbbtransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -787,6 +851,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.mbb.espnMbbTeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mbb.espn_mbb_team_transactions(...)
 ```
+
+**See also:**
+
+- [`espnMbbTransactions`](./site.md#espnmbbtransactions) — its replacement; this wrapper is deprecated.
 
 ## `espnMbbTeamsSite`
 
@@ -809,6 +877,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.mbb.espnMbbTeamsSite({});
 // snake_case alias (py/R parity): sdv.mbb.espn_mbb_teams_site(...)
 ```
+
+**See also:**
+
+- [`espnMbbTeamsCore`](./core.md#espnmbbteamscore) — the Core v2 index of team `$ref` pointers.
 
 ## `espnMbbTransactions`
 

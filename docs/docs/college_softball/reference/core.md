@@ -1819,6 +1819,10 @@ await sdv.college_softball.espnCollegeSoftballSeasonTypeLeaders({ season: '…',
 // snake_case alias (py/R parity): sdv.college_softball.espn_college_softball_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnCollegeSoftballLeaders`](./web.md#espncollegesoftballleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnCollegeSoftballSeasonTypes`
 
 COLLEGE_SOFTBALL — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2007,10 @@ await sdv.college_softball.espnCollegeSoftballStandingsCore({});
 // snake_case alias (py/R parity): sdv.college_softball.espn_college_softball_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnCollegeSoftballStandings`](./site.md#espncollegesoftballstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnCollegeSoftballTalentpicks`
 
 COLLEGE_SOFTBALL — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2050,6 +2058,10 @@ await sdv.college_softball.espnCollegeSoftballTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.college_softball.espn_college_softball_team_core(...)
 ```
 
+**See also:**
+
+- [`espnCollegeSoftballTeam`](./site.md#espncollegesoftballteam) — the same team from Site v2.
+
 ## `espnCollegeSoftballTeamsCore`
 
 COLLEGE_SOFTBALL — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2076,6 +2088,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.college_softball.espnCollegeSoftballTeamsCore({});
 // snake_case alias (py/R parity): sdv.college_softball.espn_college_softball_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnCollegeSoftballTeamsSite`](./site.md#espncollegesoftballteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnCollegeSoftballTournaments`
 

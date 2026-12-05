@@ -197,6 +197,10 @@ await sdv.ligue1.espnLigue1PlayerInjuries({ athlete_id: '248699', season: 2026 }
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnLigue1Injuries`](./site.md#espnligue1injuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnLigue1PlayerNotes`
 
 LIGUE1 — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1850,6 +1854,10 @@ await sdv.ligue1.espnLigue1SeasonTypeLeaders({ season: '…', season_type: '…'
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnLigue1Leaders`](./web.md#espnligue1leaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnLigue1SeasonTypes`
 
 LIGUE1 — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2034,6 +2042,10 @@ await sdv.ligue1.espnLigue1StandingsCore({});
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnLigue1Standings`](./site.md#espnligue1standings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnLigue1Talentpicks`
 
 LIGUE1 — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2081,6 +2093,10 @@ await sdv.ligue1.espnLigue1TeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_team_core(...)
 ```
 
+**See also:**
+
+- [`espnLigue1Team`](./site.md#espnligue1team) — the same team from Site v2.
+
 ## `espnLigue1TeamsCore`
 
 LIGUE1 — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2107,6 +2123,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ligue1.espnLigue1TeamsCore({});
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnLigue1TeamsSite`](./site.md#espnligue1teamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnLigue1Tournaments`
 

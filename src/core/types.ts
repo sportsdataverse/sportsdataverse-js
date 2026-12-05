@@ -166,6 +166,14 @@ export interface WrapperDef {
    * instead. The first call of each such wrapper emits one DeprecationWarning.
    */
   deprecated?: string;
+  /**
+   * ESPN only: set on a deprecated endpoint (sdv-py endpoint YAML `deprecated:`, e.g. the
+   * Site v2 `team_*` routes ESPN answers with an empty object). `replacement` is the ESPN
+   * `short` to use instead, named as the calling league spells it when that league emits it;
+   * `note` says why. The first call of each such wrapper per league emits one
+   * DeprecationWarning (code `SDV_DEPRECATED_ENDPOINT`) and still fetches.
+   */
+  deprecation?: { replacement?: string; note?: string };
 }
 
 /** A snake_case name as the camelCase alias the namespaces also register (`espn_nba_pbp` -> `espnNbaPbp`). */

@@ -197,6 +197,10 @@ await sdv.wbb.espnWbbPlayerInjuries({ athlete_id: '5174491', season: 2027 });
 // snake_case alias (py/R parity): sdv.wbb.espn_wbb_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnWbbInjuries`](./site.md#espnwbbinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnWbbPlayerNotes`
 
 WBB — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1852,6 +1856,10 @@ await sdv.wbb.espnWbbSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.wbb.espn_wbb_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnWbbLeaders`](./web.md#espnwbbleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnWbbSeasonTypes`
 
 WBB — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2036,6 +2044,10 @@ await sdv.wbb.espnWbbStandingsCore({});
 // snake_case alias (py/R parity): sdv.wbb.espn_wbb_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnWbbStandingsSite`](./site.md#espnwbbstandingssite) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnWbbTalentpicks`
 
 WBB — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2083,6 +2095,10 @@ await sdv.wbb.espnWbbTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wbb.espn_wbb_team_core(...)
 ```
 
+**See also:**
+
+- [`espnWbbTeam`](./site.md#espnwbbteam) — the same team from Site v2.
+
 ## `espnWbbTeamsCore`
 
 WBB — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2109,6 +2125,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.wbb.espnWbbTeamsCore({});
 // snake_case alias (py/R parity): sdv.wbb.espn_wbb_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnWbbTeamsSite`](./site.md#espnwbbteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnWbbTournaments`
 

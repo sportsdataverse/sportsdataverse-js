@@ -197,6 +197,10 @@ await sdv.ufl.espnUflPlayerInjuries({ athlete_id: '3910148', season: 2026 });
 // snake_case alias (py/R parity): sdv.ufl.espn_ufl_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnUflInjuries`](./site.md#espnuflinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnUflPlayerNotes`
 
 UFL — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1850,6 +1854,10 @@ await sdv.ufl.espnUflSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.ufl.espn_ufl_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnUflLeaders`](./web.md#espnuflleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnUflSeasonTypes`
 
 UFL — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2034,6 +2042,10 @@ await sdv.ufl.espnUflStandingsCore({});
 // snake_case alias (py/R parity): sdv.ufl.espn_ufl_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnUflStandings`](./site.md#espnuflstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnUflTalentpicks`
 
 UFL — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2081,6 +2093,10 @@ await sdv.ufl.espnUflTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ufl.espn_ufl_team_core(...)
 ```
 
+**See also:**
+
+- [`espnUflTeam`](./site.md#espnuflteam) — the same team from Site v2.
+
 ## `espnUflTeamsCore`
 
 UFL — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2107,6 +2123,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ufl.espnUflTeamsCore({});
 // snake_case alias (py/R parity): sdv.ufl.espn_ufl_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnUflTeamsSite`](./site.md#espnuflteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnUflTournaments`
 

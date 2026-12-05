@@ -37,7 +37,7 @@ SOCCER — fpi (ESPN site.web.api.espn.com (FPI, fitt v3)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `eng.1`). ESPN lists every slug (`eng.1`, `esp.1`, `uefa.champions`, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after `/leagues/` in each item's `$ref`. |
 | `season` | `season` | no | `number \| string` — Season (4-digit year) whose FPI table to return; defaults to the current season |
 | `limit` | `limit` | no | `number \| string` — Page size. The response is a single page for every league observed, so the default suffices |
 | `page` | `page` | no | `number \| string` — Page number, for the paginated envelope |

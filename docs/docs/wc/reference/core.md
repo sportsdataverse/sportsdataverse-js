@@ -1819,6 +1819,10 @@ await sdv.wc.espnWcSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.wc.espn_wc_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnWcLeaders`](./web.md#espnwcleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnWcSeasonTypes`
 
 WC — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2007,10 @@ await sdv.wc.espnWcStandingsCore({});
 // snake_case alias (py/R parity): sdv.wc.espn_wc_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnWcStandings`](./site.md#espnwcstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnWcTalentpicks`
 
 WC — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2050,6 +2058,10 @@ await sdv.wc.espnWcTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wc.espn_wc_team_core(...)
 ```
 
+**See also:**
+
+- [`espnWcTeam`](./site.md#espnwcteam) — the same team from Site v2.
+
 ## `espnWcTeamsCore`
 
 WC — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2076,6 +2088,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.wc.espnWcTeamsCore({});
 // snake_case alias (py/R parity): sdv.wc.espn_wc_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnWcTeamsSite`](./site.md#espnwcteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnWcTournaments`
 

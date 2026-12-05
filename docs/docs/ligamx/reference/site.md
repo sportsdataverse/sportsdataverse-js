@@ -398,6 +398,10 @@ await sdv.ligamx.espnLigamxStandings({});
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_standings(...)
 ```
 
+**See also:**
+
+- [`espnLigamxStandingsCore`](./core.md#espnligamxstandingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnLigamxStatisticsLeague`
 
 LIGAMX — statistics league (ESPN site.api.espn.com).
@@ -468,6 +472,10 @@ await sdv.ligamx.espnLigamxTeam({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_team(...)
 ```
 
+**See also:**
+
+- [`espnLigamxTeamCore`](./core.md#espnligamxteamcore) — the same team from Core v2.
+
 ## `espnLigamxTeamDepthcharts`
 
 LIGAMX — team depthcharts (ESPN site.api.espn.com).
@@ -500,6 +508,12 @@ LIGAMX — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnLigamxTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -526,6 +540,12 @@ LIGAMX — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnLigamxTeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxInjuries`](./site.md#espnligamxinjuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -548,11 +568,21 @@ await sdv.ligamx.espnLigamxTeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnLigamxInjuries`](./site.md#espnligamxinjuries) — its replacement; this wrapper is deprecated.
+
 ## `espnLigamxTeamLeaders`
 
 LIGAMX — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/leaders`
+
+:::warning Deprecated
+
+`espnLigamxTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxSeasonTypeLeaders`](./core.md#espnligamxseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -574,11 +604,21 @@ await sdv.ligamx.espnLigamxTeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnLigamxSeasonTypeLeaders`](./core.md#espnligamxseasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnLigamxTeamNews`
 
 LIGAMX — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/news`
+
+:::warning Deprecated
+
+`espnLigamxTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxNews`](./site.md#espnligamxnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -617,11 +657,21 @@ await sdv.ligamx.espnLigamxTeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_team_news(...)
 ```
 
+**See also:**
+
+- [`espnLigamxNews`](./site.md#espnligamxnews) — its replacement; this wrapper is deprecated.
+
 ## `espnLigamxTeamRecord`
 
 LIGAMX — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/record`
+
+:::warning Deprecated
+
+`espnLigamxTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxTeam`](./site.md#espnligamxteam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -642,6 +692,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ligamx.espnLigamxTeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_team_record(...)
 ```
+
+**See also:**
+
+- [`espnLigamxTeam`](./site.md#espnligamxteam) — its replacement; this wrapper is deprecated.
 
 ## `espnLigamxTeamRoster`
 
@@ -766,6 +820,12 @@ LIGAMX — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnLigamxTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxTransactions`](./site.md#espnligamxtransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -785,6 +845,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ligamx.espnLigamxTeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_team_transactions(...)
 ```
+
+**See also:**
+
+- [`espnLigamxTransactions`](./site.md#espnligamxtransactions) — its replacement; this wrapper is deprecated.
 
 ## `espnLigamxTeamsSite`
 
@@ -807,6 +871,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ligamx.espnLigamxTeamsSite({});
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_teams_site(...)
 ```
+
+**See also:**
+
+- [`espnLigamxTeamsCore`](./core.md#espnligamxteamscore) — the Core v2 index of team `$ref` pointers.
 
 ## `espnLigamxTransactions`
 

@@ -213,6 +213,10 @@ await sdv.nbasl_ut.espnNbaslUtInjuries({});
 // snake_case alias (py/R parity): sdv.nbasl_ut.espn_nbasl_ut_injuries(...)
 ```
 
+**See also:**
+
+- [`espnNbaslUtPlayerInjuries`](./core.md#espnnbaslutplayerinjuries) — one player's current injury report (Core v2).
+
 ## `espnNbaslUtNews`
 
 NBASL_UT — news (ESPN site.api.espn.com).
@@ -392,6 +396,10 @@ await sdv.nbasl_ut.espnNbaslUtStandings({});
 // snake_case alias (py/R parity): sdv.nbasl_ut.espn_nbasl_ut_standings(...)
 ```
 
+**See also:**
+
+- [`espnNbaslUtStandingsCore`](./core.md#espnnbaslutstandingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnNbaslUtStatisticsLeague`
 
 NBASL_UT — statistics league (ESPN site.api.espn.com).
@@ -462,6 +470,10 @@ await sdv.nbasl_ut.espnNbaslUtTeam({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nbasl_ut.espn_nbasl_ut_team(...)
 ```
 
+**See also:**
+
+- [`espnNbaslUtTeamCore`](./core.md#espnnbaslutteamcore) — the same team from Core v2.
+
 ## `espnNbaslUtTeamDepthcharts`
 
 NBASL_UT — team depthcharts (ESPN site.api.espn.com).
@@ -494,6 +506,12 @@ NBASL_UT — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnNbaslUtTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -520,6 +538,12 @@ NBASL_UT — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnNbaslUtTeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnNbaslUtInjuries`](./site.md#espnnbaslutinjuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -542,11 +566,21 @@ await sdv.nbasl_ut.espnNbaslUtTeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nbasl_ut.espn_nbasl_ut_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnNbaslUtInjuries`](./site.md#espnnbaslutinjuries) — its replacement; this wrapper is deprecated.
+
 ## `espnNbaslUtTeamLeaders`
 
 NBASL_UT — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/leaders`
+
+:::warning Deprecated
+
+`espnNbaslUtTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnNbaslUtSeasonTypeLeaders`](./core.md#espnnbaslutseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -568,11 +602,21 @@ await sdv.nbasl_ut.espnNbaslUtTeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nbasl_ut.espn_nbasl_ut_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnNbaslUtSeasonTypeLeaders`](./core.md#espnnbaslutseasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnNbaslUtTeamNews`
 
 NBASL_UT — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/news`
+
+:::warning Deprecated
+
+`espnNbaslUtTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnNbaslUtNews`](./site.md#espnnbaslutnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -611,11 +655,21 @@ await sdv.nbasl_ut.espnNbaslUtTeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nbasl_ut.espn_nbasl_ut_team_news(...)
 ```
 
+**See also:**
+
+- [`espnNbaslUtNews`](./site.md#espnnbaslutnews) — its replacement; this wrapper is deprecated.
+
 ## `espnNbaslUtTeamRecord`
 
 NBASL_UT — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/record`
+
+:::warning Deprecated
+
+`espnNbaslUtTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnNbaslUtTeam`](./site.md#espnnbaslutteam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -636,6 +690,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.nbasl_ut.espnNbaslUtTeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nbasl_ut.espn_nbasl_ut_team_record(...)
 ```
+
+**See also:**
+
+- [`espnNbaslUtTeam`](./site.md#espnnbaslutteam) — its replacement; this wrapper is deprecated.
 
 ## `espnNbaslUtTeamRoster`
 
@@ -760,6 +818,12 @@ NBASL_UT — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnNbaslUtTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnNbaslUtTransactions`](./site.md#espnnbasluttransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -779,6 +843,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.nbasl_ut.espnNbaslUtTeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nbasl_ut.espn_nbasl_ut_team_transactions(...)
 ```
+
+**See also:**
+
+- [`espnNbaslUtTransactions`](./site.md#espnnbasluttransactions) — its replacement; this wrapper is deprecated.
 
 ## `espnNbaslUtTeamsSite`
 
@@ -801,6 +869,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.nbasl_ut.espnNbaslUtTeamsSite({});
 // snake_case alias (py/R parity): sdv.nbasl_ut.espn_nbasl_ut_teams_site(...)
 ```
+
+**See also:**
+
+- [`espnNbaslUtTeamsCore`](./core.md#espnnbaslutteamscore) — the Core v2 index of team `$ref` pointers.
 
 ## `espnNbaslUtTransactions`
 

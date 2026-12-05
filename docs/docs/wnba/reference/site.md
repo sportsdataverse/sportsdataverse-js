@@ -223,6 +223,10 @@ await sdv.wnba.espnWnbaInjuries({});
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_injuries(...)
 ```
 
+**See also:**
+
+- [`espnWnbaPlayerInjuries`](./core.md#espnwnbaplayerinjuries) — one player's current injury report (Core v2).
+
 ## `espnWnbaNews`
 
 WNBA — news (ESPN site.api.espn.com).
@@ -404,6 +408,10 @@ await sdv.wnba.espnWnbaStandingsSite({});
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_standings_site(...)
 ```
 
+**See also:**
+
+- [`espnWnbaStandingsCore`](./core.md#espnwnbastandingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnWnbaStatisticsLeague`
 
 WNBA — statistics league (ESPN site.api.espn.com).
@@ -474,6 +482,10 @@ await sdv.wnba.espnWnbaTeam({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_team(...)
 ```
 
+**See also:**
+
+- [`espnWnbaTeamCore`](./core.md#espnwnbateamcore) — the same team from Core v2.
+
 ## `espnWnbaTeamDepthcharts`
 
 WNBA — team depthcharts (ESPN site.api.espn.com).
@@ -506,6 +518,12 @@ WNBA — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnWnbaTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -532,6 +550,12 @@ WNBA — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnWnbaTeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnWnbaInjuries`](./site.md#espnwnbainjuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -554,11 +578,21 @@ await sdv.wnba.espnWnbaTeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnWnbaInjuries`](./site.md#espnwnbainjuries) — its replacement; this wrapper is deprecated.
+
 ## `espnWnbaTeamLeaders`
 
 WNBA — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/leaders`
+
+:::warning Deprecated
+
+`espnWnbaTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnWnbaSeasonTypeLeaders`](./core.md#espnwnbaseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -580,11 +614,21 @@ await sdv.wnba.espnWnbaTeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnWnbaSeasonTypeLeaders`](./core.md#espnwnbaseasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnWnbaTeamNews`
 
 WNBA — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/news`
+
+:::warning Deprecated
+
+`espnWnbaTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnWnbaNews`](./site.md#espnwnbanews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -623,11 +667,21 @@ await sdv.wnba.espnWnbaTeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_team_news(...)
 ```
 
+**See also:**
+
+- [`espnWnbaNews`](./site.md#espnwnbanews) — its replacement; this wrapper is deprecated.
+
 ## `espnWnbaTeamRecord`
 
 WNBA — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/record`
+
+:::warning Deprecated
+
+`espnWnbaTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnWnbaTeam`](./site.md#espnwnbateam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -648,6 +702,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.wnba.espnWnbaTeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_team_record(...)
 ```
+
+**See also:**
+
+- [`espnWnbaTeam`](./site.md#espnwnbateam) — its replacement; this wrapper is deprecated.
 
 ## `espnWnbaTeamRosterSite`
 
@@ -774,6 +832,12 @@ WNBA — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnWnbaTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnWnbaTransactions`](./site.md#espnwnbatransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -793,6 +857,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.wnba.espnWnbaTeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_team_transactions(...)
 ```
+
+**See also:**
+
+- [`espnWnbaTransactions`](./site.md#espnwnbatransactions) — its replacement; this wrapper is deprecated.
 
 ## `espnWnbaTeamsSite`
 
@@ -815,6 +883,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.wnba.espnWnbaTeamsSite({});
 // snake_case alias (py/R parity): sdv.wnba.espn_wnba_teams_site(...)
 ```
+
+**See also:**
+
+- [`espnWnbaTeamsCore`](./core.md#espnwnbateamscore) — the Core v2 index of team `$ref` pointers.
 
 ## `espnWnbaTransactions`
 

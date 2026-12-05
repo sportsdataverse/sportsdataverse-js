@@ -1819,6 +1819,10 @@ await sdv.nwsl.espnNwslSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.nwsl.espn_nwsl_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnNwslLeaders`](./web.md#espnnwslleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnNwslSeasonTypes`
 
 NWSL — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2007,10 @@ await sdv.nwsl.espnNwslStandingsCore({});
 // snake_case alias (py/R parity): sdv.nwsl.espn_nwsl_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnNwslStandings`](./site.md#espnnwslstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnNwslTalentpicks`
 
 NWSL — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2050,6 +2058,10 @@ await sdv.nwsl.espnNwslTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nwsl.espn_nwsl_team_core(...)
 ```
 
+**See also:**
+
+- [`espnNwslTeam`](./site.md#espnnwslteam) — the same team from Site v2.
+
 ## `espnNwslTeamsCore`
 
 NWSL — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2076,6 +2088,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.nwsl.espnNwslTeamsCore({});
 // snake_case alias (py/R parity): sdv.nwsl.espn_nwsl_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnNwslTeamsSite`](./site.md#espnnwslteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnNwslTournaments`
 
