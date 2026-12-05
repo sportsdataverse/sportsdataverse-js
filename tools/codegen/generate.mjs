@@ -32,6 +32,7 @@ import { flatWrapperType, loadParityCoverage, renderRowsBarrel, renderRowsModule
 import { coverageLines, describeColumns, descriptionCoverage } from "./descriptions.mjs";
 import { loadLoaderSchemas, loaderRowName } from "./loader-types.mjs";
 import { breakingAdmonition, breakingTable, loadBreaking } from "./breaking.mjs";
+import { leagueDeprecatedApis } from "./deprecated-apis.mjs";
 import { registerUtilityDocs, utilitiesCoverage, utilitiesSidebar, loadUtilities, renderUtilitiesTs } from "./utilities.mjs";
 import { architectureSidebar, registerArchitectureDocs } from "./architecture.mjs";
 import { renderSourcesJson } from "./sources.mjs";
@@ -662,7 +663,7 @@ function loadLeaguesDoc() {
 
 function loadLeagues(doc) {
   return (doc.leagues ?? []).map((l) => {
-    const deprecatedApis = leagueDeprecatedApis(l);
+    const deprecatedApis = leagueDeprecatedApis(l, ESPN_API_FAMILIES);
     return {
       prefix: l.prefix,
       sport: l.sport,
@@ -674,39 +675,6 @@ function loadLeagues(doc) {
       ...(deprecatedApis ? { deprecatedApis } : {}),
     };
   });
-}
-
-/**
- * sdv-py leagues.yaml `deprecated_apis` (`{ <ESPN API>: <reason> }`, e.g. cricket's
- * `espn_core_v2`): every wrapper of that API on this league is deprecated. Returned
- * keyed by the API's URL family slug(s) (`{ core_v2: reason }`), the key `callWrapper`
- * reads off `def.family`. Mirrors sdv-py spec.py `_deprecated_apis` + generate.py:
- * a blank reason or an API that is not an ESPN family file fails; the reason is
- * whitespace-collapsed. A family shared by two API files would deprecate the other
- * API's endpoints too, so that fails as well. `undefined` when the league has none.
- */
-function leagueDeprecatedApis(l) {
-  const raw = l.deprecated_apis;
-  if (raw == null) return undefined;
-  if (typeof raw !== "object" || Array.isArray(raw)) {
-    throw new Error(`leagues.yaml ${l.prefix}: deprecated_apis must map an ESPN API to a reason`);
-  }
-  const out = {};
-  for (const [api, reason] of Object.entries(raw)) {
-    const families = ESPN_API_FAMILIES.get(api);
-    if (!families) throw new Error(`leagues.yaml ${l.prefix}: deprecated_apis names no ESPN API: ${api}`);
-    const text = String(reason ?? "").split(/\s+/).filter(Boolean).join(" ");
-    if (!text) throw new Error(`leagues.yaml ${l.prefix}: deprecated_apis.${api} needs a reason`);
-    for (const family of families) {
-      for (const [other, fams] of ESPN_API_FAMILIES) {
-        if (other !== api && fams.has(family)) {
-          throw new Error(`leagues.yaml ${l.prefix}: deprecated_apis.${api}: family ${family} is shared with ${other}`);
-        }
-      }
-      out[family] = text;
-    }
-  }
-  return Object.keys(out).length ? out : undefined;
 }
 
 /** The deprecation reason of a wrapper on a league (`deprecated_apis`), or `undefined`. */

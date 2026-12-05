@@ -2,6 +2,7 @@ import should from 'should';
 import { DEPRECATED_ENDPOINT_CODE, LEAGUES, configure, makeLeagueModule, resetConfig } from '../dist/index.js';
 import { resetWarnOnce } from '../dist/core/deprecation.js';
 import { captureWarnings } from './helpers/warnings.mjs';
+import { leagueDeprecatedApis } from '../tools/codegen/deprecated-apis.mjs';
 
 // LeagueConfig.deprecatedApis (sdv-py leagues.yaml `deprecated_apis`, keyed by URL family): every wrapper of a
 // listed family warns once per process (SDV_DEPRECATED_ENDPOINT) and still fetches; other families never warn.
@@ -36,5 +37,29 @@ describe('LeagueConfig.deprecatedApis', () => {
     should(nba.deprecatedApis).be.undefined();
     const mod = makeLeagueModule(nba);
     (await captureWarnings(() => mod.espn_nba_scoreboard({}))).should.eql([]);
+  });
+});
+
+describe('codegen leagueDeprecatedApis (leagues.yaml deprecated_apis)', () => {
+  const families = new Map([
+    ['espn_site_v2', new Set(['site_v2'])],
+    ['espn_core_v2', new Set(['core_v2'])],
+  ]);
+  const league = (deprecated_apis) => ({ prefix: 'zz', deprecated_apis });
+
+  it('maps an ESPN API to its families, the reason whitespace-collapsed', () => {
+    leagueDeprecatedApis(league({ espn_core_v2: '  Gone\n  for good. ' }), families).should.eql({ core_v2: 'Gone for good.' });
+    should(leagueDeprecatedApis(league(undefined), families)).be.undefined();
+  });
+  it('rejects an API that is no ESPN family file', () => {
+    (() => leagueDeprecatedApis(league({ espn_nope: 'x' }), families)).should.throw(/names no ESPN API: espn_nope/);
+  });
+  it('rejects a blank or non-string reason', () => {
+    (() => leagueDeprecatedApis(league({ espn_core_v2: '  ' }), families)).should.throw(/needs a reason/);
+    (() => leagueDeprecatedApis(league({ espn_core_v2: { why: 'x' } }), families)).should.throw(/needs a reason/);
+  });
+  it('rejects a family two API files share', () => {
+    const shared = new Map([...families, ['espn_other', new Set(['core_v2'])]]);
+    (() => leagueDeprecatedApis(league({ espn_core_v2: 'x' }), shared)).should.throw(/family core_v2 is shared with espn_other/);
   });
 });
