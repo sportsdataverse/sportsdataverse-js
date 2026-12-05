@@ -24,6 +24,7 @@
 import endpoints from '../src/playground/endpoints.json' with { type: 'json' };
 import { resolveRequest, resolveFlat, findFlatDef } from '../src/playground/resolve.mjs';
 import { AUTH_HEADER_PROVIDERS } from '../src/playground/nfl_auth.mjs';
+import { espnEndpointApplies } from '../src/playground/applies.mjs';
 
 const ALLOWED_HOSTS = new Set(
   Object.values(endpoints.hosts).map((u) => new URL(u).host)
@@ -107,7 +108,7 @@ async function handleEspn(res, body) {
     res.status(400).json({ error: 'Unknown league or endpoint.' });
     return;
   }
-  if (!league.scopes.includes(def.scope) || (def.includePrefixes && !def.includePrefixes.includes(league.prefix)) || def.excludeLeagues?.includes(league.league)) {
+  if (!espnEndpointApplies(def, league)) {
     res
       .status(400)
       .json({ error: `Endpoint "${short}" is not available for league "${prefix}".` });

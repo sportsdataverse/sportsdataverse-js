@@ -91,7 +91,7 @@ describe('exclude_leagues validation (sdv-py validate_league_keys)', () => {
   it('generate.mjs runs the validator on the loaded wrappers and leagues', () => {
     const src = readFileSync(new URL('../tools/codegen/generate.mjs', import.meta.url), 'utf8');
     const load = src.indexOf('const leagues = loadLeagues(leaguesDoc);');
-    const call = src.indexOf('validateExcludeLeagues(wrappers, leagues);');
+    const call = src.search(/^validateExcludeLeagues\(wrappers, leagues\);$/m); // at line start: a commented-out call fails
     load.should.be.above(-1);
     call.should.be.above(load);
     src.should.containEql('import { validateExcludeLeagues } from "./league-keys.mjs";');
