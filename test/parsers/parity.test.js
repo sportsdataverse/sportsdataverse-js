@@ -109,6 +109,9 @@ const TYPE_OK = {
   double: isNum,
   character: (v) => typeof v === 'string',
   logical: (v) => typeof v === 'boolean',
+  // py: a polars List column. JS JSON-encodes a nested container into a string (see the tolerances note
+  // at the top: "a nested list/object cell compares by structure"), so a JSON array text passes too.
+  list: (v) => Array.isArray(v) || (typeof v === 'string' && v.trimStart().startsWith('[')),
 };
 const isStr = (v) => typeof v === 'string';
 /** (2)'s check for one schema column: a numeric id column is decimal strings (a number fails). */

@@ -13,7 +13,7 @@
 //     (a DOUBLE id past 2^53 is not an exact integer, so the runtime leaves the
 //     column a number with one SDV_INT64 warning, #91);
 //   - `integer` / `double` / `numeric` -> `number`; `character` -> `string`;
-//     `logical` -> `boolean`;
+//     `logical` -> `boolean`; `list` -> `string` (JS JSON-encodes containers);
 //   - every column `| null`, and optional (`?:`): the MLB / NHL api-web / 247
 //     parsers flatten nested JSON without rectangularizing, so a row can lack a
 //     column the payload did not carry.
@@ -54,6 +54,9 @@ export function columnType(name, type, unexercised) {
       return "string | null";
     case "logical":
       return "boolean | null";
+    case "list":
+      // py keeps a polars List; JS JSON-encodes a nested container into a string cell.
+      return "string | null";
     case "integer":
       return id ? "string | null" : "number | null";
     case "double":

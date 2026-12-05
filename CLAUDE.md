@@ -287,7 +287,10 @@ endpoints carry an `include_prefixes` league allowlist and a family `fixed_param
   `pre_v4_names.json`; CBS's pre-v4 shorts are `legacy_short:` in `overlay/cbs.yaml`.
 - Endpoints carry a **scope**: `universal` (every league), `ncaa` (college),
   `football` (NFL / CFB / UFL), `mlb`. Each league gets exactly the endpoints in its
-  scope set, so the ESPN contract tests stay invariant.
+  scope set, so the ESPN contract tests stay invariant. Three narrowers sit on top, all
+  mirroring sdv-py `League.emits`: an endpoint's `include_prefixes` (league prefixes), its
+  `exclude_leagues` (ESPN league **slugs** such as `usa.1`, not prefixes; `generate.mjs`
+  rejects a non-slug), and a league's own `endpoints` allowlist in `leagues.yaml`.
 - The `summary` endpoint is a **dispatcher** returning 21 sub-frames; it honours a
   `section` arg (omit → all sub-frames as a dict).
 - Multi-league sports take an extra `league` slug, e.g.

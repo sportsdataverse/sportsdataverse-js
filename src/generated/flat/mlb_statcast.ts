@@ -8,6 +8,9 @@
 import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
+  MlbStatcastScheduleRow,
+} from "../rows/mlb_statcast.js";
+import type {
   MlbStatcastGamefeedParams,
   MlbStatcastLeaderboardActiveSpinParams,
   MlbStatcastLeaderboardArmAnglesParams,
@@ -1920,7 +1923,8 @@ const SCHEDULE_DEF: WrapperDef = {
       "queryKey": "date"
     }
   ],
-  "parser": "parse_mlb_statcast_schedule"
+  "parser": "parse_mlb_statcast_schedule",
+  "returnsSchema": "native/mlb_statcast/schedule"
 };
 
 /**
@@ -1930,10 +1934,10 @@ const SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.date - `number | string` — the `date` query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlbStatcastScheduleRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatcastSchedule({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--baseball-savant--statcast
  */
-export const mlbStatcastSchedule: Wrapper<Row[], MlbStatcastScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
+export const mlbStatcastSchedule: Wrapper<MlbStatcastScheduleRow[], MlbStatcastScheduleParams> = (params: WrapperParams = {}) => callFlat(SCHEDULE_DEF, params);
 /** snake_case alias of {@link mlbStatcastSchedule} (py/R parity). */
 export const mlb_statcast_schedule = mlbStatcastSchedule;

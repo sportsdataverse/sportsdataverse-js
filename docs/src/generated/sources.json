@@ -229,12 +229,12 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 0,
-        "total": 36
+        "verified": 1,
+        "total": 37
       },
       "descriptionFill": {
-        "filled": 1270,
-        "total": 1270
+        "filled": 1481,
+        "total": 1481
       },
       "docsPath": "/docs/mlb/reference/native",
       "note": "CSV / JSON / HTML leaderboards, search and game feeds."

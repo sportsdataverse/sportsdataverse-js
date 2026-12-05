@@ -196,9 +196,6 @@ families:
       # other_calledstr_pct, other_pbwp100, other_csaa100 documented `character`;
       # both parses read them as numbers (py Float64).
       - leaderboard_catcher_stance
-      # schedule: sdv-py #1500 re-captured `linescore_innings` as `list`; the JS parse of
-      # the same capture holds the JSON text "[]" (a string), so the table cannot describe it.
-      - schedule
   nfl_api:
     # src/parsers/nfl_api.ts: "Faithful port of" sdv-py's nfl/nfl_api_parsers.py
     schema_compatible: true

@@ -159,14 +159,20 @@ describe('v4 naming: no name of the published 3.0.0 disappears', () => {
 describe('v4 naming: no pre-v4 public name disappears', () => {
   it('every pre-v4 `sdv.<ns>.<name>` is still a function', () => {
     let n = 0;
+    let removed = 0;
     for (const [ns, names] of Object.entries(PRE_V4.namespaces)) {
       (typeof sdv[ns]).should.equal("object", `namespace sdv.${ns} disappeared`);
       for (const name of names) {
-        if (removedByDesign(ns, name)) continue;
+        if (removedByDesign(ns, name)) {
+          (typeof sdv[ns][name]).should.equal('undefined', `sdv.${ns}.${name} was removed on purpose`);
+          removed++;
+          continue;
+        }
         (typeof sdv[ns][name]).should.equal('function', `sdv.${ns}.${name} disappeared`);
         n++;
       }
     }
+    removed.should.equal(20);
     n.should.be.above(8000);
   });
 

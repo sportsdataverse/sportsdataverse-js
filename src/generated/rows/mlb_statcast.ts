@@ -411,7 +411,7 @@ export interface MlbStatcastScheduleRow {
   /** Linescore scheduled innings. Schema `integer`. */
   linescore_scheduled_innings?: number | null;
   /** Linescore innings. Schema `list`. */
-  linescore_innings?: unknown[] | null;
+  linescore_innings?: string | null;
   /** Linescore defense team id. Schema `integer` (an id). */
   linescore_defense_team_id?: string | null;
   /** Linescore defense team name. Schema `character`. */

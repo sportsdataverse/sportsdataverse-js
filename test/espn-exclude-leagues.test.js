@@ -1,4 +1,5 @@
 import should from 'should';
+import { readFileSync } from 'node:fs';
 import sdv, { LEAGUES, WRAPPERS } from '../dist/index.js';
 import { validateExcludeLeagues } from '../tools/codegen/league-keys.mjs';
 
@@ -66,7 +67,8 @@ describe('athlete_injuries exclude_leagues', () => {
     }
     const byExclusion = missing.filter((l) => allowlisted(l)).map((l) => l.prefix).sort();
     byExclusion.should.eql(Object.values(REMOVED).sort());
-    for (const l of missing.filter((l) => !allowlisted(l))) l.endpoints.includes(SHORT).should.be.false();
+    // The only other leagues without it are the two whose own `endpoints` allowlist omits it.
+    missing.filter((l) => !allowlisted(l)).map((l) => l.prefix).sort().should.eql(['golf', 'lacrosse']);
     // The soccer catch-all is not caught by the ten slugs (its default slug is eng.1).
     LEAGUES.find((l) => l.prefix === 'soccer').league.should.equal('eng.1');
   });
@@ -81,9 +83,18 @@ describe('exclude_leagues validation (sdv-py validate_league_keys)', () => {
   });
 
   it('rejects a prefix, a typo and an unknown slug, naming them', () => {
-    for (const bad of ['mls', 'usa.2']) {
+    for (const bad of ['mls', 'USA.1', 'usa.2']) {
       (() => validateExcludeLeagues([wrapper([bad])], leagues)).should.throw(new RegExp(`unknown league slug.*${bad}`));
     }
+  });
+
+  it('generate.mjs runs the validator on the loaded wrappers and leagues', () => {
+    const src = readFileSync(new URL('../tools/codegen/generate.mjs', import.meta.url), 'utf8');
+    const load = src.indexOf('const leagues = loadLeagues(leaguesDoc);');
+    const call = src.indexOf('validateExcludeLeagues(wrappers, leagues);');
+    load.should.be.above(-1);
+    call.should.be.above(load);
+    src.should.containEql('import { validateExcludeLeagues } from "./league-keys.mjs";');
   });
 
   it('every shipped exclude_leagues entry is a slug of leagues.yaml', () => {

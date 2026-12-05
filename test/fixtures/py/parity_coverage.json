@@ -3,13 +3,13 @@
   "source_ref": "89e4273cba1691ec32f7d89a3624f399b341adbf",
   "totals": {
     "py_tables": 1124,
-    "documented": 637,
+    "documented": 638,
     "no_schema": 79,
-    "incompatible": 216,
+    "incompatible": 215,
     "overridden": 26,
     "overlay_schema": 0,
     "undeclared": 166,
-    "verified": 448,
+    "verified": 449,
     "unverified": 189,
     "unexercised_columns": 1819
   },
@@ -415,15 +415,21 @@
     },
     "mlb_statcast": {
       "py_tables": 39,
-      "documented": 36,
+      "documented": 37,
       "no_schema": 0,
-      "incompatible": 3,
+      "incompatible": 2,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 0,
+      "verified": 1,
       "unverified": 36,
-      "verified_endpoints": {}
+      "verified_endpoints": {
+        "schedule": {
+          "columns": 211,
+          "exercised": 211,
+          "unexercised_columns": []
+        }
+      }
     },
     "mls_api": {
       "py_tables": 12,

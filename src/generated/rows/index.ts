@@ -63,6 +63,10 @@ export type {
 } from "./mlb.js";
 
 export type {
+  MlbStatcastScheduleRow,
+} from "./mlb_statcast.js";
+
+export type {
   MlsApiClubRow,
   MlsApiCompetitionSeasonsRow,
   MlsApiCompetitionsRow,

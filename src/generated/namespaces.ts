@@ -49,6 +49,7 @@ import type {
   MlbSportPlayersRow,
   MlbSportRow,
   MlbSportsRow,
+  MlbStatcastScheduleRow,
   MlbTeamAffiliatesRow,
   MlbTeamAlumniRow,
   MlbTeamCoachesRow,
@@ -13355,7 +13356,7 @@ export interface MlbWrappers {
   /** Baseball Savant / Statcast — leaderboard year to year. `GET https://baseballsavant.mlb.com/leaderboard/statcast-year-to-year` */
   mlb_statcast_leaderboard_year_to_year: Wrapper<Row[], MlbStatcastLeaderboardYearToYearParams>;
   /** Baseball Savant / Statcast — schedule. `GET https://baseballsavant.mlb.com/schedule` */
-  mlb_statcast_schedule: Wrapper<Row[], MlbStatcastScheduleParams>;
+  mlb_statcast_schedule: Wrapper<MlbStatcastScheduleRow[], MlbStatcastScheduleParams>;
   /** MLB Stats API — stats. `GET https://statsapi.mlb.com/api/v1/stats` */
   mlb_stats: Wrapper<Row[], MlbStatsParams>;
   /** MLB Stats API — stats leaders. `GET https://statsapi.mlb.com/api/v1/stats/leaders` */
@@ -13745,7 +13746,7 @@ export interface MlbWrappers {
   /** Baseball Savant / Statcast — leaderboard year to year. `GET https://baseballsavant.mlb.com/leaderboard/statcast-year-to-year` */
   mlbStatcastLeaderboardYearToYear: Wrapper<Row[], MlbStatcastLeaderboardYearToYearParams>;
   /** Baseball Savant / Statcast — schedule. `GET https://baseballsavant.mlb.com/schedule` */
-  mlbStatcastSchedule: Wrapper<Row[], MlbStatcastScheduleParams>;
+  mlbStatcastSchedule: Wrapper<MlbStatcastScheduleRow[], MlbStatcastScheduleParams>;
   /** MLB Stats API — stats. `GET https://statsapi.mlb.com/api/v1/stats` */
   mlbStats: Wrapper<Row[], MlbStatsParams>;
   /** MLB Stats API — stats leaders. `GET https://statsapi.mlb.com/api/v1/stats/leaders` */

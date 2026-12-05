@@ -96,6 +96,22 @@ describe('playground proxy (run.mjs) validation + allowlist', () => {
     res.statusCode.should.equal(400);
   });
 
+  it('rejects a league on the endpoint excludeLeagues list with 400 (mls + athlete_injuries); epl gets past the gate', async () => {
+    const original = global.fetch;
+    global.fetch = async () => ({ ok: true, status: 200, headers: new Map([['content-type', 'application/json']]), text: async () => '{}' });
+    try {
+      const mls = mockRes();
+      await handler({ method: 'POST', body: { league: 'mls', endpoint: 'athlete_injuries', params: { athlete_id: 1, season: 2026 } } }, mls);
+      mls.statusCode.should.equal(400);
+      mls.body.error.should.containEql('not available');
+      const epl = mockRes();
+      await handler({ method: 'POST', body: { league: 'epl', endpoint: 'athlete_injuries', params: { athlete_id: 1, season: 2026 } } }, epl);
+      epl.statusCode.should.equal(200);
+    } finally {
+      global.fetch = original;
+    }
+  });
+
   it('proxies an allowed ESPN request to the resolved URL (mocked fetch)', async () => {
     const original = global.fetch;
     let fetched = null;

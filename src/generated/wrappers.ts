@@ -5651,7 +5651,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "queryKey": "date"
       }
     ],
-    "parser": "parse_mlb_statcast_schedule"
+    "parser": "parse_mlb_statcast_schedule",
+    "returnsSchema": "native/mlb_statcast/schedule"
   },
   {
     "short": "pbp",

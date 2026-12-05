@@ -77,7 +77,8 @@ const flatId = (api, short) => `flat:${api}:${short}`;
 
 /**
  * ESPN endpoints applicable to a league = scope in its scopes, on the endpoint's
- * includePrefixes allowlist if any, and on the league's own `endpoints` allowlist if any.
+ * includePrefixes allowlist if any, not on its excludeLeagues list (ESPN slugs), and on the
+ * league's own `endpoints` allowlist if any.
  */
 function espnEndpointsFor(league) {
   const scopes = new Set(league.scopes);
@@ -86,6 +87,7 @@ function espnEndpointsFor(league) {
       (e) =>
         scopes.has(e.scope) &&
         (!e.includePrefixes || e.includePrefixes.includes(league.prefix)) &&
+        !e.excludeLeagues?.includes(league.league) &&
         (!league.endpoints || league.endpoints.includes(e.short))
     )
     .sort((a, b) => a.short.localeCompare(b.short));

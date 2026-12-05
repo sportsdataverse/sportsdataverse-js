@@ -38,8 +38,8 @@
       "rate": 0.9938
     },
     "mlb_statcast": {
-      "filled": 1270,
-      "total": 1270,
+      "filled": 1481,
+      "total": 1481,
       "rate": 1
     },
     "mls_api": {
@@ -139,9 +139,9 @@
     }
   },
   "totals": {
-    "filled": 63488,
-    "total": 68161,
-    "rate": 0.9314
+    "filled": 63699,
+    "total": 68372,
+    "rate": 0.9317
   },
   "breaking_pages": 271
 }
