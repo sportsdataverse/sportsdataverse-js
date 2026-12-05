@@ -232,5 +232,5 @@ entries:
     note: >-
       Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it).
       Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the
-      full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none.
+      full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default).
     changelog_anchor: espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50

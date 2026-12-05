@@ -891,7 +891,7 @@ const ESPN_PARAM_DOC = {
   week: "the week of the season (football)",
   season_type: "the season type: `1` preseason, `2` regular season, `3` postseason",
   seasontype: "the season type: `1` preseason, `2` regular season, `3` postseason",
-  groups: "an ESPN group (conference / division) id, e.g. `50` for all of men's college basketball",
+  groups: "an ESPN group (conference / division) id, e.g. `50` for all of Division I college basketball",
   group: "an ESPN group (conference / division) id",
   limit: "the maximum number of items to return",
   page: "the page of a paginated Core v2 list (1-based)",

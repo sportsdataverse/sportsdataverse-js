@@ -40,11 +40,15 @@ describe('league_defaults: the mbb / wbb scoreboard defaults to Division I', () 
   });
 
   for (const prefix of ['mbb', 'wbb']) {
-    it(`${prefix} scoreboard: an explicit null opts out of the league default (snake_case and camelCase)`, async () => {
+    it(`${prefix} scoreboard: an explicit null opts out of the league default; undefined and '' keep it`, async () => {
       await sdv[prefix][`espn_${prefix}_scoreboard`]({ groups: null });
       should(groups()).equal(null);
       await sdv[prefix][`espn_${prefix}_scoreboard`]({ groups: undefined });
       groups().should.equal('50'); // undefined is "omitted", not an opt-out
+      await sdv[prefix][`espn_${prefix}_scoreboard`]({ groups: '' });
+      groups().should.equal('50'); // '' is "omitted" for a league-defaulted param (the playground drops it too)
+      await sdv[prefix][`espn_${prefix}_scoreboard`]({ groups: 0 });
+      groups().should.equal('0'); // a falsy value is a value
     });
   }
 
@@ -107,6 +111,50 @@ describe('league_defaults: the docs playground resolver (resolve.mjs) applies th
       const cfg = LEAGUES.find((l) => l.prefix === 'mbb');
       query('mbb', params).should.eql(pkgResolve(WRAPPERS.find((w) => w.short === 'scoreboard'), cfg, params).query);
     }
+  });
+});
+
+describe('league default REPLACES the param default (made-up def: season_type default 2, mbb league default 3)', () => {
+  const ENDPOINTS = JSON.parse(read('../docs/src/playground/endpoints.json'));
+  const mbb = LEAGUES.find((l) => l.prefix === 'mbb');
+  const mbbDoc = ENDPOINTS.leagues.find((l) => l.prefix === 'mbb');
+  const nba = LEAGUES.find((l) => l.prefix === 'nba');
+  const def = {
+    short: 'x', family: 'site_v2', scope: 'universal', path: '/{sport}/{league}/x', pathParams: [],
+    queryParams: [
+      { name: 'season_type', queryKey: 'seasontype', default: 2 },
+      { name: 'limit', queryKey: 'limit', default: 500 },
+    ],
+    leagueDefaults: { mbb: { season_type: 3 } },
+  };
+  const both = (params, cfg = mbb, doc = mbbDoc) => {
+    const a = pkgResolve(def, cfg, params).query;
+    const b = resolveRequest(def, doc, params, ENDPOINTS.hosts).query;
+    b.should.eql(a); // the package and the playground resolver agree on every case
+    return a;
+  };
+  const st = (params, cfg, doc) => both(params, cfg, doc)?.seasontype;
+
+  it('the league default replaces the param default; a caller wins; no league default keeps the param default', () => {
+    st({}).should.equal(3);
+    st({ season_type: 1 }).should.equal(1);
+    st({ season_type: 0 }).should.equal(0);
+    st({}, nba, ENDPOINTS.leagues.find((l) => l.prefix === 'nba')).should.equal(2);
+  });
+
+  it('null on a league-defaulted param sends nothing, not the param default (snake_case and camelCase)', () => {
+    should(st({ season_type: null })).equal(undefined);
+    should(st({ seasonType: null })).equal(undefined);
+    both({ season_type: null }).limit.should.equal(500); // other params unaffected
+  });
+
+  it('snake_case wins the lookup: { season_type: null, seasonType: 1 } sends 1 (both resolvers)', () => {
+    st({ season_type: null, seasonType: 1 }).should.equal(1);
+  });
+
+  it("'' is omitted for a league-defaulted param, and null keeps the param default where there is no league default", () => {
+    st({ season_type: '' }).should.equal(3);
+    st({ season_type: null }, nba, ENDPOINTS.leagues.find((l) => l.prefix === 'nba')).should.equal(2);
   });
 });
 

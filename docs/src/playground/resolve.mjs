@@ -88,11 +88,14 @@ function cleanQuery(def, league, params) {
   if (def.leagueQuery) out[def.leagueQuery] = (league.leagueParam ? lookup(params, 'league') : undefined) ?? league.league;
   const leagueDefaults = def.leagueDefaults?.[league.prefix];
   for (const qp of def.queryParams || []) {
-    // caller's value, else this league's default (sdv-py league_defaults), else the param's own default.
-    // An explicit `null` opts out of the league default (as in src/core/espn.ts); `undefined` is "omitted".
-    const own = lookup(params, qp.name);
+    // caller's value, else this league's default (sdv-py league_defaults REPLACES the param default), else the param's own default.
+    // For a league-defaulted param an explicit `null` sends nothing (sdv-py `groups=None`) and `''` counts as omitted;
+    // `undefined` is "omitted". A param with no league default keeps the old fallback (null -> its own default).
+    const given = lookup(params, qp.name);
+    const leagueDefault = leagueDefaults?.[qp.name];
     const optOut = params[qp.name] === null || params[toCamel(qp.name)] === null;
-    const v = applyTransform(qp.transform, own ?? (optOut ? undefined : leagueDefaults?.[qp.name]) ?? qp.default);
+    const own = leagueDefault !== undefined && given === '' ? undefined : given;
+    const v = applyTransform(qp.transform, own ?? (leagueDefault === undefined ? qp.default : optOut ? undefined : leagueDefault));
     if (v !== undefined && v !== null && v !== '') out[qp.queryKey] = v;
   }
   return out;
