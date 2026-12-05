@@ -8,6 +8,7 @@ sidebar_position: 0
 
 - **Parsed `espn_<league>_teams_core` names its team URL column `$ref`** — Not `team_$ref`: it reads the Core v2 team index with `parse_items` (sdv-py #1484). Read `row['$ref']`. Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref))
 - **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
+- **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 
 :::
 
@@ -35,7 +36,7 @@ import SourcesCovered from '@site/src/components/SourcesCovered';
 - **sport slug:** `soccer`
 - **league slug:** `mex.1`
 - **scopes:** `universal`
-- **wrappers:** 112
+- **wrappers:** 111
 
 `sdv.ligamx` is composed from **written, documented source** (`src/generated/espn/ligamx.ts`) — a phased proof of converting the runtime wrapper factory into reviewable modules. Every endpoint is a real `export const` with JSDoc, callable as `sdv.ligamx.espnLigamx<Endpoint>(params)` and under its snake_case alias (`espn_ligamx_<endpoint>`) for parity with the Python / R packages.
 
@@ -52,7 +53,7 @@ Endpoints are grouped by ESPN API family. Pick a page for its per-function refer
 | Family | endpoints |
 |---|---:|
 | [Site API](./reference/site) | 24 |
-| [Core API](./reference/core) | 82 |
+| [Core API](./reference/core) | 81 |
 | [Web API](./reference/web) | 5 |
 | [FPI API (fitt v3)](./reference/fitt) | 1 |
 

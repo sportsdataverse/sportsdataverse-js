@@ -49,7 +49,6 @@ import type {
   MlbSportPlayersRow,
   MlbSportRow,
   MlbSportsRow,
-  MlbStatcastScheduleRow,
   MlbTeamAffiliatesRow,
   MlbTeamAlumniRow,
   MlbTeamCoachesRow,
@@ -4463,8 +4462,6 @@ export interface CflWrappers {
   espn_cfl_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espn_cfl_player_info`: forwards to it and warns once per process. @deprecated Renamed `espn_cfl_player_info` in v4. */
   espn_cfl_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espn_cfl_player_injuries`: forwards to it and warns once per process. @deprecated Renamed `espn_cfl_player_injuries` in v4. */
-  espn_cfl_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espn_cfl_player_news`: forwards to it and warns once per process. @deprecated Renamed `espn_cfl_player_news` in v4. */
   espn_cfl_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espn_cfl_player_notes`: forwards to it and warns once per process. @deprecated Renamed `espn_cfl_player_notes` in v4. */
@@ -4635,8 +4632,6 @@ export interface CflWrappers {
   espn_cfl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** CFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}` */
   espn_cfl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** CFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espn_cfl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** CFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}/news` */
   espn_cfl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** CFL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/athletes/{athlete_id}/notes` */
@@ -4779,8 +4774,6 @@ export interface CflWrappers {
   espnCflAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espnCflPlayerInfo`: forwards to it and warns once per process. @deprecated Renamed `espnCflPlayerInfo` in v4. */
   espnCflAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espnCflPlayerInjuries`: forwards to it and warns once per process. @deprecated Renamed `espnCflPlayerInjuries` in v4. */
-  espnCflAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espnCflPlayerNews`: forwards to it and warns once per process. @deprecated Renamed `espnCflPlayerNews` in v4. */
   espnCflAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espnCflPlayerNotes`: forwards to it and warns once per process. @deprecated Renamed `espnCflPlayerNotes` in v4. */
@@ -4951,8 +4944,6 @@ export interface CflWrappers {
   espnCflPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** CFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}` */
   espnCflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** CFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espnCflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** CFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}/news` */
   espnCflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** CFL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/athletes/{athlete_id}/notes` */
@@ -5099,8 +5090,6 @@ export interface CollegeBaseballWrappers {
   espn_college_baseball_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espn_college_baseball_player_info`: forwards to it and warns once per process. @deprecated Renamed `espn_college_baseball_player_info` in v4. */
   espn_college_baseball_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espn_college_baseball_player_injuries`: forwards to it and warns once per process. @deprecated Renamed `espn_college_baseball_player_injuries` in v4. */
-  espn_college_baseball_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espn_college_baseball_player_news`: forwards to it and warns once per process. @deprecated Renamed `espn_college_baseball_player_news` in v4. */
   espn_college_baseball_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espn_college_baseball_player_notes`: forwards to it and warns once per process. @deprecated Renamed `espn_college_baseball_player_notes` in v4. */
@@ -5279,8 +5268,6 @@ export interface CollegeBaseballWrappers {
   espn_college_baseball_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_BASEBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}` */
   espn_college_baseball_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_BASEBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espn_college_baseball_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** COLLEGE_BASEBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}/news` */
   espn_college_baseball_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** COLLEGE_BASEBALL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/athletes/{athlete_id}/notes` */
@@ -5437,8 +5424,6 @@ export interface CollegeBaseballWrappers {
   espnCollegeBaseballAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espnCollegeBaseballPlayerInfo`: forwards to it and warns once per process. @deprecated Renamed `espnCollegeBaseballPlayerInfo` in v4. */
   espnCollegeBaseballAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espnCollegeBaseballPlayerInjuries`: forwards to it and warns once per process. @deprecated Renamed `espnCollegeBaseballPlayerInjuries` in v4. */
-  espnCollegeBaseballAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espnCollegeBaseballPlayerNews`: forwards to it and warns once per process. @deprecated Renamed `espnCollegeBaseballPlayerNews` in v4. */
   espnCollegeBaseballAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espnCollegeBaseballPlayerNotes`: forwards to it and warns once per process. @deprecated Renamed `espnCollegeBaseballPlayerNotes` in v4. */
@@ -5617,8 +5602,6 @@ export interface CollegeBaseballWrappers {
   espnCollegeBaseballPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_BASEBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}` */
   espnCollegeBaseballPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_BASEBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espnCollegeBaseballPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** COLLEGE_BASEBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}/news` */
   espnCollegeBaseballPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** COLLEGE_BASEBALL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/athletes/{athlete_id}/notes` */
@@ -5779,8 +5762,6 @@ export interface CollegeSoftballWrappers {
   espn_college_softball_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espn_college_softball_player_info`: forwards to it and warns once per process. @deprecated Renamed `espn_college_softball_player_info` in v4. */
   espn_college_softball_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espn_college_softball_player_injuries`: forwards to it and warns once per process. @deprecated Renamed `espn_college_softball_player_injuries` in v4. */
-  espn_college_softball_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espn_college_softball_player_news`: forwards to it and warns once per process. @deprecated Renamed `espn_college_softball_player_news` in v4. */
   espn_college_softball_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espn_college_softball_player_notes`: forwards to it and warns once per process. @deprecated Renamed `espn_college_softball_player_notes` in v4. */
@@ -5957,8 +5938,6 @@ export interface CollegeSoftballWrappers {
   espn_college_softball_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_SOFTBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}` */
   espn_college_softball_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_SOFTBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espn_college_softball_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** COLLEGE_SOFTBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}/news` */
   espn_college_softball_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** COLLEGE_SOFTBALL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/athletes/{athlete_id}/notes` */
@@ -6115,8 +6094,6 @@ export interface CollegeSoftballWrappers {
   espnCollegeSoftballAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espnCollegeSoftballPlayerInfo`: forwards to it and warns once per process. @deprecated Renamed `espnCollegeSoftballPlayerInfo` in v4. */
   espnCollegeSoftballAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espnCollegeSoftballPlayerInjuries`: forwards to it and warns once per process. @deprecated Renamed `espnCollegeSoftballPlayerInjuries` in v4. */
-  espnCollegeSoftballAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espnCollegeSoftballPlayerNews`: forwards to it and warns once per process. @deprecated Renamed `espnCollegeSoftballPlayerNews` in v4. */
   espnCollegeSoftballAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espnCollegeSoftballPlayerNotes`: forwards to it and warns once per process. @deprecated Renamed `espnCollegeSoftballPlayerNotes` in v4. */
@@ -6293,8 +6270,6 @@ export interface CollegeSoftballWrappers {
   espnCollegeSoftballPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_SOFTBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}` */
   espnCollegeSoftballPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_SOFTBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espnCollegeSoftballPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** COLLEGE_SOFTBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}/news` */
   espnCollegeSoftballPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** COLLEGE_SOFTBALL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/athletes/{athlete_id}/notes` */
@@ -9659,8 +9634,6 @@ export interface LigamxWrappers {
   espn_ligamx_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espn_ligamx_player_info`: forwards to it and warns once per process. @deprecated Renamed `espn_ligamx_player_info` in v4. */
   espn_ligamx_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espn_ligamx_player_injuries`: forwards to it and warns once per process. @deprecated Renamed `espn_ligamx_player_injuries` in v4. */
-  espn_ligamx_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espn_ligamx_player_news`: forwards to it and warns once per process. @deprecated Renamed `espn_ligamx_player_news` in v4. */
   espn_ligamx_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espn_ligamx_player_notes`: forwards to it and warns once per process. @deprecated Renamed `espn_ligamx_player_notes` in v4. */
@@ -9831,8 +9804,6 @@ export interface LigamxWrappers {
   espn_ligamx_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** LIGAMX — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}` */
   espn_ligamx_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** LIGAMX — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espn_ligamx_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** LIGAMX — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}/news` */
   espn_ligamx_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** LIGAMX — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1/athletes/{athlete_id}/notes` */
@@ -9975,8 +9946,6 @@ export interface LigamxWrappers {
   espnLigamxAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espnLigamxPlayerInfo`: forwards to it and warns once per process. @deprecated Renamed `espnLigamxPlayerInfo` in v4. */
   espnLigamxAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espnLigamxPlayerInjuries`: forwards to it and warns once per process. @deprecated Renamed `espnLigamxPlayerInjuries` in v4. */
-  espnLigamxAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espnLigamxPlayerNews`: forwards to it and warns once per process. @deprecated Renamed `espnLigamxPlayerNews` in v4. */
   espnLigamxAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espnLigamxPlayerNotes`: forwards to it and warns once per process. @deprecated Renamed `espnLigamxPlayerNotes` in v4. */
@@ -10147,8 +10116,6 @@ export interface LigamxWrappers {
   espnLigamxPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** LIGAMX — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}` */
   espnLigamxPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** LIGAMX — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espnLigamxPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** LIGAMX — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}/news` */
   espnLigamxPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** LIGAMX — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1/athletes/{athlete_id}/notes` */
@@ -13388,7 +13355,7 @@ export interface MlbWrappers {
   /** Baseball Savant / Statcast — leaderboard year to year. `GET https://baseballsavant.mlb.com/leaderboard/statcast-year-to-year` */
   mlb_statcast_leaderboard_year_to_year: Wrapper<Row[], MlbStatcastLeaderboardYearToYearParams>;
   /** Baseball Savant / Statcast — schedule. `GET https://baseballsavant.mlb.com/schedule` */
-  mlb_statcast_schedule: Wrapper<MlbStatcastScheduleRow[], MlbStatcastScheduleParams>;
+  mlb_statcast_schedule: Wrapper<Row[], MlbStatcastScheduleParams>;
   /** MLB Stats API — stats. `GET https://statsapi.mlb.com/api/v1/stats` */
   mlb_stats: Wrapper<Row[], MlbStatsParams>;
   /** MLB Stats API — stats leaders. `GET https://statsapi.mlb.com/api/v1/stats/leaders` */
@@ -13778,7 +13745,7 @@ export interface MlbWrappers {
   /** Baseball Savant / Statcast — leaderboard year to year. `GET https://baseballsavant.mlb.com/leaderboard/statcast-year-to-year` */
   mlbStatcastLeaderboardYearToYear: Wrapper<Row[], MlbStatcastLeaderboardYearToYearParams>;
   /** Baseball Savant / Statcast — schedule. `GET https://baseballsavant.mlb.com/schedule` */
-  mlbStatcastSchedule: Wrapper<MlbStatcastScheduleRow[], MlbStatcastScheduleParams>;
+  mlbStatcastSchedule: Wrapper<Row[], MlbStatcastScheduleParams>;
   /** MLB Stats API — stats. `GET https://statsapi.mlb.com/api/v1/stats` */
   mlbStats: Wrapper<Row[], MlbStatsParams>;
   /** MLB Stats API — stats leaders. `GET https://statsapi.mlb.com/api/v1/stats/leaders` */
@@ -13843,8 +13810,6 @@ export interface MlsWrappers {
   espn_mls_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espn_mls_player_info`: forwards to it and warns once per process. @deprecated Renamed `espn_mls_player_info` in v4. */
   espn_mls_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espn_mls_player_injuries`: forwards to it and warns once per process. @deprecated Renamed `espn_mls_player_injuries` in v4. */
-  espn_mls_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espn_mls_player_news`: forwards to it and warns once per process. @deprecated Renamed `espn_mls_player_news` in v4. */
   espn_mls_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espn_mls_player_notes`: forwards to it and warns once per process. @deprecated Renamed `espn_mls_player_notes` in v4. */
@@ -14017,8 +13982,6 @@ export interface MlsWrappers {
   espn_mls_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** MLS — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}` */
   espn_mls_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MLS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espn_mls_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** MLS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}/news` */
   espn_mls_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** MLS — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/athletes/{athlete_id}/notes` */
@@ -14161,8 +14124,6 @@ export interface MlsWrappers {
   espnMlsAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espnMlsPlayerInfo`: forwards to it and warns once per process. @deprecated Renamed `espnMlsPlayerInfo` in v4. */
   espnMlsAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espnMlsPlayerInjuries`: forwards to it and warns once per process. @deprecated Renamed `espnMlsPlayerInjuries` in v4. */
-  espnMlsAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espnMlsPlayerNews`: forwards to it and warns once per process. @deprecated Renamed `espnMlsPlayerNews` in v4. */
   espnMlsAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espnMlsPlayerNotes`: forwards to it and warns once per process. @deprecated Renamed `espnMlsPlayerNotes` in v4. */
@@ -14335,8 +14296,6 @@ export interface MlsWrappers {
   espnMlsPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** MLS — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}` */
   espnMlsPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MLS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espnMlsPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** MLS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}/news` */
   espnMlsPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** MLS — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/athletes/{athlete_id}/notes` */
@@ -21735,8 +21694,6 @@ export interface NwslWrappers {
   espn_nwsl_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espn_nwsl_player_info`: forwards to it and warns once per process. @deprecated Renamed `espn_nwsl_player_info` in v4. */
   espn_nwsl_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espn_nwsl_player_injuries`: forwards to it and warns once per process. @deprecated Renamed `espn_nwsl_player_injuries` in v4. */
-  espn_nwsl_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espn_nwsl_player_news`: forwards to it and warns once per process. @deprecated Renamed `espn_nwsl_player_news` in v4. */
   espn_nwsl_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espn_nwsl_player_notes`: forwards to it and warns once per process. @deprecated Renamed `espn_nwsl_player_notes` in v4. */
@@ -21907,8 +21864,6 @@ export interface NwslWrappers {
   espn_nwsl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NWSL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}` */
   espn_nwsl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NWSL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espn_nwsl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NWSL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}/news` */
   espn_nwsl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NWSL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/athletes/{athlete_id}/notes` */
@@ -22051,8 +22006,6 @@ export interface NwslWrappers {
   espnNwslAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espnNwslPlayerInfo`: forwards to it and warns once per process. @deprecated Renamed `espnNwslPlayerInfo` in v4. */
   espnNwslAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espnNwslPlayerInjuries`: forwards to it and warns once per process. @deprecated Renamed `espnNwslPlayerInjuries` in v4. */
-  espnNwslAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espnNwslPlayerNews`: forwards to it and warns once per process. @deprecated Renamed `espnNwslPlayerNews` in v4. */
   espnNwslAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espnNwslPlayerNotes`: forwards to it and warns once per process. @deprecated Renamed `espnNwslPlayerNotes` in v4. */
@@ -22223,8 +22176,6 @@ export interface NwslWrappers {
   espnNwslPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NWSL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}` */
   espnNwslPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NWSL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espnNwslPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NWSL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}/news` */
   espnNwslPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NWSL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/athletes/{athlete_id}/notes` */
@@ -25371,8 +25322,6 @@ export interface UclWrappers {
   espn_ucl_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espn_ucl_player_info`: forwards to it and warns once per process. @deprecated Renamed `espn_ucl_player_info` in v4. */
   espn_ucl_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espn_ucl_player_injuries`: forwards to it and warns once per process. @deprecated Renamed `espn_ucl_player_injuries` in v4. */
-  espn_ucl_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espn_ucl_player_news`: forwards to it and warns once per process. @deprecated Renamed `espn_ucl_player_news` in v4. */
   espn_ucl_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espn_ucl_player_notes`: forwards to it and warns once per process. @deprecated Renamed `espn_ucl_player_notes` in v4. */
@@ -25545,8 +25494,6 @@ export interface UclWrappers {
   espn_ucl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UCL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}` */
   espn_ucl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UCL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espn_ucl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** UCL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}/news` */
   espn_ucl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** UCL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/athletes/{athlete_id}/notes` */
@@ -25689,8 +25636,6 @@ export interface UclWrappers {
   espnUclAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espnUclPlayerInfo`: forwards to it and warns once per process. @deprecated Renamed `espnUclPlayerInfo` in v4. */
   espnUclAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espnUclPlayerInjuries`: forwards to it and warns once per process. @deprecated Renamed `espnUclPlayerInjuries` in v4. */
-  espnUclAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espnUclPlayerNews`: forwards to it and warns once per process. @deprecated Renamed `espnUclPlayerNews` in v4. */
   espnUclAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espnUclPlayerNotes`: forwards to it and warns once per process. @deprecated Renamed `espnUclPlayerNotes` in v4. */
@@ -25863,8 +25808,6 @@ export interface UclWrappers {
   espnUclPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UCL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}` */
   espnUclPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UCL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espnUclPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** UCL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}/news` */
   espnUclPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** UCL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/athletes/{athlete_id}/notes` */
@@ -26011,8 +25954,6 @@ export interface UelWrappers {
   espn_uel_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espn_uel_player_info`: forwards to it and warns once per process. @deprecated Renamed `espn_uel_player_info` in v4. */
   espn_uel_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espn_uel_player_injuries`: forwards to it and warns once per process. @deprecated Renamed `espn_uel_player_injuries` in v4. */
-  espn_uel_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espn_uel_player_news`: forwards to it and warns once per process. @deprecated Renamed `espn_uel_player_news` in v4. */
   espn_uel_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espn_uel_player_notes`: forwards to it and warns once per process. @deprecated Renamed `espn_uel_player_notes` in v4. */
@@ -26183,8 +26124,6 @@ export interface UelWrappers {
   espn_uel_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UEL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}` */
   espn_uel_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UEL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espn_uel_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** UEL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}/news` */
   espn_uel_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** UEL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa/athletes/{athlete_id}/notes` */
@@ -26327,8 +26266,6 @@ export interface UelWrappers {
   espnUelAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espnUelPlayerInfo`: forwards to it and warns once per process. @deprecated Renamed `espnUelPlayerInfo` in v4. */
   espnUelAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espnUelPlayerInjuries`: forwards to it and warns once per process. @deprecated Renamed `espnUelPlayerInjuries` in v4. */
-  espnUelAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espnUelPlayerNews`: forwards to it and warns once per process. @deprecated Renamed `espnUelPlayerNews` in v4. */
   espnUelAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espnUelPlayerNotes`: forwards to it and warns once per process. @deprecated Renamed `espnUelPlayerNotes` in v4. */
@@ -26499,8 +26436,6 @@ export interface UelWrappers {
   espnUelPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UEL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}` */
   espnUelPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UEL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espnUelPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** UEL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}/news` */
   espnUelPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** UEL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa/athletes/{athlete_id}/notes` */
@@ -27979,8 +27914,6 @@ export interface WcWrappers {
   espn_wc_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espn_wc_player_info`: forwards to it and warns once per process. @deprecated Renamed `espn_wc_player_info` in v4. */
   espn_wc_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espn_wc_player_injuries`: forwards to it and warns once per process. @deprecated Renamed `espn_wc_player_injuries` in v4. */
-  espn_wc_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espn_wc_player_news`: forwards to it and warns once per process. @deprecated Renamed `espn_wc_player_news` in v4. */
   espn_wc_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espn_wc_player_notes`: forwards to it and warns once per process. @deprecated Renamed `espn_wc_player_notes` in v4. */
@@ -28151,8 +28084,6 @@ export interface WcWrappers {
   espn_wc_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}` */
   espn_wc_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espn_wc_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}/news` */
   espn_wc_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WC — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world/athletes/{athlete_id}/notes` */
@@ -28295,8 +28226,6 @@ export interface WcWrappers {
   espnWcAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espnWcPlayerInfo`: forwards to it and warns once per process. @deprecated Renamed `espnWcPlayerInfo` in v4. */
   espnWcAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espnWcPlayerInjuries`: forwards to it and warns once per process. @deprecated Renamed `espnWcPlayerInjuries` in v4. */
-  espnWcAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espnWcPlayerNews`: forwards to it and warns once per process. @deprecated Renamed `espnWcPlayerNews` in v4. */
   espnWcAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espnWcPlayerNotes`: forwards to it and warns once per process. @deprecated Renamed `espnWcPlayerNotes` in v4. */
@@ -28467,8 +28396,6 @@ export interface WcWrappers {
   espnWcPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}` */
   espnWcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espnWcPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}/news` */
   espnWcPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WC — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world/athletes/{athlete_id}/notes` */
@@ -30391,8 +30318,6 @@ export interface WwcWrappers {
   espn_wwc_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espn_wwc_player_info`: forwards to it and warns once per process. @deprecated Renamed `espn_wwc_player_info` in v4. */
   espn_wwc_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espn_wwc_player_injuries`: forwards to it and warns once per process. @deprecated Renamed `espn_wwc_player_injuries` in v4. */
-  espn_wwc_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espn_wwc_player_news`: forwards to it and warns once per process. @deprecated Renamed `espn_wwc_player_news` in v4. */
   espn_wwc_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espn_wwc_player_notes`: forwards to it and warns once per process. @deprecated Renamed `espn_wwc_player_notes` in v4. */
@@ -30563,8 +30488,6 @@ export interface WwcWrappers {
   espn_wwc_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WWC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}` */
   espn_wwc_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WWC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espn_wwc_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WWC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}/news` */
   espn_wwc_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WWC — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/athletes/{athlete_id}/notes` */
@@ -30707,8 +30630,6 @@ export interface WwcWrappers {
   espnWwcAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** Pre-v4 name of `espnWwcPlayerInfo`: forwards to it and warns once per process. @deprecated Renamed `espnWwcPlayerInfo` in v4. */
   espnWwcAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** Pre-v4 name of `espnWwcPlayerInjuries`: forwards to it and warns once per process. @deprecated Renamed `espnWwcPlayerInjuries` in v4. */
-  espnWwcAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** Pre-v4 name of `espnWwcPlayerNews`: forwards to it and warns once per process. @deprecated Renamed `espnWwcPlayerNews` in v4. */
   espnWwcAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** Pre-v4 name of `espnWwcPlayerNotes`: forwards to it and warns once per process. @deprecated Renamed `espnWwcPlayerNotes` in v4. */
@@ -30879,8 +30800,6 @@ export interface WwcWrappers {
   espnWwcPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WWC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}` */
   espnWwcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WWC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/seasons/{season}/athletes/{athlete_id}/injuries` */
-  espnWwcPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WWC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}/news` */
   espnWwcPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WWC — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/athletes/{athlete_id}/notes` */

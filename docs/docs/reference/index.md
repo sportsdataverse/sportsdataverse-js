@@ -43,24 +43,24 @@ Some leagues additionally ship **native (non-ESPN) API** wrappers — NBA Stats 
 | [nhl](../nhl/) | `hockey` | `nhl` | universal | 113 | 138 |
 | [mch](../mch/) | `hockey` | `mens-college-hockey` | universal, ncaa | 118 | — |
 | [wch](../wch/) | `hockey` | `womens-college-hockey` | universal, ncaa | 118 | — |
-| [college_baseball](../college_baseball/) | `baseball` | `college-baseball` | universal, ncaa | 122 | — |
-| [college_softball](../college_softball/) | `baseball` | `college-softball` | universal, ncaa | 121 | — |
+| [college_baseball](../college_baseball/) | `baseball` | `college-baseball` | universal, ncaa | 121 | — |
+| [college_softball](../college_softball/) | `baseball` | `college-softball` | universal, ncaa | 120 | — |
 | [ufl](../ufl/) | `football` | `ufl` | universal | 113 | — |
 | [xfl](../xfl/) | `football` | `xfl` | universal | 112 | — |
-| [cfl](../cfl/) | `football` | `cfl` | universal | 112 | — |
+| [cfl](../cfl/) | `football` | `cfl` | universal | 111 | — |
 | [soccer](../soccer/) | `soccer` | `eng.1 *(param)*` | universal | 112 | — |
 | [epl](../epl/) | `soccer` | `eng.1` | universal | 113 | — |
 | [laliga](../laliga/) | `soccer` | `esp.1` | universal | 112 | — |
 | [bundesliga](../bundesliga/) | `soccer` | `ger.1` | universal | 112 | — |
 | [seriea](../seriea/) | `soccer` | `ita.1` | universal | 112 | — |
 | [ligue1](../ligue1/) | `soccer` | `fra.1` | universal | 112 | — |
-| [mls](../mls/) | `soccer` | `usa.1` | universal | 113 | 12 |
-| [ligamx](../ligamx/) | `soccer` | `mex.1` | universal | 112 | — |
-| [ucl](../ucl/) | `soccer` | `uefa.champions` | universal | 113 | — |
-| [uel](../uel/) | `soccer` | `uefa.europa` | universal | 112 | — |
-| [nwsl](../nwsl/) | `soccer` | `usa.nwsl` | universal | 112 | 9 |
-| [wwc](../wwc/) | `soccer` | `fifa.wwc` | universal | 112 | — |
-| [wc](../wc/) | `soccer` | `fifa.world` | universal | 112 | — |
+| [mls](../mls/) | `soccer` | `usa.1` | universal | 112 | 12 |
+| [ligamx](../ligamx/) | `soccer` | `mex.1` | universal | 111 | — |
+| [ucl](../ucl/) | `soccer` | `uefa.champions` | universal | 112 | — |
+| [uel](../uel/) | `soccer` | `uefa.europa` | universal | 111 | — |
+| [nwsl](../nwsl/) | `soccer` | `usa.nwsl` | universal | 111 | 9 |
+| [wwc](../wwc/) | `soccer` | `fifa.wwc` | universal | 111 | — |
+| [wc](../wc/) | `soccer` | `fifa.world` | universal | 111 | — |
 | [cricket](../cricket/) | `cricket` | `8048 *(param)*` | universal | 112 | — |
 | [lacrosse](../lacrosse/) | `lacrosse` | `pll *(param)*` | universal, ncaa | 35 | — |
 | [golf](../golf/) | `golf` | `pga *(param)*` | universal, golf | 46 | — |

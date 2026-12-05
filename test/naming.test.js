@@ -26,6 +26,12 @@ const PY_NAMES = json('../tools/codegen/py_public_names.json');
 const PY = PY_NAMES.modules;
 const VENDOR = yaml('../tools/codegen/vendor.yaml');
 const FLAT_NS = { nhl_api_web: 'nhl', nfl_api: 'nfl', cbs: 'cbs', nba_stats: 'nba', wnba_stats: 'wnba' };
+// Removed on purpose (a breaking change, sdv-py #1508 exclude_leagues): the pre-v4 `espn<League>AthleteInjuries`
+// names of the ten leagues whose Core v2 injuries route answers 500 or lists no athletes. The 3.0.0 baseline
+// and the frozen snapshot still list them (2 case forms x 10 leagues); every other name must still resolve.
+const INJURIES_REMOVED = ['mls', 'ligamx', 'ucl', 'uel', 'nwsl', 'wc', 'wwc', 'college_baseball', 'college_softball', 'cfl'];
+const removedByDesign = (ns, name) =>
+  INJURIES_REMOVED.includes(ns) && name.replace(/_/g, '').toLowerCase() === `espn${ns.replace(/_/g, '')}athleteinjuries`;
 const isAlias = (fn) => typeof fn === 'function' && fn.deprecatedAliasOf !== undefined;
 
 /** Every [namespace, old snake, new snake] alias the runtime registers. */
@@ -56,14 +62,21 @@ describe('v4 naming: no name of the published 3.0.0 disappears', () => {
 
   it('every 3.0.0 `sdv.<ns>.<name>` is still a function', () => {
     let n = 0;
+    let removed = 0;
     for (const [ns, names] of Object.entries(V3.namespaces)) {
       (typeof sdv[ns]).should.equal('object', `namespace sdv.${ns} disappeared`);
       for (const name of names) {
+        if (removedByDesign(ns, name)) {
+          (typeof sdv[ns][name]).should.equal('undefined', `sdv.${ns}.${name} was removed on purpose`);
+          removed++;
+          continue;
+        }
         (typeof sdv[ns][name]).should.equal('function', `sdv.${ns}.${name} disappeared`);
         n++;
       }
     }
-    n.should.equal(7579);
+    removed.should.equal(20);
+    n.should.equal(7579 - 20);
   });
 
   it('every 3.0.0 export of both entry points is still exported', async () => {
@@ -149,6 +162,7 @@ describe('v4 naming: no pre-v4 public name disappears', () => {
     for (const [ns, names] of Object.entries(PRE_V4.namespaces)) {
       (typeof sdv[ns]).should.equal("object", `namespace sdv.${ns} disappeared`);
       for (const name of names) {
+        if (removedByDesign(ns, name)) continue;
         (typeof sdv[ns][name]).should.equal('function', `sdv.${ns}.${name} disappeared`);
         n++;
       }

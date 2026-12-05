@@ -218,3 +218,11 @@ entries:
       It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without
       `season` is a TypeScript type error; the old unseasoned route always answered 404.
     changelog_anchor: espn_league_player_injuries-requires-season
+  - version: Unreleased
+    surface: espn
+    title: "`espn_<league>_player_injuries` is removed for ten leagues"
+    note: >-
+      MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py
+      #1508): the Core v2 route answered HTTP 500 for every athlete (CFL lists none). Every other
+      league, `soccer` and `epl` included, keeps it.
+    changelog_anchor: espn_league_player_injuries-is-removed-for-ten-leagues

@@ -19,6 +19,7 @@ const applicable = (league) =>
     (w) =>
       league.scopes.includes(w.scope) &&
       (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+      !w.excludeLeagues?.includes(league.league) &&
       (!league.endpoints || league.endpoints.includes(w.short))
   );
 const requiredParams = (def) =>

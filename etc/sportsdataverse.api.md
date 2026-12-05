@@ -2196,8 +2196,6 @@ export interface CflWrappers {
     // @deprecated
     espn_cfl_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_cfl_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_cfl_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_cfl_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -2317,7 +2315,6 @@ export interface CflWrappers {
     espn_cfl_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_cfl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_cfl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_cfl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_cfl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_cfl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_cfl_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -2399,8 +2396,6 @@ export interface CflWrappers {
     espnCflAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnCflAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnCflAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnCflAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -2521,7 +2516,6 @@ export interface CflWrappers {
     espnCflPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnCflPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnCflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnCflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnCflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnCflPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnCflPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -2613,8 +2607,6 @@ export interface CollegeBaseballWrappers {
     espn_college_baseball_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espn_college_baseball_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espn_college_baseball_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espn_college_baseball_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -2739,7 +2731,6 @@ export interface CollegeBaseballWrappers {
     espn_college_baseball_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_college_baseball_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_college_baseball_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_college_baseball_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_college_baseball_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_college_baseball_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_college_baseball_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -2829,8 +2820,6 @@ export interface CollegeBaseballWrappers {
     espnCollegeBaseballAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnCollegeBaseballAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnCollegeBaseballAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnCollegeBaseballAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -2955,7 +2944,6 @@ export interface CollegeBaseballWrappers {
     espnCollegeBaseballPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnCollegeBaseballPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnCollegeBaseballPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnCollegeBaseballPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnCollegeBaseballPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnCollegeBaseballPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnCollegeBaseballPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -3049,8 +3037,6 @@ export interface CollegeSoftballWrappers {
     espn_college_softball_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espn_college_softball_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espn_college_softball_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espn_college_softball_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -3174,7 +3160,6 @@ export interface CollegeSoftballWrappers {
     espn_college_softball_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_college_softball_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_college_softball_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_college_softball_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_college_softball_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_college_softball_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_college_softball_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -3264,8 +3249,6 @@ export interface CollegeSoftballWrappers {
     espnCollegeSoftballAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnCollegeSoftballAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnCollegeSoftballAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnCollegeSoftballAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -3389,7 +3372,6 @@ export interface CollegeSoftballWrappers {
     espnCollegeSoftballPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnCollegeSoftballPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnCollegeSoftballPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnCollegeSoftballPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnCollegeSoftballPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnCollegeSoftballPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnCollegeSoftballPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -6950,8 +6932,6 @@ export interface LigamxWrappers {
     // @deprecated
     espn_ligamx_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_ligamx_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_ligamx_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_ligamx_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -7071,7 +7051,6 @@ export interface LigamxWrappers {
     espn_ligamx_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_ligamx_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_ligamx_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_ligamx_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_ligamx_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_ligamx_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_ligamx_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -7153,8 +7132,6 @@ export interface LigamxWrappers {
     espnLigamxAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnLigamxAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnLigamxAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnLigamxAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -7275,7 +7252,6 @@ export interface LigamxWrappers {
     espnLigamxPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnLigamxPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnLigamxPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnLigamxPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnLigamxPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnLigamxPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnLigamxPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -29332,221 +29308,6 @@ export type MlbStatcastScheduleParams = OptionalParams<{
 }> & MlbStatcastControls;
 
 // @public
-export interface MlbStatcastScheduleRow {
-    calendar_event_id?: string | null;
-    content_link?: string | null;
-    day_night?: string | null;
-    double_header?: string | null;
-    game_date?: string | null;
-    game_guid?: string | null;
-    game_number?: number | null;
-    game_pk?: string | null;
-    game_type?: string | null;
-    gameday_type?: string | null;
-    games_in_series?: number | null;
-    if_necessary?: string | null;
-    if_necessary_description?: string | null;
-    inning_break_length?: number | null;
-    linescore_defense_team_id?: string | null;
-    linescore_defense_team_link?: string | null;
-    linescore_defense_team_name?: string | null;
-    linescore_innings?: string | null;
-    linescore_offense_team_id?: string | null;
-    linescore_offense_team_link?: string | null;
-    linescore_offense_team_name?: string | null;
-    linescore_scheduled_innings?: number | null;
-    link?: string | null;
-    official_date?: string | null;
-    public_facing?: boolean | null;
-    record_source?: string | null;
-    reverse_home_away_status?: boolean | null;
-    scheduled_innings?: number | null;
-    season?: string | null;
-    season_display?: string | null;
-    series_description?: string | null;
-    series_game_number?: number | null;
-    status_abstract_game_code?: string | null;
-    status_abstract_game_state?: string | null;
-    status_coded_game_state?: string | null;
-    status_detailed_state?: string | null;
-    status_start_time_tbd?: boolean | null;
-    status_status_code?: string | null;
-    teams_away_league_record_losses?: number | null;
-    teams_away_league_record_pct?: string | null;
-    teams_away_league_record_ties?: number | null;
-    teams_away_league_record_wins?: number | null;
-    teams_away_probable_pitcher_active?: boolean | null;
-    teams_away_probable_pitcher_bat_side_code?: string | null;
-    teams_away_probable_pitcher_bat_side_description?: string | null;
-    teams_away_probable_pitcher_birth_city?: string | null;
-    teams_away_probable_pitcher_birth_country?: string | null;
-    teams_away_probable_pitcher_birth_date?: string | null;
-    teams_away_probable_pitcher_birth_state_province?: string | null;
-    teams_away_probable_pitcher_boxscore_name?: string | null;
-    teams_away_probable_pitcher_current_age?: number | null;
-    teams_away_probable_pitcher_draft_year?: number | null;
-    teams_away_probable_pitcher_first_last_name?: string | null;
-    teams_away_probable_pitcher_first_name?: string | null;
-    teams_away_probable_pitcher_full_fml_name?: string | null;
-    teams_away_probable_pitcher_full_lfm_name?: string | null;
-    teams_away_probable_pitcher_full_name?: string | null;
-    teams_away_probable_pitcher_gender?: string | null;
-    teams_away_probable_pitcher_height?: string | null;
-    teams_away_probable_pitcher_id?: string | null;
-    teams_away_probable_pitcher_init_last_name?: string | null;
-    teams_away_probable_pitcher_is_player?: boolean | null;
-    teams_away_probable_pitcher_is_verified?: boolean | null;
-    teams_away_probable_pitcher_last_first_name?: string | null;
-    teams_away_probable_pitcher_last_init_name?: string | null;
-    teams_away_probable_pitcher_last_name?: string | null;
-    teams_away_probable_pitcher_link?: string | null;
-    teams_away_probable_pitcher_middle_name?: string | null;
-    teams_away_probable_pitcher_mlb_debut_date?: string | null;
-    teams_away_probable_pitcher_name_first_last?: string | null;
-    teams_away_probable_pitcher_name_slug?: string | null;
-    teams_away_probable_pitcher_pitch_hand_code?: string | null;
-    teams_away_probable_pitcher_pitch_hand_description?: string | null;
-    teams_away_probable_pitcher_primary_number?: string | null;
-    teams_away_probable_pitcher_primary_position_abbreviation?: string | null;
-    teams_away_probable_pitcher_primary_position_code?: string | null;
-    teams_away_probable_pitcher_primary_position_name?: string | null;
-    teams_away_probable_pitcher_primary_position_type?: string | null;
-    teams_away_probable_pitcher_strike_zone_bottom?: number | null;
-    teams_away_probable_pitcher_strike_zone_top?: number | null;
-    teams_away_probable_pitcher_use_last_name?: string | null;
-    teams_away_probable_pitcher_use_name?: string | null;
-    teams_away_probable_pitcher_weight?: number | null;
-    teams_away_series_number?: number | null;
-    teams_away_split_squad?: boolean | null;
-    teams_away_spring_league_abbreviation?: string | null;
-    teams_away_spring_league_id?: string | null;
-    teams_away_spring_league_link?: string | null;
-    teams_away_spring_league_name?: string | null;
-    teams_away_team_abbreviation?: string | null;
-    teams_away_team_active?: boolean | null;
-    teams_away_team_all_star_status?: string | null;
-    teams_away_team_club_name?: string | null;
-    teams_away_team_division_id?: string | null;
-    teams_away_team_division_link?: string | null;
-    teams_away_team_division_name?: string | null;
-    teams_away_team_file_code?: string | null;
-    teams_away_team_first_year_of_play?: string | null;
-    teams_away_team_franchise_name?: string | null;
-    teams_away_team_id?: string | null;
-    teams_away_team_league_id?: string | null;
-    teams_away_team_league_link?: string | null;
-    teams_away_team_league_name?: string | null;
-    teams_away_team_link?: string | null;
-    teams_away_team_location_name?: string | null;
-    teams_away_team_name?: string | null;
-    teams_away_team_season?: number | null;
-    teams_away_team_short_name?: string | null;
-    teams_away_team_sport_id?: string | null;
-    teams_away_team_sport_link?: string | null;
-    teams_away_team_sport_name?: string | null;
-    teams_away_team_spring_league_abbreviation?: string | null;
-    teams_away_team_spring_league_id?: string | null;
-    teams_away_team_spring_league_link?: string | null;
-    teams_away_team_spring_league_name?: string | null;
-    teams_away_team_spring_venue_id?: string | null;
-    teams_away_team_spring_venue_link?: string | null;
-    teams_away_team_team_code?: string | null;
-    teams_away_team_team_name?: string | null;
-    teams_away_team_venue_id?: string | null;
-    teams_away_team_venue_link?: string | null;
-    teams_away_team_venue_name?: string | null;
-    teams_home_league_record_losses?: number | null;
-    teams_home_league_record_pct?: string | null;
-    teams_home_league_record_ties?: number | null;
-    teams_home_league_record_wins?: number | null;
-    teams_home_probable_pitcher_active?: boolean | null;
-    teams_home_probable_pitcher_bat_side_code?: string | null;
-    teams_home_probable_pitcher_bat_side_description?: string | null;
-    teams_home_probable_pitcher_birth_city?: string | null;
-    teams_home_probable_pitcher_birth_country?: string | null;
-    teams_home_probable_pitcher_birth_date?: string | null;
-    teams_home_probable_pitcher_birth_state_province?: string | null;
-    teams_home_probable_pitcher_boxscore_name?: string | null;
-    teams_home_probable_pitcher_current_age?: number | null;
-    teams_home_probable_pitcher_draft_year?: number | null;
-    teams_home_probable_pitcher_first_last_name?: string | null;
-    teams_home_probable_pitcher_first_name?: string | null;
-    teams_home_probable_pitcher_full_fml_name?: string | null;
-    teams_home_probable_pitcher_full_lfm_name?: string | null;
-    teams_home_probable_pitcher_full_name?: string | null;
-    teams_home_probable_pitcher_gender?: string | null;
-    teams_home_probable_pitcher_height?: string | null;
-    teams_home_probable_pitcher_id?: string | null;
-    teams_home_probable_pitcher_init_last_name?: string | null;
-    teams_home_probable_pitcher_is_player?: boolean | null;
-    teams_home_probable_pitcher_is_verified?: boolean | null;
-    teams_home_probable_pitcher_last_first_name?: string | null;
-    teams_home_probable_pitcher_last_init_name?: string | null;
-    teams_home_probable_pitcher_last_name?: string | null;
-    teams_home_probable_pitcher_link?: string | null;
-    teams_home_probable_pitcher_middle_name?: string | null;
-    teams_home_probable_pitcher_mlb_debut_date?: string | null;
-    teams_home_probable_pitcher_name_first_last?: string | null;
-    teams_home_probable_pitcher_name_slug?: string | null;
-    teams_home_probable_pitcher_nick_name?: string | null;
-    teams_home_probable_pitcher_pitch_hand_code?: string | null;
-    teams_home_probable_pitcher_pitch_hand_description?: string | null;
-    teams_home_probable_pitcher_primary_number?: string | null;
-    teams_home_probable_pitcher_primary_position_abbreviation?: string | null;
-    teams_home_probable_pitcher_primary_position_code?: string | null;
-    teams_home_probable_pitcher_primary_position_name?: string | null;
-    teams_home_probable_pitcher_primary_position_type?: string | null;
-    teams_home_probable_pitcher_strike_zone_bottom?: number | null;
-    teams_home_probable_pitcher_strike_zone_top?: number | null;
-    teams_home_probable_pitcher_use_last_name?: string | null;
-    teams_home_probable_pitcher_use_name?: string | null;
-    teams_home_probable_pitcher_weight?: number | null;
-    teams_home_series_number?: number | null;
-    teams_home_split_squad?: boolean | null;
-    teams_home_spring_league_abbreviation?: string | null;
-    teams_home_spring_league_id?: string | null;
-    teams_home_spring_league_link?: string | null;
-    teams_home_spring_league_name?: string | null;
-    teams_home_team_abbreviation?: string | null;
-    teams_home_team_active?: boolean | null;
-    teams_home_team_all_star_status?: string | null;
-    teams_home_team_club_name?: string | null;
-    teams_home_team_division_id?: string | null;
-    teams_home_team_division_link?: string | null;
-    teams_home_team_division_name?: string | null;
-    teams_home_team_file_code?: string | null;
-    teams_home_team_first_year_of_play?: string | null;
-    teams_home_team_franchise_name?: string | null;
-    teams_home_team_id?: string | null;
-    teams_home_team_league_id?: string | null;
-    teams_home_team_league_link?: string | null;
-    teams_home_team_league_name?: string | null;
-    teams_home_team_link?: string | null;
-    teams_home_team_location_name?: string | null;
-    teams_home_team_name?: string | null;
-    teams_home_team_season?: number | null;
-    teams_home_team_short_name?: string | null;
-    teams_home_team_sport_id?: string | null;
-    teams_home_team_sport_link?: string | null;
-    teams_home_team_sport_name?: string | null;
-    teams_home_team_spring_league_abbreviation?: string | null;
-    teams_home_team_spring_league_id?: string | null;
-    teams_home_team_spring_league_link?: string | null;
-    teams_home_team_spring_league_name?: string | null;
-    teams_home_team_spring_venue_id?: string | null;
-    teams_home_team_spring_venue_link?: string | null;
-    teams_home_team_team_code?: string | null;
-    teams_home_team_team_name?: string | null;
-    teams_home_team_venue_id?: string | null;
-    teams_home_team_venue_link?: string | null;
-    teams_home_team_venue_name?: string | null;
-    tiebreaker?: string | null;
-    venue_id?: string | null;
-    venue_link?: string | null;
-    venue_name?: string | null;
-}
-
-// @public
 export type MlbStatsLeadersParams = OptionalParams<{
     leader_categories: number | string;
     season: number | string;
@@ -30724,7 +30485,7 @@ export interface MlbWrappers {
     mlb_statcast_leaderboard_swing_timing: Wrapper<Row[], MlbStatcastLeaderboardSwingTimingParams>;
     mlb_statcast_leaderboard_timer_infractions: Wrapper<Row[], MlbStatcastLeaderboardTimerInfractionsParams>;
     mlb_statcast_leaderboard_year_to_year: Wrapper<Row[], MlbStatcastLeaderboardYearToYearParams>;
-    mlb_statcast_schedule: Wrapper<MlbStatcastScheduleRow[], MlbStatcastScheduleParams>;
+    mlb_statcast_schedule: Wrapper<Row[], MlbStatcastScheduleParams>;
     mlb_stats: Wrapper<Row[], MlbStatsParams>;
     mlb_stats_leaders: Wrapper<Row[], MlbStatsLeadersParams>;
     mlb_stats_metrics: Wrapper<Row[], MlbStatsMetricsParams>;
@@ -30997,7 +30758,7 @@ export interface MlbWrappers {
     mlbStatcastLeaderboardSwingTiming: Wrapper<Row[], MlbStatcastLeaderboardSwingTimingParams>;
     mlbStatcastLeaderboardTimerInfractions: Wrapper<Row[], MlbStatcastLeaderboardTimerInfractionsParams>;
     mlbStatcastLeaderboardYearToYear: Wrapper<Row[], MlbStatcastLeaderboardYearToYearParams>;
-    mlbStatcastSchedule: Wrapper<MlbStatcastScheduleRow[], MlbStatcastScheduleParams>;
+    mlbStatcastSchedule: Wrapper<Row[], MlbStatcastScheduleParams>;
     mlbStats: Wrapper<Row[], MlbStatsParams>;
     mlbStatsLeaders: Wrapper<Row[], MlbStatsLeadersParams>;
     mlbStatsMetrics: Wrapper<Row[], MlbStatsMetricsParams>;
@@ -31406,8 +31167,6 @@ export interface MlsWrappers {
     // @deprecated
     espn_mls_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_mls_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_mls_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_mls_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -31528,7 +31287,6 @@ export interface MlsWrappers {
     espn_mls_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_mls_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_mls_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_mls_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_mls_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_mls_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_mls_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -31610,8 +31368,6 @@ export interface MlsWrappers {
     espnMlsAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnMlsAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnMlsAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnMlsAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -31733,7 +31489,6 @@ export interface MlsWrappers {
     espnMlsPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnMlsPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnMlsPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnMlsPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnMlsPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnMlsPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnMlsPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -56022,8 +55777,6 @@ export interface NwslWrappers {
     // @deprecated
     espn_nwsl_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_nwsl_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_nwsl_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_nwsl_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -56143,7 +55896,6 @@ export interface NwslWrappers {
     espn_nwsl_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_nwsl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_nwsl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_nwsl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_nwsl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_nwsl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_nwsl_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -56225,8 +55977,6 @@ export interface NwslWrappers {
     espnNwslAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnNwslAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnNwslAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnNwslAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -56347,7 +56097,6 @@ export interface NwslWrappers {
     espnNwslPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnNwslPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnNwslPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnNwslPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnNwslPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnNwslPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnNwslPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -61320,8 +61069,6 @@ export interface UclWrappers {
     // @deprecated
     espn_ucl_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_ucl_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_ucl_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_ucl_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -61442,7 +61189,6 @@ export interface UclWrappers {
     espn_ucl_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_ucl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_ucl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_ucl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_ucl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_ucl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_ucl_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -61524,8 +61270,6 @@ export interface UclWrappers {
     espnUclAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnUclAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnUclAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnUclAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -61647,7 +61391,6 @@ export interface UclWrappers {
     espnUclPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnUclPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnUclPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnUclPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnUclPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnUclPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnUclPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -61733,8 +61476,6 @@ export interface UelWrappers {
     espn_uel_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espn_uel_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espn_uel_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espn_uel_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -61855,7 +61596,6 @@ export interface UelWrappers {
     espn_uel_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_uel_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_uel_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_uel_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_uel_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_uel_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_uel_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -61937,8 +61677,6 @@ export interface UelWrappers {
     espnUelAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnUelAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnUelAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnUelAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -62059,7 +61797,6 @@ export interface UelWrappers {
     espnUelPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnUelPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnUelPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnUelPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnUelPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnUelPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnUelPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -63442,8 +63179,6 @@ export interface WcWrappers {
     // @deprecated
     espn_wc_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
     // @deprecated
-    espn_wc_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-    // @deprecated
     espn_wc_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
     espn_wc_athlete_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -63563,7 +63298,6 @@ export interface WcWrappers {
     espn_wc_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_wc_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_wc_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_wc_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_wc_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_wc_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_wc_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -63645,8 +63379,6 @@ export interface WcWrappers {
     espnWcAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnWcAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnWcAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnWcAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -63767,7 +63499,6 @@ export interface WcWrappers {
     espnWcPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnWcPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnWcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnWcPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnWcPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnWcPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnWcPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -78415,6 +78146,7 @@ export interface WrapperDef {
     api?: string;
     auth?: boolean;
     deprecated?: string;
+    excludeLeagues?: string[];
     family?: EspnFamily;
     fixedParams?: Record<string, string | number | boolean>;
     flat?: boolean;
@@ -78468,8 +78200,6 @@ export interface WwcWrappers {
     espn_wwc_athlete_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espn_wwc_athlete_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espn_wwc_athlete_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espn_wwc_athlete_news: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -78590,7 +78320,6 @@ export interface WwcWrappers {
     espn_wwc_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espn_wwc_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espn_wwc_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-    espn_wwc_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espn_wwc_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
     espn_wwc_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
     espn_wwc_player_overview: Wrapper<Row[], EspnAthleteOverviewParams>;
@@ -78672,8 +78401,6 @@ export interface WwcWrappers {
     espnWwcAthleteGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     // @deprecated
     espnWwcAthleteInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    // @deprecated
-    espnWwcAthleteInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     // @deprecated
     espnWwcAthleteNews: Wrapper<Row[], EspnAthleteNewsParams>;
     // @deprecated
@@ -78794,7 +78521,6 @@ export interface WwcWrappers {
     espnWwcPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams>;
     espnWwcPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
     espnWwcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-    espnWwcPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
     espnWwcPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
     espnWwcPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
     espnWwcPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams>;

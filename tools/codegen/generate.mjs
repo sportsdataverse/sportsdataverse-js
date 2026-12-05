@@ -36,6 +36,7 @@ import { leagueDeprecatedApis } from "./deprecated-apis.mjs";
 import { registerUtilityDocs, utilitiesCoverage, utilitiesSidebar, loadUtilities, renderUtilitiesTs } from "./utilities.mjs";
 import { architectureSidebar, registerArchitectureDocs } from "./architecture.mjs";
 import { renderSourcesJson } from "./sources.mjs";
+import { validateExcludeLeagues } from "./league-keys.mjs";
 import {
   CONTROL_TYPES,
   espnParamsName,
@@ -576,6 +577,8 @@ function loadWrappers() {
         scope: ep.scope ?? "universal",
         // sdv-py include_prefixes: a live-probed league allowlist on top of scope.
         ...(ep.include_prefixes?.length ? { includePrefixes: ep.include_prefixes } : {}),
+        // sdv-py exclude_leagues: ESPN league slugs (LeagueConfig.league, not prefix) that never get this wrapper.
+        ...(ep.exclude_leagues?.length ? { excludeLeagues: ep.exclude_leagues } : {}),
         path: ep.path,
         pathParams: mapPathParams(ep),
         queryParams: mapQueryParams(ep),
@@ -695,9 +698,10 @@ function deprecatedApisLines(league) {
 
 /**
  * Wrappers applicable to a league = those whose scope is in the league's scopes,
- * when the wrapper carries an `includePrefixes` allowlist, that list it, and when
- * the league carries an `endpoints` allowlist, that list names the wrapper's short
- * (sdv-py spec.py `League.emits`).
+ * when the wrapper carries an `includePrefixes` allowlist, that list it, when the
+ * wrapper carries an `excludeLeagues` list, it omits the league's ESPN slug
+ * (`league.league`, not its prefix), and when the league carries an `endpoints`
+ * allowlist, that list names the wrapper's short (sdv-py spec.py `League.emits`).
  */
 function wrappersForLeague(league, wrappers) {
   const scopes = new Set(league.scopes);
@@ -706,6 +710,7 @@ function wrappersForLeague(league, wrappers) {
     (w) =>
       scopes.has(w.scope) &&
       (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+      !w.excludeLeagues?.includes(league.league) &&
       (!allow || allow.has(w.short))
   );
 }
@@ -2464,6 +2469,7 @@ const wrappers = loadWrappers();
 const flatWrappers = loadFlatWrappers();
 const leaguesDoc = loadLeaguesDoc();
 const leagues = loadLeagues(leaguesDoc);
+validateExcludeLeagues(wrappers, leagues);
 // v4 names: resolve each league's public shorts (py's rename layer), carry the
 // league-specific ones on its LeagueConfig (for makeLeagueModule + the
 // playground), then derive the deprecated pre-v4 aliases and check that no

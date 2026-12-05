@@ -88,7 +88,9 @@ describe('vendor: transforms (offline, committed upstream copies)', () => {
     const statcast = family('mlb_statcast');
     should(statcast.ep('gamefeed').returns_schema).be.undefined();
     statcast.ep('gamefeed').parser.should.equal('parse_mlb_statcast_gamefeed');
-    statcast.ep('schedule').returns_schema.should.equal('native/mlb_statcast/schedule');
+    // schedule: sdv-py #1500 typed `linescore_innings` as `list`; the JS parse holds the JSON text "[]".
+    should(statcast.ep('schedule').returns_schema).be.undefined();
+    statcast.ep('schedule').parser.should.be.a.String();
     // ... and a family whose parser mapping declares incompatibility keeps none.
     family('bart_wbb').schemaRefs.should.eql([]);
     // nba_stats: py's parser-derived tables (sdv-py #683) are attached, but one
@@ -100,6 +102,7 @@ describe('vendor: transforms (offline, committed upstream copies)', () => {
     why('nhl_edge', 'skater_detail').should.equal('attached');
     why('mlb', 'teams_stats').should.equal('parser_override');
     why('mlb_statcast', 'gamefeed').should.equal('schema_incompatible');
+    why('mlb_statcast', 'schedule').should.equal('schema_incompatible');
     why('nba_stats', 'scheduleleaguev2').should.equal('attached');
     why('nba_stats', 'leaguedashptstats').should.equal('schema_incompatible');
     why('bart_wbb', 'ratings').should.equal('declared_incompatible');

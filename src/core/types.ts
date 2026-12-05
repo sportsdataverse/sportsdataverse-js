@@ -110,6 +110,11 @@ export interface WrapperDef {
    */
   includePrefixes?: string[];
   /**
+   * ESPN only: league slugs (`LeagueConfig.league`, e.g. `usa.1`, not the prefix)
+   * this wrapper is never emitted for (sdv-py `exclude_leagues`). Absent = none.
+   */
+  excludeLeagues?: string[];
+  /**
    * sdv-py `league_query`: the query param that carries the league slug when the
    * path has no `{league}` token (golf `leaderboard` sends `?league=pga`).
    */

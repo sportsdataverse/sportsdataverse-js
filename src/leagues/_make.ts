@@ -20,6 +20,7 @@ export function makeLeagueModule(
   for (const scope of cfg.scopes) {
     for (const def of WRAPPER_TABLES[scope] ?? []) {
       if (def.includePrefixes && !def.includePrefixes.includes(cfg.prefix)) continue;
+      if (def.excludeLeagues?.includes(cfg.league)) continue;
       if (cfg.endpoints && !cfg.endpoints.includes(def.short)) continue;
       const snake = espnPublicName(cfg, def);
       const fn: WrapperFn = (params = {}) => callWrapper(def, cfg, params);

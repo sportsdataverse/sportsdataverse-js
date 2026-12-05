@@ -21,6 +21,7 @@ function applicable(league) {
     (w) =>
       scopes.has(w.scope) &&
       (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+      !w.excludeLeagues?.includes(league.league) &&
       (!league.endpoints || league.endpoints.includes(w.short))
   );
 }
@@ -89,6 +90,7 @@ describe('every wrapper is exposed under both names on every applicable league',
         (w) =>
           scopes.has(w.scope) &&
           (!w.includePrefixes || w.includePrefixes.includes(league.prefix)) &&
+      !w.excludeLeagues?.includes(league.league) &&
           !league.endpoints.includes(w.short)
       );
       left.length.should.be.above(0);
