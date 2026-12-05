@@ -213,6 +213,10 @@ await sdv.olympics_mbk.espnOlympicsMbkInjuries({});
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_injuries(...)
 ```
 
+**See also:**
+
+- [`espnOlympicsMbkPlayerInjuries`](./core.md#espnolympicsmbkplayerinjuries) — one player's current injury report (Core v2).
+
 ## `espnOlympicsMbkNews`
 
 OLYMPICS_MBK — news (ESPN site.api.espn.com).
@@ -392,6 +396,10 @@ await sdv.olympics_mbk.espnOlympicsMbkStandings({});
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_standings(...)
 ```
 
+**See also:**
+
+- [`espnOlympicsMbkStandingsCore`](./core.md#espnolympicsmbkstandingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnOlympicsMbkStatisticsLeague`
 
 OLYMPICS_MBK — statistics league (ESPN site.api.espn.com).
@@ -462,6 +470,10 @@ await sdv.olympics_mbk.espnOlympicsMbkTeam({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_team(...)
 ```
 
+**See also:**
+
+- [`espnOlympicsMbkTeamCore`](./core.md#espnolympicsmbkteamcore) — the same team from Core v2.
+
 ## `espnOlympicsMbkTeamDepthcharts`
 
 OLYMPICS_MBK — team depthcharts (ESPN site.api.espn.com).
@@ -494,6 +506,12 @@ OLYMPICS_MBK — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnOlympicsMbkTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -520,6 +538,12 @@ OLYMPICS_MBK — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnOlympicsMbkTeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnOlympicsMbkInjuries`](./site.md#espnolympicsmbkinjuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -542,11 +566,21 @@ await sdv.olympics_mbk.espnOlympicsMbkTeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnOlympicsMbkInjuries`](./site.md#espnolympicsmbkinjuries) — its replacement; this wrapper is deprecated.
+
 ## `espnOlympicsMbkTeamLeaders`
 
 OLYMPICS_MBK — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/leaders`
+
+:::warning Deprecated
+
+`espnOlympicsMbkTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnOlympicsMbkSeasonTypeLeaders`](./core.md#espnolympicsmbkseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -568,11 +602,21 @@ await sdv.olympics_mbk.espnOlympicsMbkTeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnOlympicsMbkSeasonTypeLeaders`](./core.md#espnolympicsmbkseasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnOlympicsMbkTeamNews`
 
 OLYMPICS_MBK — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/news`
+
+:::warning Deprecated
+
+`espnOlympicsMbkTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnOlympicsMbkNews`](./site.md#espnolympicsmbknews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -611,11 +655,21 @@ await sdv.olympics_mbk.espnOlympicsMbkTeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_team_news(...)
 ```
 
+**See also:**
+
+- [`espnOlympicsMbkNews`](./site.md#espnolympicsmbknews) — its replacement; this wrapper is deprecated.
+
 ## `espnOlympicsMbkTeamRecord`
 
 OLYMPICS_MBK — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/record`
+
+:::warning Deprecated
+
+`espnOlympicsMbkTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnOlympicsMbkTeam`](./site.md#espnolympicsmbkteam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -636,6 +690,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.olympics_mbk.espnOlympicsMbkTeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_team_record(...)
 ```
+
+**See also:**
+
+- [`espnOlympicsMbkTeam`](./site.md#espnolympicsmbkteam) — its replacement; this wrapper is deprecated.
 
 ## `espnOlympicsMbkTeamRoster`
 
@@ -760,6 +818,12 @@ OLYMPICS_MBK — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnOlympicsMbkTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnOlympicsMbkTransactions`](./site.md#espnolympicsmbktransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -779,6 +843,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.olympics_mbk.espnOlympicsMbkTeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_team_transactions(...)
 ```
+
+**See also:**
+
+- [`espnOlympicsMbkTransactions`](./site.md#espnolympicsmbktransactions) — its replacement; this wrapper is deprecated.
 
 ## `espnOlympicsMbkTeamsSite`
 
@@ -801,6 +869,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.olympics_mbk.espnOlympicsMbkTeamsSite({});
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_teams_site(...)
 ```
+
+**See also:**
+
+- [`espnOlympicsMbkTeamsCore`](./core.md#espnolympicsmbkteamscore) — the Core v2 index of team `$ref` pointers.
 
 ## `espnOlympicsMbkTransactions`
 

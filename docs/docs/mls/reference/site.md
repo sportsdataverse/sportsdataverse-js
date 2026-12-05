@@ -398,6 +398,10 @@ await sdv.mls.espnMlsStandings({});
 // snake_case alias (py/R parity): sdv.mls.espn_mls_standings(...)
 ```
 
+**See also:**
+
+- [`espnMlsStandingsCore`](./core.md#espnmlsstandingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnMlsStatisticsLeague`
 
 MLS — statistics league (ESPN site.api.espn.com).
@@ -468,6 +472,10 @@ await sdv.mls.espnMlsTeam({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mls.espn_mls_team(...)
 ```
 
+**See also:**
+
+- [`espnMlsTeamCore`](./core.md#espnmlsteamcore) — the same team from Core v2.
+
 ## `espnMlsTeamDepthcharts`
 
 MLS — team depthcharts (ESPN site.api.espn.com).
@@ -500,6 +508,12 @@ MLS — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnMlsTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -526,6 +540,12 @@ MLS — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnMlsTeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnMlsInjuries`](./site.md#espnmlsinjuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -548,11 +568,21 @@ await sdv.mls.espnMlsTeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mls.espn_mls_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnMlsInjuries`](./site.md#espnmlsinjuries) — its replacement; this wrapper is deprecated.
+
 ## `espnMlsTeamLeaders`
 
 MLS — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/leaders`
+
+:::warning Deprecated
+
+`espnMlsTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnMlsSeasonTypeLeaders`](./core.md#espnmlsseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -574,11 +604,21 @@ await sdv.mls.espnMlsTeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mls.espn_mls_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnMlsSeasonTypeLeaders`](./core.md#espnmlsseasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnMlsTeamNews`
 
 MLS — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/news`
+
+:::warning Deprecated
+
+`espnMlsTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnMlsNews`](./site.md#espnmlsnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -617,11 +657,21 @@ await sdv.mls.espnMlsTeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mls.espn_mls_team_news(...)
 ```
 
+**See also:**
+
+- [`espnMlsNews`](./site.md#espnmlsnews) — its replacement; this wrapper is deprecated.
+
 ## `espnMlsTeamRecord`
 
 MLS — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/record`
+
+:::warning Deprecated
+
+`espnMlsTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnMlsTeam`](./site.md#espnmlsteam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -642,6 +692,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.mls.espnMlsTeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mls.espn_mls_team_record(...)
 ```
+
+**See also:**
+
+- [`espnMlsTeam`](./site.md#espnmlsteam) — its replacement; this wrapper is deprecated.
 
 ## `espnMlsTeamRoster`
 
@@ -766,6 +820,12 @@ MLS — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnMlsTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnMlsTransactions`](./site.md#espnmlstransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -785,6 +845,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.mls.espnMlsTeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mls.espn_mls_team_transactions(...)
 ```
+
+**See also:**
+
+- [`espnMlsTransactions`](./site.md#espnmlstransactions) — its replacement; this wrapper is deprecated.
 
 ## `espnMlsTeamsSite`
 
@@ -807,6 +871,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.mls.espnMlsTeamsSite({});
 // snake_case alias (py/R parity): sdv.mls.espn_mls_teams_site(...)
 ```
+
+**See also:**
+
+- [`espnMlsTeamsCore`](./core.md#espnmlsteamscore) — the Core v2 index of team `$ref` pointers.
 
 ## `espnMlsTransactions`
 

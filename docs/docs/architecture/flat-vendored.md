@@ -16,7 +16,7 @@ wrong one). A family with `tools/codegen/overlay/<family>.yaml` gets JS-only end
 patches merged on top.
 
 <!-- gen:status -->
-sdv-py pin: [`89e4273cba16`](https://github.com/sportsdataverse/sportsdataverse-py/commit/89e4273cba1691ec32f7d89a3624f399b341adbf).
+sdv-py pin: [`40159bbf647d`](https://github.com/sportsdataverse/sportsdataverse-py/commit/40159bbf647daa4971b482c2f559e685ff33b6b2).
 
 | Family | wrappers |
 |---|---:|

@@ -1819,6 +1819,10 @@ await sdv.ucl.espnUclSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.ucl.espn_ucl_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnUclLeaders`](./web.md#espnuclleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnUclSeasonTypes`
 
 UCL — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2007,10 @@ await sdv.ucl.espnUclStandingsCore({});
 // snake_case alias (py/R parity): sdv.ucl.espn_ucl_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnUclStandings`](./site.md#espnuclstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnUclTalentpicks`
 
 UCL — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2050,6 +2058,10 @@ await sdv.ucl.espnUclTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ucl.espn_ucl_team_core(...)
 ```
 
+**See also:**
+
+- [`espnUclTeam`](./site.md#espnuclteam) — the same team from Site v2.
+
 ## `espnUclTeamsCore`
 
 UCL — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2076,6 +2088,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ucl.espnUclTeamsCore({});
 // snake_case alias (py/R parity): sdv.ucl.espn_ucl_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnUclTeamsSite`](./site.md#espnuclteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnUclTournaments`
 

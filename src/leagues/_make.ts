@@ -1,4 +1,4 @@
-import { WRAPPER_TABLES, callWrapper, espnPublicName, toCamel } from "../core/espn.js";
+import { WRAPPER_TABLES, callWrapper, espnPublicName, leagueEmits, toCamel } from "../core/espn.js";
 import { aliasesFor, withDeprecatedAliases } from "../core/deprecation.js";
 import { ESPN_DEPRECATED_ALIASES } from "../generated/aliases.js";
 import type { LeagueConfig, WrapperFn } from "../core/types.js";
@@ -19,9 +19,7 @@ export function makeLeagueModule(
   const mod: Record<string, WrapperFn> = {};
   for (const scope of cfg.scopes) {
     for (const def of WRAPPER_TABLES[scope] ?? []) {
-      if (def.includePrefixes && !def.includePrefixes.includes(cfg.prefix)) continue;
-      if (def.excludeLeagues?.includes(cfg.league)) continue;
-      if (cfg.endpoints && !cfg.endpoints.includes(def.short)) continue;
+      if (!leagueEmits(cfg, def)) continue;
       const snake = espnPublicName(cfg, def);
       const fn: WrapperFn = (params = {}) => callWrapper(def, cfg, params);
       mod[snake] = fn; // py/R-parity alias

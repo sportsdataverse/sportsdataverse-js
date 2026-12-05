@@ -45,7 +45,7 @@ CRICKET — player awards (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -80,7 +80,7 @@ CRICKET — player career stats (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | `{stat_type}` | `stat_type` | no | `number \| string` — the `{stat_type}` path segment; optional |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -116,7 +116,7 @@ CRICKET — player contracts (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -151,7 +151,7 @@ CRICKET — player core (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -182,7 +182,7 @@ CRICKET — player eventlog (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -217,7 +217,7 @@ CRICKET — player injuries (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | `{season}` | `season` | yes | `number \| string` — The year in the league's Core v2 seasons/\{year\} paths: the year the season ends for the NBA and NHL (2027 for 2026-27), the year it starts for soccer (2026 for 2026-27), and the calendar year for the NFL, MLB and college football |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
@@ -255,7 +255,7 @@ CRICKET — player notes (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -290,7 +290,7 @@ CRICKET — player records (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -325,7 +325,7 @@ CRICKET — player seasons (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -360,7 +360,7 @@ CRICKET — player statisticslog (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -395,7 +395,7 @@ CRICKET — player vs player (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | `{opp_id}` | `opp_id` | yes | `number \| string` — the `{opp_id}` path segment |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -427,7 +427,7 @@ CRICKET — players index (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `active` | `active` | no | `boolean` — the `active` ESPN query parameter; default `true` |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `100` |
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
@@ -462,7 +462,7 @@ CRICKET — award (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{award_id}` | `award_id` | yes | `number \| string` — the ESPN award id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -491,7 +491,7 @@ CRICKET — awards (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -524,7 +524,7 @@ CRICKET — coach (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{coach_id}` | `coach_id` | yes | `number \| string` — the ESPN coach id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -553,7 +553,7 @@ CRICKET — coach record (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{coach_id}` | `coach_id` | yes | `number \| string` — the ESPN coach id |
 | `{record_type}` | `record_type` | no | `number \| string` — the `{record_type}` path segment; optional; default `0` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -583,7 +583,7 @@ CRICKET — coach season (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{coach_id}` | `coach_id` | yes | `number \| string` — the ESPN coach id |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -615,7 +615,7 @@ CRICKET — game (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -646,7 +646,7 @@ CRICKET — game broadcasts (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -682,7 +682,7 @@ CRICKET — game competition (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -714,7 +714,7 @@ CRICKET — game team (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -747,7 +747,7 @@ CRICKET — game team leaders (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -784,7 +784,7 @@ CRICKET — game team linescores (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -817,7 +817,7 @@ CRICKET — game team record (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -850,7 +850,7 @@ CRICKET — game team roster (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -883,7 +883,7 @@ CRICKET — game team statistics (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -926,7 +926,7 @@ CRICKET — game teams (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -962,7 +962,7 @@ CRICKET — game leaders (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -998,7 +998,7 @@ CRICKET — game odds (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1034,7 +1034,7 @@ CRICKET — game official detail (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{official_id}` | `official_id` | yes | `number \| string` — the `{official_id}` path segment |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -1067,7 +1067,7 @@ CRICKET — game officials (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1103,7 +1103,7 @@ CRICKET — game play (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{play_id}` | `play_id` | yes | `number \| string` — the `{play_id}` path segment |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -1136,7 +1136,7 @@ CRICKET — game play personnel (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{play_id}` | `play_id` | yes | `number \| string` — the `{play_id}` path segment |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
@@ -1173,7 +1173,7 @@ CRICKET — game plays (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
@@ -1206,7 +1206,7 @@ CRICKET — game powerindex (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1238,7 +1238,7 @@ CRICKET — game predictor (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1270,7 +1270,7 @@ CRICKET — game probabilities (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `300` |
@@ -1307,7 +1307,7 @@ CRICKET — game propbets (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1343,7 +1343,7 @@ CRICKET — game scoringplays (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1379,7 +1379,7 @@ CRICKET — game situation (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1411,7 +1411,7 @@ CRICKET — game status (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1443,7 +1443,7 @@ CRICKET — games (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `dates` | `dates` | no | `number \| string` — a date `YYYYMMDD`, a range `YYYYMMDD-YYYYMMDD` or a season year `YYYY` |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1477,7 +1477,7 @@ CRICKET — franchise (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{franchise_id}` | `franchise_id` | yes | `number \| string` — the ESPN franchise id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -1506,7 +1506,7 @@ CRICKET — franchises (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -1539,7 +1539,7 @@ CRICKET — leaders core (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -1571,7 +1571,7 @@ CRICKET — league notes (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -1603,7 +1603,7 @@ CRICKET — league root (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -1631,7 +1631,7 @@ CRICKET — position (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{position_id}` | `position_id` | yes | `number \| string` — the ESPN position id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -1660,7 +1660,7 @@ CRICKET — positions (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -1695,7 +1695,7 @@ CRICKET — season players (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `100` |
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
@@ -1730,7 +1730,7 @@ CRICKET — season awards (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1764,7 +1764,7 @@ CRICKET — season coaches (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1794,7 +1794,7 @@ CRICKET — season draft (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -1823,7 +1823,7 @@ CRICKET — season draft round picks (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{round_num}` | `round_num` | yes | `number \| string` — the `{round_num}` path segment |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1857,7 +1857,7 @@ CRICKET — season freeagents (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -1890,7 +1890,7 @@ CRICKET — season futures (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -1923,7 +1923,7 @@ CRICKET — season group (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | `{group_id}` | `group_id` | yes | `number \| string` — the `{group_id}` path segment |
@@ -1954,7 +1954,7 @@ CRICKET — season group children (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | `{group_id}` | `group_id` | yes | `number \| string` — the `{group_id}` path segment |
@@ -1990,7 +1990,7 @@ CRICKET — season group teams (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | `{group_id}` | `group_id` | yes | `number \| string` — the `{group_id}` path segment |
@@ -2026,7 +2026,7 @@ CRICKET — season groups (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -2060,7 +2060,7 @@ CRICKET — season info (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -2089,7 +2089,7 @@ CRICKET — season pointer (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -2117,7 +2117,7 @@ CRICKET — season powerindex (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{team_id}` | `team_id` | no | `number \| string` — the ESPN team id (see `espn_<league>_teams`); optional |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -2151,7 +2151,7 @@ CRICKET — season powerindex leaders (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -2184,7 +2184,7 @@ CRICKET — season team (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -2214,7 +2214,7 @@ CRICKET — season teams (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
@@ -2249,7 +2249,7 @@ CRICKET — season type (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -2279,7 +2279,7 @@ CRICKET — season type corrections (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -2313,7 +2313,7 @@ CRICKET — season type leaders (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -2347,7 +2347,7 @@ CRICKET — season types (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -2380,7 +2380,7 @@ CRICKET — season week (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | `{week}` | `week` | yes | `number \| string` — the week of the season (football) |
@@ -2413,7 +2413,7 @@ CRICKET — season week games (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | `{week}` | `week` | yes | `number \| string` — the week of the season (football) |
@@ -2449,7 +2449,7 @@ CRICKET — season week powerindex (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | `{week}` | `week` | yes | `number \| string` — the week of the season (football) |
@@ -2485,7 +2485,7 @@ CRICKET — season weeks (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -2519,7 +2519,7 @@ CRICKET — seasons (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -2552,7 +2552,7 @@ CRICKET — standings core (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 40 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -2580,7 +2580,7 @@ CRICKET — talentpicks (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -2612,7 +2612,7 @@ CRICKET — team core (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -2641,7 +2641,7 @@ CRICKET — teams core (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -2675,7 +2675,7 @@ CRICKET — tournaments (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -2708,7 +2708,7 @@ CRICKET — venue (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `{venue_id}` | `venue_id` | yes | `number \| string` — the ESPN venue id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -2737,7 +2737,7 @@ CRICKET — venues (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `8048`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same). |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 

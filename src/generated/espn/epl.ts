@@ -409,6 +409,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplPlayerInjuries({ athlete_id: '4946', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/epl/reference/core#espneplplayerinjuries
+ * @see {@link espnEplInjuries} — the league-wide injury feed, every team in one request (Site v2).
  */
 export const espnEplPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_INJURIES_DEF, CFG, params);
@@ -2003,6 +2004,7 @@ const INJURIES_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplInjuries({});
  * @see https://js.sportsdataverse.org/docs/epl/reference/site#espneplinjuries
+ * @see {@link espnEplPlayerInjuries} — one player's current injury report (Core v2).
  */
 export const espnEplInjuries: Wrapper<Row[], EspnInjuriesParams> = (params: WrapperParams = {}) =>
   callWrapper(INJURIES_DEF, CFG, params);
@@ -2059,6 +2061,7 @@ const LEADERS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplLeaders({});
  * @see https://js.sportsdataverse.org/docs/epl/reference/web#espneplleaders
+ * @see {@link espnEplSeasonTypeLeaders} — Core v2 leaders by category, raw JSON only: leave `parsed` off (the parsed frame is empty).
  */
 export const espnEplLeaders: Wrapper<Row[], EspnLeadersParams> = (params: WrapperParams = {}) =>
   callWrapper(LEADERS_DEF, CFG, params);
@@ -2928,6 +2931,7 @@ const SEASON_TYPE_LEADERS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplSeasonTypeLeaders({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/epl/reference/core#espneplseasontypeleaders
+ * @see {@link espnEplLeaders} — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
  */
 export const espnEplSeasonTypeLeaders: Wrapper<Row[], EspnSeasonTypeLeadersParams> = (params: WrapperParams = {}) =>
   callWrapper(SEASON_TYPE_LEADERS_DEF, CFG, params);
@@ -3178,6 +3182,7 @@ const STANDINGS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplStandings({});
  * @see https://js.sportsdataverse.org/docs/epl/reference/site#espneplstandings
+ * @see {@link espnEplStandingsCore} — the Core v2 `$ref` pointer to the current standings.
  */
 export const espnEplStandings: Wrapper<Row[], EspnStandingsParams> = (params: WrapperParams = {}) =>
   callWrapper(STANDINGS_DEF, CFG, params);
@@ -3201,6 +3206,7 @@ const STANDINGS_CORE_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplStandingsCore({});
  * @see https://js.sportsdataverse.org/docs/epl/reference/core#espneplstandingscore
+ * @see {@link espnEplStandings} — the standings table itself (ESPN's `/apis/v2` Site host).
  */
 export const espnEplStandingsCore: Wrapper<Row[], EspnStandingsCoreParams> = (params: WrapperParams = {}) =>
   callWrapper(STANDINGS_CORE_DEF, CFG, params);
@@ -3305,6 +3311,7 @@ const TEAM_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplTeam({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/epl/reference/site#espneplteam
+ * @see {@link espnEplTeamCore} — the same team from Core v2.
  */
 export const espnEplTeam: Wrapper<Row[], EspnTeamParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_DEF, CFG, params);
@@ -3333,6 +3340,7 @@ const TEAM_CORE_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplTeamCore({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/epl/reference/core#espneplteamcore
+ * @see {@link espnEplTeam} — the same team from Site v2.
  */
 export const espnEplTeamCore: Wrapper<Row[], EspnTeamCoreParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_CORE_DEF, CFG, params);
@@ -3377,22 +3385,28 @@ const TEAM_HISTORY_DEF: WrapperDef = {
       "name": "team_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route."
+  }
 };
 /**
  * EPL — team history (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/history`
  *
+ * Deprecated: warns once per process when called. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+ *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplTeamHistory({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/epl/reference/site#espneplteamhistory
+ * @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
  */
 export const espnEplTeamHistory: Wrapper<Row[], EspnTeamHistoryParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_HISTORY_DEF, CFG, params);
-/** snake_case alias of {@link espnEplTeamHistory} (py/R parity). */
+/** snake_case alias of {@link espnEplTeamHistory} (py/R parity). @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route. */
 export const espn_epl_team_history = espnEplTeamHistory;
 
 const TEAM_INJURIES_DEF: WrapperDef = {
@@ -3405,22 +3419,30 @@ const TEAM_INJURIES_DEF: WrapperDef = {
       "name": "team_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "injuries",
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team."
+  }
 };
 /**
  * EPL — team injuries (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/injuries`
  *
+ * Deprecated: warns once per process when called. Use {@link espnEplInjuries} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+ *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplTeamInjuries({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/epl/reference/site#espneplteaminjuries
+ * @see {@link espnEplInjuries} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnEplInjuries} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
  */
 export const espnEplTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_INJURIES_DEF, CFG, params);
-/** snake_case alias of {@link espnEplTeamInjuries} (py/R parity). */
+/** snake_case alias of {@link espnEplTeamInjuries} (py/R parity). @deprecated Use {@link espnEplInjuries} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team. */
 export const espn_epl_team_injuries = espnEplTeamInjuries;
 
 const TEAM_LEADERS_DEF: WrapperDef = {
@@ -3433,22 +3455,30 @@ const TEAM_LEADERS_DEF: WrapperDef = {
       "name": "team_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "season_type_leaders",
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders."
+  }
 };
 /**
  * EPL — team leaders (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/leaders`
  *
+ * Deprecated: warns once per process when called. Use {@link espnEplSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
+ *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplTeamLeaders({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/epl/reference/site#espneplteamleaders
+ * @see {@link espnEplSeasonTypeLeaders} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnEplSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
  */
 export const espnEplTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_LEADERS_DEF, CFG, params);
-/** snake_case alias of {@link espnEplTeamLeaders} (py/R parity). */
+/** snake_case alias of {@link espnEplTeamLeaders} (py/R parity). @deprecated Use {@link espnEplSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
 export const espn_epl_team_leaders = espnEplTeamLeaders;
 
 const TEAM_NEWS_DEF: WrapperDef = {
@@ -3467,12 +3497,18 @@ const TEAM_NEWS_DEF: WrapperDef = {
       "queryKey": "limit",
       "default": 50
     }
-  ]
+  ],
+  "deprecation": {
+    "replacement": "news",
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17)."
+  }
 };
 /**
  * EPL — team news (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/news`
+ *
+ * Deprecated: warns once per process when called. Use {@link espnEplNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.limit - `number | string` — the maximum number of items to return; default `50`.
@@ -3480,10 +3516,12 @@ const TEAM_NEWS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplTeamNews({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/epl/reference/site#espneplteamnews
+ * @see {@link espnEplNews} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnEplNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
  */
 export const espnEplTeamNews: Wrapper<Row[], EspnTeamNewsParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_NEWS_DEF, CFG, params);
-/** snake_case alias of {@link espnEplTeamNews} (py/R parity). */
+/** snake_case alias of {@link espnEplTeamNews} (py/R parity). @deprecated Use {@link espnEplNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
 export const espn_epl_team_news = espnEplTeamNews;
 
 const TEAM_RECORD_DEF: WrapperDef = {
@@ -3496,22 +3534,30 @@ const TEAM_RECORD_DEF: WrapperDef = {
       "name": "team_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "team",
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its record.items)."
+  }
 };
 /**
  * EPL — team record (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/record`
  *
+ * Deprecated: warns once per process when called. Use {@link espnEplTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+ *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplTeamRecord({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/epl/reference/site#espneplteamrecord
+ * @see {@link espnEplTeam} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnEplTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
  */
 export const espnEplTeamRecord: Wrapper<Row[], EspnTeamRecordParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_RECORD_DEF, CFG, params);
-/** snake_case alias of {@link espnEplTeamRecord} (py/R parity). */
+/** snake_case alias of {@link espnEplTeamRecord} (py/R parity). @deprecated Use {@link espnEplTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
 export const espn_epl_team_record = espnEplTeamRecord;
 
 const TEAM_ROSTER_DEF: WrapperDef = {
@@ -3593,22 +3639,30 @@ const TEAM_TRANSACTIONS_DEF: WrapperDef = {
       "name": "team_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "transactions",
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team."
+  }
 };
 /**
  * EPL — team transactions (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/transactions`
  *
+ * Deprecated: warns once per process when called. Use {@link espnEplTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+ *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplTeamTransactions({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/epl/reference/site#espneplteamtransactions
+ * @see {@link espnEplTransactions} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnEplTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
  */
 export const espnEplTeamTransactions: Wrapper<Row[], EspnTeamTransactionsParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_TRANSACTIONS_DEF, CFG, params);
-/** snake_case alias of {@link espnEplTeamTransactions} (py/R parity). */
+/** snake_case alias of {@link espnEplTeamTransactions} (py/R parity). @deprecated Use {@link espnEplTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team. */
 export const espn_epl_team_transactions = espnEplTeamTransactions;
 
 const TEAMS_CORE_DEF: WrapperDef = {
@@ -3641,6 +3695,7 @@ const TEAMS_CORE_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplTeamsCore({});
  * @see https://js.sportsdataverse.org/docs/epl/reference/core#espneplteamscore
+ * @see {@link espnEplTeamsSite} — the team list itself, with names and ids (Site v2).
  */
 export const espnEplTeamsCore: Wrapper<Row[], EspnTeamsCoreParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAMS_CORE_DEF, CFG, params);
@@ -3671,6 +3726,7 @@ const TEAMS_SITE_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.epl.espnEplTeamsSite({});
  * @see https://js.sportsdataverse.org/docs/epl/reference/site#espneplteamssite
+ * @see {@link espnEplTeamsCore} — the Core v2 index of team `$ref` pointers.
  */
 export const espnEplTeamsSite: Wrapper<Row[], EspnTeamsSiteParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAMS_SITE_DEF, CFG, params);

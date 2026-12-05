@@ -108,7 +108,7 @@ Since v4 every wrapper carries sdv-py's name (`athlete` â†’ `player`, `event` â†
 
 | Namespace | loaders |
 |---|---:|
-| [cfb](../cfb/reference/loaders.md) | 76 |
+| [cfb](../cfb/reference/loaders.md) | 77 |
 | [mbb](../mbb/reference/loaders.md) | 36 |
 | [mlb](../mlb/reference/loaders.md) | 36 |
 | [nba](../nba/reference/loaders.md) | 49 |

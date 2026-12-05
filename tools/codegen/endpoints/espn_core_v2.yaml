@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@89e4273cba1691ec32f7d89a3624f399b341adbf
+# VENDORED from sportsdataverse/sportsdataverse-py@40159bbf647daa4971b482c2f559e685ff33b6b2
 # tools/codegen/endpoints/espn_core_v2.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/espn_core_v2.yaml; shared changes land in sdv-py first.
@@ -172,6 +172,8 @@ endpoints:
       season_type: 2
       group_id: 90
 - short: season_type_leaders
+  related:
+    leaders: 'the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).'
   scope: universal
   path: /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/leaders
   path_params:
@@ -552,6 +554,8 @@ endpoints:
   example_args:
     athlete_id: '4239'
 - short: athlete_injuries
+  related:
+    injuries: the league-wide injury feed, every team in one request (Site v2).
   scope: universal
   summary: >-
     The injury reports ESPN currently lists for an athlete under one season, one row per report. It is not a history: ESPN normally lists only the latest report (an NHL athlete's Day-To-Day report dated 2026-12-02 left the list on the evening of 2026-12-04 ET, when an Out report replaced it), so snapshot the league's injuries feed to keep one. Only ESPN's current season lists reports: an earlier season answered count 0 for every NHL athlete tried (2026-12-04). An athlete with none gets an empty page (count 0, nba and nfl, 2026-12-03) and a zero-row frame with its documented columns. The optional keys differ by league, so the columns do too: the NBA, NFL, MLB and NHL tables are each league's own capture (2026-12-03; MLB had no comments or details_location, NFL and MLB add details_detail, NHL had no details_location or details_side), and every other league shows the NBA record. Concatenate frames from several leagues with ``how="diagonal"``. MLS, Liga MX, the Champions League, the Europa League, NWSL, the World Cup, the Women's World Cup, college baseball and college softball answered HTTP 500 for every athlete tried (2026-12-04/05), and Core v2 lists no CFL athletes to ask about, so those leagues get no wrapper. ``espn_soccer_player_injuries`` with ``league=`` ``usa.1``, ``mex.1``, ``uefa.champions``, ``uefa.europa``, ``usa.nwsl``, ``fifa.world`` or ``fifa.wwc`` raises ``AssetFetchError`` (HTTP 500).
@@ -1188,6 +1192,8 @@ endpoints:
     event_id: '401584793'
     official_id: '1'
 - short: teams_core
+  related:
+    teams_site: the team list itself, with names and ids (Site v2).
   scope: universal
   path: /{sport}/leagues/{league}/teams
   extra_params:
@@ -1208,6 +1214,8 @@ endpoints:
       # the team shorts answer only for the team match-play leagues
       league: tgl
 - short: team_core
+  related:
+    team: the same team from Site v2.
   scope: universal
   path: /{sport}/leagues/{league}/teams/{team_id}
   path_params:
@@ -1357,6 +1365,8 @@ endpoints:
   example_args:
     award_id: '1'
 - short: standings_core
+  related:
+    standings: the standings table itself (ESPN's ``/apis/v2`` Site host).
   scope: universal
   path: /{sport}/leagues/{league}/standings
   # Core v2 answers one {"$ref": ".../seasons/{year}/types/{type}/groups/{group}/standings"}

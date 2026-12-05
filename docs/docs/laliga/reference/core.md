@@ -197,6 +197,10 @@ await sdv.laliga.espnLaligaPlayerInjuries({ athlete_id: '131634', season: 2026 }
 // snake_case alias (py/R parity): sdv.laliga.espn_laliga_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnLaligaInjuries`](./site.md#espnlaligainjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnLaligaPlayerNotes`
 
 LALIGA — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1850,6 +1854,10 @@ await sdv.laliga.espnLaligaSeasonTypeLeaders({ season: '…', season_type: '…'
 // snake_case alias (py/R parity): sdv.laliga.espn_laliga_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnLaligaLeaders`](./web.md#espnlaligaleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnLaligaSeasonTypes`
 
 LALIGA — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2034,6 +2042,10 @@ await sdv.laliga.espnLaligaStandingsCore({});
 // snake_case alias (py/R parity): sdv.laliga.espn_laliga_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnLaligaStandings`](./site.md#espnlaligastandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnLaligaTalentpicks`
 
 LALIGA — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2081,6 +2093,10 @@ await sdv.laliga.espnLaligaTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.laliga.espn_laliga_team_core(...)
 ```
 
+**See also:**
+
+- [`espnLaligaTeam`](./site.md#espnlaligateam) — the same team from Site v2.
+
 ## `espnLaligaTeamsCore`
 
 LALIGA — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2107,6 +2123,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.laliga.espnLaligaTeamsCore({});
 // snake_case alias (py/R parity): sdv.laliga.espn_laliga_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnLaligaTeamsSite`](./site.md#espnlaligateamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnLaligaTournaments`
 

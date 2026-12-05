@@ -1819,6 +1819,10 @@ await sdv.mls.espnMlsSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.mls.espn_mls_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnMlsLeaders`](./web.md#espnmlsleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnMlsSeasonTypes`
 
 MLS — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2007,10 @@ await sdv.mls.espnMlsStandingsCore({});
 // snake_case alias (py/R parity): sdv.mls.espn_mls_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnMlsStandings`](./site.md#espnmlsstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnMlsTalentpicks`
 
 MLS — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2050,6 +2058,10 @@ await sdv.mls.espnMlsTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mls.espn_mls_team_core(...)
 ```
 
+**See also:**
+
+- [`espnMlsTeam`](./site.md#espnmlsteam) — the same team from Site v2.
+
 ## `espnMlsTeamsCore`
 
 MLS — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2076,6 +2088,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.mls.espnMlsTeamsCore({});
 // snake_case alias (py/R parity): sdv.mls.espn_mls_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnMlsTeamsSite`](./site.md#espnmlsteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnMlsTournaments`
 

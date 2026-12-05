@@ -197,6 +197,10 @@ await sdv.seriea.espnSerieaPlayerInjuries({ athlete_id: '143100', season: 2026 }
 // snake_case alias (py/R parity): sdv.seriea.espn_seriea_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnSerieaInjuries`](./site.md#espnserieainjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnSerieaPlayerNotes`
 
 SERIEA — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1850,6 +1854,10 @@ await sdv.seriea.espnSerieaSeasonTypeLeaders({ season: '…', season_type: '…'
 // snake_case alias (py/R parity): sdv.seriea.espn_seriea_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnSerieaLeaders`](./web.md#espnseriealeaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnSerieaSeasonTypes`
 
 SERIEA — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2034,6 +2042,10 @@ await sdv.seriea.espnSerieaStandingsCore({});
 // snake_case alias (py/R parity): sdv.seriea.espn_seriea_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnSerieaStandings`](./site.md#espnserieastandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnSerieaTalentpicks`
 
 SERIEA — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2081,6 +2093,10 @@ await sdv.seriea.espnSerieaTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.seriea.espn_seriea_team_core(...)
 ```
 
+**See also:**
+
+- [`espnSerieaTeam`](./site.md#espnserieateam) — the same team from Site v2.
+
 ## `espnSerieaTeamsCore`
 
 SERIEA — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2107,6 +2123,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.seriea.espnSerieaTeamsCore({});
 // snake_case alias (py/R parity): sdv.seriea.espn_seriea_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnSerieaTeamsSite`](./site.md#espnserieateamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnSerieaTournaments`
 

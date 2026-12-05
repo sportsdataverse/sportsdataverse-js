@@ -185,6 +185,10 @@ await sdv.nbasl_gs.espnNbaslGsPlayerInjuries({ athlete_id: '5078270', season: 20
 // snake_case alias (py/R parity): sdv.nbasl_gs.espn_nbasl_gs_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnNbaslGsInjuries`](./site.md#espnnbaslgsinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnNbaslGsPlayerNotes`
 
 NBASL_GS — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1774,6 +1778,10 @@ await sdv.nbasl_gs.espnNbaslGsSeasonTypeLeaders({ season: '…', season_type: '�
 // snake_case alias (py/R parity): sdv.nbasl_gs.espn_nbasl_gs_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnNbaslGsLeaders`](./web.md#espnnbaslgsleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnNbaslGsSeasonTypes`
 
 NBASL_GS — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -1956,6 +1964,10 @@ await sdv.nbasl_gs.espnNbaslGsStandingsCore({});
 // snake_case alias (py/R parity): sdv.nbasl_gs.espn_nbasl_gs_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnNbaslGsStandings`](./site.md#espnnbaslgsstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnNbaslGsTalentpicks`
 
 NBASL_GS — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2015,10 @@ await sdv.nbasl_gs.espnNbaslGsTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nbasl_gs.espn_nbasl_gs_team_core(...)
 ```
 
+**See also:**
+
+- [`espnNbaslGsTeam`](./site.md#espnnbaslgsteam) — the same team from Site v2.
+
 ## `espnNbaslGsTeamsCore`
 
 NBASL_GS — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2029,6 +2045,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.nbasl_gs.espnNbaslGsTeamsCore({});
 // snake_case alias (py/R parity): sdv.nbasl_gs.espn_nbasl_gs_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnNbaslGsTeamsSite`](./site.md#espnnbaslgsteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnNbaslGsTournaments`
 

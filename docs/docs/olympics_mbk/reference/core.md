@@ -185,6 +185,10 @@ await sdv.olympics_mbk.espnOlympicsMbkPlayerInjuries({ athlete_id: '3113297', se
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnOlympicsMbkInjuries`](./site.md#espnolympicsmbkinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnOlympicsMbkPlayerNotes`
 
 OLYMPICS_MBK — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1774,6 +1778,10 @@ await sdv.olympics_mbk.espnOlympicsMbkSeasonTypeLeaders({ season: '…', season_
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnOlympicsMbkLeaders`](./web.md#espnolympicsmbkleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnOlympicsMbkSeasonTypes`
 
 OLYMPICS_MBK — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -1956,6 +1964,10 @@ await sdv.olympics_mbk.espnOlympicsMbkStandingsCore({});
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnOlympicsMbkStandings`](./site.md#espnolympicsmbkstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnOlympicsMbkTalentpicks`
 
 OLYMPICS_MBK — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2015,10 @@ await sdv.olympics_mbk.espnOlympicsMbkTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_team_core(...)
 ```
 
+**See also:**
+
+- [`espnOlympicsMbkTeam`](./site.md#espnolympicsmbkteam) — the same team from Site v2.
+
 ## `espnOlympicsMbkTeamsCore`
 
 OLYMPICS_MBK — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2029,6 +2045,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.olympics_mbk.espnOlympicsMbkTeamsCore({});
 // snake_case alias (py/R parity): sdv.olympics_mbk.espn_olympics_mbk_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnOlympicsMbkTeamsSite`](./site.md#espnolympicsmbkteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnOlympicsMbkTournaments`
 

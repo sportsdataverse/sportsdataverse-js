@@ -213,6 +213,10 @@ await sdv.fiba.espnFibaInjuries({});
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_injuries(...)
 ```
 
+**See also:**
+
+- [`espnFibaPlayerInjuries`](./core.md#espnfibaplayerinjuries) — one player's current injury report (Core v2).
+
 ## `espnFibaNews`
 
 FIBA — news (ESPN site.api.espn.com).
@@ -392,6 +396,10 @@ await sdv.fiba.espnFibaStandings({});
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_standings(...)
 ```
 
+**See also:**
+
+- [`espnFibaStandingsCore`](./core.md#espnfibastandingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnFibaStatisticsLeague`
 
 FIBA — statistics league (ESPN site.api.espn.com).
@@ -462,6 +470,10 @@ await sdv.fiba.espnFibaTeam({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_team(...)
 ```
 
+**See also:**
+
+- [`espnFibaTeamCore`](./core.md#espnfibateamcore) — the same team from Core v2.
+
 ## `espnFibaTeamDepthcharts`
 
 FIBA — team depthcharts (ESPN site.api.espn.com).
@@ -494,6 +506,12 @@ FIBA — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnFibaTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -520,6 +538,12 @@ FIBA — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnFibaTeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnFibaInjuries`](./site.md#espnfibainjuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -542,11 +566,21 @@ await sdv.fiba.espnFibaTeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnFibaInjuries`](./site.md#espnfibainjuries) — its replacement; this wrapper is deprecated.
+
 ## `espnFibaTeamLeaders`
 
 FIBA — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/leaders`
+
+:::warning Deprecated
+
+`espnFibaTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnFibaSeasonTypeLeaders`](./core.md#espnfibaseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -568,11 +602,21 @@ await sdv.fiba.espnFibaTeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnFibaSeasonTypeLeaders`](./core.md#espnfibaseasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnFibaTeamNews`
 
 FIBA — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/news`
+
+:::warning Deprecated
+
+`espnFibaTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnFibaNews`](./site.md#espnfibanews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -611,11 +655,21 @@ await sdv.fiba.espnFibaTeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_team_news(...)
 ```
 
+**See also:**
+
+- [`espnFibaNews`](./site.md#espnfibanews) — its replacement; this wrapper is deprecated.
+
 ## `espnFibaTeamRecord`
 
 FIBA — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/record`
+
+:::warning Deprecated
+
+`espnFibaTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnFibaTeam`](./site.md#espnfibateam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -636,6 +690,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.fiba.espnFibaTeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_team_record(...)
 ```
+
+**See also:**
+
+- [`espnFibaTeam`](./site.md#espnfibateam) — its replacement; this wrapper is deprecated.
 
 ## `espnFibaTeamRoster`
 
@@ -760,6 +818,12 @@ FIBA — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnFibaTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnFibaTransactions`](./site.md#espnfibatransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -779,6 +843,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.fiba.espnFibaTeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_team_transactions(...)
 ```
+
+**See also:**
+
+- [`espnFibaTransactions`](./site.md#espnfibatransactions) — its replacement; this wrapper is deprecated.
 
 ## `espnFibaTeamsSite`
 
@@ -801,6 +869,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.fiba.espnFibaTeamsSite({});
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_teams_site(...)
 ```
+
+**See also:**
+
+- [`espnFibaTeamsCore`](./core.md#espnfibateamscore) — the Core v2 index of team `$ref` pointers.
 
 ## `espnFibaTransactions`
 

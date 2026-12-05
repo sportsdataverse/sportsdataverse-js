@@ -1,6 +1,6 @@
 {
   "_generated": "tools/codegen/vendor.mjs from vendor/upstream/py/ (verbatim sdv-py modules at ref) — do not edit",
-  "ref": "89e4273cba1691ec32f7d89a3624f399b341adbf",
+  "ref": "40159bbf647daa4971b482c2f559e685ff33b6b2",
   "modules": {
     "asa": { "path": "sportsdataverse/soccer/asa.py", "names": ["asa_games","asa_games_xgoals","asa_goalkeepers_goals_added","asa_goalkeepers_xgoals","asa_managers","asa_players","asa_players_goals_added","asa_players_salaries","asa_players_xgoals","asa_players_xpass","asa_referees","asa_stadia","asa_teams","asa_teams_goals_added","asa_teams_xgoals","asa_teams_xpass"] },
     "bart_wbb": { "path": "sportsdataverse/wbb/bart_wbb.py", "names": ["bart_wbb_ratings"] },

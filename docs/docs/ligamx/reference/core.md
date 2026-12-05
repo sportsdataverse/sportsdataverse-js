@@ -1819,6 +1819,10 @@ await sdv.ligamx.espnLigamxSeasonTypeLeaders({ season: '…', season_type: '…'
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnLigamxLeaders`](./web.md#espnligamxleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnLigamxSeasonTypes`
 
 LIGAMX — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2007,10 @@ await sdv.ligamx.espnLigamxStandingsCore({});
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnLigamxStandings`](./site.md#espnligamxstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnLigamxTalentpicks`
 
 LIGAMX — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2050,6 +2058,10 @@ await sdv.ligamx.espnLigamxTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_team_core(...)
 ```
 
+**See also:**
+
+- [`espnLigamxTeam`](./site.md#espnligamxteam) — the same team from Site v2.
+
 ## `espnLigamxTeamsCore`
 
 LIGAMX — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2076,6 +2088,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ligamx.espnLigamxTeamsCore({});
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnLigamxTeamsSite`](./site.md#espnligamxteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnLigamxTournaments`
 

@@ -197,6 +197,10 @@ await sdv.nfl.espnNflPlayerInjuries({ athlete_id: '4698113', season: 2026 });
 // snake_case alias (py/R parity): sdv.nfl.espn_nfl_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnNflInjuries`](./site.md#espnnflinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnNflPlayerNotes`
 
 NFL — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1850,6 +1854,10 @@ await sdv.nfl.espnNflSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.nfl.espn_nfl_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnNflLeaders`](./web.md#espnnflleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnNflSeasonTypes`
 
 NFL — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2034,6 +2042,10 @@ await sdv.nfl.espnNflStandingsCore({});
 // snake_case alias (py/R parity): sdv.nfl.espn_nfl_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnNflStandings`](./site.md#espnnflstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnNflTalentpicks`
 
 NFL — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2081,6 +2093,10 @@ await sdv.nfl.espnNflTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.nfl.espn_nfl_team_core(...)
 ```
 
+**See also:**
+
+- [`espnNflTeam`](./site.md#espnnflteam) — the same team from Site v2.
+
 ## `espnNflTeamsCore`
 
 NFL — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2107,6 +2123,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.nfl.espnNflTeamsCore({});
 // snake_case alias (py/R parity): sdv.nfl.espn_nfl_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnNflTeamsSite`](./site.md#espnnflteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnNflTournaments`
 

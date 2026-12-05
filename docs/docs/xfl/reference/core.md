@@ -197,6 +197,10 @@ await sdv.xfl.espnXflPlayerInjuries({ athlete_id: '3923397', season: 2023 });
 // snake_case alias (py/R parity): sdv.xfl.espn_xfl_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnXflInjuries`](./site.md#espnxflinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnXflPlayerNotes`
 
 XFL — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1850,6 +1854,10 @@ await sdv.xfl.espnXflSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.xfl.espn_xfl_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnXflLeaders`](./web.md#espnxflleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnXflSeasonTypes`
 
 XFL — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2034,6 +2042,10 @@ await sdv.xfl.espnXflStandingsCore({});
 // snake_case alias (py/R parity): sdv.xfl.espn_xfl_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnXflStandings`](./site.md#espnxflstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnXflTalentpicks`
 
 XFL — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2081,6 +2093,10 @@ await sdv.xfl.espnXflTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.xfl.espn_xfl_team_core(...)
 ```
 
+**See also:**
+
+- [`espnXflTeam`](./site.md#espnxflteam) — the same team from Site v2.
+
 ## `espnXflTeamsCore`
 
 XFL — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2107,6 +2123,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.xfl.espnXflTeamsCore({});
 // snake_case alias (py/R parity): sdv.xfl.espn_xfl_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnXflTeamsSite`](./site.md#espnxflteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnXflTournaments`
 

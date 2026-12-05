@@ -197,6 +197,10 @@ await sdv.mlb.espnMlbPlayerInjuries({ athlete_id: '4837406', season: 2026 });
 // snake_case alias (py/R parity): sdv.mlb.espn_mlb_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnMlbInjuries`](./site.md#espnmlbinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnMlbPlayerNotes`
 
 MLB — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1850,6 +1854,10 @@ await sdv.mlb.espnMlbSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.mlb.espn_mlb_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnMlbLeaders`](./web.md#espnmlbleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnMlbSeasonTypes`
 
 MLB — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2034,6 +2042,10 @@ await sdv.mlb.espnMlbStandingsCore({});
 // snake_case alias (py/R parity): sdv.mlb.espn_mlb_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnMlbStandings`](./site.md#espnmlbstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnMlbTalentpicks`
 
 MLB — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2081,6 +2093,10 @@ await sdv.mlb.espnMlbTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.mlb.espn_mlb_team_core(...)
 ```
 
+**See also:**
+
+- [`espnMlbTeam`](./site.md#espnmlbteam) — the same team from Site v2.
+
 ## `espnMlbTeamsCore`
 
 MLB — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2107,6 +2123,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.mlb.espnMlbTeamsCore({});
 // snake_case alias (py/R parity): sdv.mlb.espn_mlb_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnMlbTeamsSite`](./site.md#espnmlbteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnMlbTournaments`
 

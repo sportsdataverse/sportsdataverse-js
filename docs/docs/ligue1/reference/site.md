@@ -219,6 +219,10 @@ await sdv.ligue1.espnLigue1Injuries({});
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_injuries(...)
 ```
 
+**See also:**
+
+- [`espnLigue1PlayerInjuries`](./core.md#espnligue1playerinjuries) — one player's current injury report (Core v2).
+
 ## `espnLigue1News`
 
 LIGUE1 — news (ESPN site.api.espn.com).
@@ -398,6 +402,10 @@ await sdv.ligue1.espnLigue1Standings({});
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_standings(...)
 ```
 
+**See also:**
+
+- [`espnLigue1StandingsCore`](./core.md#espnligue1standingscore) — the Core v2 `$ref` pointer to the current standings.
+
 ## `espnLigue1StatisticsLeague`
 
 LIGUE1 — statistics league (ESPN site.api.espn.com).
@@ -468,6 +476,10 @@ await sdv.ligue1.espnLigue1Team({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_team(...)
 ```
 
+**See also:**
+
+- [`espnLigue1TeamCore`](./core.md#espnligue1teamcore) — the same team from Core v2.
+
 ## `espnLigue1TeamDepthcharts`
 
 LIGUE1 — team depthcharts (ESPN site.api.espn.com).
@@ -500,6 +512,12 @@ LIGUE1 — team history (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/history`
 
+:::warning Deprecated
+
+`espnLigue1TeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -526,6 +544,12 @@ LIGUE1 — team injuries (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/injuries`
 
+:::warning Deprecated
+
+`espnLigue1TeamInjuries` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigue1Injuries`](./site.md#espnligue1injuries) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -548,11 +572,21 @@ await sdv.ligue1.espnLigue1TeamInjuries({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_team_injuries(...)
 ```
 
+**See also:**
+
+- [`espnLigue1Injuries`](./site.md#espnligue1injuries) — its replacement; this wrapper is deprecated.
+
 ## `espnLigue1TeamLeaders`
 
 LIGUE1 — team leaders (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/leaders`
+
+:::warning Deprecated
+
+`espnLigue1TeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigue1SeasonTypeLeaders`](./core.md#espnligue1seasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -574,11 +608,21 @@ await sdv.ligue1.espnLigue1TeamLeaders({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_team_leaders(...)
 ```
 
+**See also:**
+
+- [`espnLigue1SeasonTypeLeaders`](./core.md#espnligue1seasontypeleaders) — its replacement; this wrapper is deprecated.
+
 ## `espnLigue1TeamNews`
 
 LIGUE1 — team news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/news`
+
+:::warning Deprecated
+
+`espnLigue1TeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigue1News`](./site.md#espnligue1news) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -617,11 +661,21 @@ await sdv.ligue1.espnLigue1TeamNews({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_team_news(...)
 ```
 
+**See also:**
+
+- [`espnLigue1News`](./site.md#espnligue1news) — its replacement; this wrapper is deprecated.
+
 ## `espnLigue1TeamRecord`
 
 LIGUE1 — team record (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/record`
+
+:::warning Deprecated
+
+`espnLigue1TeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigue1Team`](./site.md#espnligue1team) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -642,6 +696,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ligue1.espnLigue1TeamRecord({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_team_record(...)
 ```
+
+**See also:**
+
+- [`espnLigue1Team`](./site.md#espnligue1team) — its replacement; this wrapper is deprecated.
 
 ## `espnLigue1TeamRoster`
 
@@ -766,6 +824,12 @@ LIGUE1 — team transactions (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/transactions`
 
+:::warning Deprecated
+
+`espnLigue1TeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigue1Transactions`](./site.md#espnligue1transactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
@@ -785,6 +849,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ligue1.espnLigue1TeamTransactions({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_team_transactions(...)
 ```
+
+**See also:**
+
+- [`espnLigue1Transactions`](./site.md#espnligue1transactions) — its replacement; this wrapper is deprecated.
 
 ## `espnLigue1TeamsSite`
 
@@ -807,6 +875,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ligue1.espnLigue1TeamsSite({});
 // snake_case alias (py/R parity): sdv.ligue1.espn_ligue1_teams_site(...)
 ```
+
+**See also:**
+
+- [`espnLigue1TeamsCore`](./core.md#espnligue1teamscore) — the Core v2 index of team `$ref` pointers.
 
 ## `espnLigue1Transactions`
 

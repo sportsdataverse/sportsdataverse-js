@@ -208,7 +208,11 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "team_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "replacement": "team",
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its record.items)."
+    }
   },
   {
     "short": "team_depthcharts",
@@ -232,7 +236,11 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "team_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "replacement": "injuries",
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team."
+    }
   },
   {
     "short": "team_transactions",
@@ -244,7 +252,11 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "team_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "replacement": "transactions",
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team."
+    }
   },
   {
     "short": "team_history",
@@ -256,7 +268,10 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "team_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route."
+    }
   },
   {
     "short": "team_news",
@@ -274,7 +289,11 @@ export const WRAPPERS: WrapperDef[] = [
         "queryKey": "limit",
         "default": 50
       }
-    ]
+    ],
+    "deprecation": {
+      "replacement": "news",
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17)."
+    }
   },
   {
     "short": "team_leaders",
@@ -286,7 +305,11 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "team_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "replacement": "season_type_leaders",
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders."
+    }
   },
   {
     "short": "athlete_info",

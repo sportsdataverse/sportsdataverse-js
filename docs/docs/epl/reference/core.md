@@ -197,6 +197,10 @@ await sdv.epl.espnEplPlayerInjuries({ athlete_id: '4946', season: 2026 });
 // snake_case alias (py/R parity): sdv.epl.espn_epl_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnEplInjuries`](./site.md#espneplinjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnEplPlayerNotes`
 
 EPL — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1850,6 +1854,10 @@ await sdv.epl.espnEplSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.epl.espn_epl_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnEplLeaders`](./web.md#espneplleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnEplSeasonTypes`
 
 EPL — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -2034,6 +2042,10 @@ await sdv.epl.espnEplStandingsCore({});
 // snake_case alias (py/R parity): sdv.epl.espn_epl_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnEplStandings`](./site.md#espneplstandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnEplTalentpicks`
 
 EPL — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2081,6 +2093,10 @@ await sdv.epl.espnEplTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.epl.espn_epl_team_core(...)
 ```
 
+**See also:**
+
+- [`espnEplTeam`](./site.md#espneplteam) — the same team from Site v2.
+
 ## `espnEplTeamsCore`
 
 EPL — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2107,6 +2123,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.epl.espnEplTeamsCore({});
 // snake_case alias (py/R parity): sdv.epl.espn_epl_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnEplTeamsSite`](./site.md#espneplteamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnEplTournaments`
 

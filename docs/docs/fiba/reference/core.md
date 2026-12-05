@@ -185,6 +185,10 @@ await sdv.fiba.espnFibaPlayerInjuries({ athlete_id: '5346805', season: 2026 });
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_player_injuries(...)
 ```
 
+**See also:**
+
+- [`espnFibaInjuries`](./site.md#espnfibainjuries) — the league-wide injury feed, every team in one request (Site v2).
+
 ## `espnFibaPlayerNotes`
 
 FIBA — player notes (ESPN sports.core.api.espn.com (core v2)).
@@ -1774,6 +1778,10 @@ await sdv.fiba.espnFibaSeasonTypeLeaders({ season: '…', season_type: '…' });
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_season_type_leaders(...)
 ```
 
+**See also:**
+
+- [`espnFibaLeaders`](./web.md#espnfibaleaders) — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
+
 ## `espnFibaSeasonTypes`
 
 FIBA — season types (ESPN sports.core.api.espn.com (core v2)).
@@ -1956,6 +1964,10 @@ await sdv.fiba.espnFibaStandingsCore({});
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_standings_core(...)
 ```
 
+**See also:**
+
+- [`espnFibaStandings`](./site.md#espnfibastandings) — the standings table itself (ESPN's `/apis/v2` Site host).
+
 ## `espnFibaTalentpicks`
 
 FIBA — talentpicks (ESPN sports.core.api.espn.com (core v2)).
@@ -2003,6 +2015,10 @@ await sdv.fiba.espnFibaTeamCore({ team_id: '…' });
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_team_core(...)
 ```
 
+**See also:**
+
+- [`espnFibaTeam`](./site.md#espnfibateam) — the same team from Site v2.
+
 ## `espnFibaTeamsCore`
 
 FIBA — teams core (ESPN sports.core.api.espn.com (core v2)).
@@ -2029,6 +2045,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.fiba.espnFibaTeamsCore({});
 // snake_case alias (py/R parity): sdv.fiba.espn_fiba_teams_core(...)
 ```
+
+**See also:**
+
+- [`espnFibaTeamsSite`](./site.md#espnfibateamssite) — the team list itself, with names and ids (Site v2).
 
 ## `espnFibaTournaments`
 

@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@89e4273cba1691ec32f7d89a3624f399b341adbf
+# VENDORED from sportsdataverse/sportsdataverse-py@40159bbf647daa4971b482c2f559e685ff33b6b2
 # tools/codegen/endpoints/leagues.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/leagues.yaml; shared changes land in sdv-py first.
@@ -42,7 +42,13 @@ leagues:
 - { prefix: xfl, sport: football, league: xfl, scopes: [ universal ], group: football }
 - { prefix: cfl, sport: football, league: cfl, scopes: [ universal ], group: football }
 # --- Soccer: one league-parameterized catch-all family + curated headline aliases ---
-- { prefix: soccer, sport: soccer, league: eng.1, league_param: true, scopes: [ universal ] }
+- prefix: soccer
+  sport: soccer
+  league: eng.1
+  league_param: true
+  scopes: [ universal ]
+  slug_doc: >-
+    ESPN lists every slug (``eng.1``, ``esp.1``, ``uefa.champions``, ...) at https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000 (the default page holds 25): the slug is the path segment after ``/leagues/`` in each item's ``$ref``.
 - { prefix: epl, sport: soccer, league: eng.1, scopes: [ universal ], group: soccer }
 - { prefix: laliga, sport: soccer, league: esp.1, scopes: [ universal ], group: soccer }
 - { prefix: bundesliga, sport: soccer, league: ger.1, scopes: [ universal ], group: soccer }
@@ -65,6 +71,8 @@ leagues:
   league: '8048'
   league_param: true
   scopes: [ universal ]
+  slug_doc: >-
+    ESPN names cricket leagues by number (``'8048'``, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric ``slug`` (when that is empty, its ``id``, which works the same).
   deprecated_apis:
     espn_core_v2: >-
       ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
@@ -83,6 +91,8 @@ leagues:
   league: pll
   league_param: true
   scopes: [ universal, ncaa ]
+  slug_doc: >-
+    One of ``pll``, ``nll``, ``mens-college-lacrosse`` or ``womens-college-lacrosse``: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists.
   endpoints:
   - scoreboard
   - summary
@@ -131,6 +141,8 @@ leagues:
   league: pga
   league_param: true
   scopes: [ universal, golf ]
+  slug_doc: >-
+    One of ``pga``, ``lpga``, ``liv``, ``eur``, ``champions-tour``, ``ntw`` (Korn Ferry), ``tgl``, ``wtgl``, ``mens-olympics-golf`` or ``womens-olympics-golf``: the ten https://sports.core.api.espn.com/v2/sports/golf/leagues lists.
   endpoints:
   - scoreboard
   - leaderboard

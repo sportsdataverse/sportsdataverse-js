@@ -126,13 +126,13 @@ describe('every generated ESPN wrapper, called through a stub transport', () => 
           }
         }
       });
-      // exactly the wrappers of a deprecated API warned, each once
+      // exactly the wrappers of a deprecated API or a deprecated endpoint (the Site v2 team_* routes) warned, each once
       for (const warning of warnings) {
         warning.code.should.equal(DEPRECATED_ENDPOINT_CODE, `${league.prefix}: unexpected warning ${warning.message}`);
       }
       const warned = warnings.map((w) => w.message.slice(0, w.message.indexOf('('))).sort();
       const deprecated = wrappers
-        .filter((w) => league.deprecatedApis?.[w.family])
+        .filter((w) => league.deprecatedApis?.[w.family] || w.deprecation)
         .map((w) => `espn_${league.prefix}_${league.publicShorts?.[w.short] ?? w.publicShort ?? w.short}`)
         .sort();
       warned.should.eql(deprecated, `${league.prefix}: the wrappers that warned`);
