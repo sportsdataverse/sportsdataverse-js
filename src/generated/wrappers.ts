@@ -292,7 +292,7 @@ export const WRAPPERS: WrapperDef[] = [
     ],
     "deprecation": {
       "replacement": "news",
-      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes { team: <team_id> }."
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17)."
     }
   },
   {

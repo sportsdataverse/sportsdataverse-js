@@ -48,30 +48,66 @@ export function parseDeprecated(raw, where) {
   return Object.keys(out).length ? out : undefined;
 }
 
-/** A Python literal as JS: `True` / `False` / `None` -> `true` / `false` / `null`; anything else as written. */
-const jsValue = (v) => ({ True: "true", False: "false", None: "null" })[v.trim()] ?? v.trim();
+/** The JS control params every ESPN wrapper takes on top of its declared path / query params. */
+export const CONTROL_PARAMS = Object.freeze(["parsed", "section", "league"]);
 
-/** A Python dict body (`'k': v, 'j': w`) as JS object-literal keys (`k: v, j: w`). */
-const jsDictBody = (body) => body.replace(/(['"])(\w+)\1\s*:\s*/g, "$2: ").replace(/:\s*(True|False|None)\b/g, (_m, v) => `: ${jsValue(v)}`).trim();
+/** A Python literal as JS: `True` / `False` -> `true` / `false`; anything else as written. `None` is refused by the caller. */
+const jsValue = (v) => ({ True: "true", False: "false" })[v.trim()] ?? v.trim();
+
+/** One `name=value` / `'k': v` value: refused when it holds a `,` (two arguments, or a Python tuple) or is `None`. */
+function checkedValue(name, value, where) {
+  const v = value.trim();
+  if (v.includes(",")) throw new Error(`${where}: ${name}=${v} holds a ',' (two arguments or a tuple): write the note for one param`);
+  // JS has no "send nothing" literal: a param set to null falls back to its default, which is not what Python's None says.
+  if (v === "None") throw new Error(`${where}: ${name}=None has no JS spelling (null means "use the default", not "send nothing")`);
+  return jsValue(v);
+}
 
 /**
  * A vendored sdv-py note (RST ``code`` marks kept) with its Python call syntax spelled as the JS call:
  * the ONE rewrite the generated TSDoc, the reference pages and the runtime warning all go through.
  *
  *   - "pass ``return_parsed=False``" -> "leave ``parsed`` off" (JS returns raw JSON unless `parsed: true`);
- *     any other ``return_parsed=X`` -> ``{ parsed: x }``;
  *   - ``params={'k': v}`` -> ``{ k: v }`` (a JS wrapper takes its query params in the one params object);
- *   - a ``name=value`` keyword argument -> ``{ name: value }``.
+ *     a key that is not in `target` (the params of the wrapper the sentence points at) drops that whole
+ *     sentence, reported through `onDrop`: a Python-only tip is legitimate upstream but false in JS;
+ *   - a ``name=value`` keyword argument -> ``{ name: value }`` (``return_parsed`` -> ``parsed``), where
+ *     `name` must be one of `known` (the documented wrapper's and its target's params, plus the control
+ *     params): anything else, a value holding `,`, or `None` throws, so a new vendored note fails codegen
+ *     instead of rendering Python.
+ *
+ * Text outside a note (an endpoint summary's ``how="diagonal"``) never comes through here.
  *
  * @param {string} text
+ * @param {{known?: Iterable<string>, target?: Iterable<string>, where?: string, onDrop?: (sentence: string, reason: string) => void}} [opts]
  * @returns {string}
  */
-export function pyToJsNote(text) {
-  return String(text)
-    .replace(/pass ``return_parsed=False``/g, "leave ``parsed`` off")
-    .replace(/(``)?return_parsed=(True|False)(``)?/g, (_m, a = "", v, b = "") => `${a}{ parsed: ${jsValue(v)} }${b}`)
-    .replace(/params=\{([^}]*)\}/g, (_m, body) => `{ ${jsDictBody(body)} }`)
-    .replace(/``(\w+)=([^`=\s][^`]*)``/g, (_m, k, v) => `\`\`{ ${k}: ${jsValue(v)} }\`\``);
+export function pyToJsNote(text, { known = [], target = [], where = "note", onDrop = () => {} } = {}) {
+  const knownSet = new Set([...known, ...CONTROL_PARAMS]);
+  const targetSet = new Set(target);
+  const kept = [];
+  for (const sentence of String(text).split(/(?<=\.)\s+/)) {
+    let missing = null;
+    const out = sentence
+      .replace(/pass ``return_parsed=False``/g, "leave ``parsed`` off")
+      .replace(/(?<![\w.])params=\{([^}]*)\}/g, (_m, body) => {
+        const pairs = body.split(",").map((pair) => {
+          const m = /^\s*(['"])(\w+)\1\s*:\s*(.+?)\s*$/.exec(pair);
+          if (!m) throw new Error(`${where}: params={${body}} is not a {'key': value} dict`);
+          if (!targetSet.has(m[2])) missing ??= m[2];
+          return `${m[2]}: ${checkedValue(m[2], m[3], where)}`;
+        });
+        return `{ ${pairs.join(", ")} }`;
+      })
+      .replace(/``(\w+)=([^`=\s][^`]*)``/g, (_m, name, value) => {
+        const js = name === "return_parsed" ? "parsed" : name;
+        if (!knownSet.has(js)) throw new Error(`${where}: ${name}= is no param of the documented wrapper or its target`);
+        return `\`\`{ ${js}: ${checkedValue(name, value, where)} }\`\``;
+      });
+    if (missing) onDrop(sentence, `${missing} is not a param of the wrapper it names`);
+    else kept.push(out);
+  }
+  return kept.join(" ");
 }
 
 /**

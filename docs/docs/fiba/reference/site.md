@@ -614,7 +614,7 @@ FIBA — team news (ESPN site.api.espn.com).
 
 :::warning Deprecated
 
-`espnFibaTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnFibaNews`](./site.md#espnfibanews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`.
+`espnFibaTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnFibaNews`](./site.md#espnfibanews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
 
 :::
 

@@ -3500,7 +3500,7 @@ const TEAM_NEWS_DEF: WrapperDef = {
   ],
   "deprecation": {
     "replacement": "news",
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes { team: <team_id> }."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17)."
   }
 };
 /**
@@ -3508,7 +3508,7 @@ const TEAM_NEWS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/teams/{team_id}/news`
  *
- * Deprecated: warns once per process when called. Use {@link espnUflNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`.
+ * Deprecated: warns once per process when called. Use {@link espnUflNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.limit - `number | string` — the maximum number of items to return; default `50`.
@@ -3517,11 +3517,11 @@ const TEAM_NEWS_DEF: WrapperDef = {
  * @example await sdv.ufl.espnUflTeamNews({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/ufl/reference/site#espnuflteamnews
  * @see {@link espnUflNews} — its replacement; this wrapper is deprecated.
- * @deprecated Use {@link espnUflNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`.
+ * @deprecated Use {@link espnUflNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
  */
 export const espnUflTeamNews: Wrapper<Row[], EspnTeamNewsParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_NEWS_DEF, CFG, params);
-/** snake_case alias of {@link espnUflTeamNews} (py/R parity). @deprecated Use {@link espnUflNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`. */
+/** snake_case alias of {@link espnUflTeamNews} (py/R parity). @deprecated Use {@link espnUflNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
 export const espn_ufl_team_news = espnUflTeamNews;
 
 const TEAM_RECORD_DEF: WrapperDef = {

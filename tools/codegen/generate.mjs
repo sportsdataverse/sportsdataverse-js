@@ -626,25 +626,43 @@ function loadWrappers() {
         // sdv-py league_query: the league slug travels as this query param (no `{league}` in the path).
         ...(ep.league_query ? { leagueQuery: ep.league_query } : {}),
         // sdv-py endpoint `deprecated:`: callWrapper warns once per process, naming the league's
-        // replacement wrapper (resolved at call time). The note is the docs' text (pyToJsNote) without its RST
-        // ``code`` marks, as py's warning text drops them.
-        ...(deprecated
-          ? {
-              deprecation: {
-                ...(deprecated.replacement ? { replacement: deprecated.replacement } : {}),
-                ...(deprecated.note ? { note: pyToJsNote(deprecated.note).replace(/``/g, "") } : {}),
-              },
-            }
-          : {}),
+        // replacement wrapper (resolved at call time). Its `note` is set below, once every wrapper is loaded.
+        ...(deprecated ? { deprecation: { ...(deprecated.replacement ? { replacement: deprecated.replacement } : {}) } } : {}),
       });
       if (deprecated) ESPN_DEPRECATED_DOC.set(ep.short, deprecated);
     }
   }
+  // The vendored notes as JS (pyToJsNote), each checked against the params of the wrapper it points at:
+  // a related note against its sibling's, a deprecation note against its replacement's (its own when none).
+  const byShort = new Map(wrappers.map((w) => [w.short, w]));
+  const paramNames = (short) => {
+    const w = byShort.get(short);
+    return w ? [...w.pathParams.map((p) => p.name), ...w.queryParams.map((q) => q.name)] : [];
+  };
+  const note = (raw, own, target, where) =>
+    pyToJsNote(raw, {
+      known: [...paramNames(own), ...paramNames(target)],
+      target: paramNames(target),
+      where,
+      onDrop: (sentence, reason) => NOTE_DROPS.push(`${where}: dropped "${sentence}" (${reason})`),
+    });
+  for (const [short, related] of ESPN_RELATED) {
+    ESPN_RELATED.set(short, Object.fromEntries(Object.entries(related).map(([sib, n]) => [sib, note(n, short, sib, `${short}.related[${sib}]`)])));
+  }
+  for (const [short, dep] of ESPN_DEPRECATED_DOC) {
+    const js = dep.note ? note(dep.note, short, dep.replacement ?? short, `${short}.deprecated`) : "";
+    ESPN_DEPRECATED_DOC.set(short, { ...dep, note: js || undefined });
+    // the runtime warning: the same text without its RST ``code`` marks, as py's warning text drops them
+    if (js) byShort.get(short).deprecation.note = js.replace(/``/g, "");
+  }
   return wrappers;
 }
 
-/** sdv-py endpoint `deprecated:` per ESPN short, notes as written (RST ``code``): the docs' text. Filled by `loadWrappers`. */
+/** sdv-py endpoint `deprecated:` per ESPN short, the note as JS (pyToJsNote; RST ``code`` kept): the docs' text. Filled by `loadWrappers`. */
 const ESPN_DEPRECATED_DOC = new Map();
+
+/** Vendored note sentences pyToJsNote dropped for JS (a Python-only tip naming a param the JS wrapper lacks), printed by codegen. */
+const NOTE_DROPS = [];
 
 // Family (file-level) host per flat api stem — the `flatHosts` base URL, which
 // a per-endpoint `host` override (e.g. Yahoo's editorial routes) never replaces.
@@ -2636,6 +2654,7 @@ const leaguesDoc = loadLeaguesDoc();
 const leagues = loadLeagues(leaguesDoc);
 validateLeagueKeys(ESPN_KEY_DECLS, leagues);
 validateRelated(ESPN_KEY_DECLS);
+for (const d of NOTE_DROPS) console.log(`codegen: notes: ${d}`);
 // v4 names: resolve each league's public shorts (py's rename layer), carry the
 // league-specific ones on its LeagueConfig (for makeLeagueModule + the
 // playground), then derive the deprecated pre-v4 aliases and check that no

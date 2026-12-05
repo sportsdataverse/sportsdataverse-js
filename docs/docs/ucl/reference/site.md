@@ -616,7 +616,7 @@ UCL — team news (ESPN site.api.espn.com).
 
 :::warning Deprecated
 
-`espnUclTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnUclNews`](./site.md#espnuclnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`.
+`espnUclTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnUclNews`](./site.md#espnuclnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
 
 :::
 

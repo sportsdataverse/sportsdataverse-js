@@ -176,7 +176,7 @@ describe('ESPN endpoint deprecated: (the Site v2 team_* routes)', () => {
         [
           'DeprecationWarning',
           DEPRECATED_ENDPOINT_CODE,
-          "espn_nba_team_news() is deprecated: Use espn_nba_news() instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes { team: <team_id> }.",
+          "espn_nba_team_news() is deprecated: Use espn_nba_news() instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).",
         ],
       ]);
     });
@@ -269,38 +269,74 @@ describe('codegen see-also.mjs (sdv-py spec validation)', () => {
 });
 
 describe('codegen pyToJsNote: vendored Python call syntax as the JS call', () => {
+  const opts = (known, target = []) => ({ known, target, where: 'espn_test.x' });
+
   it('rewrites return_parsed, params={...} and name=value keyword arguments', () => {
     pyToJsNote('raw JSON only: pass ``return_parsed=False`` (the parsed frame is empty).').should.equal(
       'raw JSON only: leave ``parsed`` off (the parsed frame is empty).'
     );
     pyToJsNote('route through ``return_parsed=True``').should.equal('route through ``{ parsed: true }``');
-    pyToJsNote("The league feed takes ``params={'team': <team_id>}``.").should.equal('The league feed takes ``{ team: <team_id> }``.');
-    pyToJsNote("pass params={'a': 1, \"b\": True}").should.equal('pass { a: 1, b: true }');
-    pyToJsNote('call it with ``season_type=2`` or ``active=False``').should.equal('call it with ``{ season_type: 2 }`` or ``{ active: false }``');
+    pyToJsNote("The feed takes ``params={'team': <team_id>}``.", opts([], ['team'])).should.equal('The feed takes ``{ team: <team_id> }``.');
+    pyToJsNote('pass params={\'a\': 1, "b": True}', opts([], ['a', 'b'])).should.equal('pass { a: 1, b: true }');
+    pyToJsNote('call it with ``season_type=2`` or ``active=False``', opts(['season_type', 'active'])).should.equal(
+      'call it with ``{ season_type: 2 }`` or ``{ active: false }``'
+    );
     pyToJsNote('the slug travels as ``league=``; see https://x.test/?limit=1000').should.equal('the slug travels as ``league=``; see https://x.test/?limit=1000');
+    pyToJsNote('see query_params={"a": 1} outside a code span').should.equal('see query_params={"a": 1} outside a code span'); // anchored: not a params dict
+  });
+
+  it('drops (and reports) a sentence whose params key the target wrapper does not declare; keeps it once it does', () => {
+    const text = "Gone. The league feed takes ``params={'team': <team_id>}``. Filter it.";
+    const drops = [];
+    pyToJsNote(text, { target: ['limit'], onDrop: (s, why) => drops.push([s, why]) }).should.equal('Gone. Filter it.');
+    drops.should.eql([["The league feed takes ``params={'team': <team_id>}``.", 'team is not a param of the wrapper it names']]);
+    // sdv-py #1540 declares `team` on news: the same note then renders the sentence, with no drop
+    pyToJsNote(text, { target: ['limit', 'team'], onDrop: () => should.fail() }).should.equal('Gone. The league feed takes ``{ team: <team_id> }``. Filter it.');
+  });
+
+  it('throws on Python it cannot spell in JS: an unknown name, a comma, None', () => {
+    const cases = [
+      ['``how="diagonal"``', [], /how= is no param of the documented wrapper or its target/],
+      ['``season=2024, week=1``', ['season', 'week'], /season=2024, week=1 holds a ','/],
+      ['``query_params={"a": 1}``', [], /query_params= is no param/],
+      ['``return_as_pandas=True``', [], /return_as_pandas= is no param/],
+      ['``return_parsed=False, return_as_pandas=True``', [], /return_parsed=False, return_as_pandas=True holds a ','/],
+      ['``limit=None``', ['limit'], /limit=None has no JS spelling/],
+      ["``params={'limit': None}``", ['limit'], /limit=None has no JS spelling/],
+    ];
+    for (const [text, known, re] of cases) (() => pyToJsNote(text, opts(known, known))).should.throw(re);
+  });
+
+  it('a summary is never a note: athlete_injuries keeps its how="diagonal" out of the generated docs', () => {
+    yaml('espn_core_v2').endpoints.find((e) => e.short === 'athlete_injuries').summary.should.match(/how="diagonal"/);
+    moduleSource('nba').should.not.match(/how=/);
   });
 
   // Every text rendered from a vendored note: the generated modules and namespace docs, the generated
-  // reference pages, and the runtime warning of every deprecated wrapper on every league. Hand-written
-  // guides are out of scope (their `params={{ ... }}` is a JSX prop); `docs/docs/reference/espn-parsed-returns.md`
-  // names sdv-py's own `return_parsed=True` on purpose, once, to compare the two.
-  const PY_SYNTAX = /params=\{(?!\{)|return_parsed/;
+  // reference pages, the playground endpoint list, and the runtime warning of every deprecated wrapper on
+  // every league. Hand-written guides are out of scope (their `params={{ ... }}` is a JSX prop);
+  // `docs/docs/reference/espn-parsed-returns.md` names sdv-py's own `return_parsed=True` on purpose, once.
+  const PY_SYNTAX = /params=\{(?!\{)|return_parsed|return_as_pandas/;
+  // a keyword argument left in a code span. Checked on the ESPN output only: flat families' own vendored
+  // param docs carry a few (`season_name="2024-25"`, `dateFormat=unix`), which no note rewrite touches.
+  const KWARG_SPAN = /`\w+=[^`=\s]/;
   const SDV_PY_COMPARISON = "mirrors `sdv-py`'s `return_parsed=True`";
   const filesUnder = (dir, ext) =>
     readdirSync(new URL(dir, import.meta.url), { recursive: true })
       .filter((f) => f.endsWith(ext))
       .map((f) => [`${dir}${f}`, readFileSync(new URL(`${dir}${f.replace(/\\/g, '/')}`, import.meta.url), 'utf8')]);
+  const PLAYGROUND = ['../docs/src/playground/endpoints.json', readFileSync(new URL('../docs/src/playground/endpoints.json', import.meta.url), 'utf8')];
 
-  it('no generated module or generated reference page carries Python call syntax', () => {
-    const leagueDirs = LEAGUES.map((l) => `../docs/docs/${l.prefix}/`);
-    const files = [
-      ...filesUnder('../src/generated/', '.ts'),
-      ...filesUnder('../docs/docs/reference/', '.md'),
-      ...leagueDirs.flatMap((d) => filesUnder(d, '.md')),
+  it('no generated module, generated reference page or playground entry carries Python call syntax', () => {
+    const espn = [
+      ...filesUnder('../src/generated/espn/', '.ts'),
+      ...LEAGUES.flatMap((l) => filesUnder(`../docs/docs/${l.prefix}/reference/`, '.md')).filter(([f]) => !/\/(native|loaders)\.md$/.test(f)),
+      PLAYGROUND,
     ];
+    const files = [...filesUnder('../src/generated/', '.ts'), ...filesUnder('../docs/docs/reference/', '.md'), ...espn];
     files.length.should.be.above(300);
-    const hits = files.filter(([, text]) => PY_SYNTAX.test(text.replace(SDV_PY_COMPARISON, ''))).map(([f]) => f);
-    hits.should.eql([]);
+    files.filter(([, text]) => PY_SYNTAX.test(text.replace(SDV_PY_COMPARISON, ''))).map(([f]) => f).should.eql([]);
+    espn.filter(([, text]) => KWARG_SPAN.test(text)).map(([f]) => f).should.eql([]);
   });
 
   it('no runtime deprecation warning carries Python call syntax', () => {
@@ -311,8 +347,42 @@ describe('codegen pyToJsNote: vendored Python call syntax as the JS call', () =>
         if (!reason) continue;
         n += 1;
         reason.should.not.match(PY_SYNTAX, `${cfg.prefix} ${def.short}: ${reason}`);
+        reason.should.not.match(/\w+=[^=\s]/, `${cfg.prefix} ${def.short}: ${reason}`);
       }
     }
     n.should.be.above(200);
+  });
+
+  // The gate: every `{ k: … }` a note renders is a param of the wrapper the note points at (a See Also row's
+  // target; a deprecation's replacement, or the wrapper itself when none), on every league.
+  const names = (def) => new Set([...def.pathParams.map((p) => p.name), ...def.queryParams.map((q) => q.name), 'parsed', 'section', 'league']);
+  const objectKeys = (text) => [...text.matchAll(/\{ (\w+):/g)].map((m) => m[1]);
+
+  it('every league: a rendered note names only params its target wrapper declares', () => {
+    let checked = 0;
+    for (const cfg of LEAGUES) {
+      const byCamel = new Map(WRAPPERS.filter((d) => leagueEmits(cfg, d)).map((d) => [toCamel(espnPublicName(cfg, d)), d]));
+      const src = moduleSource(cfg.prefix);
+      for (const [camel, def] of byCamel) {
+        const doc = docOf(src, camel);
+        for (const [, target, note] of doc.matchAll(/@see \{@link (\w+)\} — (.*)\n/g)) {
+          const keys = objectKeys(note);
+          checked += keys.length;
+          for (const k of keys) names(byCamel.get(target)).has(k).should.be.true(`${cfg.prefix} ${camel} -> ${target}: { ${k} }`);
+        }
+        const reason = deprecationReason(cfg, def);
+        if (!reason || !def.deprecation) continue;
+        const target = (def.deprecation.replacement && BY_SHORT.get(def.deprecation.replacement)) || def;
+        const deprecated = /@deprecated (.*)\n/.exec(doc)[1];
+        for (const k of [...objectKeys(reason), ...objectKeys(deprecated)]) {
+          checked += 1;
+          names(target).has(k).should.be.true(`${cfg.prefix} ${camel} -> ${target.short}: { ${k} }`);
+        }
+      }
+    }
+    // team_news: its `{ team }` sentence renders exactly when news declares `team` (sdv-py #1540)
+    const teamNews = BY_SHORT.get('team_news').deprecation.note;
+    if (names(BY_SHORT.get('news')).has('team')) teamNews.should.containEql('{ team: <team_id> }');
+    else teamNews.should.not.containEql('league feed takes');
   });
 });
