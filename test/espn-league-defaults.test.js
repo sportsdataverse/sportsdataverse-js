@@ -1,0 +1,160 @@
+import should from 'should';
+import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
+import sdv, { LEAGUES, WRAPPERS, configure, resetConfig } from '../dist/index.js';
+import { validateLeagueKeys } from '../tools/codegen/league-keys.mjs';
+
+// sdv-py `league_defaults` (a per-league default for a query param) and `league_example_args`
+// (a per-league example), vendored in tools/codegen/endpoints/espn_*.yaml.
+
+const read = (rel) => readFileSync(new URL(rel, import.meta.url), 'utf8');
+const ESPN_YAML = ['espn_site_v2', 'espn_core_v2', 'espn_web_v3', 'espn_cdn', 'espn_fitt_v3'];
+
+describe('league_defaults: the mbb / wbb scoreboard defaults to Division I', () => {
+  let seen = null;
+  before(() => {
+    configure({
+      retries: 0,
+      transport: async (req) => {
+        seen = req;
+        return { status: 200, headers: { 'content-type': 'application/json' }, data: {}, url: req.url };
+      },
+    });
+  });
+  after(() => resetConfig());
+  const groups = () => (seen.query?.groups === undefined ? null : String(seen.query.groups));
+
+  it('is carried by the scoreboard def, for exactly mbb and wbb', () => {
+    const def = WRAPPERS.find((w) => w.short === 'scoreboard');
+    def.leagueDefaults.should.eql({ mbb: { groups: 50 }, wbb: { groups: 50 } });
+    WRAPPERS.filter((w) => w.leagueDefaults).length.should.equal(1);
+  });
+
+  for (const prefix of ['mbb', 'wbb']) {
+    it(`${prefix} scoreboard sends groups=50 by default`, async () => {
+      await sdv[prefix][`espn_${prefix}_scoreboard`]();
+      groups().should.equal('50');
+      await sdv[prefix][`espn_${prefix}_scoreboard`]({ dates: '20240115' });
+      groups().should.equal('50');
+    });
+
+    it(`${prefix} scoreboard: a caller's groups wins over the league default`, async () => {
+      await sdv[prefix][`espn_${prefix}_scoreboard`]({ groups: 100 });
+      groups().should.equal('100');
+      await sdv[prefix][`espn_${prefix}_scoreboard`]({ groups: '55' });
+      groups().should.equal('55');
+    });
+  }
+
+  it('other leagues send no groups', async () => {
+    for (const fn of [sdv.nba.espn_nba_scoreboard, sdv.cfb.espn_cfb_scoreboard, sdv.nfl.espn_nfl_scoreboard]) {
+      await fn();
+      should(groups()).equal(null);
+    }
+  });
+
+  it('mbb keeps the other query-param defaults (limit)', async () => {
+    await sdv.mbb.espn_mbb_scoreboard();
+    String(seen.query.limit).should.equal('500');
+  });
+});
+
+describe('league_example_args: a league example is used where the YAML gives one', () => {
+  const src = (prefix) => read(`../src/generated/espn/${prefix}.ts`);
+
+  it("espnNflPlayerInjuries' example names an NFL athlete, not a placeholder", () => {
+    src('nfl').should.containEql("@example await sdv.nfl.espnNflPlayerInjuries({ athlete_id: '4698113', season: 2026 });");
+    read('../docs/docs/nfl/reference/core.md').should.containEql("await sdv.nfl.espnNflPlayerInjuries({ athlete_id: '4698113', season: 2026 });");
+    // another league gets its own athlete
+    src('nba').should.containEql("espnNbaPlayerInjuries({ athlete_id: '4873201', season: 2027 })");
+  });
+
+  it('a league the YAML gives no example keeps the placeholder', () => {
+    src('lacrosse').should.containEql('espnLacrosseSeasonInfo({ season: 2026 })');
+    src('nba').should.containEql("espnNbaSeasonInfo({ season: '…' })");
+    src('ufl').should.containEql("espnUflPlayerInjuries({ athlete_id: '3910148', season: 2026 })");
+  });
+
+  it('an empty league_example_args (cricket scoreboard) renders {}', () => {
+    src('cricket').should.containEql('@example await sdv.cricket.espnCricketScoreboard({});');
+    src('lacrosse').should.containEql("@example await sdv.lacrosse.espnLacrosseScoreboard({ dates: '20260801' });");
+  });
+
+  it('every shipped example arg names a param of its wrapper (or the league override), on a known league', () => {
+    const prefixes = new Set(LEAGUES.map((l) => l.prefix));
+    let n = 0;
+    for (const stem of ESPN_YAML) {
+      for (const ep of parse(read(`../tools/codegen/endpoints/${stem}.yaml`)).endpoints) {
+        const def = WRAPPERS.find((w) => w.short === ep.short);
+        const names = new Set([...def.pathParams, ...def.queryParams].map((p) => p.name));
+        for (const [prefix, args] of Object.entries(ep.league_example_args ?? {})) {
+          prefixes.has(prefix).should.equal(true, `${stem}.${ep.short}: ${prefix}`);
+          for (const k of Object.keys(args)) {
+            (names.has(k) || k === 'league').should.equal(true, `${stem}.${ep.short}[${prefix}]: ${k}`);
+            n++;
+          }
+        }
+      }
+    }
+    n.should.be.above(50);
+  });
+});
+
+describe('validateLeagueKeys (sdv-py validate_league_keys)', () => {
+  const leagues = [{ prefix: 'mbb', league: 'mens-college-basketball' }, { prefix: 'epl', league: 'eng.1' }];
+  const ep = (over) => ({ api: 'espn_site_v2', short: 'scoreboard', queryParams: [{ name: 'groups' }, { name: 'limit' }], ...over });
+
+  it('accepts known prefixes, slugs and query params', () => {
+    validateLeagueKeys(
+      [
+        ep({
+          includePrefixes: ['mbb'],
+          excludeLeagues: ['eng.1'],
+          leagueExampleArgs: { epl: { dates: '20240115' } },
+          leagueDefaults: { mbb: { groups: 50 } },
+        }),
+      ],
+      leagues
+    );
+  });
+
+  for (const field of ['includePrefixes', 'leagueExampleArgs', 'leagueDefaults']) {
+    it(`rejects an unknown league prefix in ${field}, naming it`, () => {
+      const bad = field === 'includePrefixes' ? ['mbbb'] : { mbbb: {} };
+      (() => validateLeagueKeys([ep({ [field]: bad })], leagues)).should.throw(
+        'espn_site_v2.scoreboard: unknown league prefix(es) ["mbbb"]'
+      );
+    });
+  }
+
+  it('rejects a slug where a prefix belongs, and a prefix where a slug belongs', () => {
+    (() => validateLeagueKeys([ep({ includePrefixes: ['eng.1'] })], leagues)).should.throw(/unknown league prefix/);
+    (() => validateLeagueKeys([ep({ excludeLeagues: ['epl'] })], leagues)).should.throw(/exclude_leagues names unknown league slug/);
+  });
+
+  it('rejects an unknown query param in league_defaults, naming the league and param', () => {
+    (() => validateLeagueKeys([ep({ leagueDefaults: { mbb: { group: 50 } } })], leagues)).should.throw(
+      'espn_site_v2.scoreboard: league_defaults[mbb] names unknown query param(s) ["group"]'
+    );
+  });
+
+  it('every shipped ESPN endpoint passes (the YAML as vendored)', () => {
+    const decls = [];
+    for (const stem of ESPN_YAML) {
+      for (const e of parse(read(`../tools/codegen/endpoints/${stem}.yaml`)).endpoints) {
+        const def = WRAPPERS.find((w) => w.short === e.short);
+        decls.push({
+          api: stem,
+          short: e.short,
+          includePrefixes: e.include_prefixes,
+          excludeLeagues: e.exclude_leagues,
+          leagueExampleArgs: e.league_example_args,
+          leagueDefaults: e.league_defaults,
+          queryParams: def.queryParams,
+        });
+      }
+    }
+    decls.length.should.be.above(100);
+    validateLeagueKeys(decls, LEAGUES);
+  });
+});

@@ -796,7 +796,7 @@ const CDN_BOXSCORE_DEF: WrapperDef = {
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @param params.section - `string` — (with `parsed: true`) return just one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of the object of all summary sub-frames.
  * @returns `Promise<ParsedTables>` with `{ parsed: true }` (an object of sub-frames, or the chosen `section`'s `Row[]`); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.college_baseball.espnCollegeBaseballCdnBoxscore({});
+ * @example await sdv.college_baseball.espnCollegeBaseballCdnBoxscore({ game_id: '401770148' });
  * @see https://js.sportsdataverse.org/docs/college_baseball/reference/cdn#espncollegebaseballcdnboxscore
  */
 export const espnCollegeBaseballCdnBoxscore: SectionedWrapper<ParsedTables, {}, EspnCdnBoxscoreParams> = (params: WrapperParams = {}) =>
@@ -829,7 +829,7 @@ const CDN_PLAYBYPLAY_DEF: WrapperDef = {
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @param params.section - `string` — (with `parsed: true`) return just one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of the object of all summary sub-frames.
  * @returns `Promise<ParsedTables>` with `{ parsed: true }` (an object of sub-frames, or the chosen `section`'s `Row[]`); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.college_baseball.espnCollegeBaseballCdnPlaybyplay({});
+ * @example await sdv.college_baseball.espnCollegeBaseballCdnPlaybyplay({ game_id: '401770148' });
  * @see https://js.sportsdataverse.org/docs/college_baseball/reference/cdn#espncollegebaseballcdnplaybyplay
  */
 export const espnCollegeBaseballCdnPlaybyplay: SectionedWrapper<ParsedTables, {}, EspnCdnPlaybyplayParams> = (params: WrapperParams = {}) =>
@@ -876,7 +876,7 @@ const CDN_SCHEDULE_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.college_baseball.espnCollegeBaseballCdnSchedule({});
+ * @example await sdv.college_baseball.espnCollegeBaseballCdnSchedule({ date: '20250315' });
  * @see https://js.sportsdataverse.org/docs/college_baseball/reference/cdn#espncollegebaseballcdnschedule
  */
 export const espnCollegeBaseballCdnSchedule: Wrapper<Row[], EspnCdnScheduleParams> = (params: WrapperParams = {}) =>
@@ -923,7 +923,7 @@ const CDN_SCOREBOARD_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.college_baseball.espnCollegeBaseballCdnScoreboard({});
+ * @example await sdv.college_baseball.espnCollegeBaseballCdnScoreboard({ date: '20250315' });
  * @see https://js.sportsdataverse.org/docs/college_baseball/reference/cdn#espncollegebaseballcdnscoreboard
  */
 export const espnCollegeBaseballCdnScoreboard: Wrapper<Row[], EspnCdnScoreboardParams> = (params: WrapperParams = {}) =>
@@ -2442,7 +2442,15 @@ const SCOREBOARD_DEF: WrapperDef = {
       "queryKey": "limit",
       "default": 500
     }
-  ]
+  ],
+  "leagueDefaults": {
+    "mbb": {
+      "groups": 50
+    },
+    "wbb": {
+      "groups": 50
+    }
+  }
 };
 /**
  * COLLEGE_BASEBALL — scoreboard (ESPN site.api.espn.com).

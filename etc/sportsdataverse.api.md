@@ -78367,6 +78367,7 @@ export interface WrapperDef {
     flat?: boolean;
     host?: string;
     includePrefixes?: string[];
+    leagueDefaults?: Record<string, Record<string, string | number | boolean>>;
     leagueQuery?: string;
     legacyShort?: string;
     nowToggle?: string;

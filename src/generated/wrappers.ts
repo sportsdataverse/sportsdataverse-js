@@ -32,7 +32,15 @@ export const WRAPPERS: WrapperDef[] = [
         "queryKey": "limit",
         "default": 500
       }
-    ]
+    ],
+    "leagueDefaults": {
+      "mbb": {
+        "groups": 50
+      },
+      "wbb": {
+        "groups": 50
+      }
+    }
   },
   {
     "short": "leaderboard",

@@ -406,7 +406,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.nbasl_orl.espnNbaslOrlPlayerInjuries({ athlete_id: '…', season: '…' });
+ * @example await sdv.nbasl_orl.espnNbaslOrlPlayerInjuries({ athlete_id: '4066261', season: 2017 });
  * @see https://js.sportsdataverse.org/docs/nbasl_orl/reference/core#espnnbaslorlplayerinjuries
  */
 export const espnNbaslOrlPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>
@@ -2202,7 +2202,15 @@ const SCOREBOARD_DEF: WrapperDef = {
       "queryKey": "limit",
       "default": 500
     }
-  ]
+  ],
+  "leagueDefaults": {
+    "mbb": {
+      "groups": 50
+    },
+    "wbb": {
+      "groups": 50
+    }
+  }
 };
 /**
  * NBASL_ORL — scoreboard (ESPN site.api.espn.com).

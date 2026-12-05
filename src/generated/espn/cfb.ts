@@ -430,7 +430,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.cfb.espnCfbPlayerInjuries({ athlete_id: '…', season: '…' });
+ * @example await sdv.cfb.espnCfbPlayerInjuries({ athlete_id: '4693740', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayerinjuries
  */
 export const espnCfbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>
@@ -855,7 +855,7 @@ const CDN_BOXSCORE_DEF: WrapperDef = {
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @param params.section - `string` — (with `parsed: true`) return just one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of the object of all summary sub-frames.
  * @returns `Promise<ParsedTables>` with `{ parsed: true }` (an object of sub-frames, or the chosen `section`'s `Row[]`); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.cfb.espnCfbCdnBoxscore({});
+ * @example await sdv.cfb.espnCfbCdnBoxscore({ game_id: '401628551' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/cdn#espncfbcdnboxscore
  */
 export const espnCfbCdnBoxscore: SectionedWrapper<ParsedTables, {}, EspnCdnBoxscoreParams> = (params: WrapperParams = {}) =>
@@ -888,7 +888,7 @@ const CDN_PLAYBYPLAY_DEF: WrapperDef = {
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @param params.section - `string` — (with `parsed: true`) return just one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of the object of all summary sub-frames.
  * @returns `Promise<ParsedTables>` with `{ parsed: true }` (an object of sub-frames, or the chosen `section`'s `Row[]`); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.cfb.espnCfbCdnPlaybyplay({});
+ * @example await sdv.cfb.espnCfbCdnPlaybyplay({ game_id: '401628551' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/cdn#espncfbcdnplaybyplay
  */
 export const espnCfbCdnPlaybyplay: SectionedWrapper<ParsedTables, {}, EspnCdnPlaybyplayParams> = (params: WrapperParams = {}) =>
@@ -977,7 +977,7 @@ const CDN_SCHEDULE_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.cfb.espnCfbCdnSchedule({});
+ * @example await sdv.cfb.espnCfbCdnSchedule({ season: 2024, week: 12, season_type: 2 });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/cdn#espncfbcdnschedule
  */
 export const espnCfbCdnSchedule: Wrapper<Row[], EspnCdnScheduleParams> = (params: WrapperParams = {}) =>
@@ -1024,7 +1024,7 @@ const CDN_SCOREBOARD_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.cfb.espnCfbCdnScoreboard({});
+ * @example await sdv.cfb.espnCfbCdnScoreboard({ season: 2024, week: 12, season_type: 2 });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/cdn#espncfbcdnscoreboard
  */
 export const espnCfbCdnScoreboard: Wrapper<Row[], EspnCdnScoreboardParams> = (params: WrapperParams = {}) =>
@@ -2543,7 +2543,15 @@ const SCOREBOARD_DEF: WrapperDef = {
       "queryKey": "limit",
       "default": 500
     }
-  ]
+  ],
+  "leagueDefaults": {
+    "mbb": {
+      "groups": 50
+    },
+    "wbb": {
+      "groups": 50
+    }
+  }
 };
 /**
  * CFB — scoreboard (ESPN site.api.espn.com).

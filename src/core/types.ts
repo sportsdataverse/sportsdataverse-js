@@ -119,6 +119,12 @@ export interface WrapperDef {
    * path has no `{league}` token (golf `leaderboard` sends `?league=pga`).
    */
   leagueQuery?: string;
+  /**
+   * ESPN only: per-league default query-param values, keyed by league prefix
+   * (sdv-py `league_defaults`, e.g. `{ mbb: { groups: 50 } }`). Applied between a
+   * caller's value (which wins) and the param's own `default`.
+   */
+  leagueDefaults?: Record<string, Record<string, string | number | boolean>>;
   path: string;
   /** Flat only (sdv-py `now_variant`): path used when the `nowToggle` param is absent. */
   nowVariant?: string;

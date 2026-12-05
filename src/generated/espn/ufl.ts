@@ -407,7 +407,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.ufl.espnUflPlayerInjuries({ athlete_id: '…', season: '…' });
+ * @example await sdv.ufl.espnUflPlayerInjuries({ athlete_id: '3910148', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/ufl/reference/core#espnuflplayerinjuries
  */
 export const espnUflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>
@@ -846,7 +846,7 @@ const CDN_SCHEDULE_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.ufl.espnUflCdnSchedule({});
+ * @example await sdv.ufl.espnUflCdnSchedule({ date: '20250405' });
  * @see https://js.sportsdataverse.org/docs/ufl/reference/cdn#espnuflcdnschedule
  */
 export const espnUflCdnSchedule: Wrapper<Row[], EspnCdnScheduleParams> = (params: WrapperParams = {}) =>
@@ -2250,7 +2250,15 @@ const SCOREBOARD_DEF: WrapperDef = {
       "queryKey": "limit",
       "default": 500
     }
-  ]
+  ],
+  "leagueDefaults": {
+    "mbb": {
+      "groups": 50
+    },
+    "wbb": {
+      "groups": 50
+    }
+  }
 };
 /**
  * UFL — scoreboard (ESPN site.api.espn.com).

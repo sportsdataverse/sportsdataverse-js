@@ -86,8 +86,10 @@ function cleanQuery(def, league, params) {
   for (const [k, v] of Object.entries(def.fixedParams || {})) out[k] = lookup(params, k) ?? v;
   // sdv-py league_query (golf leaderboard): the league slug as a query param.
   if (def.leagueQuery) out[def.leagueQuery] = (league.leagueParam ? lookup(params, 'league') : undefined) ?? league.league;
+  const leagueDefaults = def.leagueDefaults?.[league.prefix];
   for (const qp of def.queryParams || []) {
-    const v = applyTransform(qp.transform, lookup(params, qp.name) ?? qp.default);
+    // caller's value, else this league's default (sdv-py league_defaults), else the param's own default
+    const v = applyTransform(qp.transform, lookup(params, qp.name) ?? leagueDefaults?.[qp.name] ?? qp.default);
     if (v !== undefined && v !== null && v !== '') out[qp.queryKey] = v;
   }
   return out;

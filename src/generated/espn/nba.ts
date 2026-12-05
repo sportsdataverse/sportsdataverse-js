@@ -414,7 +414,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.nba.espnNbaPlayerInjuries({ athlete_id: '…', season: '…' });
+ * @example await sdv.nba.espnNbaPlayerInjuries({ athlete_id: '4873201', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/nba/reference/core#espnnbaplayerinjuries
  */
 export const espnNbaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>
@@ -1240,7 +1240,7 @@ const EVENT_COMPETITOR_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.nba.espnNbaGameTeam({ event_id: '…', team_id: '…' });
+ * @example await sdv.nba.espnNbaGameTeam({ event_id: '401584793', team_id: '15' });
  * @see https://js.sportsdataverse.org/docs/nba/reference/core#espnnbagameteam
  */
 export const espnNbaGameTeam: Wrapper<Row[], EspnEventCompetitorParams> = (params: WrapperParams = {}) =>
@@ -1316,7 +1316,7 @@ const EVENT_COMPETITOR_LINESCORES_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.nba.espnNbaGameTeamLinescores({ event_id: '…', team_id: '…' });
+ * @example await sdv.nba.espnNbaGameTeamLinescores({ event_id: '401584793', team_id: '15' });
  * @see https://js.sportsdataverse.org/docs/nba/reference/core#espnnbagameteamlinescores
  */
 export const espnNbaGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams> = (params: WrapperParams = {}) =>
@@ -1392,7 +1392,7 @@ const EVENT_COMPETITOR_ROSTER_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.nba.espnNbaGameTeamRoster({ event_id: '…', team_id: '…' });
+ * @example await sdv.nba.espnNbaGameTeamRoster({ event_id: '401584793', team_id: '15' });
  * @see https://js.sportsdataverse.org/docs/nba/reference/core#espnnbagameteamroster
  */
 export const espnNbaGameTeamRoster: Wrapper<Row[], EspnEventCompetitorRosterParams> = (params: WrapperParams = {}) =>
@@ -1430,7 +1430,7 @@ const EVENT_COMPETITOR_STATISTICS_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.nba.espnNbaGameTeamStatistics({ event_id: '…', team_id: '…' });
+ * @example await sdv.nba.espnNbaGameTeamStatistics({ event_id: '401584793', team_id: '15' });
  * @see https://js.sportsdataverse.org/docs/nba/reference/core#espnnbagameteamstatistics
  */
 export const espnNbaGameTeamStatistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams> = (params: WrapperParams = {}) =>
@@ -1642,7 +1642,7 @@ const EVENT_PLAY_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.nba.espnNbaGamePlay({ event_id: '…', play_id: '…' });
+ * @example await sdv.nba.espnNbaGamePlay({ event_id: '401584793', play_id: '4015847934' });
  * @see https://js.sportsdataverse.org/docs/nba/reference/core#espnnbagameplay
  */
 export const espnNbaGamePlay: Wrapper<Row[], EspnEventPlayParams> = (params: WrapperParams = {}) =>
@@ -1680,7 +1680,7 @@ const EVENT_PLAY_PERSONNEL_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.nba.espnNbaGamePlayPersonnel({ event_id: '…', play_id: '…' });
+ * @example await sdv.nba.espnNbaGamePlayPersonnel({ event_id: '401584793', play_id: '4015847934' });
  * @see https://js.sportsdataverse.org/docs/nba/reference/core#espnnbagameplaypersonnel
  */
 export const espnNbaGamePlayPersonnel: Wrapper<Row[], EspnEventPlayPersonnelParams> = (params: WrapperParams = {}) =>
@@ -2370,7 +2370,15 @@ const SCOREBOARD_DEF: WrapperDef = {
       "queryKey": "limit",
       "default": 500
     }
-  ]
+  ],
+  "leagueDefaults": {
+    "mbb": {
+      "groups": 50
+    },
+    "wbb": {
+      "groups": 50
+    }
+  }
 };
 /**
  * NBA — scoreboard (ESPN site.api.espn.com).

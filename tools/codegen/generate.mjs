@@ -36,7 +36,7 @@ import { leagueDeprecatedApis } from "./deprecated-apis.mjs";
 import { registerUtilityDocs, utilitiesCoverage, utilitiesSidebar, loadUtilities, renderUtilitiesTs } from "./utilities.mjs";
 import { architectureSidebar, registerArchitectureDocs } from "./architecture.mjs";
 import { renderSourcesJson } from "./sources.mjs";
-import { validateExcludeLeagues } from "./league-keys.mjs";
+import { validateLeagueKeys } from "./league-keys.mjs";
 import {
   CONTROL_TYPES,
   espnParamsName,
@@ -555,6 +555,16 @@ const FLAT_LEGACY_SHORT = new Map();
  */
 const ESPN_API_FAMILIES = new Map();
 
+/**
+ * Per-league example arguments (sdv-py `league_example_args`): `short` -> { league prefix -> args }.
+ * Docs/JSDoc only, so it stays out of the runtime WRAPPERS table; a wrapper that names no
+ * entry for a league keeps its placeholder example. Filled by `loadWrappers`.
+ */
+const LEAGUE_EXAMPLE_ARGS = new Map();
+
+/** What `validateLeagueKeys` checks, one record per ESPN endpoint (sdv-py spec.validate_league_keys). Filled by `loadWrappers`. */
+const ESPN_KEY_DECLS = [];
+
 function loadWrappers() {
   const wrappers = [];
   for (const stem of FAMILY_FILES) {
@@ -568,6 +578,20 @@ function loadWrappers() {
       // sdv-py spec.load_espn_api: a family-level fixed_params merges into each
       // endpoint's (the endpoint's own keys win).
       const fixedParams = { ...(doc.fixed_params ?? {}), ...(ep.fixed_params ?? {}) };
+      const queryParams = mapQueryParams(ep);
+      // sdv-py league_defaults: { league prefix -> { query param -> default } }, applied over the param's own default.
+      const leagueDefaults = Object.fromEntries(Object.entries(ep.league_defaults ?? {}).map(([p, v]) => [p, { ...(v ?? {}) }]));
+      const leagueExampleArgs = Object.fromEntries(Object.entries(ep.league_example_args ?? {}).map(([p, v]) => [p, { ...(v ?? {}) }]));
+      if (Object.keys(leagueExampleArgs).length) LEAGUE_EXAMPLE_ARGS.set(ep.short, leagueExampleArgs);
+      ESPN_KEY_DECLS.push({
+        api: doc.api,
+        short: ep.short,
+        includePrefixes: ep.include_prefixes ?? [],
+        excludeLeagues: ep.exclude_leagues ?? [],
+        leagueExampleArgs,
+        leagueDefaults,
+        queryParams,
+      });
       wrappers.push({
         short: ep.short,
         // League-independent sdv-py convention short; a league's curated /
@@ -581,7 +605,8 @@ function loadWrappers() {
         ...(ep.exclude_leagues?.length ? { excludeLeagues: ep.exclude_leagues } : {}),
         path: ep.path,
         pathParams: mapPathParams(ep),
-        queryParams: mapQueryParams(ep),
+        queryParams,
+        ...(Object.keys(leagueDefaults).length ? { leagueDefaults } : {}),
         ...(Object.keys(fixedParams).length ? { fixedParams } : {}),
         // sdv-py league_query: the league slug travels as this query param (no `{league}` in the path).
         ...(ep.league_query ? { leagueQuery: ep.league_query } : {}),
@@ -678,6 +703,22 @@ function loadLeagues(doc) {
       ...(deprecatedApis ? { deprecatedApis } : {}),
     };
   });
+}
+
+/**
+ * The `{ ... }` example argument literal for a wrapper on a league from the YAML's
+ * `league_example_args` (sdv-py: the league's dict REPLACES the endpoint's `example_args`),
+ * or `null` when the YAML gives the league none (the caller's placeholder example stays).
+ * A required path param the league's args omit keeps its `'…'` placeholder, so the call stays complete.
+ */
+function leagueExampleArgsLiteral(league, w) {
+  const args = LEAGUE_EXAMPLE_ARGS.get(w.short)?.[league.prefix];
+  if (!args) return null;
+  const parts = Object.entries(args).map(([k, v]) => `${k}: ${typeof v === "string" ? `'${v.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'` : JSON.stringify(v)}`);
+  for (const p of w.pathParams) {
+    if (p.required !== false && !(p.name in args)) parts.push(`${p.name}: '…'`);
+  }
+  return parts.length ? `{ ${parts.join(", ")} }` : "{}";
 }
 
 /** The deprecation reason of a wrapper on a league (`deprecated_apis`), or `undefined`. */
@@ -957,6 +998,7 @@ function renderWrittenEspnModule(league, wrappers) {
         queryParams: w.queryParams,
         ...(w.fixedParams ? { fixedParams: w.fixedParams } : {}),
         ...(w.leagueQuery ? { leagueQuery: w.leagueQuery } : {}),
+        ...(w.leagueDefaults ? { leagueDefaults: w.leagueDefaults } : {}),
       },
       null,
       2
@@ -1000,12 +1042,14 @@ function renderWrittenEspnModule(league, wrappers) {
     jsdoc += isSummary
       ? ` * @returns \`Promise<ParsedTables>\` with \`{ parsed: true }\` (an object of sub-frames, or the chosen \`section\`'s \`Row[]\`); the raw ESPN payload (\`unknown\`) otherwise.\n`
       : ` * @returns \`Promise<Row[]>\` with \`{ parsed: true }\` (rows are untyped: not parity-verified yet); the raw ESPN payload (\`unknown\`) otherwise.\n`;
-    const exampleArgs = w.pathParams.length
-      ? `{ ${w.pathParams
-          .filter((p) => p.required !== false)
-          .map((p) => `${p.name}: '…'`)
-          .join(", ")} }`
-      : "{}";
+    const exampleArgs =
+      leagueExampleArgsLiteral(league, w) ??
+      (w.pathParams.length
+        ? `{ ${w.pathParams
+            .filter((p) => p.required !== false)
+            .map((p) => `${p.name}: '…'`)
+            .join(", ")} }`
+        : "{}");
     jsdoc += ` * @example await sdv.${league.prefix}.${camel}(${exampleArgs});\n`;
     jsdoc += ` * @see ${DOCS_URL}/docs/${league.prefix}/reference/${referenceGroupFor(w)}#${slug(camel)}\n`;
     const deprecatedTag = deprecation ? ` @deprecated ${deprecation}` : "";
@@ -1605,14 +1649,16 @@ function renderFunctionBlock(league, wrapper, parserMap) {
   body += `\n${UNTYPED_ROWS_NOTE}`;
 
   // Example.
-  const exampleArgs = wrapper.pathParams.length
-    ? `{ ${wrapper.pathParams
-        .filter((p) => p.required !== false)
-        .map((p) => `${p.name}: '…'`)
-        .join(", ")} }`
-    : league.leagueParam
-      ? `{ league: '${league.league}' }`
-      : "{}";
+  const exampleArgs =
+    leagueExampleArgsLiteral(league, wrapper) ??
+    (wrapper.pathParams.length
+      ? `{ ${wrapper.pathParams
+          .filter((p) => p.required !== false)
+          .map((p) => `${p.name}: '…'`)
+          .join(", ")} }`
+      : league.leagueParam
+        ? `{ league: '${league.league}' }`
+        : "{}");
   body += `\n**Example:**\n\n`;
   body += "```js\n";
   body += `await sdv.${league.prefix}.${camel}(${exampleArgs});\n`;
@@ -2469,7 +2515,7 @@ const wrappers = loadWrappers();
 const flatWrappers = loadFlatWrappers();
 const leaguesDoc = loadLeaguesDoc();
 const leagues = loadLeagues(leaguesDoc);
-validateExcludeLeagues(wrappers, leagues);
+validateLeagueKeys(ESPN_KEY_DECLS, leagues);
 // v4 names: resolve each league's public shorts (py's rename layer), carry the
 // league-specific ones on its LeagueConfig (for makeLeagueModule + the
 // playground), then derive the deprecated pre-v4 aliases and check that no

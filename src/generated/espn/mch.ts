@@ -413,7 +413,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.mch.espnMchPlayerInjuries({ athlete_id: '…', season: '…' });
+ * @example await sdv.mch.espnMchPlayerInjuries({ athlete_id: '5275563', season: 2027 });
  * @see https://js.sportsdataverse.org/docs/mch/reference/core#espnmchplayerinjuries
  */
 export const espnMchPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>
@@ -2324,7 +2324,15 @@ const SCOREBOARD_DEF: WrapperDef = {
       "queryKey": "limit",
       "default": 500
     }
-  ]
+  ],
+  "leagueDefaults": {
+    "mbb": {
+      "groups": 50
+    },
+    "wbb": {
+      "groups": 50
+    }
+  }
 };
 /**
  * MCH — scoreboard (ESPN site.api.espn.com).

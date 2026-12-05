@@ -1,7 +1,7 @@
 import should from 'should';
 import { readFileSync } from 'node:fs';
 import sdv, { LEAGUES, WRAPPERS } from '../dist/index.js';
-import { validateExcludeLeagues } from '../tools/codegen/league-keys.mjs';
+import { validateLeagueKeys } from '../tools/codegen/league-keys.mjs';
 
 // sdv-py `exclude_leagues` (spec.py `League.emits`: `self.league in ep.exclude_leagues`).
 // `athlete_injuries` (public `player_injuries`) is excluded for the ten ESPN league
@@ -79,27 +79,27 @@ describe('exclude_leagues validation (sdv-py validate_league_keys)', () => {
   const wrapper = (excludeLeagues) => ({ family: 'core_v2', short: 'athlete_injuries', excludeLeagues });
 
   it('accepts ESPN league slugs and wrappers without a list', () => {
-    validateExcludeLeagues([wrapper(['usa.1']), wrapper(undefined)], leagues);
+    validateLeagueKeys([wrapper(['usa.1']), wrapper(undefined)], leagues);
   });
 
   it('rejects a prefix, a typo and an unknown slug, naming them', () => {
     for (const bad of ['mls', 'USA.1', 'usa.2']) {
-      (() => validateExcludeLeagues([wrapper([bad])], leagues)).should.throw(new RegExp(`unknown league slug.*${bad}`));
+      (() => validateLeagueKeys([wrapper([bad])], leagues)).should.throw(new RegExp(`unknown league slug.*${bad}`));
     }
   });
 
   it('generate.mjs runs the validator on the loaded wrappers and leagues', () => {
     const src = readFileSync(new URL('../tools/codegen/generate.mjs', import.meta.url), 'utf8');
     const load = src.indexOf('const leagues = loadLeagues(leaguesDoc);');
-    const call = src.search(/^validateExcludeLeagues\(wrappers, leagues\);$/m); // at line start: a commented-out call fails
+    const call = src.search(/^validateLeagueKeys\(ESPN_KEY_DECLS, leagues\);$/m); // at line start: a commented-out call fails
     load.should.be.above(-1);
     call.should.be.above(load);
-    src.should.containEql('import { validateExcludeLeagues } from "./league-keys.mjs";');
+    src.should.containEql('import { validateLeagueKeys } from "./league-keys.mjs";');
   });
 
   it('every shipped exclude_leagues entry is a slug of leagues.yaml', () => {
     const ep = WRAPPERS.filter((w) => w.excludeLeagues);
     ep.length.should.be.above(0);
-    validateExcludeLeagues(ep, LEAGUES);
+    validateLeagueKeys(ep, LEAGUES);
   });
 });

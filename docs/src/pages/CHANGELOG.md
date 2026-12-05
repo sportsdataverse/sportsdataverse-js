@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-> **Breaking changes in this minor release:** [`espn_<league>_teams_core` parsed: `$ref`, not `team_$ref`](#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref), [`espn_<league>_player_injuries` requires `season`](#espn_league_player_injuries-requires-season), [`espn_<league>_player_injuries` is removed for ten leagues](#espn_league_player_injuries-is-removed-for-ten-leagues).
+> **Breaking changes in this minor release:** [`espn_<league>_teams_core` parsed: `$ref`, not `team_$ref`](#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref), [`espn_<league>_player_injuries` requires `season`](#espn_league_player_injuries-requires-season), [`espn_<league>_player_injuries` is removed for ten leagues](#espn_league_player_injuries-is-removed-for-ten-leagues), [`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`](#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50).
 
 ### BREAKING
 
@@ -24,7 +24,19 @@ _#146 (mirrors sdv-py #1508)_
 
 - **ESPN:** `espn_{mls,ligamx,ucl,uel,nwsl,wc,wwc,college_baseball,college_softball,cfl}_player_injuries` no longer exist: the ten functions and their camelCase twins (`espnMlsPlayerInjuries` and so on), and the pre-v4 `athlete_injuries` aliases of those ten. Calling one throws a `TypeError` (not a function); `sdv.mls.espn_mls_player_injuries` is `undefined`, and in TypeScript it is a compile error (property does not exist). ESPN Core v2 `/seasons/{season}/athletes/{athlete_id}/injuries` answered HTTP 500 for every athlete tried (2026-12-04/05) in nine leagues (MLS, Liga MX, UEFA Champions League, UEFA Europa League, NWSL, Women's World Cup, World Cup, college baseball, college softball), and lists no CFL athletes. Every other league keeps the wrapper, including `soccer` (the generic catch-all, slug `eng.1`) and `epl`. `espnSoccerPlayerInjuries({ league: 'usa.1', ... })` can still reach the dead route, as in sdv-py. Mirrors sdv-py #1508 (`exclude_leagues` on `athlete_injuries`, matched against the league's ESPN slug).
 
+#### `espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`
+
+_Mirrors sdv-py `league_defaults`_
+
+- **ESPN:** `espn_mbb_scoreboard` and `espn_wbb_scoreboard` send `groups=50` (Division I) when the caller passes no `groups`. ESPN's college basketball scoreboard without `groups` is a short featured list (6 of 44 Division I men's games and 12 of 72 women's on 2026-11-15, per sdv-py), so a call that omitted `groups` now returns the full Division I slate: more events, same shape. The signature does not change. Pass `groups` (a number or a numeric string, snake_case or camelCase) to choose another group; it wins over the league default. Every other league's scoreboard is unchanged.
+
 ### Changed
+
+#### League defaults and league examples (sdv-py `league_defaults`, `league_example_args`)
+
+- `WrapperDef.leagueDefaults` (new optional field, ESPN only): per-league default query-param values keyed by league prefix, applied by `callWrapper` and by the docs playground resolver between the caller's value (which wins) and the param's own default. The vendored YAML declares one: `scoreboard`, `{ mbb: { groups: 50 }, wbb: { groups: 50 } }` (see BREAKING). No re-vendor: the pinned sdv-py `89e4273cba` already carries `league_defaults` and `league_example_args`.
+- The generated `@example` JSDoc and the docs-page example of an ESPN wrapper use the league's `league_example_args` where the YAML gives them, which replace the endpoint's `example_args` as in sdv-py (an empty entry, the cricket scoreboard's, renders `{}`); a required path param the entry omits keeps its `'…'` placeholder. 38 endpoints give per-league args for 34 leagues (100 endpoint-league pairs; 99 generated `@example` lines changed); for example `espnNflPlayerInjuries({ athlete_id: '4698113', season: 2026 })`, and the CDN wrappers now show their `game_id` / `season` / `week` instead of `{}`. A league with no entry keeps the placeholder example.
+- `tools/codegen/league-keys.mjs` ports the rest of sdv-py's `validate_league_keys` (`validateLeagueKeys`, replacing `validateExcludeLeagues`): an unknown league prefix in `include_prefixes`, `league_example_args` or `league_defaults`, and an unknown query param in a `league_defaults` entry, fail codegen with sdv-py's messages, as an `exclude_leagues` slug that is no league's did already.
 
 #### Vendor sync to sportsdataverse-py `89e4273cba` (sdv-py #1508, #146)
 
