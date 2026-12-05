@@ -2013,7 +2013,7 @@ const LEADERS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.laliga.espnLaligaLeaders({});
  * @see https://js.sportsdataverse.org/docs/laliga/reference/web#espnlaligaleaders
- * @see {@link espnLaligaSeasonTypeLeaders} — Core v2 leaders by category, raw JSON only: pass `parsed: false` (the parsed frame is empty).
+ * @see {@link espnLaligaSeasonTypeLeaders} — Core v2 leaders by category, raw JSON only: leave `parsed` off (the parsed frame is empty).
  */
 export const espnLaligaLeaders: Wrapper<Row[], EspnLeadersParams> = (params: WrapperParams = {}) =>
   callWrapper(LEADERS_DEF, CFG, params);
@@ -3452,7 +3452,7 @@ const TEAM_NEWS_DEF: WrapperDef = {
   ],
   "deprecation": {
     "replacement": "news",
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes params={'team': <team_id>}."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes { team: <team_id> }."
   }
 };
 /**
@@ -3460,7 +3460,7 @@ const TEAM_NEWS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{team_id}/news`
  *
- * Deprecated: warns once per process when called. Use {@link espnLaligaNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+ * Deprecated: warns once per process when called. Use {@link espnLaligaNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`.
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.limit - `number | string` — the maximum number of items to return; default `50`.
@@ -3469,11 +3469,11 @@ const TEAM_NEWS_DEF: WrapperDef = {
  * @example await sdv.laliga.espnLaligaTeamNews({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/laliga/reference/site#espnlaligateamnews
  * @see {@link espnLaligaNews} — its replacement; this wrapper is deprecated.
- * @deprecated Use {@link espnLaligaNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+ * @deprecated Use {@link espnLaligaNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`.
  */
 export const espnLaligaTeamNews: Wrapper<Row[], EspnTeamNewsParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_NEWS_DEF, CFG, params);
-/** snake_case alias of {@link espnLaligaTeamNews} (py/R parity). @deprecated Use {@link espnLaligaNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`. */
+/** snake_case alias of {@link espnLaligaTeamNews} (py/R parity). @deprecated Use {@link espnLaligaNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`. */
 export const espn_laliga_team_news = espnLaligaTeamNews;
 
 const TEAM_RECORD_DEF: WrapperDef = {

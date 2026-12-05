@@ -1,16 +1,18 @@
 import should from 'should';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
 import { DEPRECATED_ENDPOINT_CODE, LEAGUES, WRAPPERS, configure, makeLeagueModule, resetConfig } from '../dist/index.js';
 import { WRITTEN_ESPN } from '../dist/generated/espn/index.js';
 import { deprecationReason, espnPublicName, leagueEmits, toCamel } from '../dist/core/espn.js';
 import { resetWarnOnce } from '../dist/core/deprecation.js';
 import { captureWarnings } from './helpers/warnings.mjs';
+import { escapeCell } from '../tools/codegen/returns-tables.mjs';
 import {
   espnDeprecation,
   parseDeprecated,
   parseRelated,
   parseSlugDoc,
+  pyToJsNote,
   seeAlsoFns,
   validateRelated,
 } from '../tools/codegen/see-also.mjs';
@@ -87,7 +89,7 @@ describe('ESPN See Also (sdv-py related:)', () => {
 
   it('notes are rendered for JS: RST ``code`` becomes `code`, return_parsed becomes parsed', () => {
     const doc = docOf(moduleSource('nba'), 'espnNbaLeaders');
-    doc.should.match(/@see \{@link espnNbaSeasonTypeLeaders\} — Core v2 leaders by category, raw JSON only: pass `parsed: false`/);
+    doc.should.match(/@see \{@link espnNbaSeasonTypeLeaders\} — Core v2 leaders by category, raw JSON only: leave `parsed` off \(the parsed frame is empty\)\.\n/);
     doc.should.not.match(/return_parsed|``/);
   });
 
@@ -104,14 +106,16 @@ describe('ESPN league_param slug_doc', () => {
   it('every league_param family carries one, documented on the league param and in the reference table', () => {
     families.map((l) => l.prefix).sort().should.eql(['cricket', 'golf', 'lacrosse', 'soccer']);
     for (const l of families) {
-      const doc = parseSlugDoc(l).replace(/``/g, '`');
+      const doc = pyToJsNote(parseSlugDoc(l)).replace(/``/g, '`');
       const src = moduleSource(l.prefix);
       const params = [...src.matchAll(/ \* @param params\.league - (.*)\n/g)].map((m) => m[1]);
       params.length.should.be.above(0);
       for (const p of params) p.should.equal(`ESPN league slug override (default \`${l.league}\`). ${doc}`);
       const md = readFileSync(new URL(`../docs/docs/${l.prefix}/reference/site.md`, import.meta.url), 'utf8');
-      md.should.containEql(`| \`league\` | \`league\` | no | ESPN league slug override (default \`${l.league}\`). `);
-      md.should.containEql(doc.split('(')[0].slice(0, 30)); // the slug_doc's opening words reach the table
+      // the whole cell: escapeCell, then the MDX escape of { } < > outside code spans (none of the four needs one)
+      const cell = escapeCell(`ESPN league slug override (default \`${l.league}\`). ${doc}`);
+      cell.split(/(`[^`]*`)/).filter((_, i) => i % 2 === 0).join('').should.not.match(/[{}<>]/);
+      md.should.containEql(`| \`league\` | \`league\` | no | ${cell} |\n`);
     }
   });
 
@@ -172,7 +176,7 @@ describe('ESPN endpoint deprecated: (the Site v2 team_* routes)', () => {
         [
           'DeprecationWarning',
           DEPRECATED_ENDPOINT_CODE,
-          "espn_nba_team_news() is deprecated: Use espn_nba_news() instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes params={'team': <team_id>}.",
+          "espn_nba_team_news() is deprecated: Use espn_nba_news() instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes { team: <team_id> }.",
         ],
       ]);
     });
@@ -213,6 +217,7 @@ describe('codegen see-also.mjs (sdv-py spec validation)', () => {
   it('parseDeprecated takes only replacement / note', () => {
     parseDeprecated({ replacement: 'team', note: ' a\n b ' }, 'x').should.eql({ replacement: 'team', note: 'a b' });
     should(parseDeprecated(undefined, 'x')).be.undefined();
+    should(parseDeprecated({}, 'x')).be.undefined(); // falsy in sdv-py: deprecates nothing
     (() => parseDeprecated({ replacment: 'team' }, 'f a')).should.throw(/f a: deprecated takes only replacement \/ note/);
     (() => parseDeprecated('gone', 'f a')).should.throw(/f a: deprecated must be a mapping/);
   });
@@ -260,5 +265,54 @@ describe('codegen see-also.mjs (sdv-py spec validation)', () => {
     ]);
     espnDeprecation({}, byShort, 'API gone.', new Set()).should.eql({ replacement: null, notes: ['API gone.'] });
     seeAlsoFns({ b: 'B.', c: 'C.', zz: 'Z.' }, null, byShort, new Set(['espn_x_c'])).should.eql([['espn_x_b', 'B.']]);
+  });
+});
+
+describe('codegen pyToJsNote: vendored Python call syntax as the JS call', () => {
+  it('rewrites return_parsed, params={...} and name=value keyword arguments', () => {
+    pyToJsNote('raw JSON only: pass ``return_parsed=False`` (the parsed frame is empty).').should.equal(
+      'raw JSON only: leave ``parsed`` off (the parsed frame is empty).'
+    );
+    pyToJsNote('route through ``return_parsed=True``').should.equal('route through ``{ parsed: true }``');
+    pyToJsNote("The league feed takes ``params={'team': <team_id>}``.").should.equal('The league feed takes ``{ team: <team_id> }``.');
+    pyToJsNote("pass params={'a': 1, \"b\": True}").should.equal('pass { a: 1, b: true }');
+    pyToJsNote('call it with ``season_type=2`` or ``active=False``').should.equal('call it with ``{ season_type: 2 }`` or ``{ active: false }``');
+    pyToJsNote('the slug travels as ``league=``; see https://x.test/?limit=1000').should.equal('the slug travels as ``league=``; see https://x.test/?limit=1000');
+  });
+
+  // Every text rendered from a vendored note: the generated modules and namespace docs, the generated
+  // reference pages, and the runtime warning of every deprecated wrapper on every league. Hand-written
+  // guides are out of scope (their `params={{ ... }}` is a JSX prop); `docs/docs/reference/espn-parsed-returns.md`
+  // names sdv-py's own `return_parsed=True` on purpose, once, to compare the two.
+  const PY_SYNTAX = /params=\{(?!\{)|return_parsed/;
+  const SDV_PY_COMPARISON = "mirrors `sdv-py`'s `return_parsed=True`";
+  const filesUnder = (dir, ext) =>
+    readdirSync(new URL(dir, import.meta.url), { recursive: true })
+      .filter((f) => f.endsWith(ext))
+      .map((f) => [`${dir}${f}`, readFileSync(new URL(`${dir}${f.replace(/\\/g, '/')}`, import.meta.url), 'utf8')]);
+
+  it('no generated module or generated reference page carries Python call syntax', () => {
+    const leagueDirs = LEAGUES.map((l) => `../docs/docs/${l.prefix}/`);
+    const files = [
+      ...filesUnder('../src/generated/', '.ts'),
+      ...filesUnder('../docs/docs/reference/', '.md'),
+      ...leagueDirs.flatMap((d) => filesUnder(d, '.md')),
+    ];
+    files.length.should.be.above(300);
+    const hits = files.filter(([, text]) => PY_SYNTAX.test(text.replace(SDV_PY_COMPARISON, ''))).map(([f]) => f);
+    hits.should.eql([]);
+  });
+
+  it('no runtime deprecation warning carries Python call syntax', () => {
+    let n = 0;
+    for (const cfg of LEAGUES) {
+      for (const def of WRAPPERS.filter((d) => leagueEmits(cfg, d))) {
+        const reason = deprecationReason(cfg, def);
+        if (!reason) continue;
+        n += 1;
+        reason.should.not.match(PY_SYNTAX, `${cfg.prefix} ${def.short}: ${reason}`);
+      }
+    }
+    n.should.be.above(200);
   });
 });

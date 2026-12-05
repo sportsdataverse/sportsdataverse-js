@@ -614,7 +614,7 @@ OLYMPICS_WBK — team news (ESPN site.api.espn.com).
 
 :::warning Deprecated
 
-`espnOlympicsWbkTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnOlympicsWbkNews`](./site.md#espnolympicswbknews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+`espnOlympicsWbkTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnOlympicsWbkNews`](./site.md#espnolympicswbknews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`.
 
 :::
 

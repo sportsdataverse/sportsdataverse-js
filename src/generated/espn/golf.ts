@@ -693,7 +693,7 @@ const LEADERS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.golf.espnGolfLeaders({});
  * @see https://js.sportsdataverse.org/docs/golf/reference/web#espngolfleaders
- * @see {@link espnGolfSeasonTypeLeaders} — Core v2 leaders by category, raw JSON only: pass `parsed: false` (the parsed frame is empty).
+ * @see {@link espnGolfSeasonTypeLeaders} — Core v2 leaders by category, raw JSON only: leave `parsed` off (the parsed frame is empty).
  */
 export const espnGolfLeaders: Wrapper<Row[], EspnLeadersParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(LEADERS_DEF, CFG, params);

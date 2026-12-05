@@ -3782,7 +3782,7 @@ const TEAM_NEWS_DEF: WrapperDef = {
   ],
   "deprecation": {
     "replacement": "news",
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes params={'team': <team_id>}."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes { team: <team_id> }."
   }
 };
 /**
@@ -3790,7 +3790,7 @@ const TEAM_NEWS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/news`
  *
- * Deprecated: warns once per process when called. Use {@link espnCricketNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+ * Deprecated: warns once per process when called. Use {@link espnCricketNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`.
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
@@ -3800,11 +3800,11 @@ const TEAM_NEWS_DEF: WrapperDef = {
  * @example await sdv.cricket.espnCricketTeamNews({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/site#espncricketteamnews
  * @see {@link espnCricketNews} — its replacement; this wrapper is deprecated.
- * @deprecated Use {@link espnCricketNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`.
+ * @deprecated Use {@link espnCricketNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`.
  */
 export const espnCricketTeamNews: Wrapper<Row[], EspnTeamNewsParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_NEWS_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketTeamNews} (py/R parity). @deprecated Use {@link espnCricketNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `params={'team': <team_id>}`. */
+/** snake_case alias of {@link espnCricketTeamNews} (py/R parity). @deprecated Use {@link espnCricketNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed takes `{ team: <team_id> }`. */
 export const espn_cricket_team_news = espnCricketTeamNews;
 
 const TEAM_RECORD_DEF: WrapperDef = {

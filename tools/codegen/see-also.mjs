@@ -44,7 +44,34 @@ export function parseDeprecated(raw, where) {
   const out = {};
   if (raw.replacement) out.replacement = String(raw.replacement);
   if (raw.note) out.note = oneLine(raw.note);
-  return out;
+  // an empty block deprecates nothing: sdv-py tests `if ep.deprecated`, and `{}` is falsy there
+  return Object.keys(out).length ? out : undefined;
+}
+
+/** A Python literal as JS: `True` / `False` / `None` -> `true` / `false` / `null`; anything else as written. */
+const jsValue = (v) => ({ True: "true", False: "false", None: "null" })[v.trim()] ?? v.trim();
+
+/** A Python dict body (`'k': v, 'j': w`) as JS object-literal keys (`k: v, j: w`). */
+const jsDictBody = (body) => body.replace(/(['"])(\w+)\1\s*:\s*/g, "$2: ").replace(/:\s*(True|False|None)\b/g, (_m, v) => `: ${jsValue(v)}`).trim();
+
+/**
+ * A vendored sdv-py note (RST ``code`` marks kept) with its Python call syntax spelled as the JS call:
+ * the ONE rewrite the generated TSDoc, the reference pages and the runtime warning all go through.
+ *
+ *   - "pass ``return_parsed=False``" -> "leave ``parsed`` off" (JS returns raw JSON unless `parsed: true`);
+ *     any other ``return_parsed=X`` -> ``{ parsed: x }``;
+ *   - ``params={'k': v}`` -> ``{ k: v }`` (a JS wrapper takes its query params in the one params object);
+ *   - a ``name=value`` keyword argument -> ``{ name: value }``.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+export function pyToJsNote(text) {
+  return String(text)
+    .replace(/pass ``return_parsed=False``/g, "leave ``parsed`` off")
+    .replace(/(``)?return_parsed=(True|False)(``)?/g, (_m, a = "", v, b = "") => `${a}{ parsed: ${jsValue(v)} }${b}`)
+    .replace(/params=\{([^}]*)\}/g, (_m, body) => `{ ${jsDictBody(body)} }`)
+    .replace(/``(\w+)=([^`=\s][^`]*)``/g, (_m, k, v) => `\`\`{ ${k}: ${jsValue(v)} }\`\``);
 }
 
 /**

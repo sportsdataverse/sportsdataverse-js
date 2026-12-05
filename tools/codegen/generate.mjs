@@ -37,7 +37,7 @@ import { registerUtilityDocs, utilitiesCoverage, utilitiesSidebar, loadUtilities
 import { architectureSidebar, registerArchitectureDocs } from "./architecture.mjs";
 import { renderSourcesJson } from "./sources.mjs";
 import { validateLeagueKeys } from "./league-keys.mjs";
-import { espnDeprecation as resolveEspnDeprecation, parseDeprecated, parseRelated, parseSlugDoc, seeAlsoFns, validateRelated } from "./see-also.mjs";
+import { espnDeprecation as resolveEspnDeprecation, parseDeprecated, parseRelated, parseSlugDoc, pyToJsNote, seeAlsoFns, validateRelated } from "./see-also.mjs";
 import {
   CONTROL_TYPES,
   espnParamsName,
@@ -626,12 +626,13 @@ function loadWrappers() {
         // sdv-py league_query: the league slug travels as this query param (no `{league}` in the path).
         ...(ep.league_query ? { leagueQuery: ep.league_query } : {}),
         // sdv-py endpoint `deprecated:`: callWrapper warns once per process, naming the league's
-        // replacement wrapper (resolved at call time). The note loses its RST ``code`` marks, as py's warning text does.
+        // replacement wrapper (resolved at call time). The note is the docs' text (pyToJsNote) without its RST
+        // ``code`` marks, as py's warning text drops them.
         ...(deprecated
           ? {
               deprecation: {
                 ...(deprecated.replacement ? { replacement: deprecated.replacement } : {}),
-                ...(deprecated.note ? { note: deprecated.note.replace(/``/g, "") } : {}),
+                ...(deprecated.note ? { note: pyToJsNote(deprecated.note).replace(/``/g, "") } : {}),
               },
             }
           : {}),
@@ -801,8 +802,8 @@ function espnSeeAlso(league, w) {
   return seeAlsoFns(ESPN_RELATED.get(w.short), espnDeprecation(league, w), byShort, warns);
 }
 
-/** sdv-py's py-only call syntax in a vendored note, as the JS call spells it. */
-const jsNote = (s) => yamlDoc(s).replace(/`return_parsed=False`/g, "`parsed: false`").replace(/`return_parsed=True`/g, "`parsed: true`");
+/** A vendored sdv-py note as TSDoc / markdown: its Python call syntax as JS (pyToJsNote, shared with the runtime note), ``x`` -> `x`. */
+const jsNote = (s) => yamlDoc(pyToJsNote(s));
 
 /** The deprecation as one TSDoc / markdown sentence run; `link(name)` renders the replacement's name. */
 function deprecationText(dep, link) {
@@ -815,7 +816,7 @@ function deprecationText(dep, link) {
 /** The `league` param's description for a `league_param` family: the override default, then where slugs come from. */
 function leagueParamDoc(league) {
   const doc = LEAGUE_SLUG_DOC.get(league.prefix);
-  return `ESPN league slug override (default \`${league.league}\`).${doc ? ` ${yamlDoc(doc)}` : ""}`;
+  return `ESPN league slug override (default \`${league.league}\`).${doc ? ` ${jsNote(doc)}` : ""}`;
 }
 
 /** League-page bullet(s) naming each deprecated ESPN API family and why ("" when none). */
