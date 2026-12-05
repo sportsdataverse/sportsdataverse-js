@@ -2559,7 +2559,7 @@ export interface BundesligaWrappers {
   espn_bundesliga_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** BUNDESLIGA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/athletes/{athlete_id}` */
   espn_bundesliga_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** BUNDESLIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/athletes/{athlete_id}/injuries` */
+  /** BUNDESLIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_bundesliga_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** BUNDESLIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/athletes/{athlete_id}/news` */
   espn_bundesliga_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -2875,7 +2875,7 @@ export interface BundesligaWrappers {
   espnBundesligaPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** BUNDESLIGA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/athletes/{athlete_id}` */
   espnBundesligaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** BUNDESLIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/athletes/{athlete_id}/injuries` */
+  /** BUNDESLIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnBundesligaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** BUNDESLIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/athletes/{athlete_id}/news` */
   espnBundesligaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -3935,7 +3935,7 @@ export interface CfbWrappers {
   espn_cfb_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** CFB — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/athletes/{athlete_id}` */
   espn_cfb_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** CFB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/athletes/{athlete_id}/injuries` */
+  /** CFB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_cfb_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** CFB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/athletes/{athlete_id}/news` */
   espn_cfb_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -4291,7 +4291,7 @@ export interface CfbWrappers {
   espnCfbPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** CFB — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/athletes/{athlete_id}` */
   espnCfbPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** CFB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/athletes/{athlete_id}/injuries` */
+  /** CFB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnCfbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** CFB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/athletes/{athlete_id}/news` */
   espnCfbPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -4635,7 +4635,7 @@ export interface CflWrappers {
   espn_cfl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** CFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}` */
   espn_cfl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** CFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/athletes/{athlete_id}/injuries` */
+  /** CFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_cfl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** CFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}/news` */
   espn_cfl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -4951,7 +4951,7 @@ export interface CflWrappers {
   espnCflPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** CFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}` */
   espnCflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** CFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/athletes/{athlete_id}/injuries` */
+  /** CFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnCflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** CFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}/news` */
   espnCflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -5279,7 +5279,7 @@ export interface CollegeBaseballWrappers {
   espn_college_baseball_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_BASEBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}` */
   espn_college_baseball_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_BASEBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/athletes/{athlete_id}/injuries` */
+  /** COLLEGE_BASEBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_college_baseball_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** COLLEGE_BASEBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}/news` */
   espn_college_baseball_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -5617,7 +5617,7 @@ export interface CollegeBaseballWrappers {
   espnCollegeBaseballPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_BASEBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}` */
   espnCollegeBaseballPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_BASEBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/athletes/{athlete_id}/injuries` */
+  /** COLLEGE_BASEBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnCollegeBaseballPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** COLLEGE_BASEBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}/news` */
   espnCollegeBaseballPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -5957,7 +5957,7 @@ export interface CollegeSoftballWrappers {
   espn_college_softball_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_SOFTBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}` */
   espn_college_softball_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_SOFTBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/athletes/{athlete_id}/injuries` */
+  /** COLLEGE_SOFTBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_college_softball_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** COLLEGE_SOFTBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}/news` */
   espn_college_softball_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -6293,7 +6293,7 @@ export interface CollegeSoftballWrappers {
   espnCollegeSoftballPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_SOFTBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}` */
   espnCollegeSoftballPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_SOFTBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/athletes/{athlete_id}/injuries` */
+  /** COLLEGE_SOFTBALL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnCollegeSoftballPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** COLLEGE_SOFTBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}/news` */
   espnCollegeSoftballPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -6477,17 +6477,17 @@ export interface CricketWrappers {
   espn_cricket_athlete_vs_athlete: Wrapper<Row[], EspnAthleteVsAthleteParams & LeagueParam>;
   /** Pre-v4 name of `espn_cricket_players_index`: forwards to it and warns once per process. @deprecated Renamed `espn_cricket_players_index` in v4. */
   espn_cricket_athletes_index: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
-  /** CRICKET — award (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/awards/{award_id}` */
+  /** CRICKET — award (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/awards/{award_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_award: Wrapper<Row[], EspnAwardParams & LeagueParam>;
-  /** CRICKET — awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/awards` */
+  /** CRICKET — awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/awards` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_awards: Wrapper<Row[], EspnAwardsParams & LeagueParam>;
   /** CRICKET — calendar (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/calendar` */
   espn_cricket_calendar: Wrapper<Row[], EspnCalendarParams & LeagueParam>;
-  /** CRICKET — coach (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}` */
+  /** CRICKET — coach (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_coach: Wrapper<Row[], EspnCoachParams & LeagueParam>;
-  /** CRICKET — coach record (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}/record/{record_type}` */
+  /** CRICKET — coach record (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}/record/{record_type}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_coach_record: Wrapper<Row[], EspnCoachRecordParams & LeagueParam>;
-  /** CRICKET — coach season (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}/seasons/{season}` */
+  /** CRICKET — coach season (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}/seasons/{season}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_coach_season: Wrapper<Row[], EspnCoachSeasonParams & LeagueParam>;
   /** CRICKET — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/groups` */
   espn_cricket_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
@@ -6545,185 +6545,185 @@ export interface CricketWrappers {
   espn_cricket_events: Wrapper<Row[], EspnEventsParams & LeagueParam>;
   /** CRICKET — fpi (ESPN site.web.api.espn.com (FPI, fitt v3)). `GET https://site.web.api.espn.com/apis/fitt/v3/sports/cricket/{league}/powerindex` */
   espn_cricket_fpi: Wrapper<Row[], EspnFpiParams & LeagueParam>;
-  /** CRICKET — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/franchises/{franchise_id}` */
+  /** CRICKET — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/franchises/{franchise_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_franchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
-  /** CRICKET — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/franchises` */
+  /** CRICKET — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/franchises` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_franchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
-  /** CRICKET — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}` */
+  /** CRICKET — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
-  /** CRICKET — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  /** CRICKET — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
-  /** CRICKET — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  /** CRICKET — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
-  /** CRICKET — game leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/leaders` */
+  /** CRICKET — game leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/leaders` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_leaders: Wrapper<Row[], EspnEventLeadersParams & LeagueParam>;
-  /** CRICKET — game odds (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/odds` */
+  /** CRICKET — game odds (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/odds` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_odds: Wrapper<Row[], EspnEventOddsParams & LeagueParam>;
-  /** CRICKET — game official detail (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/officials/{official_id}` */
+  /** CRICKET — game official detail (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/officials/{official_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_official_detail: Wrapper<Row[], EspnEventOfficialDetailParams & LeagueParam>;
-  /** CRICKET — game officials (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/officials` */
+  /** CRICKET — game officials (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/officials` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_officials: Wrapper<Row[], EspnEventOfficialsParams & LeagueParam>;
-  /** CRICKET — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  /** CRICKET — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_play: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
-  /** CRICKET — game play personnel (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}/personnel` */
+  /** CRICKET — game play personnel (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}/personnel` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_play_personnel: Wrapper<Row[], EspnEventPlayPersonnelParams & LeagueParam>;
-  /** CRICKET — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  /** CRICKET — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_plays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
-  /** CRICKET — game powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/powerindex` */
+  /** CRICKET — game powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/powerindex` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_powerindex: Wrapper<Row[], EspnEventPowerindexParams & LeagueParam>;
-  /** CRICKET — game predictor (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/predictor` */
+  /** CRICKET — game predictor (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/predictor` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_predictor: Wrapper<Row[], EspnEventPredictorParams & LeagueParam>;
-  /** CRICKET — game probabilities (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/probabilities` */
+  /** CRICKET — game probabilities (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/probabilities` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_probabilities: Wrapper<Row[], EspnEventProbabilitiesParams & LeagueParam>;
-  /** CRICKET — game propbets (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/propbets` */
+  /** CRICKET — game propbets (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/propbets` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_propbets: Wrapper<Row[], EspnEventPropbetsParams & LeagueParam>;
-  /** CRICKET — game scoringplays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/scoringplays` */
+  /** CRICKET — game scoringplays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/scoringplays` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_scoringplays: Wrapper<Row[], EspnEventScoringplaysParams & LeagueParam>;
-  /** CRICKET — game situation (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/situation` */
+  /** CRICKET — game situation (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/situation` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_situation: Wrapper<Row[], EspnEventSituationParams & LeagueParam>;
-  /** CRICKET — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  /** CRICKET — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/status` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
-  /** CRICKET — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  /** CRICKET — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
-  /** CRICKET — game team leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/leaders` */
+  /** CRICKET — game team leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/leaders` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_team_leaders: Wrapper<Row[], EspnEventCompetitorLeadersParams & LeagueParam>;
-  /** CRICKET — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  /** CRICKET — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
-  /** CRICKET — game team record (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/record` */
+  /** CRICKET — game team record (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/record` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_team_record: Wrapper<Row[], EspnEventCompetitorRecordParams & LeagueParam>;
-  /** CRICKET — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  /** CRICKET — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_team_roster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
-  /** CRICKET — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  /** CRICKET — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_team_statistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
-  /** CRICKET — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  /** CRICKET — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
-  /** CRICKET — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events` */
+  /** CRICKET — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
   /** CRICKET — injuries (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/injuries` */
   espn_cricket_injuries: Wrapper<Row[], EspnInjuriesParams & LeagueParam>;
   /** CRICKET — leaders (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/statistics/byathlete` */
   espn_cricket_leaders: Wrapper<Row[], EspnLeadersParams & LeagueParam>;
-  /** CRICKET — leaders core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/leaders` */
+  /** CRICKET — leaders core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/leaders` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_leaders_core: Wrapper<Row[], EspnLeadersCoreParams & LeagueParam>;
-  /** CRICKET — league notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/notes` */
+  /** CRICKET — league notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/notes` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_league_notes: Wrapper<Row[], EspnLeagueNotesParams & LeagueParam>;
-  /** CRICKET — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}` */
+  /** CRICKET — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
   /** CRICKET — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/news` */
   espn_cricket_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
-  /** CRICKET — player awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/awards` */
+  /** CRICKET — player awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/awards` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_awards: Wrapper<Row[], EspnAthleteAwardsParams & LeagueParam>;
   /** CRICKET — player bio (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}/bio` */
   espn_cricket_player_bio: Wrapper<Row[], EspnAthleteBioParams & LeagueParam>;
-  /** CRICKET — player career stats (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/statistics[/{stat_type}]` */
+  /** CRICKET — player career stats (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/statistics[/{stat_type}]` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_career_stats: Wrapper<Row[], EspnAthleteCareerStatsParams & LeagueParam>;
-  /** CRICKET — player contracts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/contracts` */
+  /** CRICKET — player contracts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/contracts` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_contracts: Wrapper<Row[], EspnAthleteContractsParams & LeagueParam>;
-  /** CRICKET — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}` */
+  /** CRICKET — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_core: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
-  /** CRICKET — player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/eventlog` */
+  /** CRICKET — player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/eventlog` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams & LeagueParam>;
   /** CRICKET — player gamelog (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/athletes/{athlete_id}/gamelog` */
   espn_cricket_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams & LeagueParam>;
   /** CRICKET — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}` */
   espn_cricket_player_info: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam>;
-  /** CRICKET — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/injuries` */
+  /** CRICKET — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams & LeagueParam>;
   /** CRICKET — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}/news` */
   espn_cricket_player_news: Wrapper<Row[], EspnAthleteNewsParams & LeagueParam>;
-  /** CRICKET — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/notes` */
+  /** CRICKET — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/notes` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_notes: Wrapper<Row[], EspnAthleteNotesParams & LeagueParam>;
   /** CRICKET — player overview (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/athletes/{athlete_id}/overview` */
   espn_cricket_player_overview: Wrapper<Row[], EspnAthleteOverviewParams & LeagueParam>;
-  /** CRICKET — player records (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/records` */
+  /** CRICKET — player records (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/records` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_records: Wrapper<Row[], EspnAthleteRecordsParams & LeagueParam>;
-  /** CRICKET — player seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/seasons` */
+  /** CRICKET — player seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/seasons` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_seasons: Wrapper<Row[], EspnAthleteSeasonsParams & LeagueParam>;
   /** CRICKET — player splits (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/athletes/{athlete_id}/splits` */
   espn_cricket_player_splits: Wrapper<Row[], EspnAthleteSplitsParams & LeagueParam>;
-  /** CRICKET — player statisticslog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/statisticslog` */
+  /** CRICKET — player statisticslog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/statisticslog` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_statisticslog: Wrapper<Row[], EspnAthleteStatisticslogParams & LeagueParam>;
   /** CRICKET — player stats (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/athletes/{athlete_id}/stats` */
   espn_cricket_player_stats: Wrapper<Row[], EspnAthleteStatsParams & LeagueParam>;
-  /** CRICKET — player vs player (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/vsathlete/{opp_id}` */
+  /** CRICKET — player vs player (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/vsathlete/{opp_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_vs_player: Wrapper<Row[], EspnAthleteVsAthleteParams & LeagueParam>;
-  /** CRICKET — players index (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes` */
+  /** CRICKET — players index (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_players_index: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
-  /** CRICKET — position (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/positions/{position_id}` */
+  /** CRICKET — position (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/positions/{position_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_position: Wrapper<Row[], EspnPositionParams & LeagueParam>;
-  /** CRICKET — positions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/positions` */
+  /** CRICKET — positions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/positions` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_positions: Wrapper<Row[], EspnPositionsParams & LeagueParam>;
   /** CRICKET — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/scoreboard` */
   espn_cricket_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
   /** Pre-v4 name of `espn_cricket_season_players`: forwards to it and warns once per process. @deprecated Renamed `espn_cricket_season_players` in v4. */
   espn_cricket_season_athletes: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
-  /** CRICKET — season awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/awards` */
+  /** CRICKET — season awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/awards` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_awards: Wrapper<Row[], EspnSeasonAwardsParams & LeagueParam>;
-  /** CRICKET — season coaches (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/coaches` */
+  /** CRICKET — season coaches (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/coaches` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_coaches: Wrapper<Row[], EspnSeasonCoachesParams & LeagueParam>;
-  /** CRICKET — season draft (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/draft` */
+  /** CRICKET — season draft (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/draft` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_draft: Wrapper<Row[], EspnSeasonDraftParams & LeagueParam>;
-  /** CRICKET — season draft round picks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/draft/rounds/{round_num}/picks` */
+  /** CRICKET — season draft round picks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/draft/rounds/{round_num}/picks` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_draft_round_picks: Wrapper<Row[], EspnSeasonDraftRoundPicksParams & LeagueParam>;
-  /** CRICKET — season freeagents (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/freeagents` */
+  /** CRICKET — season freeagents (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/freeagents` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_freeagents: Wrapper<Row[], EspnSeasonFreeagentsParams & LeagueParam>;
-  /** CRICKET — season futures (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/futures` */
+  /** CRICKET — season futures (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/futures` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_futures: Wrapper<Row[], EspnSeasonFuturesParams & LeagueParam>;
-  /** CRICKET — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  /** CRICKET — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_group: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
-  /** CRICKET — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  /** CRICKET — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_group_children: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
-  /** CRICKET — season group teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/teams` */
+  /** CRICKET — season group teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/teams` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_group_teams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam>;
-  /** CRICKET — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  /** CRICKET — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_groups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
-  /** CRICKET — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}` */
+  /** CRICKET — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
-  /** CRICKET — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/athletes` */
+  /** CRICKET — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/athletes` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_players: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
-  /** CRICKET — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/season` */
+  /** CRICKET — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/season` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
-  /** CRICKET — season powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/powerindex[/{team_id}]` */
+  /** CRICKET — season powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/powerindex[/{team_id}]` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_powerindex: Wrapper<Row[], EspnSeasonPowerindexParams & LeagueParam>;
-  /** CRICKET — season powerindex leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/powerindex/leaders` */
+  /** CRICKET — season powerindex leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/powerindex/leaders` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_powerindex_leaders: Wrapper<Row[], EspnSeasonPowerindexLeadersParams & LeagueParam>;
-  /** CRICKET — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  /** CRICKET — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/teams/{team_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
-  /** CRICKET — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/teams` */
+  /** CRICKET — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/teams` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
-  /** CRICKET — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}` */
+  /** CRICKET — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
-  /** CRICKET — season type corrections (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/corrections` */
+  /** CRICKET — season type corrections (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/corrections` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_type_corrections: Wrapper<Row[], EspnSeasonTypeCorrectionsParams & LeagueParam>;
-  /** CRICKET — season type leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/leaders` */
+  /** CRICKET — season type leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/leaders` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_type_leaders: Wrapper<Row[], EspnSeasonTypeLeadersParams & LeagueParam>;
-  /** CRICKET — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types` */
+  /** CRICKET — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
-  /** CRICKET — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` */
+  /** CRICKET — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_week: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
   /** Pre-v4 name of `espn_cricket_season_week_games`: forwards to it and warns once per process. @deprecated Renamed `espn_cricket_season_week_games` in v4. */
   espn_cricket_season_week_events: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
-  /** CRICKET — season week games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events` */
+  /** CRICKET — season week games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_week_games: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
-  /** CRICKET — season week powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/powerindex` */
+  /** CRICKET — season week powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/powerindex` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_week_powerindex: Wrapper<Row[], EspnSeasonWeekPowerindexParams & LeagueParam>;
-  /** CRICKET — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks` */
+  /** CRICKET — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_season_weeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
-  /** CRICKET — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons` */
+  /** CRICKET — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
   /** CRICKET — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/cricket/{league}/standings` */
   espn_cricket_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
-  /** CRICKET — standings core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/standings` */
+  /** CRICKET — standings core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/standings` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_standings_core: Wrapper<Row[], EspnStandingsCoreParams & LeagueParam>;
   /** CRICKET — statistics league (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/statistics` */
   espn_cricket_statistics_league: Wrapper<Row[], EspnStatisticsLeagueParams & LeagueParam>;
   /** CRICKET — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/summary` */
   espn_cricket_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
-  /** CRICKET — talentpicks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/talentpicks` */
+  /** CRICKET — talentpicks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/talentpicks` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_talentpicks: Wrapper<Row[], EspnTalentpicksParams & LeagueParam>;
   /** CRICKET — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}` */
   espn_cricket_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
-  /** CRICKET — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/teams/{team_id}` */
+  /** CRICKET — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/teams/{team_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
   /** CRICKET — team depthcharts (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/depthcharts` */
   espn_cricket_team_depthcharts: Wrapper<Row[], EspnTeamDepthchartsParams & LeagueParam>;
@@ -6743,17 +6743,17 @@ export interface CricketWrappers {
   espn_cricket_team_schedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
   /** CRICKET — team transactions (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/transactions` */
   espn_cricket_team_transactions: Wrapper<Row[], EspnTeamTransactionsParams & LeagueParam>;
-  /** CRICKET — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/teams` */
+  /** CRICKET — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/teams` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
   /** CRICKET — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams` */
   espn_cricket_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
-  /** CRICKET — tournaments (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/tournaments` */
+  /** CRICKET — tournaments (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/tournaments` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_tournaments: Wrapper<Row[], EspnTournamentsParams & LeagueParam>;
   /** CRICKET — transactions (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/transactions` */
   espn_cricket_transactions: Wrapper<Row[], EspnTransactionsParams & LeagueParam>;
-  /** CRICKET — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/venues/{venue_id}` */
+  /** CRICKET — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/venues/{venue_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_venue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
-  /** CRICKET — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/venues` */
+  /** CRICKET — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/venues` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_venues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
   /** Pre-v4 name of `espnCricketPlayerAwards`: forwards to it and warns once per process. @deprecated Renamed `espnCricketPlayerAwards` in v4. */
   espnCricketAthleteAwards: Wrapper<Row[], EspnAthleteAwardsParams & LeagueParam>;
@@ -6793,17 +6793,17 @@ export interface CricketWrappers {
   espnCricketAthleteStats: Wrapper<Row[], EspnAthleteStatsParams & LeagueParam>;
   /** Pre-v4 name of `espnCricketPlayerVsPlayer`: forwards to it and warns once per process. @deprecated Renamed `espnCricketPlayerVsPlayer` in v4. */
   espnCricketAthleteVsAthlete: Wrapper<Row[], EspnAthleteVsAthleteParams & LeagueParam>;
-  /** CRICKET — award (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/awards/{award_id}` */
+  /** CRICKET — award (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/awards/{award_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketAward: Wrapper<Row[], EspnAwardParams & LeagueParam>;
-  /** CRICKET — awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/awards` */
+  /** CRICKET — awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/awards` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketAwards: Wrapper<Row[], EspnAwardsParams & LeagueParam>;
   /** CRICKET — calendar (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/calendar` */
   espnCricketCalendar: Wrapper<Row[], EspnCalendarParams & LeagueParam>;
-  /** CRICKET — coach (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}` */
+  /** CRICKET — coach (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketCoach: Wrapper<Row[], EspnCoachParams & LeagueParam>;
-  /** CRICKET — coach record (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}/record/{record_type}` */
+  /** CRICKET — coach record (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}/record/{record_type}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketCoachRecord: Wrapper<Row[], EspnCoachRecordParams & LeagueParam>;
-  /** CRICKET — coach season (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}/seasons/{season}` */
+  /** CRICKET — coach season (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}/seasons/{season}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketCoachSeason: Wrapper<Row[], EspnCoachSeasonParams & LeagueParam>;
   /** CRICKET — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/groups` */
   espnCricketConferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
@@ -6861,185 +6861,185 @@ export interface CricketWrappers {
   espnCricketEventStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
   /** CRICKET — fpi (ESPN site.web.api.espn.com (FPI, fitt v3)). `GET https://site.web.api.espn.com/apis/fitt/v3/sports/cricket/{league}/powerindex` */
   espnCricketFpi: Wrapper<Row[], EspnFpiParams & LeagueParam>;
-  /** CRICKET — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/franchises/{franchise_id}` */
+  /** CRICKET — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/franchises/{franchise_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketFranchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
-  /** CRICKET — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/franchises` */
+  /** CRICKET — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/franchises` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketFranchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
-  /** CRICKET — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}` */
+  /** CRICKET — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
-  /** CRICKET — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  /** CRICKET — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
-  /** CRICKET — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  /** CRICKET — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
-  /** CRICKET — game leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/leaders` */
+  /** CRICKET — game leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/leaders` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameLeaders: Wrapper<Row[], EspnEventLeadersParams & LeagueParam>;
-  /** CRICKET — game odds (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/odds` */
+  /** CRICKET — game odds (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/odds` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameOdds: Wrapper<Row[], EspnEventOddsParams & LeagueParam>;
-  /** CRICKET — game official detail (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/officials/{official_id}` */
+  /** CRICKET — game official detail (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/officials/{official_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameOfficialDetail: Wrapper<Row[], EspnEventOfficialDetailParams & LeagueParam>;
-  /** CRICKET — game officials (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/officials` */
+  /** CRICKET — game officials (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/officials` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameOfficials: Wrapper<Row[], EspnEventOfficialsParams & LeagueParam>;
-  /** CRICKET — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  /** CRICKET — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGamePlay: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
-  /** CRICKET — game play personnel (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}/personnel` */
+  /** CRICKET — game play personnel (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}/personnel` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGamePlayPersonnel: Wrapper<Row[], EspnEventPlayPersonnelParams & LeagueParam>;
-  /** CRICKET — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  /** CRICKET — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/plays` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGamePlays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
-  /** CRICKET — game powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/powerindex` */
+  /** CRICKET — game powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/powerindex` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGamePowerindex: Wrapper<Row[], EspnEventPowerindexParams & LeagueParam>;
-  /** CRICKET — game predictor (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/predictor` */
+  /** CRICKET — game predictor (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/predictor` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGamePredictor: Wrapper<Row[], EspnEventPredictorParams & LeagueParam>;
-  /** CRICKET — game probabilities (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/probabilities` */
+  /** CRICKET — game probabilities (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/probabilities` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameProbabilities: Wrapper<Row[], EspnEventProbabilitiesParams & LeagueParam>;
-  /** CRICKET — game propbets (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/propbets` */
+  /** CRICKET — game propbets (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/propbets` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGamePropbets: Wrapper<Row[], EspnEventPropbetsParams & LeagueParam>;
-  /** CRICKET — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events` */
+  /** CRICKET — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
-  /** CRICKET — game scoringplays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/scoringplays` */
+  /** CRICKET — game scoringplays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/scoringplays` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameScoringplays: Wrapper<Row[], EspnEventScoringplaysParams & LeagueParam>;
-  /** CRICKET — game situation (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/situation` */
+  /** CRICKET — game situation (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/situation` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameSituation: Wrapper<Row[], EspnEventSituationParams & LeagueParam>;
-  /** CRICKET — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  /** CRICKET — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/status` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
-  /** CRICKET — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  /** CRICKET — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
-  /** CRICKET — game team leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/leaders` */
+  /** CRICKET — game team leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/leaders` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameTeamLeaders: Wrapper<Row[], EspnEventCompetitorLeadersParams & LeagueParam>;
-  /** CRICKET — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  /** CRICKET — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
-  /** CRICKET — game team record (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/record` */
+  /** CRICKET — game team record (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/record` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameTeamRecord: Wrapper<Row[], EspnEventCompetitorRecordParams & LeagueParam>;
-  /** CRICKET — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  /** CRICKET — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameTeamRoster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
-  /** CRICKET — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  /** CRICKET — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
-  /** CRICKET — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  /** CRICKET — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketGameTeamStatistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
   /** CRICKET — injuries (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/injuries` */
   espnCricketInjuries: Wrapper<Row[], EspnInjuriesParams & LeagueParam>;
   /** CRICKET — leaders (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/statistics/byathlete` */
   espnCricketLeaders: Wrapper<Row[], EspnLeadersParams & LeagueParam>;
-  /** CRICKET — leaders core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/leaders` */
+  /** CRICKET — leaders core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/leaders` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketLeadersCore: Wrapper<Row[], EspnLeadersCoreParams & LeagueParam>;
-  /** CRICKET — league notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/notes` */
+  /** CRICKET — league notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/notes` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketLeagueNotes: Wrapper<Row[], EspnLeagueNotesParams & LeagueParam>;
-  /** CRICKET — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}` */
+  /** CRICKET — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
   /** CRICKET — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/news` */
   espnCricketNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
-  /** CRICKET — player awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/awards` */
+  /** CRICKET — player awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/awards` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerAwards: Wrapper<Row[], EspnAthleteAwardsParams & LeagueParam>;
   /** CRICKET — player bio (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}/bio` */
   espnCricketPlayerBio: Wrapper<Row[], EspnAthleteBioParams & LeagueParam>;
-  /** CRICKET — player career stats (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/statistics[/{stat_type}]` */
+  /** CRICKET — player career stats (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/statistics[/{stat_type}]` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerCareerStats: Wrapper<Row[], EspnAthleteCareerStatsParams & LeagueParam>;
-  /** CRICKET — player contracts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/contracts` */
+  /** CRICKET — player contracts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/contracts` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerContracts: Wrapper<Row[], EspnAthleteContractsParams & LeagueParam>;
-  /** CRICKET — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}` */
+  /** CRICKET — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerCore: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
-  /** CRICKET — player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/eventlog` */
+  /** CRICKET — player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/eventlog` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams & LeagueParam>;
   /** CRICKET — player gamelog (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/athletes/{athlete_id}/gamelog` */
   espnCricketPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams & LeagueParam>;
   /** CRICKET — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}` */
   espnCricketPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam>;
-  /** CRICKET — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/injuries` */
+  /** CRICKET — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams & LeagueParam>;
   /** CRICKET — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}/news` */
   espnCricketPlayerNews: Wrapper<Row[], EspnAthleteNewsParams & LeagueParam>;
-  /** CRICKET — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/notes` */
+  /** CRICKET — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/notes` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams & LeagueParam>;
   /** CRICKET — player overview (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/athletes/{athlete_id}/overview` */
   espnCricketPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams & LeagueParam>;
-  /** CRICKET — player records (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/records` */
+  /** CRICKET — player records (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/records` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerRecords: Wrapper<Row[], EspnAthleteRecordsParams & LeagueParam>;
-  /** CRICKET — player seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/seasons` */
+  /** CRICKET — player seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/seasons` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerSeasons: Wrapper<Row[], EspnAthleteSeasonsParams & LeagueParam>;
-  /** CRICKET — players index (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes` */
+  /** CRICKET — players index (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayersIndex: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
   /** CRICKET — player splits (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/athletes/{athlete_id}/splits` */
   espnCricketPlayerSplits: Wrapper<Row[], EspnAthleteSplitsParams & LeagueParam>;
-  /** CRICKET — player statisticslog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/statisticslog` */
+  /** CRICKET — player statisticslog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/statisticslog` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerStatisticslog: Wrapper<Row[], EspnAthleteStatisticslogParams & LeagueParam>;
   /** CRICKET — player stats (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/athletes/{athlete_id}/stats` */
   espnCricketPlayerStats: Wrapper<Row[], EspnAthleteStatsParams & LeagueParam>;
-  /** CRICKET — player vs player (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/vsathlete/{opp_id}` */
+  /** CRICKET — player vs player (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/vsathlete/{opp_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerVsPlayer: Wrapper<Row[], EspnAthleteVsAthleteParams & LeagueParam>;
-  /** CRICKET — position (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/positions/{position_id}` */
+  /** CRICKET — position (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/positions/{position_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPosition: Wrapper<Row[], EspnPositionParams & LeagueParam>;
-  /** CRICKET — positions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/positions` */
+  /** CRICKET — positions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/positions` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPositions: Wrapper<Row[], EspnPositionsParams & LeagueParam>;
   /** CRICKET — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/scoreboard` */
   espnCricketScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
   /** Pre-v4 name of `espnCricketSeasonPlayers`: forwards to it and warns once per process. @deprecated Renamed `espnCricketSeasonPlayers` in v4. */
   espnCricketSeasonAthletes: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
-  /** CRICKET — season awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/awards` */
+  /** CRICKET — season awards (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/awards` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonAwards: Wrapper<Row[], EspnSeasonAwardsParams & LeagueParam>;
-  /** CRICKET — season coaches (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/coaches` */
+  /** CRICKET — season coaches (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/coaches` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonCoaches: Wrapper<Row[], EspnSeasonCoachesParams & LeagueParam>;
-  /** CRICKET — season draft (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/draft` */
+  /** CRICKET — season draft (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/draft` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonDraft: Wrapper<Row[], EspnSeasonDraftParams & LeagueParam>;
-  /** CRICKET — season draft round picks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/draft/rounds/{round_num}/picks` */
+  /** CRICKET — season draft round picks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/draft/rounds/{round_num}/picks` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonDraftRoundPicks: Wrapper<Row[], EspnSeasonDraftRoundPicksParams & LeagueParam>;
-  /** CRICKET — season freeagents (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/freeagents` */
+  /** CRICKET — season freeagents (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/freeagents` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonFreeagents: Wrapper<Row[], EspnSeasonFreeagentsParams & LeagueParam>;
-  /** CRICKET — season futures (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/futures` */
+  /** CRICKET — season futures (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/futures` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonFutures: Wrapper<Row[], EspnSeasonFuturesParams & LeagueParam>;
-  /** CRICKET — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  /** CRICKET — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
-  /** CRICKET — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  /** CRICKET — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
-  /** CRICKET — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  /** CRICKET — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
-  /** CRICKET — season group teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/teams` */
+  /** CRICKET — season group teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/teams` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonGroupTeams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam>;
-  /** CRICKET — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}` */
+  /** CRICKET — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
-  /** CRICKET — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/athletes` */
+  /** CRICKET — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/athletes` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonPlayers: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
-  /** CRICKET — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/season` */
+  /** CRICKET — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/season` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
-  /** CRICKET — season powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/powerindex[/{team_id}]` */
+  /** CRICKET — season powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/powerindex[/{team_id}]` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonPowerindex: Wrapper<Row[], EspnSeasonPowerindexParams & LeagueParam>;
-  /** CRICKET — season powerindex leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/powerindex/leaders` */
+  /** CRICKET — season powerindex leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/powerindex/leaders` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonPowerindexLeaders: Wrapper<Row[], EspnSeasonPowerindexLeadersParams & LeagueParam>;
-  /** CRICKET — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons` */
+  /** CRICKET — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
-  /** CRICKET — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  /** CRICKET — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/teams/{team_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
-  /** CRICKET — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/teams` */
+  /** CRICKET — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/teams` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
-  /** CRICKET — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}` */
+  /** CRICKET — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
-  /** CRICKET — season type corrections (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/corrections` */
+  /** CRICKET — season type corrections (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/corrections` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonTypeCorrections: Wrapper<Row[], EspnSeasonTypeCorrectionsParams & LeagueParam>;
-  /** CRICKET — season type leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/leaders` */
+  /** CRICKET — season type leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/leaders` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonTypeLeaders: Wrapper<Row[], EspnSeasonTypeLeadersParams & LeagueParam>;
-  /** CRICKET — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types` */
+  /** CRICKET — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
-  /** CRICKET — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` */
+  /** CRICKET — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonWeek: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
   /** Pre-v4 name of `espnCricketSeasonWeekGames`: forwards to it and warns once per process. @deprecated Renamed `espnCricketSeasonWeekGames` in v4. */
   espnCricketSeasonWeekEvents: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
-  /** CRICKET — season week games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events` */
+  /** CRICKET — season week games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonWeekGames: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
-  /** CRICKET — season week powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/powerindex` */
+  /** CRICKET — season week powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/powerindex` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonWeekPowerindex: Wrapper<Row[], EspnSeasonWeekPowerindexParams & LeagueParam>;
-  /** CRICKET — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks` */
+  /** CRICKET — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/types/{season_type}/weeks` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketSeasonWeeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
   /** CRICKET — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/cricket/{league}/standings` */
   espnCricketStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
-  /** CRICKET — standings core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/standings` */
+  /** CRICKET — standings core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/standings` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketStandingsCore: Wrapper<Row[], EspnStandingsCoreParams & LeagueParam>;
   /** CRICKET — statistics league (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/statistics` */
   espnCricketStatisticsLeague: Wrapper<Row[], EspnStatisticsLeagueParams & LeagueParam>;
   /** CRICKET — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/summary` */
   espnCricketSummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
-  /** CRICKET — talentpicks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/talentpicks` */
+  /** CRICKET — talentpicks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/talentpicks` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketTalentpicks: Wrapper<Row[], EspnTalentpicksParams & LeagueParam>;
   /** CRICKET — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}` */
   espnCricketTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
-  /** CRICKET — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/teams/{team_id}` */
+  /** CRICKET — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/teams/{team_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
   /** CRICKET — team depthcharts (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/depthcharts` */
   espnCricketTeamDepthcharts: Wrapper<Row[], EspnTeamDepthchartsParams & LeagueParam>;
@@ -7057,19 +7057,19 @@ export interface CricketWrappers {
   espnCricketTeamRoster: Wrapper<Row[], EspnTeamRosterParams & LeagueParam>;
   /** CRICKET — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/schedule` */
   espnCricketTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
-  /** CRICKET — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/teams` */
+  /** CRICKET — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/teams` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
   /** CRICKET — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams` */
   espnCricketTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
   /** CRICKET — team transactions (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/transactions` */
   espnCricketTeamTransactions: Wrapper<Row[], EspnTeamTransactionsParams & LeagueParam>;
-  /** CRICKET — tournaments (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/tournaments` */
+  /** CRICKET — tournaments (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/tournaments` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketTournaments: Wrapper<Row[], EspnTournamentsParams & LeagueParam>;
   /** CRICKET — transactions (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/transactions` */
   espnCricketTransactions: Wrapper<Row[], EspnTransactionsParams & LeagueParam>;
-  /** CRICKET — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/venues/{venue_id}` */
+  /** CRICKET — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/venues/{venue_id}` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
-  /** CRICKET — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/venues` */
+  /** CRICKET — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/venues` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
 }
 
@@ -7265,7 +7265,7 @@ export interface EplWrappers {
   espn_epl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** EPL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/athletes/{athlete_id}` */
   espn_epl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** EPL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/athletes/{athlete_id}/injuries` */
+  /** EPL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_epl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** EPL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/athletes/{athlete_id}/news` */
   espn_epl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -7583,7 +7583,7 @@ export interface EplWrappers {
   espnEplPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** EPL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/athletes/{athlete_id}` */
   espnEplPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** EPL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/athletes/{athlete_id}/injuries` */
+  /** EPL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnEplPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** EPL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/athletes/{athlete_id}/news` */
   espnEplPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -7815,7 +7815,7 @@ export interface FibaWrappers {
   espn_fiba_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** FIBA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/athletes/{athlete_id}` */
   espn_fiba_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** FIBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/fiba/athletes/{athlete_id}/injuries` */
+  /** FIBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/fiba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_fiba_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** FIBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/athletes/{athlete_id}/news` */
   espn_fiba_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -8039,7 +8039,7 @@ export interface FibaWrappers {
   espnFibaPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** FIBA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/athletes/{athlete_id}` */
   espnFibaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** FIBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/fiba/athletes/{athlete_id}/injuries` */
+  /** FIBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/fiba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnFibaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** FIBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/athletes/{athlete_id}/news` */
   espnFibaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -9195,7 +9195,7 @@ export interface LaligaWrappers {
   espn_laliga_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** LALIGA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/athletes/{athlete_id}` */
   espn_laliga_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** LALIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/athletes/{athlete_id}/injuries` */
+  /** LALIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_laliga_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** LALIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/athletes/{athlete_id}/news` */
   espn_laliga_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -9511,7 +9511,7 @@ export interface LaligaWrappers {
   espnLaligaPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** LALIGA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/athletes/{athlete_id}` */
   espnLaligaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** LALIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/athletes/{athlete_id}/injuries` */
+  /** LALIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnLaligaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** LALIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/athletes/{athlete_id}/news` */
   espnLaligaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -9831,7 +9831,7 @@ export interface LigamxWrappers {
   espn_ligamx_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** LIGAMX — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}` */
   espn_ligamx_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** LIGAMX — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1/athletes/{athlete_id}/injuries` */
+  /** LIGAMX — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_ligamx_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** LIGAMX — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}/news` */
   espn_ligamx_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -10147,7 +10147,7 @@ export interface LigamxWrappers {
   espnLigamxPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** LIGAMX — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}` */
   espnLigamxPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** LIGAMX — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1/athletes/{athlete_id}/injuries` */
+  /** LIGAMX — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnLigamxPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** LIGAMX — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}/news` */
   espnLigamxPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -10467,7 +10467,7 @@ export interface Ligue1Wrappers {
   espn_ligue1_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** LIGUE1 — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/athletes/{athlete_id}` */
   espn_ligue1_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** LIGUE1 — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1/athletes/{athlete_id}/injuries` */
+  /** LIGUE1 — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_ligue1_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** LIGUE1 — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/athletes/{athlete_id}/news` */
   espn_ligue1_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -10783,7 +10783,7 @@ export interface Ligue1Wrappers {
   espnLigue1PlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** LIGUE1 — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/athletes/{athlete_id}` */
   espnLigue1PlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** LIGUE1 — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1/athletes/{athlete_id}/injuries` */
+  /** LIGUE1 — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnLigue1PlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** LIGUE1 — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/athletes/{athlete_id}/news` */
   espnLigue1PlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -11113,7 +11113,7 @@ export interface MbbWrappers {
   espn_mbb_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** MBB — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/athletes/{athlete_id}` */
   espn_mbb_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/athletes/{athlete_id}/injuries` */
+  /** MBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_mbb_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** MBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/athletes/{athlete_id}/news` */
   espn_mbb_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -11453,7 +11453,7 @@ export interface MbbWrappers {
   espnMbbPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** MBB — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/athletes/{athlete_id}` */
   espnMbbPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/athletes/{athlete_id}/injuries` */
+  /** MBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnMbbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** MBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/athletes/{athlete_id}/news` */
   espnMbbPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -11907,7 +11907,7 @@ export interface MchWrappers {
   espn_mch_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** MCH — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/athletes/{athlete_id}` */
   espn_mch_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/athletes/{athlete_id}/injuries` */
+  /** MCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_mch_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** MCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/athletes/{athlete_id}/news` */
   espn_mch_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -12237,7 +12237,7 @@ export interface MchWrappers {
   espnMchPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** MCH — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/athletes/{athlete_id}` */
   espnMchPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/athletes/{athlete_id}/injuries` */
+  /** MCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnMchPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** MCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/athletes/{athlete_id}/news` */
   espnMchPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -12585,7 +12585,7 @@ export interface MlbWrappers {
   espn_mlb_player_hotzones: Wrapper<Row[], EspnAthleteHotzonesParams>;
   /** MLB — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/athletes/{athlete_id}` */
   espn_mlb_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MLB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/{athlete_id}/injuries` */
+  /** MLB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_mlb_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** MLB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/athletes/{athlete_id}/news` */
   espn_mlb_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -12915,7 +12915,7 @@ export interface MlbWrappers {
   espnMlbPlayerHotzones: Wrapper<Row[], EspnAthleteHotzonesParams>;
   /** MLB — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/athletes/{athlete_id}` */
   espnMlbPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MLB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/{athlete_id}/injuries` */
+  /** MLB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnMlbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** MLB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/athletes/{athlete_id}/news` */
   espnMlbPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -14017,7 +14017,7 @@ export interface MlsWrappers {
   espn_mls_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** MLS — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}` */
   espn_mls_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MLS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/athletes/{athlete_id}/injuries` */
+  /** MLS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_mls_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** MLS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}/news` */
   espn_mls_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -14335,7 +14335,7 @@ export interface MlsWrappers {
   espnMlsPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** MLS — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}` */
   espnMlsPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MLS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/athletes/{athlete_id}/injuries` */
+  /** MLS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnMlsPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** MLS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}/news` */
   espnMlsPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -14713,7 +14713,7 @@ export interface NbaWrappers {
   espn_nba_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/athletes/{athlete_id}` */
   espn_nba_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/{athlete_id}/injuries` */
+  /** NBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nba_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/athletes/{athlete_id}/news` */
   espn_nba_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -15039,7 +15039,7 @@ export interface NbaWrappers {
   espnNbaPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/athletes/{athlete_id}` */
   espnNbaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/{athlete_id}/injuries` */
+  /** NBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/athletes/{athlete_id}/news` */
   espnNbaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -15783,7 +15783,7 @@ export interface NbaglWrappers {
   espn_nbagl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBAGL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/athletes/{athlete_id}` */
   espn_nbagl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBAGL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-development/athletes/{athlete_id}/injuries` */
+  /** NBAGL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-development/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbagl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBAGL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/athletes/{athlete_id}/news` */
   espn_nbagl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -16007,7 +16007,7 @@ export interface NbaglWrappers {
   espnNbaglPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBAGL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/athletes/{athlete_id}` */
   espnNbaglPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBAGL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-development/athletes/{athlete_id}/injuries` */
+  /** NBAGL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-development/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaglPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBAGL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/athletes/{athlete_id}/news` */
   espnNbaglPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -16235,7 +16235,7 @@ export interface NbaslCaWrappers {
   espn_nbasl_ca_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_CA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/athletes/{athlete_id}` */
   espn_nbasl_ca_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_CA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-california/athletes/{athlete_id}/injuries` */
+  /** NBASL_CA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-california/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_ca_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_CA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/athletes/{athlete_id}/news` */
   espn_nbasl_ca_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -16459,7 +16459,7 @@ export interface NbaslCaWrappers {
   espnNbaslCaPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_CA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/athletes/{athlete_id}` */
   espnNbaslCaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_CA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-california/athletes/{athlete_id}/injuries` */
+  /** NBASL_CA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-california/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslCaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_CA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/athletes/{athlete_id}/news` */
   espnNbaslCaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -16687,7 +16687,7 @@ export interface NbaslGsWrappers {
   espn_nbasl_gs_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_GS — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/athletes/{athlete_id}` */
   espn_nbasl_gs_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_GS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/athletes/{athlete_id}/injuries` */
+  /** NBASL_GS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_gs_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_GS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/athletes/{athlete_id}/news` */
   espn_nbasl_gs_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -16911,7 +16911,7 @@ export interface NbaslGsWrappers {
   espnNbaslGsPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_GS — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/athletes/{athlete_id}` */
   espnNbaslGsPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_GS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/athletes/{athlete_id}/injuries` */
+  /** NBASL_GS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslGsPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_GS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/athletes/{athlete_id}/news` */
   espnNbaslGsPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -17139,7 +17139,7 @@ export interface NbaslLvWrappers {
   espn_nbasl_lv_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_LV — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/athletes/{athlete_id}` */
   espn_nbasl_lv_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_LV — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-las-vegas/athletes/{athlete_id}/injuries` */
+  /** NBASL_LV — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-las-vegas/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_lv_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_LV — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/athletes/{athlete_id}/news` */
   espn_nbasl_lv_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -17363,7 +17363,7 @@ export interface NbaslLvWrappers {
   espnNbaslLvPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_LV — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/athletes/{athlete_id}` */
   espnNbaslLvPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_LV — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-las-vegas/athletes/{athlete_id}/injuries` */
+  /** NBASL_LV — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-las-vegas/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslLvPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_LV — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/athletes/{athlete_id}/news` */
   espnNbaslLvPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -17591,7 +17591,7 @@ export interface NbaslOrlWrappers {
   espn_nbasl_orl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_ORL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/athletes/{athlete_id}` */
   espn_nbasl_orl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_ORL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-orlando/athletes/{athlete_id}/injuries` */
+  /** NBASL_ORL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-orlando/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_orl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_ORL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/athletes/{athlete_id}/news` */
   espn_nbasl_orl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -17815,7 +17815,7 @@ export interface NbaslOrlWrappers {
   espnNbaslOrlPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_ORL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/athletes/{athlete_id}` */
   espnNbaslOrlPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_ORL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-orlando/athletes/{athlete_id}/injuries` */
+  /** NBASL_ORL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-orlando/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslOrlPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_ORL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/athletes/{athlete_id}/news` */
   espnNbaslOrlPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -18043,7 +18043,7 @@ export interface NbaslSacWrappers {
   espn_nbasl_sac_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_SAC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/athletes/{athlete_id}` */
   espn_nbasl_sac_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_SAC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-sacramento/athletes/{athlete_id}/injuries` */
+  /** NBASL_SAC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-sacramento/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_sac_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_SAC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/athletes/{athlete_id}/news` */
   espn_nbasl_sac_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -18267,7 +18267,7 @@ export interface NbaslSacWrappers {
   espnNbaslSacPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_SAC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/athletes/{athlete_id}` */
   espnNbaslSacPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_SAC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-sacramento/athletes/{athlete_id}/injuries` */
+  /** NBASL_SAC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-sacramento/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslSacPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_SAC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/athletes/{athlete_id}/news` */
   espnNbaslSacPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -18495,7 +18495,7 @@ export interface NbaslUtWrappers {
   espn_nbasl_ut_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_UT — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/athletes/{athlete_id}` */
   espn_nbasl_ut_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_UT — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-utah/athletes/{athlete_id}/injuries` */
+  /** NBASL_UT — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-utah/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_ut_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_UT — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/athletes/{athlete_id}/news` */
   espn_nbasl_ut_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -18719,7 +18719,7 @@ export interface NbaslUtWrappers {
   espnNbaslUtPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBASL_UT — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/athletes/{athlete_id}` */
   espnNbaslUtPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBASL_UT — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-utah/athletes/{athlete_id}/injuries` */
+  /** NBASL_UT — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-utah/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslUtPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBASL_UT — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/athletes/{athlete_id}/news` */
   espnNbaslUtPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -18947,7 +18947,7 @@ export interface NblWrappers {
   espn_nbl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/athletes/{athlete_id}` */
   espn_nbl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nbl/athletes/{athlete_id}/injuries` */
+  /** NBL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nbl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/athletes/{athlete_id}/news` */
   espn_nbl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -19171,7 +19171,7 @@ export interface NblWrappers {
   espnNblPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NBL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/athletes/{athlete_id}` */
   espnNblPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NBL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nbl/athletes/{athlete_id}/injuries` */
+  /** NBL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nbl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNblPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NBL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/athletes/{athlete_id}/news` */
   espnNblPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -19497,7 +19497,7 @@ export interface NflWrappers {
   espn_nfl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/athletes/{athlete_id}` */
   espn_nfl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/{athlete_id}/injuries` */
+  /** NFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nfl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/athletes/{athlete_id}/news` */
   espn_nfl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -19827,7 +19827,7 @@ export interface NflWrappers {
   espnNflPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/athletes/{athlete_id}` */
   espnNflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/{athlete_id}/injuries` */
+  /** NFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/athletes/{athlete_id}/news` */
   espnNflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -20609,7 +20609,7 @@ export interface NhlWrappers {
   espn_nhl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NHL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/athletes/{athlete_id}` */
   espn_nhl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NHL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/{athlete_id}/injuries` */
+  /** NHL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nhl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NHL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/athletes/{athlete_id}/news` */
   espn_nhl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -20927,7 +20927,7 @@ export interface NhlWrappers {
   espnNhlPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NHL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/athletes/{athlete_id}` */
   espnNhlPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NHL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/{athlete_id}/injuries` */
+  /** NHL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNhlPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NHL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/athletes/{athlete_id}/news` */
   espnNhlPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -21907,7 +21907,7 @@ export interface NwslWrappers {
   espn_nwsl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NWSL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}` */
   espn_nwsl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NWSL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/athletes/{athlete_id}/injuries` */
+  /** NWSL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nwsl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NWSL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}/news` */
   espn_nwsl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -22223,7 +22223,7 @@ export interface NwslWrappers {
   espnNwslPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NWSL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}` */
   espnNwslPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NWSL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/athletes/{athlete_id}/injuries` */
+  /** NWSL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNwslPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** NWSL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}/news` */
   espnNwslPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -22535,7 +22535,7 @@ export interface OlympicsMbkWrappers {
   espn_olympics_mbk_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** OLYMPICS_MBK — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/athletes/{athlete_id}` */
   espn_olympics_mbk_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** OLYMPICS_MBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-olympics-basketball/athletes/{athlete_id}/injuries` */
+  /** OLYMPICS_MBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-olympics-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_olympics_mbk_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** OLYMPICS_MBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/athletes/{athlete_id}/news` */
   espn_olympics_mbk_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -22759,7 +22759,7 @@ export interface OlympicsMbkWrappers {
   espnOlympicsMbkPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** OLYMPICS_MBK — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/athletes/{athlete_id}` */
   espnOlympicsMbkPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** OLYMPICS_MBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-olympics-basketball/athletes/{athlete_id}/injuries` */
+  /** OLYMPICS_MBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-olympics-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnOlympicsMbkPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** OLYMPICS_MBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/athletes/{athlete_id}/news` */
   espnOlympicsMbkPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -22987,7 +22987,7 @@ export interface OlympicsWbkWrappers {
   espn_olympics_wbk_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** OLYMPICS_WBK — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/athletes/{athlete_id}` */
   espn_olympics_wbk_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** OLYMPICS_WBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-olympics-basketball/athletes/{athlete_id}/injuries` */
+  /** OLYMPICS_WBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-olympics-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_olympics_wbk_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** OLYMPICS_WBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/athletes/{athlete_id}/news` */
   espn_olympics_wbk_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -23211,7 +23211,7 @@ export interface OlympicsWbkWrappers {
   espnOlympicsWbkPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** OLYMPICS_WBK — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/athletes/{athlete_id}` */
   espnOlympicsWbkPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** OLYMPICS_WBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-olympics-basketball/athletes/{athlete_id}/injuries` */
+  /** OLYMPICS_WBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-olympics-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnOlympicsWbkPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** OLYMPICS_WBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/athletes/{athlete_id}/news` */
   espnOlympicsWbkPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -24051,7 +24051,7 @@ export interface SerieaWrappers {
   espn_seriea_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** SERIEA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/athletes/{athlete_id}` */
   espn_seriea_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** SERIEA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/athletes/{athlete_id}/injuries` */
+  /** SERIEA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_seriea_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** SERIEA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/athletes/{athlete_id}/news` */
   espn_seriea_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -24367,7 +24367,7 @@ export interface SerieaWrappers {
   espnSerieaPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** SERIEA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/athletes/{athlete_id}` */
   espnSerieaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** SERIEA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/athletes/{athlete_id}/injuries` */
+  /** SERIEA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnSerieaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** SERIEA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/athletes/{athlete_id}/news` */
   espnSerieaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -24687,7 +24687,7 @@ export interface SoccerWrappers {
   espn_soccer_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams & LeagueParam>;
   /** SOCCER — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/athletes/{athlete_id}` */
   espn_soccer_player_info: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam>;
-  /** SOCCER — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/athletes/{athlete_id}/injuries` */
+  /** SOCCER — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_soccer_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams & LeagueParam>;
   /** SOCCER — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/athletes/{athlete_id}/news` */
   espn_soccer_player_news: Wrapper<Row[], EspnAthleteNewsParams & LeagueParam>;
@@ -25003,7 +25003,7 @@ export interface SoccerWrappers {
   espnSoccerPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams & LeagueParam>;
   /** SOCCER — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/athletes/{athlete_id}` */
   espnSoccerPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam>;
-  /** SOCCER — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/athletes/{athlete_id}/injuries` */
+  /** SOCCER — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnSoccerPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams & LeagueParam>;
   /** SOCCER — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/athletes/{athlete_id}/news` */
   espnSoccerPlayerNews: Wrapper<Row[], EspnAthleteNewsParams & LeagueParam>;
@@ -25545,7 +25545,7 @@ export interface UclWrappers {
   espn_ucl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UCL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}` */
   espn_ucl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UCL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/athletes/{athlete_id}/injuries` */
+  /** UCL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_ucl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** UCL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}/news` */
   espn_ucl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -25863,7 +25863,7 @@ export interface UclWrappers {
   espnUclPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UCL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}` */
   espnUclPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UCL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/athletes/{athlete_id}/injuries` */
+  /** UCL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnUclPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** UCL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}/news` */
   espnUclPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -26183,7 +26183,7 @@ export interface UelWrappers {
   espn_uel_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UEL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}` */
   espn_uel_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UEL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa/athletes/{athlete_id}/injuries` */
+  /** UEL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_uel_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** UEL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}/news` */
   espn_uel_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -26499,7 +26499,7 @@ export interface UelWrappers {
   espnUelPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UEL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}` */
   espnUelPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UEL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa/athletes/{athlete_id}/injuries` */
+  /** UEL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnUelPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** UEL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}/news` */
   espnUelPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -26821,7 +26821,7 @@ export interface UflWrappers {
   espn_ufl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/athletes/{athlete_id}` */
   espn_ufl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/ufl/athletes/{athlete_id}/injuries` */
+  /** UFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/ufl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_ufl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** UFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/athletes/{athlete_id}/news` */
   espn_ufl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -27139,7 +27139,7 @@ export interface UflWrappers {
   espnUflPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/athletes/{athlete_id}` */
   espnUflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/ufl/athletes/{athlete_id}/injuries` */
+  /** UFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/ufl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnUflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** UFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/athletes/{athlete_id}/news` */
   espnUflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -27469,7 +27469,7 @@ export interface WbbWrappers {
   espn_wbb_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WBB — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/athletes/{athlete_id}` */
   espn_wbb_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/athletes/{athlete_id}/injuries` */
+  /** WBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_wbb_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/athletes/{athlete_id}/news` */
   espn_wbb_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -27813,7 +27813,7 @@ export interface WbbWrappers {
   espnWbbPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WBB — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/athletes/{athlete_id}` */
   espnWbbPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/athletes/{athlete_id}/injuries` */
+  /** WBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnWbbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/athletes/{athlete_id}/news` */
   espnWbbPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -28151,7 +28151,7 @@ export interface WcWrappers {
   espn_wc_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}` */
   espn_wc_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world/athletes/{athlete_id}/injuries` */
+  /** WC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_wc_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}/news` */
   espn_wc_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -28467,7 +28467,7 @@ export interface WcWrappers {
   espnWcPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}` */
   espnWcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world/athletes/{athlete_id}/injuries` */
+  /** WC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnWcPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}/news` */
   espnWcPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -28787,7 +28787,7 @@ export interface WchWrappers {
   espn_wch_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WCH — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/athletes/{athlete_id}` */
   espn_wch_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/athletes/{athlete_id}/injuries` */
+  /** WCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_wch_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/athletes/{athlete_id}/news` */
   espn_wch_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -29117,7 +29117,7 @@ export interface WchWrappers {
   espnWchPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WCH — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/athletes/{athlete_id}` */
   espnWchPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/athletes/{athlete_id}/injuries` */
+  /** WCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnWchPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/athletes/{athlete_id}/news` */
   espnWchPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -29463,7 +29463,7 @@ export interface WnbaWrappers {
   espn_wnba_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WNBA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/athletes/{athlete_id}` */
   espn_wnba_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WNBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/athletes/{athlete_id}/injuries` */
+  /** WNBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_wnba_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WNBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/athletes/{athlete_id}/news` */
   espn_wnba_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -29795,7 +29795,7 @@ export interface WnbaWrappers {
   espnWnbaPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WNBA — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/athletes/{athlete_id}` */
   espnWnbaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WNBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/athletes/{athlete_id}/injuries` */
+  /** WNBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnWnbaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WNBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/athletes/{athlete_id}/news` */
   espnWnbaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -30563,7 +30563,7 @@ export interface WwcWrappers {
   espn_wwc_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WWC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}` */
   espn_wwc_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WWC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/athletes/{athlete_id}/injuries` */
+  /** WWC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_wwc_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WWC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}/news` */
   espn_wwc_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -30879,7 +30879,7 @@ export interface WwcWrappers {
   espnWwcPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WWC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}` */
   espnWwcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WWC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/athletes/{athlete_id}/injuries` */
+  /** WWC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnWwcPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** WWC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}/news` */
   espnWwcPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -31199,7 +31199,7 @@ export interface XflWrappers {
   espn_xfl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** XFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/athletes/{athlete_id}` */
   espn_xfl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** XFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/xfl/athletes/{athlete_id}/injuries` */
+  /** XFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/xfl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_xfl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** XFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/athletes/{athlete_id}/news` */
   espn_xfl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
@@ -31515,7 +31515,7 @@ export interface XflWrappers {
   espnXflPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** XFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/athletes/{athlete_id}` */
   espnXflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** XFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/xfl/athletes/{athlete_id}/injuries` */
+  /** XFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/xfl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnXflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
   /** XFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/athletes/{athlete_id}/news` */
   espnXflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;

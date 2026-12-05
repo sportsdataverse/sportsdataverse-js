@@ -28,8 +28,8 @@
       "rate": 1
     },
     "loaders": {
-      "filled": 16510,
-      "total": 16766,
+      "filled": 16518,
+      "total": 16774,
       "rate": 0.9847
     },
     "mlb": {
@@ -139,9 +139,9 @@
     }
   },
   "totals": {
-    "filled": 63691,
-    "total": 68364,
-    "rate": 0.9316
+    "filled": 63699,
+    "total": 68372,
+    "rate": 0.9317
   },
   "breaking_pages": 271
 }

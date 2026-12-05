@@ -6,7 +6,28 @@ and renders at <https://js.sportsdataverse.org/CHANGELOG>.
 
 ## Unreleased
 
+### BREAKING
+
+#### `espn_<league>_teams_core` parsed: the team URL column is `$ref`, not `team_$ref`
+
+_#144_
+
+- **ESPN:** `espn_<league>_teams_core({ parsed: true })` names its team URL column `$ref`, not `team_$ref` (mirrors sdv-py #1484): it reads the Core v2 team index with `parse_items`, where it used the Site v2 `parse_teams`. Read `row['$ref']` where you read `row['team_$ref']`. sdv-py also adds `count` and `page_count` columns; the JS rows do not carry them. Raw mode is unchanged.
+
+#### `espn_<league>_player_injuries` requires `season`
+
+_#144_
+
+- **ESPN:** `espn_<league>_player_injuries` (Core v2) takes a required `season` and requests `/seasons/{season}/athletes/{athlete_id}/injuries`; the unseasoned path answered 404 (a `NoDataError`). It takes `limit` and `page` (mirrors sdv-py #1484). A call without `season` is now a TypeScript type error and throws a missing-parameter error at runtime; since the old route never answered, no working call breaks.
+
 ### Changed
+
+#### Vendor sync to sportsdataverse-py `867313aa54`
+
+- The vendored sdv-py codegen YAML, returns schemas and `releases.yaml` follow sportsdataverse-py@867313aa541f5bc333c475c3253ba399448e2ff9 (was c8151bdea148).
+- Cricket's league is the IPL, `8048` (was the soccer slug `eng.1`, mirrors sdv-py #1487): every `sdv.cricket` ESPN wrapper defaults to `league: '8048'`, and the cricket docs page example names it. ESPN's Site v2 answered scoreboard, news, player news and standings for 8048 (2026-12-03); the cricket scoreboard ignores `dates`. The live scoreboard smoke (`SDV_LIVE=1`) no longer skips cricket.
+- `espn_<league>_player_injuries` (Core v2) requests `/seasons/{season}/athletes/{athlete_id}/injuries` with a required `season`, and takes `limit` (default 1000) and `page`; the unseasoned `/athletes/{athlete_id}/injuries` answered 404 (`NoDataError`). TypeScript: a call without `season` is now a type error (see BREAKING). With `{ parsed: true }` it reads the injury items with `parse_items`, `espn_<league>_teams_core` its team `$ref` index with `parse_items`, and `espn_<league>_standings_core` its single standings `$ref` with `parse_single_entity` (mirrors sdv-py #1484). The Site v2 `parse_injuries` and `parse_standings` that `player_injuries` and `standings_core` used found no rows in these Core v2 payloads; the Site v2 `parse_teams` that `teams_core` used did return the index, as a `team_$ref` column, which is now `$ref` (see BREAKING).
+- The football usage loaders' schemas list sdv-py's new `rush_epa`, `target_epa`, `epa_per_rush` and `epa_per_target` (sdv-py #1486). sdv-py computes them in a Python `post_hook`, which the JS loaders do not run, as for the other `post_hook` columns.
 
 #### Codecov counts generated code
 
@@ -37,6 +58,10 @@ and renders at <https://js.sportsdataverse.org/CHANGELOG>.
 - 15 new release loaders (341 in all): `load_nba_stats_injury_report`, and team and player alias tables for nfl, cfb, nba, wnba, mbb, wbb, mlb and nhl (`load_<lg>_team_aliases`, `load_<lg>_player_aliases`).
 
 ### Deprecated
+
+#### The 82 ESPN Core v2 cricket wrappers (mirrors sdv-py #1490)
+
+- ESPN Core v2 serves no cricket: `/v2/sports/cricket/leagues` lists no leagues, and `/v2/sports/cricket/leagues/8048` answers HTTP 400 "Invalid sport/league combination" for every route. sdv-py's `leagues.yaml` marks it with `deprecated_apis: { espn_core_v2: <reason> }`, which codegen now honours: on that league every wrapper of the API carries `@deprecated` (its JSDoc, its snake_case alias and its `Sdv` namespace member), gets a `:::warning Deprecated` on its reference page and a line on the league page, and warns once per process when called (a `DeprecationWarning` with code `SDV_DEPRECATED_ENDPOINT`, as a deprecated flat endpoint does) before it fetches. The reason rides on `LeagueConfig.deprecatedApis` (`{ core_v2: <reason> }`), so `makeLeagueModule` warns too. Use the Site v2 cricket wrappers (`espn_cricket_scoreboard`, `espn_cricket_summary`, `espn_cricket_standings`, `espn_cricket_news`).
 
 #### The 12 ESPN site wrappers sdv-py shadows are `*_site` (mirrors sdv-py #903)
 

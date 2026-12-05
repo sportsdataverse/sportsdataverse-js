@@ -3523,11 +3523,16 @@ export interface CricketWrappers {
     espn_cricket_athlete_vs_athlete: Wrapper<Row[], EspnAthleteVsAthleteParams & LeagueParam>;
     // @deprecated
     espn_cricket_athletes_index: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
+    // @deprecated
     espn_cricket_award: Wrapper<Row[], EspnAwardParams & LeagueParam>;
+    // @deprecated
     espn_cricket_awards: Wrapper<Row[], EspnAwardsParams & LeagueParam>;
     espn_cricket_calendar: Wrapper<Row[], EspnCalendarParams & LeagueParam>;
+    // @deprecated
     espn_cricket_coach: Wrapper<Row[], EspnCoachParams & LeagueParam>;
+    // @deprecated
     espn_cricket_coach_record: Wrapper<Row[], EspnCoachRecordParams & LeagueParam>;
+    // @deprecated
     espn_cricket_coach_season: Wrapper<Row[], EspnCoachSeasonParams & LeagueParam>;
     espn_cricket_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
     espn_cricket_draft: Wrapper<Row[], EspnDraftParams & LeagueParam>;
@@ -3582,97 +3587,170 @@ export interface CricketWrappers {
     // @deprecated
     espn_cricket_events: Wrapper<Row[], EspnEventsParams & LeagueParam>;
     espn_cricket_fpi: Wrapper<Row[], EspnFpiParams & LeagueParam>;
+    // @deprecated
     espn_cricket_franchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+    // @deprecated
     espn_cricket_franchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_leaders: Wrapper<Row[], EspnEventLeadersParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_odds: Wrapper<Row[], EspnEventOddsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_official_detail: Wrapper<Row[], EspnEventOfficialDetailParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_officials: Wrapper<Row[], EspnEventOfficialsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_play: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_play_personnel: Wrapper<Row[], EspnEventPlayPersonnelParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_plays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_powerindex: Wrapper<Row[], EspnEventPowerindexParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_predictor: Wrapper<Row[], EspnEventPredictorParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_probabilities: Wrapper<Row[], EspnEventProbabilitiesParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_propbets: Wrapper<Row[], EspnEventPropbetsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_scoringplays: Wrapper<Row[], EspnEventScoringplaysParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_situation: Wrapper<Row[], EspnEventSituationParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_team_leaders: Wrapper<Row[], EspnEventCompetitorLeadersParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_team_record: Wrapper<Row[], EspnEventCompetitorRecordParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_team_roster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_team_statistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
     espn_cricket_injuries: Wrapper<Row[], EspnInjuriesParams & LeagueParam>;
     espn_cricket_leaders: Wrapper<Row[], EspnLeadersParams & LeagueParam>;
+    // @deprecated
     espn_cricket_leaders_core: Wrapper<Row[], EspnLeadersCoreParams & LeagueParam>;
+    // @deprecated
     espn_cricket_league_notes: Wrapper<Row[], EspnLeagueNotesParams & LeagueParam>;
+    // @deprecated
     espn_cricket_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
     espn_cricket_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_awards: Wrapper<Row[], EspnAthleteAwardsParams & LeagueParam>;
     espn_cricket_player_bio: Wrapper<Row[], EspnAthleteBioParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_career_stats: Wrapper<Row[], EspnAthleteCareerStatsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_contracts: Wrapper<Row[], EspnAthleteContractsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_core: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams & LeagueParam>;
     espn_cricket_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams & LeagueParam>;
     espn_cricket_player_info: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams & LeagueParam>;
     espn_cricket_player_news: Wrapper<Row[], EspnAthleteNewsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_notes: Wrapper<Row[], EspnAthleteNotesParams & LeagueParam>;
     espn_cricket_player_overview: Wrapper<Row[], EspnAthleteOverviewParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_records: Wrapper<Row[], EspnAthleteRecordsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_seasons: Wrapper<Row[], EspnAthleteSeasonsParams & LeagueParam>;
     espn_cricket_player_splits: Wrapper<Row[], EspnAthleteSplitsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_statisticslog: Wrapper<Row[], EspnAthleteStatisticslogParams & LeagueParam>;
     espn_cricket_player_stats: Wrapper<Row[], EspnAthleteStatsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_player_vs_player: Wrapper<Row[], EspnAthleteVsAthleteParams & LeagueParam>;
+    // @deprecated
     espn_cricket_players_index: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
+    // @deprecated
     espn_cricket_position: Wrapper<Row[], EspnPositionParams & LeagueParam>;
+    // @deprecated
     espn_cricket_positions: Wrapper<Row[], EspnPositionsParams & LeagueParam>;
     espn_cricket_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
     // @deprecated
     espn_cricket_season_athletes: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_awards: Wrapper<Row[], EspnSeasonAwardsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_coaches: Wrapper<Row[], EspnSeasonCoachesParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_draft: Wrapper<Row[], EspnSeasonDraftParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_draft_round_picks: Wrapper<Row[], EspnSeasonDraftRoundPicksParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_freeagents: Wrapper<Row[], EspnSeasonFreeagentsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_futures: Wrapper<Row[], EspnSeasonFuturesParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_group: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_group_children: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_group_teams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_groups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_players: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_powerindex: Wrapper<Row[], EspnSeasonPowerindexParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_powerindex_leaders: Wrapper<Row[], EspnSeasonPowerindexLeadersParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_type_corrections: Wrapper<Row[], EspnSeasonTypeCorrectionsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_type_leaders: Wrapper<Row[], EspnSeasonTypeLeadersParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_week: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
     // @deprecated
     espn_cricket_season_week_events: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_week_games: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_week_powerindex: Wrapper<Row[], EspnSeasonWeekPowerindexParams & LeagueParam>;
+    // @deprecated
     espn_cricket_season_weeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+    // @deprecated
     espn_cricket_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
     espn_cricket_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_standings_core: Wrapper<Row[], EspnStandingsCoreParams & LeagueParam>;
     espn_cricket_statistics_league: Wrapper<Row[], EspnStatisticsLeagueParams & LeagueParam>;
     espn_cricket_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+    // @deprecated
     espn_cricket_talentpicks: Wrapper<Row[], EspnTalentpicksParams & LeagueParam>;
     espn_cricket_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+    // @deprecated
     espn_cricket_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
     espn_cricket_team_depthcharts: Wrapper<Row[], EspnTeamDepthchartsParams & LeagueParam>;
     espn_cricket_team_history: Wrapper<Row[], EspnTeamHistoryParams & LeagueParam>;
@@ -3683,11 +3761,15 @@ export interface CricketWrappers {
     espn_cricket_team_roster: Wrapper<Row[], EspnTeamRosterParams & LeagueParam>;
     espn_cricket_team_schedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
     espn_cricket_team_transactions: Wrapper<Row[], EspnTeamTransactionsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
     espn_cricket_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+    // @deprecated
     espn_cricket_tournaments: Wrapper<Row[], EspnTournamentsParams & LeagueParam>;
     espn_cricket_transactions: Wrapper<Row[], EspnTransactionsParams & LeagueParam>;
+    // @deprecated
     espn_cricket_venue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+    // @deprecated
     espn_cricket_venues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
     // @deprecated
     espnCricketAthleteAwards: Wrapper<Row[], EspnAthleteAwardsParams & LeagueParam>;
@@ -3727,11 +3809,16 @@ export interface CricketWrappers {
     espnCricketAthleteStats: Wrapper<Row[], EspnAthleteStatsParams & LeagueParam>;
     // @deprecated
     espnCricketAthleteVsAthlete: Wrapper<Row[], EspnAthleteVsAthleteParams & LeagueParam>;
+    // @deprecated
     espnCricketAward: Wrapper<Row[], EspnAwardParams & LeagueParam>;
+    // @deprecated
     espnCricketAwards: Wrapper<Row[], EspnAwardsParams & LeagueParam>;
     espnCricketCalendar: Wrapper<Row[], EspnCalendarParams & LeagueParam>;
+    // @deprecated
     espnCricketCoach: Wrapper<Row[], EspnCoachParams & LeagueParam>;
+    // @deprecated
     espnCricketCoachRecord: Wrapper<Row[], EspnCoachRecordParams & LeagueParam>;
+    // @deprecated
     espnCricketCoachSeason: Wrapper<Row[], EspnCoachSeasonParams & LeagueParam>;
     espnCricketConferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
     espnCricketDraft: Wrapper<Row[], EspnDraftParams & LeagueParam>;
@@ -3786,97 +3873,170 @@ export interface CricketWrappers {
     // @deprecated
     espnCricketEventStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
     espnCricketFpi: Wrapper<Row[], EspnFpiParams & LeagueParam>;
+    // @deprecated
     espnCricketFranchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+    // @deprecated
     espnCricketFranchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+    // @deprecated
     espnCricketGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+    // @deprecated
     espnCricketGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+    // @deprecated
     espnCricketGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+    // @deprecated
     espnCricketGameLeaders: Wrapper<Row[], EspnEventLeadersParams & LeagueParam>;
+    // @deprecated
     espnCricketGameOdds: Wrapper<Row[], EspnEventOddsParams & LeagueParam>;
+    // @deprecated
     espnCricketGameOfficialDetail: Wrapper<Row[], EspnEventOfficialDetailParams & LeagueParam>;
+    // @deprecated
     espnCricketGameOfficials: Wrapper<Row[], EspnEventOfficialsParams & LeagueParam>;
+    // @deprecated
     espnCricketGamePlay: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+    // @deprecated
     espnCricketGamePlayPersonnel: Wrapper<Row[], EspnEventPlayPersonnelParams & LeagueParam>;
+    // @deprecated
     espnCricketGamePlays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+    // @deprecated
     espnCricketGamePowerindex: Wrapper<Row[], EspnEventPowerindexParams & LeagueParam>;
+    // @deprecated
     espnCricketGamePredictor: Wrapper<Row[], EspnEventPredictorParams & LeagueParam>;
+    // @deprecated
     espnCricketGameProbabilities: Wrapper<Row[], EspnEventProbabilitiesParams & LeagueParam>;
+    // @deprecated
     espnCricketGamePropbets: Wrapper<Row[], EspnEventPropbetsParams & LeagueParam>;
+    // @deprecated
     espnCricketGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+    // @deprecated
     espnCricketGameScoringplays: Wrapper<Row[], EspnEventScoringplaysParams & LeagueParam>;
+    // @deprecated
     espnCricketGameSituation: Wrapper<Row[], EspnEventSituationParams & LeagueParam>;
+    // @deprecated
     espnCricketGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+    // @deprecated
     espnCricketGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+    // @deprecated
     espnCricketGameTeamLeaders: Wrapper<Row[], EspnEventCompetitorLeadersParams & LeagueParam>;
+    // @deprecated
     espnCricketGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+    // @deprecated
     espnCricketGameTeamRecord: Wrapper<Row[], EspnEventCompetitorRecordParams & LeagueParam>;
+    // @deprecated
     espnCricketGameTeamRoster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+    // @deprecated
     espnCricketGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+    // @deprecated
     espnCricketGameTeamStatistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
     espnCricketInjuries: Wrapper<Row[], EspnInjuriesParams & LeagueParam>;
     espnCricketLeaders: Wrapper<Row[], EspnLeadersParams & LeagueParam>;
+    // @deprecated
     espnCricketLeadersCore: Wrapper<Row[], EspnLeadersCoreParams & LeagueParam>;
+    // @deprecated
     espnCricketLeagueNotes: Wrapper<Row[], EspnLeagueNotesParams & LeagueParam>;
+    // @deprecated
     espnCricketLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
     espnCricketNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerAwards: Wrapper<Row[], EspnAthleteAwardsParams & LeagueParam>;
     espnCricketPlayerBio: Wrapper<Row[], EspnAthleteBioParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerCareerStats: Wrapper<Row[], EspnAthleteCareerStatsParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerContracts: Wrapper<Row[], EspnAthleteContractsParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerCore: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams & LeagueParam>;
     espnCricketPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams & LeagueParam>;
     espnCricketPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams & LeagueParam>;
     espnCricketPlayerNews: Wrapper<Row[], EspnAthleteNewsParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams & LeagueParam>;
     espnCricketPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerRecords: Wrapper<Row[], EspnAthleteRecordsParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerSeasons: Wrapper<Row[], EspnAthleteSeasonsParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayersIndex: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
     espnCricketPlayerSplits: Wrapper<Row[], EspnAthleteSplitsParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerStatisticslog: Wrapper<Row[], EspnAthleteStatisticslogParams & LeagueParam>;
     espnCricketPlayerStats: Wrapper<Row[], EspnAthleteStatsParams & LeagueParam>;
+    // @deprecated
     espnCricketPlayerVsPlayer: Wrapper<Row[], EspnAthleteVsAthleteParams & LeagueParam>;
+    // @deprecated
     espnCricketPosition: Wrapper<Row[], EspnPositionParams & LeagueParam>;
+    // @deprecated
     espnCricketPositions: Wrapper<Row[], EspnPositionsParams & LeagueParam>;
     espnCricketScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
     // @deprecated
     espnCricketSeasonAthletes: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonAwards: Wrapper<Row[], EspnSeasonAwardsParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonCoaches: Wrapper<Row[], EspnSeasonCoachesParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonDraft: Wrapper<Row[], EspnSeasonDraftParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonDraftRoundPicks: Wrapper<Row[], EspnSeasonDraftRoundPicksParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonFreeagents: Wrapper<Row[], EspnSeasonFreeagentsParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonFutures: Wrapper<Row[], EspnSeasonFuturesParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonGroupTeams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonPlayers: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonPowerindex: Wrapper<Row[], EspnSeasonPowerindexParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonPowerindexLeaders: Wrapper<Row[], EspnSeasonPowerindexLeadersParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonTypeCorrections: Wrapper<Row[], EspnSeasonTypeCorrectionsParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonTypeLeaders: Wrapper<Row[], EspnSeasonTypeLeadersParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonWeek: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
     // @deprecated
     espnCricketSeasonWeekEvents: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonWeekGames: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonWeekPowerindex: Wrapper<Row[], EspnSeasonWeekPowerindexParams & LeagueParam>;
+    // @deprecated
     espnCricketSeasonWeeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
     espnCricketStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+    // @deprecated
     espnCricketStandingsCore: Wrapper<Row[], EspnStandingsCoreParams & LeagueParam>;
     espnCricketStatisticsLeague: Wrapper<Row[], EspnStatisticsLeagueParams & LeagueParam>;
     espnCricketSummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+    // @deprecated
     espnCricketTalentpicks: Wrapper<Row[], EspnTalentpicksParams & LeagueParam>;
     espnCricketTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+    // @deprecated
     espnCricketTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
     espnCricketTeamDepthcharts: Wrapper<Row[], EspnTeamDepthchartsParams & LeagueParam>;
     espnCricketTeamHistory: Wrapper<Row[], EspnTeamHistoryParams & LeagueParam>;
@@ -3886,12 +4046,16 @@ export interface CricketWrappers {
     espnCricketTeamRecord: Wrapper<Row[], EspnTeamRecordParams & LeagueParam>;
     espnCricketTeamRoster: Wrapper<Row[], EspnTeamRosterParams & LeagueParam>;
     espnCricketTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+    // @deprecated
     espnCricketTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
     espnCricketTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
     espnCricketTeamTransactions: Wrapper<Row[], EspnTeamTransactionsParams & LeagueParam>;
+    // @deprecated
     espnCricketTournaments: Wrapper<Row[], EspnTournamentsParams & LeagueParam>;
     espnCricketTransactions: Wrapper<Row[], EspnTransactionsParams & LeagueParam>;
+    // @deprecated
     espnCricketVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+    // @deprecated
     espnCricketVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
 }
 
@@ -4350,7 +4514,10 @@ export type EspnAthleteHotzonesParams = RequiredParam<"athlete_id", number | str
 export type EspnAthleteInfoParams = RequiredParam<"athlete_id", number | string>;
 
 // @public
-export type EspnAthleteInjuriesParams = RequiredParam<"athlete_id", number | string>;
+export type EspnAthleteInjuriesParams = RequiredParam<"athlete_id", number | string> & RequiredParam<"season", number | string> & OptionalParams<{
+    limit: number | string;
+    page: number | string;
+}>;
 
 // @public
 export type EspnAthleteNewsParams = RequiredParam<"athlete_id", number | string>;
@@ -6741,6 +6908,7 @@ export interface LaligaWrappers {
 
 // @public
 export interface LeagueConfig {
+    deprecatedApis?: Partial<Record<EspnFamily, string>>;
     endpoints?: string[];
     // (undocumented)
     league: string;
@@ -13936,6 +14104,8 @@ export interface LoadCfbUsagePlayersRow {
     [column: string]: unknown;
     epa?: number | null;
     epa_per_opportunity?: number | null;
+    epa_per_rush?: number | null;
+    epa_per_target?: number | null;
     explosive_plays?: number | bigint | null;
     explosive_rate?: number | null;
     fd_or_td?: number | bigint | null;
@@ -13951,6 +14121,7 @@ export interface LoadCfbUsagePlayersRow {
     position_group?: string | null;
     receiving_yards?: number | null;
     receptions?: number | bigint | null;
+    rush_epa?: number | null;
     rush_yards?: number | null;
     rushes?: number | bigint | null;
     rz_rushes?: number | bigint | null;
@@ -13966,6 +14137,7 @@ export interface LoadCfbUsagePlayersRow {
     so_touches?: number | bigint | null;
     success_rate?: number | null;
     successful_plays?: number | bigint | null;
+    target_epa?: number | null;
     target_share?: number | null;
     targets?: number | bigint | null;
     team_first_downs?: number | bigint | null;
@@ -13986,6 +14158,8 @@ export interface LoadCfbUsagePositionGroupsRow {
     [column: string]: unknown;
     epa?: number | null;
     epa_per_opportunity?: number | null;
+    epa_per_rush?: number | null;
+    epa_per_target?: number | null;
     explosive_plays?: number | bigint | null;
     explosive_rate?: number | null;
     fd_or_td?: number | bigint | null;
@@ -13999,6 +14173,7 @@ export interface LoadCfbUsagePositionGroupsRow {
     position_group?: string | null;
     receiving_yards?: number | null;
     receptions?: number | bigint | null;
+    rush_epa?: number | null;
     rush_yards?: number | null;
     rushes?: number | bigint | null;
     rz_rushes?: number | bigint | null;
@@ -14014,6 +14189,7 @@ export interface LoadCfbUsagePositionGroupsRow {
     so_touches?: number | bigint | null;
     success_rate?: number | null;
     successful_plays?: number | bigint | null;
+    target_epa?: number | null;
     target_share?: number | null;
     targets?: number | bigint | null;
     team_first_downs?: number | bigint | null;

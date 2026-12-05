@@ -27,6 +27,14 @@ export interface LeagueConfig {
    * collision-versioned names, e.g. `athlete_stats` -> `player_stats_v3`).
    */
   publicShorts?: Record<string, string>;
+  /**
+   * ESPN API families this league deprecates whole, keyed by URL family slug, each
+   * mapped to the reason (sdv-py leagues.yaml `deprecated_apis`, e.g. cricket's
+   * `{ core_v2: "ESPN Core v2 serves no cricket: …" }`). Every wrapper of a listed
+   * family still fetches, but warns once per process first (a `DeprecationWarning`
+   * with code `SDV_DEPRECATED_ENDPOINT`).
+   */
+  deprecatedApis?: Partial<Record<EspnFamily, string>>;
 }
 
 /**

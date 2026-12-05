@@ -196,6 +196,12 @@ describe('codegen: generated docs pages', () => {
     const dep = readFileSync(join(docsRoot, 'reference', 'deprecations.md'), 'utf8');
     dep.includes('## Breaking changes by version').should.be.true();
     (dep.match(/^\| 4\.0\.0 \|/gm) ?? []).length.should.be.aboveOrEqual(18);
+    // every leading admonition (one per version) comes before the table, with a blank line between them
+    const table = dep.indexOf('## Breaking changes by version');
+    const danger = [...dep.matchAll(/^:::danger Breaking in (\S+)/gm)];
+    danger.map((m) => m[1]).should.eql(['Unreleased', '4.0.0']);
+    danger.every((m) => m.index < table).should.be.true();
+    dep.includes(':::\n\n:::danger Breaking in 4.0.0').should.be.true();
     const nba = readFileSync(join(docsRoot, 'nba', 'reference', 'site.md'), 'utf8');
     nba.includes(':::danger Breaking in 4.0.0').should.be.true();
     const ht = readFileSync(join(docsRoot, 'reference', 'hockeytech.md'), 'utf8');

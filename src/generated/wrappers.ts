@@ -925,13 +925,27 @@ export const WRAPPERS: WrapperDef[] = [
     "publicShort": "player_injuries",
     "family": "core_v2",
     "scope": "universal",
-    "path": "/{sport}/leagues/{league}/athletes/{athlete_id}/injuries",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries",
     "pathParams": [
       {
         "name": "athlete_id"
+      },
+      {
+        "name": "season"
       }
     ],
-    "queryParams": []
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": 1000
+      },
+      {
+        "name": "page",
+        "queryKey": "page",
+        "default": 1
+      }
+    ]
   },
   {
     "short": "athlete_notes",

@@ -4,6 +4,13 @@ sidebar_label: Deprecated names (v4)
 sidebar_position: 2
 ---
 
+:::danger Breaking in Unreleased
+
+- **Parsed `espn_<league>_teams_core` names its team URL column `$ref`** — Not `team_$ref`: it reads the Core v2 team index with `parse_items` (sdv-py #1484). Read `row['$ref']`. Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref))
+- **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
+
+:::
+
 :::danger Breaking in 4.0.0
 
 - **Public names are sportsdataverse-py's** — `athlete` → `player`, `event` → `game` on every ESPN league; sdv-py's `name_pattern` on the native families (`nhlApiWeb*` → `nhl*`, `nflApi*` → `nfl*`, CBS's 16 shorts, the 3.0.0 file-stem names). Every pre-v4 name still works as a deprecated alias that warns once. ([changelog](/CHANGELOG#public-names-are-sportsdataverse-pys-every-pre-v4-and-300-name-is-a-deprecated-alias))
@@ -17,10 +24,12 @@ sidebar_position: 2
 
 ## Breaking changes by version
 
-25 breaking changes are on record (tools/codegen/breaking.yaml); each affected reference page carries them as a callout at its top.
+27 breaking changes are on record (tools/codegen/breaking.yaml); each affected reference page carries them as a callout at its top.
 
 | Version | Surface | Change | Changelog |
 |---|---|---|---|
+| Unreleased | `espn` | **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. | [changelog](/CHANGELOG#espn_league_player_injuries-requires-season) |
+| Unreleased | `espn` | **Parsed `espn_<league>_teams_core` names its team URL column `$ref`** — Not `team_$ref`: it reads the Core v2 team index with `parse_items` (sdv-py #1484). Read `row['$ref']`. Raw mode is unchanged. | [changelog](/CHANGELOG#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref) |
 | 4.0.0 | `flat:hockeytech` | **`hockeytech_resolve_season_id` skips one-off events and ranks what is left** — All-star games, showcases, combines, exhibitions and play-ins are dropped for a regular season or playoffs; the rest rank by league code, named game type, two-year span, feed order. | [changelog](/CHANGELOG#hockeytech-season-years-and-season-resolution-sdv-py-parity) |
 | 4.0.0 | `flat:hockeytech` | **`hockeytech_schedule` drops the date-window params** — `number_of_days_back`, `number_of_days_ahead`, `limit` and `league_id` are gone; it takes `league`, `season_id` and an optional `team_id`. Use `hockeytech_scorebar` for a date window. | [changelog](/CHANGELOG#hockeytech-schedules-read-the-season-scoped-schedule-view) |
 | 4.0.0 | `flat:hockeytech` | **`hockeytech_schedule` reads the season-scoped `modulekit/schedule` view** — It read `modulekit/scorebar`, which ignores `season_id`, sorts oldest-first and stops at `limit`: AHL season 90 (2025-26) came back as 10,000 games from 1995 to 2012. Now only the requested season comes back (live 2026-10-08, all 20 leagues). | [changelog](/CHANGELOG#hockeytech-schedules-read-the-season-scoped-schedule-view) |

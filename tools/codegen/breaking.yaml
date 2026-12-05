@@ -200,3 +200,21 @@ entries:
       A failed fetch throws `NoDataError` (404, ESPN's `{ code: 404 }`) or `AssetFetchError`
       instead of a raw axios error.
     changelog_anchor: legacy-get-methods-fetch-through-the-request-layer
+  # `version: Unreleased` matches CHANGELOG's `## Unreleased` heading (the semver bump is the
+  # owner's call). Renaming that heading to a version without renaming these entries fails
+  # test/breaking-changelog.test.js, which resolves each `changelog_anchor` under the
+  # `## <version>` heading equal to its `version`.
+  - version: Unreleased
+    surface: espn
+    title: "Parsed `espn_<league>_teams_core` names its team URL column `$ref`"
+    note: >-
+      Not `team_$ref`: it reads the Core v2 team index with `parse_items` (sdv-py #1484). Read
+      `row['$ref']`. Raw mode is unchanged.
+    changelog_anchor: espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref
+  - version: Unreleased
+    surface: espn
+    title: "`espn_<league>_player_injuries` requires `season`"
+    note: >-
+      It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without
+      `season` is a TypeScript type error; the old unseasoned route always answered 404.
+    changelog_anchor: espn_league_player_injuries-requires-season

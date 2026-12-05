@@ -21,7 +21,7 @@ endpoints:
   athlete_gamelog: parse_athlete_gamelog
   athlete_hotzones: parse_single_entity
   athlete_info: parse_single_entity
-  athlete_injuries: parse_injuries
+  athlete_injuries: parse_items
   athlete_news: parse_news
   athlete_notes: parse_items
   athlete_overview: parse_athlete_overview
@@ -118,7 +118,7 @@ endpoints:
   season_weeks: parse_items
   seasons: parse_items
   standings: parse_standings
-  standings_core: parse_standings
+  standings_core: parse_single_entity
   statistics_league: parse_items
   summary: parse_summary
   talentpicks: parse_items
@@ -133,7 +133,7 @@ endpoints:
   team_roster: parse_team_roster
   team_schedule: parse_team_schedule
   team_transactions: parse_items
-  teams_core: parse_teams
+  teams_core: parse_items
   teams_site: parse_teams
   tournaments: parse_items
   transactions: parse_items

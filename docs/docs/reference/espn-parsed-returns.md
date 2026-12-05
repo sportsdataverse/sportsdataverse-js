@@ -4,6 +4,13 @@ sidebar_label: Parsed returns
 sidebar_position: 1
 ---
 
+:::danger Breaking in Unreleased
+
+- **Parsed `espn_<league>_teams_core` names its team URL column `$ref`** — Not `team_$ref`: it reads the Core v2 team index with `parse_items` (sdv-py #1484). Read `row['$ref']`. Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref))
+- **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
+
+:::
+
 :::danger Breaking in 4.0.0
 
 - **Public names are sportsdataverse-py's** — `athlete` → `player`, `event` → `game` on every ESPN league; sdv-py's `name_pattern` on the native families (`nhlApiWeb*` → `nhl*`, `nflApi*` → `nfl*`, CBS's 16 shorts, the 3.0.0 file-stem names). Every pre-v4 name still works as a deprecated alias that warns once. ([changelog](/CHANGELOG#public-names-are-sportsdataverse-pys-every-pre-v4-and-300-name-is-a-deprecated-alias))
@@ -90,7 +97,7 @@ One row per game on a Site v2 scoreboard (teams, score, status, odds).
 
 League team catalog (Site v2 / Core v2).
 
-**Endpoints (2):** `teams_core`, `teams_site`
+**Endpoints (1):** `teams_site`
 
 _Generic / dynamic passthrough — the column set varies by league and payload (e.g. Core v2 `$ref` items or a league-specific catalog). Call with `{ parsed: true }` to inspect the columns for a given league._
 
@@ -98,7 +105,7 @@ _Generic / dynamic passthrough — the column set varies by league and payload (
 
 One row per team-standings entry with its stat columns.
 
-**Endpoints (2):** `standings`, `standings_core`
+**Endpoints (1):** `standings`
 
 | col_name | type | description |
 |---|---|---|
@@ -399,7 +406,7 @@ ESPN news articles (league / team / athlete scoped).
 
 Injury report rows (league / team / athlete scoped).
 
-**Endpoints (3):** `athlete_injuries`, `injuries`, `team_injuries`
+**Endpoints (2):** `injuries`, `team_injuries`
 
 | col_name | type | description |
 |---|---|---|
@@ -489,7 +496,7 @@ Site v2 game summary dispatcher — returns 21 sub-frames.
 
 Generic Core v2 paginated list — one row per item (often a `$ref` pointer).
 
-**Endpoints (62):** `athlete_awards`, `athlete_career_stats`, `athlete_contracts`, `athlete_eventlog`, `athlete_notes`, `athlete_records`, `athlete_seasons`, `athlete_statisticslog`, `athletes_index`, `awards`, `calendar`, `draft`, `event_broadcasts`, `event_competitor_leaders`, `event_competitors`, `event_leaders`, `event_odds`, `event_officials`, `event_play_personnel`, `event_probabilities`, `event_propbets`, `event_scoringplays`, `events`, `franchises`, `leaders_core`, `league_notes`, `positions`, `recruiting_athletes`, `recruiting_rankings`, `recruiting_years`, `season_athletes`, `season_awards`, `season_draft_round_picks`, `season_freeagents`, `season_futures`, `season_group_children`, `season_group_teams`, `season_groups`, `season_powerindex`, `season_powerindex_leaders`, `season_qbr`, `season_qbr_week`, `season_recruits`, `season_teams`, `season_type_corrections`, `season_type_leaders`, `season_types`, `season_week_events`, `season_week_powerindex`, `season_week_rankings`, `season_weeks`, `seasons`, `statistics_league`, `talentpicks`, `team_depthcharts`, `team_history`, `team_leaders`, `team_record`, `team_transactions`, `tournaments`, `transactions`, `venues`
+**Endpoints (64):** `athlete_awards`, `athlete_career_stats`, `athlete_contracts`, `athlete_eventlog`, `athlete_injuries`, `athlete_notes`, `athlete_records`, `athlete_seasons`, `athlete_statisticslog`, `athletes_index`, `awards`, `calendar`, `draft`, `event_broadcasts`, `event_competitor_leaders`, `event_competitors`, `event_leaders`, `event_odds`, `event_officials`, `event_play_personnel`, `event_probabilities`, `event_propbets`, `event_scoringplays`, `events`, `franchises`, `leaders_core`, `league_notes`, `positions`, `recruiting_athletes`, `recruiting_rankings`, `recruiting_years`, `season_athletes`, `season_awards`, `season_draft_round_picks`, `season_freeagents`, `season_futures`, `season_group_children`, `season_group_teams`, `season_groups`, `season_powerindex`, `season_powerindex_leaders`, `season_qbr`, `season_qbr_week`, `season_recruits`, `season_teams`, `season_type_corrections`, `season_type_leaders`, `season_types`, `season_week_events`, `season_week_powerindex`, `season_week_rankings`, `season_weeks`, `seasons`, `statistics_league`, `talentpicks`, `team_depthcharts`, `team_history`, `team_leaders`, `team_record`, `team_transactions`, `teams_core`, `tournaments`, `transactions`, `venues`
 
 | col_name | type | description |
 |---|---|---|
@@ -499,7 +506,7 @@ Generic Core v2 paginated list — one row per item (often a `$ref` pointer).
 
 Generic Core v2 single resource — one row for the entity.
 
-**Endpoints (31):** `athlete_bio`, `athlete_core`, `athlete_hotzones`, `athlete_info`, `athlete_vs_athlete`, `award`, `coach`, `coach_record`, `coach_season`, `event`, `event_competition`, `event_competitor`, `event_competitor_record`, `event_official_detail`, `event_play`, `event_powerindex`, `event_predictor`, `event_situation`, `event_status`, `franchise`, `league_root`, `position`, `season_group`, `season_info`, `season_pointer`, `season_team`, `season_type`, `season_week`, `team`, `team_core`, `venue`
+**Endpoints (32):** `athlete_bio`, `athlete_core`, `athlete_hotzones`, `athlete_info`, `athlete_vs_athlete`, `award`, `coach`, `coach_record`, `coach_season`, `event`, `event_competition`, `event_competitor`, `event_competitor_record`, `event_official_detail`, `event_play`, `event_powerindex`, `event_predictor`, `event_situation`, `event_status`, `franchise`, `league_root`, `position`, `season_group`, `season_info`, `season_pointer`, `season_team`, `season_type`, `season_week`, `standings_core`, `team`, `team_core`, `venue`
 
 _Generic / dynamic passthrough — the column set varies by league and payload (e.g. Core v2 `$ref` items or a league-specific catalog). Call with `{ parsed: true }` to inspect the columns for a given league._
 

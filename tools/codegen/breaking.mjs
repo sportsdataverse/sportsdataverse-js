@@ -40,13 +40,14 @@ export function breakingAdmonition(entries, pageSurface) {
   if (!hits.length) return "";
   const byVersion = new Map();
   for (const e of hits) (byVersion.get(e.version) ?? byVersion.set(e.version, []).get(e.version)).push(e);
-  let out = "";
+  const blocks = [];
   for (const [version, list] of [...byVersion].sort(([a], [b]) => b.localeCompare(a, undefined, { numeric: true }))) {
-    out += `:::danger Breaking in ${version}\n\n`;
+    let out = `:::danger Breaking in ${version}\n\n`;
     for (const e of list) out += `- **${e.title}** — ${e.note} (${link(e)})\n`;
-    out += `\n:::\n`;
+    blocks.push(out + `\n:::\n`);
   }
-  return out;
+  // a blank line between consecutive admonitions (the safe MDX form)
+  return blocks.join("\n");
 }
 
 /** The "Breaking changes by version" table (reference/deprecations.md). */

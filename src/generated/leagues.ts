@@ -371,11 +371,14 @@ export const LEAGUES: LeagueConfig[] = [
   {
     "prefix": "cricket",
     "sport": "cricket",
-    "league": "eng.1",
+    "league": "8048",
     "scopes": [
       "universal"
     ],
-    "leagueParam": true
+    "leagueParam": true,
+    "deprecatedApis": {
+      "core_v2": "ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 \"Invalid sport/league combination\" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news)."
+    }
   },
   {
     "prefix": "lacrosse",

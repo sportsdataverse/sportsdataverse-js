@@ -61,7 +61,7 @@ Some leagues additionally ship **native (non-ESPN) API** wrappers — NBA Stats 
 | [nwsl](../nwsl/) | `soccer` | `usa.nwsl` | universal | 112 | 9 |
 | [wwc](../wwc/) | `soccer` | `fifa.wwc` | universal | 112 | — |
 | [wc](../wc/) | `soccer` | `fifa.world` | universal | 112 | — |
-| [cricket](../cricket/) | `cricket` | `eng.1 *(param)*` | universal | 112 | — |
+| [cricket](../cricket/) | `cricket` | `8048 *(param)*` | universal | 112 | — |
 | [lacrosse](../lacrosse/) | `lacrosse` | `pll *(param)*` | universal, ncaa | 35 | — |
 | [golf](../golf/) | `golf` | `pga *(param)*` | universal, golf | 46 | — |
 

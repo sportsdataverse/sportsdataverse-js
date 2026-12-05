@@ -2,6 +2,8 @@ import { HOSTS, get } from "./client.js";
 import type { LeagueConfig, Scope, WrapperDef } from "./types.js";
 import { applyTransform } from "./transforms.js";
 import { WRAPPERS } from "../generated/wrappers.js";
+import { LEAGUES } from "../generated/leagues.js";
+import { DEPRECATED_ENDPOINT_CODE, warnOnce } from "./deprecation.js";
 import { ESPN_ENDPOINT_PARSERS, SECTIONED_ENDPOINTS, parserForEndpoint } from "../parsers/espn.js";
 
 /** snake_case -> camelCase (e.g. `event_id` -> `eventId`, `espn_nba_scoreboard` -> `espnNbaScoreboard`). */
@@ -120,6 +122,24 @@ export function resolveRequest(
 }
 
 /**
+ * A wrapper's v4 public snake_case name on a league: sdv-py's name
+ * (`espn_nba_player_gamelog`, `espn_nba_player_stats_v3`). League-specific
+ * overrides come from `cfg.publicShorts`, else from the generated league of the
+ * same prefix.
+ */
+export function espnPublicName(cfg: LeagueConfig, def: WrapperDef): string {
+  const overrides = cfg.publicShorts ?? LEAGUES.find((l) => l.prefix === cfg.prefix)?.publicShorts;
+  // A written module's inlined def omits `publicShort`: take it from the wrapper table (shorts are unique there).
+  const publicShort = def.publicShort ?? PUBLIC_SHORTS.get(def.short);
+  return `espn_${cfg.prefix}_${overrides?.[def.short] ?? publicShort ?? def.short}`;
+}
+
+/** `short -> publicShort` of every wrapper-table def that has one. */
+const PUBLIC_SHORTS: ReadonlyMap<string, string> = new Map(
+  WRAPPERS.filter((w) => w.publicShort).map((w) => [w.short, w.publicShort!])
+);
+
+/**
  * Resolve a wrapper for a league, fetch the raw ESPN JSON, and — only when the
  * caller passes `{ parsed: true }` AND a parser is registered for this endpoint's
  * `short` name — run the payload through that parser. Omitting `parsed` returns
@@ -138,6 +158,15 @@ export async function callWrapper(
   cfg: LeagueConfig,
   params: Record<string, any> = {}
 ): Promise<any> {
+  // sdv-py leagues.yaml `deprecated_apis`: this league deprecates every wrapper of the API.
+  const deprecated = def.family ? cfg.deprecatedApis?.[def.family] : undefined;
+  if (deprecated) {
+    const name = espnPublicName(cfg, def);
+    warnOnce(`endpoint:${name}`, `${name}() is deprecated: ${deprecated}`, {
+      type: "DeprecationWarning",
+      code: DEPRECATED_ENDPOINT_CODE,
+    });
+  }
   const { url, query } = resolveRequest(def, cfg, params);
   const raw = await get(url, { params: query, family: def.family! });
   if (!params.parsed) return raw;
