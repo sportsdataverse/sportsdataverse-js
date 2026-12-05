@@ -716,6 +716,8 @@ function leagueExampleArgsLiteral(league, w) {
   if (!args) return null;
   const parts = Object.entries(args).map(([k, v]) => `${k}: ${typeof v === "string" ? `'${v.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'` : JSON.stringify(v)}`);
   for (const p of w.pathParams) {
+    // Intentional divergence from sdv-py's replace semantics: a required path param the league's args omit
+    // keeps its placeholder, so the example stays a complete call.
     if (p.required !== false && !(p.name in args)) parts.push(`${p.name}: '…'`);
   }
   return parts.length ? `{ ${parts.join(", ")} }` : "{}";
@@ -877,7 +879,7 @@ function paramDescription(specKey, p, kind, apiLabel = "") {
   else if (kind === "path") bits.push(`the \`{${p.name}}\` path segment`);
   else bits.push(`the \`${p.queryKey || p.name}\`${apiLabel ? ` ${apiLabel}` : ""} query parameter`);
   if (p.required === false || (kind === "path" && (p.default !== undefined || p.defaultFrom !== undefined))) bits.push("optional");
-  if (p.default !== undefined) bits.push(`default \`${p.default}\``);
+  if (p.default !== undefined) bits.push(p.leagueDefault ? `default \`${p.default}\` for this league (\`null\` omits it)` : `default \`${p.default}\``);
   else if (p.defaultFrom !== undefined) bits.push(`default from \`${p.defaultFrom}\``);
   if (y?.example !== undefined && y?.example !== null) bits.push(`e.g. \`${y.example}\``);
   return { ts, text: bits.join("; ") };
@@ -927,6 +929,12 @@ const mdxProse = (s) =>
     .split(/(`[^`]*`)/)
     .map((part, i) => (i % 2 ? part : part.replace(/[{}<>]/g, (c) => `\\${c}`)))
     .join("");
+
+/** `p` with this league's `league_defaults` value as its default (doc-only `leagueDefault` flag), else `p`. */
+const withLeagueDefault = (w, league, p) => {
+  const v = w.leagueDefaults?.[league.prefix]?.[p.name];
+  return v === undefined ? p : { ...p, default: v, leagueDefault: true };
+};
 
 /** `\`<TS type>\` — <description>` for a `@param` / a docs cell. */
 const paramDoc = (specKey, p, kind, apiLabel) => {
@@ -998,7 +1006,8 @@ function renderWrittenEspnModule(league, wrappers) {
         queryParams: w.queryParams,
         ...(w.fixedParams ? { fixedParams: w.fixedParams } : {}),
         ...(w.leagueQuery ? { leagueQuery: w.leagueQuery } : {}),
-        ...(w.leagueDefaults ? { leagueDefaults: w.leagueDefaults } : {}),
+        // this module is one league's: carry only its own defaults (CFG.prefix keys the lookup)
+        ...(w.leagueDefaults?.[league.prefix] ? { leagueDefaults: { [league.prefix]: w.leagueDefaults[league.prefix] } } : {}),
       },
       null,
       2
@@ -1028,7 +1037,7 @@ function renderWrittenEspnModule(league, wrappers) {
       jsdoc += ` * @param params.${p.name} - ${paramDoc(`espn.${w.short}`, p, "path")}.\n`;
     }
     for (const p of w.queryParams) {
-      jsdoc += ` * @param params.${p.name} - ${paramDoc(`espn.${w.short}`, p, "query", "ESPN")}.\n`;
+      jsdoc += ` * @param params.${p.name} - ${paramDoc(`espn.${w.short}`, withLeagueDefault(w, league, p), "query", "ESPN")}.\n`;
     }
     jsdoc +=
       ` * @param params.parsed - \`boolean\` — when \`true\`, route the payload through this ` +
@@ -1595,7 +1604,7 @@ function renderFunctionBlock(league, wrapper, parserMap) {
   }
   for (const p of wrapper.queryParams) {
     const apiName = p.queryKey || p.name;
-    rows.push([`\`${apiName}\``, `\`${p.name}\``, "no", mdxProse(escapeCell(paramDoc(`espn.${wrapper.short}`, p, "query", "ESPN")))]);
+    rows.push([`\`${apiName}\``, `\`${p.name}\``, "no", mdxProse(escapeCell(paramDoc(`espn.${wrapper.short}`, withLeagueDefault(wrapper, league, p), "query", "ESPN")))]);
   }
   rows.push(["—", "`parsed`", "no", "`boolean` — return tidy rows instead of raw JSON"]);
   if (SECTIONED_SHORTS.has(wrapper.short)) {

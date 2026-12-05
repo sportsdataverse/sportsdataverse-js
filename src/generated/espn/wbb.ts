@@ -2498,9 +2498,6 @@ const SCOREBOARD_DEF: WrapperDef = {
     }
   ],
   "leagueDefaults": {
-    "mbb": {
-      "groups": 50
-    },
     "wbb": {
       "groups": 50
     }
@@ -2514,7 +2511,7 @@ const SCOREBOARD_DEF: WrapperDef = {
  * @param params.dates - `number | string` — One day (YYYYMMDD) or one calendar year (YYYY). A range (YYYYMMDD-YYYYMMDD) is rejected with HTTP 400; request each day, or use the Core v2 `events` wrapper.
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
- * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of men's college basketball.
+ * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of men's college basketball; default `50` for this league (`null` omits it).
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.

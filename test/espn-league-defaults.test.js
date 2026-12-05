@@ -2,6 +2,8 @@ import should from 'should';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import sdv, { LEAGUES, WRAPPERS, configure, resetConfig } from '../dist/index.js';
+import { resolveRequest as pkgResolve } from '../dist/core/espn.js';
+import { resolveRequest } from '../docs/src/playground/resolve.mjs';
 import { validateLeagueKeys } from '../tools/codegen/league-keys.mjs';
 
 // sdv-py `league_defaults` (a per-league default for a query param) and `league_example_args`
@@ -27,8 +29,24 @@ describe('league_defaults: the mbb / wbb scoreboard defaults to Division I', () 
   it('is carried by the scoreboard def, for exactly mbb and wbb', () => {
     const def = WRAPPERS.find((w) => w.short === 'scoreboard');
     def.leagueDefaults.should.eql({ mbb: { groups: 50 }, wbb: { groups: 50 } });
-    WRAPPERS.filter((w) => w.leagueDefaults).length.should.equal(1);
+    def.leagueDefaults.should.have.keys('mbb', 'wbb');
   });
+
+  it('a league module carries only its own defaults (nba: none, mbb: its own)', () => {
+    const gen = (p) => readFileSync(new URL(`../src/generated/espn/${p}.ts`, import.meta.url), 'utf8');
+    gen('nba').should.not.containEql('leagueDefaults');
+    gen('mbb').should.containEql('"leagueDefaults"');
+    gen('mbb').should.not.containEql('"wbb"');
+  });
+
+  for (const prefix of ['mbb', 'wbb']) {
+    it(`${prefix} scoreboard: an explicit null opts out of the league default (snake_case and camelCase)`, async () => {
+      await sdv[prefix][`espn_${prefix}_scoreboard`]({ groups: null });
+      should(groups()).equal(null);
+      await sdv[prefix][`espn_${prefix}_scoreboard`]({ groups: undefined });
+      groups().should.equal('50'); // undefined is "omitted", not an opt-out
+    });
+  }
 
   for (const prefix of ['mbb', 'wbb']) {
     it(`${prefix} scoreboard sends groups=50 by default`, async () => {
@@ -56,6 +74,39 @@ describe('league_defaults: the mbb / wbb scoreboard defaults to Division I', () 
   it('mbb keeps the other query-param defaults (limit)', async () => {
     await sdv.mbb.espn_mbb_scoreboard();
     String(seen.query.limit).should.equal('500');
+  });
+});
+
+describe('league_defaults: the docs playground resolver (resolve.mjs) applies them too', () => {
+  const ENDPOINTS = JSON.parse(read('../docs/src/playground/endpoints.json'));
+  const def = ENDPOINTS.endpoints.find((w) => w.short === 'scoreboard');
+  const query = (prefix, params) =>
+    resolveRequest(def, ENDPOINTS.leagues.find((l) => l.prefix === prefix), params, ENDPOINTS.hosts).query;
+
+  it('mbb and wbb resolve groups=50 by default', () => {
+    query('mbb', {}).groups.should.equal(50);
+    query('wbb', { dates: '20240115' }).groups.should.equal(50);
+  });
+
+  it("a caller's groups wins; null omits it; other leagues have none", () => {
+    query('mbb', { groups: 100 }).groups.should.equal(100);
+    query('mbb', { groups: '55' }).groups.should.equal('55');
+    query('mbb', { groups: null }).should.not.have.property('groups');
+    query('nba', {}).should.not.have.property('groups');
+  });
+
+  it('the generated docs name the league default (JSDoc and the param table), and only for that league', () => {
+    read('../src/generated/espn/mbb.ts').should.containEql('default `50` for this league (`null` omits it)');
+    read('../docs/docs/mbb/reference/site.md').should.containEql('default `50` for this league');
+    read('../docs/docs/wbb/reference/site.md').should.containEql('default `50` for this league');
+    read('../docs/docs/nba/reference/site.md').should.not.containEql('for this league');
+  });
+
+  it('agrees with the package resolver', () => {
+    for (const params of [{}, { groups: 100 }, { groups: null }]) {
+      const cfg = LEAGUES.find((l) => l.prefix === 'mbb');
+      query('mbb', params).should.eql(pkgResolve(WRAPPERS.find((w) => w.short === 'scoreboard'), cfg, params).query);
+    }
   });
 });
 

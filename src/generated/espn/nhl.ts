@@ -2253,15 +2253,7 @@ const SCOREBOARD_DEF: WrapperDef = {
       "queryKey": "limit",
       "default": 500
     }
-  ],
-  "leagueDefaults": {
-    "mbb": {
-      "groups": 50
-    },
-    "wbb": {
-      "groups": 50
-    }
-  }
+  ]
 };
 /**
  * NHL — scoreboard (ESPN site.api.espn.com).

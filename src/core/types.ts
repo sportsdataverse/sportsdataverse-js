@@ -122,7 +122,8 @@ export interface WrapperDef {
   /**
    * ESPN only: per-league default query-param values, keyed by league prefix
    * (sdv-py `league_defaults`, e.g. `{ mbb: { groups: 50 } }`). Applied between a
-   * caller's value (which wins) and the param's own `default`.
+   * caller's value (which wins) and the param's own `default`. An explicit `null`
+   * from the caller opts out of the league default (sdv-py `groups=None`): nothing is sent.
    */
   leagueDefaults?: Record<string, Record<string, string | number | boolean>>;
   path: string;
