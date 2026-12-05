@@ -30,7 +30,7 @@ CRICKET — player bio (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -55,7 +55,7 @@ CRICKET — player info (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -80,7 +80,7 @@ CRICKET — player news (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -123,7 +123,7 @@ CRICKET — calendar (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -137,7 +137,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketCalendar({ league: 'eng.1' });
+await sdv.cricket.espnCricketCalendar({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_calendar(...)
 ```
 
@@ -149,7 +149,7 @@ CRICKET — conferences (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_groups`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_groups`](../../reference/espn-parsed-returns#parse_groups) for the shared parser note.
@@ -159,7 +159,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketConferences({ league: 'eng.1' });
+await sdv.cricket.espnCricketConferences({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_conferences(...)
 ```
 
@@ -171,7 +171,7 @@ CRICKET — draft (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -185,7 +185,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketDraft({ league: 'eng.1' });
+await sdv.cricket.espnCricketDraft({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_draft(...)
 ```
 
@@ -197,7 +197,7 @@ CRICKET — injuries (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_injuries`):
@@ -213,7 +213,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketInjuries({ league: 'eng.1' });
+await sdv.cricket.espnCricketInjuries({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_injuries(...)
 ```
 
@@ -225,7 +225,7 @@ CRICKET — news (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `50` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -256,7 +256,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketNews({ league: 'eng.1' });
+await sdv.cricket.espnCricketNews({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_news(...)
 ```
 
@@ -268,7 +268,7 @@ CRICKET — scoreboard (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `dates` | `dates` | no | `number \| string` — One day (YYYYMMDD) or one calendar year (YYYY). A range (YYYYMMDD-YYYYMMDD) is rejected with HTTP 400; request each day, or use the Core v2 `events` wrapper |
 | `week` | `week` | no | `number \| string` — the week of the season (football) |
 | `seasontype` | `season_type` | no | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
@@ -336,7 +336,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketScoreboard({ league: 'eng.1' });
+await sdv.cricket.espnCricketScoreboard({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_scoreboard(...)
 ```
 
@@ -348,7 +348,7 @@ CRICKET — standings (ESPN site.api.espn.com (v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `season` | `season` | no | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | `group` | `group` | no | `number \| string` — an ESPN group (conference / division) id |
 | `type` | `standings_type` | no | `number \| string` — the `type` ESPN query parameter |
@@ -395,7 +395,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketStandings({ league: 'eng.1' });
+await sdv.cricket.espnCricketStandings({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_standings(...)
 ```
 
@@ -407,7 +407,7 @@ CRICKET — statistics league (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -421,7 +421,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketStatisticsLeague({ league: 'eng.1' });
+await sdv.cricket.espnCricketStatisticsLeague({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_statistics_league(...)
 ```
 
@@ -433,7 +433,7 @@ CRICKET — summary (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `event` | `event_id` | no | `number \| string` — the ESPN event (game) id |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 | — | `section` | no | with `parsed`, return one named sub-frame (e.g. `boxscore`, `plays`, `winprobability`) instead of all |
@@ -445,7 +445,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketSummary({ league: 'eng.1' });
+await sdv.cricket.espnCricketSummary({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_summary(...)
 ```
 
@@ -457,7 +457,7 @@ CRICKET — team (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -480,7 +480,7 @@ CRICKET — team depthcharts (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -507,7 +507,7 @@ CRICKET — team history (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -534,7 +534,7 @@ CRICKET — team injuries (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -563,7 +563,7 @@ CRICKET — team leaders (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -590,7 +590,7 @@ CRICKET — team news (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `50` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -634,7 +634,7 @@ CRICKET — team record (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -661,7 +661,7 @@ CRICKET — team roster (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -756,7 +756,7 @@ CRICKET — team schedule (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | `season` | `season` | no | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -780,7 +780,7 @@ CRICKET — team transactions (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -807,7 +807,7 @@ CRICKET — teams site (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -818,7 +818,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketTeamsSite({ league: 'eng.1' });
+await sdv.cricket.espnCricketTeamsSite({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_teams_site(...)
 ```
 
@@ -830,7 +830,7 @@ CRICKET — transactions (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
@@ -845,7 +845,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketTransactions({ league: 'eng.1' });
+await sdv.cricket.espnCricketTransactions({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_transactions(...)
 ```
 

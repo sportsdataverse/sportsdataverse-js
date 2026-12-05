@@ -161,29 +161,30 @@ await sdv.nba.espnNbaPlayerEventlog({ athlete_id: '…' });
 
 NBA — player injuries (ESPN sports.core.api.espn.com (core v2)).
 
-**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/{athlete_id}/injuries`
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/athletes/{athlete_id}/injuries`
 
 **Deprecated aliases (pre-v4 names, still callable):** `espn_nba_athlete_injuries` / `espnNbaAthleteInjuries`
 
 | API param | JS | required | description |
 |---|---|---|---|
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
+| `{season}` | `season` | yes | `number \| string` — The year in the league's Core v2 seasons/\{year\} paths: the year the season ends for the NBA and NHL (2027 for 2026-27), the year it starts for soccer (2026 for 2026-27), and the calendar year for the NFL, MLB and college football |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
+| `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_injuries`):
+**Returns** (with `{ parsed: true }`, via `parse_items`):
 
 | col_name | type | description |
 |---|---|---|
-| `id` | character | ESPN numeric identifier for the athlete. |
-| `display_name` | character | Athlete's full display name as shown on ESPN. |
-| `injuries` | character | Injury entries for the athlete (list of dicts, stringified): status, type, details, dates. |
+| `$ref` | character | Core v2 $ref URL to the resource |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
 **Example:**
 
 ```js
-await sdv.nba.espnNbaPlayerInjuries({ athlete_id: '…' });
+await sdv.nba.espnNbaPlayerInjuries({ athlete_id: '…', season: '…' });
 // snake_case alias (py/R parity): sdv.nba.espn_nba_player_injuries(...)
 ```
 
@@ -2013,41 +2014,7 @@ NBA — standings core (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|---|
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_standings`):
-
-| col_name | type | description |
-|---|---|---|
-| `group_name` | character |  |
-| `group_abbreviation` | character |  |
-| `team_id` | character | ESPN team id |
-| `team_name` | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| `team_abbreviation` | character | Team abbreviation |
-| `team_display_name` | character | Team display name |
-| `team_location` | character | Team city or location string. |
-| `team_logo` | character | Team logo image URL. |
-| `avg_points_against` | number |  |
-| `avg_points_for` | number |  |
-| `clincher` | integer | Clincher. |
-| `differential` | integer | Differential. |
-| `division_win_percent` | number |  |
-| `games_behind` | integer |  |
-| `league_win_percent` | number |  |
-| `losses` | integer | Number of matches the team has lost. |
-| `playoff_seed` | integer |  |
-| `point_differential` | integer | Goal difference (for minus against). |
-| `points` | integer | Competition points. |
-| `points_against` | integer | Goals conceded. |
-| `points_for` | integer | Goals (or runs) scored by the team. |
-| `streak` | integer | Current streak (e.g. 'W3' for three-game win streak). |
-| `win_percent` | number | Win percent. |
-| `wins` | integer | Number of matches the team has won. |
-| `games_ahead` | integer |  |
-| `overall` | character | Overall record summary as published by ESPN. |
-| `home` | character | Home. |
-| `road` | character | Road. |
-| `vs_div` | character |  |
-| `vs_conf` | character |  |
-| `last_ten_games` | character |  |
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 40 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2117,7 +2084,11 @@ NBA — teams core (ESPN sports.core.api.espn.com (core v2)).
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_teams`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_teams`](../../reference/espn-parsed-returns#parse_teams) for the shared parser note.
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 

@@ -33,8 +33,8 @@ export type EspnAthleteHotzonesParams = RequiredParam<"athlete_id", number | str
 /** Params of the ESPN `athlete_info` endpoint (`GET /{sport}/{league}/athletes/{athlete_id}`), on every league that has it. */
 export type EspnAthleteInfoParams = RequiredParam<"athlete_id", number | string>;
 
-/** Params of the ESPN `athlete_injuries` endpoint (`GET /{sport}/leagues/{league}/athletes/{athlete_id}/injuries`), on every league that has it. */
-export type EspnAthleteInjuriesParams = RequiredParam<"athlete_id", number | string>;
+/** Params of the ESPN `athlete_injuries` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries`), on every league that has it. */
+export type EspnAthleteInjuriesParams = RequiredParam<"athlete_id", number | string> & RequiredParam<"season", number | string> & OptionalParams<{ limit: number | string; page: number | string }>;
 
 /** Params of the ESPN `athlete_news` endpoint (`GET /{sport}/{league}/athletes/{athlete_id}/news`), on every league that has it. */
 export type EspnAthleteNewsParams = RequiredParam<"athlete_id", number | string>;

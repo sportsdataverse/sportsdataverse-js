@@ -28,7 +28,7 @@ CRICKET — fpi (ESPN site.web.api.espn.com (FPI, fitt v3)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `league` | `league` | no | ESPN league slug override (default `eng.1`) |
+| `league` | `league` | no | ESPN league slug override (default `8048`) |
 | `season` | `season` | no | `number \| string` — Season (4-digit year) whose FPI table to return; defaults to the current season |
 | `limit` | `limit` | no | `number \| string` — Page size. The response is a single page for every league observed, so the default suffices |
 | `page` | `page` | no | `number \| string` — Page number, for the paginated envelope |
@@ -41,7 +41,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 **Example:**
 
 ```js
-await sdv.cricket.espnCricketFpi({ league: 'eng.1' });
+await sdv.cricket.espnCricketFpi({ league: '8048' });
 // snake_case alias (py/R parity): sdv.cricket.espn_cricket_fpi(...)
 ```
 

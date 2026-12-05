@@ -5065,6 +5065,8 @@ const rows = await sdv.cfb.loadCfbUsagePlayers({ seasons: 2024 });
 | `explosive_plays` | `number \| bigint` | Rushes and targets of the player flagged EPA_explosive on the play-by-play. |
 | `successful_plays` | `number \| bigint` | Rushes and targets of the player flagged EPA_success (positive EPA) on the play-by-play. |
 | `epa` | `number` | Play EPA summed over the player's rushes and targets. |
+| `rush_epa` | `number` | Play EPA summed over the player's rushes, the rush part of epa (a rush with no EPA adds 0). Null for a season whose release was built before the rush / target split. |
+| `target_epa` | `number` | Play EPA summed over the player's targets, the target part of epa (a target with no EPA adds 0). Null for a season whose release was built before the rush / target split. |
 | `rz_rushes` | `number \| bigint` | Rushes by the player snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). |
 | `rz_targets` | `number \| bigint` | Targets of the player snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the player snapped in the red zone. |
@@ -5088,6 +5090,8 @@ const rows = await sdv.cfb.loadCfbUsagePlayers({ seasons: 2024 });
 | `so_touchdown_rate` | `number` | so_touchdowns / so_touches; null with no scoring-opportunity touches. |
 | `third_down_rate` | `number` | third_down_conversions / third_down_opportunities; null with no third downs. |
 | `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. |
+| `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes or when rush_epa is null. |
+| `epa_per_target` | `number` | target_epa / targets; null with no targets or when target_epa is null. It counts only targets with a named receiver. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-71% caught in most seasons (the team completion rate is 56-62%), 74-89% in 2008 and 2021-2024, and 99.7% in 2004. |
 | `target_share` | `number` | targets / team_targets: the player's share of the team's targets over the same games. |
 | `first_down_share` | `number` | first_downs / team_first_downs: the player's share of the team's first downs. |
 | `touch_share` | `number` | touches / team_touches: the player's share of the team's touches. |
@@ -5136,6 +5140,8 @@ const rows = await sdv.cfb.loadCfbUsagePositionGroups({ seasons: 2024 });
 | `explosive_plays` | `number \| bigint` | Rushes and targets of the position group flagged EPA_explosive on the play-by-play. |
 | `successful_plays` | `number \| bigint` | Rushes and targets of the position group flagged EPA_success (positive EPA) on the play-by-play. |
 | `epa` | `number` | Play EPA summed over the position group's rushes and targets. |
+| `rush_epa` | `number` | Play EPA summed over the position group's rushes, the rush part of epa (a rush with no EPA adds 0). Null for a season whose release was built before the rush / target split. |
+| `target_epa` | `number` | Play EPA summed over the position group's targets, the target part of epa (a target with no EPA adds 0). Null for a season whose release was built before the rush / target split. |
 | `rz_rushes` | `number \| bigint` | Rushes by the position group snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). |
 | `rz_targets` | `number \| bigint` | Targets of the position group snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the position group snapped in the red zone. |
@@ -5159,6 +5165,8 @@ const rows = await sdv.cfb.loadCfbUsagePositionGroups({ seasons: 2024 });
 | `so_touchdown_rate` | `number` | so_touchdowns / so_touches; null with no scoring-opportunity touches. |
 | `third_down_rate` | `number` | third_down_conversions / third_down_opportunities; null with no third downs. |
 | `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. |
+| `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes or when rush_epa is null. |
+| `epa_per_target` | `number` | target_epa / targets; null with no targets or when target_epa is null. It counts only targets whose named receiver has a position group. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-68% caught in 2014-2020 and 2025 (the team completion rate is 56-62%) and 74-89% in 2021-2024. |
 | `target_share` | `number` | targets / team_targets: the position group's share of the team's targets over the same games. |
 | `first_down_share` | `number` | first_downs / team_first_downs: the position group's share of the team's first downs. |
 | `touch_share` | `number` | touches / team_touches: the position group's share of the team's touches. |

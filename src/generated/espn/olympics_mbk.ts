@@ -373,23 +373,40 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
   "short": "athlete_injuries",
   "family": "core_v2",
   "scope": "universal",
-  "path": "/{sport}/leagues/{league}/athletes/{athlete_id}/injuries",
+  "path": "/{sport}/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries",
   "pathParams": [
     {
       "name": "athlete_id"
+    },
+    {
+      "name": "season"
     }
   ],
-  "queryParams": []
+  "queryParams": [
+    {
+      "name": "limit",
+      "queryKey": "limit",
+      "default": 1000
+    },
+    {
+      "name": "page",
+      "queryKey": "page",
+      "default": 1
+    }
+  ]
 };
 /**
  * OLYMPICS_MBK — player injuries (ESPN sports.core.api.espn.com (core v2)).
  *
- * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-olympics-basketball/athletes/{athlete_id}/injuries`
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-olympics-basketball/seasons/{season}/athletes/{athlete_id}/injuries`
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
+ * @param params.season - `number | string` — The year in the league's Core v2 seasons/{year} paths: the year the season ends for the NBA and NHL (2027 for 2026-27), the year it starts for soccer (2026 for 2026-27), and the calendar year for the NFL, MLB and college football.
+ * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
+ * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.olympics_mbk.espnOlympicsMbkPlayerInjuries({ athlete_id: '…' });
+ * @example await sdv.olympics_mbk.espnOlympicsMbkPlayerInjuries({ athlete_id: '…', season: '…' });
  * @see https://js.sportsdataverse.org/docs/olympics_mbk/reference/core#espnolympicsmbkplayerinjuries
  */
 export const espnOlympicsMbkPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams> = (params: WrapperParams = {}) =>

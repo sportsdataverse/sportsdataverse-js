@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@c8151bdea148483c12483cb2ad44b8f1612559b7
+# VENDORED from sportsdataverse/sportsdataverse-py@867313aa541f5bc333c475c3253ba399448e2ff9
 # tools/codegen/endpoints/asa.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/asa.yaml; shared changes land in sdv-py first.

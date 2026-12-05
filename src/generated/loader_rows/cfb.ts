@@ -7929,6 +7929,10 @@ export interface LoadCfbUsagePlayersRow {
   successful_plays?: number | bigint | null;
   /** Play EPA summed over the player's rushes and targets. `Float64` */
   epa?: number | null;
+  /** Play EPA summed over the player's rushes, the rush part of epa (a rush with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
+  rush_epa?: number | null;
+  /** Play EPA summed over the player's targets, the target part of epa (a target with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
+  target_epa?: number | null;
   /** Rushes by the player snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). `Int64` */
   rz_rushes?: number | bigint | null;
   /** Targets of the player snapped in the red zone. `Int64` */
@@ -7975,6 +7979,10 @@ export interface LoadCfbUsagePlayersRow {
   third_down_rate?: number | null;
   /** third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. `Float64` */
   third_down_over_expected?: number | null;
+  /** rush_epa / rushes; null with no rushes or when rush_epa is null. `Float64` */
+  epa_per_rush?: number | null;
+  /** target_epa / targets; null with no targets or when target_epa is null. It counts only targets with a named receiver. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-71% caught in most seasons (the team completion rate is 56-62%), 74-89% in 2008 and 2021-2024, and 99.7% in 2004. `Float64` */
+  epa_per_target?: number | null;
   /** targets / team_targets: the player's share of the team's targets over the same games. `Float64` */
   target_share?: number | null;
   /** first_downs / team_first_downs: the player's share of the team's first downs. `Float64` */
@@ -8021,6 +8029,10 @@ export interface LoadCfbUsagePositionGroupsRow {
   successful_plays?: number | bigint | null;
   /** Play EPA summed over the position group's rushes and targets. `Float64` */
   epa?: number | null;
+  /** Play EPA summed over the position group's rushes, the rush part of epa (a rush with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
+  rush_epa?: number | null;
+  /** Play EPA summed over the position group's targets, the target part of epa (a target with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
+  target_epa?: number | null;
   /** Rushes by the position group snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). `Int64` */
   rz_rushes?: number | bigint | null;
   /** Targets of the position group snapped in the red zone. `Int64` */
@@ -8067,6 +8079,10 @@ export interface LoadCfbUsagePositionGroupsRow {
   third_down_rate?: number | null;
   /** third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. `Float64` */
   third_down_over_expected?: number | null;
+  /** rush_epa / rushes; null with no rushes or when rush_epa is null. `Float64` */
+  epa_per_rush?: number | null;
+  /** target_epa / targets; null with no targets or when target_epa is null. It counts only targets whose named receiver has a position group. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-68% caught in 2014-2020 and 2025 (the team completion rate is 56-62%) and 74-89% in 2021-2024. `Float64` */
+  epa_per_target?: number | null;
   /** targets / team_targets: the position group's share of the team's targets over the same games. `Float64` */
   target_share?: number | null;
   /** first_downs / team_first_downs: the position group's share of the team's first downs. `Float64` */

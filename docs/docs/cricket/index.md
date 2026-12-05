@@ -26,8 +26,9 @@ import SourcesCovered from '@site/src/components/SourcesCovered';
 
 - **namespace:** `sdv.cricket`
 - **sport slug:** `cricket`
-- **league slug:** `eng.1`
+- **league slug:** `8048`
 - **scopes:** `universal`
+- **deprecated:** every ESPN sports.core.api.espn.com (core v2) wrapper. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
 - **wrappers:** 112
 
 `sdv.cricket` is composed from **written, documented source** (`src/generated/espn/cricket.ts`) — a phased proof of converting the runtime wrapper factory into reviewable modules. Every endpoint is a real `export const` with JSDoc, callable as `sdv.cricket.espnCricket<Endpoint>(params)` and under its snake_case alias (`espn_cricket_<endpoint>`) for parity with the Python / R packages.
@@ -35,7 +36,7 @@ import SourcesCovered from '@site/src/components/SourcesCovered';
 ```js
 import sdv from 'sportsdataverse';
 
-await sdv.cricket.espnCricketScoreboard({ league: 'eng.1' });
+await sdv.cricket.espnCricketScoreboard({ league: '8048' });
 ```
 
 ## Reference families

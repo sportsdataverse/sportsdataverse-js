@@ -4862,7 +4862,8 @@ var ESPN_ENDPOINT_PARSERS = {
   summary: parse_summary,
   // Site v2 alt + Core v2 standings
   standings: parse_standings,
-  standings_core: parse_standings,
+  standings_core: parse_single_entity,
+  // one {"$ref": .../standings} pointer, not standings rows (sdv-py #1484)
   // Groups / conferences
   conferences: parse_groups,
   // Web v3 athlete deep dives
@@ -4872,7 +4873,8 @@ var ESPN_ENDPOINT_PARSERS = {
   athlete_splits: parse_athlete_splits,
   leaders: parse_leaders,
   // Core v2 catalog (one-shot)
-  teams_core: parse_teams,
+  teams_core: parse_items,
+  // a paginated index of team $refs (sdv-py #1484)
   coaches: parse_coaches,
   season_coaches: parse_coaches,
   season_draft: parse_draft,
@@ -4891,7 +4893,8 @@ var ESPN_ENDPOINT_PARSERS = {
   // Injuries (league-wide + team + athlete scoped)
   injuries: parse_injuries,
   team_injuries: parse_injuries,
-  athlete_injuries: parse_injuries,
+  athlete_injuries: parse_items,
+  // Core v2 season-scoped injury items (sdv-py #1484)
   // Core v2 paginated list endpoints — parse_items returns a frame of raw items.
   venues: parse_items,
   franchises: parse_items,

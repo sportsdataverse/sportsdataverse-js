@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@c8151bdea148483c12483cb2ad44b8f1612559b7
+# VENDORED from sportsdataverse/sportsdataverse-py@867313aa541f5bc333c475c3253ba399448e2ff9
 # tools/codegen/endpoints/espn_site_v2.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/espn_site_v2.yaml; shared changes land in sdv-py first.
@@ -46,6 +46,9 @@ endpoints:
   league_example_args:
     lacrosse:
       dates: '20260801'
+    # The cricket scoreboard ignores ``dates``: 8048 answered 0 events for every date tried, IPL
+    # match days included (20260531, the 2026 final), and the latest match without it (2026-12-03).
+    cricket: {}
 # Golf only. The tournament leaderboard lives at /golf/leaderboard with the league as a
 # query param (``/golf/{league}/leaderboard`` is 404), so the slug travels as ``league=``
 # (``league_query``). It carries what the scoreboard lacks: the displayed position (``T5``)
