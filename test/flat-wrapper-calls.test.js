@@ -8,6 +8,7 @@ import { resolveFlat } from '../dist/core/flat.js';
 import { _timer } from '../dist/core/request.js';
 import { nflProClearTokenCache } from '../dist/core/nfl_pro_runtime.js';
 import { buildHockeytechUrl } from '../dist/core/hockeytech_runtime.js';
+import { _impitLoader } from '../dist/core/transport.js';
 import { captureWarnings } from './helpers/warnings.mjs';
 
 // Every generated flat-API (non-ESPN) wrapper, CALLED (no network), with its endpoint's sdv-py `example_args`
@@ -18,7 +19,7 @@ import { captureWarnings } from './helpers/warnings.mjs';
 //   - the URL is the YAML host + path with the path params substituted (an absent optional one dropped, a
 //     `now_variant` taken when its toggle is absent), and equals resolveFlat's;
 //   - the query holds every argument passed under its YAML `query_key`, every other `extra_params` default
-//     (`null` and `""` = not sent: src/core/flat.ts never emits `param=`), and the endpoint's `fixed_params`,
+//     (a `null` / `""` default is never sent: src/core/flat.ts `lookup`), and the endpoint's `fixed_params`,
 //     and nothing else, and equals resolveFlat's;
 //   - the request on the wire is resolveFlat's URL + query, or, for a family whose getter rebuilds the request
 //     (WIRE below), what that family's exported request builder makes of resolveFlat's query.
@@ -44,6 +45,8 @@ const specOf = (def) => SPEC.get(def.api)?.endpoints.get(def.short);
 // Families whose getter rebuilds the request from resolveFlat's query. HockeyTech consumes `league` and injects
 // the league's key / client_code / site_id / lang (src/core/hockeytech_runtime.ts buildHockeytechUrl); the
 // stats.nba.com / stats.wnba.com getter zero-pads `GameID` to 10 (src/core/nba_stats_runtime.ts nbaStatsGet).
+// The HockeyTech expectation runs through the getter's own builder, so the PWHL wire request is also pinned to
+// HOCKEYTECH_PWHL below, independently of it; the builder's own output is covered by test/parsers/hockeytech.test.js.
 const nbaStatsWire = (want) => {
   const query = stringify(want.query);
   if ('GameID' in query) query.GameID = query.GameID.padStart(10, '0');
@@ -58,17 +61,24 @@ const WIRE = {
   },
 };
 
+// Independent of buildHockeytechUrl: where a PWHL request must go and what it must carry.
+const HOCKEYTECH_PWHL = { base: 'https://lscluster.hockeytech.com/feed/index.php', client_code: 'pwhl' };
+
 // Arguments a family needs that no example carries: HockeyTech resolves its host and key from `league`.
 const FAMILY_ARGS = { hockeytech: { league: 'pwhl' } };
 const argsFor = (def, ep) => {
   const params = { ...(FAMILY_ARGS[def.api] ?? {}), ...(ep.example_args ?? {}) };
   for (const p of ep.path_params ?? []) {
-    if (params[p.name] === undefined && p.required !== false && p.default === undefined && p.default_from === undefined) {
+    if (params[p.name] === undefined && p.required !== false && p.default === undefined) {
       params[p.name] = p.transform === 'format_nhl_season' ? 2025 : 12345;
     }
   }
   return params;
 };
+
+// src/core/flat.ts `lookup`: a param by its snake_case name or camelCase alias; `null` and `""` are missing.
+const given = (v) => (v === undefined || v === null || v === '' ? undefined : v);
+const lookup = (params, name) => given(params[name]) ?? given(params[toCamel(name)]);
 
 /** The request the endpoint YAML describes for `params` (transformed params: undefined = not checked here). */
 function specRequest(def, ep, params) {
@@ -80,20 +90,21 @@ function specRequest(def, ep, params) {
   const url = path.replace(/\{(\w+)\}/g, (_m, name) => {
     const p = pathParams.get(name);
     if (p?.transform) checkable = false;
-    const v = params[name] ?? params[toCamel(name)] ?? p?.default ?? (p?.default_from ? params[p.default_from] : undefined);
+    const v = lookup(params, name) ?? p?.default;
     return v === undefined || v === null ? '' : String(v);
   });
+  // fixed_params first, so a caller param of the same name wins (src/core/flat.ts cleanQuery)
   const query = {};
+  for (const [k, v] of Object.entries(ep.fixed_params ?? {})) query[k] = String(lookup(params, k) ?? v);
   for (const p of ep.extra_params ?? []) {
     const key = p.query_key ?? p.name;
     if (p.transform) {
       query[key] = undefined; // the transform tests own this value
       continue;
     }
-    const v = params[p.name] ?? params[toCamel(p.name)] ?? p.default;
+    const v = lookup(params, p.name) ?? p.default;
     if (v !== undefined && v !== null && v !== '') query[key] = String(v);
   }
-  for (const [k, v] of Object.entries(ep.fixed_params ?? {})) query[k] = String(v);
   return { url: checkable ? `${host}${url}` : undefined, query };
 }
 
@@ -117,6 +128,7 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
   let requests = [];
   let savedEnv;
   let realSleep;
+  let realImpit;
   before(() => {
     savedEnv = Object.fromEntries(ENV.map((k) => [k, process.env[k]]));
     for (const k of ENV) delete process.env[k];
@@ -125,6 +137,9 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
     nflProClearTokenCache();
     realSleep = _timer.sleep;
     _timer.sleep = async () => {};
+    // a default impit transport registered under a name the stub does not cover must fail, not reach the network
+    realImpit = _impitLoader.load;
+    _impitLoader.load = () => Promise.reject(new Error('network in offline test'));
     const stub = async (req) => (requests.push(req), answer(req));
     const families = new Set([...FLAT_WRAPPERS.map((w) => w.api), ...SPEC.keys()]);
     configure({ retries: 0, transport: Object.fromEntries([['default', stub], ...[...families].map((f) => [f, stub])]) });
@@ -132,6 +147,7 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
   after(() => {
     resetConfig();
     _timer.sleep = realSleep;
+    _impitLoader.load = realImpit;
     for (const [k, v] of Object.entries(savedEnv)) {
       if (v === undefined) delete process.env[k];
       else process.env[k] = v;
@@ -146,6 +162,9 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
       should.exist(specOf(def), `${def.api}.${def.short}: no endpoint in tools/codegen/endpoints`);
       (typeof WRITTEN_FLAT[def.api]?.[toCamel(def.publicName ?? `${def.api}_${def.short}`)]).should.equal('function', `${def.api}.${def.short}`);
     }
+    // and the reverse: every non-ESPN YAML endpoint has a wrapper
+    const yamlEndpoints = [...SPEC].filter(([api]) => !api.startsWith('espn_')).reduce((n, [, s]) => n + s.endpoints.size, 0);
+    FLAT_WRAPPERS.length.should.equal(yamlEndpoints);
   });
 
   const byApi = new Map();
@@ -188,6 +207,9 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
             continue;
           }
           const got = stringify(own[own.length - 1].params ?? own[own.length - 1].query);
+          if (api === 'hockeytech' && (!own[own.length - 1].url.startsWith(HOCKEYTECH_PWHL.base) || got.client_code !== HOCKEYTECH_PWHL.client_code)) {
+            failures.push(`${name}: HockeyTech request ${own[own.length - 1].url} client_code=${got.client_code}, want ${HOCKEYTECH_PWHL.base} client_code=${HOCKEYTECH_PWHL.client_code}`);
+          }
           if (JSON.stringify(Object.entries(got).sort()) !== JSON.stringify(Object.entries(wire.query).sort())) {
             failures.push(`${name}: sent query ${JSON.stringify(got)} != expected ${JSON.stringify(wire.query)}`);
           }
