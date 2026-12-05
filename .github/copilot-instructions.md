@@ -102,8 +102,10 @@ cd docs && npx docusaurus build   # for doc-affecting changes (onBrokenLinks: th
 - **Never add AI / assistant co-author trailers or "Generated with …" lines** to commits
   or PR bodies. The human author is the sole attributable contributor.
 - Regenerate and commit generated output in the same change as the YAML / renderer edit.
-- CHANGELOG: new work goes under the top `## <version>` heading (4.0.0 is unpublished on npm; latest is
-  3.0.0); `docs/src/pages/CHANGELOG.md` is a mirror of the root file.
+- CHANGELOG: new work goes under `## Unreleased` (4.0.0 shipped 2026-10-09); a release renames that heading
+  to its version. A `tools/codegen/breaking.yaml` entry for it carries `version: Unreleased`;
+  `test/breaking-changelog.test.js` fails when an entry's `version` or `changelog_anchor` no longer matches
+  a CHANGELOG heading, so rename both together. `docs/src/pages/CHANGELOG.md` is a mirror of the root file.
 
 ## Cheat sheet
 

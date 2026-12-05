@@ -2928,8 +2928,8 @@ function finishDocsPage(content, rel) {
   const fm = /^---\n[\s\S]*?\n---\n/.exec(outputs[file]);
   const head = outputs[file].slice(0, fm[0].length);
   const rest = outputs[file].slice(fm[0].length);
-  // the admonition (if any) was inserted right after the front matter; keep it first
-  const adm = /^\n:::danger[\s\S]*?\n:::\n/.exec(rest);
+  // the admonitions (if any: one per version) were inserted right after the front matter; keep them all first
+  const adm = /^\n(?::::danger[\s\S]*?\n:::\n(?:\n(?=:::danger))?)+/.exec(rest);
   outputs[file] = adm
     ? head + adm[0] + "\n" + breakingTable(BREAKING) + rest.slice(adm[0].length)
     : head + "\n" + breakingTable(BREAKING) + rest;

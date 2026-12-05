@@ -10,9 +10,13 @@ and renders at <https://js.sportsdataverse.org/CHANGELOG>.
 
 #### `espn_<league>_teams_core` parsed: the team URL column is `$ref`, not `team_$ref`
 
+_#144_
+
 - **ESPN:** `espn_<league>_teams_core({ parsed: true })` names its team URL column `$ref`, not `team_$ref` (mirrors sdv-py #1484): it reads the Core v2 team index with `parse_items`, where it used the Site v2 `parse_teams`. Read `row['$ref']` where you read `row['team_$ref']`. sdv-py also adds `count` and `page_count` columns; the JS rows do not carry them. Raw mode is unchanged.
 
 #### `espn_<league>_player_injuries` requires `season`
+
+_#144_
 
 - **ESPN:** `espn_<league>_player_injuries` (Core v2) takes a required `season` and requests `/seasons/{season}/athletes/{athlete_id}/injuries`; the unseasoned path answered 404 (a `NoDataError`). It takes `limit` and `page` (mirrors sdv-py #1484). A call without `season` is now a TypeScript type error and throws a missing-parameter error at runtime; since the old route never answered, no working call breaks.
 

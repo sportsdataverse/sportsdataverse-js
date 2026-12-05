@@ -51,6 +51,11 @@ describe('codegen leagueDeprecatedApis (leagues.yaml deprecated_apis)', () => {
     leagueDeprecatedApis(league({ espn_core_v2: '  Gone\n  for good. ' }), families).should.eql({ core_v2: 'Gone for good.' });
     should(leagueDeprecatedApis(league(undefined), families)).be.undefined();
   });
+  it('rejects deprecated_apis that is not a mapping', () => {
+    for (const bad of ['espn_core_v2', ['espn_core_v2']]) {
+      (() => leagueDeprecatedApis(league(bad), families)).should.throw(/deprecated_apis must map an ESPN API to a reason/);
+    }
+  });
   it('rejects an API that is no ESPN family file', () => {
     (() => leagueDeprecatedApis(league({ espn_nope: 'x' }), families)).should.throw(/names no ESPN API: espn_nope/);
   });

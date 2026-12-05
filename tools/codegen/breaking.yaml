@@ -200,8 +200,10 @@ entries:
       A failed fetch throws `NoDataError` (404, ESPN's `{ code: 404 }`) or `AssetFetchError`
       instead of a raw axios error.
     changelog_anchor: legacy-get-methods-fetch-through-the-request-layer
-  # `version: Unreleased` until a release names it: the release step renames these with the
-  # CHANGELOG heading (the semver bump is the owner's call).
+  # `version: Unreleased` matches CHANGELOG's `## Unreleased` heading (the semver bump is the
+  # owner's call). Renaming that heading to a version without renaming these entries fails
+  # test/breaking-changelog.test.js, which resolves each `changelog_anchor` under the
+  # `## <version>` heading equal to its `version`.
   - version: Unreleased
     surface: espn
     title: "Parsed `espn_<league>_teams_core` names its team URL column `$ref`"
