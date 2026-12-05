@@ -10,6 +10,7 @@ import { nflProClearTokenCache } from '../dist/core/nfl_pro_runtime.js';
 import { buildHockeytechUrl } from '../dist/core/hockeytech_runtime.js';
 import { _impitLoader } from '../dist/core/transport.js';
 import { captureWarnings } from './helpers/warnings.mjs';
+import { nowToggle } from '../tools/codegen/now-toggle.mjs';
 
 // Every generated flat-API (non-ESPN) wrapper, CALLED (no network), with its endpoint's sdv-py `example_args`
 // (or, where the YAML has none, its required path params). flat-contract.test.js checks the wrapper table through
@@ -19,15 +20,19 @@ import { captureWarnings } from './helpers/warnings.mjs';
 //   - the URL is the YAML host + path with the path params substituted (an absent optional one dropped, a
 //     `now_variant` taken when its toggle is absent), and equals resolveFlat's;
 //   - the query holds every argument passed under its YAML `query_key`, every other `extra_params` default
-//     (a `null` / `""` default is never sent: src/core/flat.ts `lookup`), and the endpoint's `fixed_params`,
-//     and nothing else, and equals resolveFlat's;
+//     (a `null` default is never sent, as in sdv-py; a declared `""` default IS sent by sdv-py, and JS drops it:
+//     JS_DROPS_EMPTY_DEFAULTS below, counted), and the endpoint's `fixed_params`, and nothing else, and equals
+//     resolveFlat's;
+//   - a second call per wrapper sets every untransformed `extra_params` to a sentinel (`x_<name>`), and each must
+//     reach the wire under its `query_key` (the example call alone leaves ~3,300 declared params unsent);
 //   - the request on the wire is resolveFlat's URL + query, or, for a family whose getter rebuilds the request
 //     (WIRE below), what that family's exported request builder makes of resolveFlat's query.
 // Data-driven: a new endpoint in tools/codegen/endpoints/*.yaml is called here with no edit.
 // A param with a `transform` (format_nhl_season, bool_str) is checked against resolveFlat only (the transform
 // tests own its value). Auth flows (nfl_api token, KenPom login, NFL Pro token) run against the stub with dummy
 // credentials; the wrapper's own request is the one to its own URL. What a family's getter does with the stub
-// payload afterwards is the parser tests' job, so an error after the request is recorded, not failed.
+// payload afterwards is the parser tests' job, so an error after the request is IGNORED, not failed, but counted
+// per family (POST_REQUEST_ERRORS) so a new error class shows up.
 
 const ENDPOINTS = fileURLToPath(new URL('../tools/codegen/endpoints/', import.meta.url));
 const toCamel = (s) => s.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase());
@@ -80,12 +85,28 @@ const argsFor = (def, ep) => {
 const given = (v) => (v === undefined || v === null || v === '' ? undefined : v);
 const lookup = (params, name) => given(params[name]) ?? given(params[toCamel(name)]);
 
-/** The request the endpoint YAML describes for `params` (transformed params: undefined = not checked here). */
+// sdv-py sends a declared `""` default (nba_stats_runtime.py strips only None); sdv-js drops it (flat.ts `lookup`
+// treats `""` as missing, `cleanQuery` drops `""`). The one divergence, named and counted: 1,539 declared
+// extra_params across 122 endpoints (nba_stats 69 endpoints / 867 params, wnba_stats 53 / 672). Whether
+// stats.nba.com needs the empty keys is not decided here.
+const JS_DROPS_EMPTY_DEFAULTS = { params: 1539, endpoints: 122, endpointsByApi: { nba_stats: 69, wnba_stats: 53 } };
+const dropEmptyDefaults = (query) => {
+  const kept = {};
+  const dropped = [];
+  for (const [k, v] of Object.entries(query)) (v === '' ? dropped.push(k) : (kept[k] = v));
+  return { query: kept, dropped };
+};
+
+/**
+ * The request the endpoint YAML describes for `params`, the sdv-py way (a declared `""` default kept, only
+ * `None` stripped). `query` is that request; apply `dropEmptyDefaults` for what sdv-js sends.
+ * Transformed params: undefined = not checked here.
+ */
 function specRequest(def, ep, params) {
   const host = ep.host ?? SPEC.get(def.api).host;
   const pathParams = new Map((ep.path_params ?? []).map((p) => [p.name, p]));
-  const toggle = ep.now_toggle ?? ep.path_params?.[0]?.name;
-  const path = ep.now_variant && params[toggle] === undefined ? ep.now_variant : ep.path;
+  const toggle = nowToggle(ep);
+  const path = ep.now_variant && lookup(params, toggle) === undefined ? ep.now_variant : ep.path;
   let checkable = true;
   const url = path.replace(/\{(\w+)\}/g, (_m, name) => {
     const p = pathParams.get(name);
@@ -103,7 +124,7 @@ function specRequest(def, ep, params) {
       continue;
     }
     const v = lookup(params, p.name) ?? p.default;
-    if (v !== undefined && v !== null && v !== '') query[key] = String(v);
+    if (v !== undefined && v !== null) query[key] = String(v);
   }
   return { url: checkable ? `${host}${url}` : undefined, query };
 }
@@ -123,22 +144,46 @@ function answer(req) {
   return json({ resultSets: [{ name: 'Stub', headers: ['A'], rowSet: [[1]] }], data: [], items: [] });
 }
 
+// Errors thrown AFTER a wrapper's own request (a parser on the stub body), per family and per call kind. Ignored by
+// the checks (the parser tests own them) but counted, so a new error class fails here: HockeyTech's 16 are
+// AssetFetchError (the stub body is not a feed), nfl_pro's 16 are HTTP 204 InvalidParameterError.
+const POST_REQUEST_ERRORS = { hockeytech: 16, nfl_pro: 16 };
+
+// Untransformed extra_params are swept with a sentinel in the second call. These are not: HockeyTech's `league`
+// picks the host and key (FAMILY_ARGS), so a sentinel would aim the request at no league.
+const SWEEP_SKIPS = { hockeytech: ['league'] };
+const SWEEP_SKIPPED_TRANSFORMS = 171; // declared extra_params with a `transform`, checked against resolveFlat only
+
+const sentinel = (name) => `x_${name}`;
+/** `params` plus every untransformed extra_param (except a SWEEP_SKIPS one) set to its sentinel. */
+function sweepParams(def, ep, params) {
+  const out = { ...params };
+  const swept = [];
+  for (const p of ep.extra_params ?? []) {
+    if (p.transform || (SWEEP_SKIPS[def.api] ?? []).includes(p.name)) continue;
+    out[p.name] = sentinel(p.name);
+    swept.push(p);
+  }
+  return { params: out, swept };
+}
+
 describe('every generated flat-API wrapper, called through a stub transport', function () {
   this.timeout(60000);
   let requests = [];
-  let savedEnv;
+  let savedEnv = {};
   let realSleep;
   let realImpit;
   before(() => {
+    // saved first, so after() restores real values even if the rest of before() throws
+    realSleep = _timer.sleep;
+    realImpit = _impitLoader.load;
     savedEnv = Object.fromEntries(ENV.map((k) => [k, process.env[k]]));
     for (const k of ENV) delete process.env[k];
     Object.assign(process.env, CREDENTIALS);
     kenpomClearSessionCache();
     nflProClearTokenCache();
-    realSleep = _timer.sleep;
     _timer.sleep = async () => {};
     // a default impit transport registered under a name the stub does not cover must fail, not reach the network
-    realImpit = _impitLoader.load;
     _impitLoader.load = () => Promise.reject(new Error('network in offline test'));
     const stub = async (req) => (requests.push(req), answer(req));
     const families = new Set([...FLAT_WRAPPERS.map((w) => w.api), ...SPEC.keys()]);
@@ -146,8 +191,8 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
   });
   after(() => {
     resetConfig();
-    _timer.sleep = realSleep;
-    _impitLoader.load = realImpit;
+    if (realSleep) _timer.sleep = realSleep;
+    if (realImpit) _impitLoader.load = realImpit;
     for (const [k, v] of Object.entries(savedEnv)) {
       if (v === undefined) delete process.env[k];
       else process.env[k] = v;
@@ -162,9 +207,11 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
       should.exist(specOf(def), `${def.api}.${def.short}: no endpoint in tools/codegen/endpoints`);
       (typeof WRITTEN_FLAT[def.api]?.[toCamel(def.publicName ?? `${def.api}_${def.short}`)]).should.equal('function', `${def.api}.${def.short}`);
     }
-    // and the reverse: every non-ESPN YAML endpoint has a wrapper
-    const yamlEndpoints = [...SPEC].filter(([api]) => !api.startsWith('espn_')).reduce((n, [, s]) => n + s.endpoints.size, 0);
-    FLAT_WRAPPERS.length.should.equal(yamlEndpoints);
+    // and the reverse: every non-ESPN YAML endpoint has a wrapper (named, not just counted)
+    const yaml = new Set([...SPEC].filter(([api]) => !api.startsWith('espn_')).flatMap(([api, s]) => [...s.endpoints.keys()].map((short) => `${api}.${short}`)));
+    const wrappers = new Set(FLAT_WRAPPERS.map((w) => `${w.api}.${w.short}`));
+    [...yaml].filter((k) => !wrappers.has(k)).should.eql([], 'YAML endpoints with no wrapper');
+    [...wrappers].filter((k) => !yaml.has(k)).should.eql([], 'wrappers with no YAML endpoint');
   });
 
   const byApi = new Map();
@@ -172,9 +219,74 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
   // the sdv namespace each family merges onto (found by function identity, not a copied table)
   const surfaceOf = (fn) => Object.keys(sdv).find((ns) => sdv[ns] && typeof sdv[ns] === 'object' && Object.values(sdv[ns]).includes(fn));
 
+  // what the whole run saw, asserted in the tests after the per-family ones
+  const tally = { dropped: 0, passed: 0, droppedByApi: {}, swept: 0 };
+
+  /** One wrapper call: `params` through the wrapper, the request on the wire against the YAML and resolveFlat. */
+  async function checkCall({ def, ep, name, fn, params, kind, failures, postErrors }) {
+    const want = resolveFlat(def, structuredClone(params));
+    const spec = specRequest(def, ep, params);
+    const { query: yamlQuery, dropped } = dropEmptyDefaults(spec.query);
+    if (kind === 'example') {
+      for (const p of ep.extra_params ?? []) {
+        if (p.default === '' && lookup(params, p.name) !== undefined) tally.passed += 1;
+      }
+      if (dropped.length) {
+        tally.dropped += dropped.length;
+        tally.droppedByApi[def.api] = (tally.droppedByApi[def.api] ?? 0) + 1;
+      }
+    }
+    const tag = `${name} [${kind}]`;
+    if (spec.url !== undefined && want.url !== spec.url) failures.push(`${tag}: resolveFlat url ${want.url} != YAML ${spec.url}`);
+    const resolved = stringify(want.query);
+    for (const [k, v] of Object.entries(yamlQuery)) {
+      if (v !== undefined && resolved[k] !== v) failures.push(`${tag}: resolveFlat query ${k}=${resolved[k]} (YAML ${v})`);
+    }
+    const extra = Object.keys(resolved).filter((k) => !(k in yamlQuery));
+    if (extra.length) {
+      const emptyDefault = new Set((ep.extra_params ?? []).filter((p) => p.default === '').map((p) => p.query_key ?? p.name));
+      const declaredEmpty = extra.filter((k) => emptyDefault.has(k));
+      const undeclared = extra.filter((k) => !emptyDefault.has(k));
+      if (declaredEmpty.length) failures.push(`${tag}: resolveFlat query keys declared with a "" default (sdv-js must drop them): ${declaredEmpty.join(', ')}`);
+      if (undeclared.length) failures.push(`${tag}: resolveFlat query keys not declared in the YAML: ${undeclared.join(', ')}`);
+    }
+    const wire = WIRE[def.api] ? WIRE[def.api](want) : { url: want.url, query: resolved };
+    requests = [];
+    let error;
+    try {
+      await fn(structuredClone(params));
+    } catch (err) {
+      error = err;
+    }
+    const own = requests.filter((r) => r.url === wire.url);
+    if (!own.length) {
+      failures.push(`${tag}: no request to ${wire.url} (sent ${requests.map((r) => r.url).join(', ') || 'nothing'})${error ? `; threw ${error.message}` : ''}`);
+      return;
+    }
+    if (error) postErrors.push(`${tag}: ${error.name}`);
+    const last = own[own.length - 1];
+    const got = stringify(last.params ?? last.query);
+    if (def.api === 'hockeytech' && (last.url !== HOCKEYTECH_PWHL.base || got.client_code !== HOCKEYTECH_PWHL.client_code)) {
+      failures.push(`${tag}: HockeyTech request ${last.url} client_code=${got.client_code}, want ${HOCKEYTECH_PWHL.base} client_code=${HOCKEYTECH_PWHL.client_code}`);
+    }
+    if (JSON.stringify(Object.entries(got).sort()) !== JSON.stringify(Object.entries(wire.query).sort())) {
+      failures.push(`${tag}: sent query ${JSON.stringify(got)} != expected ${JSON.stringify(wire.query)}`);
+    }
+    if (kind === 'sweep') {
+      // every swept param reaches the wire under its query_key (stats.nba.com's GameID is zero-padded to 10)
+      for (const p of sweepParams(def, ep, params).swept) {
+        const key = p.query_key ?? p.name;
+        const padded = (def.api === 'nba_stats' || def.api === 'wnba_stats') && key === 'GameID';
+        const expected = padded ? sentinel(p.name).padStart(10, '0') : sentinel(p.name);
+        if (got[key] !== expected) failures.push(`${tag}: swept param ${p.name} should reach the wire as ${key}=${expected}, got ${got[key]}`);
+      }
+    }
+  }
+
   for (const [api, defs] of byApi) {
     it(`${api}: ${defs.length} wrappers request the URL and query their endpoint YAML describes`, async () => {
       const failures = [];
+      const postErrors = [];
       await captureWarnings(async () => {
         // a deprecated endpoint (YAML `deprecated:`) warns before it fetches; that is checked in naming.test.js
         for (const def of defs) {
@@ -184,38 +296,102 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
           should.exist(surfaceOf(fn), `${name}: not on any sdv namespace`);
           WRITTEN_FLAT[api][name].should.equal(fn, `${name}: snake and camel differ`);
           const params = argsFor(def, ep);
-          const want = resolveFlat(def, structuredClone(params));
-          const spec = specRequest(def, ep, params);
-          if (spec.url !== undefined && want.url !== spec.url) failures.push(`${name}: resolveFlat url ${want.url} != YAML ${spec.url}`);
-          const resolved = stringify(want.query);
-          for (const [k, v] of Object.entries(spec.query)) {
-            if (v !== undefined && resolved[k] !== v) failures.push(`${name}: resolveFlat query ${k}=${resolved[k]} (YAML ${v})`);
-          }
-          const extra = Object.keys(resolved).filter((k) => !(k in spec.query));
-          if (extra.length) failures.push(`${name}: resolveFlat query keys the YAML does not declare: ${extra.join(', ')}`);
-          const wire = WIRE[api] ? WIRE[api](want) : { url: want.url, query: resolved };
-          requests = [];
-          let error;
-          try {
-            await fn(structuredClone(params));
-          } catch (err) {
-            error = err;
-          }
-          const own = requests.filter((r) => r.url === wire.url);
-          if (!own.length) {
-            failures.push(`${name}: no request to ${wire.url} (sent ${requests.map((r) => r.url).join(', ') || 'nothing'})${error ? `; threw ${error.message}` : ''}`);
-            continue;
-          }
-          const got = stringify(own[own.length - 1].params ?? own[own.length - 1].query);
-          if (api === 'hockeytech' && (!own[own.length - 1].url.startsWith(HOCKEYTECH_PWHL.base) || got.client_code !== HOCKEYTECH_PWHL.client_code)) {
-            failures.push(`${name}: HockeyTech request ${own[own.length - 1].url} client_code=${got.client_code}, want ${HOCKEYTECH_PWHL.base} client_code=${HOCKEYTECH_PWHL.client_code}`);
-          }
-          if (JSON.stringify(Object.entries(got).sort()) !== JSON.stringify(Object.entries(wire.query).sort())) {
-            failures.push(`${name}: sent query ${JSON.stringify(got)} != expected ${JSON.stringify(wire.query)}`);
+          await checkCall({ def, ep, name, fn, params, kind: 'example', failures, postErrors });
+          const sweep = sweepParams(def, ep, params);
+          if (sweep.swept.length) {
+            tally.swept += sweep.swept.length;
+            await checkCall({ def, ep, name, fn, params: sweep.params, kind: 'sweep', failures, postErrors });
           }
         }
       });
-      failures.should.eql([], failures.slice(0, 10).join('\n'));
+      // length, not a deep diff of the array: a broken wrapper table produces thousands of messages
+      failures.length.should.equal(0, `${failures.length} failures:\n${failures.slice(0, 10).join('\n')}`);
+      // the post-request errors of each call kind, per family
+      const perKind = (kind) => postErrors.filter((e) => e.includes(`[${kind}]`));
+      perKind('example').length.should.equal(POST_REQUEST_ERRORS[api] ?? 0, `${api}: post-request errors (example): ${postErrors.join('; ')}`);
+      perKind('sweep').length.should.equal(POST_REQUEST_ERRORS[api] ?? 0, `${api}: post-request errors (sweep): ${postErrors.join('; ')}`);
     });
   }
+
+  it('JS drops exactly the declared "" defaults sdv-py sends, and no others', () => {
+    // independent count straight from the YAML
+    let declared = 0;
+    const endpointsByApi = {};
+    for (const [api, s] of SPEC) {
+      if (api.startsWith('espn_')) continue;
+      for (const ep of s.endpoints.values()) {
+        const n = (ep.extra_params ?? []).filter((p) => p.default === '').length;
+        declared += n;
+        if (n) endpointsByApi[api] = (endpointsByApi[api] ?? 0) + 1;
+      }
+    }
+    declared.should.equal(JS_DROPS_EMPTY_DEFAULTS.params, 'declared "" defaults in the YAML');
+    endpointsByApi.should.eql(JS_DROPS_EMPTY_DEFAULTS.endpointsByApi);
+    Object.values(endpointsByApi).reduce((a, b) => a + b, 0).should.equal(JS_DROPS_EMPTY_DEFAULTS.endpoints);
+    // the example calls dropped every one they did not pass themselves, on the same endpoints
+    (tally.dropped + tally.passed).should.equal(JS_DROPS_EMPTY_DEFAULTS.params, `dropped ${tally.dropped} + passed by example_args ${tally.passed}`);
+    tally.droppedByApi.should.eql(JS_DROPS_EMPTY_DEFAULTS.endpointsByApi);
+  });
+
+  it('the sentinel call sent every untransformed declared param', () => {
+    let declared = 0;
+    let transformed = 0;
+    for (const [api, s] of SPEC) {
+      if (api.startsWith('espn_')) continue;
+      for (const ep of s.endpoints.values()) {
+        for (const p of ep.extra_params ?? []) {
+          if (p.transform) transformed += 1;
+          else if (!(SWEEP_SKIPS[api] ?? []).includes(p.name)) declared += 1;
+        }
+      }
+    }
+    transformed.should.equal(SWEEP_SKIPPED_TRANSFORMS);
+    tally.swept.should.equal(declared);
+    tally.swept.should.be.above(5000);
+  });
+
+  it('fixed_params, a caller override and a caller "" take the paths no current family exercises', () => {
+    // no flat family declares fixed_params today (only espn_cdn.yaml does), so a synthetic endpoint runs them
+    const ep = {
+      short: 'syn',
+      host: 'https://syn.test',
+      path: '/v1/{id}',
+      path_params: [{ name: 'id' }],
+      fixed_params: { format: 'json', lang: 'en', keep: 'k' },
+      extra_params: [
+        { name: 'q', query_key: 'Q', default: 'd' },
+        { name: 'blank', default: '' },
+      ],
+    };
+    const def = {
+      api: 'syn',
+      short: 'syn',
+      host: ep.host,
+      path: ep.path,
+      pathParams: [{ name: 'id' }],
+      fixedParams: ep.fixed_params,
+      queryParams: [
+        { name: 'q', queryKey: 'Q', default: 'd' },
+        { name: 'blank', queryKey: 'blank', default: '' },
+      ],
+    };
+    const run = (params) => {
+      const want = resolveFlat(def, structuredClone(params));
+      const spec = specRequest(def, ep, params);
+      const { query, dropped } = dropEmptyDefaults(spec.query);
+      want.url.should.equal(spec.url);
+      stringify(want.query).should.eql(query);
+      return { url: want.url, query, dropped };
+    };
+    // a caller override of a fixed param wins; a caller "" for a fixed param falls back to the fixed value
+    run({ id: 7, lang: 'fr', keep: '', blank: 'x' }).should.eql({
+      url: 'https://syn.test/v1/7',
+      query: { format: 'json', lang: 'fr', keep: 'k', Q: 'd', blank: 'x' },
+      dropped: [],
+    });
+    // a declared "" default: sdv-py sends it, sdv-js drops it; a caller "" is the same as absent
+    for (const params of [{ id: 7 }, { id: 7, blank: '' }]) {
+      run(params).should.eql({ url: 'https://syn.test/v1/7', query: { format: 'json', lang: 'en', keep: 'k', Q: 'd' }, dropped: ['blank'] });
+    }
+  });
 });
