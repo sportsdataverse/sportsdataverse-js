@@ -52,6 +52,14 @@
   "overrides": {
     "serialize-javascript": "^7.0.5",
     "uuid": "^11.1.1",
-    "tinypool": "^2.2.0"
+    "tinypool": "^2.2.0",
+    "websocket-driver": "^0.8.3",
+    "yaml": "^2.8.3",
+    "serve-handler": {
+      "minimatch": "3.1.5"
+    },
+    "docusaurus-plugin-llms": {
+      "minimatch": "^9.0.7"
+    }
   }
 }

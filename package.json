@@ -183,5 +183,8 @@
   "homepage": "https://js.sportsdataverse.org/",
   "engines": {
     "node": ">=20.18.1"
+  },
+  "overrides": {
+    "glob": "^14.0.6"
   }
 }
