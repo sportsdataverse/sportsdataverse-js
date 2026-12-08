@@ -115,7 +115,7 @@ GOLF — players index (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `pga`). One of `pga`, `lpga`, `liv`, `eur`, `champions-tour`, `ntw` (Korn Ferry), `tgl`, `wtgl`, `mens-olympics-golf` or `womens-olympics-golf`: the ten https://sports.core.api.espn.com/v2/sports/golf/leagues lists. |
-| `active` | `active` | no | `boolean` — the `active` ESPN query parameter; default `true` |
+| `active` | `active` | no | `boolean` — True for active athletes only, False for inactive ones, None to send no filter (every athlete). The NBA, NFL, MLB, NHL, men's and women's college basketball and hockey, college football and golf take it and default to True. Soccer, the CFL, UFL, XFL, the WNBA, the G League, the NBL, FIBA, Olympic and summer-league basketball, and college baseball and softball answer HTTP 400 for it, so they default to None. Core v2 serves no cricket at all (those wrappers are deprecated); default `true` |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `100` |
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |

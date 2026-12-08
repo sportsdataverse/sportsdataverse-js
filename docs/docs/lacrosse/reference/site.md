@@ -87,6 +87,7 @@ LACROSSE — news (ESPN site.api.espn.com).
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `pll`). One of `pll`, `nll`, `mens-college-lacrosse` or `womens-college-lacrosse`: the four https://sports.core.api.espn.com/v2/sports/lacrosse/leagues lists. |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `50` |
+| `team` | `team` | no | `number \| string` — ESPN team id; only that team's articles. Omitted, the whole league's feed |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_news`):

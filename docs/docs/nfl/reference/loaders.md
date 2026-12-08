@@ -1701,7 +1701,7 @@ const rows = await sdv.nfl.loadNflUsageStKickers({ seasons: 2024 });
 | `kickoff_epa` | `number` | Play EPA summed over the kickoffs from the kicking side (the play EPA negated, because the receiving team is the possession team on a kickoff). |
 | `fg_attempts` | `number \| bigint` | Field-goal attempts by the kicker that stood (attempts nullified by penalty are excluded). |
 | `fg_made` | `number \| bigint` | Field goals made by the kicker. |
-| `fg_blocked` | `number \| bigint` | Field-goal attempts on which a blocker was credited. |
+| `fg_blocked` | `number \| bigint` | Field-goal attempts that were blocked (the play's type or text says so, whether or not a blocker is named). |
 | `fg_0_39_attempts` | `number \| bigint` | Field-goal attempts from under 40 yards. |
 | `fg_0_39_made` | `number \| bigint` | Field goals made from under 40 yards. |
 | `fg_40_49_attempts` | `number \| bigint` | Field-goal attempts from 40 to 49 yards. |
@@ -2088,15 +2088,15 @@ const rows = await sdv.nfl.loadNflTeamTendencies({ seasons: 2024 });
 | `successes_one_score_game` | `number` | Plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `games_one_score_game` | `number` | Distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `wins_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
-| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). |
-| `fourth_went` | `number` | Fourth-down decisions that were a rush or a pass (the offense went for it). |
-| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down or an offensive touchdown. |
+| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. |
+| `fourth_went` | `number` | Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). |
+| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. |
 | `fourth_model_go` | `number` | Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). |
 | `fourth_model_kick` | `number` | Decisions on which the fourth-down model recommended a punt or a field goal. |
 | `fourth_went_when_go` | `number` | Decisions on which the offense went for it when the model also said go. |
 | `fourth_went_when_kick` | `number` | Decisions on which the offense went for it when the model said kick. |
-| `fourth_agreed` | `number` | Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). |
-| `fourth_wp_left` | `number` | Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. |
+| `fourth_agreed` | `number` | Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. |
+| `fourth_wp_left` | `number` | Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. |
 | `drives` | `number` | Offensive drives: distinct drive.id values with at least one standing scrimmage play. |
 | `drives_with_clock` | `number` | Drives with a usable ESPN drive clock (a parseable drive.timeElapsed and a positive drive.offensivePlays), in regulation (overtime has no game clock) and owned by this offense (an ESPN drive id that holds snaps by both offenses counts once, for ESPN's drive team when it matches an offense in the drive, else the offense with the most standing snaps, the first snap breaking a tie). |
 | `drive_seconds` | `number` | ESPN elapsed drive time in seconds, summed over the drives with a usable clock. |
@@ -2696,15 +2696,15 @@ const rows = await sdv.nfl.loadNflCoachTendencies({ seasons: 2024 });
 | `successes_one_score_game` | `number` | Plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `games_one_score_game` | `number` | Distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `wins_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
-| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). |
-| `fourth_went` | `number` | Fourth-down decisions that were a rush or a pass (the offense went for it). |
-| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down or an offensive touchdown. |
+| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. |
+| `fourth_went` | `number` | Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). |
+| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. |
 | `fourth_model_go` | `number` | Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). |
 | `fourth_model_kick` | `number` | Decisions on which the fourth-down model recommended a punt or a field goal. |
 | `fourth_went_when_go` | `number` | Decisions on which the offense went for it when the model also said go. |
 | `fourth_went_when_kick` | `number` | Decisions on which the offense went for it when the model said kick. |
-| `fourth_agreed` | `number` | Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). |
-| `fourth_wp_left` | `number` | Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. |
+| `fourth_agreed` | `number` | Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. |
+| `fourth_wp_left` | `number` | Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. |
 | `drives` | `number` | Offensive drives: distinct drive.id values with at least one standing scrimmage play. |
 | `drives_with_clock` | `number` | Drives with a usable ESPN drive clock (a parseable drive.timeElapsed and a positive drive.offensivePlays), in regulation (overtime has no game clock) and owned by this offense (an ESPN drive id that holds snaps by both offenses counts once, for ESPN's drive team when it matches an offense in the drive, else the offense with the most standing snaps, the first snap breaking a tie). |
 | `drive_seconds` | `number` | ESPN elapsed drive time in seconds, summed over the drives with a usable clock. |
@@ -3304,15 +3304,15 @@ const rows = await sdv.nfl.loadNflCoachCareers();
 | `successes_one_score_game` | `number` | Plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `games_one_score_game` | `number` | Distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `wins_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
-| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). |
-| `fourth_went` | `number` | Fourth-down decisions that were a rush or a pass (the offense went for it). |
-| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down or an offensive touchdown. |
+| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. |
+| `fourth_went` | `number` | Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). |
+| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. |
 | `fourth_model_go` | `number` | Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). |
 | `fourth_model_kick` | `number` | Decisions on which the fourth-down model recommended a punt or a field goal. |
 | `fourth_went_when_go` | `number` | Decisions on which the offense went for it when the model also said go. |
 | `fourth_went_when_kick` | `number` | Decisions on which the offense went for it when the model said kick. |
-| `fourth_agreed` | `number` | Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). |
-| `fourth_wp_left` | `number` | Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. |
+| `fourth_agreed` | `number` | Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. |
+| `fourth_wp_left` | `number` | Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. |
 | `drives` | `number` | Offensive drives: distinct drive.id values with at least one standing scrimmage play. |
 | `drives_with_clock` | `number` | Drives with a usable ESPN drive clock (a parseable drive.timeElapsed and a positive drive.offensivePlays), in regulation (overtime has no game clock) and owned by this offense (an ESPN drive id that holds snaps by both offenses counts once, for ESPN's drive team when it matches an offense in the drive, else the offense with the most standing snaps, the first snap breaking a tie). |
 | `drive_seconds` | `number` | ESPN elapsed drive time in seconds, summed over the drives with a usable clock. |

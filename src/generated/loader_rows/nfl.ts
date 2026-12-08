@@ -2439,7 +2439,7 @@ export interface LoadNflUsageStKickersRow {
   fg_attempts?: number | bigint | null;
   /** Field goals made by the kicker. `Int64` */
   fg_made?: number | bigint | null;
-  /** Field-goal attempts on which a blocker was credited. `Int64` */
+  /** Field-goal attempts that were blocked (the play's type or text says so, whether or not a blocker is named). `Int64` */
   fg_blocked?: number | bigint | null;
   /** Field-goal attempts from under 40 yards. `Int64` */
   fg_0_39_attempts?: number | bigint | null;
@@ -2963,11 +2963,11 @@ export interface LoadNflTeamTendenciesRow {
   games_one_score_game?: number | null;
   /** Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). `UInt32` */
   wins_one_score_game?: number | null;
-  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). `UInt32` */
+  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. `UInt32` */
   fourth_decisions?: number | null;
-  /** Fourth-down decisions that were a rush or a pass (the offense went for it). `UInt32` */
+  /** Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). `UInt32` */
   fourth_went?: number | null;
-  /** Fourth-down go attempts that produced a first down or an offensive touchdown. `UInt32` */
+  /** Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. `UInt32` */
   fourth_converted?: number | null;
   /** Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). `UInt32` */
   fourth_model_go?: number | null;
@@ -2977,9 +2977,9 @@ export interface LoadNflTeamTendenciesRow {
   fourth_went_when_go?: number | null;
   /** Decisions on which the offense went for it when the model said kick. `UInt32` */
   fourth_went_when_kick?: number | null;
-  /** Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). `UInt32` */
+  /** Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. `UInt32` */
   fourth_agreed?: number | null;
-  /** Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. `Float64` */
+  /** Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. `Float64` */
   fourth_wp_left?: number | null;
   /** Offensive drives: distinct drive.id values with at least one standing scrimmage play. `UInt32` */
   drives?: number | null;
@@ -4129,11 +4129,11 @@ export interface LoadNflCoachTendenciesRow {
   games_one_score_game?: number | null;
   /** Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). `UInt32` */
   wins_one_score_game?: number | null;
-  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). `UInt32` */
+  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. `UInt32` */
   fourth_decisions?: number | null;
-  /** Fourth-down decisions that were a rush or a pass (the offense went for it). `UInt32` */
+  /** Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). `UInt32` */
   fourth_went?: number | null;
-  /** Fourth-down go attempts that produced a first down or an offensive touchdown. `UInt32` */
+  /** Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. `UInt32` */
   fourth_converted?: number | null;
   /** Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). `UInt32` */
   fourth_model_go?: number | null;
@@ -4143,9 +4143,9 @@ export interface LoadNflCoachTendenciesRow {
   fourth_went_when_go?: number | null;
   /** Decisions on which the offense went for it when the model said kick. `UInt32` */
   fourth_went_when_kick?: number | null;
-  /** Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). `UInt32` */
+  /** Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. `UInt32` */
   fourth_agreed?: number | null;
-  /** Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. `Float64` */
+  /** Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. `Float64` */
   fourth_wp_left?: number | null;
   /** Offensive drives: distinct drive.id values with at least one standing scrimmage play. `UInt32` */
   drives?: number | null;
@@ -5297,11 +5297,11 @@ export interface LoadNflCoachCareersRow {
   games_one_score_game?: number | null;
   /** Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). `UInt32` */
   wins_one_score_game?: number | null;
-  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). `UInt32` */
+  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. `UInt32` */
   fourth_decisions?: number | null;
-  /** Fourth-down decisions that were a rush or a pass (the offense went for it). `UInt32` */
+  /** Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). `UInt32` */
   fourth_went?: number | null;
-  /** Fourth-down go attempts that produced a first down or an offensive touchdown. `UInt32` */
+  /** Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. `UInt32` */
   fourth_converted?: number | null;
   /** Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). `UInt32` */
   fourth_model_go?: number | null;
@@ -5311,9 +5311,9 @@ export interface LoadNflCoachCareersRow {
   fourth_went_when_go?: number | null;
   /** Decisions on which the offense went for it when the model said kick. `UInt32` */
   fourth_went_when_kick?: number | null;
-  /** Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). `UInt32` */
+  /** Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. `UInt32` */
   fourth_agreed?: number | null;
-  /** Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. `Float64` */
+  /** Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. `Float64` */
   fourth_wp_left?: number | null;
   /** Offensive drives: distinct drive.id values with at least one standing scrimmage play. `UInt32` */
   drives?: number | null;

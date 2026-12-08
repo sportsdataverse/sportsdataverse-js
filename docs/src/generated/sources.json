@@ -4,7 +4,7 @@
     "sources": 23,
     "espnShorts": 127,
     "espnLeagues": 42,
-    "flatWrappers": 1071,
+    "flatWrappers": 1079,
     "flatFamilies": 27,
     "loaders": 354
   },
@@ -117,7 +117,7 @@
           "api": "nba_stats",
           "label": "NBA Stats API (stats.nba.com)",
           "host": "stats.nba.com",
-          "count": 128,
+          "count": 134,
           "ownership": "vendored"
         }
       ],
@@ -127,7 +127,7 @@
       "namespaces": [
         "nba"
       ],
-      "wrapperCount": 128,
+      "wrapperCount": 134,
       "auth": "impersonation",
       "ownership": "vendored",
       "parity": {
@@ -135,8 +135,8 @@
         "total": 127
       },
       "descriptionFill": {
-        "filled": 10623,
-        "total": 10933
+        "filled": 10866,
+        "total": 11176
       },
       "docsPath": "/docs/nba/reference/native",
       "note": "NBA, G League and Summer League by `league_id`; TLS-impersonating transport, residential IP."
@@ -150,7 +150,7 @@
           "api": "wnba_stats",
           "label": "WNBA Stats API (stats.wnba.com)",
           "host": "stats.wnba.com",
-          "count": 111,
+          "count": 113,
           "ownership": "vendored"
         }
       ],
@@ -160,7 +160,7 @@
       "namespaces": [
         "wnba"
       ],
-      "wrapperCount": 111,
+      "wrapperCount": 113,
       "auth": "impersonation",
       "ownership": "vendored",
       "parity": {
@@ -168,8 +168,8 @@
         "total": 111
       },
       "descriptionFill": {
-        "filled": 9852,
-        "total": 10121
+        "filled": 9940,
+        "total": 10209
       },
       "docsPath": "/docs/wnba/reference/native",
       "note": "Same transport as stats.nba.com."
@@ -882,8 +882,8 @@
       "ownership": "loaders",
       "parity": null,
       "descriptionFill": {
-        "filled": 16528,
-        "total": 16784
+        "filled": 16554,
+        "total": 16810
       },
       "docsPath": "/docs/reference/#dataset-loaders",
       "note": "Pre-built parquet datasets (`load*`) published as GitHub release assets."

@@ -28,9 +28,9 @@
       "rate": 1
     },
     "loaders": {
-      "filled": 16528,
-      "total": 16784,
-      "rate": 0.9847
+      "filled": 16554,
+      "total": 16810,
+      "rate": 0.9848
     },
     "mlb": {
       "filled": 1605,
@@ -48,9 +48,9 @@
       "rate": 0.9796
     },
     "nba_stats": {
-      "filled": 10623,
-      "total": 10933,
-      "rate": 0.9716
+      "filled": 10866,
+      "total": 11176,
+      "rate": 0.9723
     },
     "nfl_api": {
       "filled": 304,
@@ -123,9 +123,9 @@
       "rate": 1
     },
     "wnba_stats": {
-      "filled": 9852,
-      "total": 10121,
-      "rate": 0.9734
+      "filled": 9940,
+      "total": 10209,
+      "rate": 0.9737
     },
     "yahoo": {
       "filled": 545,
@@ -139,9 +139,9 @@
     }
   },
   "totals": {
-    "filled": 63709,
-    "total": 68382,
-    "rate": 0.9317
+    "filled": 64066,
+    "total": 68739,
+    "rate": 0.932
   },
   "breaking_pages": 271
 }

@@ -576,6 +576,10 @@
           "name": "limit",
           "queryKey": "limit",
           "default": 50
+        },
+        {
+          "name": "team",
+          "queryKey": "team"
         }
       ]
     },
@@ -780,7 +784,7 @@
       ],
       "deprecation": {
         "replacement": "news",
-        "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17)."
+        "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass { team: <team_id> } to the league news feed instead."
       }
     },
     {
@@ -836,7 +840,11 @@
           "name": "athlete_id"
         }
       ],
-      "queryParams": []
+      "queryParams": [],
+      "deprecation": {
+        "replacement": "athlete_overview",
+        "note": "Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header \"{0} News\". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload ({ parsed: false }) carried a news list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); espn_fantasy_player_news has athlete news for the five fantasy games."
+      }
     },
     {
       "short": "standings",
@@ -1329,7 +1337,99 @@
           "queryKey": "page",
           "default": 1
         }
-      ]
+      ],
+      "leagueDefaults": {
+        "wnba": {
+          "active": null
+        },
+        "nbagl": {
+          "active": null
+        },
+        "nbl": {
+          "active": null
+        },
+        "fiba": {
+          "active": null
+        },
+        "olympics_mbk": {
+          "active": null
+        },
+        "olympics_wbk": {
+          "active": null
+        },
+        "nbasl_lv": {
+          "active": null
+        },
+        "nbasl_ut": {
+          "active": null
+        },
+        "nbasl_ca": {
+          "active": null
+        },
+        "nbasl_sac": {
+          "active": null
+        },
+        "nbasl_orl": {
+          "active": null
+        },
+        "nbasl_gs": {
+          "active": null
+        },
+        "college_baseball": {
+          "active": null
+        },
+        "college_softball": {
+          "active": null
+        },
+        "ufl": {
+          "active": null
+        },
+        "xfl": {
+          "active": null
+        },
+        "cfl": {
+          "active": null
+        },
+        "soccer": {
+          "active": null
+        },
+        "epl": {
+          "active": null
+        },
+        "laliga": {
+          "active": null
+        },
+        "bundesliga": {
+          "active": null
+        },
+        "seriea": {
+          "active": null
+        },
+        "ligue1": {
+          "active": null
+        },
+        "mls": {
+          "active": null
+        },
+        "ligamx": {
+          "active": null
+        },
+        "ucl": {
+          "active": null
+        },
+        "uel": {
+          "active": null
+        },
+        "nwsl": {
+          "active": null
+        },
+        "wwc": {
+          "active": null
+        },
+        "wc": {
+          "active": null
+        }
+      }
     },
     {
       "short": "athlete_core",

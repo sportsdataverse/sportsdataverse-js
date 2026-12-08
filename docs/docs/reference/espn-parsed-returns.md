@@ -412,9 +412,9 @@ Injury report rows (league / team / athlete scoped).
 
 | col_name | type | description |
 |---|---|---|
-| `id` | character | ESPN numeric identifier for the athlete. |
-| `display_name` | character | Athlete's full display name as shown on ESPN. |
-| `injuries` | character | Injury entries for the athlete (list of dicts, stringified): status, type, details, dates. |
+| `id` | character | ESPN numeric identifier for the team. |
+| `display_name` | character | Team's full display name as shown on ESPN (e.g., "Atlanta Hawks"); each row is one team. |
+| `injuries` | character | Injury entries for the team's athletes (list of dicts, stringified): each names the athlete and carries status, type, details, dates and ESPN's comments. |
 
 ## `parse_rankings`
 
@@ -912,7 +912,7 @@ _Zero rows in the reference capture (football-only or sparse-in-past-games); the
 | `team_links` | character |  |
 | `team_logo` | character |  |
 | `team_logos` | character |  |
-| `injuries` | character | Injury entries for the athlete (list of dicts, stringified): status, type, details, dates. |
+| `injuries` | character | Injury entries for the team's athletes (list of dicts, stringified): each names the athlete and carries status, type, details, dates and ESPN's comments. |
 
 ### `news`
 

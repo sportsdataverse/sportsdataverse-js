@@ -88,6 +88,10 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "limit",
         "queryKey": "limit",
         "default": 50
+      },
+      {
+        "name": "team",
+        "queryKey": "team"
       }
     ]
   },
@@ -292,7 +296,7 @@ export const WRAPPERS: WrapperDef[] = [
     ],
     "deprecation": {
       "replacement": "news",
-      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17)."
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass { team: <team_id> } to the league news feed instead."
     }
   },
   {
@@ -348,7 +352,11 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "athlete_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "replacement": "athlete_overview",
+      "note": "Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header \"{0} News\". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload ({ parsed: false }) carried a news list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); espn_fantasy_player_news has athlete news for the five fantasy games."
+    }
   },
   {
     "short": "standings",
@@ -841,7 +849,99 @@ export const WRAPPERS: WrapperDef[] = [
         "queryKey": "page",
         "default": 1
       }
-    ]
+    ],
+    "leagueDefaults": {
+      "wnba": {
+        "active": null
+      },
+      "nbagl": {
+        "active": null
+      },
+      "nbl": {
+        "active": null
+      },
+      "fiba": {
+        "active": null
+      },
+      "olympics_mbk": {
+        "active": null
+      },
+      "olympics_wbk": {
+        "active": null
+      },
+      "nbasl_lv": {
+        "active": null
+      },
+      "nbasl_ut": {
+        "active": null
+      },
+      "nbasl_ca": {
+        "active": null
+      },
+      "nbasl_sac": {
+        "active": null
+      },
+      "nbasl_orl": {
+        "active": null
+      },
+      "nbasl_gs": {
+        "active": null
+      },
+      "college_baseball": {
+        "active": null
+      },
+      "college_softball": {
+        "active": null
+      },
+      "ufl": {
+        "active": null
+      },
+      "xfl": {
+        "active": null
+      },
+      "cfl": {
+        "active": null
+      },
+      "soccer": {
+        "active": null
+      },
+      "epl": {
+        "active": null
+      },
+      "laliga": {
+        "active": null
+      },
+      "bundesliga": {
+        "active": null
+      },
+      "seriea": {
+        "active": null
+      },
+      "ligue1": {
+        "active": null
+      },
+      "mls": {
+        "active": null
+      },
+      "ligamx": {
+        "active": null
+      },
+      "ucl": {
+        "active": null
+      },
+      "uel": {
+        "active": null
+      },
+      "nwsl": {
+        "active": null
+      },
+      "wwc": {
+        "active": null
+      },
+      "wc": {
+        "active": null
+      }
+    }
   },
   {
     "short": "athlete_core",
@@ -25778,6 +25878,50 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "returnsSchema": "native/nba_stats/drafthistory"
   },
   {
+    "short": "dunkscoreleaders",
+    "flat": true,
+    "api": "nba_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/dunkscoreleaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "00"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      },
+      {
+        "name": "player_id_nullable",
+        "queryKey": "PlayerID",
+        "default": null
+      },
+      {
+        "name": "game_id_nullable",
+        "queryKey": "GameID",
+        "default": null
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nba_stats/dunkscoreleaders"
+  },
+  {
     "short": "fantasywidget",
     "flat": true,
     "api": "nba_stats",
@@ -26015,6 +26159,69 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_nba_stats_result_sets",
     "returnsSchema": "native/nba_stats/gamerotation"
+  },
+  {
+    "short": "gravityleaders",
+    "flat": true,
+    "api": "nba_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/gravityleaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "00"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nba_stats/gravityleaders"
+  },
+  {
+    "short": "handlescore",
+    "flat": true,
+    "api": "nba_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/handlescore",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "00"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nba_stats/handlescore"
   },
   {
     "short": "homepageleaders",
@@ -29765,6 +29972,40 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "returnsSchema": "native/nba_stats/leaguestandingsv3"
   },
   {
+    "short": "leverageleaders",
+    "flat": true,
+    "api": "nba_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/leverageleaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "00"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nba_stats/leverageleaders"
+  },
+  {
     "short": "matchupsrollup",
     "flat": true,
     "api": "nba_stats",
@@ -32907,6 +33148,40 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "returnsSchema": "native/nba_stats/shotchartlineupdetail"
   },
   {
+    "short": "shotqualityleaders",
+    "flat": true,
+    "api": "nba_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/shotqualityleaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "00"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nba_stats/shotqualityleaders"
+  },
+  {
     "short": "synergyplaytypes",
     "flat": true,
     "api": "nba_stats",
@@ -35420,6 +35695,40 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "returnsSchema": "native/nba_stats/videostatus"
   },
   {
+    "short": "zonedefenseteamleaders",
+    "flat": true,
+    "api": "nba_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/zonedefenseteamleaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "00"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "type_grouping",
+        "queryKey": "type",
+        "default": "defense"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nba_stats/zonedefenseteamleaders"
+  },
+  {
     "short": "alltimeleadersgrids",
     "flat": true,
     "api": "wnba_stats",
@@ -36910,6 +37219,40 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_nba_stats_result_sets",
     "returnsSchema": "native/wnba_stats/gamerotation"
+  },
+  {
+    "short": "gravityleaders",
+    "flat": true,
+    "api": "wnba_stats",
+    "host": "https://stats.wnba.com",
+    "scope": "universal",
+    "path": "/stats/gravityleaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "10"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/wnba_stats/gravityleaders"
   },
   {
     "short": "homepageleaders",
@@ -42418,6 +42761,40 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_nba_stats_result_sets",
     "returnsSchema": "native/wnba_stats/shotchartlineupdetail"
+  },
+  {
+    "short": "shotqualityleaders",
+    "flat": true,
+    "api": "wnba_stats",
+    "host": "https://stats.wnba.com",
+    "scope": "universal",
+    "path": "/stats/shotqualityleaders",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "10"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      },
+      {
+        "name": "team_id_nullable",
+        "queryKey": "TeamID",
+        "default": "0"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/wnba_stats/shotqualityleaders"
   },
   {
     "short": "teamdashboardbyclutch",

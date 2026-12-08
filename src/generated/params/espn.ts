@@ -208,7 +208,7 @@ export type EspnLeagueNotesParams = NoParams;
 export type EspnLeagueRootParams = NoParams;
 
 /** Params of the ESPN `news` endpoint (`GET /{sport}/{league}/news`), on every league that has it. */
-export type EspnNewsParams = OptionalParams<{ limit: number | string }>;
+export type EspnNewsParams = OptionalParams<{ limit: number | string; team: number | string }>;
 
 /** Params of the ESPN `position` endpoint (`GET /{sport}/leagues/{league}/positions/{position_id}`), on every league that has it. */
 export type EspnPositionParams = RequiredParam<"position_id", number | string>;
