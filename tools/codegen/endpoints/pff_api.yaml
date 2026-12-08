@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@40159bbf647daa4971b482c2f559e685ff33b6b2
+# VENDORED from sportsdataverse/sportsdataverse-py@cb6002c6a314c209feb4e3a297eea280f84f9e63
 # tools/codegen/endpoints/pff_api.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/pff_api.yaml; shared changes land in sdv-py first.

@@ -22,8 +22,8 @@ Some leagues additionally ship **native (non-ESPN) API** wrappers — NBA Stats 
 
 | League | sport | ESPN slug | scopes | wrappers | native |
 |---|---|---|---|---:|---:|
-| [nba](../nba/) | `basketball` | `nba` | universal | 116 | 128 |
-| [wnba](../wnba/) | `basketball` | `wnba` | universal | 116 | 111 |
+| [nba](../nba/) | `basketball` | `nba` | universal | 116 | 134 |
+| [wnba](../wnba/) | `basketball` | `wnba` | universal | 116 | 113 |
 | [nbagl](../nbagl/) | `basketball` | `nba-development` | universal | 112 | — |
 | [nbl](../nbl/) | `basketball` | `nbl` | universal | 112 | — |
 | [fiba](../fiba/) | `basketball` | `fiba` | universal | 112 | — |

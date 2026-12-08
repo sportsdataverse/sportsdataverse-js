@@ -83,6 +83,12 @@ LIGAMX — player news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}/news`
 
+:::warning Deprecated
+
+`espnLigamxPlayerNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxPlayerOverview`](./web.md#espnligamxplayeroverview) instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "\{0\} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games.
+
+:::
+
 **Deprecated aliases (pre-v4 names, still callable):** `espn_ligamx_athlete_news` / `espnLigamxAthleteNews`
 
 | API param | JS | required | description |
@@ -120,6 +126,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.ligamx.espnLigamxPlayerNews({ athlete_id: '…' });
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_player_news(...)
 ```
+
+**See also:**
+
+- [`espnLigamxPlayerOverview`](./web.md#espnligamxplayeroverview) — its replacement; this wrapper is deprecated.
 
 ## `espnLigamxCalendar`
 
@@ -206,9 +216,9 @@ LIGAMX — injuries (ESPN site.api.espn.com).
 
 | col_name | type | description |
 |---|---|---|
-| `id` | character | ESPN numeric identifier for the athlete. |
-| `display_name` | character | Athlete's full display name as shown on ESPN. |
-| `injuries` | character | Injury entries for the athlete (list of dicts, stringified): status, type, details, dates. |
+| `id` | character | ESPN numeric identifier for the team. |
+| `display_name` | character | Team's full display name as shown on ESPN (e.g., "Atlanta Hawks"); each row is one team. |
+| `injuries` | character | Injury entries for the team's athletes (list of dicts, stringified): each names the athlete and carries status, type, details, dates and ESPN's comments. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -228,6 +238,7 @@ LIGAMX — news (ESPN site.api.espn.com).
 | API param | JS | required | description |
 |---|---|---|---|
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `50` |
+| `team` | `team` | no | `number \| string` — ESPN team id; only that team's articles. Omitted, the whole league's feed |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_news`):
@@ -555,9 +566,9 @@ LIGAMX — team injuries (ESPN site.api.espn.com).
 
 | col_name | type | description |
 |---|---|---|
-| `id` | character | ESPN numeric identifier for the athlete. |
-| `display_name` | character | Athlete's full display name as shown on ESPN. |
-| `injuries` | character | Injury entries for the athlete (list of dicts, stringified): status, type, details, dates. |
+| `id` | character | ESPN numeric identifier for the team. |
+| `display_name` | character | Team's full display name as shown on ESPN (e.g., "Atlanta Hawks"); each row is one team. |
+| `injuries` | character | Injury entries for the team's athletes (list of dicts, stringified): each names the athlete and carries status, type, details, dates and ESPN's comments. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -616,7 +627,7 @@ LIGAMX — team news (ESPN site.api.espn.com).
 
 :::warning Deprecated
 
-`espnLigamxTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxNews`](./site.md#espnligamxnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
+`espnLigamxTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxNews`](./site.md#espnligamxnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead.
 
 :::
 

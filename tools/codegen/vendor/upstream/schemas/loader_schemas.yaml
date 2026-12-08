@@ -3615,11 +3615,11 @@ load_cfb_model_pbp:
 - name: game_id
   type: Int64
 - name: id
-  type: String
+  type: Int64
 - name: play_id
   type: Int64
 - name: sequenceNumber
-  type: String
+  type: Int64
 - name: game_play_number
   type: Int64
 - name: drive.id
@@ -3674,6 +3674,16 @@ load_cfb_model_pbp:
   type: Int64
 - name: passer_player_name
   type: String
+- name: passer_player_id
+  type: Int64
+- name: rusher_player_name
+  type: String
+- name: rusher_player_id
+  type: Int64
+- name: receiver_player_name
+  type: String
+- name: receiver_player_id
+  type: Int64
 - name: ep_before
   type: Float64
 - name: ep_after
@@ -3945,7 +3955,7 @@ load_cfb_pbp:
 - name: penalty_detail
   type: String
 - name: yds_penalty
-  type: String
+  type: Int64
 - name: penalty_1st_conv
   type: Boolean
 - name: new_series
@@ -4505,6 +4515,44 @@ load_cfb_pbp:
 - name: text_tackler_2_player_name
   type: String
 - name: text_penalty_player_name
+  type: String
+- name: qb_spike
+  type: Int64
+- name: xp_blocked
+  type: Int64
+- name: xp_block_player_name
+  type: String
+- name: drive_start_transition
+  type: String
+- name: short_field
+  type: Int64
+- name: after_timeout
+  type: Int64
+- name: secs_since_prev_snap
+  type: Float64
+- name: two_minute_drill
+  type: Int64
+- name: hurry_up
+  type: Int64
+- name: garbage_time
+  type: Int64
+- name: success_yards
+  type: Int64
+- name: explosive_yards
+  type: Int64
+- name: fake_punt
+  type: Int64
+- name: fake_fg
+  type: Int64
+- name: fixed_drive
+  type: Int64
+- name: fixed_drive_result
+  type: String
+- name: series
+  type: Int64
+- name: series_success
+  type: Int64
+- name: series_result
   type: String
 - name: passer_player_jersey
   type: String
@@ -9142,6 +9190,8 @@ load_cfb_team_summaries:
   type: Int64
 - name: paper_index_span
   type: String
+- name: paper_index_wins
+  type: Int64
 load_cfb_team_summaries_weekly:
 - name: team_id
   type: Int64
@@ -10719,6 +10769,8 @@ load_cfb_team_summaries_weekly:
   type: Int64
 - name: paper_index_span
   type: String
+- name: paper_index_wins
+  type: Int64
 - name: through_week
   type: Int32
 load_cfb_team_talent:

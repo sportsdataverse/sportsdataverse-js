@@ -15,7 +15,7 @@ returns schemas (`tools/codegen/schemas/espn/*.yaml`) are JS-owned: the JS parse
 `src/parsers/espn.ts` are ports of sdv-py's, and their columns were captured from real payloads.
 
 <!-- gen:status -->
-sdv-py pin: [`40159bbf647d`](https://github.com/sportsdataverse/sportsdataverse-py/commit/40159bbf647daa4971b482c2f559e685ff33b6b2).
+sdv-py pin: [`cb6002c6a314`](https://github.com/sportsdataverse/sportsdataverse-py/commit/cb6002c6a314c209feb4e3a297eea280f84f9e63).
 
 | Family YAML | Host |
 |---|---|

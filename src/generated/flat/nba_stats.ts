@@ -479,12 +479,15 @@ import type {
   NbaStatsDraftcombinespotshootingParams,
   NbaStatsDraftcombinestatsParams,
   NbaStatsDrafthistoryParams,
+  NbaStatsDunkscoreleadersParams,
   NbaStatsFantasywidgetParams,
   NbaStatsFranchisehistoryParams,
   NbaStatsFranchiseleadersParams,
   NbaStatsFranchiseleaderswrankParams,
   NbaStatsFranchiseplayersParams,
   NbaStatsGamerotationParams,
+  NbaStatsGravityleadersParams,
+  NbaStatsHandlescoreParams,
   NbaStatsHomepageleadersParams,
   NbaStatsHomepagev2Params,
   NbaStatsHustlestatsboxscoreParams,
@@ -514,6 +517,7 @@ import type {
   NbaStatsLeagueseasonmatchupsParams,
   NbaStatsLeaguestandingsParams,
   NbaStatsLeaguestandingsv3Params,
+  NbaStatsLeverageleadersParams,
   NbaStatsMatchupsrollupParams,
   NbaStatsPlaybyplayv3Params,
   NbaStatsPlayerawardsParams,
@@ -549,6 +553,7 @@ import type {
   NbaStatsShotchartdetailParams,
   NbaStatsShotchartleaguewideParams,
   NbaStatsShotchartlineupdetailParams,
+  NbaStatsShotqualityleadersParams,
   NbaStatsSynergyplaytypesParams,
   NbaStatsTeamdashboardbyclutchParams,
   NbaStatsTeamdashboardbygamesplitsParams,
@@ -576,6 +581,7 @@ import type {
   NbaStatsVideoeventsParams,
   NbaStatsVideoeventsassetParams,
   NbaStatsVideostatusParams,
+  NbaStatsZonedefenseteamleadersParams,
 } from "../params/nba_stats.js";
 
 const ALLTIMELEADERSGRIDS_DEF: WrapperDef = {
@@ -2355,6 +2361,72 @@ export const nbaStatsDrafthistory: SectionedWrapper<NbaStatsDrafthistoryRow[] | 
 /** snake_case alias of {@link nbaStatsDrafthistory} (py/R parity). */
 export const nba_stats_drafthistory = nbaStatsDrafthistory;
 
+const DUNKSCORELEADERS_DEF: WrapperDef = {
+  "short": "dunkscoreleaders",
+  "flat": true,
+  "api": "nba_stats",
+  "host": "https://stats.nba.com",
+  "scope": "universal",
+  "path": "/stats/dunkscoreleaders",
+  "pathParams": [],
+  "queryParams": [
+    {
+      "name": "league_id",
+      "queryKey": "LeagueID",
+      "default": "00"
+    },
+    {
+      "name": "season",
+      "queryKey": "Season",
+      "default": null,
+      "transform": "season_latest_with_data"
+    },
+    {
+      "name": "season_type",
+      "queryKey": "SeasonType",
+      "default": "Regular Season"
+    },
+    {
+      "name": "team_id_nullable",
+      "queryKey": "TeamID",
+      "default": "0"
+    },
+    {
+      "name": "player_id_nullable",
+      "queryKey": "PlayerID",
+      "default": null
+    },
+    {
+      "name": "game_id_nullable",
+      "queryKey": "GameID",
+      "default": null
+    }
+  ],
+  "parser": "parse_nba_stats_result_sets",
+  "returnsSchema": "native/nba_stats/dunkscoreleaders"
+};
+
+/**
+ * NBA Stats API (stats.nba.com) — dunkscoreleaders.
+ *
+ * **Endpoint:** `GET https://stats.nba.com/stats/dunkscoreleaders`
+ *
+ * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `00`.
+ * @param params.season - `number | string` — Season label, e.g. `2025-26`. Defaults by a calendar cutoff, not by rows: the new season from November (through late October the previous one); with `Playoffs` or `PlayIn`, from May of the season's second year. Seasons before the first one in the summary answer HTTP 500; default `null`.
+ * @param params.season_type - `number | string` — Season type label: `Regular Season` (the default), `Playoffs`, `PlayIn` or `IST` (the NBA Cup); default `Regular Season`.
+ * @param params.team_id_nullable - `number | string` — Team filter; `0` (the default) for every team; default `0`.
+ * @param params.player_id_nullable - `number | string` — Player filter; leave it `None` for every player (an empty string is HTTP 400); default `null`.
+ * @param params.game_id_nullable - `number | string` — Game filter, a 10-digit game id; leave it `None` for every game; default `null`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @example await sdv.nba.nbaStatsDunkscoreleaders({});
+ * @see https://js.sportsdataverse.org/docs/nba/reference/native#native-api--nba-stats-api-statsnbacom
+ */
+export const nbaStatsDunkscoreleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsDunkscoreleadersParams> = (params: WrapperParams = {}) => callFlat(DUNKSCORELEADERS_DEF, params);
+/** snake_case alias of {@link nbaStatsDunkscoreleaders} (py/R parity). */
+export const nba_stats_dunkscoreleaders = nbaStatsDunkscoreleaders;
+
 const FANTASYWIDGET_DEF: WrapperDef = {
   "short": "fantasywidget",
   "flat": true,
@@ -2721,6 +2793,108 @@ const GAMEROTATION_DEF: WrapperDef = {
 export const nbaStatsGamerotation: SectionedWrapper<NbaStatsGamerotationTables | Row[], NbaStatsGamerotationTables, NbaStatsGamerotationParams> = (params: WrapperParams = {}) => callFlat(GAMEROTATION_DEF, params);
 /** snake_case alias of {@link nbaStatsGamerotation} (py/R parity). */
 export const nba_stats_gamerotation = nbaStatsGamerotation;
+
+const GRAVITYLEADERS_DEF: WrapperDef = {
+  "short": "gravityleaders",
+  "flat": true,
+  "api": "nba_stats",
+  "host": "https://stats.nba.com",
+  "scope": "universal",
+  "path": "/stats/gravityleaders",
+  "pathParams": [],
+  "queryParams": [
+    {
+      "name": "league_id",
+      "queryKey": "LeagueID",
+      "default": "00"
+    },
+    {
+      "name": "season",
+      "queryKey": "Season",
+      "default": null,
+      "transform": "season_latest_with_data"
+    },
+    {
+      "name": "season_type",
+      "queryKey": "SeasonType",
+      "default": "Regular Season"
+    },
+    {
+      "name": "team_id_nullable",
+      "queryKey": "TeamID",
+      "default": "0"
+    }
+  ],
+  "parser": "parse_nba_stats_result_sets",
+  "returnsSchema": "native/nba_stats/gravityleaders"
+};
+
+/**
+ * NBA Stats API (stats.nba.com) — gravityleaders.
+ *
+ * **Endpoint:** `GET https://stats.nba.com/stats/gravityleaders`
+ *
+ * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `00`.
+ * @param params.season - `number | string` — Season label, e.g. `2025-26`. Defaults by a calendar cutoff, not by rows: the new season from November (through late October the previous one); with `Playoffs` or `PlayIn`, from May of the season's second year. Seasons before the first one in the summary answer HTTP 500; default `null`.
+ * @param params.season_type - `number | string` — Season type label: `Regular Season` (the default), `Playoffs`, `PlayIn` or `IST` (the NBA Cup); default `Regular Season`.
+ * @param params.team_id_nullable - `number | string` — Team filter; `0` (the default) for every team; default `0`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @example await sdv.nba.nbaStatsGravityleaders({});
+ * @see https://js.sportsdataverse.org/docs/nba/reference/native#native-api--nba-stats-api-statsnbacom
+ */
+export const nbaStatsGravityleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsGravityleadersParams> = (params: WrapperParams = {}) => callFlat(GRAVITYLEADERS_DEF, params);
+/** snake_case alias of {@link nbaStatsGravityleaders} (py/R parity). */
+export const nba_stats_gravityleaders = nbaStatsGravityleaders;
+
+const HANDLESCORE_DEF: WrapperDef = {
+  "short": "handlescore",
+  "flat": true,
+  "api": "nba_stats",
+  "host": "https://stats.nba.com",
+  "scope": "universal",
+  "path": "/stats/handlescore",
+  "pathParams": [],
+  "queryParams": [
+    {
+      "name": "league_id",
+      "queryKey": "LeagueID",
+      "default": "00"
+    },
+    {
+      "name": "season",
+      "queryKey": "Season",
+      "default": null,
+      "transform": "season_latest_with_data"
+    },
+    {
+      "name": "season_type",
+      "queryKey": "SeasonType",
+      "default": "Regular Season"
+    }
+  ],
+  "parser": "parse_nba_stats_result_sets",
+  "returnsSchema": "native/nba_stats/handlescore"
+};
+
+/**
+ * NBA Stats API (stats.nba.com) — handlescore.
+ *
+ * **Endpoint:** `GET https://stats.nba.com/stats/handlescore`
+ *
+ * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `00`.
+ * @param params.season - `number | string` — Season label, e.g. `2025-26`. Defaults by a calendar cutoff, not by rows: the new season from November (through late October the previous one); with `Playoffs` or `PlayIn`, from May of the season's second year. Seasons before the first one in the summary answer HTTP 500; default `null`.
+ * @param params.season_type - `number | string` — Season type label: `Regular Season` (the default) or `Playoffs`; `PlayIn` and `IST` answer HTTP 500; default `Regular Season`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @example await sdv.nba.nbaStatsHandlescore({});
+ * @see https://js.sportsdataverse.org/docs/nba/reference/native#native-api--nba-stats-api-statsnbacom
+ */
+export const nbaStatsHandlescore: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsHandlescoreParams> = (params: WrapperParams = {}) => callFlat(HANDLESCORE_DEF, params);
+/** snake_case alias of {@link nbaStatsHandlescore} (py/R parity). */
+export const nba_stats_handlescore = nbaStatsHandlescore;
 
 const HOMEPAGELEADERS_DEF: WrapperDef = {
   "short": "homepageleaders",
@@ -7603,6 +7777,60 @@ export const nbaStatsLeaguestandingsv3: SectionedWrapper<NbaStatsLeaguestandings
 /** snake_case alias of {@link nbaStatsLeaguestandingsv3} (py/R parity). */
 export const nba_stats_leaguestandingsv3 = nbaStatsLeaguestandingsv3;
 
+const LEVERAGELEADERS_DEF: WrapperDef = {
+  "short": "leverageleaders",
+  "flat": true,
+  "api": "nba_stats",
+  "host": "https://stats.nba.com",
+  "scope": "universal",
+  "path": "/stats/leverageleaders",
+  "pathParams": [],
+  "queryParams": [
+    {
+      "name": "league_id",
+      "queryKey": "LeagueID",
+      "default": "00"
+    },
+    {
+      "name": "season",
+      "queryKey": "Season",
+      "default": null,
+      "transform": "season_latest_with_data"
+    },
+    {
+      "name": "season_type",
+      "queryKey": "SeasonType",
+      "default": "Regular Season"
+    },
+    {
+      "name": "team_id_nullable",
+      "queryKey": "TeamID",
+      "default": "0"
+    }
+  ],
+  "parser": "parse_nba_stats_result_sets",
+  "returnsSchema": "native/nba_stats/leverageleaders"
+};
+
+/**
+ * NBA Stats API (stats.nba.com) — leverageleaders.
+ *
+ * **Endpoint:** `GET https://stats.nba.com/stats/leverageleaders`
+ *
+ * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `00`.
+ * @param params.season - `number | string` — Season label, e.g. `2025-26`. Defaults by a calendar cutoff, not by rows: the new season from November (through late October the previous one); with `Playoffs` or `PlayIn`, from May of the season's second year. Seasons before the first one in the summary answer HTTP 500; default `null`.
+ * @param params.season_type - `number | string` — Season type label: `Regular Season` (the default), `Playoffs`, `PlayIn` or `IST` (the NBA Cup); default `Regular Season`.
+ * @param params.team_id_nullable - `number | string` — Team filter; `0` (the default) for every team; default `0`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @example await sdv.nba.nbaStatsLeverageleaders({});
+ * @see https://js.sportsdataverse.org/docs/nba/reference/native#native-api--nba-stats-api-statsnbacom
+ */
+export const nbaStatsLeverageleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsLeverageleadersParams> = (params: WrapperParams = {}) => callFlat(LEVERAGELEADERS_DEF, params);
+/** snake_case alias of {@link nbaStatsLeverageleaders} (py/R parity). */
+export const nba_stats_leverageleaders = nbaStatsLeverageleaders;
+
 const MATCHUPSROLLUP_DEF: WrapperDef = {
   "short": "matchupsrollup",
   "flat": true,
@@ -11837,6 +12065,60 @@ export const nbaStatsShotchartlineupdetail: SectionedWrapper<NbaStatsShotchartli
 /** snake_case alias of {@link nbaStatsShotchartlineupdetail} (py/R parity). */
 export const nba_stats_shotchartlineupdetail = nbaStatsShotchartlineupdetail;
 
+const SHOTQUALITYLEADERS_DEF: WrapperDef = {
+  "short": "shotqualityleaders",
+  "flat": true,
+  "api": "nba_stats",
+  "host": "https://stats.nba.com",
+  "scope": "universal",
+  "path": "/stats/shotqualityleaders",
+  "pathParams": [],
+  "queryParams": [
+    {
+      "name": "league_id",
+      "queryKey": "LeagueID",
+      "default": "00"
+    },
+    {
+      "name": "season",
+      "queryKey": "Season",
+      "default": null,
+      "transform": "season_latest_with_data"
+    },
+    {
+      "name": "season_type",
+      "queryKey": "SeasonType",
+      "default": "Regular Season"
+    },
+    {
+      "name": "team_id_nullable",
+      "queryKey": "TeamID",
+      "default": "0"
+    }
+  ],
+  "parser": "parse_nba_stats_result_sets",
+  "returnsSchema": "native/nba_stats/shotqualityleaders"
+};
+
+/**
+ * NBA Stats API (stats.nba.com) — shotqualityleaders.
+ *
+ * **Endpoint:** `GET https://stats.nba.com/stats/shotqualityleaders`
+ *
+ * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `00`.
+ * @param params.season - `number | string` — Season label, e.g. `2025-26`. Defaults by a calendar cutoff, not by rows: the new season from November (through late October the previous one); with `Playoffs` or `PlayIn`, from May of the season's second year. Seasons before the first one in the summary answer HTTP 500; default `null`.
+ * @param params.season_type - `number | string` — Season type label: `Regular Season` (the default), `Playoffs`, `PlayIn` or `IST` (the NBA Cup); default `Regular Season`.
+ * @param params.team_id_nullable - `number | string` — Team filter; `0` (the default) for every team; default `0`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @example await sdv.nba.nbaStatsShotqualityleaders({});
+ * @see https://js.sportsdataverse.org/docs/nba/reference/native#native-api--nba-stats-api-statsnbacom
+ */
+export const nbaStatsShotqualityleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsShotqualityleadersParams> = (params: WrapperParams = {}) => callFlat(SHOTQUALITYLEADERS_DEF, params);
+/** snake_case alias of {@link nbaStatsShotqualityleaders} (py/R parity). */
+export const nba_stats_shotqualityleaders = nbaStatsShotqualityleaders;
+
 const SYNERGYPLAYTYPES_DEF: WrapperDef = {
   "short": "synergyplaytypes",
   "flat": true,
@@ -15209,3 +15491,57 @@ const VIDEOSTATUS_DEF: WrapperDef = {
 export const nbaStatsVideostatus: SectionedWrapper<NbaStatsVideostatusRow[] | ParsedTables, {}, NbaStatsVideostatusParams> = (params: WrapperParams = {}) => callFlat(VIDEOSTATUS_DEF, params);
 /** snake_case alias of {@link nbaStatsVideostatus} (py/R parity). */
 export const nba_stats_videostatus = nbaStatsVideostatus;
+
+const ZONEDEFENSETEAMLEADERS_DEF: WrapperDef = {
+  "short": "zonedefenseteamleaders",
+  "flat": true,
+  "api": "nba_stats",
+  "host": "https://stats.nba.com",
+  "scope": "universal",
+  "path": "/stats/zonedefenseteamleaders",
+  "pathParams": [],
+  "queryParams": [
+    {
+      "name": "league_id",
+      "queryKey": "LeagueID",
+      "default": "00"
+    },
+    {
+      "name": "season",
+      "queryKey": "Season",
+      "default": null,
+      "transform": "season_latest_with_data"
+    },
+    {
+      "name": "season_type",
+      "queryKey": "SeasonType",
+      "default": "Regular Season"
+    },
+    {
+      "name": "type_grouping",
+      "queryKey": "type",
+      "default": "defense"
+    }
+  ],
+  "parser": "parse_nba_stats_result_sets",
+  "returnsSchema": "native/nba_stats/zonedefenseteamleaders"
+};
+
+/**
+ * NBA Stats API (stats.nba.com) — zonedefenseteamleaders.
+ *
+ * **Endpoint:** `GET https://stats.nba.com/stats/zonedefenseteamleaders`
+ *
+ * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `00`.
+ * @param params.season - `number | string` — Season label, e.g. `2025-26`. Defaults by a calendar cutoff, not by rows: the new season from November (through late October the previous one); with `Playoffs` or `PlayIn`, from May of the season's second year. Seasons before the first one in the summary answer HTTP 500; default `null`.
+ * @param params.season_type - `number | string` — Season type label: `Regular Season` (the default), `Playoffs` or `PlayIn`; `IST` answers HTTP 500; default `Regular Season`.
+ * @param params.type_grouping - `number | string` — `defense` (the default) or `offense`: the team's zone possessions on defense or on offense. The API's `type` parameter, echoed back as `typeGrouping`; default `defense`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @example await sdv.nba.nbaStatsZonedefenseteamleaders({});
+ * @see https://js.sportsdataverse.org/docs/nba/reference/native#native-api--nba-stats-api-statsnbacom
+ */
+export const nbaStatsZonedefenseteamleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsZonedefenseteamleadersParams> = (params: WrapperParams = {}) => callFlat(ZONEDEFENSETEAMLEADERS_DEF, params);
+/** snake_case alias of {@link nbaStatsZonedefenseteamleaders} (py/R parity). */
+export const nba_stats_zonedefenseteamleaders = nbaStatsZonedefenseteamleaders;

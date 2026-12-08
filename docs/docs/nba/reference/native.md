@@ -58,12 +58,15 @@ Flat (non-ESPN) wrappers for stats.nba.com (needs a TLS-impersonating transport 
 | `nba_stats_draftcombinespotshooting` / `nbaStatsDraftcombinespotshooting` | `https://stats.nba.com/stats/draftcombinespotshooting` | — | `league_id` → `LeagueID`, `season_year` → `SeasonYear` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_draftcombinestats` / `nbaStatsDraftcombinestats` | `https://stats.nba.com/stats/draftcombinestats` | — | `league_id` → `LeagueID`, `season_all_time` → `SeasonYear` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_drafthistory` / `nbaStatsDrafthistory` | `https://stats.nba.com/stats/drafthistory` | — | `college_nullable` → `College`, `league_id` → `LeagueID`, `overall_pick_nullable` → `OverallPick`, `round_num_nullable` → `RoundNum`, `round_pick_nullable` → `RoundPick`, `season_year_nullable` → `Season`, `team_id_nullable` → `TeamID`, `topx_nullable` → `TopX` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
+| `nba_stats_dunkscoreleaders` / `nbaStatsDunkscoreleaders` | `https://stats.nba.com/stats/dunkscoreleaders` | — | `league_id` → `LeagueID`, `season` → `Season`, `season_type` → `SeasonType`, `team_id_nullable` → `TeamID`, `player_id_nullable` → `PlayerID`, `game_id_nullable` → `GameID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_fantasywidget` / `nbaStatsFantasywidget` | `https://stats.nba.com/stats/fantasywidget` | — | `active_players` → `ActivePlayers`, `date_from_nullable` → `DateFrom`, `date_to_nullable` → `DateTo`, `last_n_games` → `LastNGames`, `league_id` → `LeagueID`, `location_nullable` → `Location`, `month_nullable` → `Month`, `opponent_team_id_nullable` → `OpponentTeamID`, `po_round_nullable` → `PORound`, `player_id_nullable` → `PlayerID`, `position_nullable` → `Position`, `season` → `Season`, `season_segment_nullable` → `SeasonSegment`, `season_type_all_star` → `SeasonType`, `team_id_nullable` → `TeamID`, `todays_opponent` → `TodaysOpponent`, `todays_players` → `TodaysPlayers`, `vs_conference_nullable` → `VsConference`, `vs_division_nullable` → `VsDivision` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_franchisehistory` / `nbaStatsFranchisehistory` | `https://stats.nba.com/stats/franchisehistory` | — | `league_id` → `LeagueID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_franchiseleaders` / `nbaStatsFranchiseleaders` | `https://stats.nba.com/stats/franchiseleaders` | — | `league_id` → `LeagueID`, `team_id` → `TeamID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_franchiseleaderswrank` / `nbaStatsFranchiseleaderswrank` | `https://stats.nba.com/stats/franchiseleaderswrank` | — | `league_id` → `LeagueID`, `per_mode` → `PerMode`, `season_type` → `SeasonType`, `team_id` → `TeamID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_franchiseplayers` / `nbaStatsFranchiseplayers` | `https://stats.nba.com/stats/franchiseplayers` | — | `league_id` → `LeagueID`, `per_mode_detailed` → `PerMode`, `season_type_all_star` → `SeasonType`, `team_id` → `TeamID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_gamerotation` / `nbaStatsGamerotation` | `https://stats.nba.com/stats/gamerotation` | — | `game_id` → `GameID`, `league_id` → `LeagueID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
+| `nba_stats_gravityleaders` / `nbaStatsGravityleaders` | `https://stats.nba.com/stats/gravityleaders` | — | `league_id` → `LeagueID`, `season` → `Season`, `season_type` → `SeasonType`, `team_id_nullable` → `TeamID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
+| `nba_stats_handlescore` / `nbaStatsHandlescore` | `https://stats.nba.com/stats/handlescore` | — | `league_id` → `LeagueID`, `season` → `Season`, `season_type` → `SeasonType` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_homepageleaders` / `nbaStatsHomepageleaders` | `https://stats.nba.com/stats/homepageleaders` | — | `game_scope_detailed` → `GameScope`, `league_id` → `LeagueID`, `player_or_team` → `PlayerOrTeam`, `player_scope` → `PlayerScope`, `season` → `Season`, `season_type_playoffs` → `SeasonType`, `stat_category` → `StatCategory` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_homepagev2` / `nbaStatsHomepagev2` | `https://stats.nba.com/stats/homepagev2` | — | `game_scope_detailed` → `GameScope`, `league_id` → `LeagueID`, `player_or_team` → `PlayerOrTeam`, `player_scope` → `PlayerScope`, `season` → `Season`, `season_type_playoffs` → `SeasonType`, `stat_type` → `StatType` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_hustlestatsboxscore` / `nbaStatsHustlestatsboxscore` | `https://stats.nba.com/stats/hustlestatsboxscore` | — | `game_id` → `GameID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
@@ -93,6 +96,7 @@ Flat (non-ESPN) wrappers for stats.nba.com (needs a TLS-impersonating transport 
 | `nba_stats_leagueseasonmatchups` / `nbaStatsLeagueseasonmatchups` | `https://stats.nba.com/stats/leagueseasonmatchups` | — | `def_player_id_nullable` → `DefPlayerID`, `def_team_id_nullable` → `DefTeamID`, `league_id` → `LeagueID`, `off_player_id_nullable` → `OffPlayerID`, `off_team_id_nullable` → `OffTeamID`, `per_mode_simple` → `PerMode`, `season` → `Season`, `season_type_playoffs` → `SeasonType` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_leaguestandings` / `nbaStatsLeaguestandings` | `https://stats.nba.com/stats/leaguestandings` | — | `league_id` → `LeagueID`, `season` → `Season`, `season_type` → `SeasonType`, `season_nullable` → `SeasonYear` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_leaguestandingsv3` / `nbaStatsLeaguestandingsv3` | `https://stats.nba.com/stats/leaguestandingsv3` | — | `league_id` → `LeagueID`, `season` → `Season`, `season_type` → `SeasonType`, `season_nullable` → `SeasonYear` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
+| `nba_stats_leverageleaders` / `nbaStatsLeverageleaders` | `https://stats.nba.com/stats/leverageleaders` | — | `league_id` → `LeagueID`, `season` → `Season`, `season_type` → `SeasonType`, `team_id_nullable` → `TeamID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_matchupsrollup` / `nbaStatsMatchupsrollup` | `https://stats.nba.com/stats/matchupsrollup` | — | `def_player_id_nullable` → `DefPlayerID`, `def_team_id_nullable` → `DefTeamID`, `league_id` → `LeagueID`, `off_player_id_nullable` → `OffPlayerID`, `off_team_id_nullable` → `OffTeamID`, `per_mode_simple` → `PerMode`, `season` → `Season`, `season_type_playoffs` → `SeasonType` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_playbyplayv3` / `nbaStatsPlaybyplayv3` | `https://stats.nba.com/stats/playbyplayv3` | — | `end_period` → `EndPeriod`, `game_id` → `GameID`, `start_period` → `StartPeriod` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_playerawards` / `nbaStatsPlayerawards` | `https://stats.nba.com/stats/playerawards` | — | `player_id` → `PlayerID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
@@ -128,6 +132,7 @@ Flat (non-ESPN) wrappers for stats.nba.com (needs a TLS-impersonating transport 
 | `nba_stats_shotchartdetail` / `nbaStatsShotchartdetail` | `https://stats.nba.com/stats/shotchartdetail` | — | `ahead_behind_nullable` → `AheadBehind`, `clutch_time_nullable` → `ClutchTime`, `context_filter_nullable` → `ContextFilter`, `context_measure_simple` → `ContextMeasure`, `date_from_nullable` → `DateFrom`, `date_to_nullable` → `DateTo`, `end_period_nullable` → `EndPeriod`, `end_range_nullable` → `EndRange`, `game_id_nullable` → `GameID`, `game_segment_nullable` → `GameSegment`, `last_n_games` → `LastNGames`, `league_id` → `LeagueID`, `location_nullable` → `Location`, `month` → `Month`, `opponent_team_id` → `OpponentTeamID`, `outcome_nullable` → `Outcome`, `period` → `Period`, `player_id` → `PlayerID`, `player_position_nullable` → `PlayerPosition`, `point_diff_nullable` → `PointDiff`, `position_nullable` → `Position`, `range_type_nullable` → `RangeType`, `rookie_year_nullable` → `RookieYear`, `season_nullable` → `Season`, `season_segment_nullable` → `SeasonSegment`, `season_type_all_star` → `SeasonType`, `start_period_nullable` → `StartPeriod`, `start_range_nullable` → `StartRange`, `team_id` → `TeamID`, `vs_conference_nullable` → `VsConference`, `vs_division_nullable` → `VsDivision` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_shotchartleaguewide` / `nbaStatsShotchartleaguewide` | `https://stats.nba.com/stats/shotchartleaguewide` | — | `league_id` → `LeagueID`, `season` → `Season` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_shotchartlineupdetail` / `nbaStatsShotchartlineupdetail` | `https://stats.nba.com/stats/shotchartlineupdetail` | — | `context_filter_nullable` → `ContextFilter`, `context_measure_detailed` → `ContextMeasure`, `date_from_nullable` → `DateFrom`, `date_to_nullable` → `DateTo`, `group_id` → `GROUP_ID`, `game_id_nullable` → `GameID`, `game_segment_nullable` → `GameSegment`, `last_n_games_nullable` → `LastNGames`, `league_id` → `LeagueID`, `location_nullable` → `Location`, `month_nullable` → `Month`, `opponent_team_id_nullable` → `OpponentTeamID`, `outcome_nullable` → `Outcome`, `period` → `Period`, `season` → `Season`, `season_segment_nullable` → `SeasonSegment`, `season_type_all_star` → `SeasonType`, `team_id_nullable` → `TeamID`, `vs_conference_nullable` → `VsConference`, `vs_division_nullable` → `VsDivision` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
+| `nba_stats_shotqualityleaders` / `nbaStatsShotqualityleaders` | `https://stats.nba.com/stats/shotqualityleaders` | — | `league_id` → `LeagueID`, `season` → `Season`, `season_type` → `SeasonType`, `team_id_nullable` → `TeamID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_synergyplaytypes` / `nbaStatsSynergyplaytypes` | `https://stats.nba.com/stats/synergyplaytypes` | — | `league_id` → `LeagueID`, `per_mode_simple` → `PerMode`, `play_type_nullable` → `PlayType`, `player_or_team_abbreviation` → `PlayerOrTeam`, `season_type_all_star` → `SeasonType`, `season` → `SeasonYear`, `type_grouping_nullable` → `TypeGrouping` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_teamdashboardbyclutch` / `nbaStatsTeamdashboardbyclutch` | `https://stats.nba.com/stats/teamdashboardbyclutch` | — | `date_from` → `DateFrom`, `date_to` → `DateTo`, `game_segment` → `GameSegment`, `last_n_games` → `LastNGames`, `league_id` → `LeagueID`, `location` → `Location`, `measure_type` → `MeasureType`, `month` → `Month`, `opponent_team_id` → `OpponentTeamID`, `outcome` → `Outcome`, `po_round` → `PORound`, `pace_adjust` → `PaceAdjust`, `per_mode` → `PerMode`, `period` → `Period`, `plus_minus` → `PlusMinus`, `rank` → `Rank`, `season` → `Season`, `season_segment` → `SeasonSegment`, `season_type` → `SeasonType`, `shot_clock_range` → `ShotClockRange`, `team_id` → `TeamID`, `vs_conference` → `VsConference`, `vs_division` → `VsDivision` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_teamdashboardbygamesplits` / `nbaStatsTeamdashboardbygamesplits` | `https://stats.nba.com/stats/teamdashboardbygamesplits` | — | `date_from` → `DateFrom`, `date_to` → `DateTo`, `game_segment` → `GameSegment`, `last_n_games` → `LastNGames`, `league_id` → `LeagueID`, `location` → `Location`, `measure_type` → `MeasureType`, `month` → `Month`, `opponent_team_id` → `OpponentTeamID`, `outcome` → `Outcome`, `po_round` → `PORound`, `pace_adjust` → `PaceAdjust`, `per_mode` → `PerMode`, `period` → `Period`, `plus_minus` → `PlusMinus`, `rank` → `Rank`, `season` → `Season`, `season_segment` → `SeasonSegment`, `season_type` → `SeasonType`, `shot_clock_range` → `ShotClockRange`, `team_id` → `TeamID`, `vs_conference` → `VsConference`, `vs_division` → `VsDivision` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
@@ -155,6 +160,7 @@ Flat (non-ESPN) wrappers for stats.nba.com (needs a TLS-impersonating transport 
 | `nba_stats_videoevents` / `nbaStatsVideoevents` | `https://stats.nba.com/stats/videoevents` | — | `game_event_id` → `GameEventID`, `game_id` → `GameID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_videoeventsasset` / `nbaStatsVideoeventsasset` | `https://stats.nba.com/stats/videoeventsasset` | — | `game_event_id` → `GameEventID`, `game_id` → `GameID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_videostatus` / `nbaStatsVideostatus` | `https://stats.nba.com/stats/videostatus` | — | `game_date` → `GameDate`, `league_id` → `LeagueID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
+| `nba_stats_zonedefenseteamleaders` / `nbaStatsZonedefenseteamleaders` | `https://stats.nba.com/stats/zonedefenseteamleaders` | — | `league_id` → `LeagueID`, `season` → `Season`, `season_type` → `SeasonType`, `type_grouping` → `type` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 
 ### Returns — `nba_stats_alltimeleadersgrids` / `nbaStatsAlltimeleadersgrids`
 
@@ -1998,6 +2004,68 @@ With `{ parsed: true }`: an object of tables, one per key below.
 
 **Row type:** `NbaStatsDrafthistoryRow` (exported from the package root).
 
+### Returns — `nba_stats_dunkscoreleaders` / `nbaStatsDunkscoreleaders`
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | character | Unique game identifier. |
+| `game_date` | character | Game date as nba.com sends it, ``M/D/YYYY 12:00:00 AM`` (a string; the time is always midnight). |
+| `matchup` | character | Away team @ home team (e.g. ``TOR @ BOS``). |
+| `period` | integer | Period of the game (1-4 quarters; 5+ for OT). |
+| `game_clock_time` | character | Game clock (M:SS) at the dunk. |
+| `event_num` | integer | Play-by-play event number of the dunk within the game. |
+| `player_id` | integer | Unique player identifier. |
+| `player_name` | character | Dunker's full name. |
+| `first_name` | character | Player's first name. |
+| `last_name` | character | Player's last name. |
+| `team_id` | integer | Unique team identifier. |
+| `team_name` | character | Dunker's team nickname (e.g. ``Raptors``). |
+| `team_city` | character | Dunker's team city or region (e.g. ``Toronto``). |
+| `team_abbreviation` | character | Dunker's team abbreviation (e.g. ``TOR``). |
+| `dunk_score` | numeric | nba.com's dunk score (unpublished formula); 2025-26 regular-season dunks run about 12 to 128. |
+| `jump_subscore` | numeric | Jump part of the dunk score, 0-100. |
+| `power_subscore` | numeric | Power part of the dunk score, 0-100. |
+| `style_subscore` | numeric | Style part of the dunk score, 0-100. |
+| `defensive_contest_subscore` | numeric | Defensive-contest part of the dunk score, 0-100. |
+| `max_ball_height` | numeric | Highest point the ball reached on the dunk, in feet (about 10.3 to 12.0). |
+| `ball_speed_through_rim` | numeric | Speed of the ball through the rim (nba.com does not publish the unit). |
+| `player_vertical` | numeric | Dunker's vertical leap, in inches by the size (about 9.5 to 42). |
+| `hang_time` | numeric | Seconds the dunker was in the air (about 0.2 to 0.8). |
+| `takeoff_distance` | numeric | Dunker's distance from the basket at takeoff, in feet by the size (about 0.3 to 11). |
+| `reverse_dunk` | logical | Whether the dunk was a reverse. |
+| `dunk360` | logical | Whether the dunker spun 360 degrees. |
+| `through_the_legs` | logical | Whether the ball went between the dunker's legs. |
+| `alley_oop` | logical | Whether the dunk finished an alley-oop pass (``passer_id`` is set exactly on these and self-oops). |
+| `tip_in` | logical | Whether the dunk tipped in a missed shot (``shooter_id`` is set exactly on these). |
+| `self_oop` | logical | Whether the dunker threw the lob to himself or herself (``passer_id`` is the dunker). |
+| `player_rotation` | numeric | Dunker's body rotation in the air, in degrees. |
+| `player_lateral_speed` | numeric | Dunker's sideways speed at takeoff (nba.com does not publish the unit). |
+| `ball_distance_traveled` | numeric | Distance the ball moved during the dunk motion (nba.com does not publish the unit). |
+| `ball_reach_back` | numeric | How far the dunker drew the ball back before the dunk (nba.com does not publish the unit); 0 for most dunks. |
+| `total_ball_acceleration` | numeric | Ball's acceleration through the dunk (nba.com does not publish the unit). |
+| `dunking_hand` | character | Hand that dunked: ``left``, ``right`` or ``both``. |
+| `jumping_foot` | character | Takeoff foot: ``left``, ``right`` or ``both``. |
+| `pass_length` | numeric | Length of the alley-oop pass, in feet by the size; 0 when ``passer_id`` is 0. |
+| `catching_hand` | character | Hand that caught the ball (the pass, or the tip): ``left``, ``right`` or ``both``; empty unless ``alley_oop``, ``self_oop`` or ``tip_in``. |
+| `catch_distance` | numeric | Dunker's distance from the basket at the catch (pass or tip), in feet by the size; 0 unless ``alley_oop``, ``self_oop`` or ``tip_in``. |
+| `lateral_catch_distance` | numeric | Sideways part of ``catch_distance``; 0 when it is. |
+| `passer_id` | integer | Player id of the alley-oop passer; 0 when the dunk was not an alley-oop (82% of 2025-26 dunks). |
+| `passer_name` | character | Alley-oop passer's full name; empty when ``passer_id`` is 0. |
+| `passer_first_name` | character | Alley-oop passer's first name; empty when ``passer_id`` is 0. |
+| `passer_last_name` | character | Alley-oop passer's last name; empty when ``passer_id`` is 0. |
+| `pass_release_point` | character | Where the pass left the passer's hand, ``x,y,z`` as one string (nba.com does not publish the unit); empty when ``passer_id`` is 0. |
+| `shooter_id` | integer | Player id of the player whose miss was tipped in; 0 unless ``tip_in`` (95% of 2025-26 dunks). |
+| `shooter_name` | character | Tipped shot's shooter, full name; empty when ``shooter_id`` is 0. |
+| `shooter_first_name` | character | Tipped shot's shooter, first name; empty when ``shooter_id`` is 0. |
+| `shooter_last_name` | character | Tipped shot's shooter, last name; empty when ``shooter_id`` is 0. |
+| `shot_release_point` | character | Where the tipped shot left the shooter's hand, ``x,y,z`` as one string (nba.com does not publish the unit); empty unless ``tip_in``. |
+| `shot_length` | numeric | Distance of the tipped shot, in feet by the size; 0 unless ``tip_in``. |
+| `defensive_contest_level` | numeric | How hard the dunk was contested, 0-100 as nba.com reports it. |
+| `possible_attempted_charge` | logical | Whether a defender may have tried to draw a charge on the dunk. |
+| `video_available` | logical | Whether nba.com has a video clip of the dunk. |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
 ### Returns — `nba_stats_fantasywidget` / `nbaStatsFantasywidget`
 
 | col_name | type | description |
@@ -2220,6 +2288,83 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `usg_pct` | numeric | Percentage or rate for usage percentage in the requested NBA or WNBA Stats split. |
 
 **Row type:** `NbaStatsGamerotationTables`, `NbaStatsGamerotationAwayTeamRow`, `NbaStatsGamerotationHomeTeamRow` (exported from the package root).
+
+### Returns — `nba_stats_gravityleaders` / `nbaStatsGravityleaders`
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | integer | Unique player identifier (nba.com / wnba.com ``PERSON_ID``). |
+| `first_name` | character | Player's first name. |
+| `last_name` | character | Player's last name. |
+| `jersey_num` | character | Player's jersey number. |
+| `team_id` | integer | Unique team identifier of the player's team. |
+| `team_abbreviation` | character | Short team abbreviation (e.g. ``OKC``; ``LVA`` in the WNBA). |
+| `team_name` | character | Team nickname (e.g. ``Thunder``; ``Aces`` in the WNBA); the city is ``team_city``. |
+| `team_city` | character | Team city or region (e.g. ``Oklahoma City``; ``Las Vegas`` in the WNBA). |
+| `frames` | integer | Tracking frames counted for the player; the four ``*frames`` columns below sum to it. |
+| `gravityscore` | numeric | Gravity score: nba.com's model of how much defensive attention the player draws (higher = pulls defenders toward him or her; can be negative). Unpublished formula. |
+| `avggravityscore` | numeric | nba.com's averaged gravity score, a second aggregation of the same measure (its weighting is unpublished; in the NBA 2025-26 it differs from ``gravityscore`` by up to about 3). |
+| `onballperimeterframes` | integer | Tracking frames with the player with the ball on the perimeter. |
+| `onballperimetergravityscore` | numeric | Gravity score on the frames with the player with the ball on the perimeter. |
+| `avgonballperimetergravityscore` | numeric | Averaged gravity score on the frames with the player with the ball on the perimeter (as ``avggravityscore``). |
+| `offballperimeterframes` | integer | Tracking frames with the player off the ball on the perimeter. |
+| `offballperimetergravityscore` | numeric | Gravity score on the frames with the player off the ball on the perimeter. |
+| `avgoffballperimetergravityscore` | numeric | Averaged gravity score on the frames with the player off the ball on the perimeter (as ``avggravityscore``). |
+| `onballinteriorframes` | integer | Tracking frames with the player with the ball in the interior. |
+| `onballinteriorgravityscore` | numeric | Gravity score on the frames with the player with the ball in the interior. |
+| `avgonballinteriorgravityscore` | numeric | Averaged gravity score on the frames with the player with the ball in the interior (as ``avggravityscore``). |
+| `offballinteriorframes` | integer | Tracking frames with the player off the ball in the interior. |
+| `offballinteriorgravityscore` | numeric | Gravity score on the frames with the player off the ball in the interior. |
+| `avgoffballinteriorgravityscore` | numeric | Averaged gravity score on the frames with the player off the ball in the interior (as ``avggravityscore``). |
+| `gamesplayed` | integer | Games played in the season and season type asked for. |
+| `minutes` | numeric | Minutes per game, as decimal minutes (e.g. ``33.3``), not MM:SS. |
+| `pts` | numeric | Points per game. |
+| `reb` | numeric | Rebounds per game. |
+| `ast` | numeric | Assists per game. |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+### Returns — `nba_stats_handlescore` / `nbaStatsHandlescore`
+
+| col_name | type | description |
+|---|---|---|
+| `game_id` | character | Unique game identifier. |
+| `game_date` | character | Game date as nba.com sends it, ``M/D/YYYY`` (a string, e.g. ``10/21/2025``). |
+| `home_team_id` | integer | Unique identifier for the home team. |
+| `home_team_city` | character | Home team's city or region. |
+| `home_team_name` | character | Home team's nickname (e.g. ``Thunder``). |
+| `home_team_abbreviation` | character | Home team's abbreviation. |
+| `away_team_id` | integer | Unique identifier for the away team. |
+| `away_team_city` | character | Away team's city or region. |
+| `away_team_name` | character | Away team's nickname (e.g. ``Rockets``). |
+| `away_team_abbreviation` | character | Away team's abbreviation. |
+| `period` | integer | Period of the game (1-4 quarters; 5+ for OT). |
+| `possession` | integer | nba.com's possession identifier within the game (an id, not a count: it runs into the hundreds and past 1,000). |
+| `start_game_clock` | character | Game clock (M:SS) when the handle began. |
+| `end_game_clock` | character | Game clock (M:SS) when the handle ended. |
+| `player_id` | integer | Unique player identifier. |
+| `player_name` | character | Ball handler's name. |
+| `team_id` | integer | Unique team identifier. |
+| `team_city` | character | Ball handler's team city or region (e.g. ``Oklahoma City``). |
+| `team_name` | character | Ball handler's team nickname (e.g. ``Thunder``). |
+| `team_abbreviation` | character | Ball handler's team abbreviation (e.g. ``OKC``). |
+| `handle_score` | numeric | nba.com's handle score for the handle, its rating of the ball handling (unpublished formula); only handles scoring 60 or more are returned. |
+| `dribbles` | integer | Dribbles in the handle. |
+| `through_legs_count` | integer | Between-the-legs dribbles in the handle. |
+| `behind_back_count` | integer | Behind-the-back dribbles in the handle. |
+| `hand_switch_count` | integer | Times the ball switched hands. |
+| `total_maneuvers` | integer | Dribble moves nba.com counts as maneuvers in the handle (its own count; not always the sum of the through-the-legs, behind-the-back and spin counts). |
+| `spin_count` | integer | Spin moves in the handle. |
+| `total_distance` | numeric | Distance the ball handler travelled during the handle, in feet. |
+| `max_speed` | numeric | Ball handler's top speed during the handle (nba.com does not publish the unit; 2025-26 rows run about 8 to 25). |
+| `start_distance_to_basket` | numeric | Ball handler's distance from the basket when the handle began, in feet. |
+| `end_distance_to_basket` | numeric | Ball handler's distance from the basket when the handle ended, in feet. |
+| `net_distance_change` | numeric | End minus start distance to the basket, in feet (negative = moved toward the basket). |
+| `avg_primary_defender_distance` | numeric | Average distance to the primary defender during the handle, in feet. |
+| `defender_on_ground` | logical | Whether a defender ended up on the floor during the handle (61 of 2,456 in the 2025-26 regular season). |
+| `video_data` | character | Clip metadata for the handle (GUID, video URLs, duration, thumbnails, captions) as a JSON string. |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `nba_stats_homepageleaders` / `nbaStatsHomepageleaders`
 
@@ -3589,6 +3734,33 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `neutral` | character | Neutral. |
 
 **Row type:** `NbaStatsLeaguestandingsv3Row` (exported from the package root).
+
+### Returns — `nba_stats_leverageleaders` / `nbaStatsLeverageleaders`
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | integer | Unique player identifier (nba.com / wnba.com ``PERSON_ID``). |
+| `first_name` | character | Player's first name. |
+| `last_name` | character | Player's last name. |
+| `team_id` | integer | Unique team identifier of the player's team. |
+| `team_abbreviation` | character | Short team abbreviation (e.g. ``OKC``; ``LVA`` in the WNBA). |
+| `team_name` | character | Team nickname (e.g. ``Thunder``; ``Aces`` in the WNBA); the city is ``team_city``. |
+| `team_city` | character | Team city or region (e.g. ``Oklahoma City``; ``Las Vegas`` in the WNBA). |
+| `offense` | numeric | Offensive leverage: nba.com's modeled offensive impact (unpublished formula). Not the sum of the four offensive components. |
+| `defense` | numeric | Defensive leverage: nba.com's modeled defensive impact (unpublished formula). |
+| `full` | numeric | Full leverage: ``offense`` + ``defense`` (to rounding, within 0.0001). |
+| `shooting` | numeric | Shooting component of offensive leverage. |
+| `turnovers` | numeric | Turnover component of offensive leverage; negative (turnovers cost value), about -0.21 to -0.01 in 2025-26. |
+| `rebounds` | numeric | Rebounding component of leverage; positive. |
+| `creation` | numeric | Shot-creation component of offensive leverage. |
+| `onballdef` | numeric | On-ball defense component of defensive leverage. |
+| `gamesplayed` | integer | Games played in the season and season type asked for. |
+| `minutes` | numeric | Minutes per game, as decimal minutes (e.g. ``33.3``), not MM:SS. |
+| `pts` | numeric | Points per game. |
+| `reb` | numeric | Rebounds per game. |
+| `ast` | numeric | Assists per game. |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `nba_stats_matchupsrollup` / `nbaStatsMatchupsrollup`
 
@@ -9253,6 +9425,73 @@ With `{ parsed: true }`: an object of tables, one per key below.
 
 **Row type:** `NbaStatsShotchartlineupdetailTables`, `NbaStatsShotchartlineupdetailShotChartLineupDetailRow`, `NbaStatsShotchartlineupdetailShotChartLineupLeagueAverageRow` (exported from the package root).
 
+### Returns — `nba_stats_shotqualityleaders` / `nbaStatsShotqualityleaders`
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | integer | Unique player identifier (nba.com / wnba.com ``PERSON_ID``). |
+| `first_name` | character | Player's first name. |
+| `last_name` | character | Player's last name. |
+| `player_name` | character | Player's full name. |
+| `jersey_num` | character | Player's jersey number. |
+| `position` | character | Listed position (e.g. ``G-F``). |
+| `team_id` | integer | Unique team identifier of the player's team. |
+| `team_city` | character | Team city or region (e.g. ``Oklahoma City``; ``Las Vegas`` in the WNBA). |
+| `team_name` | character | Team nickname (e.g. ``Thunder``; ``Aces`` in the WNBA); the city is ``team_city``. |
+| `team_abbreviation` | character | Short team abbreviation (e.g. ``OKC``; ``LVA`` in the WNBA). |
+| `avgshotquality` | numeric | Average shot quality of the player's field-goal attempts: nba.com's modeled make probability of each shot, 0-1. |
+| `avgmadeshotquality` | numeric | Average shot quality (modeled make probability, 0-1) of the player's made field goals. |
+| `avgmissedshotquality` | numeric | Average shot quality (modeled make probability, 0-1) of the player's missed field goals. |
+| `minshotqualityonmake` | numeric | Lowest shot quality (modeled make probability, 0-1) of any field goal the player made: their hardest make. |
+| `avgshotquality2_pt` | numeric | Average shot quality (modeled make probability, 0-1) of the player's two-point attempts. |
+| `avgmadeshotquality2_pt` | numeric | Average shot quality (modeled make probability, 0-1) of the player's made two-pointers. |
+| `avgmissedshotquality2_pt` | numeric | Average shot quality (modeled make probability, 0-1) of the player's missed two-pointers. |
+| `avgshotquality3_pt` | numeric | Average shot quality (modeled make probability, 0-1) of the player's three-point attempts. |
+| `avgmadeshotquality3_pt` | numeric | Average shot quality (modeled make probability, 0-1) of the player's made three-pointers. |
+| `avgmissedshotquality3_pt` | numeric | Average shot quality (modeled make probability, 0-1) of the player's missed three-pointers. |
+| `fg2_m` | integer | Two-point field goals made. |
+| `fg2_m_rank` | integer | Player's rank among the returned players on ``fg2_m`` (1 = the highest value), as nba.com ranks it. |
+| `fg2_a` | integer | Two-point field goals attempted. |
+| `fg2_a_rank` | integer | Player's rank among the returned players on ``fg2_a`` (1 = the highest value), as nba.com ranks it. |
+| `fg3_m` | integer | Three-point field goals made. |
+| `fg3_m_rank` | integer | Player's rank among the returned players on ``fg3_m`` (1 = the highest value), as nba.com ranks it. |
+| `fg3_a` | integer | Three-point field goals attempted. |
+| `fg3_a_rank` | integer | Player's rank among the returned players on ``fg3_a`` (1 = the highest value), as nba.com ranks it. |
+| `fgm` | integer | Field goals made. |
+| `fgm_rank` | integer | Player's rank among the returned players on ``fgm`` (1 = the highest value), as nba.com ranks it. |
+| `fga` | integer | Field goals attempted. |
+| `fga_rank` | integer | Player's rank among the returned players on ``fga`` (1 = the highest value), as nba.com ranks it. |
+| `fgpct` | numeric | Field-goal percentage (FGM / FGA), as a decimal. |
+| `fgpctaboveexpected` | numeric | Field-goal percentage minus the percentage the player's shot quality predicts, as a decimal (positive = made more than expected). |
+| `fg3_pct` | numeric | Three-point percentage (FG3M / FG3A), as a decimal. |
+| `fg3_pctaboveexpected` | numeric | Three-point percentage minus the percentage the shot quality of those threes predicts, as a decimal. |
+| `avgdefensivehandheight` | numeric | Average height of the closest defender's hand at the shot; nba.com does not publish the unit and it differs by league: NBA rows run about 75 to 95 (inches, by the size), WNBA rows about 6.5 (feet). |
+| `avgdefenderballdistance` | numeric | Average distance from the closest defender to the ball at the shot; nba.com does not publish the unit and it differs by league: NBA rows run about 27 to 50, WNBA rows about 3. |
+| `avgshooterspeed` | numeric | Average speed of the shooter at the shot (nba.com does not publish the unit); 2025-26 NBA rows run about 3 to 9. |
+| `avgrotationdegrees` | numeric | Average body rotation of the shooter at the shot, in degrees. Every 2025-26 NBA row reads 0.0; WNBA rows carry values. |
+| `avgdefenderpressurescore` | numeric | Average defender pressure score on the player's shots, nba.com's own composite (unpublished formula); 2025-26 NBA rows run about 0.77 to 0.88. |
+| `avgshotquality_rank` | integer | Player's rank among the returned players on ``avgshotquality`` (1 = the highest value), as nba.com ranks it. |
+| `avgmadeshotquality_rank` | integer | Player's rank among the returned players on ``avgmadeshotquality`` (1 = the highest value), as nba.com ranks it. |
+| `avgmissedshotquality_rank` | integer | Player's rank among the returned players on ``avgmissedshotquality`` (1 = the highest value), as nba.com ranks it. |
+| `minshotqualityonmake_rank` | integer | Player's rank among the returned players on ``minshotqualityonmake`` (1 = the lowest value), as nba.com ranks it. |
+| `avgshotquality2_pt_rank` | integer | Player's rank among the returned players on ``avgshotquality2_pt`` (1 = the highest value), as nba.com ranks it. |
+| `avgmadeshotquality2_pt_rank` | integer | Player's rank among the returned players on ``avgmadeshotquality2_pt`` (1 = the highest value), as nba.com ranks it. |
+| `avgmissedshotquality2_pt_rank` | integer | Player's rank among the returned players on ``avgmissedshotquality2_pt`` (1 = the highest value), as nba.com ranks it. |
+| `avgshotquality3_pt_rank` | integer | Player's rank among the returned players on ``avgshotquality3_pt`` (1 = the highest value), as nba.com ranks it. |
+| `avgmadeshotquality3_pt_rank` | integer | Player's rank among the returned players on ``avgmadeshotquality3_pt`` (1 = the highest value), as nba.com ranks it. |
+| `avgmissedshotquality3_pt_rank` | integer | Player's rank among the returned players on ``avgmissedshotquality3_pt`` (1 = the highest value), as nba.com ranks it. |
+| `fgpct_rank` | integer | Player's rank among the returned players on ``fgpct`` (1 = the highest value), as nba.com ranks it. |
+| `fgpctaboveexpected_rank` | integer | Player's rank among the returned players on ``fgpctaboveexpected`` (1 = the highest value), as nba.com ranks it. |
+| `fg3_pct_rank` | integer | Player's rank among the returned players on ``fg3_pct`` (1 = the highest value), as nba.com ranks it. |
+| `fg3_pctaboveexpected_rank` | integer | Player's rank among the returned players on ``fg3_pctaboveexpected`` (1 = the highest value), as nba.com ranks it. |
+| `avgdefensivehandheight_rank` | integer | Player's rank among the returned players on ``avgdefensivehandheight`` (1 = the highest value), as nba.com ranks it. |
+| `avgdefenderballdistance_rank` | integer | Player's rank among the returned players on ``avgdefenderballdistance`` (1 = the highest value), as nba.com ranks it. |
+| `avgshooterspeed_rank` | integer | Player's rank among the returned players on ``avgshooterspeed`` (1 = the highest value), as nba.com ranks it. |
+| `avgrotationdegrees_rank` | integer | Player's rank among the returned players on ``avgrotationdegrees`` (1 = the highest value), as nba.com ranks it. |
+| `avgdefenderpressurescore_rank` | integer | Player's rank among the returned players on ``avgdefenderpressurescore`` (1 = the highest value), as nba.com ranks it. |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
 ### Returns — `nba_stats_synergyplaytypes` / `nbaStatsSynergyplaytypes`
 
 | col_name | type | description |
@@ -13470,5 +13709,57 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `pt_xyz_available` | integer | Pt xyz available. |
 
 **Row type:** `NbaStatsVideostatusRow` (exported from the package root).
+
+### Returns — `nba_stats_zonedefenseteamleaders` / `nbaStatsZonedefenseteamleaders`
+
+| col_name | type | description |
+|---|---|---|
+| `team_id` | integer | Unique team identifier. |
+| `team_city` | character | Team city or region (e.g. ``Atlanta``). |
+| `team_name` | character | Team nickname (e.g. ``Hawks``); the city is ``team_city``. |
+| `team_abbreviation` | character | Short team abbreviation (e.g. ``ATL``). |
+| `gp` | integer | Games played. |
+| `poss` | integer | Total possessions in the sample (the team's on defense with ``type_grouping='defense'``, on offense with ``'offense'``). |
+| `poss_zone` | integer | Possessions with a zone defense on the floor (the team's own defense with ``type_grouping='defense'``, its opponents' with ``'offense'``). |
+| `pct_poss_zone` | numeric | Share of the team's possessions against or in a zone, as a decimal. |
+| `poss_zone_pts` | integer | Points scored on the zone possessions. |
+| `pts_per_poss_zone` | numeric | Points per zone possession. |
+| `pct_fga_2_pt_zone` | numeric | Two-point field-goal attempts as a share of zone possessions, as a decimal (with the three-point share it sums to less than 1: possessions without a field-goal attempt). |
+| `pct_fga_3_pt_zone` | numeric | Three-point field-goal attempts as a share of zone possessions, as a decimal. |
+| `pct_tov_zone` | numeric | Turnovers per zone possession, as a decimal. |
+| `dreb_pct_zone` | numeric | Defensive rebound percentage on zone possessions, as a decimal (``1 - oreb_pct_zone``, to rounding). |
+| `oreb_pct_zone` | numeric | Offensive rebound percentage on zone possessions, as a decimal. |
+| `fg_pct_zone` | numeric | Field-goal percentage on zone possessions, as a decimal. |
+| `fg3_pct_zone` | numeric | Three-point percentage on zone possessions, as a decimal. |
+| `pct_poss_no_zone` | numeric | Share of the team's possessions with no zone (man-to-man or other), as a decimal. |
+| `pts_per_poss_no_zone` | numeric | Points per no-zone possession. |
+| `pct_fga_2_pt_no_zone` | numeric | Two-point field-goal attempts as a share of no-zone possessions, as a decimal. |
+| `pct_fga_3_pt_no_zone` | numeric | Three-point field-goal attempts as a share of no-zone possessions, as a decimal. |
+| `pct_tov_no_zone` | numeric | Turnovers per no-zone possession, as a decimal. |
+| `dreb_pct_no_zone` | numeric | Defensive rebound percentage on no-zone possessions, as a decimal. |
+| `oreb_pct_no_zone` | numeric | Offensive rebound percentage on no-zone possessions, as a decimal. |
+| `fg_pct_no_zone` | numeric | Field-goal percentage on no-zone possessions, as a decimal. |
+| `fg3_pct_no_zone` | numeric | Three-point percentage on no-zone possessions, as a decimal. |
+| `gp_rank` | integer | Team's rank among the returned teams on ``gp`` (1 = the highest value), as nba.com ranks it. |
+| `pct_poss_zone_rank` | integer | Team's rank among the returned teams on ``pct_poss_zone`` (1 = the highest value), as nba.com ranks it. |
+| `pts_per_poss_zone_rank` | integer | Team's rank among the returned teams on ``pts_per_poss_zone`` (1 = the highest value), as nba.com ranks it. |
+| `pct_fga_2_pt_zone_rank` | integer | Team's rank among the returned teams on ``pct_fga_2_pt_zone`` (1 = the highest value), as nba.com ranks it. |
+| `pct_fga_3_pt_zone_rank` | integer | Team's rank among the returned teams on ``pct_fga_3_pt_zone`` (1 = the highest value), as nba.com ranks it. |
+| `pct_tov_zone_rank` | integer | Team's rank among the returned teams on ``pct_tov_zone`` (1 = the highest value), as nba.com ranks it. |
+| `dreb_pct_zone_rank` | integer | Team's rank among the returned teams on ``dreb_pct_zone`` (1 = the highest value), as nba.com ranks it. |
+| `oreb_pct_zone_rank` | integer | Team's rank among the returned teams on ``oreb_pct_zone`` (1 = the highest value), as nba.com ranks it. |
+| `fg_pct_zone_rank` | integer | Team's rank among the returned teams on ``fg_pct_zone`` (1 = the highest value), as nba.com ranks it. |
+| `fg3_pct_zone_rank` | integer | Team's rank among the returned teams on ``fg3_pct_zone`` (1 = the highest value), as nba.com ranks it. |
+| `pct_poss_no_zone_rank` | integer | Team's rank among the returned teams on ``pct_poss_no_zone`` (1 = the highest value), as nba.com ranks it. |
+| `pts_per_poss_no_zone_rank` | integer | Team's rank among the returned teams on ``pts_per_poss_no_zone`` (1 = the highest value), as nba.com ranks it. |
+| `pct_fga_2_pt_no_zone_rank` | integer | Team's rank among the returned teams on ``pct_fga_2_pt_no_zone`` (1 = the highest value), as nba.com ranks it. |
+| `pct_fga_3_pt_no_zone_rank` | integer | Team's rank among the returned teams on ``pct_fga_3_pt_no_zone`` (1 = the highest value), as nba.com ranks it. |
+| `pct_tov_no_zone_rank` | integer | Team's rank among the returned teams on ``pct_tov_no_zone`` (1 = the highest value), as nba.com ranks it. |
+| `dreb_pct_no_zone_rank` | integer | Team's rank among the returned teams on ``dreb_pct_no_zone`` (1 = the highest value), as nba.com ranks it. |
+| `oreb_pct_no_zone_rank` | integer | Team's rank among the returned teams on ``oreb_pct_no_zone`` (1 = the highest value), as nba.com ranks it. |
+| `fg_pct_no_zone_rank` | integer | Team's rank among the returned teams on ``fg_pct_no_zone`` (1 = the highest value), as nba.com ranks it. |
+| `fg3_pct_no_zone_rank` | integer | Team's rank among the returned teams on ``fg3_pct_no_zone`` (1 = the highest value), as nba.com ranks it. |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/nba_stats.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/flat-vendored)._
