@@ -7,10 +7,13 @@
 # fails if the loader or column is gone, or if `also` equals the vendored dtype; drop an
 # entry once the release is republished and test/types/loader-agreement.test.js's
 # fixtures are refreshed.
-load_cfb_pbp:
-  yds_penalty:
-    also: String
-    reason: >-
-      sdv-py #1544 types yds_penalty Int64 in the producer; the espn_cfb_pbp release
-      parquet (test/fixtures/releases cfb_pbp 2013 and 2024) still holds it as String
-      until the CFB pbp republish.
+#
+# Shape:
+#   load_cfb_pbp:
+#     yds_penalty:
+#       also: String
+#       reason: >-
+#         why the published release still holds the old dtype, and what republish ends it.
+#
+# No entries: load_cfb_pbp.yds_penalty (sdv-py #1544) was dropped once every espn_cfb_pbp
+# season was republished as Int64 (2026-12-14).
