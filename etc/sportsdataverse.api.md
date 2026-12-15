@@ -10765,7 +10765,7 @@ export interface LoadCfbPbpRow {
     yds_kickoff?: number | bigint | null;
     yds_kickoff_return?: number | bigint | null;
     yds_kickoff_source?: string | null;
-    yds_penalty?: number | bigint | string | null;
+    yds_penalty?: number | bigint | null;
     yds_punt_gained?: number | bigint | null;
     yds_punt_return?: number | bigint | null;
     yds_punt_return_source?: string | null;
