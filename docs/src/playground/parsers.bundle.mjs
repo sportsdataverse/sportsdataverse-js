@@ -4192,35 +4192,121 @@ function parse_event_competitor_roster(payload) {
   }
   return normalize(rows);
 }
-function parse_event_competitor_statistics(payload) {
-  if (!payload) return [];
-  let splits = payload.splits || [];
-  if (!splits.length) {
-    const cats = payload.categories || [];
-    if (cats.length) splits = [{ name: null, categories: cats }];
-  }
+var objects = (v) => Array.isArray(v) ? v.filter(isPlainObject14) : [];
+function splitStatRows(payload) {
+  const raw = payload.splits;
+  let splits = isPlainObject14(raw) && Object.keys(raw).length ? [raw] : Array.isArray(raw) ? raw : [];
+  if (!splits.length && Array.isArray(payload.categories) && payload.categories.length)
+    splits = [{ name: null, categories: payload.categories }];
   const rows = [];
-  for (const split of splits) {
-    const splitName = split.name || split.displayName;
-    const categories = split.categories || [];
-    for (const cat of categories) {
-      const catName = cat.name || cat.displayName;
-      const stats = cat.stats || [];
-      for (const stat of stats) {
+  for (const split of objects(splits)) {
+    const splitName = split.name || split.displayName || null;
+    for (const cat of objects(split.categories)) {
+      const catName = cat.name || cat.displayName || null;
+      for (const stat of objects(cat.stats)) {
         rows.push({
           split_name: splitName,
           category_name: catName,
-          stat_name: stat.name,
-          stat_abbreviation: stat.abbreviation,
-          stat_value: stat.value,
-          stat_display_value: stat.displayValue,
-          stat_description: stat.description
+          stat_name: stat.name ?? null,
+          stat_abbreviation: stat.abbreviation ?? null,
+          stat_value: stat.value ?? null,
+          stat_display_value: stat.displayValue ?? null,
+          stat_description: stat.description ?? null
         });
       }
     }
   }
+  return rows;
+}
+function isErrorEnvelope3(payload) {
+  const keys = Object.keys(payload);
+  return keys.length === 2 && "code" in payload && "message" in payload && Number.isInteger(payload.code) && payload.code >= 400 && payload.code <= 599;
+}
+var noData = (payload) => !isPlainObject14(payload) || isErrorEnvelope3(payload) || !Object.keys(payload).length;
+function parse_event_competitor_statistics(payload) {
+  if (noData(payload)) return [];
+  const rows = splitStatRows(payload);
   if (!rows.length) {
     return normalize([payload]);
+  }
+  return normalize(rows);
+}
+var refUrl = (node) => isPlainObject14(node) && typeof node.$ref === "string" ? node.$ref : null;
+var digits = (d) => d.replace(/^0+(?=\d)/, "");
+function refId(node, segment) {
+  const m = refUrl(node)?.match(new RegExp(`/${segment}/(\\d+)`));
+  return m ? digits(m[1]) : null;
+}
+function refSeason(payload) {
+  const ref = refUrl(payload) ?? "";
+  const season = ref.match(/\/seasons\/(\d+)(?:\/|\?|$)/);
+  const type = ref.match(/\/seasons\/\d+\/types\/(\d+)(?:\/|\?|$)/);
+  return [season ? Number(season[1]) : null, type ? Number(type[1]) : null];
+}
+var num = (v) => typeof v === "number" && Number.isFinite(v) ? v : null;
+var int = (v) => Number.isInteger(v) ? v : null;
+function warn2(message) {
+  const proc = globalThis.process;
+  if (proc?.emitWarning) proc.emitWarning(message);
+  else console.warn(message);
+}
+function parse_athlete_career_stats(payload) {
+  if (noData(payload)) return [];
+  const athleteId = refId(payload.athlete, "athletes");
+  return normalize(splitStatRows(payload).map((r) => ({ athlete_id: athleteId, ...r, stat_value: num(r.stat_value) })));
+}
+function parse_athlete_eventlog(payload) {
+  if (noData(payload)) return [];
+  const events = isPlainObject14(payload.events) ? payload.events : {};
+  const items = objects(events.items);
+  const pages = int(events.pageCount);
+  const index = int(events.pageIndex);
+  if (items.length && pages !== null && index !== null && index < pages) {
+    warn2(
+      `ESPN returned page ${index} of ${pages} (${items.length} of ${events.count ?? "?"} games); pass { page: n } to fetch the rest`
+    );
+  }
+  const [season] = refSeason(payload);
+  const count = int(events.count);
+  return normalize(
+    items.map((it) => ({
+      season,
+      event_id: refId(it.event, "events"),
+      competition_id: refId(it.competition, "competitions"),
+      team_id: (typeof it.teamId === "number" || typeof it.teamId === "string") && /^\d+$/.test(String(it.teamId)) ? digits(String(it.teamId)) : null,
+      played: typeof it.played === "boolean" ? it.played : null,
+      event_ref: refUrl(it.event),
+      competition_ref: refUrl(it.competition),
+      statistics_ref: refUrl(it.statistics),
+      count,
+      page_count: pages
+    }))
+  );
+}
+function parse_core_leaders(payload) {
+  if (noData(payload)) return [];
+  const [season, seasonType] = refSeason(payload);
+  const rows = [];
+  for (const cat of objects(payload.categories)) {
+    objects(cat.leaders).forEach(
+      (leader, i) => rows.push({
+        season,
+        season_type: seasonType,
+        category_name: cat.name ?? null,
+        category_display_name: cat.displayName ?? null,
+        category_short_display_name: cat.shortDisplayName ?? null,
+        category_abbreviation: cat.abbreviation ?? null,
+        sort_order: i + 1,
+        athlete_id: refId(leader.athlete, "athletes"),
+        team_id: refId(leader.team, "teams"),
+        value: num(leader.value),
+        display_value: leader.displayValue ?? null,
+        short_display_value: leader.shortDisplayValue ?? null,
+        athlete_ref: refUrl(leader.athlete),
+        team_ref: refUrl(leader.team),
+        statistics_ref: refUrl(leader.statistics)
+      })
+    );
   }
   return normalize(rows);
 }
@@ -4920,9 +5006,11 @@ var ESPN_ENDPOINT_PARSERS = {
   team_transactions: parse_items,
   team_record: parse_items,
   team_history: parse_items,
-  athlete_career_stats: parse_items,
+  athlete_career_stats: parse_athlete_career_stats,
+  // one row per stat (sdv-py #1540)
   athlete_statisticslog: parse_items,
-  athlete_eventlog: parse_items,
+  athlete_eventlog: parse_athlete_eventlog,
+  // one row per game (sdv-py #1540)
   athlete_contracts: parse_items,
   athlete_awards: parse_items,
   athlete_seasons: parse_items,
@@ -4950,7 +5038,8 @@ var ESPN_ENDPOINT_PARSERS = {
   season_powerindex: parse_items,
   season_powerindex_leaders: parse_items,
   season_type_corrections: parse_items,
-  season_type_leaders: parse_items,
+  season_type_leaders: parse_core_leaders,
+  // one row per category x leader (sdv-py #1540)
   season_week_rankings: parse_items,
   season_group_children: parse_items,
   // sdv-py names parse_weekly_powerindex here (not ported); the list parser is

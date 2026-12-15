@@ -97,7 +97,16 @@ export interface ReleaseLoaderDef {
    * of being skipped. Absent = skip (the generated-loader default).
    */
   onMissing?: "raise";
+  /**
+   * releases.yaml `season_types` (sdv-py `Loader.season_types`): season type -> the absolute
+   * URL of that type's per-season asset (same tokens as `url`). `url` itself is the
+   * `"regular"` asset; a season loader's `seasonType` option picks one of these.
+   */
+  seasonTypes?: Record<string, string>;
 }
+
+/** sdv-py `spec.DEFAULT_SEASON_TYPE`: the season type a loader's plain `url` holds. */
+const DEFAULT_SEASON_TYPE = "regular";
 
 /**
  * A row of a loaded dataset (column name -> value).
@@ -153,6 +162,12 @@ export interface ReleaseLoaderOptions {
 export interface SeasonLoaderOptions extends ReleaseLoaderOptions {
   /** One season or a list of seasons: integers or 4-digit year strings (`2024`, `"2024"`). */
   seasons: number | number[];
+  /**
+   * `"regular"` (the default; `null` or omitted reads it too) or another season type the loader publishes (sdv-py `season_type`,
+   * e.g. `"postseason"`); each reads its own per-season asset. Any other value rejects with
+   * `SdvError`.
+   */
+  seasonType?: string | null;
 }
 
 /**
@@ -814,12 +829,13 @@ async function load(
  * `minSeason` raise {@link SeasonNotFoundError} before anything is fetched.
  *
  * @param def - The loader's manifest entry: `fn`, a `url` with a `{season}` token, optional
- *   `minSeason`, `idInt64` and `onMissing`.
+ *   `minSeason`, `idInt64`, `onMissing` and `seasonTypes`.
  * @returns An async loader taking {@link SeasonLoaderOptions} (`seasons` required; `columns`,
- *   `format`, `maxCells`, `timeoutMs` optional) and resolving to row objects, or to column
- *   arrays with `format: "columns"`. Every error is a rejection, including a bad `seasons`.
+ *   `format`, `maxCells`, `timeoutMs`, `seasonType` optional) and resolving to row objects, or to
+ *   column arrays with `format: "columns"`. Every error is a rejection, including a bad `seasons`.
  * @throws SdvError (rejected) when `seasons` is missing, or a season is not an integer / 4-digit
- *   year string; when `format` is neither `"rows"` nor `"columns"`; when a season's cells would
+ *   year string; when `seasonType` is neither `"regular"` nor a key of `def.seasonTypes`;
+ *   when `format` is neither `"rows"` nor `"columns"`; when a season's cells would
  *   push the running total over `maxCells` (that season is not decoded; earlier ones already
  *   were); or when an asset is not decodable parquet (`cause` set).
  * @throws SeasonNotFoundError (rejected) when a season is below `def.minSeason` — before any
@@ -841,9 +857,22 @@ async function load(
  * const rows = await loadPbp({ seasons: [2023, 2024], columns: ["game_id", "epa"] });
  */
 export function seasonLoader<R extends object = ReleaseRow>(def: ReleaseLoaderDef): SeasonLoader<R> {
-  // async, so a bad `seasons` rejects like every other loader error.
-  return (async (opts: SeasonLoaderOptions) =>
-    load(def, opts ?? {}, seasonList(def, opts?.seasons))) as SeasonLoader<R>;
+  // async, so a bad `seasons` / `seasonType` rejects like every other loader error.
+  return (async (opts: SeasonLoaderOptions) => {
+    const url = seasonTypeUrl(def, opts?.seasonType);
+    return load(url === def.url ? def : { ...def, url }, opts ?? {}, seasonList(def, opts?.seasons));
+  }) as SeasonLoader<R>;
+}
+
+/** sdv-py `season_type`: the URL of `seasonType`'s asset (`"regular"`, the default, is `def.url`). */
+function seasonTypeUrl(def: ReleaseLoaderDef, seasonType: unknown): string {
+  if (seasonType == null || seasonType === DEFAULT_SEASON_TYPE) return def.url;
+  const url = typeof seasonType === "string" ? def.seasonTypes?.[seasonType] : undefined;
+  if (typeof url !== "string") {
+    const choices = [DEFAULT_SEASON_TYPE, ...Object.keys(def.seasonTypes ?? {})].map((t) => `"${t}"`).join(", ");
+    throw new SdvError(`${def.fn}: seasonType must be one of ${choices}, got ${describe(seasonType)}`);
+  }
+  return url;
 }
 
 /**

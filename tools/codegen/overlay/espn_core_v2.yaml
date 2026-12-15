@@ -1,0 +1,15 @@
+# JS-owned additions/patches merged on top of the VENDORED `espn_core_v2` family
+# (sdv-py tools/codegen/endpoints/espn_core_v2.yaml). See tools/codegen/vendor.yaml.
+#
+# An entry whose `short` IS vendored patches that endpoint (its keys replace the
+# vendored keys). Edit here, then `npm run vendor -- --offline`.
+endpoints:
+# athlete_eventlog: ESPN serves 25 games a page, and parse_athlete_eventlog warns when a
+# later page exists. sdv-py reaches it through the wrapper's raw `params={"page": n}`
+# passthrough; JS sends only declared query params, so `page` is declared here (no
+# default: omitted, ESPN serves page 1).
+- short: athlete_eventlog
+  extra_params:
+  - name: page
+    query_key: page
+    type: int

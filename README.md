@@ -24,7 +24,7 @@ providers, and the published SportsDataverse / nflverse release datasets — wit
 parser layer, one error vocabulary and TypeScript types for every call.
 
 - **127 ESPN endpoints** on **42 leagues**: one call shape everywhere; a few are scoped (NCAA, football, MLB, golf), and lacrosse and golf expose a subset.
-- **1071 flat-API wrappers across 27 families** — 14 league families on their league
+- **1079 flat-API wrappers across 27 families** — 14 league families on their league
   namespace (MLB Stats, Statcast, NHL ×4, NFL.com, stats.nba.com, …) and 13 provider
   families on their own (HockeyTech, The Odds API, CBS, Fox, Yahoo, 247Sports, On3, …).
 - **353 dataset loaders** (`load*`) that read the release parquet directly.

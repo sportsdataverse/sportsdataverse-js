@@ -2188,7 +2188,7 @@ export interface NhlApiWebStandingsRow {
   home_goals_against?: number | null;
   /** Total number of goals scored by the team in home games during the current season. Schema `integer`. */
   home_goals_for?: number | null;
-  /** Losses at home. Schema `integer`. */
+  /** Number of home games the team has lost. Schema `integer`. */
   home_losses?: number | null;
   /** Home overtime losses. Schema `integer`. */
   home_ot_losses?: number | null;
@@ -2198,9 +2198,9 @@ export interface NhlApiWebStandingsRow {
   home_regulation_plus_ot_wins?: number | null;
   /** Number of home wins achieved in regulation time (within 60 minutes) in the current season. Schema `integer`. */
   home_regulation_wins?: number | null;
-  /** Ties at home. Schema `integer`. */
+  /** Number of home games the team has tied. Schema `integer`. */
   home_ties?: number | null;
-  /** Wins at home. Schema `integer`. */
+  /** Number of home games the team has won. Schema `integer`. */
   home_wins?: number | null;
   /** Number of games included in the team's last-10-games performance window (typically 10, may be lower early in the season). Schema `integer`. */
   l10_games_played?: number | null;
@@ -2234,7 +2234,7 @@ export interface NhlApiWebStandingsRow {
   league_sequence?: number | null;
   /** Number of matches the team has lost. Schema `integer`. */
   losses?: number | null;
-  /** Overtime losses. Schema `integer`. */
+  /** Number of games the team has lost in overtime, as published in the standings stats. Schema `integer`. */
   ot_losses?: number | null;
   /** Points percentage. Schema `double`. */
   point_pctg?: number | null;
@@ -2256,7 +2256,7 @@ export interface NhlApiWebStandingsRow {
   road_goals_against?: number | null;
   /** Total number of goals scored by the team in road games during the current season. Schema `integer`. */
   road_goals_for?: number | null;
-  /** Losses on the road. Schema `integer`. */
+  /** Number of road (away) games the team has lost. Schema `integer`. */
   road_losses?: number | null;
   /** Road overtime losses. Schema `integer`. */
   road_ot_losses?: number | null;
@@ -2266,9 +2266,9 @@ export interface NhlApiWebStandingsRow {
   road_regulation_plus_ot_wins?: number | null;
   /** Number of road wins achieved in regulation time (within 60 minutes) in the current season. Schema `integer`. */
   road_regulation_wins?: number | null;
-  /** Ties on the road. Schema `integer`. */
+  /** Number of road (away) games the team has tied. Schema `integer`. */
   road_ties?: number | null;
-  /** Wins on the road. Schema `integer`. */
+  /** Number of road (away) games the team has won. Schema `integer`. */
   road_wins?: number | null;
   /** Season identifier. Schema `integer` (an id). */
   season_id?: string | null;

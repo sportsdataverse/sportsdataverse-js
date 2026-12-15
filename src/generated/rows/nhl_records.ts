@@ -490,7 +490,7 @@ export interface NhlRecordsAwayTeamRecordRow {
  * One row of `sdv.nhl.nhl_records_coach({ parsed: true })` (returns schema `native/nhl_records/coach`, verified on a real sdv-py capture).
  */
 export interface NhlRecordsCoachRow {
-  /** Unique player identifier. Schema `integer` (an id). */
+  /** Numeric identifier of the coach in the source's own id system. Schema `integer` (an id). */
   id?: string | null;
   /** Free-text biographical summary of the coach's career and background. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   bio?: unknown;
@@ -512,7 +512,7 @@ export interface NhlRecordsCoachRow {
   description?: unknown;
   /** URL of the featured promotional image associated with the coach's NHL profile. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   featured_image?: unknown;
-  /** Player first name. Schema `character`. */
+  /** Coach's given name. Schema `character`. */
   first_name?: string | null;
   /** Player full name. Schema `character`. */
   full_name?: string | null;
@@ -530,7 +530,7 @@ export interface NhlRecordsCoachRow {
   instagram?: unknown;
   /** Whether the team is active. Schema `logical`. */
   is_active?: boolean | null;
-  /** Player last name. Schema `character`. */
+  /** Coach's family name. Schema `character`. */
   last_name?: string | null;
   /** Nationality code of the official. Schema `character`. */
   nationality_code?: string | null;

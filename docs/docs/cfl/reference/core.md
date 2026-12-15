@@ -71,11 +71,7 @@ CFL — player career stats (ESPN sports.core.api.espn.com (core v2)).
 | `{stat_type}` | `stat_type` | no | `number \| string` — the `{stat_type}` path segment; optional |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
-
-| col_name | type | description |
-|---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_athlete_career_stats`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 40 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`) — see [`parse_athlete_career_stats`](../../reference/espn-parsed-returns#parse_athlete_career_stats) for the shared parser note.
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -149,13 +145,10 @@ CFL — player eventlog (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
+| `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
-
-| col_name | type | description |
-|---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_athlete_eventlog`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 40 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`) — see [`parse_athlete_eventlog`](../../reference/espn-parsed-returns#parse_athlete_eventlog) for the shared parser note.
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -313,7 +306,7 @@ CFL — players index (ESPN sports.core.api.espn.com (core v2)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `active` | `active` | no | `boolean` — the `active` ESPN query parameter; default `true` |
+| `active` | `active` | no | `boolean` — True for active athletes only, False for inactive ones, None to send no filter (every athlete). The NBA, NFL, MLB, NHL, men's and women's college basketball and hockey, college football and golf take it and default to True. Soccer, the CFL, UFL, XFL, the WNBA, the G League, the NBL, FIBA, Olympic and summer-league basketball, and college baseball and softball answer HTTP 400 for it, so they default to None. Core v2 serves no cricket at all (those wrappers are deprecated); not sent for this league unless you pass it |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `100` |
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -1804,11 +1797,7 @@ CFL — season type leaders (ESPN sports.core.api.espn.com (core v2)).
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
-
-| col_name | type | description |
-|---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_core_leaders`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 41 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `golf`) — see [`parse_core_leaders`](../../reference/espn-parsed-returns#parse_core_leaders) for the shared parser note.
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 

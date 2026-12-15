@@ -34,7 +34,7 @@ const raw  = await sdv.nba.espnNbaScoreboard({});               // raw Dict
 const rows = await sdv.nba.espnNbaScoreboard({ parsed: true }); // tidy row[]
 ```
 
-The **127** ESPN endpoints route through just **29** parsers, so the returned columns are determined by the endpoint's *parser*, not the league — the same parser yields the same shape across every league. Each parser's column set is documented once below; the **Endpoints** line under each lists the short names that use it. Columns are snake_cased and nested objects flattened with `_` (e.g. `team.abbreviation` -> `team_abbreviation`). Generic / league-variable passthroughs show no fixed table.
+The **127** ESPN endpoints route through just **32** parsers, so the returned columns are determined by the endpoint's *parser*, not the league — the same parser yields the same shape across every league. Each parser's column set is documented once below; the **Endpoints** line under each lists the short names that use it. Columns are snake_cased and nested objects flattened with `_` (e.g. `team.abbreviation` -> `team_abbreviation`). Generic / league-variable passthroughs show no fixed table.
 
 ## `parse_scoreboard`
 
@@ -45,55 +45,55 @@ One row per game on a Site v2 scoreboard (teams, score, status, odds).
 | col_name | type | description |
 |---|---|---|
 | `game_id` | character |  |
-| `uid` | character |  |
+| `uid` | character | ESPN universal event identifier in the form s:sport~l:league~e:event (e.g., "s:20~l:23~e:401636892"). |
 | `date` | character | Match start timestamp (ISO 8601, UTC). |
 | `name` | character | Full event name (e.g. 'Team A at Team B'). |
 | `short_name` | character | Abbreviated event name (e.g. 'TA @ TB'). |
 | `season_year` | integer | Integer season year ESPN assigns the event (e.g. 2025 for the 2025-26 season). |
 | `season_type` | integer | ESPN season-type id of the event's season: 1 preseason, 2 regular season, 3 postseason, 4 offseason for the US leagues; soccer competitions carry their own competition-specific ids (e.g. 13481). |
 | `season_slug` | character | ESPN slug of the event's season type (e.g. 'regular-season', 'post-season'; soccer competitions use their own, such as 'final' or 'torneo-apertura'). |
-| `status_type_id` | character |  |
-| `status_type_name` | character |  |
-| `status_type_state` | character |  |
-| `status_type_completed` | logical |  |
-| `status_type_description` | character |  |
-| `status_type_detail` | character |  |
-| `status_type_short_detail` | character |  |
+| `status_type_id` | character | ESPN status-type id for the game's state, stored as an integer (e.g., 3 for final). |
+| `status_type_name` | character | ESPN status-type constant name (e.g., "STATUS_FINAL"). |
+| `status_type_state` | character | Coarse game state: "pre" before the game starts, "in" while it is live, "post" once it is finished. |
+| `status_type_completed` | logical | Whether the game has finished (TRUE once the status is final). |
+| `status_type_description` | character | Short human-readable status label (e.g., "Final"). |
+| `status_type_detail` | character | Full status text shown for the game (e.g., "Final"); while live it carries the clock and period. |
+| `status_type_short_detail` | character | Abbreviated status text shown on the scoreboard (e.g., "Final"). |
 | `status_clock` | integer | Game clock in seconds as ESPN reports it: time remaining in the period for clock sports, elapsed seconds for soccer (e.g. 5400.0 at full time); 0.0 once a game has ended. |
-| `status_display_clock` | character |  |
+| `status_display_clock` | character | Game clock as ESPN displays it: minutes and seconds in most sports (e.g., "0:00"), seconds with a decimal late in a basketball period (e.g., "0.0"), or elapsed minutes with stoppage time in soccer (e.g., "90'+12'"). |
 | `status_period` | integer | Current or final period number (quarter, half, inning or period, depending on the sport). |
 | `neutral_site` | logical | Whether the match is played at a neutral venue. |
-| `conference_competition` | logical |  |
-| `attendance` | integer |  |
-| `venue_id` | character |  |
-| `venue_full_name` | character |  |
-| `venue_city` | character |  |
-| `venue_state` | character |  |
-| `venue_indoor` | logical |  |
+| `conference_competition` | logical | Whether the game is played between teams of the same conference. |
+| `attendance` | integer | Reported attendance at the game, as an integer count of people (e.g., 45310). |
+| `venue_id` | character | ESPN identifier of the venue where the game is played. |
+| `venue_full_name` | character | Full name of the stadium or venue (e.g., "Mountain America Stadium"). |
+| `venue_city` | character | City where the venue is located (e.g., "Tempe"). |
+| `venue_state` | character | State abbreviation of the venue's address (e.g., "AZ"). |
+| `venue_indoor` | logical | Whether the venue is indoors (TRUE) or outdoors (FALSE). |
 | `broadcast` | character | Every network name of the competition in feed order, deduped and ", "-joined (an entry with no names gives its market); "" when the game lists no broadcast. |
 | `note` | character | Event note text from the competition (e.g. a series or game label such as 'World Series - Game 1', or a shootout result); an empty string when there is none. |
-| `home_id` | character |  |
-| `home_name` | character |  |
-| `home_abbreviation` | character |  |
-| `home_display_name` | character |  |
-| `home_location` | character |  |
-| `home_color` | character |  |
-| `home_alternate_color` | character |  |
-| `home_logo` | character |  |
+| `home_id` | character | ESPN team id of the home team (e.g., 9). |
+| `home_name` | character | Nickname of the home team without its location (e.g., "Sun Devils"). |
+| `home_abbreviation` | character | Abbreviation of the home team (e.g., "ASU"). |
+| `home_display_name` | character | Full display name of the home team, location plus nickname (e.g., "Arizona State Sun Devils"). |
+| `home_location` | character | Location or school name of the home team (e.g., "Arizona State"). |
+| `home_color` | character | Primary team color of the home team as a hex RGB string without the leading hash (e.g., "ffc627"). |
+| `home_alternate_color` | character | Alternate team color of the home team as a hex RGB string without the leading hash (e.g., "8c1d40"). |
+| `home_logo` | character | URL of the home team's logo image (e.g., "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png"). |
 | `home_score` | character | Home team's score. For cricket, the innings string (e.g. '161/5 (18/20 ov, target 156)'). |
-| `home_winner` | logical |  |
-| `home_rank` | character |  |
-| `away_id` | character |  |
-| `away_name` | character |  |
-| `away_abbreviation` | character |  |
-| `away_display_name` | character |  |
-| `away_location` | character |  |
-| `away_color` | character |  |
-| `away_alternate_color` | character |  |
-| `away_logo` | character |  |
+| `home_winner` | logical | Whether the home team won the game; TRUE for the winner. |
+| `home_rank` | character | Home team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
+| `away_id` | character | ESPN team id of the away team. |
+| `away_name` | character | Nickname of the away team without its location (e.g., "Utes"). |
+| `away_abbreviation` | character | Abbreviation of the away team (e.g., "UTAH"). |
+| `away_display_name` | character | Full display name of the away team, location plus nickname (e.g., "Utah Utes"). |
+| `away_location` | character | Location or school name of the away team (e.g., "Utah"). |
+| `away_color` | character | Primary team color of the away team as a hex RGB string without the leading hash. |
+| `away_alternate_color` | character | Alternate team color of the away team as a hex RGB string without the leading hash. |
+| `away_logo` | character | URL of the away team's logo image. |
 | `away_score` | character | Away team's score. For cricket, the innings string. |
-| `away_winner` | logical |  |
-| `away_rank` | character |  |
+| `away_winner` | logical | Whether the away team won the game; TRUE for the winner. |
+| `away_rank` | character | Away team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
 
 ## `parse_teams`
 
@@ -412,9 +412,9 @@ Injury report rows (league / team / athlete scoped).
 
 | col_name | type | description |
 |---|---|---|
-| `id` | character | ESPN numeric identifier for the athlete. |
-| `display_name` | character | Athlete's full display name as shown on ESPN. |
-| `injuries` | character | Injury entries for the athlete (list of dicts, stringified): status, type, details, dates. |
+| `id` | character | ESPN numeric identifier for the team. |
+| `display_name` | character | Team's full display name as shown on ESPN (e.g., "Atlanta Hawks"); each row is one team. |
+| `injuries` | character | Injury entries for the team's athletes (list of dicts, stringified): each names the athlete and carries status, type, details, dates and ESPN's comments. |
 
 ## `parse_rankings`
 
@@ -498,7 +498,7 @@ Site v2 game summary dispatcher — returns 21 sub-frames.
 
 Generic Core v2 paginated list — one row per item (often a `$ref` pointer).
 
-**Endpoints (64):** `athlete_awards`, `athlete_career_stats`, `athlete_contracts`, `athlete_eventlog`, `athlete_injuries`, `athlete_notes`, `athlete_records`, `athlete_seasons`, `athlete_statisticslog`, `athletes_index`, `awards`, `calendar`, `draft`, `event_broadcasts`, `event_competitor_leaders`, `event_competitors`, `event_leaders`, `event_odds`, `event_officials`, `event_play_personnel`, `event_probabilities`, `event_propbets`, `event_scoringplays`, `events`, `franchises`, `leaders_core`, `league_notes`, `positions`, `recruiting_athletes`, `recruiting_rankings`, `recruiting_years`, `season_athletes`, `season_awards`, `season_draft_round_picks`, `season_freeagents`, `season_futures`, `season_group_children`, `season_group_teams`, `season_groups`, `season_powerindex`, `season_powerindex_leaders`, `season_qbr`, `season_qbr_week`, `season_recruits`, `season_teams`, `season_type_corrections`, `season_type_leaders`, `season_types`, `season_week_events`, `season_week_powerindex`, `season_week_rankings`, `season_weeks`, `seasons`, `statistics_league`, `talentpicks`, `team_depthcharts`, `team_history`, `team_leaders`, `team_record`, `team_transactions`, `teams_core`, `tournaments`, `transactions`, `venues`
+**Endpoints (61):** `athlete_awards`, `athlete_contracts`, `athlete_injuries`, `athlete_notes`, `athlete_records`, `athlete_seasons`, `athlete_statisticslog`, `athletes_index`, `awards`, `calendar`, `draft`, `event_broadcasts`, `event_competitor_leaders`, `event_competitors`, `event_leaders`, `event_odds`, `event_officials`, `event_play_personnel`, `event_probabilities`, `event_propbets`, `event_scoringplays`, `events`, `franchises`, `leaders_core`, `league_notes`, `positions`, `recruiting_athletes`, `recruiting_rankings`, `recruiting_years`, `season_athletes`, `season_awards`, `season_draft_round_picks`, `season_freeagents`, `season_futures`, `season_group_children`, `season_group_teams`, `season_groups`, `season_powerindex`, `season_powerindex_leaders`, `season_qbr`, `season_qbr_week`, `season_recruits`, `season_teams`, `season_type_corrections`, `season_types`, `season_week_events`, `season_week_powerindex`, `season_week_rankings`, `season_weeks`, `seasons`, `statistics_league`, `talentpicks`, `team_depthcharts`, `team_history`, `team_leaders`, `team_record`, `team_transactions`, `teams_core`, `tournaments`, `transactions`, `venues`
 
 | col_name | type | description |
 |---|---|---|
@@ -528,55 +528,55 @@ CDN scoreboard page: its `sbData` (a Site v2 scoreboard), one row per game — t
 | col_name | type | description |
 |---|---|---|
 | `game_id` | character |  |
-| `uid` | character |  |
+| `uid` | character | ESPN universal event identifier in the form s:sport~l:league~e:event (e.g., "s:20~l:23~e:401636892"). |
 | `date` | character | Match start timestamp (ISO 8601, UTC). |
 | `name` | character | Full event name (e.g. 'Team A at Team B'). |
 | `short_name` | character | Abbreviated event name (e.g. 'TA @ TB'). |
 | `season_year` | integer | Integer season year ESPN assigns the event (e.g. 2025 for the 2025-26 season). |
 | `season_type` | integer | ESPN season-type id of the event's season: 1 preseason, 2 regular season, 3 postseason, 4 offseason for the US leagues; soccer competitions carry their own competition-specific ids (e.g. 13481). |
 | `season_slug` | character | ESPN slug of the event's season type (e.g. 'regular-season', 'post-season'; soccer competitions use their own, such as 'final' or 'torneo-apertura'). |
-| `status_type_id` | character |  |
-| `status_type_name` | character |  |
-| `status_type_state` | character |  |
-| `status_type_completed` | logical |  |
-| `status_type_description` | character |  |
-| `status_type_detail` | character |  |
-| `status_type_short_detail` | character |  |
+| `status_type_id` | character | ESPN status-type id for the game's state, stored as an integer (e.g., 3 for final). |
+| `status_type_name` | character | ESPN status-type constant name (e.g., "STATUS_FINAL"). |
+| `status_type_state` | character | Coarse game state: "pre" before the game starts, "in" while it is live, "post" once it is finished. |
+| `status_type_completed` | logical | Whether the game has finished (TRUE once the status is final). |
+| `status_type_description` | character | Short human-readable status label (e.g., "Final"). |
+| `status_type_detail` | character | Full status text shown for the game (e.g., "Final"); while live it carries the clock and period. |
+| `status_type_short_detail` | character | Abbreviated status text shown on the scoreboard (e.g., "Final"). |
 | `status_clock` | integer | Game clock in seconds as ESPN reports it: time remaining in the period for clock sports, elapsed seconds for soccer (e.g. 5400.0 at full time); 0.0 once a game has ended. |
-| `status_display_clock` | character |  |
+| `status_display_clock` | character | Game clock as ESPN displays it: minutes and seconds in most sports (e.g., "0:00"), seconds with a decimal late in a basketball period (e.g., "0.0"), or elapsed minutes with stoppage time in soccer (e.g., "90'+12'"). |
 | `status_period` | integer | Current or final period number (quarter, half, inning or period, depending on the sport). |
 | `neutral_site` | logical | Whether the match is played at a neutral venue. |
-| `conference_competition` | logical |  |
-| `attendance` | integer |  |
-| `venue_id` | character |  |
-| `venue_full_name` | character |  |
-| `venue_city` | character |  |
-| `venue_state` | character |  |
-| `venue_indoor` | logical |  |
+| `conference_competition` | logical | Whether the game is played between teams of the same conference. |
+| `attendance` | integer | Reported attendance at the game, as an integer count of people (e.g., 45310). |
+| `venue_id` | character | ESPN identifier of the venue where the game is played. |
+| `venue_full_name` | character | Full name of the stadium or venue (e.g., "Mountain America Stadium"). |
+| `venue_city` | character | City where the venue is located (e.g., "Tempe"). |
+| `venue_state` | character | State abbreviation of the venue's address (e.g., "AZ"). |
+| `venue_indoor` | logical | Whether the venue is indoors (TRUE) or outdoors (FALSE). |
 | `broadcast` | character | Every network name of the competition in feed order, deduped and ", "-joined (an entry with no names gives its market); "" when the game lists no broadcast. |
 | `note` | character | Event note text from the competition (e.g. a series or game label such as 'World Series - Game 1', or a shootout result); an empty string when there is none. |
-| `home_id` | character |  |
-| `home_name` | character |  |
-| `home_abbreviation` | character |  |
-| `home_display_name` | character |  |
-| `home_location` | character |  |
-| `home_color` | character |  |
-| `home_alternate_color` | character |  |
-| `home_logo` | character |  |
+| `home_id` | character | ESPN team id of the home team (e.g., 9). |
+| `home_name` | character | Nickname of the home team without its location (e.g., "Sun Devils"). |
+| `home_abbreviation` | character | Abbreviation of the home team (e.g., "ASU"). |
+| `home_display_name` | character | Full display name of the home team, location plus nickname (e.g., "Arizona State Sun Devils"). |
+| `home_location` | character | Location or school name of the home team (e.g., "Arizona State"). |
+| `home_color` | character | Primary team color of the home team as a hex RGB string without the leading hash (e.g., "ffc627"). |
+| `home_alternate_color` | character | Alternate team color of the home team as a hex RGB string without the leading hash (e.g., "8c1d40"). |
+| `home_logo` | character | URL of the home team's logo image (e.g., "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png"). |
 | `home_score` | character | Home team's score. For cricket, the innings string (e.g. '161/5 (18/20 ov, target 156)'). |
-| `home_winner` | logical |  |
-| `home_rank` | character |  |
-| `away_id` | character |  |
-| `away_name` | character |  |
-| `away_abbreviation` | character |  |
-| `away_display_name` | character |  |
-| `away_location` | character |  |
-| `away_color` | character |  |
-| `away_alternate_color` | character |  |
-| `away_logo` | character |  |
+| `home_winner` | logical | Whether the home team won the game; TRUE for the winner. |
+| `home_rank` | character | Home team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
+| `away_id` | character | ESPN team id of the away team. |
+| `away_name` | character | Nickname of the away team without its location (e.g., "Utes"). |
+| `away_abbreviation` | character | Abbreviation of the away team (e.g., "UTAH"). |
+| `away_display_name` | character | Full display name of the away team, location plus nickname (e.g., "Utah Utes"). |
+| `away_location` | character | Location or school name of the away team (e.g., "Utah"). |
+| `away_color` | character | Primary team color of the away team as a hex RGB string without the leading hash. |
+| `away_alternate_color` | character | Alternate team color of the away team as a hex RGB string without the leading hash. |
+| `away_logo` | character | URL of the away team's logo image. |
 | `away_score` | character | Away team's score. For cricket, the innings string. |
-| `away_winner` | logical |  |
-| `away_rank` | character |  |
+| `away_winner` | logical | Whether the away team won the game; TRUE for the winner. |
+| `away_rank` | character | Away team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
 
 ## `parse_cdn_schedule`
 
@@ -587,55 +587,55 @@ CDN schedule page: every day's games, one row per game — the `parse_scoreboard
 | col_name | type | description |
 |---|---|---|
 | `game_id` | character |  |
-| `uid` | character |  |
+| `uid` | character | ESPN universal event identifier in the form s:sport~l:league~e:event (e.g., "s:20~l:23~e:401636892"). |
 | `date` | character | Match start timestamp (ISO 8601, UTC). |
 | `name` | character | Full event name (e.g. 'Team A at Team B'). |
 | `short_name` | character | Abbreviated event name (e.g. 'TA @ TB'). |
 | `season_year` | integer | Integer season year ESPN assigns the event (e.g. 2025 for the 2025-26 season). |
 | `season_type` | integer | ESPN season-type id of the event's season: 1 preseason, 2 regular season, 3 postseason, 4 offseason for the US leagues; soccer competitions carry their own competition-specific ids (e.g. 13481). |
 | `season_slug` | character | ESPN slug of the event's season type (e.g. 'regular-season', 'post-season'; soccer competitions use their own, such as 'final' or 'torneo-apertura'). |
-| `status_type_id` | character |  |
-| `status_type_name` | character |  |
-| `status_type_state` | character |  |
-| `status_type_completed` | logical |  |
-| `status_type_description` | character |  |
-| `status_type_detail` | character |  |
-| `status_type_short_detail` | character |  |
+| `status_type_id` | character | ESPN status-type id for the game's state, stored as an integer (e.g., 3 for final). |
+| `status_type_name` | character | ESPN status-type constant name (e.g., "STATUS_FINAL"). |
+| `status_type_state` | character | Coarse game state: "pre" before the game starts, "in" while it is live, "post" once it is finished. |
+| `status_type_completed` | logical | Whether the game has finished (TRUE once the status is final). |
+| `status_type_description` | character | Short human-readable status label (e.g., "Final"). |
+| `status_type_detail` | character | Full status text shown for the game (e.g., "Final"); while live it carries the clock and period. |
+| `status_type_short_detail` | character | Abbreviated status text shown on the scoreboard (e.g., "Final"). |
 | `status_clock` | integer | Game clock in seconds as ESPN reports it: time remaining in the period for clock sports, elapsed seconds for soccer (e.g. 5400.0 at full time); 0.0 once a game has ended. |
-| `status_display_clock` | character |  |
+| `status_display_clock` | character | Game clock as ESPN displays it: minutes and seconds in most sports (e.g., "0:00"), seconds with a decimal late in a basketball period (e.g., "0.0"), or elapsed minutes with stoppage time in soccer (e.g., "90'+12'"). |
 | `status_period` | integer | Current or final period number (quarter, half, inning or period, depending on the sport). |
 | `neutral_site` | logical | Whether the match is played at a neutral venue. |
-| `conference_competition` | logical |  |
-| `attendance` | integer |  |
-| `venue_id` | character |  |
-| `venue_full_name` | character |  |
-| `venue_city` | character |  |
-| `venue_state` | character |  |
-| `venue_indoor` | logical |  |
+| `conference_competition` | logical | Whether the game is played between teams of the same conference. |
+| `attendance` | integer | Reported attendance at the game, as an integer count of people (e.g., 45310). |
+| `venue_id` | character | ESPN identifier of the venue where the game is played. |
+| `venue_full_name` | character | Full name of the stadium or venue (e.g., "Mountain America Stadium"). |
+| `venue_city` | character | City where the venue is located (e.g., "Tempe"). |
+| `venue_state` | character | State abbreviation of the venue's address (e.g., "AZ"). |
+| `venue_indoor` | logical | Whether the venue is indoors (TRUE) or outdoors (FALSE). |
 | `broadcast` | character | Every network name of the competition in feed order, deduped and ", "-joined (an entry with no names gives its market); "" when the game lists no broadcast. |
 | `note` | character | Event note text from the competition (e.g. a series or game label such as 'World Series - Game 1', or a shootout result); an empty string when there is none. |
-| `home_id` | character |  |
-| `home_name` | character |  |
-| `home_abbreviation` | character |  |
-| `home_display_name` | character |  |
-| `home_location` | character |  |
-| `home_color` | character |  |
-| `home_alternate_color` | character |  |
-| `home_logo` | character |  |
+| `home_id` | character | ESPN team id of the home team (e.g., 9). |
+| `home_name` | character | Nickname of the home team without its location (e.g., "Sun Devils"). |
+| `home_abbreviation` | character | Abbreviation of the home team (e.g., "ASU"). |
+| `home_display_name` | character | Full display name of the home team, location plus nickname (e.g., "Arizona State Sun Devils"). |
+| `home_location` | character | Location or school name of the home team (e.g., "Arizona State"). |
+| `home_color` | character | Primary team color of the home team as a hex RGB string without the leading hash (e.g., "ffc627"). |
+| `home_alternate_color` | character | Alternate team color of the home team as a hex RGB string without the leading hash (e.g., "8c1d40"). |
+| `home_logo` | character | URL of the home team's logo image (e.g., "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png"). |
 | `home_score` | character | Home team's score. For cricket, the innings string (e.g. '161/5 (18/20 ov, target 156)'). |
-| `home_winner` | logical |  |
-| `home_rank` | character |  |
-| `away_id` | character |  |
-| `away_name` | character |  |
-| `away_abbreviation` | character |  |
-| `away_display_name` | character |  |
-| `away_location` | character |  |
-| `away_color` | character |  |
-| `away_alternate_color` | character |  |
-| `away_logo` | character |  |
+| `home_winner` | logical | Whether the home team won the game; TRUE for the winner. |
+| `home_rank` | character | Home team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
+| `away_id` | character | ESPN team id of the away team. |
+| `away_name` | character | Nickname of the away team without its location (e.g., "Utes"). |
+| `away_abbreviation` | character | Abbreviation of the away team (e.g., "UTAH"). |
+| `away_display_name` | character | Full display name of the away team, location plus nickname (e.g., "Utah Utes"). |
+| `away_location` | character | Location or school name of the away team (e.g., "Utah"). |
+| `away_color` | character | Primary team color of the away team as a hex RGB string without the leading hash. |
+| `away_alternate_color` | character | Alternate team color of the away team as a hex RGB string without the leading hash. |
+| `away_logo` | character | URL of the away team's logo image. |
 | `away_score` | character | Away team's score. For cricket, the innings string. |
-| `away_winner` | logical |  |
-| `away_rank` | character |  |
+| `away_winner` | logical | Whether the away team won the game; TRUE for the winner. |
+| `away_rank` | character | Away team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
 
 ## `parse_cdn_rankings`
 
@@ -912,7 +912,7 @@ _Zero rows in the reference capture (football-only or sparse-in-past-games); the
 | `team_links` | character |  |
 | `team_logo` | character |  |
 | `team_logos` | character |  |
-| `injuries` | character | Injury entries for the athlete (list of dicts, stringified): status, type, details, dates. |
+| `injuries` | character | Injury entries for the team's athletes (list of dicts, stringified): each names the athlete and carries status, type, details, dates and ESPN's comments. |
 
 ### `news`
 

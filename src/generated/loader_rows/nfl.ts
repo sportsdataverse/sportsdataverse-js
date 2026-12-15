@@ -777,7 +777,7 @@ export interface LoadNflModelPbpRow {
   home_team?: string | null;
   /** String abbreviation for the away team. `String` */
   away_team?: string | null;
-  /** `Int64` */
+  /** 1 when the possession team is the home team, else 0 (model feature). `Int64` */
   home?: number | bigint | null;
   /** Quarter of the game (5 is overtime). `Int64` */
   qtr?: number | bigint | null;
@@ -803,8 +803,12 @@ export interface LoadNflModelPbpRow {
   yards_gained?: number | bigint | null;
   /** Detailed string description for the given play. `String` */
   desc?: string | null;
+  /** `String` */
+  desc_with_jersey_numbers?: string | null;
   /** Raw NFL.com Shield play-type enum for the play (e.g. RUSH, PASS, FIELD_GOAL, KICK_OFF, PENALTY, END_QUARTER, GAME_START, COMMENT) -- the unmapped upstream value behind the nflfastR-style play_type. `String` */
   shield_play_type?: string | null;
+  /** Play type as listed in the NFL source. Slightly different to the regular play_type variable. `String` */
+  play_type_nfl?: string | null;
   /** Shield special-teams sub-type qualifier; UNSPECIFIED on ordinary plays and PENALTY when the special-teams play resolved to a penalty. `String` */
   special_teams_play_type?: string | null;
   /** Binary indicator for whether or not a score occurred on the play. `Int64` */
@@ -915,6 +919,52 @@ export interface LoadNflModelPbpRow {
   two_point_pass_reception_failed?: number | bigint | null;
   /** Binary indicator (1/0) that the defense returned a failed conversion attempt for two points. `Int64` */
   two_point_return?: number | bigint | null;
+  /** Binary indicator for if the first down was converted on third down. `Int64` */
+  third_down_converted?: number | bigint | null;
+  /** Binary indicator for if the posteam failed to convert first down on third down. `Int64` */
+  third_down_failed?: number | bigint | null;
+  /** Binary indicator for if the first down was converted on fourth down. `Int64` */
+  fourth_down_converted?: number | bigint | null;
+  /** Binary indicator for if the posteam failed to convert first down on fourth down. `Int64` */
+  fourth_down_failed?: number | bigint | null;
+  /** Binary indicator for if the punt was blocked. `Int64` */
+  punt_blocked?: number | bigint | null;
+  /** Binary indicator for if the punt ended inside the twenty yard line. `Int64` */
+  punt_inside_twenty?: number | bigint | null;
+  /** Binary indicator for if the punt was in the endzone. `Int64` */
+  punt_in_endzone?: number | bigint | null;
+  /** Binary indicator for if the kickoff ended inside the twenty yard line. `Int64` */
+  kickoff_inside_twenty?: number | bigint | null;
+  /** Binary indicator for if the kickoff was in the endzone. `Int64` */
+  kickoff_in_endzone?: number | bigint | null;
+  /** Binary indicator for if the kickoff was downed. `Int64` */
+  kickoff_downed?: number | bigint | null;
+  /** Binary indicator for if the kicking team recovered the kickoff. `Int64` */
+  own_kickoff_recovery?: number | bigint | null;
+  /** Binary indicator for if the kicking team recovered the kickoff and scored a TD. `Int64` */
+  own_kickoff_recovery_td?: number | bigint | null;
+  /** Binary indicator for if a lateral occurred on the reception. `Int64` */
+  lateral_reception?: number | bigint | null;
+  /** Binary indicator for if a lateral occurred on a run. `Int64` */
+  lateral_rush?: number | bigint | null;
+  /** Binary indicator for if a lateral occurred on a return. Returns may occur on any of: interception, fumble, kickoff, punt, or blocked kicks. `Int64` */
+  lateral_return?: number | bigint | null;
+  /** Binary indicator for if a lateral occurred on a fumble recovery. `Int64` */
+  lateral_recovery?: number | bigint | null;
+  /** Binary indicator whether or not the defense was able to have an attempt on a two point conversion, this results following a turnover. `Int64` */
+  defensive_two_point_attempt?: number | bigint | null;
+  /** Binary indicator whether or not the defense successfully scored on the two point conversion. `Int64` */
+  defensive_two_point_conv?: number | bigint | null;
+  /** Binary indicator whether or not the defense was able to have an attempt on an extra point attempt, this results following a blocked attempt that the defense recovers the ball. `Int64` */
+  defensive_extra_point_attempt?: number | bigint | null;
+  /** Binary indicator whether or not the defense successfully scored on an extra point attempt. `Int64` */
+  defensive_extra_point_conv?: number | bigint | null;
+  /** `Int64` */
+  kickoff_short_of_landing_zone?: number | bigint | null;
+  /** `Int64` */
+  kickoff_landing_zone_touchback?: number | bigint | null;
+  /** `Int64` */
+  kickoff_end_zone_touchback?: number | bigint | null;
   /** Number of tackles for loss (TFL) for this player `Int64` */
   def_tackles_for_loss?: number | bigint | null;
   /** Yards lost from TFLs involving this player `Int64` */
@@ -1127,14 +1177,70 @@ export interface LoadNflModelPbpRow {
   fumble_recovery_2_team?: string | null;
   /** Yards gained by one of the players with a fumble recovery. `Int64` */
   fumble_recovery_2_yards?: number | bigint | null;
+  /** Unique identifier for the player that recovered their own kickoff. `String` (an id) */
+  own_kickoff_recovery_player_id?: string | null;
+  /** String name for the player that recovered their own kickoff. `String` */
+  own_kickoff_recovery_player_name?: string | null;
+  /** Unique identifier for the player that received the last(!) lateral on a pass play. `String` (an id) */
+  lateral_receiver_player_id?: string | null;
+  /** String name for the player that received the last(!) lateral on a pass play. If there were multiple laterals in the same play, this will only be the last player who received a lateral. Please see <https://github.com/mrcaseb/nfl-data/tree/master/data/lateral_yards> for a list of plays where multiple players recorded lateral receiving yards. `String` */
+  lateral_receiver_player_name?: string | null;
+  /** Unique identifier for the player that received the last(!) lateral on a run play. `String` (an id) */
+  lateral_rusher_player_id?: string | null;
+  /** String name for the player that received the last(!) lateral on a run play. If there were multiple laterals in the same play, this will only be the last player who received a lateral. Please see <https://github.com/mrcaseb/nfl-data/tree/master/data/lateral_yards> for a list of plays where multiple players recorded lateral rushing yards. `String` */
+  lateral_rusher_player_name?: string | null;
+  /** Unique identifier for the player that received the lateral on a sack. `String` (an id) */
+  lateral_sack_player_id?: string | null;
+  /** String name for the player that received the lateral on a sack. `String` */
+  lateral_sack_player_name?: string | null;
+  /** Unique identifier for the player that received the lateral on an interception. `String` (an id) */
+  lateral_interception_player_id?: string | null;
+  /** String name for the player that received the lateral on an interception. `String` */
+  lateral_interception_player_name?: string | null;
+  /** Unique identifier for the player that received the lateral on a punt return. `String` (an id) */
+  lateral_punt_returner_player_id?: string | null;
+  /** String name for the player that received the lateral on a punt return. `String` */
+  lateral_punt_returner_player_name?: string | null;
+  /** Unique identifier for the player that received the lateral on a kickoff return. `String` (an id) */
+  lateral_kickoff_returner_player_id?: string | null;
+  /** String name for the player that received the lateral on a kickoff return. `String` */
+  lateral_kickoff_returner_player_name?: string | null;
   /** Numeric drive number in the game. `Int64` */
   drive?: number | bigint | null;
+  /** Numeric value for total yards gained on the given drive. `Int64` */
+  ydsnet?: number | bigint | null;
+  /** Local day time when the drive started (currently not used by the NFL and therefore mostly 'NA'). `String` */
+  drive_real_start_time?: string | null;
+  /** Time at start of play provided in string format as minutes:seconds remaining in the quarter. `String` */
+  time?: string | null;
+  /** Binary indicator for whether or not the row of the data is marking the end of a quarter. `Int64` */
+  quarter_end?: number | bigint | null;
+  /** Column provided by NFL to fix out-of-order plays. Available 2011 and beyond with source "nfl". `Float64` */
+  order_sequence?: number | null;
+  /** Time of day of play in UTC "HH:MM:SS" format. Available 2011 and beyond with source "nfl". `String` */
+  time_of_day?: string | null;
+  /** Game time at the end of a given play. `String` */
+  end_clock_time?: string | null;
+  /** Binary indicator for deleted plays. `Int64` */
+  play_deleted?: number | bigint | null;
+  /** Binary indicator for whether play is special teams play from NFL source. Available 2011 and beyond with source "nfl". `Int64` */
+  special_teams_play?: number | bigint | null;
   /** String indicator for result of two point conversion attempt: success, failure, safety (touchback in defensive endzone is 1 point apparently), or return. `String` */
   two_point_conv_result?: string | null;
   /** String indicator for the result of the extra point attempt: good, failed, blocked, safety (touchback in defensive endzone is 1 point apparently), or aborted. `String` */
   extra_point_result?: string | null;
   /** Binary indicator if "play_type" is one of "extra_point", "field_goal", "kickoff", or "punt". `Int64` */
   special?: number | bigint | null;
+  /** String abbreviation for which team's side of the field the team with possession is currently on. `String` */
+  side_of_field?: string | null;
+  /** String indicating the current field position for a given play. `String` */
+  yrdln?: string | null;
+  /** Time on the playclock when the ball was snapped. `String` */
+  play_clock?: string | null;
+  /** Type of special teams play from NFL source. Available 2011 and beyond with source "nfl". `String` */
+  st_play_type?: string | null;
+  /** String indicating the yardline at the end of the given play consisting of team half and yard line number. `String` */
+  end_yard_line?: string | null;
   /** String indicator for pass length: short or deep. `String` */
   pass_length?: string | null;
   /** String indicator for pass location: left, middle, or right. `String` */
@@ -1149,10 +1255,22 @@ export interface LoadNflModelPbpRow {
   shotgun?: number | bigint | null;
   /** Binary indicator for whether or not the play was in no_huddle formation. `Int64` */
   no_huddle?: number | bigint | null;
+  /** Binary indicator if the play description indicates "Aborted". `Int64` */
+  aborted_play?: number | bigint | null;
   /** String indicator for location of run: left, middle, or right. `String` */
   run_location?: string | null;
   /** String indicator for line gap of run: end, guard, or tackle `String` */
   run_gap?: string | null;
+  /** Binary indicator for if a touchback occurred on the play. `Int64` */
+  touchback?: number | bigint | null;
+  /** 1 if play description contains ran ob, pushed ob, or sacked ob; 0 otherwise. `Int64` */
+  out_of_bounds?: number | bigint | null;
+  /** Binary indicator for whether or not a replay or challenge. `Int64` */
+  replay_or_challenge?: number | bigint | null;
+  /** String indicating the result of the replay or challenge. `String` */
+  replay_or_challenge_result?: string | null;
+  /** String indicating the penalty type of the first penalty in the given play. Will be `NA` if `desc` is missing the type. `String` */
+  penalty_type?: string | null;
   /** Binary indicator for whether or not the QB dropped back on the play (pass attempt, sack, or scrambled). `Int32` */
   qb_dropback?: number | null;
   /** Binary indicator if the play was a pass play (sacks and scrambles included). `Int64` */
@@ -1165,10 +1283,26 @@ export interface LoadNflModelPbpRow {
   defteam_score?: number | bigint | null;
   /** Score differential between the posteam and defteam at the start of the play. `Int64` */
   score_differential?: number | bigint | null;
+  /** Numeric timeouts remaining in the half for the home team. `Int64` */
+  home_timeouts_remaining?: number | bigint | null;
+  /** Numeric timeouts remaining in the half for the away team. `Int64` */
+  away_timeouts_remaining?: number | bigint | null;
   /** Number of timeouts remaining for the possession team. `Int64` */
   posteam_timeouts_remaining?: number | bigint | null;
   /** Number of timeouts remaining for the team on defense. `Int64` */
   defteam_timeouts_remaining?: number | bigint | null;
+  /** Score for the home team at the start of the play. `Int64` */
+  total_home_score?: number | bigint | null;
+  /** Score for the away team at the start of the play. `Int64` */
+  total_away_score?: number | bigint | null;
+  /** String indicating whether the posteam team is home or away. `String` */
+  posteam_type?: string | null;
+  /** Score for the posteam at the end of the play. `Int64` */
+  posteam_score_post?: number | bigint | null;
+  /** Score for the defteam at the end of the play. `Int64` */
+  defteam_score_post?: number | bigint | null;
+  /** Score differential between the posteam and defteam at the end of the play. `Int64` */
+  score_differential_post?: number | bigint | null;
   /** One of 'dome', 'outdoors', 'closed', 'open' indicating indicating the roof status of the stadium the game was played in. (Source: Pro-Football-Reference) `String` */
   roof?: string | null;
   /** The closing spread line for the game. A positive number means the home team was favored by that many points, a negative number means the away team was favored by that many points. (Source: Pro-Football-Reference) `Float64` */
@@ -1219,12 +1353,70 @@ export interface LoadNflModelPbpRow {
   drive_play_id_ended?: string | null;
   /** Time of possession in a given drive. `String` */
   drive_time_of_possession?: string | null;
-  /** Starts at 1, each new first down increments, numbers shared across both teams NA: kickoffs, extra point/two point conversion attempts, non-plays, no posteam `Int32` */
-  series?: number | null;
+  /** Starts at 1, each new first down increments, numbers shared across both teams NA: kickoffs, extra point/two point conversion attempts, non-plays, no posteam `Int64` */
+  series?: number | bigint | null;
   /** Possible values: First down, Touchdown, Opp touchdown, Field goal, Missed field goal, Safety, Turnover, Punt, Turnover on downs, QB kneel, End of half `String` */
   series_result?: string | null;
-  /** 1: scored touchdown, gained enough yards for first down. `Int32` */
-  series_success?: number | null;
+  /** 1: scored touchdown, gained enough yards for first down. `Int64` */
+  series_success?: number | bigint | null;
+  /** `Int8` */
+  short_field?: number | null;
+  /** `Int8` */
+  after_timeout?: number | null;
+  /** `Float64` */
+  secs_since_prev_snap?: number | null;
+  /** `Int8` */
+  two_minute_drill?: number | null;
+  /** `Int8` */
+  hurry_up?: number | null;
+  /** `Int8` */
+  garbage_time?: number | null;
+  /** `Int8` */
+  success_yards?: number | null;
+  /** `Int8` */
+  explosive_yards?: number | null;
+  /** `Int8` */
+  fake_punt?: number | null;
+  /** `Int8` */
+  fake_fg?: number | null;
+  /** `Int8` */
+  penalty_declined?: number | null;
+  /** `String` */
+  penalty_declined_type?: string | null;
+  /** `String` */
+  penalty_declined_team?: string | null;
+  /** `String` */
+  penalty_declined_player?: string | null;
+  /** `String` */
+  holder_player_name?: string | null;
+  /** `String` (an id) */
+  holder_player_id?: string | null;
+  /** `String` */
+  long_snapper_player_name?: string | null;
+  /** `String` (an id) */
+  long_snapper_player_id?: string | null;
+  /** `Int8` */
+  replay_assist?: number | null;
+  /** `String` */
+  replay_assist_kind?: string | null;
+  /** `Int8` */
+  injury_mention?: number | null;
+  /** `Int8` */
+  eligible_report?: number | null;
+  /** `String` */
+  fg_miss_direction?: string | null;
+  /** `Int8` */
+  direct_snap?: number | null;
+  /** `String` */
+  st_formation?: string | null;
+  /** `Int8` */
+  rz_play?: number | null;
+  /** `Int8` */
+  scoring_opp?: number | null;
+  /** `Int8` */
+  under_2?: number | null;
+  /** `Int8` */
+  middle_8?: number | null;
   /** Name of the passer as nflfastR clean_pbp derives it (scrambles included) -- parsed from desc, then the name its id carries most often; on a 1999-2005 charted scramble the scrambling QB (nflfastR PR 536). `String` */
   passer?: string | null;
   /** GSIS id of the passer as nflfastR clean_pbp derives it -- the most frequent passer_player_id of that name within the possession team and season. `String` (an id) */
@@ -1253,6 +1445,10 @@ export interface LoadNflModelPbpRow {
   opp_safety_prob?: number | null;
   /** Predicted probability of no score occurring for the rest of the half based on the expected points model. `Float64` */
   no_score_prob?: number | null;
+  /** Probability the kick try is good (the field-goal model's make probability at the snap spot) on an extra-point try; 0 on every other play. `Float64` */
+  extra_point_prob?: number | null;
+  /** 0.49 (nflfastR's fixed two-point success rate) on a two-point try; 0 on every other play. `Float64` */
+  two_point_conversion_prob?: number | null;
   /** Expected points added (EPA) by the posteam for the given play. `Float64` */
   epa?: number | null;
   /** Cumulative total EPA for the home team in the game so far. `Float64` */
@@ -1309,6 +1505,8 @@ export interface LoadNflModelPbpRow {
   vegas_wp?: number | null;
   /** Estimated win probability for the home team. `Float64` */
   home_wp?: number | null;
+  /** Estimated win probability for the home team incorporating pre-game Vegas line. `Float64` */
+  vegas_home_wp?: number | null;
   /** Estimated win probability for the away team. `Float64` */
   away_wp?: number | null;
   /** Estimated win probability for the defteam. `Float64` */
@@ -1327,6 +1525,10 @@ export interface LoadNflModelPbpRow {
   total_home_pass_wpa?: number | null;
   /** Cumulative total passing WPA for the away team in the game so far. `Float64` */
   total_away_pass_wpa?: number | null;
+  /** Estimated win probability for the home team at the end of the play. `Float64` */
+  home_wp_post?: number | null;
+  /** Estimated win probability for the away team at the end of the play. `Float64` */
+  away_wp_post?: number | null;
   /** WPA through the air (same logic as air_epa). `Float64` */
   air_wpa?: number | null;
   /** WPA from yards after the catch (same logic as yac_epa). `Float64` */
@@ -1369,19 +1571,19 @@ export interface LoadNflModelPbpRow {
   xyac_success?: number | null;
   /** Probability play earns a first down based on where the ball was caught. `Float64` */
   xyac_fd?: number | null;
-  /** EPA input used by the QBR calculation for the play (clipped at -5). `Float64` */
+  /** qb_epa floored at -5; a fumble play not below -5 reads -3.5 (QBR model input). `Float64` */
   qbr_epa?: number | null;
   /** Official weight, in pounds `Float64` */
   weight?: number | null;
   /** Whether the play was a sack that did not involve a fumble. `Boolean` */
   non_fumble_sack?: boolean | null;
-  /** EPA credited to the play's sack component (clipped at -5). `Float64` */
+  /** qbr_epa on sacks without a fumble, null on other plays (QBR model input). `Float64` */
   sack_epa?: number | null;
-  /** EPA credited to the play's passing component (clipped at -5). `Float64` */
+  /** qbr_epa on pass plays, null on other plays (QBR model input). `Float64` */
   pass_epa?: number | null;
-  /** EPA credited to the play's rushing component (clipped at -5). `Float64` */
+  /** qbr_epa on rush plays, null on other plays (QBR model input). `Float64` */
   rush_epa?: number | null;
-  /** EPA credited to the play's penalty component (clipped at -5). `Float64` */
+  /** qbr_epa on penalty plays, null on other plays (QBR model input). `Float64` */
   pen_epa?: number | null;
   /** Weight applied to the paired EPA term when aggregating (observed 0.6, 0.9, 1.0). `Float64` */
   sack_weight?: number | null;
@@ -1391,12 +1593,26 @@ export interface LoadNflModelPbpRow {
   rush_weight?: number | null;
   /** Weight applied to the paired EPA term when aggregating (observed 0.6, 0.9, 1.0). `Float64` */
   pen_weight?: number | null;
-  /** Whether the row is an action play -- a live-ball play rather than a timeout, penalty-only or administrative row. `Boolean` */
+  /** True when qb_epa is non-zero (the play moved the QBR model's EPA), null when qb_epa is null (QBR model input). `Boolean` */
   action_play?: boolean | null;
   /** Binary indicator whether epa > 0 in the given play. `Float64` */
   success?: number | null;
   /** Binary indicator if the play ended in a first down. `Float64` */
   first_down?: number | null;
+  /** Binary indicator: 1 if the play was a 'normal' play (including penalties), 0 otherwise. `Float64` */
+  play?: number | null;
+  /** Name, as reported by MFL but reordered into FirstName LastName instead of Last, First `String` */
+  name?: string | null;
+  /** ID of the player in the 'name' column. `String` (an id) */
+  id?: string | null;
+  /** Name of the rusher on rush plays or receiver on pass plays (from official stats). `String` */
+  fantasy_player_name?: string | null;
+  /** ID of the rusher on rush plays or receiver on pass plays (from official stats). `String` (an id) */
+  fantasy_player_id?: string | null;
+  /** Name of the rusher on rush plays or receiver on pass plays. `String` */
+  fantasy?: string | null;
+  /** ID of the rusher on rush plays or receiver on pass plays. `String` (an id) */
+  fantasy_id?: string | null;
   /** 1 if the home team received the opening kickoff, 0 otherwise. `Float64` */
   home_opening_kickoff?: number | null;
   /** Probability-weighted win probability of going for it on fourth down, first_down_prob * wp_succeed + (1 - first_down_prob) * wp_fail. `Float64` */
@@ -1407,7 +1623,7 @@ export interface LoadNflModelPbpRow {
   wp_succeed?: number | null;
   /** Mean win probability across the failure outcomes, i.e. the WP conditional on failing to convert. `Float64` */
   wp_fail?: number | null;
-  /** `Float64` */
+  /** Fourth downs only. Probability a field-goal attempt from this spot is good, from the bundled fg_model. `Float64` */
   fg_make_prob?: number | null;
   /** Win probability conditional on the field-goal attempt being good. `Float64` */
   make_fg_wp?: number | null;
@@ -1427,6 +1643,46 @@ export interface LoadNflModelPbpRow {
   fg_wp_diff?: number | null;
   /** The max-WP choice among go / punt / field_goal for the fourth-down state; null when the fourth-down or WP models are unavailable. `String` */
   fourth_down_recommendation?: string | null;
+  /** Legacy NFL game ID. `String` (an id) */
+  old_game_id?: string | null;
+  /** Date of the game. `String` */
+  game_date?: string | null;
+  /** Kickoff time in eastern time zone. `String` */
+  start_time?: string | null;
+  /** Name of the stadium `String` */
+  stadium?: string | null;
+  /** ID of the stadium the game was played in. (Source: Pro-Football-Reference) `String` (an id) */
+  stadium_id?: string | null;
+  /** Name of the stadium the game was played in. (Source: Pro-Football-Reference) `String` */
+  game_stadium?: string | null;
+  /** String describing the weather including temperature, humidity and wind (direction and speed). Doesn't change during the game! `String` */
+  weather?: string | null;
+  /** Either Home if the home team is playing in their home stadium, or Neutral if the game is being played at a neutral location. This still shows as Home for games between the Giants and Jets even though they share the same home stadium. `String` */
+  location?: string | null;
+  /** The sum of each team's score in the game. Equals h_score + v_score. Is NA for games which haven't yet been played. Convenient for evaluating over/under total bets. `Int64` */
+  total?: number | bigint | null;
+  /** Binary indicator of whether or not game was played by 2 teams in the same division. `Int64` */
+  div_game?: number | bigint | null;
+  /** What type of ground the game was played on. (Source: Pro-Football-Reference) `String` */
+  surface?: string | null;
+  /** The temperature at the stadium only for 'roof' = 'outdoors' or 'open'.(Source: Pro-Football-Reference) `Int64` */
+  temp?: number | bigint | null;
+  /** The speed of the wind in miles/hour only for 'roof' = 'outdoors' or 'open'. (Source: Pro-Football-Reference) `Int64` */
+  wind?: number | bigint | null;
+  /** First and last name of the home team coach. (Source: Pro-Football-Reference) `String` */
+  home_coach?: string | null;
+  /** First and last name of the away team coach. (Source: Pro-Football-Reference) `String` */
+  away_coach?: string | null;
+  /** UUID of the game in the new NFL API. `String` (an id) */
+  nfl_api_id?: string | null;
+  /** Jersey number of the passer. `Int64` */
+  passer_jersey_number?: number | bigint | null;
+  /** Jersey number of the rusher. `Int64` */
+  rusher_jersey_number?: number | bigint | null;
+  /** Jersey number of the receiver. `Int64` */
+  receiver_jersey_number?: number | bigint | null;
+  /** Jersey number. Often useful for joins by name/team/jersey. `Int64` */
+  jersey_number?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -2439,7 +2695,7 @@ export interface LoadNflUsageStKickersRow {
   fg_attempts?: number | bigint | null;
   /** Field goals made by the kicker. `Int64` */
   fg_made?: number | bigint | null;
-  /** Field-goal attempts on which a blocker was credited. `Int64` */
+  /** Field-goal attempts that were blocked (the play's type or text says so, whether or not a blocker is named). `Int64` */
   fg_blocked?: number | bigint | null;
   /** Field-goal attempts from under 40 yards. `Int64` */
   fg_0_39_attempts?: number | bigint | null;
@@ -2963,11 +3219,11 @@ export interface LoadNflTeamTendenciesRow {
   games_one_score_game?: number | null;
   /** Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). `UInt32` */
   wins_one_score_game?: number | null;
-  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). `UInt32` */
+  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. `UInt32` */
   fourth_decisions?: number | null;
-  /** Fourth-down decisions that were a rush or a pass (the offense went for it). `UInt32` */
+  /** Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). `UInt32` */
   fourth_went?: number | null;
-  /** Fourth-down go attempts that produced a first down or an offensive touchdown. `UInt32` */
+  /** Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. `UInt32` */
   fourth_converted?: number | null;
   /** Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). `UInt32` */
   fourth_model_go?: number | null;
@@ -2977,9 +3233,9 @@ export interface LoadNflTeamTendenciesRow {
   fourth_went_when_go?: number | null;
   /** Decisions on which the offense went for it when the model said kick. `UInt32` */
   fourth_went_when_kick?: number | null;
-  /** Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). `UInt32` */
+  /** Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. `UInt32` */
   fourth_agreed?: number | null;
-  /** Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. `Float64` */
+  /** Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. `Float64` */
   fourth_wp_left?: number | null;
   /** Offensive drives: distinct drive.id values with at least one standing scrimmage play. `UInt32` */
   drives?: number | null;
@@ -4129,11 +4385,11 @@ export interface LoadNflCoachTendenciesRow {
   games_one_score_game?: number | null;
   /** Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). `UInt32` */
   wins_one_score_game?: number | null;
-  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). `UInt32` */
+  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. `UInt32` */
   fourth_decisions?: number | null;
-  /** Fourth-down decisions that were a rush or a pass (the offense went for it). `UInt32` */
+  /** Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). `UInt32` */
   fourth_went?: number | null;
-  /** Fourth-down go attempts that produced a first down or an offensive touchdown. `UInt32` */
+  /** Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. `UInt32` */
   fourth_converted?: number | null;
   /** Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). `UInt32` */
   fourth_model_go?: number | null;
@@ -4143,9 +4399,9 @@ export interface LoadNflCoachTendenciesRow {
   fourth_went_when_go?: number | null;
   /** Decisions on which the offense went for it when the model said kick. `UInt32` */
   fourth_went_when_kick?: number | null;
-  /** Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). `UInt32` */
+  /** Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. `UInt32` */
   fourth_agreed?: number | null;
-  /** Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. `Float64` */
+  /** Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. `Float64` */
   fourth_wp_left?: number | null;
   /** Offensive drives: distinct drive.id values with at least one standing scrimmage play. `UInt32` */
   drives?: number | null;
@@ -5297,11 +5553,11 @@ export interface LoadNflCoachCareersRow {
   games_one_score_game?: number | null;
   /** Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). `UInt32` */
   wins_one_score_game?: number | null;
-  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). `UInt32` */
+  /** Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. `UInt32` */
   fourth_decisions?: number | null;
-  /** Fourth-down decisions that were a rush or a pass (the offense went for it). `UInt32` */
+  /** Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). `UInt32` */
   fourth_went?: number | null;
-  /** Fourth-down go attempts that produced a first down or an offensive touchdown. `UInt32` */
+  /** Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. `UInt32` */
   fourth_converted?: number | null;
   /** Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). `UInt32` */
   fourth_model_go?: number | null;
@@ -5311,9 +5567,9 @@ export interface LoadNflCoachCareersRow {
   fourth_went_when_go?: number | null;
   /** Decisions on which the offense went for it when the model said kick. `UInt32` */
   fourth_went_when_kick?: number | null;
-  /** Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). `UInt32` */
+  /** Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. `UInt32` */
   fourth_agreed?: number | null;
-  /** Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. `Float64` */
+  /** Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. `Float64` */
   fourth_wp_left?: number | null;
   /** Offensive drives: distinct drive.id values with at least one standing scrimmage play. `UInt32` */
   drives?: number | null;

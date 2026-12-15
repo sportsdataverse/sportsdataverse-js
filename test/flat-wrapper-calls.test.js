@@ -152,7 +152,7 @@ const POST_REQUEST_ERRORS = { hockeytech: 16, nfl_pro: 16 };
 // Untransformed extra_params are swept with a sentinel in the second call. These are not: HockeyTech's `league`
 // picks the host and key (FAMILY_ARGS), so a sentinel would aim the request at no league.
 const SWEEP_SKIPS = { hockeytech: ['league'] };
-const SWEEP_SKIPPED_TRANSFORMS = 171; // declared extra_params with a `transform`, checked against resolveFlat only
+const SWEEP_SKIPPED_TRANSFORMS = 179; // declared extra_params with a `transform`, checked against resolveFlat only
 
 const sentinel = (name) => `x_${name}`;
 /** `params` plus every untransformed extra_param (except a SWEEP_SKIPS one) set to its sentinel. */

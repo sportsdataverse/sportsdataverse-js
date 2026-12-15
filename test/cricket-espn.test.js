@@ -102,7 +102,8 @@ describe('cricket ESPN surface (IPL 8048; Core v2 deprecated)', () => {
 
   it('the generated source marks exactly the Core v2 wrappers @deprecated (camel export and snake alias)', () => {
     const src = read('../src/generated/espn/cricket.ts');
-    src.should.not.containEql('eng.1');
+    // no soccer league default leaks in (the athlete_news deprecation note names eng.1 in prose)
+    src.should.not.match(/["'`]eng\.1["'`]/);
     const marked = new Set();
     for (const m of src.matchAll(/\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*export const (\w+)/g)) {
       if (/@deprecated ESPN Core v2 serves no cricket/.test(m[1])) marked.add(m[2]);

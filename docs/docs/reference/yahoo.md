@@ -153,7 +153,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `stadium` | character |  |
 | `stadium_id` | character |  |
 | `stadium_image` | character | JSON-encoded data-island pointer to the venue photograph used on the game page. |
-| `attendance` | character |  |
+| `attendance` | character | Reported attendance at the game, as an integer count of people (e.g., 45310). |
 | `lineups` | character | JSON-encoded data-island pointer to the game's lineup collection. |
 | `top_performer` | character | JSON-encoded data-island pointer to the game's top-performing players. |
 | `players` | character |  |
@@ -508,7 +508,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `stadium` | character |  |
 | `stadium_id` | character |  |
 | `stadium_image` | character | JSON-encoded data-island pointer to the venue photograph used on the game page. |
-| `attendance` | character |  |
+| `attendance` | character | Reported attendance at the game, as an integer count of people (e.g., 45310). |
 | `lineups` | character | JSON-encoded data-island pointer to the game's lineup collection. |
 | `top_performer` | character | JSON-encoded data-island pointer to the game's top-performing players. |
 | `players` | character |  |

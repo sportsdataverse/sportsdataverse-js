@@ -83,6 +83,12 @@ CFL — player news (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}/news`
 
+:::warning Deprecated
+
+`espnCflPlayerNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnCflPlayerOverview`](./web.md#espncflplayeroverview) instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "\{0\} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games.
+
+:::
+
 **Deprecated aliases (pre-v4 names, still callable):** `espn_cfl_athlete_news` / `espnCflAthleteNews`
 
 | API param | JS | required | description |
@@ -120,6 +126,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 await sdv.cfl.espnCflPlayerNews({ athlete_id: '…' });
 // snake_case alias (py/R parity): sdv.cfl.espn_cfl_player_news(...)
 ```
+
+**See also:**
+
+- [`espnCflPlayerOverview`](./web.md#espncflplayeroverview) — its replacement; this wrapper is deprecated.
 
 ## `espnCflCalendar`
 
@@ -206,9 +216,9 @@ CFL — injuries (ESPN site.api.espn.com).
 
 | col_name | type | description |
 |---|---|---|
-| `id` | character | ESPN numeric identifier for the athlete. |
-| `display_name` | character | Athlete's full display name as shown on ESPN. |
-| `injuries` | character | Injury entries for the athlete (list of dicts, stringified): status, type, details, dates. |
+| `id` | character | ESPN numeric identifier for the team. |
+| `display_name` | character | Team's full display name as shown on ESPN (e.g., "Atlanta Hawks"); each row is one team. |
+| `injuries` | character | Injury entries for the team's athletes (list of dicts, stringified): each names the athlete and carries status, type, details, dates and ESPN's comments. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -228,6 +238,7 @@ CFL — news (ESPN site.api.espn.com).
 | API param | JS | required | description |
 |---|---|---|---|
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `50` |
+| `team` | `team` | no | `number \| string` — ESPN team id; only that team's articles. Omitted, the whole league's feed |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_news`):
@@ -281,55 +292,55 @@ CFL — scoreboard (ESPN site.api.espn.com).
 | col_name | type | description |
 |---|---|---|
 | `game_id` | character |  |
-| `uid` | character |  |
+| `uid` | character | ESPN universal event identifier in the form s:sport~l:league~e:event (e.g., "s:20~l:23~e:401636892"). |
 | `date` | character | Match start timestamp (ISO 8601, UTC). |
 | `name` | character | Full event name (e.g. 'Team A at Team B'). |
 | `short_name` | character | Abbreviated event name (e.g. 'TA @ TB'). |
 | `season_year` | integer | Integer season year ESPN assigns the event (e.g. 2025 for the 2025-26 season). |
 | `season_type` | integer | ESPN season-type id of the event's season: 1 preseason, 2 regular season, 3 postseason, 4 offseason for the US leagues; soccer competitions carry their own competition-specific ids (e.g. 13481). |
 | `season_slug` | character | ESPN slug of the event's season type (e.g. 'regular-season', 'post-season'; soccer competitions use their own, such as 'final' or 'torneo-apertura'). |
-| `status_type_id` | character |  |
-| `status_type_name` | character |  |
-| `status_type_state` | character |  |
-| `status_type_completed` | logical |  |
-| `status_type_description` | character |  |
-| `status_type_detail` | character |  |
-| `status_type_short_detail` | character |  |
+| `status_type_id` | character | ESPN status-type id for the game's state, stored as an integer (e.g., 3 for final). |
+| `status_type_name` | character | ESPN status-type constant name (e.g., "STATUS_FINAL"). |
+| `status_type_state` | character | Coarse game state: "pre" before the game starts, "in" while it is live, "post" once it is finished. |
+| `status_type_completed` | logical | Whether the game has finished (TRUE once the status is final). |
+| `status_type_description` | character | Short human-readable status label (e.g., "Final"). |
+| `status_type_detail` | character | Full status text shown for the game (e.g., "Final"); while live it carries the clock and period. |
+| `status_type_short_detail` | character | Abbreviated status text shown on the scoreboard (e.g., "Final"). |
 | `status_clock` | integer | Game clock in seconds as ESPN reports it: time remaining in the period for clock sports, elapsed seconds for soccer (e.g. 5400.0 at full time); 0.0 once a game has ended. |
-| `status_display_clock` | character |  |
+| `status_display_clock` | character | Game clock as ESPN displays it: minutes and seconds in most sports (e.g., "0:00"), seconds with a decimal late in a basketball period (e.g., "0.0"), or elapsed minutes with stoppage time in soccer (e.g., "90'+12'"). |
 | `status_period` | integer | Current or final period number (quarter, half, inning or period, depending on the sport). |
 | `neutral_site` | logical | Whether the match is played at a neutral venue. |
-| `conference_competition` | logical |  |
-| `attendance` | integer |  |
-| `venue_id` | character |  |
-| `venue_full_name` | character |  |
-| `venue_city` | character |  |
-| `venue_state` | character |  |
-| `venue_indoor` | logical |  |
+| `conference_competition` | logical | Whether the game is played between teams of the same conference. |
+| `attendance` | integer | Reported attendance at the game, as an integer count of people (e.g., 45310). |
+| `venue_id` | character | ESPN identifier of the venue where the game is played. |
+| `venue_full_name` | character | Full name of the stadium or venue (e.g., "Mountain America Stadium"). |
+| `venue_city` | character | City where the venue is located (e.g., "Tempe"). |
+| `venue_state` | character | State abbreviation of the venue's address (e.g., "AZ"). |
+| `venue_indoor` | logical | Whether the venue is indoors (TRUE) or outdoors (FALSE). |
 | `broadcast` | character | Every network name of the competition in feed order, deduped and ", "-joined (an entry with no names gives its market); "" when the game lists no broadcast. |
 | `note` | character | Event note text from the competition (e.g. a series or game label such as 'World Series - Game 1', or a shootout result); an empty string when there is none. |
-| `home_id` | character |  |
-| `home_name` | character |  |
-| `home_abbreviation` | character |  |
-| `home_display_name` | character |  |
-| `home_location` | character |  |
-| `home_color` | character |  |
-| `home_alternate_color` | character |  |
-| `home_logo` | character |  |
+| `home_id` | character | ESPN team id of the home team (e.g., 9). |
+| `home_name` | character | Nickname of the home team without its location (e.g., "Sun Devils"). |
+| `home_abbreviation` | character | Abbreviation of the home team (e.g., "ASU"). |
+| `home_display_name` | character | Full display name of the home team, location plus nickname (e.g., "Arizona State Sun Devils"). |
+| `home_location` | character | Location or school name of the home team (e.g., "Arizona State"). |
+| `home_color` | character | Primary team color of the home team as a hex RGB string without the leading hash (e.g., "ffc627"). |
+| `home_alternate_color` | character | Alternate team color of the home team as a hex RGB string without the leading hash (e.g., "8c1d40"). |
+| `home_logo` | character | URL of the home team's logo image (e.g., "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png"). |
 | `home_score` | character | Home team's score. For cricket, the innings string (e.g. '161/5 (18/20 ov, target 156)'). |
-| `home_winner` | logical |  |
-| `home_rank` | character |  |
-| `away_id` | character |  |
-| `away_name` | character |  |
-| `away_abbreviation` | character |  |
-| `away_display_name` | character |  |
-| `away_location` | character |  |
-| `away_color` | character |  |
-| `away_alternate_color` | character |  |
-| `away_logo` | character |  |
+| `home_winner` | logical | Whether the home team won the game; TRUE for the winner. |
+| `home_rank` | character | Home team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
+| `away_id` | character | ESPN team id of the away team. |
+| `away_name` | character | Nickname of the away team without its location (e.g., "Utes"). |
+| `away_abbreviation` | character | Abbreviation of the away team (e.g., "UTAH"). |
+| `away_display_name` | character | Full display name of the away team, location plus nickname (e.g., "Utah Utes"). |
+| `away_location` | character | Location or school name of the away team (e.g., "Utah"). |
+| `away_color` | character | Primary team color of the away team as a hex RGB string without the leading hash. |
+| `away_alternate_color` | character | Alternate team color of the away team as a hex RGB string without the leading hash. |
+| `away_logo` | character | URL of the away team's logo image. |
 | `away_score` | character | Away team's score. For cricket, the innings string. |
-| `away_winner` | logical |  |
-| `away_rank` | character |  |
+| `away_winner` | logical | Whether the away team won the game; TRUE for the winner. |
+| `away_rank` | character | Away team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -555,9 +566,9 @@ CFL — team injuries (ESPN site.api.espn.com).
 
 | col_name | type | description |
 |---|---|---|
-| `id` | character | ESPN numeric identifier for the athlete. |
-| `display_name` | character | Athlete's full display name as shown on ESPN. |
-| `injuries` | character | Injury entries for the athlete (list of dicts, stringified): status, type, details, dates. |
+| `id` | character | ESPN numeric identifier for the team. |
+| `display_name` | character | Team's full display name as shown on ESPN (e.g., "Atlanta Hawks"); each row is one team. |
+| `injuries` | character | Injury entries for the team's athletes (list of dicts, stringified): each names the athlete and carries status, type, details, dates and ESPN's comments. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -616,7 +627,7 @@ CFL — team news (ESPN site.api.espn.com).
 
 :::warning Deprecated
 
-`espnCflTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnCflNews`](./site.md#espncflnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
+`espnCflTeamNews` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnCflNews`](./site.md#espncflnews) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead.
 
 :::
 

@@ -118,7 +118,72 @@ Flat (non-ESPN) wrappers for the On3 public Recruit Database (RDB). Host: `https
 
 ### Returns — `on3_coaches_history` / `on3CoachesHistory`
 
-No returns table is published for this endpoint: no committed capture with rows, and the response type is only heuristically mapped (x-source: call-site); names derived from the OpenAPI response type matched parse_on3_rdb's output on only 7 of the 9 checkable endpoints, so none are published
+| col_name | type | description |
+|---|---|---|
+| `start_pso_key` | integer | On3 PSO key of the coach's first record in this stint (the On3 record linking the coach to a program and sport). |
+| `latest_pso_key` | integer | On3 PSO key of the coach's latest record in this stint. |
+| `start_year` | integer | First season of the stint (e.g. 2015). |
+| `latest_year` | integer | Latest season of the stint; the current season while the stint is ongoing. |
+| `fired` | logical | Whether the stint ended with the coach being fired. |
+| `promoted` | logical | Whether the stint ended with the coach being promoted. |
+| `resigned` | logical | Whether the stint ended with the coach resigning. |
+| `end_of_team` | logical | Whether the stint ended because the program was discontinued. |
+| `deceased` | logical | Whether the stint ended with the coach's death. |
+| `is_present` | logical | Whether the stint is the coach's current job. |
+| `sports` | character | Sports of the stint, as a stringified list of On3 sport objects (key, name and rankable/scoutable flags). |
+| `organization_key` | integer | On3 organization key of the program the coach worked for in the stint. |
+| `organization_full_name` | character | Full name of the program (e.g. 'Alabama Crimson Tide'). |
+| `organization_name` | character | Short name of the program. |
+| `organization_known_as` | character | Common short name of the program, when On3 lists one. |
+| `organization_mascot` | character | Mascot of the program. |
+| `organization_abbreviation` | character | Abbreviation of the program. |
+| `organization_asset_url` | character | Convenience CDN URL of the program's logo. |
+| `organization_default_asset_key` | integer | On3 asset key of the program's logo asset. |
+| `organization_default_asset_domain_override` | character | CDN domain override for the program's logo asset (usually null). |
+| `organization_default_asset_domain` | character | CDN domain serving the program's logo asset. |
+| `organization_default_asset_source_override` | character | Source-path override for the program's logo asset (usually null). |
+| `organization_default_asset_source` | character | CDN-relative source path of the program's logo asset. |
+| `organization_default_asset_title` | character | Editorial title attached to the program's logo asset. |
+| `organization_default_asset_description` | character | Editorial description attached to the program's logo asset (usually null). |
+| `organization_default_asset_caption` | character | Editorial caption attached to the program's logo asset (usually null). |
+| `organization_default_asset_category` | character | Editorial category label of the program's logo asset (usually null). |
+| `organization_default_asset_alt_text` | character | Accessibility alt text of the program's logo asset (usually null). |
+| `organization_default_asset_height` | integer | Pixel height of the program's logo asset. |
+| `organization_default_asset_width` | integer | Pixel width of the program's logo asset. |
+| `organization_default_asset_asset_type` | character | On3 asset-type discriminator of the program's logo asset (e.g. Image). |
+| `organization_default_asset_file_system` | character | Storage file-system flag of the program's logo asset. |
+| `organization_default_asset_path` | character | Storage path of the program's logo asset. |
+| `organization_default_asset_type` | character | Media type field of the program's logo asset (file extension, e.g. png). |
+| `organization_default_asset_thumbnail` | character | Thumbnail variant of the program's logo asset (video assets; usually null). |
+| `organization_default_asset_duration` | integer | Duration of the program's logo asset when it is a video (usually null or 0). |
+| `organization_default_asset_mime_type` | character | MIME type of the program's logo asset. |
+| `organization_default_asset_credit_line` | character | Photo credit line of the program's logo asset (usually null). |
+| `organization_default_asset_provenance` | character | Provenance note of the program's logo asset (usually null). |
+| `organization_default_asset_rights_expires_utc` | character | UTC time the usage rights of the program's logo asset expire (usually null). |
+| `organization_slug` | character | URL slug of the program on On3. |
+| `organization_primary_color` | character | Primary hex color of the program. |
+| `organization_org_type` | character | Organization type label of the program (e.g. HighSchool, College). |
+| `organization_org_type_enum` | character | Organization type enum of the program (same vocabulary as org_type). |
+| `organization_division` | character | Division or classification of the program (e.g. NCAA-FB). |
+| `organization_site_keys` | character | JSON-encoded On3 site keys covering the program (usually null). |
+| `organization_url_slug` | character | URL slug variant of the program's page, with the key appended. |
+| `position_key` | integer | On3 numeric key of the coaching position held in the stint. |
+| `position_name` | character | Name of the coaching position (e.g. Head Coach). |
+| `position_abbreviation` | character | Abbreviation of the coaching position (e.g. HC). |
+| `position_sport_key` | integer | On3 numeric key of the sport the position belongs to. |
+| `position_sport_key_2` | integer | On3 numeric key of the position's nested sport object (equal to ``position_sport_key``). |
+| `position_sport_name` | character | Name of the position's sport (e.g. Football). |
+| `position_sport_slug` | character | URL slug of the position's sport (e.g. football). |
+| `position_sport_abbreviation` | character | Abbreviation of the position's sport (e.g. FB). |
+| `position_sport_is_rankable` | logical | Whether On3 ranks recruits in the position's sport. |
+| `position_sport_is_industry_rankable` | logical | Whether the position's sport has an On3 industry ranking. |
+| `position_sport_is_scoutable` | logical | Whether On3 scouts the position's sport. |
+| `position_position_type` | character | Position type of the role (Coach for a coaching history). |
+| `default_sport_key` | integer | On3 numeric key of the coach's primary sport. |
+| `default_sport_name` | character | Name of the coach's primary sport (e.g. Football). |
+| `default_sport_is_scoutable` | logical | Whether On3 scouts the coach's primary sport. |
+| `default_sport_is_rankable` | logical | Whether On3 ranks recruits in the coach's primary sport. |
+| `default_sport_is_industry_rankable` | logical | Whether the coach's primary sport has an On3 industry ranking. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 

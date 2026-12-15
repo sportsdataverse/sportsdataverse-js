@@ -1,10 +1,12 @@
 import should from 'should';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import ts from 'typescript';
 import sdv, { configure, resetConfig, RELEASES_FAMILY } from '../../dist/index.js';
 import { _warn } from '../../dist/core/releases.js';
+import { loadLoaderSchemas, loaderColumnType } from '../../tools/codegen/loader-types.mjs';
 
 // Loader type / runtime agreement (T18b-2): every value a release loader returns on the
 // committed REAL release fixtures (test/fixtures/releases/README.md) must be a value of
@@ -119,5 +121,36 @@ describe('generated loader row types agree with the loaders on real release fixt
         `${totals.cells} cells, ${totals.undeclared} undeclared columns, ${totals.mismatches.length} mismatches`
     );
     totals.mismatches.should.eql([]);
+  });
+});
+
+describe('overlay/loader_schemas.yaml: a dtype the published release still holds (`also`)', () => {
+  const tmp = () => {
+    const root = mkdtempSync(join(tmpdir(), 'sdv-ls-'));
+    mkdirSync(join(root, 'schemas'));
+    mkdirSync(join(root, 'overlay'));
+    writeFileSync(join(root, 'schemas', 'loader_schemas.yaml'), 'load_x:\n- name: yds\n  type: Int64\n');
+    return root;
+  };
+  const withOverlay = (text) => {
+    const root = tmp();
+    writeFileSync(join(root, 'overlay', 'loader_schemas.yaml'), text);
+    return () => loadLoaderSchemas(join(root, 'schemas'));
+  };
+
+  it('types cfb_pbp yds_penalty as the union until the republish (row type and its doc)', () => {
+    const src = readFileSync(join(ROOT, 'src', 'generated', 'loader_rows', 'cfb.ts'), 'utf8');
+    src.should.match(/`Int64` \(published seasons may still hold `String`\) \*\/\n {2}yds_penalty\?: number \| bigint \| string \| null;/);
+    loaderColumnType('yds_penalty', 'Int64', '', 'String').should.equal('number | bigint | string | null');
+    loaderColumnType('game_id', 'Int64', '', 'String').should.equal('string | null'); // an id is a string either way
+  });
+
+  it('applies `also` and fails closed on a stale or no-op entry', () => {
+    withOverlay('load_x:\n  yds:\n    also: String\n')().load_x[0].should.eql({ name: 'yds', type: 'Int64', also: 'String' });
+    loadLoaderSchemas(join(tmp(), 'schemas')).load_x[0].should.eql({ name: 'yds', type: 'Int64' }); // no overlay file
+    withOverlay('load_x:\n  gone:\n    also: String\n').should.throw(/load_x\.gone is not in the vendored loader schemas/);
+    withOverlay('load_y:\n  yds:\n    also: String\n').should.throw(/load_y\.yds is not in the vendored loader schemas/);
+    withOverlay('load_x:\n  yds:\n    also: Int64\n').should.throw(/also must name a dtype other than the vendored Int64/);
+    withOverlay('load_x:\n  yds:\n    reason: x\n').should.throw(/also must name a dtype/);
   });
 });

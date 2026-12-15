@@ -1545,12 +1545,15 @@ import type {
   NbaStatsDraftcombinespotshootingParams,
   NbaStatsDraftcombinestatsParams,
   NbaStatsDrafthistoryParams,
+  NbaStatsDunkscoreleadersParams,
   NbaStatsFantasywidgetParams,
   NbaStatsFranchisehistoryParams,
   NbaStatsFranchiseleadersParams,
   NbaStatsFranchiseleaderswrankParams,
   NbaStatsFranchiseplayersParams,
   NbaStatsGamerotationParams,
+  NbaStatsGravityleadersParams,
+  NbaStatsHandlescoreParams,
   NbaStatsHomepageleadersParams,
   NbaStatsHomepagev2Params,
   NbaStatsHustlestatsboxscoreParams,
@@ -1580,6 +1583,7 @@ import type {
   NbaStatsLeagueseasonmatchupsParams,
   NbaStatsLeaguestandingsParams,
   NbaStatsLeaguestandingsv3Params,
+  NbaStatsLeverageleadersParams,
   NbaStatsMatchupsrollupParams,
   NbaStatsPlaybyplayv3Params,
   NbaStatsPlayerawardsParams,
@@ -1615,6 +1619,7 @@ import type {
   NbaStatsShotchartdetailParams,
   NbaStatsShotchartleaguewideParams,
   NbaStatsShotchartlineupdetailParams,
+  NbaStatsShotqualityleadersParams,
   NbaStatsSynergyplaytypesParams,
   NbaStatsTeamdashboardbyclutchParams,
   NbaStatsTeamdashboardbygamesplitsParams,
@@ -1642,6 +1647,7 @@ import type {
   NbaStatsVideoeventsParams,
   NbaStatsVideoeventsassetParams,
   NbaStatsVideostatusParams,
+  NbaStatsZonedefenseteamleadersParams,
   NflApiControls,
   NflCombineProfilesParams,
   NflDraftPicksParams,
@@ -2106,6 +2112,7 @@ import type {
   WnbaStatsFranchiseleaderswrankParams,
   WnbaStatsFranchiseplayersParams,
   WnbaStatsGamerotationParams,
+  WnbaStatsGravityleadersParams,
   WnbaStatsHomepageleadersParams,
   WnbaStatsHomepagev2Params,
   WnbaStatsHustlestatsboxscoreParams,
@@ -2159,6 +2166,7 @@ import type {
   WnbaStatsShotchartdetailParams,
   WnbaStatsShotchartleaguewideParams,
   WnbaStatsShotchartlineupdetailParams,
+  WnbaStatsShotqualityleadersParams,
   WnbaStatsTeamdashboardbyclutchParams,
   WnbaStatsTeamdashboardbygamesplitsParams,
   WnbaStatsTeamdashboardbygeneralsplitsParams,
@@ -2561,7 +2569,7 @@ export interface BundesligaWrappers {
   espn_bundesliga_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** BUNDESLIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_bundesliga_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** BUNDESLIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/athletes/{athlete_id}/news` */
+  /** BUNDESLIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/athletes/{athlete_id}/news` @deprecated Use `espnBundesligaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_bundesliga_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** BUNDESLIGA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/athletes/{athlete_id}/notes` */
   espn_bundesliga_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -2665,7 +2673,7 @@ export interface BundesligaWrappers {
   espn_bundesliga_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** BUNDESLIGA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/{team_id}/leaders` @deprecated Use `espnBundesligaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_bundesliga_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** BUNDESLIGA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/{team_id}/news` @deprecated Use `espnBundesligaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** BUNDESLIGA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/{team_id}/news` @deprecated Use `espnBundesligaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_bundesliga_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** BUNDESLIGA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/{team_id}/record` @deprecated Use `espnBundesligaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_bundesliga_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -2877,7 +2885,7 @@ export interface BundesligaWrappers {
   espnBundesligaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** BUNDESLIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnBundesligaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** BUNDESLIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/athletes/{athlete_id}/news` */
+  /** BUNDESLIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/athletes/{athlete_id}/news` @deprecated Use `espnBundesligaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnBundesligaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** BUNDESLIGA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1/athletes/{athlete_id}/notes` */
   espnBundesligaPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -2981,7 +2989,7 @@ export interface BundesligaWrappers {
   espnBundesligaTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** BUNDESLIGA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/{team_id}/leaders` @deprecated Use `espnBundesligaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnBundesligaTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** BUNDESLIGA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/{team_id}/news` @deprecated Use `espnBundesligaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** BUNDESLIGA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/{team_id}/news` @deprecated Use `espnBundesligaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnBundesligaTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** BUNDESLIGA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/{team_id}/record` @deprecated Use `espnBundesligaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnBundesligaTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -3937,7 +3945,7 @@ export interface CfbWrappers {
   espn_cfb_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** CFB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_cfb_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** CFB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/athletes/{athlete_id}/news` */
+  /** CFB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/athletes/{athlete_id}/news` @deprecated Use `espnCfbPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_cfb_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** CFB — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/athletes/{athlete_id}/notes` */
   espn_cfb_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -4061,7 +4069,7 @@ export interface CfbWrappers {
   espn_cfb_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** CFB — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{team_id}/leaders` @deprecated Use `espnCfbSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_cfb_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** CFB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{team_id}/news` @deprecated Use `espnCfbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** CFB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{team_id}/news` @deprecated Use `espnCfbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_cfb_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** CFB — team powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/{season}/powerindex[/{team_id}]` */
   espn_cfb_team_powerindex: Wrapper<Row[], EspnSeasonPowerindexParams>;
@@ -4293,7 +4301,7 @@ export interface CfbWrappers {
   espnCfbPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** CFB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnCfbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** CFB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/athletes/{athlete_id}/news` */
+  /** CFB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/athletes/{athlete_id}/news` @deprecated Use `espnCfbPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnCfbPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** CFB — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/athletes/{athlete_id}/notes` */
   espnCfbPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -4417,7 +4425,7 @@ export interface CfbWrappers {
   espnCfbTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** CFB — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{team_id}/leaders` @deprecated Use `espnCfbSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnCfbTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** CFB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{team_id}/news` @deprecated Use `espnCfbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** CFB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{team_id}/news` @deprecated Use `espnCfbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnCfbTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** CFB — team powerindex (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/{season}/powerindex[/{team_id}]` */
   espnCfbTeamPowerindex: Wrapper<Row[], EspnSeasonPowerindexParams>;
@@ -4633,7 +4641,7 @@ export interface CflWrappers {
   espn_cfl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** CFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}` */
   espn_cfl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** CFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}/news` */
+  /** CFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}/news` @deprecated Use `espnCflPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_cfl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** CFL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/athletes/{athlete_id}/notes` */
   espn_cfl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -4737,7 +4745,7 @@ export interface CflWrappers {
   espn_cfl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** CFL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/teams/{team_id}/leaders` @deprecated Use `espnCflSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_cfl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** CFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/teams/{team_id}/news` @deprecated Use `espnCflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** CFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/teams/{team_id}/news` @deprecated Use `espnCflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_cfl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** CFL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/teams/{team_id}/record` @deprecated Use `espnCflTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_cfl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -4945,7 +4953,7 @@ export interface CflWrappers {
   espnCflPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** CFL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}` */
   espnCflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** CFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}/news` */
+  /** CFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/athletes/{athlete_id}/news` @deprecated Use `espnCflPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnCflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** CFL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/athletes/{athlete_id}/notes` */
   espnCflPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -5049,7 +5057,7 @@ export interface CflWrappers {
   espnCflTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** CFL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/teams/{team_id}/leaders` @deprecated Use `espnCflSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnCflTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** CFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/teams/{team_id}/news` @deprecated Use `espnCflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** CFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/teams/{team_id}/news` @deprecated Use `espnCflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnCflTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** CFL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/teams/{team_id}/record` @deprecated Use `espnCflTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnCflTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -5269,7 +5277,7 @@ export interface CollegeBaseballWrappers {
   espn_college_baseball_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_BASEBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}` */
   espn_college_baseball_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_BASEBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}/news` */
+  /** COLLEGE_BASEBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}/news` @deprecated Use `espnCollegeBaseballPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_college_baseball_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** COLLEGE_BASEBALL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/athletes/{athlete_id}/notes` */
   espn_college_baseball_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -5387,7 +5395,7 @@ export interface CollegeBaseballWrappers {
   espn_college_baseball_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** COLLEGE_BASEBALL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/teams/{team_id}/leaders` @deprecated Use `espnCollegeBaseballSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_college_baseball_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** COLLEGE_BASEBALL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/teams/{team_id}/news` @deprecated Use `espnCollegeBaseballNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** COLLEGE_BASEBALL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/teams/{team_id}/news` @deprecated Use `espnCollegeBaseballNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_college_baseball_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** COLLEGE_BASEBALL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/teams/{team_id}/record` @deprecated Use `espnCollegeBaseballTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_college_baseball_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -5603,7 +5611,7 @@ export interface CollegeBaseballWrappers {
   espnCollegeBaseballPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_BASEBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}` */
   espnCollegeBaseballPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_BASEBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}/news` */
+  /** COLLEGE_BASEBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/athletes/{athlete_id}/news` @deprecated Use `espnCollegeBaseballPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnCollegeBaseballPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** COLLEGE_BASEBALL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-baseball/athletes/{athlete_id}/notes` */
   espnCollegeBaseballPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -5721,7 +5729,7 @@ export interface CollegeBaseballWrappers {
   espnCollegeBaseballTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** COLLEGE_BASEBALL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/teams/{team_id}/leaders` @deprecated Use `espnCollegeBaseballSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnCollegeBaseballTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** COLLEGE_BASEBALL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/teams/{team_id}/news` @deprecated Use `espnCollegeBaseballNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** COLLEGE_BASEBALL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/teams/{team_id}/news` @deprecated Use `espnCollegeBaseballNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnCollegeBaseballTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** COLLEGE_BASEBALL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/teams/{team_id}/record` @deprecated Use `espnCollegeBaseballTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnCollegeBaseballTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -5939,7 +5947,7 @@ export interface CollegeSoftballWrappers {
   espn_college_softball_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_SOFTBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}` */
   espn_college_softball_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_SOFTBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}/news` */
+  /** COLLEGE_SOFTBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}/news` @deprecated Use `espnCollegeSoftballPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_college_softball_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** COLLEGE_SOFTBALL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/athletes/{athlete_id}/notes` */
   espn_college_softball_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -6057,7 +6065,7 @@ export interface CollegeSoftballWrappers {
   espn_college_softball_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** COLLEGE_SOFTBALL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/teams/{team_id}/leaders` @deprecated Use `espnCollegeSoftballSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_college_softball_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** COLLEGE_SOFTBALL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/teams/{team_id}/news` @deprecated Use `espnCollegeSoftballNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** COLLEGE_SOFTBALL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/teams/{team_id}/news` @deprecated Use `espnCollegeSoftballNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_college_softball_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** COLLEGE_SOFTBALL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/teams/{team_id}/record` @deprecated Use `espnCollegeSoftballTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_college_softball_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -6271,7 +6279,7 @@ export interface CollegeSoftballWrappers {
   espnCollegeSoftballPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** COLLEGE_SOFTBALL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}` */
   espnCollegeSoftballPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** COLLEGE_SOFTBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}/news` */
+  /** COLLEGE_SOFTBALL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/athletes/{athlete_id}/news` @deprecated Use `espnCollegeSoftballPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnCollegeSoftballPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** COLLEGE_SOFTBALL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/college-softball/athletes/{athlete_id}/notes` */
   espnCollegeSoftballPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -6389,7 +6397,7 @@ export interface CollegeSoftballWrappers {
   espnCollegeSoftballTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** COLLEGE_SOFTBALL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/teams/{team_id}/leaders` @deprecated Use `espnCollegeSoftballSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnCollegeSoftballTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** COLLEGE_SOFTBALL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/teams/{team_id}/news` @deprecated Use `espnCollegeSoftballNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** COLLEGE_SOFTBALL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/teams/{team_id}/news` @deprecated Use `espnCollegeSoftballNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnCollegeSoftballTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** COLLEGE_SOFTBALL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/college-softball/teams/{team_id}/record` @deprecated Use `espnCollegeSoftballTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnCollegeSoftballTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -6605,7 +6613,7 @@ export interface CricketWrappers {
   espn_cricket_player_info: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam>;
   /** CRICKET — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams & LeagueParam>;
-  /** CRICKET — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}/news` */
+  /** CRICKET — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}/news` @deprecated Use `espnCricketPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_cricket_player_news: Wrapper<Row[], EspnAthleteNewsParams & LeagueParam>;
   /** CRICKET — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/notes` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espn_cricket_player_notes: Wrapper<Row[], EspnAthleteNotesParams & LeagueParam>;
@@ -6709,7 +6717,7 @@ export interface CricketWrappers {
   espn_cricket_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams & LeagueParam>;
   /** CRICKET — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/leaders` @deprecated Its replacement espn_cricket_season_type_leaders() is deprecated for this league too, so there is none here. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_cricket_team_leaders: Wrapper<Row[], EspnTeamLeadersParams & LeagueParam>;
-  /** CRICKET — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/news` @deprecated Use `espnCricketNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** CRICKET — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/news` @deprecated Use `espnCricketNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_cricket_team_news: Wrapper<Row[], EspnTeamNewsParams & LeagueParam>;
   /** CRICKET — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/record` @deprecated Use `espnCricketTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_cricket_team_record: Wrapper<Row[], EspnTeamRecordParams & LeagueParam>;
@@ -6921,7 +6929,7 @@ export interface CricketWrappers {
   espnCricketPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam>;
   /** CRICKET — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams & LeagueParam>;
-  /** CRICKET — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}/news` */
+  /** CRICKET — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}/news` @deprecated Use `espnCricketPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnCricketPlayerNews: Wrapper<Row[], EspnAthleteNewsParams & LeagueParam>;
   /** CRICKET — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/notes` @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
   espnCricketPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams & LeagueParam>;
@@ -7025,7 +7033,7 @@ export interface CricketWrappers {
   espnCricketTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams & LeagueParam>;
   /** CRICKET — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/leaders` @deprecated Its replacement espn_cricket_season_type_leaders() is deprecated for this league too, so there is none here. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnCricketTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams & LeagueParam>;
-  /** CRICKET — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/news` @deprecated Use `espnCricketNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** CRICKET — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/news` @deprecated Use `espnCricketNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnCricketTeamNews: Wrapper<Row[], EspnTeamNewsParams & LeagueParam>;
   /** CRICKET — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/record` @deprecated Use `espnCricketTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnCricketTeamRecord: Wrapper<Row[], EspnTeamRecordParams & LeagueParam>;
@@ -7243,7 +7251,7 @@ export interface EplWrappers {
   espn_epl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** EPL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_epl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** EPL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/athletes/{athlete_id}/news` */
+  /** EPL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/athletes/{athlete_id}/news` @deprecated Use `espnEplPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_epl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** EPL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/athletes/{athlete_id}/notes` */
   espn_epl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -7347,7 +7355,7 @@ export interface EplWrappers {
   espn_epl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** EPL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/leaders` @deprecated Use `espnEplSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_epl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** EPL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/news` @deprecated Use `espnEplNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** EPL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/news` @deprecated Use `espnEplNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_epl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** EPL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/record` @deprecated Use `espnEplTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_epl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -7561,7 +7569,7 @@ export interface EplWrappers {
   espnEplPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** EPL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnEplPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** EPL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/athletes/{athlete_id}/news` */
+  /** EPL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/athletes/{athlete_id}/news` @deprecated Use `espnEplPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnEplPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** EPL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/athletes/{athlete_id}/notes` */
   espnEplPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -7665,7 +7673,7 @@ export interface EplWrappers {
   espnEplTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** EPL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/leaders` @deprecated Use `espnEplSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnEplTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** EPL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/news` @deprecated Use `espnEplNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** EPL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/news` @deprecated Use `espnEplNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnEplTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** EPL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/{team_id}/record` @deprecated Use `espnEplTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnEplTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -7793,7 +7801,7 @@ export interface FibaWrappers {
   espn_fiba_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** FIBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/fiba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_fiba_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** FIBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/athletes/{athlete_id}/news` */
+  /** FIBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/athletes/{athlete_id}/news` @deprecated Use `espnFibaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_fiba_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** FIBA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/fiba/athletes/{athlete_id}/notes` */
   espn_fiba_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -7893,7 +7901,7 @@ export interface FibaWrappers {
   espn_fiba_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** FIBA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/leaders` @deprecated Use `espnFibaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_fiba_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** FIBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/news` @deprecated Use `espnFibaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** FIBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/news` @deprecated Use `espnFibaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_fiba_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** FIBA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/record` @deprecated Use `espnFibaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_fiba_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -8017,7 +8025,7 @@ export interface FibaWrappers {
   espnFibaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** FIBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/fiba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnFibaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** FIBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/athletes/{athlete_id}/news` */
+  /** FIBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/athletes/{athlete_id}/news` @deprecated Use `espnFibaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnFibaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** FIBA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/fiba/athletes/{athlete_id}/notes` */
   espnFibaPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -8117,7 +8125,7 @@ export interface FibaWrappers {
   espnFibaTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** FIBA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/leaders` @deprecated Use `espnFibaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnFibaTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** FIBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/news` @deprecated Use `espnFibaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** FIBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/news` @deprecated Use `espnFibaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnFibaTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** FIBA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/teams/{team_id}/record` @deprecated Use `espnFibaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnFibaTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -9173,7 +9181,7 @@ export interface LaligaWrappers {
   espn_laliga_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** LALIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_laliga_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** LALIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/athletes/{athlete_id}/news` */
+  /** LALIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/athletes/{athlete_id}/news` @deprecated Use `espnLaligaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_laliga_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** LALIGA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/athletes/{athlete_id}/notes` */
   espn_laliga_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -9277,7 +9285,7 @@ export interface LaligaWrappers {
   espn_laliga_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** LALIGA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{team_id}/leaders` @deprecated Use `espnLaligaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_laliga_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** LALIGA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{team_id}/news` @deprecated Use `espnLaligaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** LALIGA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{team_id}/news` @deprecated Use `espnLaligaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_laliga_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** LALIGA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{team_id}/record` @deprecated Use `espnLaligaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_laliga_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -9489,7 +9497,7 @@ export interface LaligaWrappers {
   espnLaligaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** LALIGA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnLaligaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** LALIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/athletes/{athlete_id}/news` */
+  /** LALIGA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/athletes/{athlete_id}/news` @deprecated Use `espnLaligaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnLaligaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** LALIGA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1/athletes/{athlete_id}/notes` */
   espnLaligaPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -9593,7 +9601,7 @@ export interface LaligaWrappers {
   espnLaligaTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** LALIGA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{team_id}/leaders` @deprecated Use `espnLaligaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnLaligaTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** LALIGA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{team_id}/news` @deprecated Use `espnLaligaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** LALIGA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{team_id}/news` @deprecated Use `espnLaligaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnLaligaTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** LALIGA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{team_id}/record` @deprecated Use `espnLaligaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnLaligaTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -9805,7 +9813,7 @@ export interface LigamxWrappers {
   espn_ligamx_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** LIGAMX — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}` */
   espn_ligamx_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** LIGAMX — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}/news` */
+  /** LIGAMX — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}/news` @deprecated Use `espnLigamxPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_ligamx_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** LIGAMX — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1/athletes/{athlete_id}/notes` */
   espn_ligamx_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -9909,7 +9917,7 @@ export interface LigamxWrappers {
   espn_ligamx_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** LIGAMX — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/leaders` @deprecated Use `espnLigamxSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_ligamx_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** LIGAMX — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/news` @deprecated Use `espnLigamxNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** LIGAMX — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/news` @deprecated Use `espnLigamxNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_ligamx_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** LIGAMX — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/record` @deprecated Use `espnLigamxTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_ligamx_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -10117,7 +10125,7 @@ export interface LigamxWrappers {
   espnLigamxPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** LIGAMX — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}` */
   espnLigamxPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** LIGAMX — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}/news` */
+  /** LIGAMX — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}/news` @deprecated Use `espnLigamxPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnLigamxPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** LIGAMX — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1/athletes/{athlete_id}/notes` */
   espnLigamxPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -10221,7 +10229,7 @@ export interface LigamxWrappers {
   espnLigamxTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** LIGAMX — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/leaders` @deprecated Use `espnLigamxSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnLigamxTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** LIGAMX — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/news` @deprecated Use `espnLigamxNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** LIGAMX — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/news` @deprecated Use `espnLigamxNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnLigamxTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** LIGAMX — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/teams/{team_id}/record` @deprecated Use `espnLigamxTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnLigamxTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -10437,7 +10445,7 @@ export interface Ligue1Wrappers {
   espn_ligue1_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** LIGUE1 — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_ligue1_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** LIGUE1 — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/athletes/{athlete_id}/news` */
+  /** LIGUE1 — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/athletes/{athlete_id}/news` @deprecated Use `espnLigue1PlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_ligue1_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** LIGUE1 — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1/athletes/{athlete_id}/notes` */
   espn_ligue1_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -10541,7 +10549,7 @@ export interface Ligue1Wrappers {
   espn_ligue1_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** LIGUE1 — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/leaders` @deprecated Use `espnLigue1SeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_ligue1_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** LIGUE1 — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/news` @deprecated Use `espnLigue1News` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** LIGUE1 — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/news` @deprecated Use `espnLigue1News` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_ligue1_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** LIGUE1 — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/record` @deprecated Use `espnLigue1Team` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_ligue1_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -10753,7 +10761,7 @@ export interface Ligue1Wrappers {
   espnLigue1PlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** LIGUE1 — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnLigue1PlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** LIGUE1 — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/athletes/{athlete_id}/news` */
+  /** LIGUE1 — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/athletes/{athlete_id}/news` @deprecated Use `espnLigue1PlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnLigue1PlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** LIGUE1 — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1/athletes/{athlete_id}/notes` */
   espnLigue1PlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -10857,7 +10865,7 @@ export interface Ligue1Wrappers {
   espnLigue1TeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** LIGUE1 — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/leaders` @deprecated Use `espnLigue1SeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnLigue1TeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** LIGUE1 — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/news` @deprecated Use `espnLigue1News` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** LIGUE1 — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/news` @deprecated Use `espnLigue1News` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnLigue1TeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** LIGUE1 — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/teams/{team_id}/record` @deprecated Use `espnLigue1Team` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnLigue1TeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -11083,7 +11091,7 @@ export interface MbbWrappers {
   espn_mbb_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** MBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_mbb_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** MBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/athletes/{athlete_id}/news` */
+  /** MBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/athletes/{athlete_id}/news` @deprecated Use `espnMbbPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_mbb_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** MBB — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/athletes/{athlete_id}/notes` */
   espn_mbb_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -11201,7 +11209,7 @@ export interface MbbWrappers {
   espn_mbb_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** MBB — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/leaders` @deprecated Use `espnMbbSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_mbb_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** MBB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/news` @deprecated Use `espnMbbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** MBB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/news` @deprecated Use `espnMbbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_mbb_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** MBB — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/record` @deprecated Use `espnMbbTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_mbb_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -11423,7 +11431,7 @@ export interface MbbWrappers {
   espnMbbPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** MBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnMbbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** MBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/athletes/{athlete_id}/news` */
+  /** MBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/athletes/{athlete_id}/news` @deprecated Use `espnMbbPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnMbbPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** MBB — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/athletes/{athlete_id}/notes` */
   espnMbbPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -11541,7 +11549,7 @@ export interface MbbWrappers {
   espnMbbTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** MBB — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/leaders` @deprecated Use `espnMbbSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnMbbTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** MBB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/news` @deprecated Use `espnMbbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** MBB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/news` @deprecated Use `espnMbbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnMbbTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** MBB — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team_id}/record` @deprecated Use `espnMbbTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnMbbTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -11877,7 +11885,7 @@ export interface MchWrappers {
   espn_mch_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** MCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_mch_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** MCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/athletes/{athlete_id}/news` */
+  /** MCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/athletes/{athlete_id}/news` @deprecated Use `espnMchPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_mch_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** MCH — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/athletes/{athlete_id}/notes` */
   espn_mch_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -11995,7 +12003,7 @@ export interface MchWrappers {
   espn_mch_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** MCH — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/{team_id}/leaders` @deprecated Use `espnMchSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_mch_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** MCH — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/{team_id}/news` @deprecated Use `espnMchNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** MCH — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/{team_id}/news` @deprecated Use `espnMchNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_mch_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** MCH — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/{team_id}/record` @deprecated Use `espnMchTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_mch_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -12207,7 +12215,7 @@ export interface MchWrappers {
   espnMchPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** MCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnMchPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** MCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/athletes/{athlete_id}/news` */
+  /** MCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/athletes/{athlete_id}/news` @deprecated Use `espnMchPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnMchPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** MCH — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/mens-college-hockey/athletes/{athlete_id}/notes` */
   espnMchPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -12325,7 +12333,7 @@ export interface MchWrappers {
   espnMchTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** MCH — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/{team_id}/leaders` @deprecated Use `espnMchSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnMchTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** MCH — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/{team_id}/news` @deprecated Use `espnMchNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** MCH — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/{team_id}/news` @deprecated Use `espnMchNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnMchTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** MCH — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/mens-college-hockey/teams/{team_id}/record` @deprecated Use `espnMchTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnMchTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -12555,7 +12563,7 @@ export interface MlbWrappers {
   espn_mlb_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** MLB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_mlb_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** MLB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/athletes/{athlete_id}/news` */
+  /** MLB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/athletes/{athlete_id}/news` @deprecated Use `espnMlbPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_mlb_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** MLB — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/{athlete_id}/notes` */
   espn_mlb_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -12659,7 +12667,7 @@ export interface MlbWrappers {
   espn_mlb_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** MLB — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/{team_id}/leaders` @deprecated Use `espnMlbSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_mlb_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** MLB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/{team_id}/news` @deprecated Use `espnMlbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** MLB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/{team_id}/news` @deprecated Use `espnMlbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_mlb_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** MLB — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/{team_id}/record` @deprecated Use `espnMlbTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_mlb_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -12885,7 +12893,7 @@ export interface MlbWrappers {
   espnMlbPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** MLB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnMlbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** MLB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/athletes/{athlete_id}/news` */
+  /** MLB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/athletes/{athlete_id}/news` @deprecated Use `espnMlbPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnMlbPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** MLB — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/{athlete_id}/notes` */
   espnMlbPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -12989,7 +12997,7 @@ export interface MlbWrappers {
   espnMlbTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** MLB — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/{team_id}/leaders` @deprecated Use `espnMlbSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnMlbTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** MLB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/{team_id}/news` @deprecated Use `espnMlbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** MLB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/{team_id}/news` @deprecated Use `espnMlbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnMlbTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** MLB — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/{team_id}/record` @deprecated Use `espnMlbTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnMlbTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -13983,7 +13991,7 @@ export interface MlsWrappers {
   espn_mls_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** MLS — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}` */
   espn_mls_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MLS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}/news` */
+  /** MLS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}/news` @deprecated Use `espnMlsPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_mls_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** MLS — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/athletes/{athlete_id}/notes` */
   espn_mls_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -14087,7 +14095,7 @@ export interface MlsWrappers {
   espn_mls_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** MLS — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/leaders` @deprecated Use `espnMlsSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_mls_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** MLS — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/news` @deprecated Use `espnMlsNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** MLS — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/news` @deprecated Use `espnMlsNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_mls_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** MLS — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/record` @deprecated Use `espnMlsTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_mls_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -14297,7 +14305,7 @@ export interface MlsWrappers {
   espnMlsPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** MLS — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}` */
   espnMlsPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** MLS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}/news` */
+  /** MLS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/athletes/{athlete_id}/news` @deprecated Use `espnMlsPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnMlsPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** MLS — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1/athletes/{athlete_id}/notes` */
   espnMlsPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -14401,7 +14409,7 @@ export interface MlsWrappers {
   espnMlsTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** MLS — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/leaders` @deprecated Use `espnMlsSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnMlsTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** MLS — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/news` @deprecated Use `espnMlsNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** MLS — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/news` @deprecated Use `espnMlsNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnMlsTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** MLS — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/{team_id}/record` @deprecated Use `espnMlsTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnMlsTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -14675,7 +14683,7 @@ export interface NbaWrappers {
   espn_nba_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nba_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/athletes/{athlete_id}/news` */
+  /** NBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/athletes/{athlete_id}/news` @deprecated Use `espnNbaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nba_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/{athlete_id}/notes` */
   espn_nba_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -14779,7 +14787,7 @@ export interface NbaWrappers {
   espn_nba_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/leaders` @deprecated Use `espnNbaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nba_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/news` @deprecated Use `espnNbaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/news` @deprecated Use `espnNbaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nba_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/record` @deprecated Use `espnNbaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nba_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -15001,7 +15009,7 @@ export interface NbaWrappers {
   espnNbaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/athletes/{athlete_id}/news` */
+  /** NBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/athletes/{athlete_id}/news` @deprecated Use `espnNbaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNbaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/{athlete_id}/notes` */
   espnNbaPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -15105,7 +15113,7 @@ export interface NbaWrappers {
   espnNbaTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/leaders` @deprecated Use `espnNbaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNbaTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/news` @deprecated Use `espnNbaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/news` @deprecated Use `espnNbaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNbaTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team_id}/record` @deprecated Use `espnNbaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNbaTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -15189,6 +15197,8 @@ export interface NbaWrappers {
   nba_stats_draftcombinestats: SectionedWrapper<NbaStatsDraftcombinestatsRow[] | ParsedTables, {}, NbaStatsDraftcombinestatsParams>;
   /** NBA Stats API (stats.nba.com) — drafthistory. `GET https://stats.nba.com/stats/drafthistory` */
   nba_stats_drafthistory: SectionedWrapper<NbaStatsDrafthistoryRow[] | ParsedTables, {}, NbaStatsDrafthistoryParams>;
+  /** NBA Stats API (stats.nba.com) — dunkscoreleaders. `GET https://stats.nba.com/stats/dunkscoreleaders` */
+  nba_stats_dunkscoreleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsDunkscoreleadersParams>;
   /** NBA Stats API (stats.nba.com) — fantasywidget. `GET https://stats.nba.com/stats/fantasywidget` */
   nba_stats_fantasywidget: SectionedWrapper<NbaStatsFantasywidgetRow[] | ParsedTables, {}, NbaStatsFantasywidgetParams>;
   /** NBA Stats API (stats.nba.com) — franchisehistory. `GET https://stats.nba.com/stats/franchisehistory` */
@@ -15201,6 +15211,10 @@ export interface NbaWrappers {
   nba_stats_franchiseplayers: SectionedWrapper<NbaStatsFranchiseplayersRow[] | ParsedTables, {}, NbaStatsFranchiseplayersParams>;
   /** NBA Stats API (stats.nba.com) — gamerotation. `GET https://stats.nba.com/stats/gamerotation` */
   nba_stats_gamerotation: SectionedWrapper<NbaStatsGamerotationTables | Row[], NbaStatsGamerotationTables, NbaStatsGamerotationParams>;
+  /** NBA Stats API (stats.nba.com) — gravityleaders. `GET https://stats.nba.com/stats/gravityleaders` */
+  nba_stats_gravityleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsGravityleadersParams>;
+  /** NBA Stats API (stats.nba.com) — handlescore. `GET https://stats.nba.com/stats/handlescore` */
+  nba_stats_handlescore: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsHandlescoreParams>;
   /** NBA Stats API (stats.nba.com) — homepageleaders. `GET https://stats.nba.com/stats/homepageleaders` */
   nba_stats_homepageleaders: SectionedWrapper<NbaStatsHomepageleadersTables | Row[], NbaStatsHomepageleadersTables, NbaStatsHomepageleadersParams>;
   /** NBA Stats API (stats.nba.com) — homepagev2. `GET https://stats.nba.com/stats/homepagev2` */
@@ -15259,6 +15273,8 @@ export interface NbaWrappers {
   nba_stats_leaguestandings: SectionedWrapper<NbaStatsLeaguestandingsRow[] | ParsedTables, {}, NbaStatsLeaguestandingsParams>;
   /** NBA Stats API (stats.nba.com) — leaguestandingsv3. `GET https://stats.nba.com/stats/leaguestandingsv3` */
   nba_stats_leaguestandingsv3: SectionedWrapper<NbaStatsLeaguestandingsv3Row[] | ParsedTables, {}, NbaStatsLeaguestandingsv3Params>;
+  /** NBA Stats API (stats.nba.com) — leverageleaders. `GET https://stats.nba.com/stats/leverageleaders` */
+  nba_stats_leverageleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsLeverageleadersParams>;
   /** NBA Stats API (stats.nba.com) — matchupsrollup. `GET https://stats.nba.com/stats/matchupsrollup` */
   nba_stats_matchupsrollup: SectionedWrapper<NbaStatsMatchupsrollupRow[] | ParsedTables, {}, NbaStatsMatchupsrollupParams>;
   /** NBA Stats API (stats.nba.com) — playbyplayv3. `GET https://stats.nba.com/stats/playbyplayv3` */
@@ -15329,6 +15345,8 @@ export interface NbaWrappers {
   nba_stats_shotchartleaguewide: SectionedWrapper<NbaStatsShotchartleaguewideRow[] | ParsedTables, {}, NbaStatsShotchartleaguewideParams>;
   /** NBA Stats API (stats.nba.com) — shotchartlineupdetail. `GET https://stats.nba.com/stats/shotchartlineupdetail` */
   nba_stats_shotchartlineupdetail: SectionedWrapper<NbaStatsShotchartlineupdetailTables | Row[], NbaStatsShotchartlineupdetailTables, NbaStatsShotchartlineupdetailParams>;
+  /** NBA Stats API (stats.nba.com) — shotqualityleaders. `GET https://stats.nba.com/stats/shotqualityleaders` */
+  nba_stats_shotqualityleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsShotqualityleadersParams>;
   /** NBA Stats API (stats.nba.com) — synergyplaytypes. `GET https://stats.nba.com/stats/synergyplaytypes` */
   nba_stats_synergyplaytypes: SectionedWrapper<NbaStatsSynergyplaytypesRow[] | ParsedTables, {}, NbaStatsSynergyplaytypesParams>;
   /** NBA Stats API (stats.nba.com) — teamdashboardbyclutch. `GET https://stats.nba.com/stats/teamdashboardbyclutch` */
@@ -15383,6 +15401,8 @@ export interface NbaWrappers {
   nba_stats_videoeventsasset: SectionedWrapper<NbaStatsVideoeventsassetTables | Row[], NbaStatsVideoeventsassetTables, NbaStatsVideoeventsassetParams>;
   /** NBA Stats API (stats.nba.com) — videostatus. `GET https://stats.nba.com/stats/videostatus` */
   nba_stats_videostatus: SectionedWrapper<NbaStatsVideostatusRow[] | ParsedTables, {}, NbaStatsVideostatusParams>;
+  /** NBA Stats API (stats.nba.com) — zonedefenseteamleaders. `GET https://stats.nba.com/stats/zonedefenseteamleaders` */
+  nba_stats_zonedefenseteamleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsZonedefenseteamleadersParams>;
   /** NBA Stats API (stats.nba.com) — alltimeleadersgrids. `GET https://stats.nba.com/stats/alltimeleadersgrids` */
   nbaStatsAlltimeleadersgrids: SectionedWrapper<NbaStatsAlltimeleadersgridsTables | Row[], NbaStatsAlltimeleadersgridsTables, NbaStatsAlltimeleadersgridsParams>;
   /** NBA Stats API (stats.nba.com) — assistleaders. `GET https://stats.nba.com/stats/assistleaders` */
@@ -15445,6 +15465,8 @@ export interface NbaWrappers {
   nbaStatsDraftcombinestats: SectionedWrapper<NbaStatsDraftcombinestatsRow[] | ParsedTables, {}, NbaStatsDraftcombinestatsParams>;
   /** NBA Stats API (stats.nba.com) — drafthistory. `GET https://stats.nba.com/stats/drafthistory` */
   nbaStatsDrafthistory: SectionedWrapper<NbaStatsDrafthistoryRow[] | ParsedTables, {}, NbaStatsDrafthistoryParams>;
+  /** NBA Stats API (stats.nba.com) — dunkscoreleaders. `GET https://stats.nba.com/stats/dunkscoreleaders` */
+  nbaStatsDunkscoreleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsDunkscoreleadersParams>;
   /** NBA Stats API (stats.nba.com) — fantasywidget. `GET https://stats.nba.com/stats/fantasywidget` */
   nbaStatsFantasywidget: SectionedWrapper<NbaStatsFantasywidgetRow[] | ParsedTables, {}, NbaStatsFantasywidgetParams>;
   /** NBA Stats API (stats.nba.com) — franchisehistory. `GET https://stats.nba.com/stats/franchisehistory` */
@@ -15457,6 +15479,10 @@ export interface NbaWrappers {
   nbaStatsFranchiseplayers: SectionedWrapper<NbaStatsFranchiseplayersRow[] | ParsedTables, {}, NbaStatsFranchiseplayersParams>;
   /** NBA Stats API (stats.nba.com) — gamerotation. `GET https://stats.nba.com/stats/gamerotation` */
   nbaStatsGamerotation: SectionedWrapper<NbaStatsGamerotationTables | Row[], NbaStatsGamerotationTables, NbaStatsGamerotationParams>;
+  /** NBA Stats API (stats.nba.com) — gravityleaders. `GET https://stats.nba.com/stats/gravityleaders` */
+  nbaStatsGravityleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsGravityleadersParams>;
+  /** NBA Stats API (stats.nba.com) — handlescore. `GET https://stats.nba.com/stats/handlescore` */
+  nbaStatsHandlescore: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsHandlescoreParams>;
   /** NBA Stats API (stats.nba.com) — homepageleaders. `GET https://stats.nba.com/stats/homepageleaders` */
   nbaStatsHomepageleaders: SectionedWrapper<NbaStatsHomepageleadersTables | Row[], NbaStatsHomepageleadersTables, NbaStatsHomepageleadersParams>;
   /** NBA Stats API (stats.nba.com) — homepagev2. `GET https://stats.nba.com/stats/homepagev2` */
@@ -15515,6 +15541,8 @@ export interface NbaWrappers {
   nbaStatsLeaguestandings: SectionedWrapper<NbaStatsLeaguestandingsRow[] | ParsedTables, {}, NbaStatsLeaguestandingsParams>;
   /** NBA Stats API (stats.nba.com) — leaguestandingsv3. `GET https://stats.nba.com/stats/leaguestandingsv3` */
   nbaStatsLeaguestandingsv3: SectionedWrapper<NbaStatsLeaguestandingsv3Row[] | ParsedTables, {}, NbaStatsLeaguestandingsv3Params>;
+  /** NBA Stats API (stats.nba.com) — leverageleaders. `GET https://stats.nba.com/stats/leverageleaders` */
+  nbaStatsLeverageleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsLeverageleadersParams>;
   /** NBA Stats API (stats.nba.com) — matchupsrollup. `GET https://stats.nba.com/stats/matchupsrollup` */
   nbaStatsMatchupsrollup: SectionedWrapper<NbaStatsMatchupsrollupRow[] | ParsedTables, {}, NbaStatsMatchupsrollupParams>;
   /** NBA Stats API (stats.nba.com) — playbyplayv3. `GET https://stats.nba.com/stats/playbyplayv3` */
@@ -15585,6 +15613,8 @@ export interface NbaWrappers {
   nbaStatsShotchartleaguewide: SectionedWrapper<NbaStatsShotchartleaguewideRow[] | ParsedTables, {}, NbaStatsShotchartleaguewideParams>;
   /** NBA Stats API (stats.nba.com) — shotchartlineupdetail. `GET https://stats.nba.com/stats/shotchartlineupdetail` */
   nbaStatsShotchartlineupdetail: SectionedWrapper<NbaStatsShotchartlineupdetailTables | Row[], NbaStatsShotchartlineupdetailTables, NbaStatsShotchartlineupdetailParams>;
+  /** NBA Stats API (stats.nba.com) — shotqualityleaders. `GET https://stats.nba.com/stats/shotqualityleaders` */
+  nbaStatsShotqualityleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsShotqualityleadersParams>;
   /** NBA Stats API (stats.nba.com) — synergyplaytypes. `GET https://stats.nba.com/stats/synergyplaytypes` */
   nbaStatsSynergyplaytypes: SectionedWrapper<NbaStatsSynergyplaytypesRow[] | ParsedTables, {}, NbaStatsSynergyplaytypesParams>;
   /** NBA Stats API (stats.nba.com) — teamdashboardbyclutch. `GET https://stats.nba.com/stats/teamdashboardbyclutch` */
@@ -15639,6 +15669,8 @@ export interface NbaWrappers {
   nbaStatsVideoeventsasset: SectionedWrapper<NbaStatsVideoeventsassetTables | Row[], NbaStatsVideoeventsassetTables, NbaStatsVideoeventsassetParams>;
   /** NBA Stats API (stats.nba.com) — videostatus. `GET https://stats.nba.com/stats/videostatus` */
   nbaStatsVideostatus: SectionedWrapper<NbaStatsVideostatusRow[] | ParsedTables, {}, NbaStatsVideostatusParams>;
+  /** NBA Stats API (stats.nba.com) — zonedefenseteamleaders. `GET https://stats.nba.com/stats/zonedefenseteamleaders` */
+  nbaStatsZonedefenseteamleaders: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsZonedefenseteamleadersParams>;
 }
 
 /** The generated wrappers of `sdv.nbagl` (and their deprecated pre-v4 names). */
@@ -15745,7 +15777,7 @@ export interface NbaglWrappers {
   espn_nbagl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBAGL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-development/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbagl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBAGL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/athletes/{athlete_id}/news` */
+  /** NBAGL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/athletes/{athlete_id}/news` @deprecated Use `espnNbaglPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nbagl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBAGL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-development/athletes/{athlete_id}/notes` */
   espn_nbagl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -15845,7 +15877,7 @@ export interface NbaglWrappers {
   espn_nbagl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBAGL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/teams/{team_id}/leaders` @deprecated Use `espnNbaglSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nbagl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBAGL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/teams/{team_id}/news` @deprecated Use `espnNbaglNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBAGL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/teams/{team_id}/news` @deprecated Use `espnNbaglNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nbagl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBAGL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/teams/{team_id}/record` @deprecated Use `espnNbaglTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nbagl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -15969,7 +16001,7 @@ export interface NbaglWrappers {
   espnNbaglPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBAGL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-development/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaglPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBAGL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/athletes/{athlete_id}/news` */
+  /** NBAGL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/athletes/{athlete_id}/news` @deprecated Use `espnNbaglPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNbaglPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBAGL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-development/athletes/{athlete_id}/notes` */
   espnNbaglPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -16069,7 +16101,7 @@ export interface NbaglWrappers {
   espnNbaglTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBAGL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/teams/{team_id}/leaders` @deprecated Use `espnNbaglSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNbaglTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBAGL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/teams/{team_id}/news` @deprecated Use `espnNbaglNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBAGL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/teams/{team_id}/news` @deprecated Use `espnNbaglNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNbaglTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBAGL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-development/teams/{team_id}/record` @deprecated Use `espnNbaglTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNbaglTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -16197,7 +16229,7 @@ export interface NbaslCaWrappers {
   espn_nbasl_ca_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_CA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-california/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_ca_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_CA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/athletes/{athlete_id}/news` */
+  /** NBASL_CA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/athletes/{athlete_id}/news` @deprecated Use `espnNbaslCaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nbasl_ca_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_CA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-california/athletes/{athlete_id}/notes` */
   espn_nbasl_ca_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -16297,7 +16329,7 @@ export interface NbaslCaWrappers {
   espn_nbasl_ca_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_CA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/teams/{team_id}/leaders` @deprecated Use `espnNbaslCaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nbasl_ca_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_CA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/teams/{team_id}/news` @deprecated Use `espnNbaslCaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_CA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/teams/{team_id}/news` @deprecated Use `espnNbaslCaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nbasl_ca_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_CA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/teams/{team_id}/record` @deprecated Use `espnNbaslCaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nbasl_ca_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -16421,7 +16453,7 @@ export interface NbaslCaWrappers {
   espnNbaslCaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_CA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-california/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslCaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_CA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/athletes/{athlete_id}/news` */
+  /** NBASL_CA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/athletes/{athlete_id}/news` @deprecated Use `espnNbaslCaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNbaslCaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_CA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-california/athletes/{athlete_id}/notes` */
   espnNbaslCaPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -16521,7 +16553,7 @@ export interface NbaslCaWrappers {
   espnNbaslCaTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_CA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/teams/{team_id}/leaders` @deprecated Use `espnNbaslCaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNbaslCaTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_CA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/teams/{team_id}/news` @deprecated Use `espnNbaslCaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_CA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/teams/{team_id}/news` @deprecated Use `espnNbaslCaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNbaslCaTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_CA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-california/teams/{team_id}/record` @deprecated Use `espnNbaslCaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNbaslCaTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -16649,7 +16681,7 @@ export interface NbaslGsWrappers {
   espn_nbasl_gs_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_GS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_gs_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_GS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/athletes/{athlete_id}/news` */
+  /** NBASL_GS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/athletes/{athlete_id}/news` @deprecated Use `espnNbaslGsPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nbasl_gs_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_GS — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/athletes/{athlete_id}/notes` */
   espn_nbasl_gs_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -16749,7 +16781,7 @@ export interface NbaslGsWrappers {
   espn_nbasl_gs_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_GS — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/teams/{team_id}/leaders` @deprecated Use `espnNbaslGsSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nbasl_gs_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_GS — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/teams/{team_id}/news` @deprecated Use `espnNbaslGsNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_GS — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/teams/{team_id}/news` @deprecated Use `espnNbaslGsNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nbasl_gs_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_GS — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/teams/{team_id}/record` @deprecated Use `espnNbaslGsTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nbasl_gs_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -16873,7 +16905,7 @@ export interface NbaslGsWrappers {
   espnNbaslGsPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_GS — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslGsPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_GS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/athletes/{athlete_id}/news` */
+  /** NBASL_GS — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/athletes/{athlete_id}/news` @deprecated Use `espnNbaslGsPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNbaslGsPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_GS — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/athletes/{athlete_id}/notes` */
   espnNbaslGsPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -16973,7 +17005,7 @@ export interface NbaslGsWrappers {
   espnNbaslGsTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_GS — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/teams/{team_id}/leaders` @deprecated Use `espnNbaslGsSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNbaslGsTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_GS — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/teams/{team_id}/news` @deprecated Use `espnNbaslGsNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_GS — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/teams/{team_id}/news` @deprecated Use `espnNbaslGsNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNbaslGsTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_GS — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/teams/{team_id}/record` @deprecated Use `espnNbaslGsTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNbaslGsTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -17101,7 +17133,7 @@ export interface NbaslLvWrappers {
   espn_nbasl_lv_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_LV — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-las-vegas/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_lv_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_LV — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/athletes/{athlete_id}/news` */
+  /** NBASL_LV — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/athletes/{athlete_id}/news` @deprecated Use `espnNbaslLvPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nbasl_lv_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_LV — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-las-vegas/athletes/{athlete_id}/notes` */
   espn_nbasl_lv_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -17201,7 +17233,7 @@ export interface NbaslLvWrappers {
   espn_nbasl_lv_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_LV — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/teams/{team_id}/leaders` @deprecated Use `espnNbaslLvSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nbasl_lv_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_LV — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/teams/{team_id}/news` @deprecated Use `espnNbaslLvNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_LV — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/teams/{team_id}/news` @deprecated Use `espnNbaslLvNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nbasl_lv_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_LV — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/teams/{team_id}/record` @deprecated Use `espnNbaslLvTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nbasl_lv_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -17325,7 +17357,7 @@ export interface NbaslLvWrappers {
   espnNbaslLvPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_LV — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-las-vegas/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslLvPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_LV — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/athletes/{athlete_id}/news` */
+  /** NBASL_LV — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/athletes/{athlete_id}/news` @deprecated Use `espnNbaslLvPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNbaslLvPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_LV — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-las-vegas/athletes/{athlete_id}/notes` */
   espnNbaslLvPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -17425,7 +17457,7 @@ export interface NbaslLvWrappers {
   espnNbaslLvTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_LV — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/teams/{team_id}/leaders` @deprecated Use `espnNbaslLvSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNbaslLvTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_LV — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/teams/{team_id}/news` @deprecated Use `espnNbaslLvNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_LV — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/teams/{team_id}/news` @deprecated Use `espnNbaslLvNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNbaslLvTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_LV — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-las-vegas/teams/{team_id}/record` @deprecated Use `espnNbaslLvTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNbaslLvTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -17553,7 +17585,7 @@ export interface NbaslOrlWrappers {
   espn_nbasl_orl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_ORL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-orlando/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_orl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_ORL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/athletes/{athlete_id}/news` */
+  /** NBASL_ORL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/athletes/{athlete_id}/news` @deprecated Use `espnNbaslOrlPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nbasl_orl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_ORL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-orlando/athletes/{athlete_id}/notes` */
   espn_nbasl_orl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -17653,7 +17685,7 @@ export interface NbaslOrlWrappers {
   espn_nbasl_orl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_ORL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/teams/{team_id}/leaders` @deprecated Use `espnNbaslOrlSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nbasl_orl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_ORL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/teams/{team_id}/news` @deprecated Use `espnNbaslOrlNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_ORL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/teams/{team_id}/news` @deprecated Use `espnNbaslOrlNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nbasl_orl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_ORL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/teams/{team_id}/record` @deprecated Use `espnNbaslOrlTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nbasl_orl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -17777,7 +17809,7 @@ export interface NbaslOrlWrappers {
   espnNbaslOrlPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_ORL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-orlando/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslOrlPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_ORL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/athletes/{athlete_id}/news` */
+  /** NBASL_ORL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/athletes/{athlete_id}/news` @deprecated Use `espnNbaslOrlPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNbaslOrlPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_ORL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-orlando/athletes/{athlete_id}/notes` */
   espnNbaslOrlPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -17877,7 +17909,7 @@ export interface NbaslOrlWrappers {
   espnNbaslOrlTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_ORL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/teams/{team_id}/leaders` @deprecated Use `espnNbaslOrlSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNbaslOrlTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_ORL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/teams/{team_id}/news` @deprecated Use `espnNbaslOrlNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_ORL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/teams/{team_id}/news` @deprecated Use `espnNbaslOrlNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNbaslOrlTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_ORL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-orlando/teams/{team_id}/record` @deprecated Use `espnNbaslOrlTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNbaslOrlTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -18005,7 +18037,7 @@ export interface NbaslSacWrappers {
   espn_nbasl_sac_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_SAC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-sacramento/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_sac_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_SAC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/athletes/{athlete_id}/news` */
+  /** NBASL_SAC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/athletes/{athlete_id}/news` @deprecated Use `espnNbaslSacPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nbasl_sac_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_SAC — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-sacramento/athletes/{athlete_id}/notes` */
   espn_nbasl_sac_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -18105,7 +18137,7 @@ export interface NbaslSacWrappers {
   espn_nbasl_sac_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_SAC — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/teams/{team_id}/leaders` @deprecated Use `espnNbaslSacSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nbasl_sac_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_SAC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/teams/{team_id}/news` @deprecated Use `espnNbaslSacNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_SAC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/teams/{team_id}/news` @deprecated Use `espnNbaslSacNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nbasl_sac_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_SAC — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/teams/{team_id}/record` @deprecated Use `espnNbaslSacTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nbasl_sac_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -18229,7 +18261,7 @@ export interface NbaslSacWrappers {
   espnNbaslSacPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_SAC — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-sacramento/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslSacPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_SAC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/athletes/{athlete_id}/news` */
+  /** NBASL_SAC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/athletes/{athlete_id}/news` @deprecated Use `espnNbaslSacPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNbaslSacPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_SAC — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-sacramento/athletes/{athlete_id}/notes` */
   espnNbaslSacPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -18329,7 +18361,7 @@ export interface NbaslSacWrappers {
   espnNbaslSacTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_SAC — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/teams/{team_id}/leaders` @deprecated Use `espnNbaslSacSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNbaslSacTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_SAC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/teams/{team_id}/news` @deprecated Use `espnNbaslSacNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_SAC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/teams/{team_id}/news` @deprecated Use `espnNbaslSacNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNbaslSacTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_SAC — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-sacramento/teams/{team_id}/record` @deprecated Use `espnNbaslSacTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNbaslSacTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -18457,7 +18489,7 @@ export interface NbaslUtWrappers {
   espn_nbasl_ut_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_UT — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-utah/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbasl_ut_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_UT — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/athletes/{athlete_id}/news` */
+  /** NBASL_UT — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/athletes/{athlete_id}/news` @deprecated Use `espnNbaslUtPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nbasl_ut_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_UT — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-utah/athletes/{athlete_id}/notes` */
   espn_nbasl_ut_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -18557,7 +18589,7 @@ export interface NbaslUtWrappers {
   espn_nbasl_ut_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_UT — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/leaders` @deprecated Use `espnNbaslUtSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nbasl_ut_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_UT — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/news` @deprecated Use `espnNbaslUtNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_UT — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/news` @deprecated Use `espnNbaslUtNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nbasl_ut_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_UT — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/record` @deprecated Use `espnNbaslUtTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nbasl_ut_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -18681,7 +18713,7 @@ export interface NbaslUtWrappers {
   espnNbaslUtPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBASL_UT — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-utah/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNbaslUtPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBASL_UT — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/athletes/{athlete_id}/news` */
+  /** NBASL_UT — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/athletes/{athlete_id}/news` @deprecated Use `espnNbaslUtPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNbaslUtPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBASL_UT — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-utah/athletes/{athlete_id}/notes` */
   espnNbaslUtPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -18781,7 +18813,7 @@ export interface NbaslUtWrappers {
   espnNbaslUtTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBASL_UT — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/leaders` @deprecated Use `espnNbaslUtSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNbaslUtTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBASL_UT — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/news` @deprecated Use `espnNbaslUtNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBASL_UT — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/news` @deprecated Use `espnNbaslUtNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNbaslUtTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBASL_UT — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-utah/teams/{team_id}/record` @deprecated Use `espnNbaslUtTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNbaslUtTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -18909,7 +18941,7 @@ export interface NblWrappers {
   espn_nbl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nbl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nbl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/athletes/{athlete_id}/news` */
+  /** NBL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/athletes/{athlete_id}/news` @deprecated Use `espnNblPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nbl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nbl/athletes/{athlete_id}/notes` */
   espn_nbl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -19009,7 +19041,7 @@ export interface NblWrappers {
   espn_nbl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/teams/{team_id}/leaders` @deprecated Use `espnNblSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nbl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/teams/{team_id}/news` @deprecated Use `espnNblNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/teams/{team_id}/news` @deprecated Use `espnNblNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nbl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/teams/{team_id}/record` @deprecated Use `espnNblTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nbl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -19133,7 +19165,7 @@ export interface NblWrappers {
   espnNblPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NBL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nbl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNblPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NBL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/athletes/{athlete_id}/news` */
+  /** NBL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/athletes/{athlete_id}/news` @deprecated Use `espnNblPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNblPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NBL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nbl/athletes/{athlete_id}/notes` */
   espnNblPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -19233,7 +19265,7 @@ export interface NblWrappers {
   espnNblTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NBL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/teams/{team_id}/leaders` @deprecated Use `espnNblSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNblTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NBL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/teams/{team_id}/news` @deprecated Use `espnNblNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NBL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/teams/{team_id}/news` @deprecated Use `espnNblNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNblTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NBL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nbl/teams/{team_id}/record` @deprecated Use `espnNblTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNblTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -19459,7 +19491,7 @@ export interface NflWrappers {
   espn_nfl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nfl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/athletes/{athlete_id}/news` */
+  /** NFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/athletes/{athlete_id}/news` @deprecated Use `espnNflPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nfl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NFL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/{athlete_id}/notes` */
   espn_nfl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -19567,7 +19599,7 @@ export interface NflWrappers {
   espn_nfl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NFL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/leaders` @deprecated Use `espnNflSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nfl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/news` @deprecated Use `espnNflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/news` @deprecated Use `espnNflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nfl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NFL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/record` @deprecated Use `espnNflTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nfl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -19789,7 +19821,7 @@ export interface NflWrappers {
   espnNflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/athletes/{athlete_id}/news` */
+  /** NFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/athletes/{athlete_id}/news` @deprecated Use `espnNflPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NFL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/{athlete_id}/notes` */
   espnNflPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -19897,7 +19929,7 @@ export interface NflWrappers {
   espnNflTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NFL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/leaders` @deprecated Use `espnNflSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNflTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/news` @deprecated Use `espnNflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/news` @deprecated Use `espnNflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNflTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NFL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team_id}/record` @deprecated Use `espnNflTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNflTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -20571,7 +20603,7 @@ export interface NhlWrappers {
   espn_nhl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NHL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_nhl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NHL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/athletes/{athlete_id}/news` */
+  /** NHL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/athletes/{athlete_id}/news` @deprecated Use `espnNhlPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nhl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NHL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/{athlete_id}/notes` */
   espn_nhl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -20675,7 +20707,7 @@ export interface NhlWrappers {
   espn_nhl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NHL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/{team_id}/leaders` @deprecated Use `espnNhlSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nhl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NHL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/{team_id}/news` @deprecated Use `espnNhlNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NHL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/{team_id}/news` @deprecated Use `espnNhlNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nhl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NHL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/{team_id}/record` @deprecated Use `espnNhlTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nhl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -20889,7 +20921,7 @@ export interface NhlWrappers {
   espnNhlPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** NHL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnNhlPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** NHL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/athletes/{athlete_id}/news` */
+  /** NHL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/athletes/{athlete_id}/news` @deprecated Use `espnNhlPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNhlPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NHL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/{athlete_id}/notes` */
   espnNhlPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -20993,7 +21025,7 @@ export interface NhlWrappers {
   espnNhlTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NHL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/{team_id}/leaders` @deprecated Use `espnNhlSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNhlTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NHL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/{team_id}/news` @deprecated Use `espnNhlNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NHL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/{team_id}/news` @deprecated Use `espnNhlNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNhlTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NHL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/{team_id}/record` @deprecated Use `espnNhlTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNhlTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -21865,7 +21897,7 @@ export interface NwslWrappers {
   espn_nwsl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NWSL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}` */
   espn_nwsl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NWSL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}/news` */
+  /** NWSL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}/news` @deprecated Use `espnNwslPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_nwsl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NWSL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/athletes/{athlete_id}/notes` */
   espn_nwsl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -21969,7 +22001,7 @@ export interface NwslWrappers {
   espn_nwsl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NWSL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/leaders` @deprecated Use `espnNwslSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_nwsl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NWSL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/news` @deprecated Use `espnNwslNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NWSL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/news` @deprecated Use `espnNwslNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_nwsl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** NWSL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/record` @deprecated Use `espnNwslTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_nwsl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -22177,7 +22209,7 @@ export interface NwslWrappers {
   espnNwslPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** NWSL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}` */
   espnNwslPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** NWSL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}/news` */
+  /** NWSL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}/news` @deprecated Use `espnNwslPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnNwslPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** NWSL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/athletes/{athlete_id}/notes` */
   espnNwslPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -22281,7 +22313,7 @@ export interface NwslWrappers {
   espnNwslTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** NWSL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/leaders` @deprecated Use `espnNwslSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnNwslTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** NWSL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/news` @deprecated Use `espnNwslNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** NWSL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/news` @deprecated Use `espnNwslNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnNwslTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** NWSL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/record` @deprecated Use `espnNwslTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnNwslTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -22489,7 +22521,7 @@ export interface OlympicsMbkWrappers {
   espn_olympics_mbk_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** OLYMPICS_MBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-olympics-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_olympics_mbk_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** OLYMPICS_MBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/athletes/{athlete_id}/news` */
+  /** OLYMPICS_MBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/athletes/{athlete_id}/news` @deprecated Use `espnOlympicsMbkPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_olympics_mbk_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** OLYMPICS_MBK — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-olympics-basketball/athletes/{athlete_id}/notes` */
   espn_olympics_mbk_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -22589,7 +22621,7 @@ export interface OlympicsMbkWrappers {
   espn_olympics_mbk_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** OLYMPICS_MBK — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/leaders` @deprecated Use `espnOlympicsMbkSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_olympics_mbk_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** OLYMPICS_MBK — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/news` @deprecated Use `espnOlympicsMbkNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** OLYMPICS_MBK — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/news` @deprecated Use `espnOlympicsMbkNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_olympics_mbk_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** OLYMPICS_MBK — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/record` @deprecated Use `espnOlympicsMbkTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_olympics_mbk_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -22713,7 +22745,7 @@ export interface OlympicsMbkWrappers {
   espnOlympicsMbkPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** OLYMPICS_MBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-olympics-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnOlympicsMbkPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** OLYMPICS_MBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/athletes/{athlete_id}/news` */
+  /** OLYMPICS_MBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/athletes/{athlete_id}/news` @deprecated Use `espnOlympicsMbkPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnOlympicsMbkPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** OLYMPICS_MBK — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-olympics-basketball/athletes/{athlete_id}/notes` */
   espnOlympicsMbkPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -22813,7 +22845,7 @@ export interface OlympicsMbkWrappers {
   espnOlympicsMbkTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** OLYMPICS_MBK — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/leaders` @deprecated Use `espnOlympicsMbkSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnOlympicsMbkTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** OLYMPICS_MBK — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/news` @deprecated Use `espnOlympicsMbkNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** OLYMPICS_MBK — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/news` @deprecated Use `espnOlympicsMbkNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnOlympicsMbkTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** OLYMPICS_MBK — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/mens-olympics-basketball/teams/{team_id}/record` @deprecated Use `espnOlympicsMbkTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnOlympicsMbkTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -22941,7 +22973,7 @@ export interface OlympicsWbkWrappers {
   espn_olympics_wbk_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** OLYMPICS_WBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-olympics-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_olympics_wbk_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** OLYMPICS_WBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/athletes/{athlete_id}/news` */
+  /** OLYMPICS_WBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/athletes/{athlete_id}/news` @deprecated Use `espnOlympicsWbkPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_olympics_wbk_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** OLYMPICS_WBK — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-olympics-basketball/athletes/{athlete_id}/notes` */
   espn_olympics_wbk_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -23041,7 +23073,7 @@ export interface OlympicsWbkWrappers {
   espn_olympics_wbk_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** OLYMPICS_WBK — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/leaders` @deprecated Use `espnOlympicsWbkSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_olympics_wbk_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** OLYMPICS_WBK — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/news` @deprecated Use `espnOlympicsWbkNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** OLYMPICS_WBK — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/news` @deprecated Use `espnOlympicsWbkNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_olympics_wbk_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** OLYMPICS_WBK — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/record` @deprecated Use `espnOlympicsWbkTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_olympics_wbk_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -23165,7 +23197,7 @@ export interface OlympicsWbkWrappers {
   espnOlympicsWbkPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** OLYMPICS_WBK — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-olympics-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnOlympicsWbkPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** OLYMPICS_WBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/athletes/{athlete_id}/news` */
+  /** OLYMPICS_WBK — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/athletes/{athlete_id}/news` @deprecated Use `espnOlympicsWbkPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnOlympicsWbkPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** OLYMPICS_WBK — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-olympics-basketball/athletes/{athlete_id}/notes` */
   espnOlympicsWbkPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -23265,7 +23297,7 @@ export interface OlympicsWbkWrappers {
   espnOlympicsWbkTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** OLYMPICS_WBK — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/leaders` @deprecated Use `espnOlympicsWbkSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnOlympicsWbkTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** OLYMPICS_WBK — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/news` @deprecated Use `espnOlympicsWbkNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** OLYMPICS_WBK — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/news` @deprecated Use `espnOlympicsWbkNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnOlympicsWbkTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** OLYMPICS_WBK — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-olympics-basketball/teams/{team_id}/record` @deprecated Use `espnOlympicsWbkTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnOlympicsWbkTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -24005,7 +24037,7 @@ export interface SerieaWrappers {
   espn_seriea_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** SERIEA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_seriea_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** SERIEA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/athletes/{athlete_id}/news` */
+  /** SERIEA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/athletes/{athlete_id}/news` @deprecated Use `espnSerieaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_seriea_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** SERIEA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/athletes/{athlete_id}/notes` */
   espn_seriea_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -24109,7 +24141,7 @@ export interface SerieaWrappers {
   espn_seriea_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** SERIEA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/{team_id}/leaders` @deprecated Use `espnSerieaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_seriea_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** SERIEA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/{team_id}/news` @deprecated Use `espnSerieaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** SERIEA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/{team_id}/news` @deprecated Use `espnSerieaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_seriea_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** SERIEA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/{team_id}/record` @deprecated Use `espnSerieaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_seriea_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -24321,7 +24353,7 @@ export interface SerieaWrappers {
   espnSerieaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** SERIEA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnSerieaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** SERIEA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/athletes/{athlete_id}/news` */
+  /** SERIEA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/athletes/{athlete_id}/news` @deprecated Use `espnSerieaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnSerieaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** SERIEA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/athletes/{athlete_id}/notes` */
   espnSerieaPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -24425,7 +24457,7 @@ export interface SerieaWrappers {
   espnSerieaTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** SERIEA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/{team_id}/leaders` @deprecated Use `espnSerieaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnSerieaTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** SERIEA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/{team_id}/news` @deprecated Use `espnSerieaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** SERIEA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/{team_id}/news` @deprecated Use `espnSerieaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnSerieaTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** SERIEA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/teams/{team_id}/record` @deprecated Use `espnSerieaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnSerieaTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -24641,7 +24673,7 @@ export interface SoccerWrappers {
   espn_soccer_player_info: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam>;
   /** SOCCER — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_soccer_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams & LeagueParam>;
-  /** SOCCER — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/athletes/{athlete_id}/news` */
+  /** SOCCER — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/athletes/{athlete_id}/news` @deprecated Use `espnSoccerPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_soccer_player_news: Wrapper<Row[], EspnAthleteNewsParams & LeagueParam>;
   /** SOCCER — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/athletes/{athlete_id}/notes` */
   espn_soccer_player_notes: Wrapper<Row[], EspnAthleteNotesParams & LeagueParam>;
@@ -24745,7 +24777,7 @@ export interface SoccerWrappers {
   espn_soccer_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams & LeagueParam>;
   /** SOCCER — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/leaders` @deprecated Use `espnSoccerSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_soccer_team_leaders: Wrapper<Row[], EspnTeamLeadersParams & LeagueParam>;
-  /** SOCCER — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/news` @deprecated Use `espnSoccerNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** SOCCER — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/news` @deprecated Use `espnSoccerNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_soccer_team_news: Wrapper<Row[], EspnTeamNewsParams & LeagueParam>;
   /** SOCCER — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/record` @deprecated Use `espnSoccerTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_soccer_team_record: Wrapper<Row[], EspnTeamRecordParams & LeagueParam>;
@@ -24957,7 +24989,7 @@ export interface SoccerWrappers {
   espnSoccerPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam>;
   /** SOCCER — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnSoccerPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams & LeagueParam>;
-  /** SOCCER — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/athletes/{athlete_id}/news` */
+  /** SOCCER — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/athletes/{athlete_id}/news` @deprecated Use `espnSoccerPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnSoccerPlayerNews: Wrapper<Row[], EspnAthleteNewsParams & LeagueParam>;
   /** SOCCER — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/athletes/{athlete_id}/notes` */
   espnSoccerPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams & LeagueParam>;
@@ -25061,7 +25093,7 @@ export interface SoccerWrappers {
   espnSoccerTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams & LeagueParam>;
   /** SOCCER — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/leaders` @deprecated Use `espnSoccerSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnSoccerTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams & LeagueParam>;
-  /** SOCCER — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/news` @deprecated Use `espnSoccerNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** SOCCER — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/news` @deprecated Use `espnSoccerNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnSoccerTeamNews: Wrapper<Row[], EspnTeamNewsParams & LeagueParam>;
   /** SOCCER — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{team_id}/record` @deprecated Use `espnSoccerTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnSoccerTeamRecord: Wrapper<Row[], EspnTeamRecordParams & LeagueParam>;
@@ -25495,7 +25527,7 @@ export interface UclWrappers {
   espn_ucl_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UCL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}` */
   espn_ucl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UCL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}/news` */
+  /** UCL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}/news` @deprecated Use `espnUclPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_ucl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** UCL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/athletes/{athlete_id}/notes` */
   espn_ucl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -25599,7 +25631,7 @@ export interface UclWrappers {
   espn_ucl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** UCL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/{team_id}/leaders` @deprecated Use `espnUclSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_ucl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** UCL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/{team_id}/news` @deprecated Use `espnUclNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** UCL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/{team_id}/news` @deprecated Use `espnUclNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_ucl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** UCL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/{team_id}/record` @deprecated Use `espnUclTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_ucl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -25809,7 +25841,7 @@ export interface UclWrappers {
   espnUclPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UCL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}` */
   espnUclPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UCL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}/news` */
+  /** UCL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/athletes/{athlete_id}/news` @deprecated Use `espnUclPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnUclPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** UCL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.champions/athletes/{athlete_id}/notes` */
   espnUclPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -25913,7 +25945,7 @@ export interface UclWrappers {
   espnUclTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** UCL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/{team_id}/leaders` @deprecated Use `espnUclSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnUclTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** UCL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/{team_id}/news` @deprecated Use `espnUclNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** UCL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/{team_id}/news` @deprecated Use `espnUclNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnUclTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** UCL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/teams/{team_id}/record` @deprecated Use `espnUclTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnUclTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -26125,7 +26157,7 @@ export interface UelWrappers {
   espn_uel_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UEL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}` */
   espn_uel_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UEL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}/news` */
+  /** UEL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}/news` @deprecated Use `espnUelPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_uel_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** UEL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa/athletes/{athlete_id}/notes` */
   espn_uel_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -26229,7 +26261,7 @@ export interface UelWrappers {
   espn_uel_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** UEL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/leaders` @deprecated Use `espnUelSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_uel_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** UEL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/news` @deprecated Use `espnUelNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** UEL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/news` @deprecated Use `espnUelNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_uel_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** UEL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/record` @deprecated Use `espnUelTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_uel_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -26437,7 +26469,7 @@ export interface UelWrappers {
   espnUelPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** UEL — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}` */
   espnUelPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** UEL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}/news` */
+  /** UEL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/athletes/{athlete_id}/news` @deprecated Use `espnUelPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnUelPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** UEL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa/athletes/{athlete_id}/notes` */
   espnUelPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -26541,7 +26573,7 @@ export interface UelWrappers {
   espnUelTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** UEL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/leaders` @deprecated Use `espnUelSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnUelTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** UEL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/news` @deprecated Use `espnUelNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** UEL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/news` @deprecated Use `espnUelNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnUelTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** UEL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/teams/{team_id}/record` @deprecated Use `espnUelTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnUelTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -26759,7 +26791,7 @@ export interface UflWrappers {
   espn_ufl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** UFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/ufl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_ufl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** UFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/athletes/{athlete_id}/news` */
+  /** UFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/athletes/{athlete_id}/news` @deprecated Use `espnUflPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_ufl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** UFL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/ufl/athletes/{athlete_id}/notes` */
   espn_ufl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -26863,7 +26895,7 @@ export interface UflWrappers {
   espn_ufl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** UFL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/teams/{team_id}/leaders` @deprecated Use `espnUflSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_ufl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** UFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/teams/{team_id}/news` @deprecated Use `espnUflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** UFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/teams/{team_id}/news` @deprecated Use `espnUflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_ufl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** UFL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/teams/{team_id}/record` @deprecated Use `espnUflTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_ufl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -27077,7 +27109,7 @@ export interface UflWrappers {
   espnUflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** UFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/ufl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnUflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** UFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/athletes/{athlete_id}/news` */
+  /** UFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/athletes/{athlete_id}/news` @deprecated Use `espnUflPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnUflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** UFL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/ufl/athletes/{athlete_id}/notes` */
   espnUflPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -27181,7 +27213,7 @@ export interface UflWrappers {
   espnUflTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** UFL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/teams/{team_id}/leaders` @deprecated Use `espnUflSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnUflTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** UFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/teams/{team_id}/news` @deprecated Use `espnUflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** UFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/teams/{team_id}/news` @deprecated Use `espnUflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnUflTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** UFL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/ufl/teams/{team_id}/record` @deprecated Use `espnUflTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnUflTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -27407,7 +27439,7 @@ export interface WbbWrappers {
   espn_wbb_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** WBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_wbb_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** WBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/athletes/{athlete_id}/news` */
+  /** WBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/athletes/{athlete_id}/news` @deprecated Use `espnWbbPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_wbb_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WBB — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/athletes/{athlete_id}/notes` */
   espn_wbb_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -27527,7 +27559,7 @@ export interface WbbWrappers {
   espn_wbb_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** WBB — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/{team_id}/leaders` @deprecated Use `espnWbbSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_wbb_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** WBB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/{team_id}/news` @deprecated Use `espnWbbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** WBB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/{team_id}/news` @deprecated Use `espnWbbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_wbb_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** WBB — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/{team_id}/record` @deprecated Use `espnWbbTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_wbb_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -27751,7 +27783,7 @@ export interface WbbWrappers {
   espnWbbPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** WBB — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnWbbPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** WBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/athletes/{athlete_id}/news` */
+  /** WBB — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/athletes/{athlete_id}/news` @deprecated Use `espnWbbPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnWbbPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WBB — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/womens-college-basketball/athletes/{athlete_id}/notes` */
   espnWbbPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -27871,7 +27903,7 @@ export interface WbbWrappers {
   espnWbbTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** WBB — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/{team_id}/leaders` @deprecated Use `espnWbbSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnWbbTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** WBB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/{team_id}/news` @deprecated Use `espnWbbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** WBB — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/{team_id}/news` @deprecated Use `espnWbbNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnWbbTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** WBB — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/{team_id}/record` @deprecated Use `espnWbbTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnWbbTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -28085,7 +28117,7 @@ export interface WcWrappers {
   espn_wc_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}` */
   espn_wc_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}/news` */
+  /** WC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}/news` @deprecated Use `espnWcPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_wc_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WC — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world/athletes/{athlete_id}/notes` */
   espn_wc_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -28189,7 +28221,7 @@ export interface WcWrappers {
   espn_wc_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** WC — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/teams/{team_id}/leaders` @deprecated Use `espnWcSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_wc_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** WC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/teams/{team_id}/news` @deprecated Use `espnWcNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** WC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/teams/{team_id}/news` @deprecated Use `espnWcNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_wc_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** WC — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/teams/{team_id}/record` @deprecated Use `espnWcTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_wc_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -28397,7 +28429,7 @@ export interface WcWrappers {
   espnWcPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}` */
   espnWcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}/news` */
+  /** WC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/athletes/{athlete_id}/news` @deprecated Use `espnWcPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnWcPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WC — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world/athletes/{athlete_id}/notes` */
   espnWcPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -28501,7 +28533,7 @@ export interface WcWrappers {
   espnWcTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** WC — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/teams/{team_id}/leaders` @deprecated Use `espnWcSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnWcTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** WC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/teams/{team_id}/news` @deprecated Use `espnWcNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** WC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/teams/{team_id}/news` @deprecated Use `espnWcNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnWcTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** WC — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/teams/{team_id}/record` @deprecated Use `espnWcTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnWcTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -28717,7 +28749,7 @@ export interface WchWrappers {
   espn_wch_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** WCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_wch_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** WCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/athletes/{athlete_id}/news` */
+  /** WCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/athletes/{athlete_id}/news` @deprecated Use `espnWchPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_wch_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WCH — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/athletes/{athlete_id}/notes` */
   espn_wch_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -28835,7 +28867,7 @@ export interface WchWrappers {
   espn_wch_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** WCH — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/{team_id}/leaders` @deprecated Use `espnWchSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_wch_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** WCH — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/{team_id}/news` @deprecated Use `espnWchNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** WCH — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/{team_id}/news` @deprecated Use `espnWchNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_wch_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** WCH — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/{team_id}/record` @deprecated Use `espnWchTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_wch_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -29047,7 +29079,7 @@ export interface WchWrappers {
   espnWchPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** WCH — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnWchPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** WCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/athletes/{athlete_id}/news` */
+  /** WCH — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/athletes/{athlete_id}/news` @deprecated Use `espnWchPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnWchPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WCH — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey/athletes/{athlete_id}/notes` */
   espnWchPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -29165,7 +29197,7 @@ export interface WchWrappers {
   espnWchTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** WCH — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/{team_id}/leaders` @deprecated Use `espnWchSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnWchTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** WCH — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/{team_id}/news` @deprecated Use `espnWchNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** WCH — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/{team_id}/news` @deprecated Use `espnWchNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnWchTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** WCH — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/womens-college-hockey/teams/{team_id}/record` @deprecated Use `espnWchTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnWchTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -29393,7 +29425,7 @@ export interface WnbaWrappers {
   espn_wnba_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** WNBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_wnba_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** WNBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/athletes/{athlete_id}/news` */
+  /** WNBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/athletes/{athlete_id}/news` @deprecated Use `espnWnbaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_wnba_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WNBA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/athletes/{athlete_id}/notes` */
   espn_wnba_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -29499,7 +29531,7 @@ export interface WnbaWrappers {
   espn_wnba_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** WNBA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/leaders` @deprecated Use `espnWnbaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_wnba_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** WNBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/news` @deprecated Use `espnWnbaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** WNBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/news` @deprecated Use `espnWnbaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_wnba_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** WNBA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/record` @deprecated Use `espnWnbaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_wnba_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -29725,7 +29757,7 @@ export interface WnbaWrappers {
   espnWnbaPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** WNBA — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnWnbaPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** WNBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/athletes/{athlete_id}/news` */
+  /** WNBA — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/athletes/{athlete_id}/news` @deprecated Use `espnWnbaPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnWnbaPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WNBA — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/wnba/athletes/{athlete_id}/notes` */
   espnWnbaPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -29831,7 +29863,7 @@ export interface WnbaWrappers {
   espnWnbaTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** WNBA — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/leaders` @deprecated Use `espnWnbaSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnWnbaTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** WNBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/news` @deprecated Use `espnWnbaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** WNBA — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/news` @deprecated Use `espnWnbaNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnWnbaTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** WNBA — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/teams/{team_id}/record` @deprecated Use `espnWnbaTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnWnbaTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -29931,6 +29963,8 @@ export interface WnbaWrappers {
   wnba_stats_franchiseplayers: SectionedWrapper<WnbaStatsFranchiseplayersRow[] | ParsedTables, {}, WnbaStatsFranchiseplayersParams>;
   /** WNBA Stats API (stats.wnba.com) — gamerotation. `GET https://stats.wnba.com/stats/gamerotation` */
   wnba_stats_gamerotation: SectionedWrapper<WnbaStatsGamerotationTables | Row[], WnbaStatsGamerotationTables, WnbaStatsGamerotationParams>;
+  /** WNBA Stats API (stats.wnba.com) — gravityleaders. `GET https://stats.wnba.com/stats/gravityleaders` */
+  wnba_stats_gravityleaders: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsGravityleadersParams>;
   /** WNBA Stats API (stats.wnba.com) — homepageleaders. `GET https://stats.wnba.com/stats/homepageleaders` */
   wnba_stats_homepageleaders: SectionedWrapper<WnbaStatsHomepageleadersTables | Row[], WnbaStatsHomepageleadersTables, WnbaStatsHomepageleadersParams>;
   /** WNBA Stats API (stats.wnba.com) — homepagev2. `GET https://stats.wnba.com/stats/homepagev2` */
@@ -30037,6 +30071,8 @@ export interface WnbaWrappers {
   wnba_stats_shotchartleaguewide: SectionedWrapper<WnbaStatsShotchartleaguewideRow[] | ParsedTables, {}, WnbaStatsShotchartleaguewideParams>;
   /** WNBA Stats API (stats.wnba.com) — shotchartlineupdetail. `GET https://stats.wnba.com/stats/shotchartlineupdetail` */
   wnba_stats_shotchartlineupdetail: SectionedWrapper<WnbaStatsShotchartlineupdetailTables | Row[], WnbaStatsShotchartlineupdetailTables, WnbaStatsShotchartlineupdetailParams>;
+  /** WNBA Stats API (stats.wnba.com) — shotqualityleaders. `GET https://stats.wnba.com/stats/shotqualityleaders` */
+  wnba_stats_shotqualityleaders: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsShotqualityleadersParams>;
   /** WNBA Stats API (stats.wnba.com) — teamdashboardbyclutch. `GET https://stats.wnba.com/stats/teamdashboardbyclutch` */
   wnba_stats_teamdashboardbyclutch: SectionedWrapper<WnbaStatsTeamdashboardbyclutchTables | Row[], WnbaStatsTeamdashboardbyclutchTables, WnbaStatsTeamdashboardbyclutchParams>;
   /** WNBA Stats API (stats.wnba.com) — teamdashboardbygamesplits. `GET https://stats.wnba.com/stats/teamdashboardbygamesplits` */
@@ -30153,6 +30189,8 @@ export interface WnbaWrappers {
   wnbaStatsFranchiseplayers: SectionedWrapper<WnbaStatsFranchiseplayersRow[] | ParsedTables, {}, WnbaStatsFranchiseplayersParams>;
   /** WNBA Stats API (stats.wnba.com) — gamerotation. `GET https://stats.wnba.com/stats/gamerotation` */
   wnbaStatsGamerotation: SectionedWrapper<WnbaStatsGamerotationTables | Row[], WnbaStatsGamerotationTables, WnbaStatsGamerotationParams>;
+  /** WNBA Stats API (stats.wnba.com) — gravityleaders. `GET https://stats.wnba.com/stats/gravityleaders` */
+  wnbaStatsGravityleaders: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsGravityleadersParams>;
   /** WNBA Stats API (stats.wnba.com) — homepageleaders. `GET https://stats.wnba.com/stats/homepageleaders` */
   wnbaStatsHomepageleaders: SectionedWrapper<WnbaStatsHomepageleadersTables | Row[], WnbaStatsHomepageleadersTables, WnbaStatsHomepageleadersParams>;
   /** WNBA Stats API (stats.wnba.com) — homepagev2. `GET https://stats.wnba.com/stats/homepagev2` */
@@ -30259,6 +30297,8 @@ export interface WnbaWrappers {
   wnbaStatsShotchartleaguewide: SectionedWrapper<WnbaStatsShotchartleaguewideRow[] | ParsedTables, {}, WnbaStatsShotchartleaguewideParams>;
   /** WNBA Stats API (stats.wnba.com) — shotchartlineupdetail. `GET https://stats.wnba.com/stats/shotchartlineupdetail` */
   wnbaStatsShotchartlineupdetail: SectionedWrapper<WnbaStatsShotchartlineupdetailTables | Row[], WnbaStatsShotchartlineupdetailTables, WnbaStatsShotchartlineupdetailParams>;
+  /** WNBA Stats API (stats.wnba.com) — shotqualityleaders. `GET https://stats.wnba.com/stats/shotqualityleaders` */
+  wnbaStatsShotqualityleaders: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsShotqualityleadersParams>;
   /** WNBA Stats API (stats.wnba.com) — teamdashboardbyclutch. `GET https://stats.wnba.com/stats/teamdashboardbyclutch` */
   wnbaStatsTeamdashboardbyclutch: SectionedWrapper<WnbaStatsTeamdashboardbyclutchTables | Row[], WnbaStatsTeamdashboardbyclutchTables, WnbaStatsTeamdashboardbyclutchParams>;
   /** WNBA Stats API (stats.wnba.com) — teamdashboardbygamesplits. `GET https://stats.wnba.com/stats/teamdashboardbygamesplits` */
@@ -30489,7 +30529,7 @@ export interface WwcWrappers {
   espn_wwc_player_gamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WWC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}` */
   espn_wwc_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WWC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}/news` */
+  /** WWC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}/news` @deprecated Use `espnWwcPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_wwc_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WWC — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/athletes/{athlete_id}/notes` */
   espn_wwc_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -30593,7 +30633,7 @@ export interface WwcWrappers {
   espn_wwc_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** WWC — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/leaders` @deprecated Use `espnWwcSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_wwc_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** WWC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/news` @deprecated Use `espnWwcNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** WWC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/news` @deprecated Use `espnWwcNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_wwc_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** WWC — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/record` @deprecated Use `espnWwcTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_wwc_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -30801,7 +30841,7 @@ export interface WwcWrappers {
   espnWwcPlayerGamelog: Wrapper<Row[], EspnAthleteGamelogParams>;
   /** WWC — player info (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}` */
   espnWwcPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
-  /** WWC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}/news` */
+  /** WWC — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/athletes/{athlete_id}/news` @deprecated Use `espnWwcPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnWwcPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** WWC — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwc/athletes/{athlete_id}/notes` */
   espnWwcPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -30905,7 +30945,7 @@ export interface WwcWrappers {
   espnWwcTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** WWC — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/leaders` @deprecated Use `espnWwcSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnWwcTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** WWC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/news` @deprecated Use `espnWwcNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** WWC — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/news` @deprecated Use `espnWwcNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnWwcTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** WWC — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.wwc/teams/{team_id}/record` @deprecated Use `espnWwcTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnWwcTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;
@@ -31121,7 +31161,7 @@ export interface XflWrappers {
   espn_xfl_player_info: Wrapper<Row[], EspnAthleteInfoParams>;
   /** XFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/xfl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espn_xfl_player_injuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** XFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/athletes/{athlete_id}/news` */
+  /** XFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/athletes/{athlete_id}/news` @deprecated Use `espnXflPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espn_xfl_player_news: Wrapper<Row[], EspnAthleteNewsParams>;
   /** XFL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/xfl/athletes/{athlete_id}/notes` */
   espn_xfl_player_notes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -31225,7 +31265,7 @@ export interface XflWrappers {
   espn_xfl_team_injuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** XFL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/teams/{team_id}/leaders` @deprecated Use `espnXflSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espn_xfl_team_leaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** XFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/teams/{team_id}/news` @deprecated Use `espnXflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** XFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/teams/{team_id}/news` @deprecated Use `espnXflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espn_xfl_team_news: Wrapper<Row[], EspnTeamNewsParams>;
   /** XFL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/teams/{team_id}/record` @deprecated Use `espnXflTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espn_xfl_team_record: Wrapper<Row[], EspnTeamRecordParams>;
@@ -31437,7 +31477,7 @@ export interface XflWrappers {
   espnXflPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams>;
   /** XFL — player injuries (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/xfl/seasons/{season}/athletes/{athlete_id}/injuries` */
   espnXflPlayerInjuries: Wrapper<Row[], EspnAthleteInjuriesParams>;
-  /** XFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/athletes/{athlete_id}/news` */
+  /** XFL — player news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/athletes/{athlete_id}/news` @deprecated Use `espnXflPlayerOverview` instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
   espnXflPlayerNews: Wrapper<Row[], EspnAthleteNewsParams>;
   /** XFL — player notes (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/xfl/athletes/{athlete_id}/notes` */
   espnXflPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams>;
@@ -31541,7 +31581,7 @@ export interface XflWrappers {
   espnXflTeamInjuries: Wrapper<Row[], EspnTeamInjuriesParams>;
   /** XFL — team leaders (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/teams/{team_id}/leaders` @deprecated Use `espnXflSeasonTypeLeaders` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
   espnXflTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams>;
-  /** XFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/teams/{team_id}/news` @deprecated Use `espnXflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+  /** XFL — team news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/teams/{team_id}/news` @deprecated Use `espnXflNews` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
   espnXflTeamNews: Wrapper<Row[], EspnTeamNewsParams>;
   /** XFL — team record (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/football/xfl/teams/{team_id}/record` @deprecated Use `espnXflTeam` instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
   espnXflTeamRecord: Wrapper<Row[], EspnTeamRecordParams>;

@@ -842,7 +842,7 @@ const rows = await sdv.pwhl.loadPwhlRosters({ seasons: 2024 });
 | `player_id` | `string` | Unique player identifier. |
 | `first_name` | `string` | Player first name. |
 | `last_name` | `string` | Player last name. |
-| `jersey_number` | `number` | Jersey number. |
+| `jersey_number` | `number \| bigint` | Jersey number. |
 | `position` | `string` | Player position. |
 | `birth_date` | `string` | Player birth date. |
 | `season` | `number` | Season year (echoed from arg). |

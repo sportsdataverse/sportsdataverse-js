@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 38 dataset loaders for `sdv.wnba`: each reads a published
+// 42 dataset loaders for `sdv.wnba`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -28,6 +28,10 @@ import type {
   LoadWnbaTeamCrosswalkRow,
   LoadWnbaPlayerCoreRow,
   LoadWnbaPlayerImpactRow,
+  LoadWnbaCurrentImpactRow,
+  LoadWnbaShotValuePlayersRow,
+  LoadWnbaShotValueTeamsRow,
+  LoadWnbaPlaytypeImpactRow,
   LoadWnbaStatsCoachesRow,
   LoadWnbaStatsDraftRow,
   LoadWnbaStatsGameRostersRow,
@@ -101,6 +105,8 @@ const LOAD_WNBA_SCHEDULE: ReleaseLoaderDef = {"fn":"load_wnba_schedule","url":"h
  * Load `espn_wnba_schedules` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wnba_schedules
+ *
+ * Note: type_abbreviation and type_id differ from the release for the 2001 and 2002 All-Star games, which ESPN files as STD: the loader types them ALLSTAR (type_id 4); sportsdataverse._common.schedule_types.STD_TYPED_EXHIBITIONS lists them.
  *
  * @param opts.seasons - a season or a list of seasons (>= 1997); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -436,6 +442,102 @@ const LOAD_WNBA_PLAYER_IMPACT: ReleaseLoaderDef = {"fn":"load_wnba_player_impact
 export const loadWnbaPlayerImpact = seasonLoader<LoadWnbaPlayerImpactRow>(LOAD_WNBA_PLAYER_IMPACT);
 /** snake_case alias of {@link loadWnbaPlayerImpact} (py/R parity). */
 export const load_wnba_player_impact = loadWnbaPlayerImpact;
+
+const LOAD_WNBA_CURRENT_IMPACT: ReleaseLoaderDef = {"fn":"load_wnba_current_impact","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_current_impact/wnba_current_impact_{season}.parquet","minSeason":2007};
+
+/**
+ * Load `wnba_current_impact` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_current_impact
+ *
+ * Note: One row per player per as_of date (weekly, plus the day after the season's last game): the player's current impact entering that date, from the box prior and the games played before it. Filter to one as_of for a point-in-time table; never use a row whose as_of is after the decision date. Lists players whose last game is within 365 days of as_of; only regular-season games count.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2007); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2007.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wnba.loadWnbaCurrentImpact({ seasons: 2026 });
+ */
+export const loadWnbaCurrentImpact = seasonLoader<LoadWnbaCurrentImpactRow>(LOAD_WNBA_CURRENT_IMPACT);
+/** snake_case alias of {@link loadWnbaCurrentImpact} (py/R parity). */
+export const load_wnba_current_impact = loadWnbaCurrentImpact;
+
+const LOAD_WNBA_SHOT_VALUE_PLAYERS: ReleaseLoaderDef = {"fn":"load_wnba_shot_value_players","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_shot_value/wnba_shot_value_players_{season}.parquet","minSeason":1997};
+
+/**
+ * Load `wnba_shot_value` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_shot_value
+ *
+ * Note: One row per shooter per season: points above the zone model's expectation and shot-selection quality.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1997); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1997.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wnba.loadWnbaShotValuePlayers({ seasons: 2026 });
+ */
+export const loadWnbaShotValuePlayers = seasonLoader<LoadWnbaShotValuePlayersRow>(LOAD_WNBA_SHOT_VALUE_PLAYERS);
+/** snake_case alias of {@link loadWnbaShotValuePlayers} (py/R parity). */
+export const load_wnba_shot_value_players = loadWnbaShotValuePlayers;
+
+const LOAD_WNBA_SHOT_VALUE_TEAMS: ReleaseLoaderDef = {"fn":"load_wnba_shot_value_teams","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_shot_value/wnba_shot_value_teams_{season}.parquet","minSeason":1997};
+
+/**
+ * Load `wnba_shot_value` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_shot_value
+ *
+ * Note: One row per team per season: points above the zone model's expectation.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1997); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1997.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wnba.loadWnbaShotValueTeams({ seasons: 2026 });
+ */
+export const loadWnbaShotValueTeams = seasonLoader<LoadWnbaShotValueTeamsRow>(LOAD_WNBA_SHOT_VALUE_TEAMS);
+/** snake_case alias of {@link loadWnbaShotValueTeams} (py/R parity). */
+export const load_wnba_shot_value_teams = loadWnbaShotValueTeams;
+
+const LOAD_WNBA_PLAYTYPE_IMPACT: ReleaseLoaderDef = {"fn":"load_wnba_playtype_impact","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_playtype_impact/wnba_playtype_impact_matchup_drapm_{season}.parquet","minSeason":2023};
+
+/**
+ * Load `wnba_playtype_impact` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_playtype_impact
+ *
+ * Note: One row per defender per season: matchup defensive RAPM (matchup_drapm) from stats.wnba.com's matchup data, which starts in 2023.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2023); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2023.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wnba.loadWnbaPlaytypeImpact({ seasons: 2026 });
+ */
+export const loadWnbaPlaytypeImpact = seasonLoader<LoadWnbaPlaytypeImpactRow>(LOAD_WNBA_PLAYTYPE_IMPACT);
+/** snake_case alias of {@link loadWnbaPlaytypeImpact} (py/R parity). */
+export const load_wnba_playtype_impact = loadWnbaPlaytypeImpact;
 
 const LOAD_WNBA_STATS_COACHES: ReleaseLoaderDef = {"fn":"load_wnba_stats_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_stats_coaches/coaches_{season}.parquet","minSeason":1997};
 

@@ -116,6 +116,7 @@ GOLF — news (ESPN site.api.espn.com).
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `pga`). One of `pga`, `lpga`, `liv`, `eur`, `champions-tour`, `ntw` (Korn Ferry), `tgl`, `wtgl`, `mens-olympics-golf` or `womens-olympics-golf`: the ten https://sports.core.api.espn.com/v2/sports/golf/leagues lists. |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `50` |
+| `team` | `team` | no | `number \| string` — ESPN team id; only that team's articles. Omitted, the whole league's feed |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_news`):

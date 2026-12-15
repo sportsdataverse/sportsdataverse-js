@@ -123,6 +123,9 @@ export type WnbaStatsFranchiseplayersParams = OptionalParams<{ league_id: number
 /** Params of `wnba_stats_gamerotation` (`GET https://stats.wnba.com/stats/gamerotation`). */
 export type WnbaStatsGamerotationParams = OptionalParams<{ game_id: number | string; league_id: number | string }> & WnbaStatsControls;
 
+/** Params of `wnba_stats_gravityleaders` (`GET https://stats.wnba.com/stats/gravityleaders`). */
+export type WnbaStatsGravityleadersParams = OptionalParams<{ league_id: number | string; season: number | string; season_type: number | string; team_id_nullable: number | string }> & WnbaStatsControls;
+
 /** Params of `wnba_stats_homepageleaders` (`GET https://stats.wnba.com/stats/homepageleaders`). */
 export type WnbaStatsHomepageleadersParams = OptionalParams<{ game_scope_detailed: number | string; league_id: number | string; player_or_team: number | string; player_scope: number | string; season: number | string; season_type_playoffs: number | string; stat_category: number | string }> & WnbaStatsControls;
 
@@ -281,6 +284,9 @@ export type WnbaStatsShotchartleaguewideParams = OptionalParams<{ league_id: num
 
 /** Params of `wnba_stats_shotchartlineupdetail` (`GET https://stats.wnba.com/stats/shotchartlineupdetail`). */
 export type WnbaStatsShotchartlineupdetailParams = OptionalParams<{ context_filter_nullable: number | string; context_measure_detailed: number | string; date_from_nullable: number | string; date_to_nullable: number | string; group_id: number | string; game_id_nullable: number | string; game_segment_nullable: number | string; last_n_games_nullable: number | string; league_id: number | string; location_nullable: number | string; month_nullable: number | string; opponent_team_id_nullable: number | string; outcome_nullable: number | string; period: number | string; season: number | string; season_segment_nullable: number | string; season_type_all_star: number | string; team_id_nullable: number | string; vs_conference_nullable: number | string; vs_division_nullable: number | string }> & WnbaStatsControls;
+
+/** Params of `wnba_stats_shotqualityleaders` (`GET https://stats.wnba.com/stats/shotqualityleaders`). */
+export type WnbaStatsShotqualityleadersParams = OptionalParams<{ league_id: number | string; season: number | string; season_type: number | string; team_id_nullable: number | string }> & WnbaStatsControls;
 
 /** Params of `wnba_stats_teamdashboardbyclutch` (`GET https://stats.wnba.com/stats/teamdashboardbyclutch`). */
 export type WnbaStatsTeamdashboardbyclutchParams = OptionalParams<{ date_from: number | string; date_to: number | string; game_segment: number | string; last_n_games: number | string; league_id: number | string; location: number | string; measure_type: number | string; month: number | string; opponent_team_id: number | string; outcome: number | string; po_round: number | string; pace_adjust: number | string; per_mode: number | string; period: number | string; plus_minus: number | string; rank: number | string; season: number | string; season_segment: number | string; season_type: number | string; shot_clock_range: number | string; team_id: number | string; vs_conference: number | string; vs_division: number | string }> & WnbaStatsControls;

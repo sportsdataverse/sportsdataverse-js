@@ -14,10 +14,10 @@ sport_overrides:
 endpoints:
   athlete_awards: parse_items
   athlete_bio: parse_single_entity
-  athlete_career_stats: parse_items
+  athlete_career_stats: parse_athlete_career_stats
   athlete_contracts: parse_items
   athlete_core: parse_single_entity
-  athlete_eventlog: parse_items
+  athlete_eventlog: parse_athlete_eventlog
   athlete_gamelog: parse_athlete_gamelog
   athlete_hotzones: parse_single_entity
   athlete_info: parse_single_entity
@@ -109,7 +109,7 @@ endpoints:
   season_teams: parse_items
   season_type: parse_single_entity
   season_type_corrections: parse_items
-  season_type_leaders: parse_items
+  season_type_leaders: parse_core_leaders
   season_types: parse_items
   season_week: parse_single_entity
   season_week_events: parse_items

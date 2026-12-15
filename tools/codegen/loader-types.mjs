@@ -45,16 +45,36 @@ function valueType(name, dtype, where) {
   throw new Error(`loader types: ${where}.${name}: no TypeScript type for polars dtype ${dtype}`);
 }
 
-/** The TypeScript of one loader column (see the header). */
-export function loaderColumnType(name, dtype, where = "") {
-  return dtype === "Null" ? "unknown" : `${valueType(name, dtype, where)} | null`;
+/**
+ * The TypeScript of one loader column (see the header). `also`: a second dtype the
+ * published release still holds (tools/codegen/overlay/loader_schemas.yaml); the union.
+ */
+export function loaderColumnType(name, dtype, where = "", also = undefined) {
+  if (dtype === "Null") return "unknown";
+  const types = [valueType(name, dtype, where)];
+  if (also) for (const t of valueType(name, also, where).split(" | ")) if (!types[0].split(" | ").includes(t)) types.push(t);
+  return `${types.join(" | ")} | null`;
 }
 
-/** tools/codegen/schemas/loader_schemas.yaml: `load_* -> [{ name, type }]`. */
+/**
+ * tools/codegen/schemas/loader_schemas.yaml: `load_* -> [{ name, type, also? }]`, with the
+ * JS-owned overlay (tools/codegen/overlay/loader_schemas.yaml) setting `also` on a column.
+ */
 export function loadLoaderSchemas(schemasDir) {
   const file = join(schemasDir, "loader_schemas.yaml");
   if (!existsSync(file)) throw new Error(`loader types: ${file} is missing (vendored from sdv-py; run npm run vendor)`);
-  return parse(readFileSync(file, "utf8"));
+  const schemas = parse(readFileSync(file, "utf8"));
+  const overlay = join(schemasDir, "..", "overlay", "loader_schemas.yaml");
+  for (const [fn, cols] of Object.entries(existsSync(overlay) ? (parse(readFileSync(overlay, "utf8")) ?? {}) : {})) {
+    for (const [name, patch] of Object.entries(cols ?? {})) {
+      const col = Array.isArray(schemas[fn]) ? schemas[fn].find((c) => c.name === name) : undefined;
+      if (!col) throw new Error(`overlay/loader_schemas.yaml: ${fn}.${name} is not in the vendored loader schemas; drop the entry`);
+      if (!patch?.also || patch.also === col.type)
+        throw new Error(`overlay/loader_schemas.yaml: ${fn}.${name}.also must name a dtype other than the vendored ${col.type}; drop the entry`);
+      col.also = patch.also;
+    }
+  }
+  return schemas;
 }
 
 /**
@@ -83,8 +103,9 @@ export function renderLoaderRows(ns, loaders, schemas, describe) {
     // `describe(ld, cols)`: the columns with descriptions (tools/codegen/descriptions.mjs).
     for (const c of describe ? describe(ld, cols) : cols) {
       const desc = c.description ? `${String(c.description).replace(/\*\//g, "*\\/").replace(/\s+/g, " ").trim()} ` : "";
-      body += `  /** ${desc}\`${c.type}\`${isIdColumn(c.name) ? " (an id)" : ""} */\n`;
-      body += `  ${tsKey(c.name)}?: ${loaderColumnType(c.name, c.type, ld.fn)};\n`;
+      const also = c.also ? ` (published seasons may still hold \`${c.also}\`)` : "";
+      body += `  /** ${desc}\`${c.type}\`${also}${isIdColumn(c.name) ? " (an id)" : ""} */\n`;
+      body += `  ${tsKey(c.name)}?: ${loaderColumnType(c.name, c.type, ld.fn, c.also)};\n`;
     }
     body += "  /** A column the loader schema does not list (a release adds columns over the seasons). */\n";
     body += "  [column: string]: unknown;\n}\n";

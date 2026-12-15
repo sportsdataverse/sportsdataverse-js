@@ -397,7 +397,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `position_group` | character | Roster table the player came from, named from its header (e.g. 'OFFENSE', 'DEFENSE', 'SPECIAL TEAMS'). |
+| `position_group` | character | Roster section the athlete is listed under, as the payload labels it (e.g., "Pitchers", "offense", "OFFENSE"). |
 | `player` | character | Player's display name from the first column. |
 | `pos` | character | Position abbreviation from the POS column (e.g. 'WR'). |
 | `age` | character | Athlete age in years. |

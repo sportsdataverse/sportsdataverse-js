@@ -399,6 +399,9 @@ function mapQueryParams(ep, api) {
     queryKey: p.query_key ?? p.name, // sdv-py spec.py: a param with no query_key sends its own name
     ...(p.default !== undefined ? { default: p.default } : {}),
     ...mapTransform(ep, p, api),
+    // sdv-py: `None` sends nothing. A param some league defaults (league_defaults) honours an explicit
+    // `null` in every league, not only the defaulted ones (athletes_index `active=None` = every athlete).
+    ...(Object.values(ep.league_defaults ?? {}).some((d) => d && p.name in d) ? { nullOmits: true } : {}),
   }));
 }
 
@@ -988,7 +991,9 @@ function paramDescription(specKey, p, kind, apiLabel = "") {
   else if (kind === "path") bits.push(`the \`{${p.name}}\` path segment`);
   else bits.push(`the \`${p.queryKey || p.name}\`${apiLabel ? ` ${apiLabel}` : ""} query parameter`);
   if (p.required === false || (kind === "path" && (p.default !== undefined || p.defaultFrom !== undefined))) bits.push("optional");
-  if (p.default !== undefined) bits.push(p.leagueDefault ? `default \`${p.default}\` for this league (\`null\` omits it)` : `default \`${p.default}\``);
+  if (p.leagueDefault && p.default === null) bits.push("not sent for this league unless you pass it");
+  else if (p.default !== undefined)
+    bits.push(`default \`${p.default}\`${p.leagueDefault ? " for this league" : ""}${p.leagueDefault || p.nullOmits ? " (`null` omits it)" : ""}`);
   else if (p.defaultFrom !== undefined) bits.push(`default from \`${p.defaultFrom}\``);
   if (y?.example !== undefined && y?.example !== null) bits.push(`e.g. \`${y.example}\``);
   return { ts, text: bits.join("; ") };

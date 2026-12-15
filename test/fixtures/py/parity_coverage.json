@@ -1,16 +1,16 @@
 {
   "_doc": "Parser-parity coverage of the vendored py returns tables, written by test/parsers/parity.test.js (SDV_PARITY_WRITE=1). py_tables = documented (attached, with columns) + no_schema (attached, missing or empty schema file) + incompatible (schema_compatible: false or schema_incompatible) + overridden (parser_overrides) + overlay_schema (the overlay attaches a JS-owned schema) + undeclared (no declaration). verified = documented endpoints checked on a real sdv-py capture; generated row types are emitted only for verified_endpoints, and each listed unexercised column (null in every capture, so its type is unchecked) must be typed unknown. A kind: frames schema counts the columns of every frame, and lists its unexercised ones as <section>.<column>. One with frames_by (a single table, the frame a request parameter picks) is always unverified: a capture records no request parameter to pick it by.",
-  "source_ref": "40159bbf647daa4971b482c2f559e685ff33b6b2",
+  "source_ref": "76420aa4935d18b64f2f425c6675b7a551ae6107",
   "totals": {
-    "py_tables": 1124,
-    "documented": 638,
-    "no_schema": 79,
+    "py_tables": 1132,
+    "documented": 647,
+    "no_schema": 78,
     "incompatible": 215,
     "overridden": 26,
     "overlay_schema": 0,
     "undeclared": 166,
     "verified": 449,
-    "unverified": 189,
+    "unverified": 198,
     "unexercised_columns": 1819
   },
   "families": {
@@ -490,15 +490,15 @@
       }
     },
     "nba_stats": {
-      "py_tables": 128,
-      "documented": 127,
+      "py_tables": 134,
+      "documented": 133,
       "no_schema": 0,
       "incompatible": 1,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 126,
-      "unverified": 1,
+      "unverified": 7,
       "verified_endpoints": {
         "alltimeleadersgrids": {
           "columns": 95,
@@ -2792,14 +2792,14 @@
     },
     "on3": {
       "py_tables": 78,
-      "documented": 23,
-      "no_schema": 48,
+      "documented": 24,
+      "no_schema": 47,
       "incompatible": 7,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 23,
-      "unverified": 0,
+      "unverified": 1,
       "verified_endpoints": {
         "collective_groups": {
           "columns": 94,
@@ -3301,15 +3301,15 @@
       "verified_endpoints": {}
     },
     "wnba_stats": {
-      "py_tables": 111,
-      "documented": 111,
+      "py_tables": 113,
+      "documented": 113,
       "no_schema": 0,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 110,
-      "unverified": 1,
+      "unverified": 3,
       "verified_endpoints": {
         "alltimeleadersgrids": {
           "columns": 95,

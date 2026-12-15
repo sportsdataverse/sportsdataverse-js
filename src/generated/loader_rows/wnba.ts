@@ -81,13 +81,13 @@ export interface LoadWnbaPbpRow {
   away_team_abbrev?: string | null;
   /** Alternate versions of the away team abbreviation `String` */
   away_team_name_alt?: string | null;
-  /** Game spread in (-X Team) format. There are almost none, I would recommend not trusting any of these three columns `Float64` */
+  /** The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. `Float64` */
   game_spread?: number | null;
-  /** Logical (TRUE/FALSE) indicating whether the home team is favored `Boolean` */
+  /** TRUE when the home team is favored by the line (home_team_spread > 0; a pick'em keeps the stored flag). Null when the game has no line. `Boolean` */
   home_favorite?: boolean | null;
   /** Logical (TRUE/FALSE) indicating whether the spread was available from ESPN. Basically, I would just not recommend using any of the spread information, I think I defaulted a lot of them to -2.5 for the home team. Most games probably do not have spread information. This column should really be listed first `Boolean` */
   game_spread_available?: boolean | null;
-  /** The game spread with respect to the home team `Float64` */
+  /** The line as the expected home margin (positive = home favored, negative = away favored). Null when the game has no line. `Float64` */
   home_team_spread?: number | null;
   /** Quarter of the game `Int32` */
   qtr?: number | null;
@@ -1333,6 +1333,122 @@ export interface LoadWnbaPlayerImpactRow {
   [column: string]: unknown;
 }
 
+/** One row of `sdv.wnba.loadWnbaCurrentImpact` (`wnba_current_impact`; sdv-py loader schema `load_wnba_current_impact`). */
+export interface LoadWnbaCurrentImpactRow {
+  /** WNBA stats person id. `Int64` (an id) */
+  player_id?: string | null;
+  /** The rating date: only games dated strictly before it are used. `Date` */
+  as_of?: Date | null;
+  /** Season of the as_of dates (calendar year). `Int64` */
+  season?: number | bigint | null;
+  /** Expected offensive impact per 100 on as_of: o_prior plus the Kalman-filtered offensive deviation from it. `Float64` */
+  o_current_impact?: number | null;
+  /** Expected defensive impact per 100 on as_of (positive = good defense): d_prior plus the filtered defensive deviation. `Float64` */
+  d_current_impact?: number | null;
+  /** o_current_impact + d_current_impact. `Float64` */
+  current_impact?: number | null;
+  /** The offensive box prior in force on as_of (the latest prior_date on or before it), per 100. `Float64` */
+  o_prior?: number | null;
+  /** The defensive box prior in force on as_of, per 100 (positive = good defense). `Float64` */
+  d_prior?: number | null;
+  /** Offensive possessions this season before as_of (0 for a player carried from an earlier season who has not played in this one). `Int64` */
+  off_poss?: number | bigint | null;
+  /** Defensive possessions this season before as_of. `Int64` */
+  def_poss?: number | bigint | null;
+  /** Date of the player's last game before as_of in the input. `Date` */
+  last_game_date?: Date | null;
+  /** Prior weight of o_current_impact (0-1): the offensive deviation's posterior variance over its variance with no game updates. Equals the box prior's weight in the estimate while the prior is fixed and no shock falls between the player's games, and sits above it with shocks. Near 1 for a player with few games; falls as the player's games (this season's and carried earlier ones) accumulate, and a season, team-change or drift shock raises it. `Float64` */
+  o_prior_weight?: number | null;
+  /** Prior weight of d_current_impact (0-1): the same variance ratio for the defensive deviation. `Float64` */
+  d_prior_weight?: number | null;
+  /** Prior weight of current_impact (0-1): the net (offense + defense) deviation's posterior variance over its no-update variance. `Float64` */
+  prior_weight?: number | null;
+  /** Posterior SD of o_current_impact (per 100): the filter's own uncertainty, taking the box prior as known and the fitted shock SDs and points variance as true, so a floor on the error rather than a resampled interval. Falls as the player's games accumulate. `Float64` */
+  o_current_impact_sd?: number | null;
+  /** Posterior SD of d_current_impact (per 100), as o_current_impact_sd. `Float64` */
+  d_current_impact_sd?: number | null;
+  /** Posterior SD of current_impact (per 100): the net deviation's, with the offense-defense covariance. `Float64` */
+  current_impact_sd?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.wnba.loadWnbaShotValuePlayers` (`wnba_shot_value`; sdv-py loader schema `load_wnba_shot_value_players`). */
+export interface LoadWnbaShotValuePlayersRow {
+  /** WNBA season (calendar year; 2026 = the 2026 season). `Int64` */
+  season?: number | bigint | null;
+  /** WNBA stats person id of the shooter (no name column: the shots carry surnames only). `Int64` (an id) */
+  player_id?: string | null;
+  /** Regular-season field-goal attempts (two and three) with a team and shooter. Every shooter with 1 or more attempts is listed (no minimum; the NBA table lists 50 or more). `Int64` */
+  fga?: number | bigint | null;
+  /** Field goals made. `Int64` */
+  fgm?: number | bigint | null;
+  /** Field-goal points scored (free throws excluded). `Float64` */
+  points?: number | null;
+  /** Expected field-goal points: each attempt's zone make rate that season x its value. `Float64` */
+  xpoints?: number | null;
+  /** Expected makes: the sum of each attempt's zone make rate (the league's make rate in that zone that season, from the same shots). `Float64` */
+  exp_makes?: number | null;
+  /** points minus xpoints. Positive = scored more than the zones' league rates imply. `Float64` */
+  points_above_expected?: number | null;
+  /** Makes above expected per attempt, (fgm - exp_makes) / fga, as a fraction (0.05 = 5 points of FG%). `Float64` */
+  raw_above_pct?: number | null;
+  /** raw_above_pct shrunk toward 0 by fga / (fga + 60), a fraction; k = 60 is a placeholder, not fitted on WNBA data. Positive = better shooter than their zones' league rates. `Float64` */
+  talent_pct?: number | null;
+  /** Mean expected points per attempt: the value of the zones they shoot from, independent of makes. `Float64` */
+  xev_per_shot?: number | null;
+  /** League mean expected points per regular-season attempt that season; the same on every row. `Float64` */
+  league_xev_per_shot?: number | null;
+  /** xev_per_shot minus league_xev_per_shot, points per shot. Positive = higher-value zones than the league average. `Float64` */
+  selection_quality?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.wnba.loadWnbaShotValueTeams` (`wnba_shot_value`; sdv-py loader schema `load_wnba_shot_value_teams`). */
+export interface LoadWnbaShotValueTeamsRow {
+  /** WNBA season (calendar year; 2026 = the 2026 season). `Int64` */
+  season?: number | bigint | null;
+  /** WNBA stats team id. `Int64` (an id) */
+  team_id?: string | null;
+  /** Team three-letter code from the shots table. `String` */
+  team_tricode?: string | null;
+  /** Regular-season field-goal attempts (two and three) with a team and shooter. `Int64` */
+  fga?: number | bigint | null;
+  /** Field goals made. `Int64` */
+  fgm?: number | bigint | null;
+  /** Field-goal points scored (free throws excluded). `Float64` */
+  points?: number | null;
+  /** Expected field-goal points: each attempt's zone make rate that season x its value. `Float64` */
+  xpoints?: number | null;
+  /** points minus xpoints. Positive = scored more than the zones' league rates imply. `Float64` */
+  points_above_expected?: number | null;
+  /** fgm / fga, a fraction. `Float64` */
+  fg_pct?: number | null;
+  /** xpoints / fga: expected points per attempt from the team's shot zones. `Float64` */
+  xev_per_shot?: number | null;
+  /** points / fga: field-goal points per attempt. `Float64` */
+  pps?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.wnba.loadWnbaPlaytypeImpact` (`wnba_playtype_impact`; sdv-py loader schema `load_wnba_playtype_impact`). */
+export interface LoadWnbaPlaytypeImpactRow {
+  /** WNBA season (calendar year; 2026 = the 2026 season). Regular season; stats.wnba.com matchup data starts in 2023. `Int64` */
+  season?: number | bigint | null;
+  /** WNBA stats person id of the defender. `Int64` (an id) */
+  player_id?: string | null;
+  /** Defender's name as the matchups table gives it. `String` */
+  player_name?: string | null;
+  /** Matchup defensive RAPM: points allowed per 100 matchup possessions vs the average rated defender, from a ridge fit with offense and defense effects. Higher = better defense. Point estimate, no standard error. `Float64` */
+  matchup_drapm?: number | null;
+  /** Partial matchup possessions they guarded, summed over the matchup rows the fit used (rows with 25 or more partial possessions). `Float64` */
+  matchup_poss?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
 /** One row of `sdv.wnba.loadWnbaStatsCoaches` (`wnba_stats_coaches`; sdv-py loader schema `load_wnba_stats_coaches`). */
 export interface LoadWnbaStatsCoachesRow {
   /** Unique team identifier. `Int64` (an id) */
@@ -1635,6 +1751,8 @@ export interface LoadWnbaStatsGameLineupsRow {
   game_id?: string | null;
   /** Sequential action number within a game (V3 PBP). `Int64` */
   action_number?: number | bigint | null;
+  /** The pbp row's own event order within the game (absent from releases built before the lineups carried it; null where the pbp had no usable row key). One row per pbp row; action_number repeats on paired events (block + miss, steal + turnover), so join the pbp on (game_id, order_index) when both releases come from the same build. `Int64` */
+  order_index?: number | bigint | null;
   /** Period of the game (1-4 quarters; 5+ for OT). `Int64` */
   period?: number | bigint | null;
   /** stats.wnba.com identifier of home on-court player 1 of 5 for the lineup stint. `Int64` */

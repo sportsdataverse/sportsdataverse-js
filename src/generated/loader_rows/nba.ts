@@ -81,13 +81,13 @@ export interface LoadNbaPbpRow {
   away_team_abbrev?: string | null;
   /** Alternate away team name. `String` */
   away_team_name_alt?: string | null;
-  /** Game spread (signed; positive = home favored). `Float64` */
+  /** The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. `Float64` */
   game_spread?: number | null;
-  /** TRUE if the home team is the betting favorite. `Boolean` */
+  /** TRUE when the home team is favored by the line (home_team_spread > 0; a pick'em keeps the stored flag). Null when the game has no line. `Boolean` */
   home_favorite?: boolean | null;
   /** TRUE if a point spread was available. `Boolean` */
   game_spread_available?: boolean | null;
-  /** Home team's point spread. `Float64` */
+  /** The line as the expected home margin (positive = home favored, negative = away favored). Null when the game has no line. `Float64` */
   home_team_spread?: number | null;
   /** Quarter (1-4) or OT period (5+). `Int32` */
   qtr?: number | null;
@@ -1729,6 +1729,8 @@ export interface LoadNbaStatsGameLineupsRow {
   game_id?: string | null;
   /** Sequential action number within a game (V3 PBP). `Int64` */
   action_number?: number | bigint | null;
+  /** The pbp row's own event order within the game (absent from releases built before the lineups carried it; null where the pbp had no usable row key). One row per pbp row; action_number repeats on paired events (block + miss, steal + turnover), so join the pbp on (game_id, order_index) when both releases come from the same build. `Int64` */
+  order_index?: number | bigint | null;
   /** Period of the game (1-4 quarters; 5+ for OT). `Int64` */
   period?: number | bigint | null;
   /** NBA Stats player id of the home on-court player 1 of 5 for the row. `Int64` */
@@ -3677,6 +3679,472 @@ export interface LoadNbaPlayerImpactRow {
   boban_projected_rating_pct?: number | null;
   /** Percentile of boban_projected_sd_rank, 100 * (n + 1 - rank) / (n + 1): high means a more certain projection (a smaller sd), not a larger one; null where the rank is. `Float64` */
   boban_projected_sd_pct?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaCurrentImpact` (`nba_current_impact`; sdv-py loader schema `load_nba_current_impact`). */
+export interface LoadNbaCurrentImpactRow {
+  /** NBA stats person id. `Int64` (an id) */
+  player_id?: string | null;
+  /** The rating date: only games dated strictly before it are used. `Date` */
+  as_of?: Date | null;
+  /** Season of the as_of dates, the ending year (2026 = 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** Expected offensive impact per 100 on as_of: o_prior plus the Kalman-filtered offensive deviation from it. `Float64` */
+  o_current_impact?: number | null;
+  /** Expected defensive impact per 100 on as_of (positive = good defense): d_prior plus the filtered defensive deviation. `Float64` */
+  d_current_impact?: number | null;
+  /** o_current_impact + d_current_impact. `Float64` */
+  current_impact?: number | null;
+  /** The offensive box prior in force on as_of (the latest prior_date on or before it), per 100. `Float64` */
+  o_prior?: number | null;
+  /** The defensive box prior in force on as_of, per 100 (positive = good defense). `Float64` */
+  d_prior?: number | null;
+  /** Offensive possessions this season before as_of (0 for a player carried from an earlier season who has not played in this one). `Int64` */
+  off_poss?: number | bigint | null;
+  /** Defensive possessions this season before as_of. `Int64` */
+  def_poss?: number | bigint | null;
+  /** Date of the player's last game before as_of in the input. `Date` */
+  last_game_date?: Date | null;
+  /** Prior weight of o_current_impact (0-1): the offensive deviation's posterior variance over its variance with no game updates. Equals the box prior's weight in the estimate while the prior is fixed and no shock falls between the player's games, and sits above it with shocks. Near 1 for a player with few games; falls as the player's games (this season's and carried earlier ones) accumulate, and a season, team-change or drift shock raises it. `Float64` */
+  o_prior_weight?: number | null;
+  /** Prior weight of d_current_impact (0-1): the same variance ratio for the defensive deviation. `Float64` */
+  d_prior_weight?: number | null;
+  /** Prior weight of current_impact (0-1): the net (offense + defense) deviation's posterior variance over its no-update variance. `Float64` */
+  prior_weight?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaShotValue` (`nba_shot_value`; sdv-py loader schema `load_nba_shot_value`). */
+export interface LoadNbaShotValueRow {
+  /** NBA season, ending year (2026 = 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** NBA stats person id of the shooter. `Int64` (an id) */
+  player_id?: string | null;
+  /** Shooter's surname as the shots table writes it (e.g. Jokić), from their last attempt for team_id. `String` */
+  player_name?: string | null;
+  /** Team with the player's most regular-season attempts (lowest team id on a tie). `Int64` (an id) */
+  team_id?: string | null;
+  /** Regular-season located field-goal attempts (two and three; only players with 50 or more are listed). `Int64` */
+  n_att?: number | bigint | null;
+  /** Field goals made on those attempts. `Int64` */
+  actual_makes?: number | bigint | null;
+  /** Expected makes: the sum of each attempt's xfg (the shot-make model, recentered to the season's regular-season make rate). `Float64` */
+  exp_makes?: number | null;
+  /** Field-goal points scored minus xpoints over the attempts (free throws excluded). Positive = scored more than the shots' make chances imply. `Float64` */
+  points_above_expected?: number | null;
+  /** Makes above expected per attempt, (actual_makes - exp_makes) / n_att, as a fraction (0.05 = 5 points of FG%). `Float64` */
+  raw_above_pct?: number | null;
+  /** raw_above_pct shrunk toward 0 by n_att / (n_att + 58.1): the regressed shooting-talent estimate, a fraction. Positive = better shooter than their shots' make chances. `Float64` */
+  talent_pct?: number | null;
+  /** Mean expected points per attempt (xfg x shot value): the value of the looks they take, independent of makes. `Float64` */
+  xev_per_shot?: number | null;
+  /** League mean expected points per regular-season attempt that season (every shooter, not only the listed ones); the same on every row. `Float64` */
+  league_xev_per_shot?: number | null;
+  /** xev_per_shot minus league_xev_per_shot, points per shot. Positive = higher-value looks than the league average (rim and three heavy). The model reads the shot type, so this also credits shot type. `Float64` */
+  selection_quality?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaShotXfg` (`nba_shot_value`; sdv-py loader schema `load_nba_shot_xfg`). */
+export interface LoadNbaShotXfgRow {
+  /** NBA stats game id (10-character string, e.g. 0022500001). `String` (an id) */
+  game_id?: string | null;
+  /** NBA season, ending year (2026 = 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** Third digit of the game id: '2' regular season, '4' playoffs, '5' play-in, '6' NBA Cup final. `String` (an id) */
+  season_type_id?: string | null;
+  /** Period of the shot (5 and up are overtimes). `Int64` */
+  period?: number | bigint | null;
+  /** Game clock remaining in the period at the shot, ISO 8601 duration (e.g. PT11M36.00S). `String` */
+  clock?: string | null;
+  /** NBA stats id of the shooting team. `Int64` (an id) */
+  team_id?: string | null;
+  /** NBA stats person id of the shooter (load_nba_shot_value calls it player_id). `Int64` (an id) */
+  person_id?: string | null;
+  /** Points the shot is worth if made (2 or 3). `Int64` */
+  shot_value?: number | bigint | null;
+  /** Shot distance in feet as the play-by-play records it (whole feet). The model does not read it; it uses the distance from x_legacy / y_legacy. `Int64` */
+  shot_distance?: number | bigint | null;
+  /** Shot location, tenths of a foot left or right of the hoop. `Int64` */
+  x_legacy?: number | bigint | null;
+  /** Shot location, tenths of a foot from the hoop toward half court. `Int64` */
+  y_legacy?: number | bigint | null;
+  /** Play-by-play action (Made Shot or Missed Shot). `String` */
+  action_type?: string | null;
+  /** Play-by-play shot type (e.g. Jump Shot, Driving Layup Shot), written by the scorer after the play. `String` */
+  sub_type?: string | null;
+  /** Made or Missed. `String` */
+  shot_result?: string | null;
+  /** Raw make chance (0-1) from the bundled shot-make booster (location, value and shot type; trained on the 2022-23 to 2024-25 regular seasons), before recentering. `Float64` */
+  xfg_booster?: number | null;
+  /** Make chance (0-1): xfg_booster after one logit shift per season so the regular-season mean equals that season's observed regular-season make rate. Every season type gets the same shift. `Float64` */
+  xfg?: number | null;
+  /** Expected points of the attempt: xfg x shot_value. `Float64` */
+  xpoints?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaTrackingValue` (`nba_tracking_value`; sdv-py loader schema `load_nba_tracking_value`). */
+export interface LoadNbaTrackingValueRow {
+  /** NBA season, ending year (2026 = 2025-26). Regular season totals. `Int64` */
+  season?: number | bigint | null;
+  /** NBA stats person id. `Int64` (an id) */
+  player_id?: string | null;
+  /** NBA stats team id on the player's leaguedashptstats row. `Int64` (an id) */
+  team_id?: string | null;
+  /** Player name as stats.nba's tracking tables give it. `String` */
+  player_name?: string | null;
+  /** Role bucket (guard, wing or big) from the season's stats.nba player positions; every baseline below is computed within it. `String` */
+  position_bucket?: string | null;
+  /** Regular-season games played (stats.nba tracking tables). `Int64` */
+  gp?: number | bigint | null;
+  /** Minutes played (season total); the per-36 columns divide by it. `Float64` */
+  min?: number | null;
+  /** Rebounds (null when the Rebounding tracking table does not list the player, as for every reb_* and *reb_oe column). `Float64` */
+  reb?: number | null;
+  /** Rebound chances, stats.nba tracking. `Float64` */
+  reb_chances?: number | null;
+  /** Rebounds per chance in the player's bucket this season (bucket rebounds / bucket chances). `Float64` */
+  reb_baseline_rate?: number | null;
+  /** reb_chances x reb_baseline_rate. `Float64` */
+  reb_expected?: number | null;
+  /** Rebounds over expected: reb - reb_expected. Positive = converts more chances than their bucket; sums to 0 within a bucket. `Float64` */
+  reb_oe?: number | null;
+  /** reb_oe per 36 minutes played. `Float64` */
+  reb_oe_per_36?: number | null;
+  /** Offensive rebounds over expected, the same construction on offensive chances. `Float64` */
+  oreb_oe?: number | null;
+  /** Defensive rebounds over expected, the same construction on defensive chances. `Float64` */
+  dreb_oe?: number | null;
+  /** Regular-season assists, season total (stats.nba Passing tracking measure). `Float64` */
+  ast?: number | null;
+  /** Passes made, stats.nba tracking. `Float64` */
+  passes?: number | null;
+  /** Assists per pass in the player's bucket this season. `Float64` */
+  ast_baseline_rate?: number | null;
+  /** passes x ast_baseline_rate. `Float64` */
+  ast_expected?: number | null;
+  /** Assists over expected: ast - ast_expected. Positive = more assists per pass than their bucket. `Float64` */
+  ast_oe?: number | null;
+  /** ast_oe per 36 minutes played. `Float64` */
+  ast_oe_per_36?: number | null;
+  /** Points created by the player's assists, as stats.nba's Passing table reports it. `Float64` */
+  ast_pts_created?: number | null;
+  /** Drives, stats.nba tracking. `Float64` */
+  drives?: number | null;
+  /** Points the player scored on their drives. `Float64` */
+  drive_pts?: number | null;
+  /** Points per drive in the player's bucket this season. `Float64` */
+  drive_baseline_rate?: number | null;
+  /** drives x drive_baseline_rate. `Float64` */
+  drive_expected?: number | null;
+  /** Drive points over expected: drive_pts - drive_expected. Positive = more points per drive than their bucket. `Float64` */
+  drive_pts_oe?: number | null;
+  /** drive_pts_oe per 36 minutes played. `Float64` */
+  drive_pts_oe_per_36?: number | null;
+  /** Free-throw attempts drawn on drives. `Float64` */
+  drive_fta?: number | null;
+  /** Z-score of drive_fta / drives within the bucket (foul drawing on drives). Null when drives is 0. `Float64` */
+  rim_pressure?: number | null;
+  /** Assists on drives. `Float64` */
+  drive_ast?: number | null;
+  /** Turnovers on drives. `Float64` */
+  drive_tov?: number | null;
+  /** Catch-and-shoot field-goal attempts. `Float64` */
+  cs_fga?: number | null;
+  /** Points on catch-and-shoot attempts. `Float64` */
+  cs_pts?: number | null;
+  /** Catch-and-shoot points over expected: cs_pts - cs_fga x the bucket's points per catch-and-shoot attempt. `Float64` */
+  cs_pts_oe?: number | null;
+  /** Pull-up field-goal attempts. `Float64` */
+  pu_fga?: number | null;
+  /** Points on pull-up attempts. `Float64` */
+  pu_pts?: number | null;
+  /** Pull-up points over expected: pu_pts - pu_fga x the bucket's points per pull-up attempt. `Float64` */
+  pu_pts_oe?: number | null;
+  /** cs_pts_oe / cs_fga minus pu_pts_oe / pu_fga, points per attempt. Positive = their edge comes from catch-and-shoot, negative = off the dribble. Null when either attempt count is 0. `Float64` */
+  shot_diet_delta?: number | null;
+  /** Touches, stats.nba tracking. `Float64` */
+  touches?: number | null;
+  /** Points scored (stats.nba Possessions table). `Float64` */
+  touch_pts?: number | null;
+  /** Points per touch in the player's bucket this season. `Float64` */
+  touch_baseline_rate?: number | null;
+  /** touches x touch_baseline_rate. `Float64` */
+  touch_expected?: number | null;
+  /** Points over expected from touches: touch_pts - touch_expected, a season total in points (not a per-touch rate, despite the name). `Float64` */
+  pts_per_touch_oe?: number | null;
+  /** Time of possession, minutes (stats.nba Possessions table, season total). `Float64` */
+  time_of_poss?: number | null;
+  /** Z-score of touch_pts / time_of_poss within the bucket: scoring per unit of time on the ball. `Float64` */
+  time_of_poss_eff?: number | null;
+  /** Opponent field-goal attempts at the rim defended by the player (stats.nba Defense table). `Float64` */
+  d_fga?: number | null;
+  /** Opponent field goals made at the rim on those attempts. `Float64` */
+  d_fgm?: number | null;
+  /** Opponent FG% at the rim on those attempts, a fraction (stats.nba's value). `Float64` */
+  d_fg_pct?: number | null;
+  /** The bucket's rim FG% allowed this season, a fraction (bucket d_fgm / bucket d_fga): the expected rate. `Float64` */
+  normal_fg_pct?: number | null;
+  /** Points saved at the rim: (normal_fg_pct x d_fga - d_fgm) x 2. Positive = held shooters below their bucket's rate. `Float64` */
+  rim_protect_pts_saved?: number | null;
+  /** rim_protect_pts_saved per 36 minutes played. `Float64` */
+  rim_protect_pts_saved_per_36?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaPlaytype` (`nba_playtype`; sdv-py loader schema `load_nba_playtype`). */
+export interface LoadNbaPlaytypeRow {
+  /** NBA season, ending year (2026 = 2025-26). Regular season only. `Int64` */
+  season?: number | bigint | null;
+  /** NBA stats team id. `Int64` (an id) */
+  team_id?: string | null;
+  /** Team abbreviation from the team game log (its latest game that season). `String` */
+  team_abbreviation?: string | null;
+  /** Opponent-adjusted offense, points per 100 Synergy-tracked possessions: the sum over play types of off_freq x adj_off_ppp x 100. Higher = better offense. Never null. `Float64` */
+  adj_off?: number | null;
+  /** Opponent-adjusted defense, points allowed per 100 Synergy-tracked defensive possessions, weighted by the team's defensive play-type mix (the seven types with defensive data). Lower = better defense. Never null. `Float64` */
+  adj_def?: number | null;
+  /** adj_off minus adj_def, per 100 Synergy possessions. adj_off covers all 11 play types and adj_def only the 7 with defensive data, so the league mean is positive (+4.8 in 2026): rank teams against each other, not against 0. `Float64` */
+  adj_net?: number | null;
+  /** Opponent-adjusted offensive points per possession on cuts (off-ball cuts to the basket): the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_Cut?: number | null;
+  /** Opponent-adjusted offensive points per possession on hand-offs: the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_Handoff?: number | null;
+  /** Opponent-adjusted offensive points per possession on isolations: the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_Isolation?: number | null;
+  /** Opponent-adjusted offensive points per possession on miscellaneous possessions (Synergy's catch-all): the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_Misc?: number | null;
+  /** Opponent-adjusted offensive points per possession on offensive-rebound putbacks: the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_OffRebound?: number | null;
+  /** Opponent-adjusted offensive points per possession on plays coming off an off-ball screen: the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_OffScreen?: number | null;
+  /** Opponent-adjusted offensive points per possession on pick-and-roll ball-handler plays: the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_PRBallHandler?: number | null;
+  /** Opponent-adjusted offensive points per possession on pick-and-roll roll-man plays: the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_PRRollMan?: number | null;
+  /** Opponent-adjusted offensive points per possession on post-ups: the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_Postup?: number | null;
+  /** Opponent-adjusted offensive points per possession on spot-ups: the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_Spotup?: number | null;
+  /** Opponent-adjusted offensive points per possession on transition plays: the team's raw PPP shifted by the league PPP minus its opponents' adjusted defensive PPP on the same play type, recentered so the possession-weighted league mean is unchanged. Null when the team has no Synergy row for it. `Float64` */
+  adj_off_ppp_Transition?: number | null;
+  /** Opponent-adjusted points allowed per possession on cuts (off-ball cuts to the basket). Always null: Synergy publishes no defensive rows for this play type. `Float64` */
+  adj_def_ppp_Cut?: number | null;
+  /** Opponent-adjusted points allowed per possession on hand-offs (lower = better defense), adjusted for the offenses faced. Null when the team has no defensive Synergy row for it. `Float64` */
+  adj_def_ppp_Handoff?: number | null;
+  /** Opponent-adjusted points allowed per possession on isolations (lower = better defense), adjusted for the offenses faced. Null when the team has no defensive Synergy row for it. `Float64` */
+  adj_def_ppp_Isolation?: number | null;
+  /** Opponent-adjusted points allowed per possession on miscellaneous possessions (Synergy's catch-all). Always null: Synergy publishes no defensive rows for this play type. `Float64` */
+  adj_def_ppp_Misc?: number | null;
+  /** Opponent-adjusted points allowed per possession on offensive-rebound putbacks. Always null: Synergy publishes no defensive rows for this play type. `Float64` */
+  adj_def_ppp_OffRebound?: number | null;
+  /** Opponent-adjusted points allowed per possession on plays coming off an off-ball screen (lower = better defense), adjusted for the offenses faced. Null when the team has no defensive Synergy row for it. `Float64` */
+  adj_def_ppp_OffScreen?: number | null;
+  /** Opponent-adjusted points allowed per possession on pick-and-roll ball-handler plays (lower = better defense), adjusted for the offenses faced. Null when the team has no defensive Synergy row for it. `Float64` */
+  adj_def_ppp_PRBallHandler?: number | null;
+  /** Opponent-adjusted points allowed per possession on pick-and-roll roll-man plays (lower = better defense), adjusted for the offenses faced. Null when the team has no defensive Synergy row for it. `Float64` */
+  adj_def_ppp_PRRollMan?: number | null;
+  /** Opponent-adjusted points allowed per possession on post-ups (lower = better defense), adjusted for the offenses faced. Null when the team has no defensive Synergy row for it. `Float64` */
+  adj_def_ppp_Postup?: number | null;
+  /** Opponent-adjusted points allowed per possession on spot-ups (lower = better defense), adjusted for the offenses faced. Null when the team has no defensive Synergy row for it. `Float64` */
+  adj_def_ppp_Spotup?: number | null;
+  /** Opponent-adjusted points allowed per possession on transition plays. Always null: Synergy publishes no defensive rows for this play type. `Float64` */
+  adj_def_ppp_Transition?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were cuts (off-ball cuts to the basket); the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_Cut?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were hand-offs; the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_Handoff?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were isolations; the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_Isolation?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were miscellaneous possessions (Synergy's catch-all); the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_Misc?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were offensive-rebound putbacks; the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_OffRebound?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were plays coming off an off-ball screen; the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_OffScreen?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were pick-and-roll ball-handler plays; the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_PRBallHandler?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were pick-and-roll roll-man plays; the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_PRRollMan?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were post-ups; the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_Postup?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were spot-ups; the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_Spotup?: number | null;
+  /** Share (0-1) of the team's Synergy-tracked offensive possessions that were transition plays; the 11 shares sum to 1. Team totals are summed player rows, so players under Synergy's listing minimum are missing. `Float64` */
+  off_freq_Transition?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaPlayContextTeam` (`nba_play_context`; sdv-py loader schema `load_nba_play_context_team`). */
+export interface LoadNbaPlayContextTeamRow {
+  /** NBA season, ending year (2026 = 2025-26). Regular season only. `Int64` */
+  season?: number | bigint | null;
+  /** NBA stats id of the offense. `Int64` (an id) */
+  offense_team_id?: string | null;
+  /** Offensive possessions (garbage time, by CTG's score-margin rule only, and end-of-quarter heaves dropped). Every possession, lineup known or not. `Int64` */
+  poss?: number | bigint | null;
+  /** Points scored on those possessions. `Int64` */
+  points?: number | bigint | null;
+  /** Transition possessions: the first shot, free-throw trip or turnover comes within 6.0 seconds of the possession start (not after a timeout, not a period's first possession). `Int64` */
+  transition_poss?: number | bigint | null;
+  /** Points on transition possessions. `Int64` */
+  transition_points?: number | bigint | null;
+  /** Non-transition possessions (poss - transition_poss). `Int64` */
+  halfcourt_poss?: number | bigint | null;
+  /** Points per 100 possessions. `Float64` */
+  pts_per_100?: number | null;
+  /** Share (0-1) of possessions that were transition. `Float64` */
+  transition_freq?: number | null;
+  /** Points per 100 transition possessions; null when there are none. `Float64` */
+  transition_pts_per_100?: number | null;
+  /** Points per 100 non-transition possessions (same value as halfcourt_pts_per_100). `Float64` */
+  non_transition_pts_per_100?: number | null;
+  /** Share (0-1) of all possessions that were transition starting from a steal. `Float64` */
+  freq_off_steal?: number | null;
+  /** Share (0-1) of all possessions that were transition starting from a live defensive rebound. `Float64` */
+  freq_off_live_rebound?: number | null;
+  /** CTG's Pts+/Poss: (transition_pts_per_100 - the league's non-transition points per 100) x transition_freq, points per 100 possessions. Positive = transition adds scoring. One season-wide league baseline for every table. `Float64` */
+  transition_pts_added_per_100?: number | null;
+  /** Points per 100 non-transition possessions (same value as non_transition_pts_per_100). `Float64` */
+  halfcourt_pts_per_100?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaPlayContextLineup` (`nba_play_context`; sdv-py loader schema `load_nba_play_context_lineup`). */
+export interface LoadNbaPlayContextLineupRow {
+  /** NBA season, ending year (2026 = 2025-26). Regular season only. `Int64` */
+  season?: number | bigint | null;
+  /** NBA stats id of the offense. `Int64` (an id) */
+  offense_team_id?: string | null;
+  /** The five offensive player ids sorted ascending and hyphen-joined; one key per five-man group. `String` (an id) */
+  lineup_id?: string | null;
+  /** Player id 1 of the lineup in ascending id order (the order in lineup_id, not a position). `Int64` */
+  off_player_1?: number | bigint | null;
+  /** Player id 2 of the lineup in ascending id order (the order in lineup_id, not a position). `Int64` */
+  off_player_2?: number | bigint | null;
+  /** Player id 3 of the lineup in ascending id order (the order in lineup_id, not a position). `Int64` */
+  off_player_3?: number | bigint | null;
+  /** Player id 4 of the lineup in ascending id order (the order in lineup_id, not a position). `Int64` */
+  off_player_4?: number | bigint | null;
+  /** Player id 5 of the lineup in ascending id order (the order in lineup_id, not a position). `Int64` */
+  off_player_5?: number | bigint | null;
+  /** Offensive possessions (garbage time, by CTG's score-margin rule only, and end-of-quarter heaves dropped). Only lineups with 50 or more are listed. `Int64` */
+  poss?: number | bigint | null;
+  /** Points scored on those possessions. `Int64` */
+  points?: number | bigint | null;
+  /** Points per 100 possessions. `Float64` */
+  pts_per_100?: number | null;
+  /** Transition possessions: the first shot, free-throw trip or turnover comes within 6.0 seconds of the possession start (not after a timeout, not a period's first possession). `Int64` */
+  transition_poss?: number | bigint | null;
+  /** Points on transition possessions. `Int64` */
+  transition_points?: number | bigint | null;
+  /** Share (0-1) of possessions that were transition. `Float64` */
+  transition_freq?: number | null;
+  /** Points per 100 transition possessions; null when there are none. `Float64` */
+  transition_pts_per_100?: number | null;
+  /** Points per 100 non-transition possessions (same value as halfcourt_pts_per_100). `Float64` */
+  non_transition_pts_per_100?: number | null;
+  /** CTG's Pts+/Poss: (transition_pts_per_100 - the league's non-transition points per 100) x transition_freq, points per 100 possessions. Positive = transition adds scoring. One season-wide league baseline for every table. `Float64` */
+  transition_pts_added_per_100?: number | null;
+  /** Non-transition possessions (poss - transition_poss). `Int64` */
+  halfcourt_poss?: number | bigint | null;
+  /** Points per 100 non-transition possessions (same value as non_transition_pts_per_100). `Float64` */
+  halfcourt_pts_per_100?: number | null;
+  /** Share (0-1) of all possessions that were transition starting from a steal. `Float64` */
+  freq_off_steal?: number | null;
+  /** Share (0-1) of all possessions that were transition starting from a live defensive rebound. `Float64` */
+  freq_off_live_rebound?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaPlayContextPlayer` (`nba_play_context`; sdv-py loader schema `load_nba_play_context_player`). */
+export interface LoadNbaPlayContextPlayerRow {
+  /** NBA season, ending year (2026 = 2025-26). Regular season only; possessions with all five offensive players known. `Int64` */
+  season?: number | bigint | null;
+  /** NBA stats person id. `Int64` (an id) */
+  player_id?: string | null;
+  /** NBA stats id of the team they played offense for (a traded player has a row per team). `Int64` (an id) */
+  offense_team_id?: string | null;
+  /** Team offensive possessions with the player on the floor (CTG counting). `Int64` */
+  on_poss?: number | bigint | null;
+  /** Team offensive possessions with the player off the floor (team total minus on). `Int64` */
+  off_poss?: number | bigint | null;
+  /** Team points with the player on the floor. `Int64` */
+  on_points?: number | bigint | null;
+  /** Team points with the player off the floor (team total minus on). `Int64` */
+  off_points?: number | bigint | null;
+  /** Team points per 100 possessions with the player on the floor. `Float64` */
+  on_pts_per_100?: number | null;
+  /** Team points per 100 possessions with the player off the floor (team total minus on). `Float64` */
+  off_pts_per_100?: number | null;
+  /** on_pts_per_100 minus off_pts_per_100. Positive = the offense scores more with the player on. A raw split, no luck or opponent adjustment. `Float64` */
+  diff_pts_per_100?: number | null;
+  /** Share (0-1) of team possessions that were transition, with the player on the floor. `Float64` */
+  on_transition_freq?: number | null;
+  /** Share (0-1) of team possessions that were transition, with the player off the floor (team total minus on). `Float64` */
+  off_transition_freq?: number | null;
+  /** on_transition_freq minus off_transition_freq. Positive = the team runs more with the player on. `Float64` */
+  diff_transition_freq?: number | null;
+  /** Team points per 100 transition possessions with the player on the floor; null when there were none. `Float64` */
+  on_transition_pts_per_100?: number | null;
+  /** Team points per 100 transition possessions with the player off the floor (team total minus on). `Float64` */
+  off_transition_pts_per_100?: number | null;
+  /** on_transition_pts_per_100 minus off_transition_pts_per_100; null when the on side has no transition possessions. `Float64` */
+  diff_transition_pts_per_100?: number | null;
+  /** Team points per 100 non-transition possessions with the player on the floor. `Float64` */
+  on_halfcourt_pts_per_100?: number | null;
+  /** Team points per 100 non-transition possessions with the player off the floor (team total minus on). `Float64` */
+  off_halfcourt_pts_per_100?: number | null;
+  /** on_halfcourt_pts_per_100 minus off_halfcourt_pts_per_100. `Float64` */
+  diff_halfcourt_pts_per_100?: number | null;
+  /** CTG's Pts+/Poss with the player on the floor: (transition points per 100 - the league's non-transition points per 100) x transition frequency; null when there were no transition possessions. `Float64` */
+  on_transition_pts_added_per_100?: number | null;
+  /** CTG's Pts+/Poss with the player off the floor (team total minus on). `Float64` */
+  off_transition_pts_added_per_100?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaPlayContextShots` (`nba_play_context`; sdv-py loader schema `load_nba_play_context_shots`). */
+export interface LoadNbaPlayContextShotsRow {
+  /** NBA season, ending year (2026 = 2025-26). Regular season only. `Int64` */
+  season?: number | bigint | null;
+  /** NBA stats game id (10-character string). `String` (an id) */
+  game_id?: string | null;
+  /** Possession number within the game. `Int64` */
+  possession_number?: number | bigint | null;
+  /** Order of the shot's action within the game's play-by-play. `Int64` */
+  order_index?: number | bigint | null;
+  /** Period of the shot (5 and up are overtimes). `Int64` */
+  period?: number | bigint | null;
+  /** NBA stats id of the shooting team. `Int64` (an id) */
+  team_id?: string | null;
+  /** NBA stats person id of the shooter. `Int64` (an id) */
+  person_id?: string | null;
+  /** Points the shot is worth if made (2 or 3). `Int64` */
+  shot_value?: number | bigint | null;
+  /** True if the shot went in. `Boolean` */
+  shot_made?: boolean | null;
+  /** CTG zone: at_rim (under 4 ft), short_mid (4-14 ft), long_mid (14 ft to the arc), corner_3 or arc_3. `String` */
+  ctg_shot_zone?: string | null;
+  /** True for a made shot the play-by-play credits with an assist. `Boolean` */
+  is_assisted?: boolean | null;
+  /** Unassisted two by the player who got the offensive rebound, within 2 seconds of it. `Boolean` */
+  is_putback?: boolean | null;
+  /** The shooting team rebounded earlier in the same possession. About 2.6% of 2026 putbacks read false, where the rebound falls outside the possession window. `Boolean` */
+  is_second_chance_shot?: boolean | null;
+  /** transition, putback or halfcourt. Transition wins over putback (CTG's rule). Every shot is kept, garbage time included. `String` */
+  shot_context?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

@@ -444,6 +444,7 @@ import type {
   WnbaStatsFranchiseleaderswrankParams,
   WnbaStatsFranchiseplayersParams,
   WnbaStatsGamerotationParams,
+  WnbaStatsGravityleadersParams,
   WnbaStatsHomepageleadersParams,
   WnbaStatsHomepagev2Params,
   WnbaStatsHustlestatsboxscoreParams,
@@ -497,6 +498,7 @@ import type {
   WnbaStatsShotchartdetailParams,
   WnbaStatsShotchartleaguewideParams,
   WnbaStatsShotchartlineupdetailParams,
+  WnbaStatsShotqualityleadersParams,
   WnbaStatsTeamdashboardbyclutchParams,
   WnbaStatsTeamdashboardbygamesplitsParams,
   WnbaStatsTeamdashboardbygeneralsplitsParams,
@@ -2816,6 +2818,60 @@ const GAMEROTATION_DEF: WrapperDef = {
 export const wnbaStatsGamerotation: SectionedWrapper<WnbaStatsGamerotationTables | Row[], WnbaStatsGamerotationTables, WnbaStatsGamerotationParams> = (params: WrapperParams = {}) => callFlat(GAMEROTATION_DEF, params);
 /** snake_case alias of {@link wnbaStatsGamerotation} (py/R parity). */
 export const wnba_stats_gamerotation = wnbaStatsGamerotation;
+
+const GRAVITYLEADERS_DEF: WrapperDef = {
+  "short": "gravityleaders",
+  "flat": true,
+  "api": "wnba_stats",
+  "host": "https://stats.wnba.com",
+  "scope": "universal",
+  "path": "/stats/gravityleaders",
+  "pathParams": [],
+  "queryParams": [
+    {
+      "name": "league_id",
+      "queryKey": "LeagueID",
+      "default": "10"
+    },
+    {
+      "name": "season",
+      "queryKey": "Season",
+      "default": null,
+      "transform": "season_latest_with_data"
+    },
+    {
+      "name": "season_type",
+      "queryKey": "SeasonType",
+      "default": "Regular Season"
+    },
+    {
+      "name": "team_id_nullable",
+      "queryKey": "TeamID",
+      "default": "0"
+    }
+  ],
+  "parser": "parse_nba_stats_result_sets",
+  "returnsSchema": "native/wnba_stats/gravityleaders"
+};
+
+/**
+ * WNBA Stats API (stats.wnba.com) — gravityleaders.
+ *
+ * **Endpoint:** `GET https://stats.wnba.com/stats/gravityleaders`
+ *
+ * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `10`.
+ * @param params.season - `number | string` — Season, a year, e.g. `2025`. Defaults by a calendar cutoff, not by rows: the current year from June (before June the previous year); with `Playoffs`, from October (so in September, the previous year). 2024 and earlier answer HTTP 500; default `null`.
+ * @param params.season_type - `number | string` — Season type label, `Regular Season` (the default) or `Playoffs`; default `Regular Season`.
+ * @param params.team_id_nullable - `number | string` — Team filter; `0` (the default) for every team; default `0`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @example await sdv.wnba.wnbaStatsGravityleaders({});
+ * @see https://js.sportsdataverse.org/docs/wnba/reference/native#native-api--wnba-stats-api-statswnbacom
+ */
+export const wnbaStatsGravityleaders: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsGravityleadersParams> = (params: WrapperParams = {}) => callFlat(GRAVITYLEADERS_DEF, params);
+/** snake_case alias of {@link wnbaStatsGravityleaders} (py/R parity). */
+export const wnba_stats_gravityleaders = wnbaStatsGravityleaders;
 
 const HOMEPAGELEADERS_DEF: WrapperDef = {
   "short": "homepageleaders",
@@ -10127,6 +10183,60 @@ const SHOTCHARTLINEUPDETAIL_DEF: WrapperDef = {
 export const wnbaStatsShotchartlineupdetail: SectionedWrapper<WnbaStatsShotchartlineupdetailTables | Row[], WnbaStatsShotchartlineupdetailTables, WnbaStatsShotchartlineupdetailParams> = (params: WrapperParams = {}) => callFlat(SHOTCHARTLINEUPDETAIL_DEF, params);
 /** snake_case alias of {@link wnbaStatsShotchartlineupdetail} (py/R parity). */
 export const wnba_stats_shotchartlineupdetail = wnbaStatsShotchartlineupdetail;
+
+const SHOTQUALITYLEADERS_DEF: WrapperDef = {
+  "short": "shotqualityleaders",
+  "flat": true,
+  "api": "wnba_stats",
+  "host": "https://stats.wnba.com",
+  "scope": "universal",
+  "path": "/stats/shotqualityleaders",
+  "pathParams": [],
+  "queryParams": [
+    {
+      "name": "league_id",
+      "queryKey": "LeagueID",
+      "default": "10"
+    },
+    {
+      "name": "season",
+      "queryKey": "Season",
+      "default": null,
+      "transform": "season_latest_with_data"
+    },
+    {
+      "name": "season_type",
+      "queryKey": "SeasonType",
+      "default": "Regular Season"
+    },
+    {
+      "name": "team_id_nullable",
+      "queryKey": "TeamID",
+      "default": "0"
+    }
+  ],
+  "parser": "parse_nba_stats_result_sets",
+  "returnsSchema": "native/wnba_stats/shotqualityleaders"
+};
+
+/**
+ * WNBA Stats API (stats.wnba.com) — shotqualityleaders.
+ *
+ * **Endpoint:** `GET https://stats.wnba.com/stats/shotqualityleaders`
+ *
+ * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `10`.
+ * @param params.season - `number | string` — Season, a year, e.g. `2025`. Defaults by a calendar cutoff, not by rows: the current year from June (before June the previous year); with `Playoffs`, from October (so in September, the previous year). 2024 and earlier answer HTTP 500; default `null`.
+ * @param params.season_type - `number | string` — Season type label, `Regular Season` (the default) or `Playoffs`; default `Regular Season`.
+ * @param params.team_id_nullable - `number | string` — Team filter; `0` (the default) for every team; default `0`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @example await sdv.wnba.wnbaStatsShotqualityleaders({});
+ * @see https://js.sportsdataverse.org/docs/wnba/reference/native#native-api--wnba-stats-api-statswnbacom
+ */
+export const wnbaStatsShotqualityleaders: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsShotqualityleadersParams> = (params: WrapperParams = {}) => callFlat(SHOTQUALITYLEADERS_DEF, params);
+/** snake_case alias of {@link wnbaStatsShotqualityleaders} (py/R parity). */
+export const wnba_stats_shotqualityleaders = wnbaStatsShotqualityleaders;
 
 const TEAMDASHBOARDBYCLUTCH_DEF: WrapperDef = {
   "short": "teamdashboardbyclutch",

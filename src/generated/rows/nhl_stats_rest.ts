@@ -50,7 +50,7 @@ export interface NhlStatsRestDraftRow {
  * One row of `sdv.nhl.nhl_stats_rest_franchise({ parsed: true })` (returns schema `native/nhl_stats_rest/franchise`, verified on a real sdv-py capture).
  */
 export interface NhlStatsRestFranchiseRow {
-  /** Unique player identifier. Schema `integer` (an id). */
+  /** Numeric identifier of the franchise in the source's own id system. Schema `integer` (an id). */
   id?: string | null;
   /** Player full name. Schema `character`. */
   full_name?: string | null;

@@ -76,7 +76,7 @@ describe('release loaders', () => {
 
   describe('release loaders: surface', () => {
     it('generates one loader per releases.yaml entry on its league namespace (camel + snake)', () => {
-      MANIFEST.loaders.length.should.equal(354);
+      MANIFEST.loaders.length.should.equal(370);
       for (const ld of MANIFEST.loaders) {
         const camel = ld.fn.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase());
         should(sdv[ld.league]).be.ok();
@@ -254,6 +254,72 @@ describe('release loaders', () => {
           stringify({ bases: { b: 'https://x/' }, loaders: [{ fn: 'load_x_stuff', league: 'x', base: 'b', url: 'a.parquet', tag: 't', on_missing: 'ignore' }] })
         );
         (() => loadReleaseLoaders(dir)).should.throw(/on_missing must be 'skip' or 'raise'/);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    });
+
+    it('seasonType (sdv-py season_type): "regular" reads `url`, "postseason" its own asset; anything else rejects before a fetch', async () => {
+      const t = releasesTransport(() => 404);
+      use(t);
+      await sdv.mlb.loadMlbExpectedStats({ seasons: 2024 });
+      await sdv.mlb.load_mlb_expected_stats({ seasons: 2024, seasonType: 'regular' });
+      await sdv.mlb.loadMlbExpectedStats({ seasons: 2024, seasonType: null }); // null is omitted
+      await sdv.mlb.loadMlbExpectedStats({ seasons: [2023, 2024], seasonType: 'postseason' });
+      t.calls.map((c) => c.url).should.eql([
+        `${SDV}mlb_hitting_models/mlb_expected_stats_2024.parquet`,
+        `${SDV}mlb_hitting_models/mlb_expected_stats_2024.parquet`,
+        `${SDV}mlb_hitting_models/mlb_expected_stats_2024.parquet`,
+        `${SDV}mlb_hitting_models/mlb_expected_stats_postseason_2023.parquet`,
+        `${SDV}mlb_hitting_models/mlb_expected_stats_postseason_2024.parquet`,
+      ]);
+      warnings.at(-1).should.equal('load_mlb_expected_stats: no data for season(s) 2023, 2024 (skipped)');
+      for (const bad of ['preseason', 'Postseason', 'toString', 3, '', false]) {
+        const err = await sdv.mlb.loadMlbExpectedStats({ seasons: 2024, seasonType: bad }).catch((e) => e);
+        err.should.be.instanceOf(SdvError);
+        err.message.should.startWith('load_mlb_expected_stats: seasonType must be one of "regular", "postseason", got');
+      }
+      // a loader with no season_types takes only "regular"
+      (await sdv.cfb.loadCfbRatings({ seasons: 2024, seasonType: 'postseason' }).catch((e) => e)).message.should.startWith(
+        'load_cfb_ratings: seasonType must be one of "regular", got'
+      );
+      t.calls.length.should.equal(5);
+    });
+
+    it('codegen emits season_types as absolute urls, documents them, and fails closed on a bad map (sdv-py spec._season_types)', () => {
+      const views = loadReleaseLoaders(new URL('../tools/codegen/endpoints/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+      const typed = views.filter((v) => v.seasonTypes);
+      typed.length.should.equal(MANIFEST.loaders.filter((l) => l.season_types).length).and.be.above(0);
+      views.find((v) => v.fn === 'load_mlb_expected_stats').seasonTypes.should.eql({
+        postseason: `${SDV}mlb_hitting_models/mlb_expected_stats_postseason_{season}.parquet`,
+      });
+      const mlb = readFileSync(new URL('../src/generated/loaders/mlb.ts', import.meta.url), 'utf8');
+      (mlb.match(/@param opts\.seasonType - /g) ?? []).length.should.equal(typed.length);
+      const dir = mkdtempSync(join(tmpdir(), 'sdv-releases-'));
+      // The real manifest plus one test loader: codegen also checks EXAMPLE_COLUMNS against the manifest's loaders.
+      const real = parse(readFileSync(new URL('../tools/codegen/endpoints/releases.yaml', import.meta.url), 'utf8'));
+      const write = (over) =>
+        writeFileSync(
+          join(dir, 'releases.yaml'),
+          stringify({
+            ...real,
+            bases: { ...real.bases, b: 'https://x/' },
+            loaders: [...real.loaders, { fn: 'load_x_stuff', league: 'x', base: 'b', url: 'a_{season}.parquet', tag: 't', ...over }],
+          }),
+        );
+      try {
+        write({ season_types: { regular: 'b_{season}.parquet' } });
+        (() => loadReleaseLoaders(dir)).should.throw(/must not name 'regular'/);
+        write({ season_types: { postseason: 'b.parquet' } });
+        (() => loadReleaseLoaders(dir)).should.throw(/must carry the same season token/);
+        write({ season_types: { 'post-season': 'b_{season}.parquet' } });
+        (() => loadReleaseLoaders(dir)).should.throw(/is not an identifier/);
+        write({ url: 'a.parquet', season_types: { postseason: 'b.parquet' } });
+        (() => loadReleaseLoaders(dir)).should.throw(/needs a per-season url/);
+        write({ deprecated_for: 'load_y', season_types: { postseason: 'b_{season}.parquet' } });
+        (() => loadReleaseLoaders(dir)).should.throw(/cannot be set on a deprecated loader/);
+        write({ season_types: { postseason: 'b_{season}.parquet' } });
+        loadReleaseLoaders(dir).find((v) => v.fn === 'load_x_stuff').seasonTypes.should.eql({ postseason: 'https://x/b_{season}.parquet' });
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }

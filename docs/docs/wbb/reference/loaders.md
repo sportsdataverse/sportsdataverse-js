@@ -119,10 +119,10 @@ const rows = await sdv.wbb.loadWbbPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `away_team_mascot` | `string` | Away team mascot. |
 | `away_team_abbrev` | `string` | Away team three-letter abbreviation. |
 | `away_team_name_alt` | `string` | Alternate versions of the away team abbreviation |
-| `game_spread` | `number` | Game spread in (-X Team) format. There are almost none, I would recommend not trusting any of these three columns |
-| `home_favorite` | `boolean` | Logical (TRUE/FALSE) indicating whether the home team is favored |
+| `game_spread` | `number` | The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. |
+| `home_favorite` | `boolean` | TRUE when the home team is favored by the line (home_team_spread \> 0; a pick'em keeps the stored flag). Null when the game has no line. |
 | `game_spread_available` | `boolean` | Logical (TRUE/FALSE) indicating whether the spread was available from ESPN. Basically, I would just not recommend using any of the spread information, I think I defaulted a lot of them to -2.5 for the home team. Most games probably do not have spread information. This column should really be listed first |
-| `home_team_spread` | `number` | The game spread with respect to the home team |
+| `home_team_spread` | `number` | The line as the expected home margin (positive = home favored, negative = away favored). Null when the game has no line. |
 | `qtr` | `number` | Quarter of the game |
 | `time` | `string` | Time left within the period |
 | `clock_minutes` | `number` | Clock minutes split from seconds for developer convenience |

@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 77 dataset loaders for `sdv.cfb`: each reads a published
+// 79 dataset loaders for `sdv.cfb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -14,6 +14,8 @@ import type {
   LoadCfbPbpRow,
   LoadCfbRatingsRow,
   LoadCfbRecruitingProjRow,
+  LoadCfbPlayerWarRow,
+  LoadCfbInjuriesRow,
   LoadCfbRecruitsRow,
   LoadCfbReturningProductionRow,
   LoadCfbRostersRow,
@@ -157,6 +159,52 @@ const LOAD_CFB_RECRUITING_PROJ: ReleaseLoaderDef = {"fn":"load_cfb_recruiting_pr
 export const loadCfbRecruitingProj = seasonLoader<LoadCfbRecruitingProjRow>(LOAD_CFB_RECRUITING_PROJ);
 /** snake_case alias of {@link loadCfbRecruitingProj} (py/R parity). */
 export const load_cfb_recruiting_proj = loadCfbRecruitingProj;
+
+const LOAD_CFB_PLAYER_WAR: ReleaseLoaderDef = {"fn":"load_cfb_player_war","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_player_war/cfb_player_war_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `cfb_player_war` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_player_war
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbPlayerWar({ seasons: 2024 });
+ */
+export const loadCfbPlayerWar = seasonLoader<LoadCfbPlayerWarRow>(LOAD_CFB_PLAYER_WAR);
+/** snake_case alias of {@link loadCfbPlayerWar} (py/R parity). */
+export const load_cfb_player_war = loadCfbPlayerWar;
+
+const LOAD_CFB_INJURIES: ReleaseLoaderDef = {"fn":"load_cfb_injuries","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_injuries/injuries_{season}.parquet","minSeason":2026,"idInt64":["team_id","athlete_id"]};
+
+/**
+ * Load `espn_cfb_injuries` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_injuries
+ *
+ * Note: ESPN's college football injury list as captured daily (a few days missed): one row per listed injury per as_of_date, so an injury that stays listed repeats on every snapshot. Filter to one as_of_date for the list on that day. ESPN lists few college injuries (3 teams in 2026). Capture began 2026-09-03; ESPN serves only the current list, so earlier dates cannot be backfilled.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbInjuries({ seasons: 2026 });
+ */
+export const loadCfbInjuries = seasonLoader<LoadCfbInjuriesRow>(LOAD_CFB_INJURIES);
+/** snake_case alias of {@link loadCfbInjuries} (py/R parity). */
+export const load_cfb_injuries = loadCfbInjuries;
 
 const LOAD_CFB_RECRUITS: ReleaseLoaderDef = {"fn":"load_cfb_recruits","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_recruits/cfb_recruits_{season}.parquet","minSeason":2002,"idInt64":["team_id"]};
 
