@@ -577,8 +577,9 @@ describe('release loaders', () => {
       const rows = await sdv.cfb.loadCfbPbp({ seasons: [2013, 2024] });
       rows.length.should.equal(40);
       Object.keys(rows[0]).length.should.equal(639);
-      // yds_penalty is Int64 since the 2026-12-14 republish (sdv-py #1544): polars gives [10, -5]
-      rows.map((r) => r.yds_penalty).filter((v) => v !== null && v !== undefined).should.eql([10, -5]);
+      // yds_penalty is Int64 since the 2026-12-14 republish (sdv-py #1544): polars gives 10 on
+      // row 11 (2013) and -5 on row 28 (2024's ninth play), null elsewhere
+      rows.flatMap((r, i) => (r.yds_penalty === null || r.yds_penalty === undefined ? [] : [[i, r.yds_penalty]])).should.eql([[11, 10], [28, -5]]);
       rows.every((r) => typeof r.id === 'string' && typeof r.game_id === 'string').should.be.true();
       [rows[0].id, rows[39].id].should.eql(['332830097002', '401628579101877912']); // polars head / tail
       const cols = await sdv.cfb.loadCfbPbp({ seasons: [2013, 2024], format: 'columns', columns: ['id', 'game_id', 'period'] });

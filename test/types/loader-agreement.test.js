@@ -180,6 +180,7 @@ describe('overlay/loader_schemas.yaml: a dtype the published release still holds
   it('applies `also` and fails closed on a stale or no-op entry', () => {
     withOverlay('load_x:\n  yds:\n    also: String\n')().load_x[0].should.eql({ name: 'yds', type: 'Int64', also: 'String' });
     loadLoaderSchemas(join(tmp(), 'schemas')).load_x[0].should.eql({ name: 'yds', type: 'Int64' }); // no overlay file
+    withOverlay('# comments only: no entries\n')().load_x[0].should.eql({ name: 'yds', type: 'Int64' }); // parses to null
     withOverlay('load_x:\n  gone:\n    also: String\n').should.throw(/load_x\.gone is not in the vendored loader schemas/);
     withOverlay('load_y:\n  yds:\n    also: String\n').should.throw(/load_y\.yds is not in the vendored loader schemas/);
     withOverlay('load_x:\n  yds:\n    also: Int64\n').should.throw(/also must name a dtype other than the vendored Int64/);
