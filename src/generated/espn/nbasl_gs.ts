@@ -153,7 +153,7 @@ const ATHLETE_AWARDS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerAwards({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayerawards
  */
@@ -181,7 +181,7 @@ const ATHLETE_BIO_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerBio({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsplayerbio
  */
@@ -214,7 +214,7 @@ const ATHLETE_CAREER_STATS_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.stat_type - `number | string` — the `{stat_type}` path segment; optional.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerCareerStats({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayercareerstats
  */
@@ -242,7 +242,7 @@ const ATHLETE_CONTRACTS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerContracts({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayercontracts
  */
@@ -270,7 +270,7 @@ const ATHLETE_CORE_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerCore({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayercore
  */
@@ -304,7 +304,7 @@ const ATHLETE_EVENTLOG_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerEventlog({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayereventlog
  */
@@ -338,7 +338,7 @@ const ATHLETE_GAMELOG_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerGamelog({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/web#espnnbaslgsplayergamelog
  */
@@ -366,7 +366,7 @@ const ATHLETE_INFO_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerInfo({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsplayerinfo
  */
@@ -411,7 +411,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerInjuries({ athlete_id: '5078270', season: 2022 });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayerinjuries
  * @see {@link espnNbaslGsInjuries} — the league-wide injury feed, every team in one request (Site v2).
@@ -446,7 +446,7 @@ const ATHLETE_NEWS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerNews({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsplayernews
  * @see {@link espnNbaslGsPlayerOverview} — its replacement; this wrapper is deprecated.
@@ -476,7 +476,7 @@ const ATHLETE_NOTES_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerNotes({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayernotes
  */
@@ -504,7 +504,7 @@ const ATHLETE_OVERVIEW_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerOverview({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/web#espnnbaslgsplayeroverview
  */
@@ -532,7 +532,7 @@ const ATHLETE_RECORDS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerRecords({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayerrecords
  */
@@ -560,7 +560,7 @@ const ATHLETE_SEASONS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerSeasons({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayerseasons
  */
@@ -594,7 +594,7 @@ const ATHLETE_SPLITS_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerSplits({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/web#espnnbaslgsplayersplits
  */
@@ -622,7 +622,7 @@ const ATHLETE_STATISTICSLOG_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerStatisticslog({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayerstatisticslog
  */
@@ -656,7 +656,7 @@ const ATHLETE_STATS_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerStats({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/web#espnnbaslgsplayerstats
  */
@@ -688,7 +688,7 @@ const ATHLETE_VS_ATHLETE_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.opp_id - `number | string` — the `{opp_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayerVsPlayer({ athlete_id: '…', opp_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayervsplayer
  */
@@ -737,7 +737,7 @@ const ATHLETES_INDEX_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `100`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPlayersIndex({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsplayersindex
  */
@@ -765,7 +765,7 @@ const AWARD_DEF: WrapperDef = {
  *
  * @param params.award_id - `number | string` — the ESPN award id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsAward({ award_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsaward
  */
@@ -795,7 +795,7 @@ const AWARDS_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsAwards({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsawards
  */
@@ -818,7 +818,7 @@ const CALENDAR_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/calendar`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsCalendar({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgscalendar
  */
@@ -846,7 +846,7 @@ const COACH_DEF: WrapperDef = {
  *
  * @param params.coach_id - `number | string` — the ESPN coach id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsCoach({ coach_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgscoach
  */
@@ -880,7 +880,7 @@ const COACH_RECORD_DEF: WrapperDef = {
  * @param params.coach_id - `number | string` — the ESPN coach id.
  * @param params.record_type - `number | string` — the `{record_type}` path segment; optional; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsCoachRecord({ coach_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgscoachrecord
  */
@@ -912,7 +912,7 @@ const COACH_SEASON_DEF: WrapperDef = {
  * @param params.coach_id - `number | string` — the ESPN coach id.
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsCoachSeason({ coach_id: '…', season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgscoachseason
  */
@@ -935,7 +935,7 @@ const CONFERENCES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/groups`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsConferences({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsconferences
  */
@@ -958,7 +958,7 @@ const DRAFT_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/draft`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsDraft({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsdraft
  */
@@ -986,7 +986,7 @@ const EVENT_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGame({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgame
  */
@@ -1020,7 +1020,7 @@ const EVENT_BROADCASTS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameBroadcasts({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgamebroadcasts
  */
@@ -1054,7 +1054,7 @@ const EVENT_COMPETITION_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameCompetition({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgamecompetition
  */
@@ -1092,7 +1092,7 @@ const EVENT_COMPETITOR_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameTeam({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameteam
  */
@@ -1130,7 +1130,7 @@ const EVENT_COMPETITOR_LEADERS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameTeamLeaders({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameteamleaders
  */
@@ -1168,7 +1168,7 @@ const EVENT_COMPETITOR_LINESCORES_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameTeamLinescores({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameteamlinescores
  */
@@ -1206,7 +1206,7 @@ const EVENT_COMPETITOR_RECORD_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameTeamRecord({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameteamrecord
  */
@@ -1244,7 +1244,7 @@ const EVENT_COMPETITOR_ROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameTeamRoster({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameteamroster
  */
@@ -1282,7 +1282,7 @@ const EVENT_COMPETITOR_STATISTICS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameTeamStatistics({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameteamstatistics
  */
@@ -1316,7 +1316,7 @@ const EVENT_COMPETITORS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameTeams({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameteams
  */
@@ -1350,7 +1350,7 @@ const EVENT_LEADERS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameLeaders({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameleaders
  */
@@ -1384,7 +1384,7 @@ const EVENT_ODDS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameOdds({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameodds
  */
@@ -1422,7 +1422,7 @@ const EVENT_OFFICIAL_DETAIL_DEF: WrapperDef = {
  * @param params.official_id - `number | string` — the `{official_id}` path segment.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameOfficialDetail({ event_id: '…', official_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameofficialdetail
  */
@@ -1456,7 +1456,7 @@ const EVENT_OFFICIALS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameOfficials({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameofficials
  */
@@ -1494,7 +1494,7 @@ const EVENT_PLAY_DEF: WrapperDef = {
  * @param params.play_id - `number | string` — the `{play_id}` path segment.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGamePlay({ event_id: '…', play_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameplay
  */
@@ -1532,7 +1532,7 @@ const EVENT_PLAY_PERSONNEL_DEF: WrapperDef = {
  * @param params.play_id - `number | string` — the `{play_id}` path segment.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGamePlayPersonnel({ event_id: '…', play_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameplaypersonnel
  */
@@ -1573,7 +1573,7 @@ const EVENT_PLAYS_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGamePlays({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameplays
  */
@@ -1607,7 +1607,7 @@ const EVENT_POWERINDEX_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGamePowerindex({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgamepowerindex
  */
@@ -1641,7 +1641,7 @@ const EVENT_PREDICTOR_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGamePredictor({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgamepredictor
  */
@@ -1682,7 +1682,7 @@ const EVENT_PROBABILITIES_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.limit - `number | string` — the maximum number of items to return; default `300`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameProbabilities({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgameprobabilities
  */
@@ -1716,7 +1716,7 @@ const EVENT_PROPBETS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGamePropbets({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgamepropbets
  */
@@ -1750,7 +1750,7 @@ const EVENT_SCORINGPLAYS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameScoringplays({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgamescoringplays
  */
@@ -1784,7 +1784,7 @@ const EVENT_SITUATION_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameSituation({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgamesituation
  */
@@ -1818,7 +1818,7 @@ const EVENT_STATUS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGameStatus({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgamestatus
  */
@@ -1853,7 +1853,7 @@ const EVENTS_DEF: WrapperDef = {
  * @param params.dates - `number | string` — a date `YYYYMMDD`, a range `YYYYMMDD-YYYYMMDD` or a season year `YYYY`.
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsGames({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsgames
  */
@@ -1892,7 +1892,7 @@ const FPI_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. The response is a single page for every league observed, so the default suffices.
  * @param params.page - `number | string` — Page number, for the paginated envelope.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsFpi({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/fitt#espnnbaslgsfpi
  */
@@ -1920,7 +1920,7 @@ const FRANCHISE_DEF: WrapperDef = {
  *
  * @param params.franchise_id - `number | string` — the ESPN franchise id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsFranchise({ franchise_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsfranchise
  */
@@ -1950,7 +1950,7 @@ const FRANCHISES_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsFranchises({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsfranchises
  */
@@ -1973,7 +1973,7 @@ const INJURIES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/injuries`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsInjuries({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsinjuries
  * @see {@link espnNbaslGsPlayerInjuries} — one player's current injury report (Core v2).
@@ -2030,7 +2030,7 @@ const LEADERS_DEF: WrapperDef = {
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.sort - `number | string` — Sort key `<category>.<statName>:<asc|desc>`, the names in the payload's categories (`passing.passingYards:desc`, `offensive.avgPoints:desc`). A stat without its category is rejected with HTTP 400 (ValueError).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsLeaders({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/web#espnnbaslgsleaders
  * @see {@link espnNbaslGsSeasonTypeLeaders} — Core v2 leaders by category: one row per category and leader, with athlete and team ids but no names.
@@ -2054,7 +2054,7 @@ const LEADERS_CORE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/leaders`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsLeadersCore({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsleaderscore
  */
@@ -2077,7 +2077,7 @@ const LEAGUE_NOTES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/notes`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsLeagueNotes({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsleaguenotes
  */
@@ -2100,7 +2100,7 @@ const LEAGUE_ROOT_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsLeagueRoot({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsleagueroot
  */
@@ -2135,7 +2135,7 @@ const NEWS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `50`.
  * @param params.team - `number | string` — ESPN team id; only that team's articles. Omitted, the whole league's feed.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsNews({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsnews
  */
@@ -2163,7 +2163,7 @@ const POSITION_DEF: WrapperDef = {
  *
  * @param params.position_id - `number | string` — the ESPN position id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPosition({ position_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsposition
  */
@@ -2193,7 +2193,7 @@ const POSITIONS_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsPositions({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgspositions
  */
@@ -2244,7 +2244,7 @@ const SCOREBOARD_DEF: WrapperDef = {
  * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of Division I college basketball.
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsScoreboard({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsscoreboard
  */
@@ -2285,7 +2285,7 @@ const SEASON_ATHLETES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `100`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonPlayers({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonplayers
  */
@@ -2320,7 +2320,7 @@ const SEASON_AWARDS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonAwards({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonawards
  */
@@ -2355,7 +2355,7 @@ const SEASON_COACHES_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonCoaches({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasoncoaches
  */
@@ -2383,7 +2383,7 @@ const SEASON_DRAFT_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonDraft({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasondraft
  */
@@ -2415,7 +2415,7 @@ const SEASON_DRAFT_ROUND_PICKS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.round_num - `number | string` — the `{round_num}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonDraftRoundPicks({ season: '…', round_num: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasondraftroundpicks
  */
@@ -2443,7 +2443,7 @@ const SEASON_FREEAGENTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonFreeagents({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonfreeagents
  */
@@ -2471,7 +2471,7 @@ const SEASON_FUTURES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonFutures({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonfutures
  */
@@ -2507,7 +2507,7 @@ const SEASON_GROUP_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.group_id - `number | string` — the `{group_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonGroup({ season: '…', season_type: '…', group_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasongroup
  */
@@ -2550,7 +2550,7 @@ const SEASON_GROUP_CHILDREN_DEF: WrapperDef = {
  * @param params.group_id - `number | string` — the `{group_id}` path segment.
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonGroupChildren({ season: '…', season_type: '…', group_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasongroupchildren
  */
@@ -2593,7 +2593,7 @@ const SEASON_GROUP_TEAMS_DEF: WrapperDef = {
  * @param params.group_id - `number | string` — the `{group_id}` path segment.
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonGroupTeams({ season: '…', season_type: '…', group_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasongroupteams
  */
@@ -2625,7 +2625,7 @@ const SEASON_GROUPS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonGroups({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasongroups
  */
@@ -2653,7 +2653,7 @@ const SEASON_INFO_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonInfo({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasoninfo
  */
@@ -2676,7 +2676,7 @@ const SEASON_POINTER_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/season`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonPointer({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonpointer
  */
@@ -2709,7 +2709,7 @@ const SEASON_POWERINDEX_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`); optional.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonPowerindex({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonpowerindex
  */
@@ -2737,7 +2737,7 @@ const SEASON_POWERINDEX_LEADERS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonPowerindexLeaders({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonpowerindexleaders
  */
@@ -2769,7 +2769,7 @@ const SEASON_TEAM_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonTeam({ season: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonteam
  */
@@ -2810,7 +2810,7 @@ const SEASON_TEAMS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonTeams({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonteams
  */
@@ -2842,7 +2842,7 @@ const SEASON_TYPE_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonType({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasontype
  */
@@ -2874,7 +2874,7 @@ const SEASON_TYPE_CORRECTIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonTypeCorrections({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasontypecorrections
  */
@@ -2906,7 +2906,7 @@ const SEASON_TYPE_LEADERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonTypeLeaders({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasontypeleaders
  * @see {@link espnNbaslGsLeaders} — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
@@ -2935,7 +2935,7 @@ const SEASON_TYPES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonTypes({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasontypes
  */
@@ -2971,7 +2971,7 @@ const SEASON_WEEK_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonWeek({ season: '…', season_type: '…', week: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonweek
  */
@@ -3014,7 +3014,7 @@ const SEASON_WEEK_EVENTS_DEF: WrapperDef = {
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonWeekGames({ season: '…', season_type: '…', week: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonweekgames
  */
@@ -3056,7 +3056,7 @@ const SEASON_WEEK_POWERINDEX_DEF: WrapperDef = {
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.limit - `number | string` — Page size for this weekly power-index table; pass a limit large enough to avoid paging (table size varies by sport/league -- CFB's FBS table alone is ~134 rows).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonWeekPowerindex({ season: '…', season_type: '…', week: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonweekpowerindex
  */
@@ -3088,7 +3088,7 @@ const SEASON_WEEKS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasonWeeks({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasonweeks
  */
@@ -3118,7 +3118,7 @@ const SEASONS_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsSeasons({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsseasons
  */
@@ -3157,7 +3157,7 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.group - `number | string` — an ESPN group (conference / division) id.
  * @param params.standings_type - `number | string` — the `type` ESPN query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsStandings({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsstandings
  * @see {@link espnNbaslGsStandingsCore} — the Core v2 `$ref` pointer to the current standings.
@@ -3181,7 +3181,7 @@ const STANDINGS_CORE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/standings`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsStandingsCore({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsstandingscore
  * @see {@link espnNbaslGsStandings} — the standings table itself (ESPN's `/apis/v2` Site host).
@@ -3205,7 +3205,7 @@ const STATISTICS_LEAGUE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba-summer-golden-state/statistics`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsStatisticsLeague({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsstatisticsleague
  */
@@ -3258,7 +3258,7 @@ const TALENTPICKS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba-summer-golden-state/talentpicks`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTalentpicks({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgstalentpicks
  */
@@ -3286,7 +3286,7 @@ const TEAM_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeam({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteam
  * @see {@link espnNbaslGsTeamCore} — the same team from Core v2.
@@ -3315,7 +3315,7 @@ const TEAM_CORE_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamCore({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsteamcore
  * @see {@link espnNbaslGsTeam} — the same team from Site v2.
@@ -3344,7 +3344,7 @@ const TEAM_DEPTHCHARTS_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamDepthcharts({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteamdepthcharts
  */
@@ -3377,7 +3377,7 @@ const TEAM_HISTORY_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamHistory({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteamhistory
  * @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
@@ -3412,7 +3412,7 @@ const TEAM_INJURIES_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamInjuries({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteaminjuries
  * @see {@link espnNbaslGsInjuries} — its replacement; this wrapper is deprecated.
@@ -3448,7 +3448,7 @@ const TEAM_LEADERS_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamLeaders({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteamleaders
  * @see {@link espnNbaslGsSeasonTypeLeaders} — its replacement; this wrapper is deprecated.
@@ -3491,7 +3491,7 @@ const TEAM_NEWS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.limit - `number | string` — the maximum number of items to return; default `50`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamNews({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteamnews
  * @see {@link espnNbaslGsNews} — its replacement; this wrapper is deprecated.
@@ -3527,7 +3527,7 @@ const TEAM_RECORD_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamRecord({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteamrecord
  * @see {@link espnNbaslGsTeam} — its replacement; this wrapper is deprecated.
@@ -3564,7 +3564,7 @@ const TEAM_ROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamRoster({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteamroster
  */
@@ -3598,7 +3598,7 @@ const TEAM_SCHEDULE_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamSchedule({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteamschedule
  */
@@ -3632,7 +3632,7 @@ const TEAM_TRANSACTIONS_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamTransactions({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteamtransactions
  * @see {@link espnNbaslGsTransactions} — its replacement; this wrapper is deprecated.
@@ -3670,7 +3670,7 @@ const TEAMS_CORE_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamsCore({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsteamscore
  * @see {@link espnNbaslGsTeamsSite} — the team list itself, with names and ids (Site v2).
@@ -3701,7 +3701,7 @@ const TEAMS_SITE_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTeamsSite({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgsteamssite
  * @see {@link espnNbaslGsTeamsCore} — the Core v2 index of team `$ref` pointers.
@@ -3732,7 +3732,7 @@ const TOURNAMENTS_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTournaments({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgstournaments
  */
@@ -3762,7 +3762,7 @@ const TRANSACTIONS_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsTransactions({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/site#espnnbaslgstransactions
  */
@@ -3790,7 +3790,7 @@ const VENUE_DEF: WrapperDef = {
  *
  * @param params.venue_id - `number | string` — the ESPN venue id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsVenue({ venue_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsvenue
  */
@@ -3820,7 +3820,7 @@ const VENUES_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nbasl_gs.espnNbaslGsVenues({});
  * @see https://js.sportsdataverse.org/docs/nbasl_gs/reference/core#espnnbaslgsvenues
  */

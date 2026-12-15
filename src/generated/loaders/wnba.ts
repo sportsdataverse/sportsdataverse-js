@@ -106,7 +106,7 @@ const LOAD_WNBA_SCHEDULE: ReleaseLoaderDef = {"fn":"load_wnba_schedule","url":"h
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wnba_schedules
  *
- * Note: type_abbreviation and type_id differ from the release for the 2001 and 2002 All-Star games, which ESPN files as STD: the loader types them ALLSTAR (type_id 4); sportsdataverse._common.schedule_types.STD_TYPED_EXHIBITIONS lists them.
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_retype_exhibitions`), which this sdv-py note describes: type_abbreviation and type_id differ from the release for the 2001 and 2002 All-Star games, which ESPN files as STD: the loader types them ALLSTAR (type_id 4); sportsdataverse._common.schedule_types.STD_TYPED_EXHIBITIONS lists them.
  *
  * @param opts.seasons - a season or a list of seasons (>= 1997); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).

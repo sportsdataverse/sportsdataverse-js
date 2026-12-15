@@ -121,6 +121,13 @@ function selHasParser(sel) {
   return sel.kind === 'flat' ? !!sel.def.parser : true; // every ESPN short has one
 }
 
+// A league default REPLACES the param default, and a `null` one means "send nothing"
+// (sdv-py league_defaults); `??` would let a null fall through to the param's own default.
+function leagueDefault(def, prefix, p) {
+  const ld = def.leagueDefaults?.[prefix];
+  return ld && Object.prototype.hasOwnProperty.call(ld, p.name) ? ld[p.name] : p.default;
+}
+
 /** The editable param fields for a selection, with defaults. */
 function fieldsFor(league, sel) {
   if (!sel) return [];
@@ -132,7 +139,7 @@ function fieldsFor(league, sel) {
     fields.push({ name: p.name, kind: 'path', required: p.required !== false, def: p.default });
   }
   for (const p of sel.def.queryParams || []) {
-    fields.push({ name: p.name, kind: 'query', required: false, def: sel.def.leagueDefaults?.[league.prefix]?.[p.name] ?? p.default });
+    fields.push({ name: p.name, kind: 'query', required: false, def: leagueDefault(sel.def, league.prefix, p) });
   }
   return fields;
 }

@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import should from 'should';
+import { parse as parseYaml } from 'yaml';
 import {
   parse_athlete_career_stats,
   parse_athlete_eventlog,
@@ -27,7 +28,7 @@ const ID = /(^|_)id$/;
 function withWarnings(fn) {
   const seen = [];
   const orig = process.emitWarning;
-  process.emitWarning = (m) => seen.push(String(m));
+  process.emitWarning = (m, opts) => seen.push(opts?.code ? `${opts.code}: ${m}` : String(m));
   try {
     return [fn(), seen];
   } finally {
@@ -68,7 +69,29 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
   it('a later eventlog page warns and names the page param (NHL page 1 of 2)', () => {
     const [rows, warned] = withWarnings(() => parse_athlete_eventlog(load('athlete_eventlog_nhl_3895074_p1.json.gz')));
     rows.length.should.equal(25);
-    warned.should.eql(['ESPN returned page 1 of 2 (25 of 31 games); pass { page: n } to fetch the rest']);
+    warned.should.eql(['SDV_ESPN_PAGE_TRUNCATED: ESPN returned page 1 of 2 (25 of 31 games); pass { page: n } to fetch the rest']);
+  });
+
+  it('the docs returns schemas (tools/codegen/schemas/espn) are sdv-py\'s columns and the parsers\' columns and types on the captures', () => {
+    const typeOf = (v) => (typeof v === 'boolean' ? 'logical' : typeof v === 'string' ? 'character' : Number.isInteger(v) ? 'integer' : 'double');
+    // [docs schema stem, sdv-py's vendored schema stem]
+    const stems = { parse_core_leaders: ['core_leaders', 'season_type_leaders'], parse_athlete_career_stats: ['athlete_career_stats', 'athlete_career_stats'], parse_athlete_eventlog: ['athlete_eventlog', 'athlete_eventlog'] };
+    const yaml = (rel) => parseYaml(readFileSync(new URL(`../../tools/codegen/${rel}.yaml`, import.meta.url), 'utf8'));
+    for (const [fn, [stem, upstream]] of Object.entries(stems)) {
+      const schema = yaml(`schemas/espn/${stem}`);
+      // a column sdv-py adds at the next vendor sync fails here until the parser and this schema follow
+      schema.columns.map((c) => c.name).should.eql(yaml(`vendor/upstream/schemas/${upstream}`).columns.map((c) => c.name), `${fn} vs sdv-py`);
+      const rows = withWarnings(() => captures.filter((f) => oracle[f].parser === fn).flatMap((f) => PARSERS[fn](load(f))))[0];
+      rows.length.should.be.above(0, fn);
+      const keys = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+      schema.columns.map((c) => c.name).should.eql(keys, fn);
+      for (const c of schema.columns) {
+        // a double column also holds integral values (JSON has one number type)
+        const seen = new Set(rows.map((r) => r[c.name]).filter((v) => v !== null && v !== undefined).map(typeOf)
+          .map((t) => (c.type === 'double' && t === 'integer' ? 'double' : t)));
+        [...seen].should.eql([c.type], `${fn}.${c.name}`);
+      }
+    }
   });
 
   it('wires the three Core v2 endpoints to their parsers', () => {

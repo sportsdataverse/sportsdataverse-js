@@ -40,7 +40,7 @@ function resolvePathParam(
 ): any {
   const pp = (def.pathParams ?? []).find((p) => p.name === name);
   const v = lookup(params, name);
-  return applyTransform(pp?.transform, v !== undefined && v !== null ? v : pp?.default, def);
+  return applyTransform(pp?.transform, v !== undefined && v !== null ? v : pp?.default, def, pp?.name);
 }
 
 /** Build the query map from the declared `queryParams` (+ defaults), dropping empties. */
@@ -58,7 +58,7 @@ function cleanQuery(
       out[qp.queryKey] = "";
       continue;
     }
-    const v = applyTransform(qp.transform, lookup(params, qp.name) ?? qp.default, def);
+    const v = applyTransform(qp.transform, lookup(params, qp.name) ?? qp.default, def, qp.name);
     if (v !== undefined && v !== null && v !== "") out[qp.queryKey] = v;
   }
   redateDefaultSeasons(def, out);

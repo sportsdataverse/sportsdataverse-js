@@ -10,6 +10,7 @@ sidebar_position: 5
 - **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
+- **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
 
 :::
 
@@ -43,7 +44,7 @@ WBB — cdn boxscore (ESPN cdn.espn.com (espn.com page data)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the page's `gamepackageJSON` (a Site v2 summary) goes through the `summary` dispatcher, which returns an object of 21 sub-frames keyed by section (`{ parsed: true, section: '<name>' }` for one); see [ESPN parsed returns](../../reference/espn-parsed-returns#summary-sub-frames).
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -66,7 +67,7 @@ WBB — cdn playbyplay (ESPN cdn.espn.com (espn.com page data)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the page's `gamepackageJSON` (a Site v2 summary) goes through the `summary` dispatcher, which returns an object of 21 sub-frames keyed by section (`{ parsed: true, section: '<name>' }` for one); see [ESPN parsed returns](../../reference/espn-parsed-returns#summary-sub-frames).
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -144,7 +145,7 @@ WBB — cdn schedule (ESPN cdn.espn.com (espn.com page data)).
 | `away_winner` | logical | Whether the away team won the game; TRUE for the winner. |
 | `away_rank` | character | Away team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -222,7 +223,7 @@ WBB — cdn scoreboard (ESPN cdn.espn.com (espn.com page data)).
 | `away_winner` | logical | Whether the away team won the game; TRUE for the winner. |
 | `away_rank` | character | Away team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 

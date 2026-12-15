@@ -114,7 +114,11 @@ function fieldsFor(sel) {
     fields.push({
       name: p.name,
       required: false,
-      def: sel.def.leagueDefaults?.[sel.lg?.prefix]?.[p.name] ?? p.default,
+      // a league default replaces the param default; a `null` one sends nothing (sdv-py league_defaults)
+      def: (() => {
+        const ld = sel.def.leagueDefaults?.[sel.lg?.prefix];
+        return ld && Object.prototype.hasOwnProperty.call(ld, p.name) ? ld[p.name] : p.default;
+      })(),
       kind: 'query',
       options: ENUM_PARAMS[p.name],
     });

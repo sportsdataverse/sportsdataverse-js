@@ -273,7 +273,7 @@ describe('release loaders', () => {
         `${SDV}mlb_hitting_models/mlb_expected_stats_postseason_2023.parquet`,
         `${SDV}mlb_hitting_models/mlb_expected_stats_postseason_2024.parquet`,
       ]);
-      warnings.at(-1).should.equal('load_mlb_expected_stats: no data for season(s) 2023, 2024 (skipped)');
+      warnings.at(-1).should.equal("load_mlb_expected_stats: no data for season(s) 2023, 2024 (season_type='postseason'; skipped)");
       for (const bad of ['preseason', 'Postseason', 'toString', 3, '', false]) {
         const err = await sdv.mlb.loadMlbExpectedStats({ seasons: 2024, seasonType: bad }).catch((e) => e);
         err.should.be.instanceOf(SdvError);

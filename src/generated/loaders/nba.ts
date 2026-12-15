@@ -120,7 +120,7 @@ const LOAD_NBA_SCHEDULE: ReleaseLoaderDef = {"fn":"load_nba_schedule","url":"htt
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_schedules
  *
- * Note: type_abbreviation and type_id differ from the release for the regular-season exhibitions ESPN files as STD (the 2013-2017 and 2019 All-Star games and the 2018-2020 Rising Stars): the loader types them ALLSTAR (type_id 4); sportsdataverse._common.schedule_types.STD_TYPED_EXHIBITIONS lists them.
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_retype_exhibitions`), which this sdv-py note describes: type_abbreviation and type_id differ from the release for the regular-season exhibitions ESPN files as STD (the 2013-2017 and 2019 All-Star games and the 2018-2020 Rising Stars): the loader types them ALLSTAR (type_id 4); sportsdataverse._common.schedule_types.STD_TYPED_EXHIBITIONS lists them.
  *
  * @param opts.seasons - a season or a list of seasons (>= 1994); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).

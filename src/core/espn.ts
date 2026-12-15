@@ -45,8 +45,8 @@ function cleanQuery(
     const given = lookup(params, qp.name);
     const leagueDefault = leagueDefaults?.[qp.name];
     const optOut = (leagueDefault !== undefined || qp.nullOmits) && (params[qp.name] === null || params[toCamel(qp.name)] === null);
-    const own = leagueDefault !== undefined && given === '' ? undefined : given;
-    const v = applyTransform(qp.transform, own ?? (optOut ? undefined : leagueDefault === undefined ? qp.default : leagueDefault));
+    const own = (leagueDefault !== undefined || qp.nullOmits) && given === '' ? undefined : given;
+    const v = applyTransform(qp.transform, own ?? (optOut ? undefined : leagueDefault === undefined ? qp.default : leagueDefault), undefined, qp.name);
     if (v !== undefined && v !== null) out[qp.queryKey] = v;
   }
   return Object.keys(out).length ? out : undefined;
@@ -79,7 +79,7 @@ function buildPath(
     }
     return pp?.default;
   };
-  const resolve = (name: string): any => applyTransform(byName.get(name)?.transform, raw(name));
+  const resolve = (name: string): any => applyTransform(byName.get(name)?.transform, raw(name), undefined, name);
 
   let path = def.path
     .replace("{sport}", cfg.sport)

@@ -697,10 +697,15 @@ const num = (v: any): number | null => (typeof v === "number" && Number.isFinite
 // `type(x) is int` rejects it; ESPN sends these envelope fields as integers.
 const int = (v: any): number | null => (Number.isInteger(v) ? v : null);
 
-/** Node: a process warning; other runtimes (the browser playground): console.warn. */
-function warn(message: string): void {
-  const proc = (globalThis as { process?: { emitWarning?: (m: string) => void } }).process;
-  if (proc?.emitWarning) proc.emitWarning(message);
+/** Warning code of a parsed page that is not the whole collection (filter on it with `process.on("warning")`). */
+const ESPN_PAGE_TRUNCATED_CODE = "SDV_ESPN_PAGE_TRUNCATED";
+
+/** Node: a process warning with `code`; other runtimes (the browser playground): console.warn. */
+function warn(message: string, code: string): void {
+  const proc = (globalThis as {
+    process?: { emitWarning?: (m: string, o: { type: string; code: string }) => void };
+  }).process;
+  if (proc?.emitWarning) proc.emitWarning(message, { type: "UserWarning", code });
   else console.warn(message);
 }
 
@@ -734,6 +739,7 @@ export function parse_athlete_eventlog(payload: any): ParserRow[] {
   if (items.length && pages !== null && index !== null && index < pages) {
     warn(
       `ESPN returned page ${index} of ${pages} (${items.length} of ${events.count ?? "?"} games); pass { page: n } to fetch the rest`,
+      ESPN_PAGE_TRUNCATED_CODE,
     );
   }
   const [season] = refSeason(payload);

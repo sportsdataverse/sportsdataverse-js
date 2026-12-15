@@ -179,7 +179,8 @@ describe('codegen: generated docs pages', () => {
     text.includes('column set varies by league and payload').should.be.true();
     text.includes('is exposed on ').should.be.true();
     /\]\(\.\.\/\.\.\/reference\/espn-parsed-returns#parse_single_entity\)/.test(text).should.be.true();
-    text.includes('_Rows are untyped `Row[]` (not parity-verified yet)._').should.be.true();
+    text.includes('_Rows are untyped `Row[]`: ESPN parsers have no generated row type._').should.be.true();
+    text.includes('not parity-verified').should.be.false(); // some ESPN parsers are parity-tested (espn-core-v2)
   });
 
   it('the architecture pages carry a generated status block', () => {

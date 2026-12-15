@@ -4245,9 +4245,10 @@ function refSeason(payload) {
 }
 var num = (v) => typeof v === "number" && Number.isFinite(v) ? v : null;
 var int = (v) => Number.isInteger(v) ? v : null;
-function warn2(message) {
+var ESPN_PAGE_TRUNCATED_CODE = "SDV_ESPN_PAGE_TRUNCATED";
+function warn2(message, code) {
   const proc = globalThis.process;
-  if (proc?.emitWarning) proc.emitWarning(message);
+  if (proc?.emitWarning) proc.emitWarning(message, { type: "UserWarning", code });
   else console.warn(message);
 }
 function parse_athlete_career_stats(payload) {
@@ -4263,7 +4264,8 @@ function parse_athlete_eventlog(payload) {
   const index = int(events.pageIndex);
   if (items.length && pages !== null && index !== null && index < pages) {
     warn2(
-      `ESPN returned page ${index} of ${pages} (${items.length} of ${events.count ?? "?"} games); pass { page: n } to fetch the rest`
+      `ESPN returned page ${index} of ${pages} (${items.length} of ${events.count ?? "?"} games); pass { page: n } to fetch the rest`,
+      ESPN_PAGE_TRUNCATED_CODE
     );
   }
   const [season] = refSeason(payload);

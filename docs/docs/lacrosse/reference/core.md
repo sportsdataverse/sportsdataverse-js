@@ -10,6 +10,7 @@ sidebar_position: 2
 - **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
+- **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
 
 :::
 
@@ -43,7 +44,7 @@ LACROSSE — game (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -71,7 +72,7 @@ LACROSSE — game broadcasts (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -95,7 +96,7 @@ LACROSSE — game competition (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -120,7 +121,7 @@ LACROSSE — game team (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -145,7 +146,7 @@ LACROSSE — game team linescores (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_event_competitor_linescores`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_event_competitor_linescores`](../../reference/espn-parsed-returns#parse_event_competitor_linescores) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -173,7 +174,7 @@ LACROSSE — game teams (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -197,7 +198,7 @@ LACROSSE — game status (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -225,7 +226,7 @@ LACROSSE — games (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -248,7 +249,7 @@ LACROSSE — franchise (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 41 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -275,7 +276,7 @@ LACROSSE — franchises (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -297,7 +298,7 @@ LACROSSE — league root (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -322,7 +323,7 @@ LACROSSE — season group (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -352,7 +353,7 @@ LACROSSE — season group children (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -382,7 +383,7 @@ LACROSSE — season group teams (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -410,7 +411,7 @@ LACROSSE — season groups (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -433,7 +434,7 @@ LACROSSE — season info (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -455,7 +456,7 @@ LACROSSE — season pointer (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -479,7 +480,7 @@ LACROSSE — season team (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -508,7 +509,7 @@ LACROSSE — season teams (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -532,7 +533,7 @@ LACROSSE — season type (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -559,7 +560,7 @@ LACROSSE — season types (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -586,7 +587,7 @@ LACROSSE — seasons (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -609,7 +610,7 @@ LACROSSE — team core (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -641,7 +642,7 @@ LACROSSE — teams core (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 

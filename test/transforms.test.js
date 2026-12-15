@@ -37,14 +37,21 @@ describe('param transforms (ports of the sdv-py runtime functions)', () => {
     (() => format_nhl_season('2024-25')).should.throw(/Unrecognized NHL season/);
   });
 
-  it('bool_str: Python truthiness -> "true"/"false"; None passes through', () => {
+  it('bool_str: strings parsed (sdv-py A-M17), else Python truthiness; None passes through', () => {
     bool_str(true).should.equal('true');
     bool_str(false).should.equal('false');
     should(bool_str(undefined)).be.undefined();
     should(bool_str(null)).be.null();
     bool_str(0).should.equal('false');
-    bool_str('').should.equal('false');
-    bool_str('false').should.equal('true'); // a non-empty str is truthy in py
+    bool_str(2).should.equal('true');
+    bool_str('false').should.equal('false');
+    bool_str(' False ').should.equal('false');
+    bool_str('0').should.equal('false');
+    bool_str('TRUE').should.equal('true');
+    bool_str('1').should.equal('true');
+    (() => bool_str('')).should.throw(/must be a bool or one of/);
+    (() => bool_str('yes')).should.throw(/^value must be a bool .*got "yes"/);
+    (() => bool_str('yes', undefined, 'active')).should.throw(/^active must be a bool/); // sdv-py names the param
   });
 
   it('_bool_str: str(value).lower(); None passes through', () => {

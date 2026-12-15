@@ -10,6 +10,7 @@ sidebar_position: 3
 - **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
+- **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
 
 :::
 
@@ -58,7 +59,7 @@ OLYMPICS_WBK — player gamelog (ESPN site.web.api.espn.com (web v3)).
 | `game_result` | character | Game result (W/L) |
 | `game_processed` | logical | Whether the game has been processed |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -92,7 +93,7 @@ OLYMPICS_WBK — player overview (ESPN site.web.api.espn.com (web v3)).
 | `split_name` | character | Split / season-segment name |
 | `split_category` | character | Split category |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -124,7 +125,7 @@ OLYMPICS_WBK — player splits (ESPN site.web.api.espn.com (web v3)).
 | `split_value` | character | Split value |
 | `split_description` | character | Split description |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -154,7 +155,7 @@ OLYMPICS_WBK — player stats (ESPN site.web.api.espn.com (web v3)).
 | `split_category` | character | Split category |
 | `split_value` | character | Split value |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -194,7 +195,7 @@ OLYMPICS_WBK — leaders (ESPN site.web.api.espn.com (web v3)).
 | `team_abbreviation` | character | Team abbreviation |
 | `team_display_name` | character | Team display name |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 

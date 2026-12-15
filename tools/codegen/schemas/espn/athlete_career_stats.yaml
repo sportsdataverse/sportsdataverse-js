@@ -1,0 +1,30 @@
+# Columns of sdv-py's `parse_athlete_career_stats` at the vendor pin (tools/codegen/vendor/upstream/schemas/athlete_career_stats.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# One row per stat on a Core v2 athlete career statistics resource.
+schema: athlete_career_stats
+kind: dataframe
+columns:
+- name: athlete_id
+  type: character
+  description: 'ESPN athlete id'
+- name: split_name
+  type: character
+  description: 'Statistics split name (e.g. "All Splits")'
+- name: category_name
+  type: character
+  description: 'Stat category name (e.g. offensive, defensive)'
+- name: stat_name
+  type: character
+  description: 'Stat name'
+- name: stat_abbreviation
+  type: character
+  description: 'Stat abbreviation'
+- name: stat_value
+  type: double
+  description: 'Stat value'
+- name: stat_display_value
+  type: character
+  description: 'Stat value as ESPN displays it'
+- name: stat_description
+  type: character
+  description: 'Stat description'

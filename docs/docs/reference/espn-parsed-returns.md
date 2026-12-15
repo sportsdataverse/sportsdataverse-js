@@ -10,6 +10,7 @@ sidebar_position: 1
 - **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
+- **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
 
 :::
 
@@ -237,6 +238,74 @@ League statistical leaders (one row per leader entry).
 | `team_abbreviation` | character | Team abbreviation |
 | `team_display_name` | character | Team display name |
 
+## `parse_core_leaders`
+
+Core v2 season-type leaders: one row per (category, leader), with the athlete and team ids and `$ref` links.
+
+**Endpoints (1):** `season_type_leaders`
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season year (from the payload `$ref`) |
+| `season_type` | integer | Season type id (1 pre, 2 regular, 3 post) |
+| `category_name` | character | Leader category name |
+| `category_display_name` | character | Leader category display name |
+| `category_short_display_name` | character | Leader category short display name |
+| `category_abbreviation` | character | Leader category abbreviation |
+| `sort_order` | integer | Rank within the category (1 = leader) |
+| `athlete_id` | character | ESPN athlete id |
+| `team_id` | character | ESPN team id |
+| `value` | double | Stat value |
+| `display_value` | character | Stat value as ESPN displays it |
+| `short_display_value` | character | Short display value |
+| `athlete_ref` | character | Core v2 `$ref` URL of the athlete |
+| `team_ref` | character | Core v2 `$ref` URL of the team |
+| `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |
+
+## `parse_athlete_career_stats`
+
+Core v2 athlete career statistics: one row per stat, with `athlete_id`.
+
+**Endpoints (1):** `athlete_career_stats`
+
+| col_name | type | description |
+|---|---|---|
+| `athlete_id` | character | ESPN athlete id |
+| `split_name` | character | Statistics split name (e.g. "All Splits") |
+| `category_name` | character | Stat category name (e.g. offensive, defensive) |
+| `stat_name` | character | Stat name |
+| `stat_abbreviation` | character | Stat abbreviation |
+| `stat_value` | double | Stat value |
+| `stat_display_value` | character | Stat value as ESPN displays it |
+| `stat_description` | character | Stat description |
+
+## `parse_athlete_eventlog`
+
+Core v2 athlete event log: one row per game on the requested page (a later page warns and names the `page` param).
+
+**Endpoints (1):** `athlete_eventlog`
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season year (from the payload `$ref`) |
+| `event_id` | character | ESPN event/game id |
+| `competition_id` | character | ESPN competition id |
+| `team_id` | character | ESPN team id |
+| `played` | logical | Whether the athlete played in the game |
+| `event_ref` | character | Core v2 `$ref` URL of the event |
+| `competition_ref` | character | Core v2 `$ref` URL of the competition |
+| `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |
+| `count` | integer | Total games in the event log (all pages) |
+| `page_count` | integer | Number of pages in the event log (pass `page` for the rest) |
+
+## `parse_fpi`
+
+Power index (cfb FPI, BPI elsewhere): one row per team, its stat columns named from the payload's categories, so they vary by league.
+
+**Endpoints (1):** `fpi`
+
+_Generic / dynamic passthrough — the column set varies by league and payload (e.g. Core v2 `$ref` items or a league-specific catalog). Call with `{ parsed: true }` to inspect the columns for a given league._
+
 ## `parse_coaches`
 
 Coaches catalog.
@@ -451,6 +520,8 @@ Site v2 poll rankings (cfb, mbb, wbb, mch, wch): one row per (poll, team), ranke
 | `last_updated` | character | When ESPN last updated this poll entry (ISO 8601, UTC). |
 
 ## `parse_leaderboard`
+
+Golf leaderboard: one row per player in the event's field, sorted by leaderboard order.
 
 **Endpoints (1):** `leaderboard`
 

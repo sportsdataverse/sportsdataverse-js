@@ -74,6 +74,19 @@ const EXAMPLE_COLUMNS = {
   load_ncaa_wbb_possessions: ["game_date", "home", "away", "poss_num", "poss_team"], // 47.1M
 };
 
+/**
+ * A loader's notes, plus a caveat when sdv-py post-processes it in a Python `post_hook`: the
+ * JS loader returns the release as published, so a note (or a `post_hook_columns` column)
+ * describing what the hook changes is not true of JS.
+ */
+function loaderNotes(ld) {
+  const notes = ld.notes?.trim();
+  if (!ld.post_hook) return notes || undefined;
+  const hook = String(ld.post_hook).split(":").pop();
+  const caveat = `The JS loader returns the release as published; sdv-py also post-processes it in Python (\`${hook}\`)`;
+  return notes ? `${caveat}, which this sdv-py note describes: ${notes}` : `${caveat}.`;
+}
+
 /** Read releases.yaml into template-ready loader views (manifest order). */
 export function loadReleaseLoaders(endpointsDir) {
   const doc = parse(readFileSync(join(endpointsDir, "releases.yaml"), "utf8"));
@@ -127,7 +140,7 @@ export function loadReleaseLoaders(endpointsDir) {
       raiseOnMissing: onMissing === "raise",
       seasonTypes: seasonTypes.length ? Object.fromEntries(seasonTypes.map(([name, url]) => [name, `${base}${url}`])) : undefined,
       deprecatedFor: ld.deprecated_for ?? undefined,
-      notes: ld.notes?.trim() || undefined,
+      notes: loaderNotes(ld),
       exampleSeasons: ld.example_args?.seasons ?? 2024,
       exampleColumns: EXAMPLE_COLUMNS[ld.fn],
     };

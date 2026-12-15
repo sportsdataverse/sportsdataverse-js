@@ -135,6 +135,9 @@ describe('league_defaults: athletes_index `active` (a null league default; null 
     active('nba', {}).should.equal('true');
     should(active('nba', { active: null })).equal(undefined);
     active('nba', { active: false }).should.equal('false');
+    active('nba', { active: 'false' }).should.equal('false'); // bool_str parses strings (sdv-py A-M17)
+    active('nba', { active: '' }).should.equal('true'); // '' is "omitted" for a nullOmits param in both resolvers
+    (() => pkgResolve(def, LEAGUES.find((l) => l.prefix === 'nba'), { active: 'yes' })).should.throw(/^active must be a bool/);
   });
 
   it("wnba sends no active by default (null league default); a caller's value is sent; '' is omitted", () => {

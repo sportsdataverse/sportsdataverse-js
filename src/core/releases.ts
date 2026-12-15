@@ -796,7 +796,9 @@ async function load(
   if (seasons[0] === undefined && !found) {
     _warn.emit(`${def.fn}: no published asset (returning no rows)`);
   } else if (missing.length) {
-    _warn.emit(`${def.fn}: no data for season(s) ${missing.join(", ")} (skipped)`);
+    // a loader with season types names the one that is missing (sdv-py `season_type=...; skipped`)
+    const st = def.seasonTypes ? `season_type='${(opts as SeasonLoaderOptions).seasonType ?? DEFAULT_SEASON_TYPE}'; ` : "";
+    _warn.emit(`${def.fn}: no data for season(s) ${missing.join(", ")} (${st}skipped)`);
   }
 
   // The integer policy runs on every id column (any width: INT32, INT64, DOUBLE)

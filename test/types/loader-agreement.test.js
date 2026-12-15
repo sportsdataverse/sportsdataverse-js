@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import ts from 'typescript';
+import { parse } from 'yaml';
 import sdv, { configure, resetConfig, RELEASES_FAMILY } from '../../dist/index.js';
 import { _warn } from '../../dist/core/releases.js';
 import { loadLoaderSchemas, loaderColumnType } from '../../tools/codegen/loader-types.mjs';
@@ -143,6 +144,34 @@ describe('overlay/loader_schemas.yaml: a dtype the published release still holds
     src.should.match(/`Int64` \(published seasons may still hold `String`\) \*\/\n {2}yds_penalty\?: number \| bigint \| string \| null;/);
     loaderColumnType('yds_penalty', 'Int64', '', 'String').should.equal('number | bigint | string | null');
     loaderColumnType('game_id', 'Int64', '', 'String').should.equal('string | null'); // an id is a string either way
+  });
+
+  it('every `also` entry is still needed: a committed release fixture of its loader holds that dtype', async () => {
+    // A wider type admits every value, so the agreement test above cannot see a stale entry;
+    // refreshing the fixtures after the republish makes this fail until the entry is dropped.
+    const overlay = parse(readFileSync(join(ROOT, 'tools', 'codegen', 'overlay', 'loader_schemas.yaml'), 'utf8'));
+    const JS_TYPE = { String: 'string' };
+    const realEmit = _warn.emit;
+    _warn.emit = () => {};
+    try {
+      for (const [fn, cols] of Object.entries(overlay)) {
+        const cases = CASES.filter(([, loader]) => loader === fn.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase()));
+        cases.length.should.be.above(0, `${fn} has a release fixture in CASES`);
+        for (const [col, { also }] of Object.entries(cols)) {
+          should.exist(JS_TYPE[also], `map ${also} to a JS typeof here`);
+          let held = false;
+          for (const [ns, loader, , file, args] of cases) {
+            configure({ transport: { [RELEASES_FAMILY]: async (req) => ({ status: 200, headers: {}, data: fixture(file), url: req.url }) } });
+            const rows = await sdv[ns][loader](args);
+            held ||= rows.some((r) => typeof r[col] === JS_TYPE[also]);
+          }
+          held.should.equal(true, `${fn}.${col}: no committed fixture still holds ${also}; drop the overlay entry`);
+        }
+      }
+    } finally {
+      _warn.emit = realEmit;
+      resetConfig();
+    }
   });
 
   it('applies `also` and fails closed on a stale or no-op entry', () => {

@@ -47,7 +47,7 @@ Parameter transforms named in the endpoint YAML (`transform:`), applied to a res
 `sportsdataverse._codegen_runtime.bool_str` — a truthy value sends `"true"`, a falsy one `"false"`.
 
 ```ts
-export function bool_str(value: unknown): unknown
+export function bool_str(value: unknown, _def?: { api?: string }, param
 ```
 
 ### `_bool_str`
@@ -111,7 +111,7 @@ export const TRANSFORMS: Record<string, ParamTransform> =
 Apply a named transform to a value (unknown name throws).
 
 ```ts
-export function applyTransform(name: string | undefined, value: unknown, def?: { api?: string }): unknown
+export function applyTransform(name: string | undefined, value: unknown, def?: { api?: string }, param?: string): unknown
 ```
 
 ### `ParamTransform`
