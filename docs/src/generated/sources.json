@@ -882,8 +882,8 @@
       "ownership": "loaders",
       "parity": null,
       "descriptionFill": {
-        "filled": 16970,
-        "total": 17255
+        "filled": 16987,
+        "total": 17272
       },
       "docsPath": "/docs/reference/#dataset-loaders",
       "note": "Pre-built parquet datasets (`load*`) published as GitHub release assets."

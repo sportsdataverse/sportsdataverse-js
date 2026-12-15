@@ -1271,6 +1271,8 @@ const LOAD_CFB_USAGE_TEAMS: ReleaseLoaderDef = {"fn":"load_cfb_usage_teams","url
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_usage_teams
  *
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_usage_teams_post_hook`).
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).

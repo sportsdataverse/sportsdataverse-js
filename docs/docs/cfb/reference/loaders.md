@@ -266,7 +266,7 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `type.abbreviation` | `string` | ESPN's abbreviation for the play type. |
 | `period.number` | `number \| bigint` | Period (quarter) number in which the play occurred. |
 | `clock.displayValue` | `string` | Game clock at the play, as the displayed mm:ss string. |
-| `start.down` | `number \| bigint` | ESPN's `down` value for the play state at the start of the play. |
+| `start.down` | `number \| bigint` | ESPN's `down` value for the play state at the start of the play; on a Timeout row, the next snap's down when that snap is the same team's in the same half. |
 | `start.distance` | `number \| bigint` | ESPN's `distance` value for the play state at the start of the play. |
 | `start.yardLine` | `number \| bigint` | ESPN's `yardLine` value for the play state at the start of the play. |
 | `start.yardsToEndzone` | `number \| bigint` | ESPN's `yardsToEndzone` value for the play state at the start of the play. |
@@ -684,7 +684,7 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `wp_touchback` | `number` | Win probability the offense would have had starting from a touchback. |
 | `wp_before_naive` | `number` | Pre-snap possession-team win probability from the spread-free (naive) WP model. |
 | `wp_touchback_naive` | `number` | Naive-model win probability for the kickoff-touchback substitute state, used as the pre-snap WP on kickoffs. |
-| `wp_after_naive` | `number` | End-of-play possession-team win probability from the naive model, after the game-logic adjustment chain. |
+| `wp_after_naive` | `number` | End-of-play possession-team win probability from the naive model, after the game-logic adjustment chain, which takes the next real play's wp_before_naive restated for this play's team (within a period, or a half of regulation), so a game's wpa_naive telescopes. |
 | `def_wp_before_naive` | `number` | Pre-snap defense win probability under the naive model (1 - wp_before_naive). |
 | `home_wp_before_naive` | `number` | Pre-snap naive win probability mapped to the home team. |
 | `away_wp_before_naive` | `number` | Pre-snap naive win probability mapped to the away team. |
@@ -5245,6 +5245,8 @@ const rows = await sdv.cfb.loadCfbUsagePlayers({ seasons: 2024 });
 | `rz_targets` | `number \| bigint` | Targets of the player snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the player snapped in the red zone. |
 | `rz_touchdowns` | `number \| bigint` | Red-zone rushes and targets of the player that scored an offensive touchdown. |
+| `air_yards` | `number` | Air yards summed over the player's targets that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. Null on a season row whose games include one built before the column was added. |
+| `air_yards_targets` | `number \| bigint` | The player's targets that carry air yards -- the denominator of adot; at most targets, fewer where the play text names no catch or thrown-to spot. Null on a season row whose games include one built before the column was added. |
 | `so_rushes` | `number \| bigint` | Rushes by the player snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). |
 | `so_targets` | `number \| bigint` | Targets of the player snapped in scoring-opportunity territory. |
 | `so_touches` | `number \| bigint` | Touches (rushes plus receptions) by the player snapped in scoring-opportunity territory. |
@@ -5255,6 +5257,8 @@ const rows = await sdv.cfb.loadCfbUsagePlayers({ seasons: 2024 });
 | `team_targets` | `number \| bigint` | The team's targets over the same games, counting every standing scrimmage target whether or not a receiver was attributed -- the denominator of target_share. |
 | `team_first_downs` | `number \| bigint` | The team's first downs created on standing scrimmage plays over the same games -- the denominator of first_down_share. |
 | `team_touches` | `number \| bigint` | The team's rushes plus completions over the same games -- the denominator of touch_share. |
+| `team_rz_touches` | `number \| bigint` | The team's red-zone touches (rushes plus completions on standing scrimmage plays snapped 20 or fewer yards from the end zone, the rz_touches definition) over the same games, whether or not a player was attributed -- the denominator of rz_touch_share. Null on a season row whose games include one built before the column was added. |
+| `team_rz_targets` | `number \| bigint` | The team's red-zone targets (standing scrimmage targets snapped 20 or fewer yards from the end zone) over the same games, whether or not a receiver was attributed -- the denominator of rz_target_share. Null on a season row whose games include one built before the column was added. |
 | `games` | `number` | Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. |
 | `fd_td_rate` | `number` | fd_or_td / opportunities: the share of opportunities that produced a first down or an offensive touchdown; null with no opportunities. |
 | `explosive_rate` | `number` | explosive_plays / opportunities; null with no opportunities. |
@@ -5266,9 +5270,12 @@ const rows = await sdv.cfb.loadCfbUsagePlayers({ seasons: 2024 });
 | `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. |
 | `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes or when rush_epa is null. |
 | `epa_per_target` | `number` | target_epa / targets; null with no targets or when target_epa is null. It counts only targets with a named receiver. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-71% caught in most seasons (the team completion rate is 56-62%), 74-89% in 2008 and 2021-2024, and 99.7% in 2004. |
+| `adot` | `number` | Average depth of target: air_yards / air_yards_targets, the summed air yards over the targets that carry them (a season value is never a mean of game averages); null with no such target or when air_yards is null. |
 | `target_share` | `number` | targets / team_targets: the player's share of the team's targets over the same games. |
 | `first_down_share` | `number` | first_downs / team_first_downs: the player's share of the team's first downs. |
 | `touch_share` | `number` | touches / team_touches: the player's share of the team's touches. |
+| `rz_touch_share` | `number` | rz_touches / team_rz_touches: the player's share of the team's red-zone touches; null with no team red-zone touches or when team_rz_touches is null. |
+| `rz_target_share` | `number` | rz_targets / team_rz_targets: the player's share of the team's red-zone targets; null with no team red-zone targets or when team_rz_targets is null. |
 
 ## `loadCfbUsagePositionGroups`
 
@@ -5320,6 +5327,8 @@ const rows = await sdv.cfb.loadCfbUsagePositionGroups({ seasons: 2024 });
 | `rz_targets` | `number \| bigint` | Targets of the position group snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the position group snapped in the red zone. |
 | `rz_touchdowns` | `number \| bigint` | Red-zone rushes and targets of the position group that scored an offensive touchdown. |
+| `air_yards` | `number` | Air yards summed over the position group's targets that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. Null on a season row whose games include one built before the column was added. |
+| `air_yards_targets` | `number \| bigint` | The position group's targets that carry air yards -- the denominator of adot; at most targets, fewer where the play text names no catch or thrown-to spot. Null on a season row whose games include one built before the column was added. |
 | `so_rushes` | `number \| bigint` | Rushes by the position group snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). |
 | `so_targets` | `number \| bigint` | Targets of the position group snapped in scoring-opportunity territory. |
 | `so_touches` | `number \| bigint` | Touches (rushes plus receptions) by the position group snapped in scoring-opportunity territory. |
@@ -5330,6 +5339,8 @@ const rows = await sdv.cfb.loadCfbUsagePositionGroups({ seasons: 2024 });
 | `team_targets` | `number \| bigint` | The team's targets over the same games, counting every standing scrimmage target whether or not a receiver was attributed -- the denominator of target_share. |
 | `team_first_downs` | `number \| bigint` | The team's first downs created on standing scrimmage plays over the same games -- the denominator of first_down_share. |
 | `team_touches` | `number \| bigint` | The team's rushes plus completions over the same games -- the denominator of touch_share. |
+| `team_rz_touches` | `number \| bigint` | The team's red-zone touches (rushes plus completions on standing scrimmage plays snapped 20 or fewer yards from the end zone, the rz_touches definition) over the same games, whether or not a player was attributed -- the denominator of rz_touch_share. Null on a season row whose games include one built before the column was added. |
+| `team_rz_targets` | `number \| bigint` | The team's red-zone targets (standing scrimmage targets snapped 20 or fewer yards from the end zone) over the same games, whether or not a receiver was attributed -- the denominator of rz_target_share. Null on a season row whose games include one built before the column was added. |
 | `games` | `number` | Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. |
 | `fd_td_rate` | `number` | fd_or_td / opportunities: the share of opportunities that produced a first down or an offensive touchdown; null with no opportunities. |
 | `explosive_rate` | `number` | explosive_plays / opportunities; null with no opportunities. |
@@ -5341,9 +5352,12 @@ const rows = await sdv.cfb.loadCfbUsagePositionGroups({ seasons: 2024 });
 | `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. |
 | `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes or when rush_epa is null. |
 | `epa_per_target` | `number` | target_epa / targets; null with no targets or when target_epa is null. It counts only targets whose named receiver has a position group. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-68% caught in 2014-2020 and 2025 (the team completion rate is 56-62%) and 74-89% in 2021-2024. |
+| `adot` | `number` | Average depth of target: air_yards / air_yards_targets, the summed air yards over the targets that carry them (a season value is never a mean of game averages); null with no such target or when air_yards is null. |
 | `target_share` | `number` | targets / team_targets: the position group's share of the team's targets over the same games. |
 | `first_down_share` | `number` | first_downs / team_first_downs: the position group's share of the team's first downs. |
 | `touch_share` | `number` | touches / team_touches: the position group's share of the team's touches. |
+| `rz_touch_share` | `number` | rz_touches / team_rz_touches: the position group's share of the team's red-zone touches; null with no team red-zone touches or when team_rz_touches is null. |
+| `rz_target_share` | `number` | rz_targets / team_rz_targets: the position group's share of the team's red-zone targets; null with no team red-zone targets or when team_rz_targets is null. |
 
 ## `loadCfbUsageTackles`
 
@@ -5427,6 +5441,10 @@ const rows = await sdv.cfb.loadCfbUsagePositionGroupTackles({ seasons: 2024 });
 
 Release: [espn_cfb_usage_teams](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_usage_teams) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_teams/usage_teams_{season}.parquet`
 
+:::caution[Coverage]
+The JS loader returns the release as published; sdv-py also post-processes it in Python (`_usage_teams_post_hook`).
+:::
+
 | option | type | required | description |
 |---|---|---|---|
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 2004) |
@@ -5453,6 +5471,7 @@ const rows = await sdv.cfb.loadCfbUsageTeams({ seasons: 2024 });
 | `rushes` | `number \| bigint` | Rushing plays among the standing scrimmage plays. |
 | `targets` | `number \| bigint` | Pass plays with a targeted receiver (the target flag). |
 | `completions` | `number \| bigint` | Completed passes among the standing scrimmage plays. |
+| `touches` | `number \| bigint` | Rushes plus completions among the standing scrimmage plays -- the team's total over the season's games; a player's team_touches is the same total over the player's games with an attributed rush or target. Null on a season row whose games include one built before the column was added. |
 | `first_downs` | `number \| bigint` | Scrimmage plays that created a first down (first_down_created). |
 | `touchdowns` | `number \| bigint` | Scrimmage plays that scored an offensive touchdown. |
 | `explosive_plays` | `number \| bigint` | Scrimmage plays flagged EPA_explosive on the play-by-play. |
@@ -5467,6 +5486,7 @@ const rows = await sdv.cfb.loadCfbUsageTeams({ seasons: 2024 });
 | `rz_touchdowns` | `number \| bigint` | Red-zone plays that scored an offensive touchdown. |
 | `rz_targets` | `number \| bigint` | Red-zone pass plays with a targeted receiver. |
 | `rz_rushes` | `number \| bigint` | Red-zone rushing plays. |
+| `rz_touches` | `number \| bigint` | Red-zone rushes plus completions (rz_play: 20 or fewer yards to the end zone at the snap) -- the team's total over the season's games; a player's team_rz_touches is the same total over the player's games with an attributed rush or target. Null on a season row whose games include one built before the column was added. |
 | `rz_trips` | `number \| bigint` | Drives with at least one red-zone play. |
 | `rz_points` | `number` | Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives that reached the red zone. |
 | `so_plays` | `number \| bigint` | Scrimmage plays snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). |
@@ -5475,6 +5495,7 @@ const rows = await sdv.cfb.loadCfbUsageTeams({ seasons: 2024 });
 | `so_touchdowns` | `number \| bigint` | Scoring-opportunity plays that scored an offensive touchdown. |
 | `so_targets` | `number \| bigint` | Scoring-opportunity pass plays with a targeted receiver. |
 | `so_rushes` | `number \| bigint` | Scoring-opportunity rushing plays. |
+| `so_touches` | `number \| bigint` | Scoring-opportunity rushes plus completions (scoring_opp: 40 or fewer yards to the end zone at the snap). Null on a season row whose games include one built before the column was added. |
 | `so_trips` | `number \| bigint` | Drives with at least one play snapped in scoring-opportunity territory (the opponent's 40). |
 | `so_points` | `number` | Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives that reached the opponent's 40. |
 | `games` | `number` | Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. |

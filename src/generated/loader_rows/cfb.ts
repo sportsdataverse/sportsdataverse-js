@@ -279,7 +279,7 @@ export interface LoadCfbPbpRow {
   "period.number"?: number | bigint | null;
   /** Game clock at the play, as the displayed mm:ss string. `String` */
   "clock.displayValue"?: string | null;
-  /** ESPN's `down` value for the play state at the start of the play. `Int64` */
+  /** ESPN's `down` value for the play state at the start of the play; on a Timeout row, the next snap's down when that snap is the same team's in the same half. `Int64` */
   "start.down"?: number | bigint | null;
   /** ESPN's `distance` value for the play state at the start of the play. `Int64` */
   "start.distance"?: number | bigint | null;
@@ -1115,7 +1115,7 @@ export interface LoadCfbPbpRow {
   wp_before_naive?: number | null;
   /** Naive-model win probability for the kickoff-touchback substitute state, used as the pre-snap WP on kickoffs. `Float64` */
   wp_touchback_naive?: number | null;
-  /** End-of-play possession-team win probability from the naive model, after the game-logic adjustment chain. `Float64` */
+  /** End-of-play possession-team win probability from the naive model, after the game-logic adjustment chain, which takes the next real play's wp_before_naive restated for this play's team (within a period, or a half of regulation), so a game's wpa_naive telescopes. `Float64` */
   wp_after_naive?: number | null;
   /** Pre-snap defense win probability under the naive model (1 - wp_before_naive). `Float64` */
   def_wp_before_naive?: number | null;
@@ -8141,6 +8141,10 @@ export interface LoadCfbUsagePlayersRow {
   rz_touches?: number | bigint | null;
   /** Red-zone rushes and targets of the player that scored an offensive touchdown. `Int64` */
   rz_touchdowns?: number | bigint | null;
+  /** Air yards summed over the player's targets that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. Null on a season row whose games include one built before the column was added. `Float64` */
+  air_yards?: number | null;
+  /** The player's targets that carry air yards -- the denominator of adot; at most targets, fewer where the play text names no catch or thrown-to spot. Null on a season row whose games include one built before the column was added. `Int64` */
+  air_yards_targets?: number | bigint | null;
   /** Rushes by the player snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). `Int64` */
   so_rushes?: number | bigint | null;
   /** Targets of the player snapped in scoring-opportunity territory. `Int64` */
@@ -8161,6 +8165,10 @@ export interface LoadCfbUsagePlayersRow {
   team_first_downs?: number | bigint | null;
   /** The team's rushes plus completions over the same games -- the denominator of touch_share. `Int64` */
   team_touches?: number | bigint | null;
+  /** The team's red-zone touches (rushes plus completions on standing scrimmage plays snapped 20 or fewer yards from the end zone, the rz_touches definition) over the same games, whether or not a player was attributed -- the denominator of rz_touch_share. Null on a season row whose games include one built before the column was added. `Int64` */
+  team_rz_touches?: number | bigint | null;
+  /** The team's red-zone targets (standing scrimmage targets snapped 20 or fewer yards from the end zone) over the same games, whether or not a receiver was attributed -- the denominator of rz_target_share. Null on a season row whose games include one built before the column was added. `Int64` */
+  team_rz_targets?: number | bigint | null;
   /** Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. `UInt32` */
   games?: number | null;
   /** fd_or_td / opportunities: the share of opportunities that produced a first down or an offensive touchdown; null with no opportunities. `Float64` */
@@ -8183,12 +8191,18 @@ export interface LoadCfbUsagePlayersRow {
   epa_per_rush?: number | null;
   /** target_epa / targets; null with no targets or when target_epa is null. It counts only targets with a named receiver. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-71% caught in most seasons (the team completion rate is 56-62%), 74-89% in 2008 and 2021-2024, and 99.7% in 2004. `Float64` */
   epa_per_target?: number | null;
+  /** Average depth of target: air_yards / air_yards_targets, the summed air yards over the targets that carry them (a season value is never a mean of game averages); null with no such target or when air_yards is null. `Float64` */
+  adot?: number | null;
   /** targets / team_targets: the player's share of the team's targets over the same games. `Float64` */
   target_share?: number | null;
   /** first_downs / team_first_downs: the player's share of the team's first downs. `Float64` */
   first_down_share?: number | null;
   /** touches / team_touches: the player's share of the team's touches. `Float64` */
   touch_share?: number | null;
+  /** rz_touches / team_rz_touches: the player's share of the team's red-zone touches; null with no team red-zone touches or when team_rz_touches is null. `Float64` */
+  rz_touch_share?: number | null;
+  /** rz_targets / team_rz_targets: the player's share of the team's red-zone targets; null with no team red-zone targets or when team_rz_targets is null. `Float64` */
+  rz_target_share?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -8241,6 +8255,10 @@ export interface LoadCfbUsagePositionGroupsRow {
   rz_touches?: number | bigint | null;
   /** Red-zone rushes and targets of the position group that scored an offensive touchdown. `Int64` */
   rz_touchdowns?: number | bigint | null;
+  /** Air yards summed over the position group's targets that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. Null on a season row whose games include one built before the column was added. `Float64` */
+  air_yards?: number | null;
+  /** The position group's targets that carry air yards -- the denominator of adot; at most targets, fewer where the play text names no catch or thrown-to spot. Null on a season row whose games include one built before the column was added. `Int64` */
+  air_yards_targets?: number | bigint | null;
   /** Rushes by the position group snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). `Int64` */
   so_rushes?: number | bigint | null;
   /** Targets of the position group snapped in scoring-opportunity territory. `Int64` */
@@ -8261,6 +8279,10 @@ export interface LoadCfbUsagePositionGroupsRow {
   team_first_downs?: number | bigint | null;
   /** The team's rushes plus completions over the same games -- the denominator of touch_share. `Int64` */
   team_touches?: number | bigint | null;
+  /** The team's red-zone touches (rushes plus completions on standing scrimmage plays snapped 20 or fewer yards from the end zone, the rz_touches definition) over the same games, whether or not a player was attributed -- the denominator of rz_touch_share. Null on a season row whose games include one built before the column was added. `Int64` */
+  team_rz_touches?: number | bigint | null;
+  /** The team's red-zone targets (standing scrimmage targets snapped 20 or fewer yards from the end zone) over the same games, whether or not a receiver was attributed -- the denominator of rz_target_share. Null on a season row whose games include one built before the column was added. `Int64` */
+  team_rz_targets?: number | bigint | null;
   /** Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. `UInt32` */
   games?: number | null;
   /** fd_or_td / opportunities: the share of opportunities that produced a first down or an offensive touchdown; null with no opportunities. `Float64` */
@@ -8283,12 +8305,18 @@ export interface LoadCfbUsagePositionGroupsRow {
   epa_per_rush?: number | null;
   /** target_epa / targets; null with no targets or when target_epa is null. It counts only targets whose named receiver has a position group. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-68% caught in 2014-2020 and 2025 (the team completion rate is 56-62%) and 74-89% in 2021-2024. `Float64` */
   epa_per_target?: number | null;
+  /** Average depth of target: air_yards / air_yards_targets, the summed air yards over the targets that carry them (a season value is never a mean of game averages); null with no such target or when air_yards is null. `Float64` */
+  adot?: number | null;
   /** targets / team_targets: the position group's share of the team's targets over the same games. `Float64` */
   target_share?: number | null;
   /** first_downs / team_first_downs: the position group's share of the team's first downs. `Float64` */
   first_down_share?: number | null;
   /** touches / team_touches: the position group's share of the team's touches. `Float64` */
   touch_share?: number | null;
+  /** rz_touches / team_rz_touches: the position group's share of the team's red-zone touches; null with no team red-zone touches or when team_rz_touches is null. `Float64` */
+  rz_touch_share?: number | null;
+  /** rz_targets / team_rz_targets: the position group's share of the team's red-zone targets; null with no team red-zone targets or when team_rz_targets is null. `Float64` */
+  rz_target_share?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -8365,6 +8393,8 @@ export interface LoadCfbUsageTeamsRow {
   targets?: number | bigint | null;
   /** Completed passes among the standing scrimmage plays. `Int64` */
   completions?: number | bigint | null;
+  /** Rushes plus completions among the standing scrimmage plays -- the team's total over the season's games; a player's team_touches is the same total over the player's games with an attributed rush or target. Null on a season row whose games include one built before the column was added. `Int64` */
+  touches?: number | bigint | null;
   /** Scrimmage plays that created a first down (first_down_created). `Int64` */
   first_downs?: number | bigint | null;
   /** Scrimmage plays that scored an offensive touchdown. `Int64` */
@@ -8393,6 +8423,8 @@ export interface LoadCfbUsageTeamsRow {
   rz_targets?: number | bigint | null;
   /** Red-zone rushing plays. `Int64` */
   rz_rushes?: number | bigint | null;
+  /** Red-zone rushes plus completions (rz_play: 20 or fewer yards to the end zone at the snap) -- the team's total over the season's games; a player's team_rz_touches is the same total over the player's games with an attributed rush or target. Null on a season row whose games include one built before the column was added. `Int64` */
+  rz_touches?: number | bigint | null;
   /** Drives with at least one red-zone play. `Int64` */
   rz_trips?: number | bigint | null;
   /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives that reached the red zone. `Float64` */
@@ -8409,6 +8441,8 @@ export interface LoadCfbUsageTeamsRow {
   so_targets?: number | bigint | null;
   /** Scoring-opportunity rushing plays. `Int64` */
   so_rushes?: number | bigint | null;
+  /** Scoring-opportunity rushes plus completions (scoring_opp: 40 or fewer yards to the end zone at the snap). Null on a season row whose games include one built before the column was added. `Int64` */
+  so_touches?: number | bigint | null;
   /** Drives with at least one play snapped in scoring-opportunity territory (the opponent's 40). `Int64` */
   so_trips?: number | bigint | null;
   /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives that reached the opponent's 40. `Float64` */
