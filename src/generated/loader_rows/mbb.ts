@@ -75,13 +75,13 @@ export interface LoadMbbPbpRow {
   away_team_abbrev?: string | null;
   /** Alternate away team name. `String` */
   away_team_name_alt?: string | null;
-  /** Game spread (signed; positive = home favored). `Float64` */
+  /** The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. `Float64` */
   game_spread?: number | null;
-  /** TRUE if the home team is the betting favorite. `Boolean` */
+  /** TRUE when the home team is favored by the line (home_team_spread > 0; a pick'em keeps the stored flag). Null when the game has no line. `Boolean` */
   home_favorite?: boolean | null;
   /** TRUE if a point spread was available. `Boolean` */
   game_spread_available?: boolean | null;
-  /** Home team's point spread. `Float64` */
+  /** The line as the expected home margin (positive = home favored, negative = away favored). Null when the game has no line. `Float64` */
   home_team_spread?: number | null;
   /** Half of the game (1 or 2). `Int32` */
   half?: number | null;

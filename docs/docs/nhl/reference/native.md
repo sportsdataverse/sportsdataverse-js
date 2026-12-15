@@ -1279,13 +1279,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_goal_differential` | integer | Net goal differential (goals-for minus goals-against) accumulated across all home games played in the current season. |
 | `home_goals_against` | integer | Total number of goals allowed by the team in home games during the current season. |
 | `home_goals_for` | integer | Total number of goals scored by the team in home games during the current season. |
-| `home_losses` | integer | Losses at home. |
+| `home_losses` | integer | Number of home games the team has lost. |
 | `home_ot_losses` | integer | Home overtime losses. |
 | `home_points` | integer |  |
 | `home_regulation_plus_ot_wins` | integer | Number of home wins achieved in regulation or overtime (excluding shootout decisions) in the current season. |
 | `home_regulation_wins` | integer | Number of home wins achieved in regulation time (within 60 minutes) in the current season. |
-| `home_ties` | integer | Ties at home. |
-| `home_wins` | integer | Wins at home. |
+| `home_ties` | integer | Number of home games the team has tied. |
+| `home_wins` | integer | Number of home games the team has won. |
 | `l10_games_played` | integer | Number of games included in the team's last-10-games performance window (typically 10, may be lower early in the season). |
 | `l10_goal_differential` | integer | Net goal differential (goals-for minus goals-against) across the team's most recent 10 games. |
 | `l10_goals_against` | integer | Total goals allowed by the team across its most recent 10 games. |
@@ -1302,7 +1302,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_road_sequence` | integer | Team's rank league-wide based solely on road-game results in the NHL api-web standings. |
 | `league_sequence` | integer | Team's seeding position within the league. |
 | `losses` | integer | Number of matches the team has lost. |
-| `ot_losses` | integer | Overtime losses. |
+| `ot_losses` | integer | Number of games the team has lost in overtime, as published in the standings stats. |
 | `point_pctg` | double | Points percentage. |
 | `points` | integer | Competition points. |
 | `regulation_plus_ot_win_pctg` | double | Fraction of games won in regulation or overtime (excluding shootout decisions), used as a tiebreaker metric in NHL standings. |
@@ -1313,13 +1313,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `road_goal_differential` | integer | Net goal differential (goals-for minus goals-against) accumulated across all road games played in the current season. |
 | `road_goals_against` | integer | Total number of goals allowed by the team in road games during the current season. |
 | `road_goals_for` | integer | Total number of goals scored by the team in road games during the current season. |
-| `road_losses` | integer | Losses on the road. |
+| `road_losses` | integer | Number of road (away) games the team has lost. |
 | `road_ot_losses` | integer | Road overtime losses. |
 | `road_points` | integer | Total standings points earned by the team in road games during the current season. |
 | `road_regulation_plus_ot_wins` | integer | Number of road wins achieved in regulation or overtime (excluding shootout decisions) in the current season. |
 | `road_regulation_wins` | integer | Number of road wins achieved in regulation time (within 60 minutes) in the current season. |
-| `road_ties` | integer | Ties on the road. |
-| `road_wins` | integer | Wins on the road. |
+| `road_ties` | integer | Number of road (away) games the team has tied. |
+| `road_wins` | integer | Number of road (away) games the team has won. |
 | `season_id` | integer | Season identifier. |
 | `shootout_losses` | integer | Shootout losses. |
 | `shootout_wins` | integer | Shootout wins. |
@@ -2846,7 +2846,7 @@ Flat (non-ESPN) wrappers for the NHL Stats REST API. Host: `https://api.nhle.com
 
 | col_name | type | description |
 |---|---|---|
-| `id` | integer | Unique player identifier. |
+| `id` | integer | Numeric identifier of the franchise in the source's own id system. |
 | `full_name` | character | Player full name. |
 | `team_common_name` | character | Team common (nickname) name. |
 | `team_place_name` | character | Team place (city/location) name. |
@@ -3491,7 +3491,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 
 | col_name | type | description |
 |---|---|---|
-| `id` | integer | Unique player identifier. |
+| `id` | integer | Numeric identifier of the coach in the source's own id system. |
 | `bio` | character | Free-text biographical summary of the coach's career and background. |
 | `birth_city` | character | Birth city. |
 | `birth_country3code` | character | Prospect birth country three-letter code. |
@@ -3502,7 +3502,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `deceased` | logical | Whether the player is deceased. |
 | `description` | character | Full text description of the event. |
 | `featured_image` | character | URL of the featured promotional image associated with the coach's NHL profile. |
-| `first_name` | character | Player first name. |
+| `first_name` | character | Coach's given name. |
 | `full_name` | character | Player full name. |
 | `history` | character |  |
 | `hockey_hof_link` | character | URL to the coach's page on the Hockey Hall of Fame website, if inducted. |
@@ -3511,7 +3511,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `in_us_hockey_hof` | logical | Whether the player is in the US Hockey Hall of Fame. |
 | `instagram` | character | Instagram profile handle or URL associated with the coach. |
 | `is_active` | logical | Whether the team is active. |
-| `last_name` | character | Player last name. |
+| `last_name` | character | Coach's family name. |
 | `nationality_code` | character | Nationality code of the official. |
 | `player_id` | integer | Unique player identifier. |
 | `stanley_cup` | integer | Number of Stanley Cup championships won by the coach as a head coach. |

@@ -177,7 +177,7 @@ const ATHLETE_AWARDS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerAwards({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayerawards
  */
@@ -205,7 +205,7 @@ const ATHLETE_BIO_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerBio({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbplayerbio
  */
@@ -238,7 +238,7 @@ const ATHLETE_CAREER_STATS_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.stat_type - `number | string` — the `{stat_type}` path segment; optional.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerCareerStats({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayercareerstats
  */
@@ -266,7 +266,7 @@ const ATHLETE_CONTRACTS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerContracts({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayercontracts
  */
@@ -294,7 +294,7 @@ const ATHLETE_CORE_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerCore({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayercore
  */
@@ -313,7 +313,12 @@ const ATHLETE_EVENTLOG_DEF: WrapperDef = {
       "name": "athlete_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [
+    {
+      "name": "page",
+      "queryKey": "page"
+    }
+  ]
 };
 /**
  * CFB — player eventlog (ESPN sports.core.api.espn.com (core v2)).
@@ -321,8 +326,9 @@ const ATHLETE_EVENTLOG_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/athletes/{athlete_id}/eventlog`
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
+ * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerEventlog({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayereventlog
  */
@@ -356,7 +362,7 @@ const ATHLETE_GAMELOG_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerGamelog({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/web#espncfbplayergamelog
  */
@@ -384,7 +390,7 @@ const ATHLETE_INFO_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerInfo({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbplayerinfo
  */
@@ -429,7 +435,7 @@ const ATHLETE_INJURIES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerInjuries({ athlete_id: '4693740', season: 2026 });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayerinjuries
  * @see {@link espnCfbInjuries} — the league-wide injury feed, every team in one request (Site v2).
@@ -449,22 +455,30 @@ const ATHLETE_NEWS_DEF: WrapperDef = {
       "name": "athlete_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "athlete_overview",
+    "note": "Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header \"{0} News\". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload ({ parsed: false }) carried a news list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); espn_fantasy_player_news has athlete news for the five fantasy games."
+  }
 };
 /**
  * CFB — player news (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/athletes/{athlete_id}/news`
  *
+ * Deprecated: warns once per process when called. Use {@link espnCfbPlayerOverview} instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games.
+ *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerNews({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbplayernews
+ * @see {@link espnCfbPlayerOverview} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnCfbPlayerOverview} instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games.
  */
 export const espnCfbPlayerNews: Wrapper<Row[], EspnAthleteNewsParams> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_NEWS_DEF, CFG, params);
-/** snake_case alias of {@link espnCfbPlayerNews} (py/R parity). */
+/** snake_case alias of {@link espnCfbPlayerNews} (py/R parity). @deprecated Use {@link espnCfbPlayerOverview} instead. Probed 2026-12-05 for 12 athletes in nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball and pga, ESPN answered HTTP 200 with no articles and the unfilled header "{0} News". Every soccer athlete tried (eng.1, esp.1, usa.1, usa.nwsl) got the same 10 articles, with only the header naming the athlete. The Web v3 athlete overview's raw payload (`{ parsed: false }`) carried a `news` list of the athlete's articles where checked (nba, wnba, nfl, mlb, nhl, college-football, mens-college-basketball, eng.1 and usa.1); `espn_fantasy_player_news` has athlete news for the five fantasy games. */
 export const espn_cfb_player_news = espnCfbPlayerNews;
 
 const ATHLETE_NOTES_DEF: WrapperDef = {
@@ -486,7 +500,7 @@ const ATHLETE_NOTES_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerNotes({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayernotes
  */
@@ -514,7 +528,7 @@ const ATHLETE_OVERVIEW_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerOverview({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/web#espncfbplayeroverview
  */
@@ -542,7 +556,7 @@ const ATHLETE_RECORDS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerRecords({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayerrecords
  */
@@ -570,7 +584,7 @@ const ATHLETE_SEASONS_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerSeasons({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayerseasons
  */
@@ -604,7 +618,7 @@ const ATHLETE_SPLITS_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerSplits({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/web#espncfbplayersplits
  */
@@ -632,7 +646,7 @@ const ATHLETE_STATISTICSLOG_DEF: WrapperDef = {
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerStatisticslog({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayerstatisticslog
  */
@@ -666,7 +680,7 @@ const ATHLETE_STATS_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerStatsV3({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/web#espncfbplayerstatsv3
  */
@@ -698,7 +712,7 @@ const ATHLETE_VS_ATHLETE_DEF: WrapperDef = {
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.opp_id - `number | string` — the `{opp_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayerVsPlayer({ athlete_id: '…', opp_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayervsplayer
  */
@@ -718,7 +732,8 @@ const ATHLETES_INDEX_DEF: WrapperDef = {
       "name": "active",
       "queryKey": "active",
       "default": true,
-      "transform": "bool_str"
+      "transform": "bool_str",
+      "nullOmits": true
     },
     {
       "name": "limit",
@@ -737,11 +752,11 @@ const ATHLETES_INDEX_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/athletes`
  *
- * @param params.active - `boolean` — the `active` ESPN query parameter; default `true`.
+ * @param params.active - `boolean` — True for active athletes only, False for inactive ones, None to send no filter (every athlete). The NBA, NFL, MLB, NHL, men's and women's college basketball and hockey, college football and golf take it and default to True. Soccer, the CFL, UFL, XFL, the WNBA, the G League, the NBL, FIBA, Olympic and summer-league basketball, and college baseball and softball answer HTTP 400 for it, so they default to None. Core v2 serves no cricket at all (those wrappers are deprecated); default `true` (`null` omits it).
  * @param params.limit - `number | string` — the maximum number of items to return; default `100`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPlayersIndex({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbplayersindex
  */
@@ -769,7 +784,7 @@ const AWARD_DEF: WrapperDef = {
  *
  * @param params.award_id - `number | string` — the ESPN award id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbAward({ award_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbaward
  */
@@ -799,7 +814,7 @@ const AWARDS_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbAwards({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbawards
  */
@@ -822,7 +837,7 @@ const CALENDAR_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/calendar`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbCalendarSite({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbcalendarsite
  */
@@ -930,7 +945,7 @@ const CDN_RANKINGS_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season year. Defaults to the current season.
  * @param params.season_type - `number | string` — Season phase: 1=preseason, 2=regular season, 3=postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbCdnRankings({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/cdn#espncfbcdnrankings
  */
@@ -977,7 +992,7 @@ const CDN_SCHEDULE_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season year that `week` belongs to (cfb and nfl).
  * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbCdnSchedule({ season: 2024, week: 12, season_type: 2 });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/cdn#espncfbcdnschedule
  */
@@ -1024,7 +1039,7 @@ const CDN_SCOREBOARD_DEF: WrapperDef = {
  * @param params.season - `number | string` — Season year that `week` belongs to (cfb and nfl).
  * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbCdnScoreboard({ season: 2024, week: 12, season_type: 2 });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/cdn#espncfbcdnscoreboard
  */
@@ -1052,7 +1067,7 @@ const COACH_DEF: WrapperDef = {
  *
  * @param params.coach_id - `number | string` — the ESPN coach id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbCoach({ coach_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbcoach
  */
@@ -1086,7 +1101,7 @@ const COACH_RECORD_DEF: WrapperDef = {
  * @param params.coach_id - `number | string` — the ESPN coach id.
  * @param params.record_type - `number | string` — the `{record_type}` path segment; optional; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbCoachRecord({ coach_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbcoachrecord
  */
@@ -1118,7 +1133,7 @@ const COACH_SEASON_DEF: WrapperDef = {
  * @param params.coach_id - `number | string` — the ESPN coach id.
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbCoachSeason({ coach_id: '…', season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbcoachseason
  */
@@ -1141,7 +1156,7 @@ const CONFERENCES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/groups`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbConferences({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbconferences
  */
@@ -1164,7 +1179,7 @@ const DRAFT_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/draft`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbDraft({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbdraft
  */
@@ -1192,7 +1207,7 @@ const EVENT_DEF: WrapperDef = {
  *
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGame({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgame
  */
@@ -1226,7 +1241,7 @@ const EVENT_BROADCASTS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameBroadcasts({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgamebroadcasts
  */
@@ -1260,7 +1275,7 @@ const EVENT_COMPETITION_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameCompetition({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgamecompetition
  */
@@ -1298,7 +1313,7 @@ const EVENT_COMPETITOR_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameTeam({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameteam
  */
@@ -1336,7 +1351,7 @@ const EVENT_COMPETITOR_LEADERS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameTeamLeaders({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameteamleaders
  */
@@ -1374,7 +1389,7 @@ const EVENT_COMPETITOR_LINESCORES_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameTeamLinescores({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameteamlinescores
  */
@@ -1412,7 +1427,7 @@ const EVENT_COMPETITOR_RECORD_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameTeamRecord({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameteamrecord
  */
@@ -1450,7 +1465,7 @@ const EVENT_COMPETITOR_ROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameTeamRoster({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameteamroster
  */
@@ -1488,7 +1503,7 @@ const EVENT_COMPETITOR_STATISTICS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameTeamStatistics({ event_id: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameteamstatistics
  */
@@ -1522,7 +1537,7 @@ const EVENT_COMPETITORS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameTeams({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameteams
  */
@@ -1556,7 +1571,7 @@ const EVENT_LEADERS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameLeaders({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameleaders
  */
@@ -1590,7 +1605,7 @@ const EVENT_ODDS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameOdds({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameodds
  */
@@ -1628,7 +1643,7 @@ const EVENT_OFFICIAL_DETAIL_DEF: WrapperDef = {
  * @param params.official_id - `number | string` — the `{official_id}` path segment.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameOfficialDetail({ event_id: '…', official_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameofficialdetail
  */
@@ -1662,7 +1677,7 @@ const EVENT_OFFICIALS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameOfficials({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameofficials
  */
@@ -1700,7 +1715,7 @@ const EVENT_PLAY_DEF: WrapperDef = {
  * @param params.play_id - `number | string` — the `{play_id}` path segment.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGamePlay({ event_id: '…', play_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameplay
  */
@@ -1738,7 +1753,7 @@ const EVENT_PLAY_PERSONNEL_DEF: WrapperDef = {
  * @param params.play_id - `number | string` — the `{play_id}` path segment.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGamePlayPersonnel({ event_id: '…', play_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameplaypersonnel
  */
@@ -1779,7 +1794,7 @@ const EVENT_PLAYS_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGamePlays({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameplays
  */
@@ -1813,7 +1828,7 @@ const EVENT_POWERINDEX_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGamePowerindex({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgamepowerindex
  */
@@ -1847,7 +1862,7 @@ const EVENT_PREDICTOR_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGamePredictor({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgamepredictor
  */
@@ -1888,7 +1903,7 @@ const EVENT_PROBABILITIES_DEF: WrapperDef = {
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.limit - `number | string` — the maximum number of items to return; default `300`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameProbabilities({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgameprobabilities
  */
@@ -1922,7 +1937,7 @@ const EVENT_PROPBETS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGamePropbets({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgamepropbets
  */
@@ -1956,7 +1971,7 @@ const EVENT_SCORINGPLAYS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameScoringplays({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgamescoringplays
  */
@@ -1990,7 +2005,7 @@ const EVENT_SITUATION_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameSituation({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgamesituation
  */
@@ -2024,7 +2039,7 @@ const EVENT_STATUS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGameStatus({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgamestatus
  */
@@ -2059,7 +2074,7 @@ const EVENTS_DEF: WrapperDef = {
  * @param params.dates - `number | string` — a date `YYYYMMDD`, a range `YYYYMMDD-YYYYMMDD` or a season year `YYYY`.
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGames({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgames
  */
@@ -2098,7 +2113,7 @@ const FPI_DEF: WrapperDef = {
  * @param params.limit - `number | string` — Page size. The response is a single page for every league observed, so the default suffices.
  * @param params.page - `number | string` — Page number, for the paginated envelope.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbFpi({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/fitt#espncfbfpi
  */
@@ -2126,7 +2141,7 @@ const FRANCHISE_DEF: WrapperDef = {
  *
  * @param params.franchise_id - `number | string` — the ESPN franchise id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbFranchise({ franchise_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbfranchise
  */
@@ -2156,7 +2171,7 @@ const FRANCHISES_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbFranchises({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbfranchises
  */
@@ -2179,7 +2194,7 @@ const INJURIES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/injuries`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbInjuries({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbinjuries
  * @see {@link espnCfbPlayerInjuries} — one player's current injury report (Core v2).
@@ -2236,10 +2251,10 @@ const LEADERS_DEF: WrapperDef = {
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.sort - `number | string` — Sort key `<category>.<statName>:<asc|desc>`, the names in the payload's categories (`passing.passingYards:desc`, `offensive.avgPoints:desc`). A stat without its category is rejected with HTTP 400 (ValueError).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbLeaders({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/web#espncfbleaders
- * @see {@link espnCfbSeasonTypeLeaders} — Core v2 leaders by category, raw JSON only: leave `parsed` off (the parsed frame is empty).
+ * @see {@link espnCfbSeasonTypeLeaders} — Core v2 leaders by category: one row per category and leader, with athlete and team ids but no names.
  */
 export const espnCfbLeaders: Wrapper<Row[], EspnLeadersParams> = (params: WrapperParams = {}) =>
   callWrapper(LEADERS_DEF, CFG, params);
@@ -2260,7 +2275,7 @@ const LEADERS_CORE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/leaders`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbLeadersCore({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbleaderscore
  */
@@ -2283,7 +2298,7 @@ const LEAGUE_NOTES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/notes`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbLeagueNotes({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbleaguenotes
  */
@@ -2306,7 +2321,7 @@ const LEAGUE_ROOT_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbLeagueRoot({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbleagueroot
  */
@@ -2326,6 +2341,10 @@ const NEWS_DEF: WrapperDef = {
       "name": "limit",
       "queryKey": "limit",
       "default": 50
+    },
+    {
+      "name": "team",
+      "queryKey": "team"
     }
   ]
 };
@@ -2335,8 +2354,9 @@ const NEWS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/news`
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `50`.
+ * @param params.team - `number | string` — ESPN team id; only that team's articles. Omitted, the whole league's feed.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbNews({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbnews
  */
@@ -2364,7 +2384,7 @@ const POSITION_DEF: WrapperDef = {
  *
  * @param params.position_id - `number | string` — the ESPN position id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPosition({ position_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbposition
  */
@@ -2394,7 +2414,7 @@ const POSITIONS_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbPositions({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbpositions
  */
@@ -2417,7 +2437,7 @@ const RANKINGS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbRankings({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/additional#espncfbrankings
  */
@@ -2458,7 +2478,7 @@ const RECRUITING_ATHLETES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbRecruitingPlayers({ year: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/additional#espncfbrecruitingplayers
  */
@@ -2486,7 +2506,7 @@ const RECRUITING_RANKINGS_DEF: WrapperDef = {
  *
  * @param params.year - `number | string` — the season year.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbRecruitingRankings({ year: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/additional#espncfbrecruitingrankings
  */
@@ -2509,7 +2529,7 @@ const RECRUITING_YEARS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/recruiting`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbRecruitingYears({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/additional#espncfbrecruitingyears
  */
@@ -2539,7 +2559,8 @@ const SCOREBOARD_DEF: WrapperDef = {
     },
     {
       "name": "groups",
-      "queryKey": "groups"
+      "queryKey": "groups",
+      "nullOmits": true
     },
     {
       "name": "limit",
@@ -2559,7 +2580,7 @@ const SCOREBOARD_DEF: WrapperDef = {
  * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of Division I college basketball.
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbScoreboard({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbscoreboard
  */
@@ -2600,7 +2621,7 @@ const SEASON_ATHLETES_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `100`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonPlayers({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonplayers
  */
@@ -2635,7 +2656,7 @@ const SEASON_AWARDS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonAwards({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonawards
  */
@@ -2670,7 +2691,7 @@ const SEASON_COACHES_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonCoaches({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasoncoaches
  */
@@ -2698,7 +2719,7 @@ const SEASON_DRAFT_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonDraft({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasondraft
  */
@@ -2730,7 +2751,7 @@ const SEASON_DRAFT_ROUND_PICKS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.round_num - `number | string` — the `{round_num}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonDraftRoundPicks({ season: '…', round_num: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasondraftroundpicks
  */
@@ -2758,7 +2779,7 @@ const SEASON_FREEAGENTS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonFreeagents({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonfreeagents
  */
@@ -2786,7 +2807,7 @@ const SEASON_FUTURES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbFutures({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbfutures
  */
@@ -2822,7 +2843,7 @@ const SEASON_GROUP_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.group_id - `number | string` — the `{group_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonGroup({ season: '…', season_type: '…', group_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasongroup
  */
@@ -2865,7 +2886,7 @@ const SEASON_GROUP_CHILDREN_DEF: WrapperDef = {
  * @param params.group_id - `number | string` — the `{group_id}` path segment.
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonGroupChildren({ season: '…', season_type: '…', group_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasongroupchildren
  */
@@ -2908,7 +2929,7 @@ const SEASON_GROUP_TEAMS_DEF: WrapperDef = {
  * @param params.group_id - `number | string` — the `{group_id}` path segment.
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonGroupTeams({ season: '…', season_type: '…', group_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasongroupteams
  */
@@ -2940,7 +2961,7 @@ const SEASON_GROUPS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbGroups({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbgroups
  */
@@ -2968,7 +2989,7 @@ const SEASON_INFO_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonInfo({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasoninfo
  */
@@ -2991,7 +3012,7 @@ const SEASON_POINTER_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/season`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonPointer({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonpointer
  */
@@ -3024,7 +3045,7 @@ const SEASON_POWERINDEX_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`); optional.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamPowerindex({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbteampowerindex
  */
@@ -3052,7 +3073,7 @@ const SEASON_POWERINDEX_LEADERS_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonPowerindexLeaders({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonpowerindexleaders
  */
@@ -3097,7 +3118,7 @@ const SEASON_QBR_DEF: WrapperDef = {
  * @param params.group_id - `number | string` — the `{group_id}` path segment; optional.
  * @param params.split - `number | string` — the `{split}` path segment; optional; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonQbr({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonqbr
  */
@@ -3141,7 +3162,7 @@ const SEASON_QBR_WEEK_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason; optional; default `2`.
  * @param params.split - `number | string` — the `{split}` path segment; optional; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonQbrWeek({ season: '…', week: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonqbrweek
  */
@@ -3182,7 +3203,7 @@ const SEASON_RECRUITS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbRecruits({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/additional#espncfbrecruits
  */
@@ -3214,7 +3235,7 @@ const SEASON_TEAM_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonTeam({ season: '…', team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonteam
  */
@@ -3255,7 +3276,7 @@ const SEASON_TEAMS_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonTeams({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonteams
  */
@@ -3287,7 +3308,7 @@ const SEASON_TYPE_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonType({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasontype
  */
@@ -3319,7 +3340,7 @@ const SEASON_TYPE_CORRECTIONS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonTypeCorrections({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasontypecorrections
  */
@@ -3351,7 +3372,7 @@ const SEASON_TYPE_LEADERS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonTypeLeaders({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasontypeleaders
  * @see {@link espnCfbLeaders} — the same leaderboard as a table, for a chosen season and season type (Web v3; empty for soccer and lacrosse, HTTP 404 for cricket).
@@ -3380,7 +3401,7 @@ const SEASON_TYPES_DEF: WrapperDef = {
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonTypes({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasontypes
  */
@@ -3416,7 +3437,7 @@ const SEASON_WEEK_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonWeek({ season: '…', season_type: '…', week: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonweek
  */
@@ -3459,7 +3480,7 @@ const SEASON_WEEK_EVENTS_DEF: WrapperDef = {
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonWeekGames({ season: '…', season_type: '…', week: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonweekgames
  */
@@ -3501,7 +3522,7 @@ const SEASON_WEEK_POWERINDEX_DEF: WrapperDef = {
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.limit - `number | string` — Page size for this weekly power-index table; pass a limit large enough to avoid paging (table size varies by sport/league -- CFB's FBS table alone is ~134 rows).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonWeekPowerindex({ season: '…', season_type: '…', week: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonweekpowerindex
  */
@@ -3537,7 +3558,7 @@ const SEASON_WEEK_RANKINGS_DEF: WrapperDef = {
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbWeekRankings({ season: '…', season_type: '…', week: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/additional#espncfbweekrankings
  */
@@ -3569,7 +3590,7 @@ const SEASON_WEEKS_DEF: WrapperDef = {
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasonWeeks({ season: '…', season_type: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasonweeks
  */
@@ -3599,7 +3620,7 @@ const SEASONS_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbSeasons({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbseasons
  */
@@ -3638,7 +3659,7 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.group - `number | string` — an ESPN group (conference / division) id.
  * @param params.standings_type - `number | string` — the `type` ESPN query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbStandings({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbstandings
  * @see {@link espnCfbStandingsCore} — the Core v2 `$ref` pointer to the current standings.
@@ -3662,7 +3683,7 @@ const STANDINGS_CORE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/standings`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbStandingsCore({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbstandingscore
  * @see {@link espnCfbStandings} — the standings table itself (ESPN's `/apis/v2` Site host).
@@ -3686,7 +3707,7 @@ const STATISTICS_LEAGUE_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/statistics`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbStatisticsLeague({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbstatisticsleague
  */
@@ -3739,7 +3760,7 @@ const TALENTPICKS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/talentpicks`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTalentpicks({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbtalentpicks
  */
@@ -3767,7 +3788,7 @@ const TEAM_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeam({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteam
  * @see {@link espnCfbTeamCore} — the same team from Core v2.
@@ -3796,7 +3817,7 @@ const TEAM_CORE_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamCore({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbteamcore
  * @see {@link espnCfbTeam} — the same team from Site v2.
@@ -3825,7 +3846,7 @@ const TEAM_DEPTHCHARTS_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamDepthcharts({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteamdepthcharts
  */
@@ -3858,7 +3879,7 @@ const TEAM_HISTORY_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamHistory({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteamhistory
  * @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
@@ -3893,7 +3914,7 @@ const TEAM_INJURIES_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamInjuries({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteaminjuries
  * @see {@link espnCfbInjuries} — its replacement; this wrapper is deprecated.
@@ -3929,7 +3950,7 @@ const TEAM_LEADERS_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamLeaders({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteamleaders
  * @see {@link espnCfbSeasonTypeLeaders} — its replacement; this wrapper is deprecated.
@@ -3959,7 +3980,7 @@ const TEAM_NEWS_DEF: WrapperDef = {
   ],
   "deprecation": {
     "replacement": "news",
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17)."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass { team: <team_id> } to the league news feed instead."
   }
 };
 /**
@@ -3967,20 +3988,20 @@ const TEAM_NEWS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/{team_id}/news`
  *
- * Deprecated: warns once per process when called. Use {@link espnCfbNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
+ * Deprecated: warns once per process when called. Use {@link espnCfbNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead.
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.limit - `number | string` — the maximum number of items to return; default `50`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamNews({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteamnews
  * @see {@link espnCfbNews} — its replacement; this wrapper is deprecated.
- * @deprecated Use {@link espnCfbNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).
+ * @deprecated Use {@link espnCfbNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead.
  */
 export const espnCfbTeamNews: Wrapper<Row[], EspnTeamNewsParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_NEWS_DEF, CFG, params);
-/** snake_case alias of {@link espnCfbTeamNews} (py/R parity). @deprecated Use {@link espnCfbNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). */
+/** snake_case alias of {@link espnCfbTeamNews} (py/R parity). @deprecated Use {@link espnCfbNews} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass `{ team: <team_id> }` to the league news feed instead. */
 export const espn_cfb_team_news = espnCfbTeamNews;
 
 const TEAM_RECORD_DEF: WrapperDef = {
@@ -4008,7 +4029,7 @@ const TEAM_RECORD_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamRecord({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteamrecord
  * @see {@link espnCfbTeam} — its replacement; this wrapper is deprecated.
@@ -4045,7 +4066,7 @@ const TEAM_ROSTER_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamRoster({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteamroster
  */
@@ -4079,7 +4100,7 @@ const TEAM_SCHEDULE_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamSchedule({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteamschedule
  */
@@ -4113,7 +4134,7 @@ const TEAM_TRANSACTIONS_DEF: WrapperDef = {
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamTransactions({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteamtransactions
  * @see {@link espnCfbTransactions} — its replacement; this wrapper is deprecated.
@@ -4151,7 +4172,7 @@ const TEAMS_CORE_DEF: WrapperDef = {
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamsCore({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbteamscore
  * @see {@link espnCfbTeamsSite} — the team list itself, with names and ids (Site v2).
@@ -4182,7 +4203,7 @@ const TEAMS_SITE_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTeamsSite({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbteamssite
  * @see {@link espnCfbTeamsCore} — the Core v2 index of team `$ref` pointers.
@@ -4213,7 +4234,7 @@ const TOURNAMENTS_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `200`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTournaments({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbtournaments
  */
@@ -4243,7 +4264,7 @@ const TRANSACTIONS_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbTransactions({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/site#espncfbtransactions
  */
@@ -4271,7 +4292,7 @@ const VENUE_DEF: WrapperDef = {
  *
  * @param params.venue_id - `number | string` — the ESPN venue id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbVenue({ venue_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbvenue
  */
@@ -4301,7 +4322,7 @@ const VENUES_DEF: WrapperDef = {
  *
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfb.espnCfbVenues({});
  * @see https://js.sportsdataverse.org/docs/cfb/reference/core#espncfbvenues
  */

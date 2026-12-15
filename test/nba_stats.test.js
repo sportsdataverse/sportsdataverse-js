@@ -27,9 +27,9 @@ const fix = (n) => JSON.parse(readFileSync(join(here, 'fixtures', 'nba_stats', n
 const def = (api, short) => FLAT_WRAPPERS.find((w) => w.api === api && w.short === short);
 
 describe('nba_stats / wnba_stats: surface', () => {
-  it('vendors 128 + 111 wrappers onto sdv.nba / sdv.wnba', () => {
-    FLAT_WRAPPERS.filter((w) => w.api === 'nba_stats').should.have.length(128);
-    FLAT_WRAPPERS.filter((w) => w.api === 'wnba_stats').should.have.length(111);
+  it('vendors 134 + 113 wrappers onto sdv.nba / sdv.wnba', () => {
+    FLAT_WRAPPERS.filter((w) => w.api === 'nba_stats').should.have.length(134);
+    FLAT_WRAPPERS.filter((w) => w.api === 'wnba_stats').should.have.length(113);
     sdv.nba.nba_stats_leaguedashplayerstats.should.be.a.Function();
     sdv.nba.nbaStatsPlayercareerstats.should.be.a.Function();
     sdv.wnba.wnba_stats_leaguedashplayerstats.should.be.a.Function();

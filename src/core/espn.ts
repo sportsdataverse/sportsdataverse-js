@@ -40,12 +40,13 @@ function cleanQuery(
   for (const qp of def.queryParams) {
     // caller's value, else this league's default (sdv-py league_defaults REPLACES the param default), else the param's own default.
     // For a league-defaulted param an explicit `null` sends nothing (sdv-py `groups=None`) and `''` counts as omitted;
-    // `undefined` is "omitted". A param with no league default keeps the old fallback (null -> its own default).
+    // so does `null` for a `nullOmits` param (some other league defaults it: sdv-py `active=None`).
+    // `undefined` is "omitted". Any other param keeps the old fallback (null -> its own default).
     const given = lookup(params, qp.name);
     const leagueDefault = leagueDefaults?.[qp.name];
-    const optOut = params[qp.name] === null || params[toCamel(qp.name)] === null;
-    const own = leagueDefault !== undefined && given === '' ? undefined : given;
-    const v = applyTransform(qp.transform, own ?? (leagueDefault === undefined ? qp.default : optOut ? undefined : leagueDefault));
+    const optOut = (leagueDefault !== undefined || qp.nullOmits) && (params[qp.name] === null || params[toCamel(qp.name)] === null);
+    const own = (leagueDefault !== undefined || qp.nullOmits) && given === '' ? undefined : given;
+    const v = applyTransform(qp.transform, own ?? (optOut ? undefined : leagueDefault === undefined ? qp.default : leagueDefault), undefined, qp.name);
     if (v !== undefined && v !== null) out[qp.queryKey] = v;
   }
   return Object.keys(out).length ? out : undefined;
@@ -78,7 +79,7 @@ function buildPath(
     }
     return pp?.default;
   };
-  const resolve = (name: string): any => applyTransform(byName.get(name)?.transform, raw(name));
+  const resolve = (name: string): any => applyTransform(byName.get(name)?.transform, raw(name), undefined, name);
 
   let path = def.path
     .replace("{sport}", cfg.sport)

@@ -121,10 +121,10 @@ const rows = await sdv.mbb.loadMbbPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `away_team_mascot` | `string` | Away team mascot. |
 | `away_team_abbrev` | `string` | Away team three-letter abbreviation. |
 | `away_team_name_alt` | `string` | Alternate away team name. |
-| `game_spread` | `number` | Game spread (signed; positive = home favored). |
-| `home_favorite` | `boolean` | TRUE if the home team is the betting favorite. |
+| `game_spread` | `number` | The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. |
+| `home_favorite` | `boolean` | TRUE when the home team is favored by the line (home_team_spread \> 0; a pick'em keeps the stored flag). Null when the game has no line. |
 | `game_spread_available` | `boolean` | TRUE if a point spread was available. |
-| `home_team_spread` | `number` | Home team's point spread. |
+| `home_team_spread` | `number` | The line as the expected home margin (positive = home favored, negative = away favored). Null when the game has no line. |
 | `half` | `number` | Half of the game (1 or 2). |
 | `time` | `string` | Time / clock value. |
 | `clock_minutes` | `number` | Clock minutes split out for convenience. |

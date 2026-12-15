@@ -399,6 +399,9 @@ function mapQueryParams(ep, api) {
     queryKey: p.query_key ?? p.name, // sdv-py spec.py: a param with no query_key sends its own name
     ...(p.default !== undefined ? { default: p.default } : {}),
     ...mapTransform(ep, p, api),
+    // sdv-py: `None` sends nothing. A param some league defaults (league_defaults) honours an explicit
+    // `null` in every league, not only the defaulted ones (athletes_index `active=None` = every athlete).
+    ...(Object.values(ep.league_defaults ?? {}).some((d) => d && p.name in d) ? { nullOmits: true } : {}),
   }));
 }
 
@@ -988,7 +991,9 @@ function paramDescription(specKey, p, kind, apiLabel = "") {
   else if (kind === "path") bits.push(`the \`{${p.name}}\` path segment`);
   else bits.push(`the \`${p.queryKey || p.name}\`${apiLabel ? ` ${apiLabel}` : ""} query parameter`);
   if (p.required === false || (kind === "path" && (p.default !== undefined || p.defaultFrom !== undefined))) bits.push("optional");
-  if (p.default !== undefined) bits.push(p.leagueDefault ? `default \`${p.default}\` for this league (\`null\` omits it)` : `default \`${p.default}\``);
+  if (p.leagueDefault && p.default === null) bits.push("not sent for this league unless you pass it");
+  else if (p.default !== undefined)
+    bits.push(`default \`${p.default}\`${p.leagueDefault ? " for this league" : ""}${p.leagueDefault || p.nullOmits ? " (`null` omits it)" : ""}`);
   else if (p.defaultFrom !== undefined) bits.push(`default from \`${p.defaultFrom}\``);
   if (y?.example !== undefined && y?.example !== null) bits.push(`e.g. \`${y.example}\``);
   return { ts, text: bits.join("; ") };
@@ -1160,7 +1165,7 @@ function renderWrittenEspnModule(league, wrappers) {
     }
     jsdoc += isSummary
       ? ` * @returns \`Promise<ParsedTables>\` with \`{ parsed: true }\` (an object of sub-frames, or the chosen \`section\`'s \`Row[]\`); the raw ESPN payload (\`unknown\`) otherwise.\n`
-      : ` * @returns \`Promise<Row[]>\` with \`{ parsed: true }\` (rows are untyped: not parity-verified yet); the raw ESPN payload (\`unknown\`) otherwise.\n`;
+      : ` * @returns \`Promise<Row[]>\` with \`{ parsed: true }\` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (\`unknown\`) otherwise.\n`;
     const exampleArgs =
       leagueExampleArgsLiteral(league, w) ??
       (w.pathParams.length
@@ -1414,6 +1419,8 @@ function flatRowTypeLine(w) {
   return `**Row type:** ${names.join(", ")} (exported from the package root).\n`;
 }
 const UNTYPED_ROWS_NOTE = "_Rows are untyped `Row[]` (not parity-verified yet)._\n";
+/** ESPN rows: no ESPN parser has a generated row interface (some are parity-tested against sdv-py all the same). */
+const ESPN_UNTYPED_ROWS_NOTE = "_Rows are untyped `Row[]`: ESPN parsers have no generated row type._\n";
 
 // Hand-written Baseball Savant / Statcast wrappers (src/leagues/
 // mlb_statcast_extra.ts) — not in any endpoint YAML, so they never reach
@@ -1769,7 +1776,7 @@ function renderFunctionBlock(league, wrapper, parserMap) {
       `(${leaguesWith.map((p) => `\`${p}\``).join(", ")}) — see ` +
       `[\`${parser ?? "ESPN parsed returns"}\`](../../reference/espn-parsed-returns${anchor}) for the shared parser note.\n`;
   }
-  body += `\n${UNTYPED_ROWS_NOTE}`;
+  body += `\n${ESPN_UNTYPED_ROWS_NOTE}`;
 
   // Example.
   const exampleArgs =
@@ -1987,10 +1994,10 @@ function renderWrittenLeagueNativePage(league, flatWrappers, position) {
 //
 // Every ESPN endpoint returns raw Dict by default; `{ parsed: true }` routes it
 // through the parser registered for its short name (src/parsers/espn.ts). The
-// 121 endpoints share just 22 parsers, so the returned columns are a property of
-// the PARSER, not the league/endpoint — we document each parser's columns once
+// endpoints share a few dozen parsers, so the returned columns are a property of the
+// PARSER, not the league/endpoint — we document each parser's columns once
 // here (from tools/codegen/schemas/espn/*.yaml) and point every league page at
-// this page, instead of repeating 121 tables across 29 leagues.
+// this page, instead of repeating a table per endpoint per league.
 
 // Display order for the per-parser sections (dedicated first, the two generics
 // last; `parse_summary` is a dispatcher rendered as a pointer to the sub-frames).
@@ -2000,7 +2007,8 @@ const ESPN_PARSER_SCHEMA = { parse_cdn_scoreboard: "parse_scoreboard", parse_cdn
 const ESPN_PARSER_ORDER = [
   "parse_scoreboard", "parse_teams", "parse_standings", "parse_groups",
   "parse_athlete_overview", "parse_athlete_stats", "parse_athlete_gamelog", "parse_athlete_splits",
-  "parse_leaders", "parse_coaches", "parse_draft",
+  "parse_leaders", "parse_core_leaders", "parse_athlete_career_stats", "parse_athlete_eventlog", "parse_fpi",
+  "parse_coaches", "parse_draft",
   "parse_event_competitor_roster", "parse_event_competitor_statistics",
   "parse_event_competitor_linescores", "parse_event_plays",
   "parse_team_schedule", "parse_team_roster", "parse_news", "parse_injuries", "parse_rankings", "parse_leaderboard",
@@ -2026,6 +2034,13 @@ const ESPN_PARSER_DESC = {
   parse_athlete_gamelog: "Web v3 athlete game log (one row per game).",
   parse_athlete_splits: "Web v3 athlete splits.",
   parse_leaders: "League statistical leaders (one row per leader entry).",
+  parse_core_leaders: "Core v2 season-type leaders: one row per (category, leader), with the athlete and team ids and `$ref` links.",
+  parse_athlete_career_stats: "Core v2 athlete career statistics: one row per stat, with `athlete_id`.",
+  parse_athlete_eventlog:
+    "Core v2 athlete event log: one row per game on the requested page (a later page warns and names the `page` param).",
+  parse_fpi:
+    "Power index (cfb FPI, BPI elsewhere): one row per team, its stat columns named from the payload's categories, so they vary by league.",
+  parse_leaderboard: "Golf leaderboard: one row per player in the event's field, sorted by leaderboard order.",
   parse_coaches: "Coaches catalog.",
   parse_draft: "Draft rounds / picks.",
   parse_event_competitor_roster: "Per-competitor roster on an event.",
@@ -2085,6 +2100,13 @@ function renderEspnParsedReturns() {
     `snake_cased and nested objects flattened with \`_\` (e.g. \`team.abbreviation\` ` +
     `-> \`team_abbreviation\`). Generic / league-variable passthroughs show no ` +
     `fixed table.\n`;
+
+  // Fail closed: a parser in the map with no section here would vanish from the page
+  // while every league page links its anchor.
+  const unlisted = Object.keys(byParser).filter((fn) => !ESPN_PARSER_ORDER.includes(fn));
+  if (unlisted.length) throw new Error(`ESPN_PARSER_ORDER (generate.mjs) is missing parser(s) ${unlisted.join(", ")}`);
+  const undescribed = ESPN_PARSER_ORDER.filter((fn) => byParser[fn] && !ESPN_PARSER_DESC[fn]);
+  if (undescribed.length) throw new Error(`ESPN_PARSER_DESC (generate.mjs) has no description for ${undescribed.join(", ")}`);
 
   for (const fn of ESPN_PARSER_ORDER) {
     const shorts = (byParser[fn] || []).slice().sort();

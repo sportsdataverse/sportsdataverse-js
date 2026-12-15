@@ -102,6 +102,9 @@ export type NbaStatsDraftcombinestatsParams = OptionalParams<{ league_id: number
 /** Params of `nba_stats_drafthistory` (`GET https://stats.nba.com/stats/drafthistory`). */
 export type NbaStatsDrafthistoryParams = OptionalParams<{ college_nullable: number | string; league_id: number | string; overall_pick_nullable: number | string; round_num_nullable: number | string; round_pick_nullable: number | string; season_year_nullable: number | string; team_id_nullable: number | string; topx_nullable: number | string }> & NbaStatsControls;
 
+/** Params of `nba_stats_dunkscoreleaders` (`GET https://stats.nba.com/stats/dunkscoreleaders`). */
+export type NbaStatsDunkscoreleadersParams = OptionalParams<{ league_id: number | string; season: number | string; season_type: number | string; team_id_nullable: number | string; player_id_nullable: number | string; game_id_nullable: number | string }> & NbaStatsControls;
+
 /** Params of `nba_stats_fantasywidget` (`GET https://stats.nba.com/stats/fantasywidget`). */
 export type NbaStatsFantasywidgetParams = OptionalParams<{ active_players: number | string; date_from_nullable: number | string; date_to_nullable: number | string; last_n_games: number | string; league_id: number | string; location_nullable: number | string; month_nullable: number | string; opponent_team_id_nullable: number | string; po_round_nullable: number | string; player_id_nullable: number | string; position_nullable: number | string; season: number | string; season_segment_nullable: number | string; season_type_all_star: number | string; team_id_nullable: number | string; todays_opponent: number | string; todays_players: number | string; vs_conference_nullable: number | string; vs_division_nullable: number | string }> & NbaStatsControls;
 
@@ -119,6 +122,12 @@ export type NbaStatsFranchiseplayersParams = OptionalParams<{ league_id: number 
 
 /** Params of `nba_stats_gamerotation` (`GET https://stats.nba.com/stats/gamerotation`). */
 export type NbaStatsGamerotationParams = OptionalParams<{ game_id: number | string; league_id: number | string }> & NbaStatsControls;
+
+/** Params of `nba_stats_gravityleaders` (`GET https://stats.nba.com/stats/gravityleaders`). */
+export type NbaStatsGravityleadersParams = OptionalParams<{ league_id: number | string; season: number | string; season_type: number | string; team_id_nullable: number | string }> & NbaStatsControls;
+
+/** Params of `nba_stats_handlescore` (`GET https://stats.nba.com/stats/handlescore`). */
+export type NbaStatsHandlescoreParams = OptionalParams<{ league_id: number | string; season: number | string; season_type: number | string }> & NbaStatsControls;
 
 /** Params of `nba_stats_homepageleaders` (`GET https://stats.nba.com/stats/homepageleaders`). */
 export type NbaStatsHomepageleadersParams = OptionalParams<{ game_scope_detailed: number | string; league_id: number | string; player_or_team: number | string; player_scope: number | string; season: number | string; season_type_playoffs: number | string; stat_category: number | string }> & NbaStatsControls;
@@ -206,6 +215,9 @@ export type NbaStatsLeaguestandingsParams = OptionalParams<{ league_id: number |
 
 /** Params of `nba_stats_leaguestandingsv3` (`GET https://stats.nba.com/stats/leaguestandingsv3`). */
 export type NbaStatsLeaguestandingsv3Params = OptionalParams<{ league_id: number | string; season: number | string; season_type: number | string; season_nullable: number | string }> & NbaStatsControls;
+
+/** Params of `nba_stats_leverageleaders` (`GET https://stats.nba.com/stats/leverageleaders`). */
+export type NbaStatsLeverageleadersParams = OptionalParams<{ league_id: number | string; season: number | string; season_type: number | string; team_id_nullable: number | string }> & NbaStatsControls;
 
 /** Params of `nba_stats_matchupsrollup` (`GET https://stats.nba.com/stats/matchupsrollup`). */
 export type NbaStatsMatchupsrollupParams = OptionalParams<{ def_player_id_nullable: number | string; def_team_id_nullable: number | string; league_id: number | string; off_player_id_nullable: number | string; off_team_id_nullable: number | string; per_mode_simple: number | string; season: number | string; season_type_playoffs: number | string }> & NbaStatsControls;
@@ -312,6 +324,9 @@ export type NbaStatsShotchartleaguewideParams = OptionalParams<{ league_id: numb
 /** Params of `nba_stats_shotchartlineupdetail` (`GET https://stats.nba.com/stats/shotchartlineupdetail`). */
 export type NbaStatsShotchartlineupdetailParams = OptionalParams<{ context_filter_nullable: number | string; context_measure_detailed: number | string; date_from_nullable: number | string; date_to_nullable: number | string; group_id: number | string; game_id_nullable: number | string; game_segment_nullable: number | string; last_n_games_nullable: number | string; league_id: number | string; location_nullable: number | string; month_nullable: number | string; opponent_team_id_nullable: number | string; outcome_nullable: number | string; period: number | string; season: number | string; season_segment_nullable: number | string; season_type_all_star: number | string; team_id_nullable: number | string; vs_conference_nullable: number | string; vs_division_nullable: number | string }> & NbaStatsControls;
 
+/** Params of `nba_stats_shotqualityleaders` (`GET https://stats.nba.com/stats/shotqualityleaders`). */
+export type NbaStatsShotqualityleadersParams = OptionalParams<{ league_id: number | string; season: number | string; season_type: number | string; team_id_nullable: number | string }> & NbaStatsControls;
+
 /** Params of `nba_stats_synergyplaytypes` (`GET https://stats.nba.com/stats/synergyplaytypes`). */
 export type NbaStatsSynergyplaytypesParams = OptionalParams<{ league_id: number | string; per_mode_simple: number | string; play_type_nullable: number | string; player_or_team_abbreviation: number | string; season_type_all_star: number | string; season: number | string; type_grouping_nullable: number | string }> & NbaStatsControls;
 
@@ -392,3 +407,6 @@ export type NbaStatsVideoeventsassetParams = OptionalParams<{ game_event_id: num
 
 /** Params of `nba_stats_videostatus` (`GET https://stats.nba.com/stats/videostatus`). */
 export type NbaStatsVideostatusParams = OptionalParams<{ game_date: number | string; league_id: number | string }> & NbaStatsControls;
+
+/** Params of `nba_stats_zonedefenseteamleaders` (`GET https://stats.nba.com/stats/zonedefenseteamleaders`). */
+export type NbaStatsZonedefenseteamleadersParams = OptionalParams<{ league_id: number | string; season: number | string; season_type: number | string; type_grouping: number | string }> & NbaStatsControls;

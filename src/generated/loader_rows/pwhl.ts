@@ -993,7 +993,7 @@ export interface LoadPwhlPlayerBoxscoresRow {
 
 /** One row of `sdv.pwhl.loadPwhlRosters` (`pwhl_rosters`; sdv-py loader schema `load_pwhl_rosters`). */
 export interface LoadPwhlRostersRow {
-  /** Unique team identifier. `Int32` (an id) */
+  /** Unique team identifier. `Int64` (an id) */
   team_id?: string | null;
   /** Team name. `String` */
   team?: string | null;
@@ -1003,14 +1003,14 @@ export interface LoadPwhlRostersRow {
   team_side?: string | null;
   /** Player type (skater or goalie). `String` */
   player_type?: string | null;
-  /** Unique player identifier. `Int32` (an id) */
+  /** Unique player identifier. `Int64` (an id) */
   player_id?: string | null;
   /** Player first name. `String` */
   first_name?: string | null;
   /** Player last name. `String` */
   last_name?: string | null;
-  /** Jersey number. `Int32` */
-  jersey_number?: number | null;
+  /** Jersey number. `Int64` */
+  jersey_number?: number | bigint | null;
   /** Player position. `String` */
   position?: string | null;
   /** Player birth date. `String` */
@@ -1023,7 +1023,7 @@ export interface LoadPwhlRostersRow {
 
 /** One row of `sdv.pwhl.loadPwhlSchedules` (`pwhl_schedules`; sdv-py loader schema `load_pwhl_schedules`). */
 export interface LoadPwhlSchedulesRow {
-  /** Unique game identifier. `String` (an id) */
+  /** Unique game identifier. `Int64` (an id) */
   game_id?: string | null;
   /** Season year (echoed from arg). `Int32` */
   season?: number | null;
@@ -1033,11 +1033,11 @@ export interface LoadPwhlSchedulesRow {
   game_status?: string | null;
   /** Home team name. `String` */
   home_team?: string | null;
-  /** Home team identifier. `String` (an id) */
+  /** Home team identifier. `Int64` (an id) */
   home_team_id?: string | null;
   /** Away team name. `String` */
   away_team?: string | null;
-  /** Away team identifier. `String` (an id) */
+  /** Away team identifier. `Int64` (an id) */
   away_team_id?: string | null;
   /** Home team final score. `String` */
   home_score?: string | null;

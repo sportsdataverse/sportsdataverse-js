@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 77 dataset loaders for `sdv.cfb`: each reads a published
+// 79 dataset loaders for `sdv.cfb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -14,6 +14,8 @@ import type {
   LoadCfbPbpRow,
   LoadCfbRatingsRow,
   LoadCfbRecruitingProjRow,
+  LoadCfbPlayerWarRow,
+  LoadCfbInjuriesRow,
   LoadCfbRecruitsRow,
   LoadCfbReturningProductionRow,
   LoadCfbRostersRow,
@@ -97,7 +99,7 @@ const LOAD_CFB_PBP: ReleaseLoaderDef = {"fn":"load_cfb_pbp","url":"https://githu
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_pbp
  *
- * Note: ESPN restarts the week number at 1 for the postseason, so week <= N alone pulls bowl and playoff games into a through-week-N cut. Lower-division playoff rounds also run as postseason weeks that overlap the regular-season numbers (2025: D-II and D-III rounds in postseason weeks 13-14, from November 22), while FBS conference championships are regular-season week 15. FCS playoff caveat: ESPN labels the FCS playoff rounds before the semifinals as regular season in most seasons since at least 2014 (all 20 such games in 2024 and 2025; 2025: weeks 14-16), so season_type == 'regular' keeps them; is_postseason marks them where the schedule's notes name the round, which they do not in 2016-2018 (blank notes) or for a few games in 2008, 2013 and 2014. For a through-week-N cut, filter season_type in ('regular', 'spring_regular') (spring_regular is 2020's spring season) and is_postseason == False first. season_type and season_type_id are load_cfb_schedule's columns, joined on game_id at load; a game the schedule lacks takes the label of the play-by-play's own seasonType. is_postseason is True for a postseason season type or a game whose schedule notes name the FCS, Division II or Division III championship bracket.
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_load_cfb_pbp_post_hook`), which this sdv-py note describes: ESPN restarts the week number at 1 for the postseason, so week <= N alone pulls bowl and playoff games into a through-week-N cut. Lower-division playoff rounds also run as postseason weeks that overlap the regular-season numbers (2025: D-II and D-III rounds in postseason weeks 13-14, from November 22), while FBS conference championships are regular-season week 15. FCS playoff caveat: ESPN labels the FCS playoff rounds before the semifinals as regular season in most seasons since at least 2014 (all 20 such games in 2024 and 2025; 2025: weeks 14-16), so season_type == 'regular' keeps them; is_postseason marks them where the schedule's notes name the round, which they do not in 2016-2018 (blank notes) or for a few games in 2008, 2013 and 2014. For a through-week-N cut, filter season_type in ('regular', 'spring_regular') (spring_regular is 2020's spring season) and is_postseason == False first. season_type and season_type_id are load_cfb_schedule's columns, joined on game_id at load; a game the schedule lacks takes the label of the play-by-play's own seasonType. is_postseason is True for a postseason season type or a game whose schedule notes name the FCS, Division II or Division III championship bracket.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -157,6 +159,52 @@ const LOAD_CFB_RECRUITING_PROJ: ReleaseLoaderDef = {"fn":"load_cfb_recruiting_pr
 export const loadCfbRecruitingProj = seasonLoader<LoadCfbRecruitingProjRow>(LOAD_CFB_RECRUITING_PROJ);
 /** snake_case alias of {@link loadCfbRecruitingProj} (py/R parity). */
 export const load_cfb_recruiting_proj = loadCfbRecruitingProj;
+
+const LOAD_CFB_PLAYER_WAR: ReleaseLoaderDef = {"fn":"load_cfb_player_war","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_player_war/cfb_player_war_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `cfb_player_war` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_player_war
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbPlayerWar({ seasons: 2024 });
+ */
+export const loadCfbPlayerWar = seasonLoader<LoadCfbPlayerWarRow>(LOAD_CFB_PLAYER_WAR);
+/** snake_case alias of {@link loadCfbPlayerWar} (py/R parity). */
+export const load_cfb_player_war = loadCfbPlayerWar;
+
+const LOAD_CFB_INJURIES: ReleaseLoaderDef = {"fn":"load_cfb_injuries","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_injuries/injuries_{season}.parquet","minSeason":2026,"idInt64":["team_id","athlete_id"]};
+
+/**
+ * Load `espn_cfb_injuries` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_injuries
+ *
+ * Note: ESPN's college football injury list as captured daily (a few days missed): one row per listed injury per as_of_date, so an injury that stays listed repeats on every snapshot. Filter to one as_of_date for the list on that day. ESPN lists few college injuries (3 teams in 2026). Capture began 2026-09-03; ESPN serves only the current list, so earlier dates cannot be backfilled.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbInjuries({ seasons: 2026 });
+ */
+export const loadCfbInjuries = seasonLoader<LoadCfbInjuriesRow>(LOAD_CFB_INJURIES);
+/** snake_case alias of {@link loadCfbInjuries} (py/R parity). */
+export const load_cfb_injuries = loadCfbInjuries;
 
 const LOAD_CFB_RECRUITS: ReleaseLoaderDef = {"fn":"load_cfb_recruits","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_recruits/cfb_recruits_{season}.parquet","minSeason":2002,"idInt64":["team_id"]};
 
@@ -433,7 +481,7 @@ const LOAD_CFB_TEAM_BOX: ReleaseLoaderDef = {"fn":"load_cfb_team_box","url":"htt
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_team_box
  *
- * Note: ESPN restarts the week number at 1 for the postseason, so week <= N alone pulls bowl and playoff games into a through-week-N cut. Lower-division playoff rounds also run as postseason weeks that overlap the regular-season numbers (2025: D-II and D-III rounds in postseason weeks 13-14, from November 22), while FBS conference championships are regular-season week 15. FCS playoff caveat: ESPN labels the FCS playoff rounds before the semifinals as regular season in most seasons since at least 2014 (all 20 such games in 2024 and 2025; 2025: weeks 14-16), so season_type == 'regular' keeps them; is_postseason marks them where the schedule's notes name the round, which they do not in 2016-2018 (blank notes) or for a few games in 2008, 2013 and 2014. For a through-week-N cut, filter season_type in ('regular', 'spring_regular') (spring_regular is 2020's spring season) and is_postseason == False first. The team box carries no week column; join the schedule's week. season_type and season_type_id are load_cfb_schedule's columns, joined on game_id at load (for a game the schedule lacks: a pair the release already ships, else the play-by-play's own seasonType where the frame has it, else null). is_postseason is True for a postseason season type or a game whose schedule notes name the FCS, Division II or Division III championship bracket.
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_attach_season_type`), which this sdv-py note describes: ESPN restarts the week number at 1 for the postseason, so week <= N alone pulls bowl and playoff games into a through-week-N cut. Lower-division playoff rounds also run as postseason weeks that overlap the regular-season numbers (2025: D-II and D-III rounds in postseason weeks 13-14, from November 22), while FBS conference championships are regular-season week 15. FCS playoff caveat: ESPN labels the FCS playoff rounds before the semifinals as regular season in most seasons since at least 2014 (all 20 such games in 2024 and 2025; 2025: weeks 14-16), so season_type == 'regular' keeps them; is_postseason marks them where the schedule's notes name the round, which they do not in 2016-2018 (blank notes) or for a few games in 2008, 2013 and 2014. For a through-week-N cut, filter season_type in ('regular', 'spring_regular') (spring_regular is 2020's spring season) and is_postseason == False first. The team box carries no week column; join the schedule's week. season_type and season_type_id are load_cfb_schedule's columns, joined on game_id at load (for a game the schedule lacks: a pair the release already ships, else the play-by-play's own seasonType where the frame has it, else null). is_postseason is True for a postseason season type or a game whose schedule notes name the FCS, Division II or Division III championship bracket.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -457,7 +505,7 @@ const LOAD_CFB_PLAYER_BOX: ReleaseLoaderDef = {"fn":"load_cfb_player_box","url":
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_player_box
  *
- * Note: ESPN restarts the week number at 1 for the postseason, so week <= N alone pulls bowl and playoff games into a through-week-N cut. Lower-division playoff rounds also run as postseason weeks that overlap the regular-season numbers (2025: D-II and D-III rounds in postseason weeks 13-14, from November 22), while FBS conference championships are regular-season week 15. FCS playoff caveat: ESPN labels the FCS playoff rounds before the semifinals as regular season in most seasons since at least 2014 (all 20 such games in 2024 and 2025; 2025: weeks 14-16), so season_type == 'regular' keeps them; is_postseason marks them where the schedule's notes name the round, which they do not in 2016-2018 (blank notes) or for a few games in 2008, 2013 and 2014. For a through-week-N cut, filter season_type in ('regular', 'spring_regular') (spring_regular is 2020's spring season) and is_postseason == False first. The box carries no week column; join the schedule's week. season_type and season_type_id are load_cfb_schedule's columns, joined on game_id at load (for a game the schedule lacks: a pair the release already ships, else the play-by-play's own seasonType where the frame has it, else null). is_postseason is True for a postseason season type or a game whose schedule notes name the FCS, Division II or Division III championship bracket.
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_attach_season_type`), which this sdv-py note describes: ESPN restarts the week number at 1 for the postseason, so week <= N alone pulls bowl and playoff games into a through-week-N cut. Lower-division playoff rounds also run as postseason weeks that overlap the regular-season numbers (2025: D-II and D-III rounds in postseason weeks 13-14, from November 22), while FBS conference championships are regular-season week 15. FCS playoff caveat: ESPN labels the FCS playoff rounds before the semifinals as regular season in most seasons since at least 2014 (all 20 such games in 2024 and 2025; 2025: weeks 14-16), so season_type == 'regular' keeps them; is_postseason marks them where the schedule's notes name the round, which they do not in 2016-2018 (blank notes) or for a few games in 2008, 2013 and 2014. For a through-week-N cut, filter season_type in ('regular', 'spring_regular') (spring_regular is 2020's spring season) and is_postseason == False first. The box carries no week column; join the schedule's week. season_type and season_type_id are load_cfb_schedule's columns, joined on game_id at load (for a game the schedule lacks: a pair the release already ships, else the play-by-play's own seasonType where the frame has it, else null). is_postseason is True for a postseason season type or a game whose schedule notes name the FCS, Division II or Division III championship bracket.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -481,7 +529,7 @@ const LOAD_CFB_DRIVES: ReleaseLoaderDef = {"fn":"load_cfb_drives","url":"https:/
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_drives
  *
- * Note: ESPN restarts the week number at 1 for the postseason, so week <= N alone pulls bowl and playoff games into a through-week-N cut. Lower-division playoff rounds also run as postseason weeks that overlap the regular-season numbers (2025: D-II and D-III rounds in postseason weeks 13-14, from November 22), while FBS conference championships are regular-season week 15. FCS playoff caveat: ESPN labels the FCS playoff rounds before the semifinals as regular season in most seasons since at least 2014 (all 20 such games in 2024 and 2025; 2025: weeks 14-16), so season_type == 'regular' keeps them; is_postseason marks them where the schedule's notes name the round, which they do not in 2016-2018 (blank notes) or for a few games in 2008, 2013 and 2014. For a through-week-N cut, filter season_type in ('regular', 'spring_regular') (spring_regular is 2020's spring season) and is_postseason == False first. The drives table carries no week column; join the schedule's week. season_type and season_type_id are load_cfb_schedule's columns, joined on game_id at load (for a game the schedule lacks: a pair the release already ships, else the play-by-play's own seasonType where the frame has it, else null). is_postseason is True for a postseason season type or a game whose schedule notes name the FCS, Division II or Division III championship bracket.
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_attach_season_type`), which this sdv-py note describes: ESPN restarts the week number at 1 for the postseason, so week <= N alone pulls bowl and playoff games into a through-week-N cut. Lower-division playoff rounds also run as postseason weeks that overlap the regular-season numbers (2025: D-II and D-III rounds in postseason weeks 13-14, from November 22), while FBS conference championships are regular-season week 15. FCS playoff caveat: ESPN labels the FCS playoff rounds before the semifinals as regular season in most seasons since at least 2014 (all 20 such games in 2024 and 2025; 2025: weeks 14-16), so season_type == 'regular' keeps them; is_postseason marks them where the schedule's notes name the round, which they do not in 2016-2018 (blank notes) or for a few games in 2008, 2013 and 2014. For a through-week-N cut, filter season_type in ('regular', 'spring_regular') (spring_regular is 2020's spring season) and is_postseason == False first. The drives table carries no week column; join the schedule's week. season_type and season_type_id are load_cfb_schedule's columns, joined on game_id at load (for a game the schedule lacks: a pair the release already ships, else the play-by-play's own seasonType where the frame has it, else null). is_postseason is True for a postseason season type or a game whose schedule notes name the FCS, Division II or Division III championship bracket.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -857,7 +905,7 @@ const LOAD_CFB_MODEL_PBP: ReleaseLoaderDef = {"fn":"load_cfb_model_pbp","url":"h
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_model_pbp
  *
- * Note: ESPN restarts the week number at 1 for the postseason, so week <= N alone pulls bowl and playoff games into a through-week-N cut. Lower-division playoff rounds also run as postseason weeks that overlap the regular-season numbers (2025: D-II and D-III rounds in postseason weeks 13-14, from November 22), while FBS conference championships are regular-season week 15. FCS playoff caveat: ESPN labels the FCS playoff rounds before the semifinals as regular season in most seasons since at least 2014 (all 20 such games in 2024 and 2025; 2025: weeks 14-16), so season_type == 'regular' keeps them; is_postseason marks them where the schedule's notes name the round, which they do not in 2016-2018 (blank notes) or for a few games in 2008, 2013 and 2014. For a through-week-N cut, filter season_type in ('regular', 'spring_regular') (spring_regular is 2020's spring season) and is_postseason == False first. season_type and season_type_id are load_cfb_schedule's columns, joined on game_id at load (for a game the schedule lacks: a pair the release already ships, else the play-by-play's own seasonType where the frame has it, else null). is_postseason is True for a postseason season type or a game whose schedule notes name the FCS, Division II or Division III championship bracket.
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_attach_season_type`), which this sdv-py note describes: ESPN restarts the week number at 1 for the postseason, so week <= N alone pulls bowl and playoff games into a through-week-N cut. Lower-division playoff rounds also run as postseason weeks that overlap the regular-season numbers (2025: D-II and D-III rounds in postseason weeks 13-14, from November 22), while FBS conference championships are regular-season week 15. FCS playoff caveat: ESPN labels the FCS playoff rounds before the semifinals as regular season in most seasons since at least 2014 (all 20 such games in 2024 and 2025; 2025: weeks 14-16), so season_type == 'regular' keeps them; is_postseason marks them where the schedule's notes name the round, which they do not in 2016-2018 (blank notes) or for a few games in 2008, 2013 and 2014. For a through-week-N cut, filter season_type in ('regular', 'spring_regular') (spring_regular is 2020's spring season) and is_postseason == False first. season_type and season_type_id are load_cfb_schedule's columns, joined on game_id at load (for a game the schedule lacks: a pair the release already ships, else the play-by-play's own seasonType where the frame has it, else null). is_postseason is True for a postseason season type or a game whose schedule notes name the FCS, Division II or Division III championship bracket.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -1127,7 +1175,7 @@ const LOAD_CFB_USAGE_PLAYERS: ReleaseLoaderDef = {"fn":"load_cfb_usage_players",
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_usage_players
  *
- * Note: position_group is null for seasons whose play-by-play carried no participant positions.
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_usage_players_post_hook`), which this sdv-py note describes: position_group is null for seasons whose play-by-play carried no participant positions.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -1151,7 +1199,7 @@ const LOAD_CFB_USAGE_POSITION_GROUPS: ReleaseLoaderDef = {"fn":"load_cfb_usage_p
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_usage_position_groups
  *
- * Note: Needs ESPN play participants: rows exist only for seasons whose play-by-play carried player positions.
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_usage_position_groups_post_hook`), which this sdv-py note describes: Needs ESPN play participants: rows exist only for seasons whose play-by-play carried player positions.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).

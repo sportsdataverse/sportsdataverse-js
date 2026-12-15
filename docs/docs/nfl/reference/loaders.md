@@ -456,6 +456,10 @@ const rows = await sdv.nfl.loadNflPbp({ seasons: 2024, columns: ['game_id', 'pla
 
 Release: [nfl_model_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_model_pbp) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_model_pbp/model_pbp_{season}.parquet`
 
+:::caution[Coverage]
+The returns table lists the 2026 asset's 463 columns. 1999-2025 have 433 until they are republished: a load that includes 2026 fills the 30 newest columns with null in the older seasons, while a load of 1999-2025 seasons only returns the 433. Seasons 2000-2002 are near-empty (median 3 plays per game): use load_nfl_pbp(seasons, source='nflverse') for them.
+:::
+
 | option | type | required | description |
 |---|---|---|---|
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
@@ -485,7 +489,7 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `defteam` | `string` | String abbreviation for the team on defense. |
 | `home_team` | `string` | The home team. Note that this contains the designated home team for games which no team is playing at home such as Super Bowls or NFL International games. |
 | `away_team` | `string` | String abbreviation for the away team. |
-| `home` | `number \| bigint` |  |
+| `home` | `number \| bigint` | 1 when the possession team is the home team, else 0 (model feature). |
 | `qtr` | `number \| bigint` | Quarter of the game (5 is overtime). |
 | `game_half` | `string` | String indicating which half the play is in, either Half1, Half2, or Overtime. |
 | `down` | `number \| bigint` | The down for the given play. |
@@ -498,7 +502,9 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `play_type` | `string` | String indicating the type of play: pass (includes sacks), run (includes scrambles), punt, field_goal, kickoff, extra_point, qb_kneel, qb_spike, no_play (timeouts and penalties), and missing for rows indicating end of play. |
 | `yards_gained` | `number \| bigint` | Numeric yards gained (or lost) by the possessing team, excluding yards gained via fumble recoveries and laterals. |
 | `desc` | `string` | Detailed string description for the given play. |
+| `desc_with_jersey_numbers` | `string` |  |
 | `shield_play_type` | `string` | Raw NFL.com Shield play-type enum for the play (e.g. RUSH, PASS, FIELD_GOAL, KICK_OFF, PENALTY, END_QUARTER, GAME_START, COMMENT) -- the unmapped upstream value behind the nflfastR-style play_type. |
+| `play_type_nfl` | `string` | Play type as listed in the NFL source. Slightly different to the regular play_type variable. |
 | `special_teams_play_type` | `string` | Shield special-teams sub-type qualifier; UNSPECIFIED on ordinary plays and PENALTY when the special-teams play resolved to a penalty. |
 | `sp` | `number \| bigint` | Binary indicator for whether or not a score occurred on the play. |
 | `pass_attempt` | `number \| bigint` | Binary indicator for if the play was a pass attempt (includes sacks). |
@@ -554,6 +560,29 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `two_point_pass_reception_good` | `number \| bigint` | Binary indicator (1/0) that the two-point conversion was completed and credited as a reception. |
 | `two_point_pass_reception_failed` | `number \| bigint` | Binary indicator (1/0) that the two-point conversion pass was thrown but not completed for the conversion. |
 | `two_point_return` | `number \| bigint` | Binary indicator (1/0) that the defense returned a failed conversion attempt for two points. |
+| `third_down_converted` | `number \| bigint` | Binary indicator for if the first down was converted on third down. |
+| `third_down_failed` | `number \| bigint` | Binary indicator for if the posteam failed to convert first down on third down. |
+| `fourth_down_converted` | `number \| bigint` | Binary indicator for if the first down was converted on fourth down. |
+| `fourth_down_failed` | `number \| bigint` | Binary indicator for if the posteam failed to convert first down on fourth down. |
+| `punt_blocked` | `number \| bigint` | Binary indicator for if the punt was blocked. |
+| `punt_inside_twenty` | `number \| bigint` | Binary indicator for if the punt ended inside the twenty yard line. |
+| `punt_in_endzone` | `number \| bigint` | Binary indicator for if the punt was in the endzone. |
+| `kickoff_inside_twenty` | `number \| bigint` | Binary indicator for if the kickoff ended inside the twenty yard line. |
+| `kickoff_in_endzone` | `number \| bigint` | Binary indicator for if the kickoff was in the endzone. |
+| `kickoff_downed` | `number \| bigint` | Binary indicator for if the kickoff was downed. |
+| `own_kickoff_recovery` | `number \| bigint` | Binary indicator for if the kicking team recovered the kickoff. |
+| `own_kickoff_recovery_td` | `number \| bigint` | Binary indicator for if the kicking team recovered the kickoff and scored a TD. |
+| `lateral_reception` | `number \| bigint` | Binary indicator for if a lateral occurred on the reception. |
+| `lateral_rush` | `number \| bigint` | Binary indicator for if a lateral occurred on a run. |
+| `lateral_return` | `number \| bigint` | Binary indicator for if a lateral occurred on a return. Returns may occur on any of: interception, fumble, kickoff, punt, or blocked kicks. |
+| `lateral_recovery` | `number \| bigint` | Binary indicator for if a lateral occurred on a fumble recovery. |
+| `defensive_two_point_attempt` | `number \| bigint` | Binary indicator whether or not the defense was able to have an attempt on a two point conversion, this results following a turnover. |
+| `defensive_two_point_conv` | `number \| bigint` | Binary indicator whether or not the defense successfully scored on the two point conversion. |
+| `defensive_extra_point_attempt` | `number \| bigint` | Binary indicator whether or not the defense was able to have an attempt on an extra point attempt, this results following a blocked attempt that the defense recovers the ball. |
+| `defensive_extra_point_conv` | `number \| bigint` | Binary indicator whether or not the defense successfully scored on an extra point attempt. |
+| `kickoff_short_of_landing_zone` | `number \| bigint` |  |
+| `kickoff_landing_zone_touchback` | `number \| bigint` |  |
+| `kickoff_end_zone_touchback` | `number \| bigint` |  |
 | `def_tackles_for_loss` | `number \| bigint` | Number of tackles for loss (TFL) for this player |
 | `def_tackles_for_loss_yards` | `number \| bigint` | Yards lost from TFLs involving this player |
 | `td_ids_touchdown` | `number \| bigint` | Count of touchdowns credited on the play from the Shield scoring-participant ids (2 on the rare multi-score bookkeeping rows). |
@@ -660,10 +689,38 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `fumble_recovery_2_player_name` | `string` | String name of one of the players with a fumble recovery. |
 | `fumble_recovery_2_team` | `string` | Team of one of the players with a fumble recovery. |
 | `fumble_recovery_2_yards` | `number \| bigint` | Yards gained by one of the players with a fumble recovery. |
+| `own_kickoff_recovery_player_id` | `string` | Unique identifier for the player that recovered their own kickoff. |
+| `own_kickoff_recovery_player_name` | `string` | String name for the player that recovered their own kickoff. |
+| `lateral_receiver_player_id` | `string` | Unique identifier for the player that received the last(!) lateral on a pass play. |
+| `lateral_receiver_player_name` | `string` | String name for the player that received the last(!) lateral on a pass play. If there were multiple laterals in the same play, this will only be the last player who received a lateral. Please see \<https://github.com/mrcaseb/nfl-data/tree/master/data/lateral_yards\> for a list of plays where multiple players recorded lateral receiving yards. |
+| `lateral_rusher_player_id` | `string` | Unique identifier for the player that received the last(!) lateral on a run play. |
+| `lateral_rusher_player_name` | `string` | String name for the player that received the last(!) lateral on a run play. If there were multiple laterals in the same play, this will only be the last player who received a lateral. Please see \<https://github.com/mrcaseb/nfl-data/tree/master/data/lateral_yards\> for a list of plays where multiple players recorded lateral rushing yards. |
+| `lateral_sack_player_id` | `string` | Unique identifier for the player that received the lateral on a sack. |
+| `lateral_sack_player_name` | `string` | String name for the player that received the lateral on a sack. |
+| `lateral_interception_player_id` | `string` | Unique identifier for the player that received the lateral on an interception. |
+| `lateral_interception_player_name` | `string` | String name for the player that received the lateral on an interception. |
+| `lateral_punt_returner_player_id` | `string` | Unique identifier for the player that received the lateral on a punt return. |
+| `lateral_punt_returner_player_name` | `string` | String name for the player that received the lateral on a punt return. |
+| `lateral_kickoff_returner_player_id` | `string` | Unique identifier for the player that received the lateral on a kickoff return. |
+| `lateral_kickoff_returner_player_name` | `string` | String name for the player that received the lateral on a kickoff return. |
 | `drive` | `number \| bigint` | Numeric drive number in the game. |
+| `ydsnet` | `number \| bigint` | Numeric value for total yards gained on the given drive. |
+| `drive_real_start_time` | `string` | Local day time when the drive started (currently not used by the NFL and therefore mostly 'NA'). |
+| `time` | `string` | Time at start of play provided in string format as minutes:seconds remaining in the quarter. |
+| `quarter_end` | `number \| bigint` | Binary indicator for whether or not the row of the data is marking the end of a quarter. |
+| `order_sequence` | `number` | Column provided by NFL to fix out-of-order plays. Available 2011 and beyond with source "nfl". |
+| `time_of_day` | `string` | Time of day of play in UTC "HH:MM:SS" format. Available 2011 and beyond with source "nfl". |
+| `end_clock_time` | `string` | Game time at the end of a given play. |
+| `play_deleted` | `number \| bigint` | Binary indicator for deleted plays. |
+| `special_teams_play` | `number \| bigint` | Binary indicator for whether play is special teams play from NFL source. Available 2011 and beyond with source "nfl". |
 | `two_point_conv_result` | `string` | String indicator for result of two point conversion attempt: success, failure, safety (touchback in defensive endzone is 1 point apparently), or return. |
 | `extra_point_result` | `string` | String indicator for the result of the extra point attempt: good, failed, blocked, safety (touchback in defensive endzone is 1 point apparently), or aborted. |
 | `special` | `number \| bigint` | Binary indicator if "play_type" is one of "extra_point", "field_goal", "kickoff", or "punt". |
+| `side_of_field` | `string` | String abbreviation for which team's side of the field the team with possession is currently on. |
+| `yrdln` | `string` | String indicating the current field position for a given play. |
+| `play_clock` | `string` | Time on the playclock when the ball was snapped. |
+| `st_play_type` | `string` | Type of special teams play from NFL source. Available 2011 and beyond with source "nfl". |
+| `end_yard_line` | `string` | String indicating the yardline at the end of the given play consisting of team half and yard line number. |
 | `pass_length` | `string` | String indicator for pass length: short or deep. |
 | `pass_location` | `string` | String indicator for pass location: left, middle, or right. |
 | `qb_kneel` | `number \| bigint` | Binary indicator for whether or not the QB took a knee. |
@@ -671,16 +728,30 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `qb_scramble` | `number \| bigint` | Binary indicator for whether or not the QB scrambled. |
 | `shotgun` | `number \| bigint` | Binary indicator for whether or not the play was in shotgun formation. |
 | `no_huddle` | `number \| bigint` | Binary indicator for whether or not the play was in no_huddle formation. |
+| `aborted_play` | `number \| bigint` | Binary indicator if the play description indicates "Aborted". |
 | `run_location` | `string` | String indicator for location of run: left, middle, or right. |
 | `run_gap` | `string` | String indicator for line gap of run: end, guard, or tackle |
+| `touchback` | `number \| bigint` | Binary indicator for if a touchback occurred on the play. |
+| `out_of_bounds` | `number \| bigint` | 1 if play description contains ran ob, pushed ob, or sacked ob; 0 otherwise. |
+| `replay_or_challenge` | `number \| bigint` | Binary indicator for whether or not a replay or challenge. |
+| `replay_or_challenge_result` | `string` | String indicating the result of the replay or challenge. |
+| `penalty_type` | `string` | String indicating the penalty type of the first penalty in the given play. Will be `NA` if `desc` is missing the type. |
 | `qb_dropback` | `number` | Binary indicator for whether or not the QB dropped back on the play (pass attempt, sack, or scrambled). |
 | `pass` | `number \| bigint` | Binary indicator if the play was a pass play (sacks and scrambles included). |
 | `rush` | `number \| bigint` | Binary indicator if the play was a rushing play. |
 | `posteam_score` | `number \| bigint` | Score the posteam at the start of the play. |
 | `defteam_score` | `number \| bigint` | Score the defteam at the start of the play. |
 | `score_differential` | `number \| bigint` | Score differential between the posteam and defteam at the start of the play. |
+| `home_timeouts_remaining` | `number \| bigint` | Numeric timeouts remaining in the half for the home team. |
+| `away_timeouts_remaining` | `number \| bigint` | Numeric timeouts remaining in the half for the away team. |
 | `posteam_timeouts_remaining` | `number \| bigint` | Number of timeouts remaining for the possession team. |
 | `defteam_timeouts_remaining` | `number \| bigint` | Number of timeouts remaining for the team on defense. |
+| `total_home_score` | `number \| bigint` | Score for the home team at the start of the play. |
+| `total_away_score` | `number \| bigint` | Score for the away team at the start of the play. |
+| `posteam_type` | `string` | String indicating whether the posteam team is home or away. |
+| `posteam_score_post` | `number \| bigint` | Score for the posteam at the end of the play. |
+| `defteam_score_post` | `number \| bigint` | Score for the defteam at the end of the play. |
+| `score_differential_post` | `number \| bigint` | Score differential between the posteam and defteam at the end of the play. |
 | `roof` | `string` | One of 'dome', 'outdoors', 'closed', 'open' indicating indicating the roof status of the stadium the game was played in. (Source: Pro-Football-Reference) |
 | `spread_line` | `number` | The closing spread line for the game. A positive number means the home team was favored by that many points, a negative number means the away team was favored by that many points. (Source: Pro-Football-Reference) |
 | `total_line` | `number` | The closing total line for the game. (Source: Pro-Football-Reference) |
@@ -706,9 +777,38 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `drive_play_id_started` | `string` | Play_id of the first play in the given drive. |
 | `drive_play_id_ended` | `string` | Play_id of the last play in the given drive. |
 | `drive_time_of_possession` | `string` | Time of possession in a given drive. |
-| `series` | `number` | Starts at 1, each new first down increments, numbers shared across both teams NA: kickoffs, extra point/two point conversion attempts, non-plays, no posteam |
+| `series` | `number \| bigint` | Starts at 1, each new first down increments, numbers shared across both teams NA: kickoffs, extra point/two point conversion attempts, non-plays, no posteam |
 | `series_result` | `string` | Possible values: First down, Touchdown, Opp touchdown, Field goal, Missed field goal, Safety, Turnover, Punt, Turnover on downs, QB kneel, End of half |
-| `series_success` | `number` | 1: scored touchdown, gained enough yards for first down. |
+| `series_success` | `number \| bigint` | 1: scored touchdown, gained enough yards for first down. |
+| `short_field` | `number` |  |
+| `after_timeout` | `number` |  |
+| `secs_since_prev_snap` | `number` |  |
+| `two_minute_drill` | `number` |  |
+| `hurry_up` | `number` |  |
+| `garbage_time` | `number` |  |
+| `success_yards` | `number` |  |
+| `explosive_yards` | `number` |  |
+| `fake_punt` | `number` |  |
+| `fake_fg` | `number` |  |
+| `penalty_declined` | `number` |  |
+| `penalty_declined_type` | `string` |  |
+| `penalty_declined_team` | `string` |  |
+| `penalty_declined_player` | `string` |  |
+| `holder_player_name` | `string` |  |
+| `holder_player_id` | `string` |  |
+| `long_snapper_player_name` | `string` |  |
+| `long_snapper_player_id` | `string` |  |
+| `replay_assist` | `number` |  |
+| `replay_assist_kind` | `string` |  |
+| `injury_mention` | `number` |  |
+| `eligible_report` | `number` |  |
+| `fg_miss_direction` | `string` |  |
+| `direct_snap` | `number` |  |
+| `st_formation` | `string` |  |
+| `rz_play` | `number` |  |
+| `scoring_opp` | `number` |  |
+| `under_2` | `number` |  |
+| `middle_8` | `number` |  |
 | `passer` | `string` | Name of the passer as nflfastR clean_pbp derives it (scrambles included) -- parsed from desc, then the name its id carries most often; on a 1999-2005 charted scramble the scrambling QB (nflfastR PR 536). |
 | `passer_id` | `string` | GSIS id of the passer as nflfastR clean_pbp derives it -- the most frequent passer_player_id of that name within the possession team and season. |
 | `rusher` | `string` | Name of the rusher as nflfastR clean_pbp derives it (no scrambles) -- parsed from desc, null when the play has a passer. |
@@ -723,6 +823,8 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `safety_prob` | `number` | Predicted probability of the posteam scoring a safety next. 'Next' in this context means the next score in the same game half. |
 | `opp_safety_prob` | `number` | Predicted probability of the defteam scoring a safety next. 'Next' in this context means the next score in the same game half. |
 | `no_score_prob` | `number` | Predicted probability of no score occurring for the rest of the half based on the expected points model. |
+| `extra_point_prob` | `number` | Probability the kick try is good (the field-goal model's make probability at the snap spot) on an extra-point try; 0 on every other play. |
+| `two_point_conversion_prob` | `number` | 0.49 (nflfastR's fixed two-point success rate) on a two-point try; 0 on every other play. |
 | `epa` | `number` | Expected points added (EPA) by the posteam for the given play. |
 | `total_home_epa` | `number` | Cumulative total EPA for the home team in the game so far. |
 | `total_away_epa` | `number` | Cumulative total EPA for the away team in the game so far. |
@@ -751,6 +853,7 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `wp` | `number` | Estimated win probability for the posteam given the current situation at the start of the given play. |
 | `vegas_wp` | `number` | Estimated win probability for the posteam given the current situation at the start of the given play, incorporating pre-game Vegas line. |
 | `home_wp` | `number` | Estimated win probability for the home team. |
+| `vegas_home_wp` | `number` | Estimated win probability for the home team incorporating pre-game Vegas line. |
 | `away_wp` | `number` | Estimated win probability for the away team. |
 | `def_wp` | `number` | Estimated win probability for the defteam. |
 | `vegas_home_wpa` | `number` | Win probability added (WPA) for the home team: spread_adjusted model. |
@@ -760,6 +863,8 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `total_away_rush_wpa` | `number` | Cumulative total rushing WPA for the away team in the game so far. |
 | `total_home_pass_wpa` | `number` | Cumulative total passing WPA for the home team in the game so far. |
 | `total_away_pass_wpa` | `number` | Cumulative total passing WPA for the away team in the game so far. |
+| `home_wp_post` | `number` | Estimated win probability for the home team at the end of the play. |
+| `away_wp_post` | `number` | Estimated win probability for the away team at the end of the play. |
 | `air_wpa` | `number` | WPA through the air (same logic as air_epa). |
 | `yac_wpa` | `number` | WPA from yards after the catch (same logic as yac_epa). |
 | `comp_air_wpa` | `number` | The air_wpa for completions only. |
@@ -781,26 +886,33 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `xyac_median_yardage` | `number` | Median expected yards after the catch based on where the ball was caught. |
 | `xyac_success` | `number` | Probability play earns positive EPA (relative to where play started) based on where ball was caught. |
 | `xyac_fd` | `number` | Probability play earns a first down based on where the ball was caught. |
-| `qbr_epa` | `number` | EPA input used by the QBR calculation for the play (clipped at -5). |
+| `qbr_epa` | `number` | qb_epa floored at -5; a fumble play not below -5 reads -3.5 (QBR model input). |
 | `weight` | `number` | Official weight, in pounds |
 | `non_fumble_sack` | `boolean` | Whether the play was a sack that did not involve a fumble. |
-| `sack_epa` | `number` | EPA credited to the play's sack component (clipped at -5). |
-| `pass_epa` | `number` | EPA credited to the play's passing component (clipped at -5). |
-| `rush_epa` | `number` | EPA credited to the play's rushing component (clipped at -5). |
-| `pen_epa` | `number` | EPA credited to the play's penalty component (clipped at -5). |
+| `sack_epa` | `number` | qbr_epa on sacks without a fumble, null on other plays (QBR model input). |
+| `pass_epa` | `number` | qbr_epa on pass plays, null on other plays (QBR model input). |
+| `rush_epa` | `number` | qbr_epa on rush plays, null on other plays (QBR model input). |
+| `pen_epa` | `number` | qbr_epa on penalty plays, null on other plays (QBR model input). |
 | `sack_weight` | `number` | Weight applied to the paired EPA term when aggregating (observed 0.6, 0.9, 1.0). |
 | `pass_weight` | `number` | Weight applied to the paired EPA term when aggregating (observed 0.6, 0.9, 1.0). |
 | `rush_weight` | `number` | Weight applied to the paired EPA term when aggregating (observed 0.6, 0.9, 1.0). |
 | `pen_weight` | `number` | Weight applied to the paired EPA term when aggregating (observed 0.6, 0.9, 1.0). |
-| `action_play` | `boolean` | Whether the row is an action play -- a live-ball play rather than a timeout, penalty-only or administrative row. |
+| `action_play` | `boolean` | True when qb_epa is non-zero (the play moved the QBR model's EPA), null when qb_epa is null (QBR model input). |
 | `success` | `number` | Binary indicator whether epa \> 0 in the given play. |
 | `first_down` | `number` | Binary indicator if the play ended in a first down. |
+| `play` | `number` | Binary indicator: 1 if the play was a 'normal' play (including penalties), 0 otherwise. |
+| `name` | `string` | Name, as reported by MFL but reordered into FirstName LastName instead of Last, First |
+| `id` | `string` | ID of the player in the 'name' column. |
+| `fantasy_player_name` | `string` | Name of the rusher on rush plays or receiver on pass plays (from official stats). |
+| `fantasy_player_id` | `string` | ID of the rusher on rush plays or receiver on pass plays (from official stats). |
+| `fantasy` | `string` | Name of the rusher on rush plays or receiver on pass plays. |
+| `fantasy_id` | `string` | ID of the rusher on rush plays or receiver on pass plays. |
 | `home_opening_kickoff` | `number` | 1 if the home team received the opening kickoff, 0 otherwise. |
 | `go_wp` | `number` | Probability-weighted win probability of going for it on fourth down, first_down_prob * wp_succeed + (1 - first_down_prob) * wp_fail. |
 | `first_down_prob` | `number` | Modeled probability of converting the fourth down if the offense goes for it. |
 | `wp_succeed` | `number` | Mean win probability across the conversion outcomes, i.e. the WP conditional on converting the fourth down. |
 | `wp_fail` | `number` | Mean win probability across the failure outcomes, i.e. the WP conditional on failing to convert. |
-| `fg_make_prob` | `number` |  |
+| `fg_make_prob` | `number` | Fourth downs only. Probability a field-goal attempt from this spot is good, from the bundled fg_model. |
 | `make_fg_wp` | `number` | Win probability conditional on the field-goal attempt being good. |
 | `miss_fg_wp` | `number` | Win probability conditional on the field-goal attempt being missed (opponent takes over at the spot). |
 | `fg_wp` | `number` | Probability-weighted win probability of attempting the field goal, from the kicking team's perspective. |
@@ -810,6 +922,26 @@ const rows = await sdv.nfl.loadNflModelPbp({ seasons: 2024, columns: ['game_id',
 | `punt_wp_diff` | `number` | punt_wp minus the best available option's WP, in win-probability units. 0 when punting is the recommendation and \<= 0 otherwise. |
 | `fg_wp_diff` | `number` | fg_wp minus the best available option's WP, in win-probability units. 0 when kicking is the recommendation and \<= 0 otherwise. |
 | `fourth_down_recommendation` | `string` | The max-WP choice among go / punt / field_goal for the fourth-down state; null when the fourth-down or WP models are unavailable. |
+| `old_game_id` | `string` | Legacy NFL game ID. |
+| `game_date` | `string` | Date of the game. |
+| `start_time` | `string` | Kickoff time in eastern time zone. |
+| `stadium` | `string` | Name of the stadium |
+| `stadium_id` | `string` | ID of the stadium the game was played in. (Source: Pro-Football-Reference) |
+| `game_stadium` | `string` | Name of the stadium the game was played in. (Source: Pro-Football-Reference) |
+| `weather` | `string` | String describing the weather including temperature, humidity and wind (direction and speed). Doesn't change during the game! |
+| `location` | `string` | Either Home if the home team is playing in their home stadium, or Neutral if the game is being played at a neutral location. This still shows as Home for games between the Giants and Jets even though they share the same home stadium. |
+| `total` | `number \| bigint` | The sum of each team's score in the game. Equals h_score + v_score. Is NA for games which haven't yet been played. Convenient for evaluating over/under total bets. |
+| `div_game` | `number \| bigint` | Binary indicator of whether or not game was played by 2 teams in the same division. |
+| `surface` | `string` | What type of ground the game was played on. (Source: Pro-Football-Reference) |
+| `temp` | `number \| bigint` | The temperature at the stadium only for 'roof' = 'outdoors' or 'open'.(Source: Pro-Football-Reference) |
+| `wind` | `number \| bigint` | The speed of the wind in miles/hour only for 'roof' = 'outdoors' or 'open'. (Source: Pro-Football-Reference) |
+| `home_coach` | `string` | First and last name of the home team coach. (Source: Pro-Football-Reference) |
+| `away_coach` | `string` | First and last name of the away team coach. (Source: Pro-Football-Reference) |
+| `nfl_api_id` | `string` | UUID of the game in the new NFL API. |
+| `passer_jersey_number` | `number \| bigint` | Jersey number of the passer. |
+| `rusher_jersey_number` | `number \| bigint` | Jersey number of the rusher. |
+| `receiver_jersey_number` | `number \| bigint` | Jersey number of the receiver. |
+| `jersey_number` | `number \| bigint` | Jersey number. Often useful for joins by name/team/jersey. |
 
 ## `loadNflRatingsWeekly`
 
@@ -1701,7 +1833,7 @@ const rows = await sdv.nfl.loadNflUsageStKickers({ seasons: 2024 });
 | `kickoff_epa` | `number` | Play EPA summed over the kickoffs from the kicking side (the play EPA negated, because the receiving team is the possession team on a kickoff). |
 | `fg_attempts` | `number \| bigint` | Field-goal attempts by the kicker that stood (attempts nullified by penalty are excluded). |
 | `fg_made` | `number \| bigint` | Field goals made by the kicker. |
-| `fg_blocked` | `number \| bigint` | Field-goal attempts on which a blocker was credited. |
+| `fg_blocked` | `number \| bigint` | Field-goal attempts that were blocked (the play's type or text says so, whether or not a blocker is named). |
 | `fg_0_39_attempts` | `number \| bigint` | Field-goal attempts from under 40 yards. |
 | `fg_0_39_made` | `number \| bigint` | Field goals made from under 40 yards. |
 | `fg_40_49_attempts` | `number \| bigint` | Field-goal attempts from 40 to 49 yards. |
@@ -2088,15 +2220,15 @@ const rows = await sdv.nfl.loadNflTeamTendencies({ seasons: 2024 });
 | `successes_one_score_game` | `number` | Plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `games_one_score_game` | `number` | Distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `wins_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
-| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). |
-| `fourth_went` | `number` | Fourth-down decisions that were a rush or a pass (the offense went for it). |
-| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down or an offensive touchdown. |
+| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. |
+| `fourth_went` | `number` | Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). |
+| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. |
 | `fourth_model_go` | `number` | Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). |
 | `fourth_model_kick` | `number` | Decisions on which the fourth-down model recommended a punt or a field goal. |
 | `fourth_went_when_go` | `number` | Decisions on which the offense went for it when the model also said go. |
 | `fourth_went_when_kick` | `number` | Decisions on which the offense went for it when the model said kick. |
-| `fourth_agreed` | `number` | Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). |
-| `fourth_wp_left` | `number` | Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. |
+| `fourth_agreed` | `number` | Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. |
+| `fourth_wp_left` | `number` | Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. |
 | `drives` | `number` | Offensive drives: distinct drive.id values with at least one standing scrimmage play. |
 | `drives_with_clock` | `number` | Drives with a usable ESPN drive clock (a parseable drive.timeElapsed and a positive drive.offensivePlays), in regulation (overtime has no game clock) and owned by this offense (an ESPN drive id that holds snaps by both offenses counts once, for ESPN's drive team when it matches an offense in the drive, else the offense with the most standing snaps, the first snap breaking a tie). |
 | `drive_seconds` | `number` | ESPN elapsed drive time in seconds, summed over the drives with a usable clock. |
@@ -2696,15 +2828,15 @@ const rows = await sdv.nfl.loadNflCoachTendencies({ seasons: 2024 });
 | `successes_one_score_game` | `number` | Plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `games_one_score_game` | `number` | Distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `wins_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
-| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). |
-| `fourth_went` | `number` | Fourth-down decisions that were a rush or a pass (the offense went for it). |
-| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down or an offensive touchdown. |
+| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. |
+| `fourth_went` | `number` | Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). |
+| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. |
 | `fourth_model_go` | `number` | Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). |
 | `fourth_model_kick` | `number` | Decisions on which the fourth-down model recommended a punt or a field goal. |
 | `fourth_went_when_go` | `number` | Decisions on which the offense went for it when the model also said go. |
 | `fourth_went_when_kick` | `number` | Decisions on which the offense went for it when the model said kick. |
-| `fourth_agreed` | `number` | Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). |
-| `fourth_wp_left` | `number` | Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. |
+| `fourth_agreed` | `number` | Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. |
+| `fourth_wp_left` | `number` | Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. |
 | `drives` | `number` | Offensive drives: distinct drive.id values with at least one standing scrimmage play. |
 | `drives_with_clock` | `number` | Drives with a usable ESPN drive clock (a parseable drive.timeElapsed and a positive drive.offensivePlays), in regulation (overtime has no game clock) and owned by this offense (an ESPN drive id that holds snaps by both offenses counts once, for ESPN's drive team when it matches an offense in the drive, else the offense with the most standing snaps, the first snap breaking a tie). |
 | `drive_seconds` | `number` | ESPN elapsed drive time in seconds, summed over the drives with a usable clock. |
@@ -3304,15 +3436,15 @@ const rows = await sdv.nfl.loadNflCoachCareers();
 | `successes_one_score_game` | `number` | Plays flagged EPA_success (positive EPA) in the team's games decided by 8 points or fewer. |
 | `games_one_score_game` | `number` | Distinct games decided by 8 points or fewer in which the offense ran at least one standing scrimmage play. |
 | `wins_one_score_game` | `number` | Of games_one_score_game, the games decided by 8 points or fewer the team won (points for above points against, so a tie is not a win). |
-| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (timeouts and nullified plays are not decisions). |
-| `fourth_went` | `number` | Fourth-down decisions that were a rush or a pass (the offense went for it). |
-| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down or an offensive touchdown. |
+| `fourth_decisions` | `number` | Fourth-down plays on which the offense ran, passed, punted or attempted a field goal and the play stood (a flag on the return does not void a kick), plus non-kick snaps (pre-snap fouls included) the defense's foul made a first down. Kneels, timeouts and snaps a penalty wiped out, kicks included, are not decisions; the per-play rule is Game on Paper's fourthDownDecision. Published seasons before 2025 keep the earlier rule (no foul-made gos; agreement counted a punt and a field goal as one kick), and so do the career totals built from them. |
+| `fourth_went` | `number` | Fourth-down decisions that were a go (a rush, pass or sack, or a non-kick snap, pre-snap fouls included, the defense's foul made a first down). |
+| `fourth_converted` | `number` | Fourth-down go attempts that produced a first down (a defensive foul's included) or an offensive touchdown. |
 | `fourth_model_go` | `number` | Decisions on which the fourth-down model recommended going for it (fourth_down_recommendation == "go"). |
 | `fourth_model_kick` | `number` | Decisions on which the fourth-down model recommended a punt or a field goal. |
 | `fourth_went_when_go` | `number` | Decisions on which the offense went for it when the model also said go. |
 | `fourth_went_when_kick` | `number` | Decisions on which the offense went for it when the model said kick. |
-| `fourth_agreed` | `number` | Decisions that matched the model's recommendation (went when it said go, kicked when it said kick). |
-| `fourth_wp_left` | `number` | Win probability left on the table, summed over the decisions that went against the model: go_boost when the offense kicked against a go recommendation, minus go_boost when it went against a kick recommendation, floored at zero. |
+| `fourth_agreed` | `number` | Decisions that matched the model's exact call (go, punt or field goal): a field goal where the model said punt does not agree. |
+| `fourth_wp_left` | `number` | Win probability left on the table, in points, summed over the decisions that went against the model: the recommended option's WP minus the chosen option's, floored at zero and 0 when the play lacks either. A release without go_wp / punt_wp / fg_wp falls back to go_boost on the go-vs-kick disagreements. |
 | `drives` | `number` | Offensive drives: distinct drive.id values with at least one standing scrimmage play. |
 | `drives_with_clock` | `number` | Drives with a usable ESPN drive clock (a parseable drive.timeElapsed and a positive drive.offensivePlays), in regulation (overtime has no game clock) and owned by this offense (an ESPN drive id that holds snaps by both offenses counts once, for ESPN's drive team when it matches an offense in the drive, else the offense with the most standing snaps, the first snap breaking a tie). |
 | `drive_seconds` | `number` | ESPN elapsed drive time in seconds, summed over the drives with a usable clock. |

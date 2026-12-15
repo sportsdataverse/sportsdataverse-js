@@ -10,6 +10,7 @@ sidebar_position: 1
 - **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
+- **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
 
 :::
 
@@ -42,7 +43,7 @@ GOLF — conferences (ESPN site.api.espn.com).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_groups`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_groups`](../../reference/espn-parsed-returns#parse_groups) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -97,7 +98,7 @@ GOLF — leaderboard (ESPN site.api.espn.com).
 | `earnings` | numeric | Prize money won, in the tour's currency (0.0 for a missed cut). Null on the scoreboard. |
 | `cup_points` | numeric | Season-long points earned at the event (FedExCup on the PGA Tour, the Race to the CME Globe on the LPGA). Null on the scoreboard. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -116,6 +117,7 @@ GOLF — news (ESPN site.api.espn.com).
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `pga`). One of `pga`, `lpga`, `liv`, `eur`, `champions-tour`, `ntw` (Korn Ferry), `tgl`, `wtgl`, `mens-olympics-golf` or `womens-olympics-golf`: the ten https://sports.core.api.espn.com/v2/sports/golf/leagues lists. |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `50` |
+| `team` | `team` | no | `number \| string` — ESPN team id; only that team's articles. Omitted, the whole league's feed |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_news`):
@@ -140,7 +142,7 @@ GOLF — news (ESPN site.api.espn.com).
 | `links_app_sportscenter_href` | character | SportsCenter app deep link. |
 | `byline` | character | Author byline string as published by ESPN. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -199,7 +201,7 @@ GOLF — scoreboard (ESPN site.api.espn.com).
 | `earnings` | numeric | Prize money won, in the tour's currency (0.0 for a missed cut). Null on the scoreboard. |
 | `cup_points` | numeric | Season-long points earned at the event (FedExCup on the PGA Tour, the Race to the CME Globe on the LPGA). Null on the scoreboard. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -258,7 +260,7 @@ GOLF — standings (ESPN site.api.espn.com (v2)).
 | `vs_conf` | character |  |
 | `last_ten_games` | character |  |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -284,7 +286,7 @@ GOLF — statistics league (ESPN site.api.espn.com).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -307,7 +309,7 @@ GOLF — team (ESPN site.api.espn.com).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -335,7 +337,7 @@ GOLF — team schedule (ESPN site.api.espn.com).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_team_schedule`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_team_schedule`](../../reference/espn-parsed-returns#parse_team_schedule) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -358,7 +360,7 @@ GOLF — teams site (ESPN site.api.espn.com).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_teams`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_teams`](../../reference/espn-parsed-returns#parse_teams) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 

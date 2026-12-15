@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 36 dataset loaders for `sdv.mlb`: each reads a published
+// 37 dataset loaders for `sdv.mlb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -24,6 +24,7 @@ import type {
   LoadMlbExpectedHrRow,
   LoadMlbBatterProjectionRow,
   LoadMlbOaaRow,
+  LoadMlbOaaDirectionRow,
   LoadMlbCatcherFramingRow,
   LoadMlbXeraRow,
   LoadMlbStuffPlusRow,
@@ -255,20 +256,24 @@ export const loadMlbSchedule = seasonLoader<LoadMlbScheduleRow>(LOAD_MLB_SCHEDUL
 /** snake_case alias of {@link loadMlbSchedule} (py/R parity). */
 export const load_mlb_schedule = loadMlbSchedule;
 
-const LOAD_MLB_EXPECTED_STATS: ReleaseLoaderDef = {"fn":"load_mlb_expected_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_{season}.parquet","minSeason":2015};
+const LOAD_MLB_EXPECTED_STATS: ReleaseLoaderDef = {"fn":"load_mlb_expected_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_{season}.parquet","minSeason":2015,"seasonTypes":{"postseason":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_postseason_{season}.parquet"}};
 
 /**
  * Load `mlb_hitting_models` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_hitting_models
  *
+ * Note: Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_expected_stats_{season}.parquet`; `"postseason"` reads `mlb_expected_stats_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
  * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SdvError if `seasonType` is not one of `"regular"`, `"postseason"`.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadMlbExpectedStats({ seasons: 2024 });
@@ -277,20 +282,24 @@ export const loadMlbExpectedStats = seasonLoader<LoadMlbExpectedStatsRow>(LOAD_M
 /** snake_case alias of {@link loadMlbExpectedStats} (py/R parity). */
 export const load_mlb_expected_stats = loadMlbExpectedStats;
 
-const LOAD_MLB_EXPECTED_HR: ReleaseLoaderDef = {"fn":"load_mlb_expected_hr","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_hr_{season}.parquet","minSeason":2015};
+const LOAD_MLB_EXPECTED_HR: ReleaseLoaderDef = {"fn":"load_mlb_expected_hr","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_hr_{season}.parquet","minSeason":2015,"seasonTypes":{"postseason":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_hr_postseason_{season}.parquet"}};
 
 /**
  * Load `mlb_hitting_models` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_hitting_models
  *
+ * Note: Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_expected_hr_{season}.parquet`; `"postseason"` reads `mlb_expected_hr_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
  * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SdvError if `seasonType` is not one of `"regular"`, `"postseason"`.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadMlbExpectedHr({ seasons: 2024 });
@@ -321,20 +330,24 @@ export const loadMlbBatterProjection = seasonLoader<LoadMlbBatterProjectionRow>(
 /** snake_case alias of {@link loadMlbBatterProjection} (py/R parity). */
 export const load_mlb_batter_projection = loadMlbBatterProjection;
 
-const LOAD_MLB_OAA: ReleaseLoaderDef = {"fn":"load_mlb_oaa","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_{season}.parquet","minSeason":2015};
+const LOAD_MLB_OAA: ReleaseLoaderDef = {"fn":"load_mlb_oaa","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_{season}.parquet","minSeason":2015,"seasonTypes":{"postseason":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_postseason_{season}.parquet"}};
 
 /**
  * Load `mlb_fielding_models` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models
  *
+ * Note: Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_oaa_{season}.parquet`; `"postseason"` reads `mlb_oaa_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
  * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SdvError if `seasonType` is not one of `"regular"`, `"postseason"`.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadMlbOaa({ seasons: 2024 });
@@ -343,20 +356,50 @@ export const loadMlbOaa = seasonLoader<LoadMlbOaaRow>(LOAD_MLB_OAA);
 /** snake_case alias of {@link loadMlbOaa} (py/R parity). */
 export const load_mlb_oaa = loadMlbOaa;
 
-const LOAD_MLB_CATCHER_FRAMING: ReleaseLoaderDef = {"fn":"load_mlb_catcher_framing","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_{season}.parquet","minSeason":2015};
+const LOAD_MLB_OAA_DIRECTION: ReleaseLoaderDef = {"fn":"load_mlb_oaa_direction","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_direction_{season}.parquet","minSeason":2015,"seasonTypes":{"postseason":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_direction_postseason_{season}.parquet"}};
 
 /**
  * Load `mlb_fielding_models` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models
  *
+ * Note: Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_oaa_direction_{season}.parquet`; `"postseason"` reads `mlb_oaa_direction_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
  * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SdvError if `seasonType` is not one of `"regular"`, `"postseason"`.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbOaaDirection({ seasons: 2026 });
+ */
+export const loadMlbOaaDirection = seasonLoader<LoadMlbOaaDirectionRow>(LOAD_MLB_OAA_DIRECTION);
+/** snake_case alias of {@link loadMlbOaaDirection} (py/R parity). */
+export const load_mlb_oaa_direction = loadMlbOaaDirection;
+
+const LOAD_MLB_CATCHER_FRAMING: ReleaseLoaderDef = {"fn":"load_mlb_catcher_framing","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_{season}.parquet","minSeason":2015,"seasonTypes":{"postseason":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_postseason_{season}.parquet"}};
+
+/**
+ * Load `mlb_fielding_models` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models
+ *
+ * Note: Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_catcher_framing_{season}.parquet`; `"postseason"` reads `mlb_catcher_framing_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SdvError if `seasonType` is not one of `"regular"`, `"postseason"`.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadMlbCatcherFraming({ seasons: 2024 });
@@ -365,20 +408,24 @@ export const loadMlbCatcherFraming = seasonLoader<LoadMlbCatcherFramingRow>(LOAD
 /** snake_case alias of {@link loadMlbCatcherFraming} (py/R parity). */
 export const load_mlb_catcher_framing = loadMlbCatcherFraming;
 
-const LOAD_MLB_XERA: ReleaseLoaderDef = {"fn":"load_mlb_xera","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_xera_{season}.parquet","minSeason":2015};
+const LOAD_MLB_XERA: ReleaseLoaderDef = {"fn":"load_mlb_xera","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_xera_{season}.parquet","minSeason":2015,"seasonTypes":{"postseason":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_xera_postseason_{season}.parquet"}};
 
 /**
  * Load `mlb_pitching_models` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pitching_models
  *
+ * Note: Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_xera_{season}.parquet`; `"postseason"` reads `mlb_xera_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
  * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SdvError if `seasonType` is not one of `"regular"`, `"postseason"`.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadMlbXera({ seasons: 2024 });
@@ -387,20 +434,24 @@ export const loadMlbXera = seasonLoader<LoadMlbXeraRow>(LOAD_MLB_XERA);
 /** snake_case alias of {@link loadMlbXera} (py/R parity). */
 export const load_mlb_xera = loadMlbXera;
 
-const LOAD_MLB_STUFF_PLUS: ReleaseLoaderDef = {"fn":"load_mlb_stuff_plus","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_stuff_plus_{season}.parquet","minSeason":2015};
+const LOAD_MLB_STUFF_PLUS: ReleaseLoaderDef = {"fn":"load_mlb_stuff_plus","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_stuff_plus_{season}.parquet","minSeason":2015,"seasonTypes":{"postseason":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_stuff_plus_postseason_{season}.parquet"}};
 
 /**
  * Load `mlb_pitching_models` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pitching_models
  *
+ * Note: Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_stuff_plus_{season}.parquet`; `"postseason"` reads `mlb_stuff_plus_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
  * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SdvError if `seasonType` is not one of `"regular"`, `"postseason"`.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadMlbStuffPlus({ seasons: 2024 });
@@ -409,20 +460,24 @@ export const loadMlbStuffPlus = seasonLoader<LoadMlbStuffPlusRow>(LOAD_MLB_STUFF
 /** snake_case alias of {@link loadMlbStuffPlus} (py/R parity). */
 export const load_mlb_stuff_plus = loadMlbStuffPlus;
 
-const LOAD_MLB_COMMAND_PLUS: ReleaseLoaderDef = {"fn":"load_mlb_command_plus","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_command_plus_{season}.parquet","minSeason":2015};
+const LOAD_MLB_COMMAND_PLUS: ReleaseLoaderDef = {"fn":"load_mlb_command_plus","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_command_plus_{season}.parquet","minSeason":2015,"seasonTypes":{"postseason":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_command_plus_postseason_{season}.parquet"}};
 
 /**
  * Load `mlb_pitching_models` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pitching_models
  *
+ * Note: Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
+ * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_command_plus_{season}.parquet`; `"postseason"` reads `mlb_command_plus_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
  * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws SdvError if `seasonType` is not one of `"regular"`, `"postseason"`.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.mlb.loadMlbCommandPlus({ seasons: 2024 });

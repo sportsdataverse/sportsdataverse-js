@@ -47,6 +47,12 @@ export interface QueryParam {
   default?: string | number | boolean | null;
   /** sdv-py param transform applied to the resolved value (src/core/transforms.ts). */
   transform?: string;
+  /**
+   * ESPN only: the endpoint's `league_defaults` name this param for some league, so a
+   * caller's explicit `null` sends nothing in every league (sdv-py `active=None`), as it
+   * does where the league has its own default. Absent: `null` falls back to `default`.
+   */
+  nullOmits?: boolean;
 }
 
 /**
@@ -124,8 +130,10 @@ export interface WrapperDef {
    * (sdv-py `league_defaults`, e.g. `{ mbb: { groups: 50 } }`). Applied between a
    * caller's value (which wins) and the param's own `default`. An explicit `null`
    * from the caller opts out of the league default (sdv-py `groups=None`): nothing is sent.
+   * A `null` league default sends nothing unless the caller passes a value (sdv-py
+   * `active: None` for the leagues that answer HTTP 400 to `active`).
    */
-  leagueDefaults?: Record<string, Record<string, string | number | boolean>>;
+  leagueDefaults?: Record<string, Record<string, string | number | boolean | null>>;
   path: string;
   /** Flat only (sdv-py `now_variant`): path used when the `nowToggle` param is absent. */
   nowVariant?: string;

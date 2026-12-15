@@ -57,6 +57,21 @@ season (73, of which 71 count), play-in and postseason blocks. Served to
 `test/tutorial-fixtures.test.js` checks the sha256 and re-derives the official
 regular season (71 games, 1,822 points).
 
+## athlete_career_stats_\* / athlete_eventlog_\* / season_type_leaders_\*.json.gz, core_v2_oracle.json.gz
+
+sportsdataverse-py's real Core v2 captures (`tests/fixtures/espn/` at
+`76420aa4935d18b64f2f425c6675b7a551ae6107`, the vendor pin; captured 2026-12-05 for
+sdv-py #1520 / #1540, URLs in that directory's README), each file byte for byte, gzipped
+(`gzip -9 -n`): `athlete_career_stats_nba` (114 stats in 3 categories),
+`athlete_eventlog_nba` (20 games, one page), `athlete_eventlog_nhl_3895074_p1` (page 1 of
+2: 25 of 31 games), `season_type_leaders_mlb_2024_2` (500 rows, 11 leaders without a team
+link) and `season_type_leaders_eng1_2025_1` (soccer's `shortDisplayValue`).
+`core_v2_oracle.json.gz` is sdv-py's `parse_athlete_career_stats` /
+`parse_athlete_eventlog` / `parse_core_leaders` output on each one (every row, column and
+warning), written by `tools/parity/espn_core_v2_oracle.py` at the vendor pin;
+`test/parsers/espn-core-v2.test.js` holds the JS ports to it cell by cell. Regenerate it
+when the pin moves.
+
 ## golf/
 
 sportsdataverse-py's real ESPN golf captures (`tests/fixtures/espn/golf/` at

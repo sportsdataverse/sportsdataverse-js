@@ -166,12 +166,12 @@ Output of `node examples/13_discover_and_utilities.mjs` (offline, against the co
 ## Largest namespaces (functionCount)
 | namespace | functions |
 | --------- | --------- |
-| sdv.mlb   | 413       |
+| sdv.mlb   | 414       |
+| sdv.nba   | 372       |
 | sdv.nhl   | 363       |
-| sdv.nba   | 357       |
-| sdv.wnba  | 331       |
+| sdv.wnba  | 337       |
 | sdv.nfl   | 322       |
-| sdv.cfb   | 270       |
+| sdv.cfb   | 272       |
 | sdv.mbb   | 257       |
 | sdv.wbb   | 225       |
 | sdv.yahoo | 214       |

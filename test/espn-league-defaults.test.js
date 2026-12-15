@@ -114,6 +114,46 @@ describe('league_defaults: the docs playground resolver (resolve.mjs) applies th
   });
 });
 
+describe('league_defaults: athletes_index `active` (a null league default; null omits it in every league)', () => {
+  const ENDPOINTS = JSON.parse(read('../docs/src/playground/endpoints.json'));
+  const def = WRAPPERS.find((w) => w.short === 'athletes_index');
+  const docDef = ENDPOINTS.endpoints.find((w) => w.short === 'athletes_index');
+  const active = (prefix, params) => {
+    const a = pkgResolve(def, LEAGUES.find((l) => l.prefix === prefix), params).query;
+    const b = resolveRequest(docDef, ENDPOINTS.leagues.find((l) => l.prefix === prefix), params, ENDPOINTS.hosts).query;
+    b.should.eql(a); // the package and the playground resolver agree
+    return a.active;
+  };
+
+  it('is a nullOmits param, and the leagues ESPN answers HTTP 400 for default to null', () => {
+    def.queryParams.find((p) => p.name === 'active').should.containEql({ default: true, nullOmits: true });
+    for (const p of ['wnba', 'nbagl', 'nbl', 'fiba', 'cfl', 'epl', 'college_baseball']) should(def.leagueDefaults[p]).eql({ active: null }, p);
+    for (const p of ['nba', 'nfl', 'mlb', 'nhl', 'mbb', 'wbb', 'cfb']) should(def.leagueDefaults[p]).equal(undefined, p);
+  });
+
+  it('nba sends active=true by default; null sends none (every athlete, sdv-py active=None); false sends false', () => {
+    active('nba', {}).should.equal('true');
+    should(active('nba', { active: null })).equal(undefined);
+    active('nba', { active: false }).should.equal('false');
+    active('nba', { active: 'false' }).should.equal('false'); // bool_str parses strings (sdv-py A-M17)
+    active('nba', { active: '' }).should.equal('true'); // '' is "omitted" for a nullOmits param in both resolvers
+    (() => pkgResolve(def, LEAGUES.find((l) => l.prefix === 'nba'), { active: 'yes' })).should.throw(/^active must be a bool/);
+  });
+
+  it("wnba sends no active by default (null league default); a caller's value is sent; '' is omitted", () => {
+    should(active('wnba', {})).equal(undefined);
+    should(active('wnba', { active: null })).equal(undefined);
+    should(active('wnba', { active: '' })).equal(undefined);
+    active('wnba', { active: true }).should.equal('true');
+  });
+
+  it('the docs say so: nba "default `true` (`null` omits it)", wnba "not sent for this league unless you pass it"', () => {
+    read('../docs/docs/nba/reference/core.md').should.containEql('default `true` (`null` omits it)');
+    read('../docs/docs/wnba/reference/core.md').should.containEql('not sent for this league unless you pass it');
+    read('../src/generated/espn/wnba.ts').should.not.containEql('default `null`');
+  });
+});
+
 describe('league default REPLACES the param default (made-up def: season_type default 2, mbb league default 3)', () => {
   const ENDPOINTS = JSON.parse(read('../docs/src/playground/endpoints.json'));
   const mbb = LEAGUES.find((l) => l.prefix === 'mbb');

@@ -10,6 +10,7 @@ sidebar_position: 2
 - **`espn_<league>_player_injuries` requires `season`** — It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without `season` is a TypeScript type error; the old unseasoned route always answered 404. ([changelog](/CHANGELOG#espn_league_player_injuries-requires-season))
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
+- **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
 
 :::
 
@@ -43,7 +44,7 @@ GOLF — player core (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 41 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -70,7 +71,7 @@ GOLF — player seasons (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -97,7 +98,7 @@ GOLF — player statisticslog (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -115,7 +116,7 @@ GOLF — players index (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `pga`). One of `pga`, `lpga`, `liv`, `eur`, `champions-tour`, `ntw` (Korn Ferry), `tgl`, `wtgl`, `mens-olympics-golf` or `womens-olympics-golf`: the ten https://sports.core.api.espn.com/v2/sports/golf/leagues lists. |
-| `active` | `active` | no | `boolean` — the `active` ESPN query parameter; default `true` |
+| `active` | `active` | no | `boolean` — True for active athletes only, False for inactive ones, None to send no filter (every athlete). The NBA, NFL, MLB, NHL, men's and women's college basketball and hockey, college football and golf take it and default to True. Soccer, the CFL, UFL, XFL, the WNBA, the G League, the NBL, FIBA, Olympic and summer-league basketball, and college baseball and softball answer HTTP 400 for it, so they default to None. Core v2 serves no cricket at all (those wrappers are deprecated); default `true` (`null` omits it) |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `100` |
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -126,7 +127,7 @@ GOLF — players index (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -149,7 +150,7 @@ GOLF — game (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -177,7 +178,7 @@ GOLF — game broadcasts (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -201,7 +202,7 @@ GOLF — game competition (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -226,7 +227,7 @@ GOLF — game team (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -251,7 +252,7 @@ GOLF — game team linescores (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_event_competitor_linescores`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_event_competitor_linescores`](../../reference/espn-parsed-returns#parse_event_competitor_linescores) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -286,7 +287,7 @@ GOLF — game team statistics (ESPN sports.core.api.espn.com (core v2)).
 | `stat_display_value` | character | Formatted statistic value |
 | `stat_description` | character | Statistic description |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -314,7 +315,7 @@ GOLF — game teams (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -342,7 +343,7 @@ GOLF — game leaders (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -366,7 +367,7 @@ GOLF — game status (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -394,7 +395,7 @@ GOLF — games (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -416,7 +417,7 @@ GOLF — league root (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -445,7 +446,7 @@ GOLF — season players (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -470,7 +471,7 @@ GOLF — season group (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -500,7 +501,7 @@ GOLF — season group children (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -528,7 +529,7 @@ GOLF — season groups (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -551,7 +552,7 @@ GOLF — season info (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -573,7 +574,7 @@ GOLF — season pointer (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -597,7 +598,7 @@ GOLF — season team (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -626,7 +627,7 @@ GOLF — season teams (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -650,7 +651,7 @@ GOLF — season type (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -672,13 +673,27 @@ GOLF — season type leaders (ESPN sports.core.api.espn.com (core v2)).
 | `{season_type}` | `season_type` | yes | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
+**Returns** (with `{ parsed: true }`, via `parse_core_leaders`):
 
 | col_name | type | description |
 |---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+| `season` | integer | Season year (from the payload `$ref`) |
+| `season_type` | integer | Season type id (1 pre, 2 regular, 3 post) |
+| `category_name` | character | Leader category name |
+| `category_display_name` | character | Leader category display name |
+| `category_short_display_name` | character | Leader category short display name |
+| `category_abbreviation` | character | Leader category abbreviation |
+| `sort_order` | integer | Rank within the category (1 = leader) |
+| `athlete_id` | character | ESPN athlete id |
+| `team_id` | character | ESPN team id |
+| `value` | double | Stat value |
+| `display_value` | character | Stat value as ESPN displays it |
+| `short_display_value` | character | Short display value |
+| `athlete_ref` | character | Core v2 `$ref` URL of the athlete |
+| `team_ref` | character | Core v2 `$ref` URL of the team |
+| `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -709,7 +724,7 @@ GOLF — season types (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -734,7 +749,7 @@ GOLF — season week (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 41 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -764,7 +779,7 @@ GOLF — season week games (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -792,7 +807,7 @@ GOLF — season weeks (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -819,7 +834,7 @@ GOLF — seasons (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -842,7 +857,7 @@ GOLF — team core (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 42 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -874,7 +889,7 @@ GOLF — teams core (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -905,7 +920,7 @@ GOLF — tournaments (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -928,7 +943,7 @@ GOLF — venue (ESPN sports.core.api.espn.com (core v2)).
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 41 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `golf`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 
@@ -955,7 +970,7 @@ GOLF — venues (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `$ref` | character | Core v2 $ref URL to the resource |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
 **Example:**
 

@@ -22,7 +22,7 @@ export type EspnAthleteContractsParams = RequiredParam<"athlete_id", number | st
 export type EspnAthleteCoreParams = RequiredParam<"athlete_id", number | string>;
 
 /** Params of the ESPN `athlete_eventlog` endpoint (`GET /{sport}/leagues/{league}/athletes/{athlete_id}/eventlog`), on every league that has it. */
-export type EspnAthleteEventlogParams = RequiredParam<"athlete_id", number | string>;
+export type EspnAthleteEventlogParams = RequiredParam<"athlete_id", number | string> & OptionalParams<{ page: number | string }>;
 
 /** Params of the ESPN `athlete_gamelog` endpoint (`GET /{sport}/{league}/athletes/{athlete_id}/gamelog`), on every league that has it. */
 export type EspnAthleteGamelogParams = RequiredParam<"athlete_id", number | string> & OptionalParams<{ season: number | string }>;
@@ -208,7 +208,7 @@ export type EspnLeagueNotesParams = NoParams;
 export type EspnLeagueRootParams = NoParams;
 
 /** Params of the ESPN `news` endpoint (`GET /{sport}/{league}/news`), on every league that has it. */
-export type EspnNewsParams = OptionalParams<{ limit: number | string }>;
+export type EspnNewsParams = OptionalParams<{ limit: number | string; team: number | string }>;
 
 /** Params of the ESPN `position` endpoint (`GET /{sport}/leagues/{league}/positions/{position_id}`), on every league that has it. */
 export type EspnPositionParams = RequiredParam<"position_id", number | string>;

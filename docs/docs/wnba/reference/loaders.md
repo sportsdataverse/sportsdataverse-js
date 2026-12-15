@@ -14,7 +14,7 @@ sidebar_position: 50
 
 # `sdv.wnba` — dataset loaders
 
-38 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+42 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -40,6 +40,10 @@ sidebar_position: 50
 | [`loadWnbaTeamCrosswalk`](#loadwnbateamcrosswalk) | [wnba_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_crosswalk) | 2002+ |
 | [`loadWnbaPlayerCore`](#loadwnbaplayercore) | [espn_wnba_player_core](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wnba_player_core) | 2002+ |
 | [`loadWnbaPlayerImpact`](#loadwnbaplayerimpact) | [wnba_player_impact](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_player_impact) | 1997+ |
+| [`loadWnbaCurrentImpact`](#loadwnbacurrentimpact) | [wnba_current_impact](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_current_impact) | 2007+ |
+| [`loadWnbaShotValuePlayers`](#loadwnbashotvalueplayers) | [wnba_shot_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_shot_value) | 1997+ |
+| [`loadWnbaShotValueTeams`](#loadwnbashotvalueteams) | [wnba_shot_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_shot_value) | 1997+ |
+| [`loadWnbaPlaytypeImpact`](#loadwnbaplaytypeimpact) | [wnba_playtype_impact](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_playtype_impact) | 2023+ |
 | [`loadWnbaStatsCoaches`](#loadwnbastatscoaches) | [wnba_stats_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_coaches) | 1997+ |
 | [`loadWnbaStatsDraft`](#loadwnbastatsdraft) | [wnba_stats_draft](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_draft) | 1997+ |
 | [`loadWnbaStatsGameRosters`](#loadwnbastatsgamerosters) | [wnba_stats_game_rosters](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_game_rosters) | 1997+ |
@@ -122,10 +126,10 @@ const rows = await sdv.wnba.loadWnbaPbp({ seasons: 2024, columns: ['game_id', 's
 | `away_team_mascot` | `string` | Away team mascot. |
 | `away_team_abbrev` | `string` | Away team three-letter abbreviation. |
 | `away_team_name_alt` | `string` | Alternate versions of the away team abbreviation |
-| `game_spread` | `number` | Game spread in (-X Team) format. There are almost none, I would recommend not trusting any of these three columns |
-| `home_favorite` | `boolean` | Logical (TRUE/FALSE) indicating whether the home team is favored |
+| `game_spread` | `number` | The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. |
+| `home_favorite` | `boolean` | TRUE when the home team is favored by the line (home_team_spread \> 0; a pick'em keeps the stored flag). Null when the game has no line. |
 | `game_spread_available` | `boolean` | Logical (TRUE/FALSE) indicating whether the spread was available from ESPN. Basically, I would just not recommend using any of the spread information, I think I defaulted a lot of them to -2.5 for the home team. Most games probably do not have spread information. This column should really be listed first |
-| `home_team_spread` | `number` | The game spread with respect to the home team |
+| `home_team_spread` | `number` | The line as the expected home margin (positive = home favored, negative = away favored). Null when the game has no line. |
 | `qtr` | `number` | Quarter of the game |
 | `time` | `string` | Time left within the period |
 | `clock_minutes` | `number` | Clock minutes split from seconds for developer convenience |
@@ -239,6 +243,10 @@ const rows = await sdv.wnba.loadWnbaPlayerBoxscore({ seasons: 2024 });
 ## `loadWnbaSchedule`
 
 Release: [espn_wnba_schedules](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wnba_schedules) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_schedules/wnba_schedule_{season}.parquet`
+
+:::caution[Coverage]
+The JS loader returns the release as published; sdv-py also post-processes it in Python (`_retype_exhibitions`), which this sdv-py note describes: type_abbreviation and type_id differ from the release for the 2001 and 2002 All-Star games, which ESPN files as STD: the loader types them ALLSTAR (type_id 4); sportsdataverse._common.schedule_types.STD_TYPED_EXHIBITIONS lists them.
+:::
 
 | option | type | required | description |
 |---|---|---|---|
@@ -1107,6 +1115,164 @@ const rows = await sdv.wnba.loadWnbaPlayerImpact({ seasons: 2024 });
 | `boban_projected_rating_pct` | `number` | Percentile of boban_projected_rating_rank, 100 * (n + 1 - rank) / (n + 1) over the n ranked players of the season and season type; null where the rank is. |
 | `boban_projected_sd_pct` | `number` | Percentile of boban_projected_sd_rank, 100 * (n + 1 - rank) / (n + 1): high means a more certain projection (a smaller sd), not a larger one; null where the rank is. |
 
+## `loadWnbaCurrentImpact`
+
+Release: [wnba_current_impact](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_current_impact) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_current_impact/wnba_current_impact_{season}.parquet`
+
+:::caution[Coverage]
+One row per player per as_of date (weekly, plus the day after the season's last game): the player's current impact entering that date, from the box prior and the games played before it. Filter to one as_of for a point-in-time table; never use a row whose as_of is after the decision date. Lists players whose last game is within 365 days of as_of; only regular-season games count.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2007) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.wnba.loadWnbaCurrentImpact({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.wnba.load_wnba_current_impact(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadWnbaCurrentImpactRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | WNBA stats person id. |
+| `as_of` | `Date` | The rating date: only games dated strictly before it are used. |
+| `season` | `number \| bigint` | Season of the as_of dates (calendar year). |
+| `o_current_impact` | `number` | Expected offensive impact per 100 on as_of: o_prior plus the Kalman-filtered offensive deviation from it. |
+| `d_current_impact` | `number` | Expected defensive impact per 100 on as_of (positive = good defense): d_prior plus the filtered defensive deviation. |
+| `current_impact` | `number` | o_current_impact + d_current_impact. |
+| `o_prior` | `number` | The offensive box prior in force on as_of (the latest prior_date on or before it), per 100. |
+| `d_prior` | `number` | The defensive box prior in force on as_of, per 100 (positive = good defense). |
+| `off_poss` | `number \| bigint` | Offensive possessions this season before as_of (0 for a player carried from an earlier season who has not played in this one). |
+| `def_poss` | `number \| bigint` | Defensive possessions this season before as_of. |
+| `last_game_date` | `Date` | Date of the player's last game before as_of in the input. |
+| `o_prior_weight` | `number` | Prior weight of o_current_impact (0-1): the offensive deviation's posterior variance over its variance with no game updates. Equals the box prior's weight in the estimate while the prior is fixed and no shock falls between the player's games, and sits above it with shocks. Near 1 for a player with few games; falls as the player's games (this season's and carried earlier ones) accumulate, and a season, team-change or drift shock raises it. |
+| `d_prior_weight` | `number` | Prior weight of d_current_impact (0-1): the same variance ratio for the defensive deviation. |
+| `prior_weight` | `number` | Prior weight of current_impact (0-1): the net (offense + defense) deviation's posterior variance over its no-update variance. |
+| `o_current_impact_sd` | `number` | Posterior SD of o_current_impact (per 100): the filter's own uncertainty, taking the box prior as known and the fitted shock SDs and points variance as true, so a floor on the error rather than a resampled interval. Falls as the player's games accumulate. |
+| `d_current_impact_sd` | `number` | Posterior SD of d_current_impact (per 100), as o_current_impact_sd. |
+| `current_impact_sd` | `number` | Posterior SD of current_impact (per 100): the net deviation's, with the offense-defense covariance. |
+
+## `loadWnbaShotValuePlayers`
+
+Release: [wnba_shot_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_shot_value) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_shot_value/wnba_shot_value_players_{season}.parquet`
+
+:::caution[Coverage]
+One row per shooter per season: points above the zone model's expectation and shot-selection quality.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1997) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.wnba.loadWnbaShotValuePlayers({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.wnba.load_wnba_shot_value_players(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadWnbaShotValuePlayersRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | WNBA season (calendar year; 2026 = the 2026 season). |
+| `player_id` | `string` | WNBA stats person id of the shooter (no name column: the shots carry surnames only). |
+| `fga` | `number \| bigint` | Regular-season field-goal attempts (two and three) with a team and shooter. Every shooter with 1 or more attempts is listed (no minimum; the NBA table lists 50 or more). |
+| `fgm` | `number \| bigint` | Field goals made. |
+| `points` | `number` | Field-goal points scored (free throws excluded). |
+| `xpoints` | `number` | Expected field-goal points: each attempt's zone make rate that season x its value. |
+| `exp_makes` | `number` | Expected makes: the sum of each attempt's zone make rate (the league's make rate in that zone that season, from the same shots). |
+| `points_above_expected` | `number` | points minus xpoints. Positive = scored more than the zones' league rates imply. |
+| `raw_above_pct` | `number` | Makes above expected per attempt, (fgm - exp_makes) / fga, as a fraction (0.05 = 5 points of FG%). |
+| `talent_pct` | `number` | raw_above_pct shrunk toward 0 by fga / (fga + 60), a fraction; k = 60 is a placeholder, not fitted on WNBA data. Positive = better shooter than their zones' league rates. |
+| `xev_per_shot` | `number` | Mean expected points per attempt: the value of the zones they shoot from, independent of makes. |
+| `league_xev_per_shot` | `number` | League mean expected points per regular-season attempt that season; the same on every row. |
+| `selection_quality` | `number` | xev_per_shot minus league_xev_per_shot, points per shot. Positive = higher-value zones than the league average. |
+
+## `loadWnbaShotValueTeams`
+
+Release: [wnba_shot_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_shot_value) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_shot_value/wnba_shot_value_teams_{season}.parquet`
+
+:::caution[Coverage]
+One row per team per season: points above the zone model's expectation.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1997) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.wnba.loadWnbaShotValueTeams({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.wnba.load_wnba_shot_value_teams(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadWnbaShotValueTeamsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | WNBA season (calendar year; 2026 = the 2026 season). |
+| `team_id` | `string` | WNBA stats team id. |
+| `team_tricode` | `string` | Team three-letter code from the shots table. |
+| `fga` | `number \| bigint` | Regular-season field-goal attempts (two and three) with a team and shooter. |
+| `fgm` | `number \| bigint` | Field goals made. |
+| `points` | `number` | Field-goal points scored (free throws excluded). |
+| `xpoints` | `number` | Expected field-goal points: each attempt's zone make rate that season x its value. |
+| `points_above_expected` | `number` | points minus xpoints. Positive = scored more than the zones' league rates imply. |
+| `fg_pct` | `number` | fgm / fga, a fraction. |
+| `xev_per_shot` | `number` | xpoints / fga: expected points per attempt from the team's shot zones. |
+| `pps` | `number` | points / fga: field-goal points per attempt. |
+
+## `loadWnbaPlaytypeImpact`
+
+Release: [wnba_playtype_impact](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_playtype_impact) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_playtype_impact/wnba_playtype_impact_matchup_drapm_{season}.parquet`
+
+:::caution[Coverage]
+One row per defender per season: matchup defensive RAPM (matchup_drapm) from stats.wnba.com's matchup data, which starts in 2023.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2023) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.wnba.loadWnbaPlaytypeImpact({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.wnba.load_wnba_playtype_impact(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadWnbaPlaytypeImpactRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | WNBA season (calendar year; 2026 = the 2026 season). Regular season; stats.wnba.com matchup data starts in 2023. |
+| `player_id` | `string` | WNBA stats person id of the defender. |
+| `player_name` | `string` | Defender's name as the matchups table gives it. |
+| `matchup_drapm` | `number` | Matchup defensive RAPM: points allowed per 100 matchup possessions vs the average rated defender, from a ridge fit with offense and defense effects. Higher = better defense. Point estimate, no standard error. |
+| `matchup_poss` | `number` | Partial matchup possessions they guarded, summed over the matchup rows the fit used (rows with 25 or more partial possessions). |
+
 ## `loadWnbaStatsCoaches`
 
 Release: [wnba_stats_coaches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_coaches) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_stats_coaches/coaches_{season}.parquet`
@@ -1435,6 +1601,7 @@ const rows = await sdv.wnba.loadWnbaStatsGameLineups({ seasons: 2025 });
 |---|---|---|
 | `game_id` | `string` | Unique game identifier. |
 | `action_number` | `number \| bigint` | Sequential action number within a game (V3 PBP). |
+| `order_index` | `number \| bigint` | The pbp row's own event order within the game (absent from releases built before the lineups carried it; null where the pbp had no usable row key). One row per pbp row; action_number repeats on paired events (block + miss, steal + turnover), so join the pbp on (game_id, order_index) when both releases come from the same build. |
 | `period` | `number \| bigint` | Period of the game (1-4 quarters; 5+ for OT). |
 | `home_player_1` | `number \| bigint` | stats.wnba.com identifier of home on-court player 1 of 5 for the lineup stint. |
 | `home_player_2` | `number \| bigint` | stats.wnba.com identifier of home on-court player 2 of 5 for the lineup stint. |

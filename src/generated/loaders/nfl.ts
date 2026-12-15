@@ -75,6 +75,8 @@ const LOAD_NFL_MODEL_PBP: ReleaseLoaderDef = {"fn":"load_nfl_model_pbp","url":"h
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_model_pbp
  *
+ * Note: The returns table lists the 2026 asset's 463 columns. 1999-2025 have 433 until they are republished: a load that includes 2026 fills the 30 newest columns with null in the older seasons, while a load of 1999-2025 seasons only returns the 433. Seasons 2000-2002 are near-empty (median 3 plays per game): use load_nfl_pbp(seasons, source='nflverse') for them.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 1999); one with no published asset throws `NoDataError` (sdv-py parity).
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).

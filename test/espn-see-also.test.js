@@ -88,9 +88,12 @@ describe('ESPN See Also (sdv-py related:)', () => {
   });
 
   it('notes are rendered for JS: RST ``code`` becomes `code`, return_parsed becomes parsed', () => {
-    const doc = docOf(moduleSource('nba'), 'espnNbaLeaders');
-    doc.should.match(/@see \{@link espnNbaSeasonTypeLeaders\} — Core v2 leaders by category, raw JSON only: leave `parsed` off \(the parsed frame is empty\)\.\n/);
-    doc.should.not.match(/return_parsed|``/);
+    const doc = docOf(moduleSource('nba'), 'espnNbaStandingsCore');
+    doc.should.match(/@see \{@link espnNbaStandings\} — the standings table itself \(ESPN's `\/apis\/v2` Site host\)\.\n/);
+    docOf(moduleSource('nba'), 'espnNbaLeaders').should.match(
+      /@see \{@link espnNbaSeasonTypeLeaders\} — Core v2 leaders by category: one row per category and leader, with athlete and team ids but no names\.\n/,
+    );
+    moduleSource('nba').should.not.match(/return_parsed|``/);
   });
 
   it('the reference page lists the same siblings, linked to the page that holds each', () => {
@@ -127,8 +130,9 @@ describe('ESPN league_param slug_doc', () => {
 describe('ESPN endpoint deprecated: (the Site v2 team_* routes)', () => {
   const site = yaml('espn_site_v2').endpoints.filter((e) => e.deprecated);
 
-  it('the vendored YAML deprecates the six Site v2 team_* routes', () => {
-    site.map((e) => e.short).sort().should.eql(['team_history', 'team_injuries', 'team_leaders', 'team_news', 'team_record', 'team_transactions']);
+  it('the vendored YAML deprecates the six Site v2 team_* routes and athlete_news', () => {
+    site.map((e) => e.short).sort().should.eql(['athlete_news', 'team_history', 'team_injuries', 'team_leaders', 'team_news', 'team_record', 'team_transactions']);
+    BY_SHORT.get('athlete_news').deprecation.replacement.should.equal('athlete_overview');
     for (const e of site) BY_SHORT.get(e.short).deprecation.should.be.an.Object();
   });
 
@@ -176,7 +180,7 @@ describe('ESPN endpoint deprecated: (the Site v2 team_* routes)', () => {
         [
           'DeprecationWarning',
           DEPRECATED_ENDPOINT_CODE,
-          "espn_nba_team_news() is deprecated: Use espn_nba_news() instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17).",
+          "espn_nba_team_news() is deprecated: Use espn_nba_news() instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). Pass { team: <team_id> } to the league news feed instead.",
         ],
       ]);
     });

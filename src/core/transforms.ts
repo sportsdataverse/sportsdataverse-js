@@ -18,7 +18,7 @@
  * @remarks Every member of {@link TRANSFORMS} has this shape; `def` is only read by
  *   {@link season_latest_with_data}.
  */
-export type ParamTransform = (value: unknown, def?: { api?: string }) => unknown;
+export type ParamTransform = (value: unknown, def?: { api?: string }, param?: string) => unknown;
 
 /** Python truthiness for the values a wrapper param can hold. */
 function pyTruthy(v: unknown): boolean {
@@ -29,25 +29,34 @@ function pyTruthy(v: unknown): boolean {
 }
 
 /**
- * `sportsdataverse._codegen_runtime.bool_str`: a truthy value becomes `"true"`,
- * a falsy one `"false"` (Python truthiness, so `"false"` the string is truthy).
+ * `sportsdataverse._codegen_runtime.bool_str`: the lowercase `"true"` / `"false"` ESPN expects.
+ * A string is parsed, not tested for truth (sdv-py A-M17): `"true"` / `"1"` and `"false"` / `"0"`,
+ * any case, surrounding whitespace ignored. Any other value uses Python truthiness.
  *
  * @param value - The resolved param value. `null` / `undefined` pass through unchanged;
- *   anything else is tested with Python truthiness (`0`, `""`, `[]`, `{}` are falsy; `NaN`
- *   and any non-empty string are truthy).
+ *   a string must be one of true / false / 1 / 0; anything else is tested with Python
+ *   truthiness (`0`, `[]`, `{}` are falsy; `NaN` is truthy).
  * @returns `"true"` / `"false"`, or the nullish input.
- * @remarks Python-parity quirk: `bool_str("false")` is `"true"`; use {@link _bool_str} for a
- *   lower-cased string form.
+ * @param _def - Unused (the {@link ParamTransform} shape).
+ * @param param - The param name the error names (sdv-py `name=`); `"value"` by default.
+ * @throws Error `<param> must be a bool or one of 'true'/'false'/'1'/'0'; got "<value>"` for
+ *   any other string (including `""`), as sdv-py raises `ValueError`.
  * @example
  * ```ts
  * import { bool_str } from "./transforms.js";
- * bool_str(true);    // "true"
- * bool_str(0);       // "false"
- * bool_str("false"); // "true" (non-empty string)
+ * bool_str(true);     // "true"
+ * bool_str(0);        // "false"
+ * bool_str("False");  // "false"
  * ```
  */
-export function bool_str(value: unknown): unknown {
+export function bool_str(value: unknown, _def?: { api?: string }, param = "value"): unknown {
   if (value === null || value === undefined) return value;
+  if (typeof value === "string") {
+    const text = value.trim().toLowerCase();
+    if (text === "true" || text === "1") return "true";
+    if (text === "false" || text === "0") return "false";
+    throw new Error(`${param} must be a bool or one of 'true'/'false'/'1'/'0'; got ${JSON.stringify(value)}`);
+  }
   return pyTruthy(value) ? "true" : "false";
 }
 
@@ -262,9 +271,9 @@ export const TRANSFORMS: Record<string, ParamTransform> = {
  * applyTransform("format_nhl_season", 2025);     // "20242025"
  * ```
  */
-export function applyTransform(name: string | undefined, value: unknown, def?: { api?: string }): unknown {
+export function applyTransform(name: string | undefined, value: unknown, def?: { api?: string }, param?: string): unknown {
   if (!name) return value;
   const fn = TRANSFORMS[name];
   if (!fn) throw new Error(`unknown param transform "${name}"`);
-  return fn(value, def);
+  return fn(value, def, param);
 }

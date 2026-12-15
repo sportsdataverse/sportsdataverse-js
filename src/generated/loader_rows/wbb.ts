@@ -79,13 +79,13 @@ export interface LoadWbbPbpRow {
   away_team_abbrev?: string | null;
   /** Alternate versions of the away team abbreviation `String` */
   away_team_name_alt?: string | null;
-  /** Game spread in (-X Team) format. There are almost none, I would recommend not trusting any of these three columns `Float64` */
+  /** The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. `Float64` */
   game_spread?: number | null;
-  /** Logical (TRUE/FALSE) indicating whether the home team is favored `Boolean` */
+  /** TRUE when the home team is favored by the line (home_team_spread > 0; a pick'em keeps the stored flag). Null when the game has no line. `Boolean` */
   home_favorite?: boolean | null;
   /** Logical (TRUE/FALSE) indicating whether the spread was available from ESPN. Basically, I would just not recommend using any of the spread information, I think I defaulted a lot of them to -2.5 for the home team. Most games probably do not have spread information. This column should really be listed first `Boolean` */
   game_spread_available?: boolean | null;
-  /** The game spread with respect to the home team `Float64` */
+  /** The line as the expected home margin (positive = home favored, negative = away favored). Null when the game has no line. `Float64` */
   home_team_spread?: number | null;
   /** Quarter of the game `Int32` */
   qtr?: number | null;

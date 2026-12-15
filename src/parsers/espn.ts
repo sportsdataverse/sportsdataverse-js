@@ -611,38 +611,186 @@ export function parse_event_competitor_roster(payload: any): ParserRow[] {
 // 13. Event competitor statistics
 // ===========================================================================
 
-/** Parse event competitor statistics into one row per stat. */
-export function parse_event_competitor_statistics(payload: any): ParserRow[] {
-  if (!payload) return [];
-  let splits = payload.splits || [];
-  if (!splits.length) {
-    const cats = payload.categories || [];
-    if (cats.length) splits = [{ name: null, categories: cats }];
-  }
+const objects = (v: any): any[] => (Array.isArray(v) ? v.filter(isPlainObject) : []);
 
+/**
+ * One row per stat of a statistics payload: `splits[].categories[].stats[]` (sdv-py
+ * `_split_stat_rows`). Core v2 answers `splits` as ONE object ("All Splits"), not a list;
+ * a payload with `categories` at the top level reads as one unnamed split.
+ */
+function splitStatRows(payload: any): Record<string, any>[] {
+  // py `payload.get("splits") or []`: an empty object or list falls back to top-level `categories`.
+  const raw = payload.splits;
+  let splits: any[] = isPlainObject(raw) && Object.keys(raw).length ? [raw] : Array.isArray(raw) ? raw : [];
+  if (!splits.length && Array.isArray(payload.categories) && payload.categories.length)
+    splits = [{ name: null, categories: payload.categories }];
   const rows: Record<string, any>[] = [];
-  for (const split of splits) {
-    const splitName = split.name || split.displayName;
-    const categories = split.categories || [];
-    for (const cat of categories) {
-      const catName = cat.name || cat.displayName;
-      const stats = cat.stats || [];
-      for (const stat of stats) {
+  for (const split of objects(splits)) {
+    const splitName = split.name || split.displayName || null;
+    for (const cat of objects(split.categories)) {
+      const catName = cat.name || cat.displayName || null;
+      for (const stat of objects(cat.stats)) {
         rows.push({
           split_name: splitName,
           category_name: catName,
-          stat_name: stat.name,
-          stat_abbreviation: stat.abbreviation,
-          stat_value: stat.value,
-          stat_display_value: stat.displayValue,
-          stat_description: stat.description,
+          stat_name: stat.name ?? null,
+          stat_abbreviation: stat.abbreviation ?? null,
+          stat_value: stat.value ?? null,
+          stat_display_value: stat.displayValue ?? null,
+          stat_description: stat.description ?? null,
         });
       }
     }
   }
+  return rows;
+}
 
+/**
+ * An ESPN error body (sdv-py `_error_envelope_code`): exactly the keys `code` and
+ * `message`, `code` an HTTP status (400-599). A payload that merely carries `code` is data.
+ */
+function isErrorEnvelope(payload: Record<string, any>): boolean {
+  const keys = Object.keys(payload);
+  return keys.length === 2 && "code" in payload && "message" in payload && Number.isInteger(payload.code) && payload.code >= 400 && payload.code <= 599;
+}
+
+/** Not data (sdv-py `_zero_rows_unless_dict`): a non-object body, an error envelope, `{}`. */
+const noData = (payload: any): boolean => !isPlainObject(payload) || isErrorEnvelope(payload) || !Object.keys(payload).length;
+
+/** Parse event competitor statistics into one row per stat. */
+export function parse_event_competitor_statistics(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  const rows = splitStatRows(payload);
   if (!rows.length) {
     return normalize([payload]);
+  }
+  return normalize(rows);
+}
+
+// ===========================================================================
+// 13b. Core v2 athlete statistics / eventlog and season-type leaders (sdv-py #1540)
+// ===========================================================================
+
+/** The URL of a Core v2 `{"$ref": url}` link, or null. */
+const refUrl = (node: any): string | null => (isPlainObject(node) && typeof node.$ref === "string" ? node.$ref : null);
+
+/** A run of digits as its exact decimal string (leading zeros dropped; no float rounding past 2^53). */
+const digits = (d: string): string => d.replace(/^0+(?=\d)/, "");
+
+/** The id after `/<segment>/` in a Core v2 link, as a decimal string (the v4 id rule), or null. */
+function refId(node: any, segment: string): string | null {
+  const m = refUrl(node)?.match(new RegExp(`/${segment}/(\\d+)`));
+  return m ? digits(m[1]) : null;
+}
+
+/** `[season, season_type]` from a payload's own `$ref` (`/seasons/<y>/`, `/types/<t>/`), nulls when absent. */
+function refSeason(payload: any): [number | null, number | null] {
+  const ref = refUrl(payload) ?? "";
+  const season = ref.match(/\/seasons\/(\d+)(?:\/|\?|$)/);
+  const type = ref.match(/\/seasons\/\d+\/types\/(\d+)(?:\/|\?|$)/);
+  return [season ? Number(season[1]) : null, type ? Number(type[1]) : null];
+}
+
+/** `v` when it is a finite JSON number, else null: `"--"`, a numeric string or a boolean is not a stat value. */
+const num = (v: any): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+// ponytail: JSON.parse cannot tell `25.0` from `25`, so an integral float passes here where py's
+// `type(x) is int` rejects it; ESPN sends these envelope fields as integers.
+const int = (v: any): number | null => (Number.isInteger(v) ? v : null);
+
+/** Warning code of a parsed page that is not the whole collection (filter on it with `process.on("warning")`). */
+const ESPN_PAGE_TRUNCATED_CODE = "SDV_ESPN_PAGE_TRUNCATED";
+
+/** Node: a process warning with `code`; other runtimes (the browser playground): console.warn. */
+function warn(message: string, code: string): void {
+  const proc = (globalThis as {
+    process?: { emitWarning?: (m: string, o: { type: string; code: string }) => void };
+  }).process;
+  if (proc?.emitWarning) proc.emitWarning(message, { type: "UserWarning", code });
+  else console.warn(message);
+}
+
+/**
+ * Parse a Core v2 athlete `statistics` response (`espn_{league}_player_career_stats`)
+ * into one row per stat: the {@link parse_event_competitor_statistics} columns plus
+ * `athlete_id` from the `athlete` link, so frames for several athletes stack.
+ * `stat_value` is a number or null. No stats: no rows.
+ */
+export function parse_athlete_career_stats(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  const athleteId = refId(payload.athlete, "athletes");
+  return normalize(splitStatRows(payload).map((r) => ({ athlete_id: athleteId, ...r, stat_value: num(r.stat_value) })));
+}
+
+/**
+ * Parse a Core v2 athlete `eventlog` response (`espn_{league}_player_eventlog`) into one
+ * row per game: `season` (from the payload's `$ref`), `event_id`, `competition_id`,
+ * `team_id`, `played`, the `event_ref` / `competition_ref` / `statistics_ref` links
+ * (the game's box line is one more request), and the page envelope's `count` and
+ * `page_count`. ESPN serves 25 games a page: a later page warns and names the
+ * wrapper's `page` param (a JS-owned param, tools/codegen/overlay/espn_core_v2.yaml; py's
+ * text names `params={'page': n}` and prints `None` for a missing count where JS prints `?`).
+ */
+export function parse_athlete_eventlog(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  const events = isPlainObject(payload.events) ? payload.events : {};
+  const items = objects(events.items);
+  const pages = int(events.pageCount);
+  const index = int(events.pageIndex);
+  if (items.length && pages !== null && index !== null && index < pages) {
+    warn(
+      `ESPN returned page ${index} of ${pages} (${items.length} of ${events.count ?? "?"} games); pass { page: n } to fetch the rest`,
+      ESPN_PAGE_TRUNCATED_CODE,
+    );
+  }
+  const [season] = refSeason(payload);
+  const count = int(events.count);
+  return normalize(
+    items.map((it) => ({
+      season,
+      event_id: refId(it.event, "events"),
+      competition_id: refId(it.competition, "competitions"),
+      team_id: (typeof it.teamId === "number" || typeof it.teamId === "string") && /^\d+$/.test(String(it.teamId)) ? digits(String(it.teamId)) : null,
+      played: typeof it.played === "boolean" ? it.played : null,
+      event_ref: refUrl(it.event),
+      competition_ref: refUrl(it.competition),
+      statistics_ref: refUrl(it.statistics),
+      count,
+      page_count: pages,
+    })),
+  );
+}
+
+/**
+ * Parse a Core v2 `leaders` response (`espn_{league}_season_type_leaders`) into one row
+ * per category and leader: `season` / `season_type` (from the payload's `$ref`), the
+ * category's names, `sort_order` (the leader's place in the list from 1: a position, not
+ * a rank), `athlete_id` / `team_id` from the links (`team_id` is null where ESPN gives no
+ * team link), `value`, `display_value`, `short_display_value` and the three links.
+ */
+export function parse_core_leaders(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  const [season, seasonType] = refSeason(payload);
+  const rows: Record<string, any>[] = [];
+  for (const cat of objects(payload.categories)) {
+    objects(cat.leaders).forEach((leader, i) =>
+      rows.push({
+        season,
+        season_type: seasonType,
+        category_name: cat.name ?? null,
+        category_display_name: cat.displayName ?? null,
+        category_short_display_name: cat.shortDisplayName ?? null,
+        category_abbreviation: cat.abbreviation ?? null,
+        sort_order: i + 1,
+        athlete_id: refId(leader.athlete, "athletes"),
+        team_id: refId(leader.team, "teams"),
+        value: num(leader.value),
+        display_value: leader.displayValue ?? null,
+        short_display_value: leader.shortDisplayValue ?? null,
+        athlete_ref: refUrl(leader.athlete),
+        team_ref: refUrl(leader.team),
+        statistics_ref: refUrl(leader.statistics),
+      }),
+    );
   }
   return normalize(rows);
 }
@@ -1578,9 +1726,9 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
   team_transactions: parse_items,
   team_record: parse_items,
   team_history: parse_items,
-  athlete_career_stats: parse_items,
+  athlete_career_stats: parse_athlete_career_stats, // one row per stat (sdv-py #1540)
   athlete_statisticslog: parse_items,
-  athlete_eventlog: parse_items,
+  athlete_eventlog: parse_athlete_eventlog, // one row per game (sdv-py #1540)
   athlete_contracts: parse_items,
   athlete_awards: parse_items,
   athlete_seasons: parse_items,
@@ -1608,7 +1756,7 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
   season_powerindex: parse_items,
   season_powerindex_leaders: parse_items,
   season_type_corrections: parse_items,
-  season_type_leaders: parse_items,
+  season_type_leaders: parse_core_leaders, // one row per category x leader (sdv-py #1540)
   season_week_rankings: parse_items,
   season_group_children: parse_items,
   // sdv-py names parse_weekly_powerindex here (not ported); the list parser is

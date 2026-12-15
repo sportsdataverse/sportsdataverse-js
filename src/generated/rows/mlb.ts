@@ -858,11 +858,11 @@ export interface MlbConferenceRow {
 export interface MlbConferencesRow {
   /** Id. Schema `integer` (an id). */
   id?: string | null;
-  /** Display name. Schema `character`. */
+  /** Name of the conference or division group. Schema `character`. */
   name?: string | null;
   /** API link to the game feed. Schema `character`. */
   link?: string | null;
-  /** Short abbreviation. Schema `character`. */
+  /** Short abbreviation of the conference or division group. Schema `character`. */
   abbreviation?: string | null;
   /** Whether the season has a wild card round. Schema `logical`. */
   has_wildcard?: boolean | null;
@@ -2922,7 +2922,7 @@ export interface MlbTeamRow {
   file_code?: string | null;
   /** Short abbreviation. Schema `character`. */
   abbreviation?: string | null;
-  /** Team name. Schema `character`. */
+  /** Team nickname without the location. Schema `character`. */
   team_name?: string | null;
   /** Team location (city). Schema `character`. */
   location_name?: string | null;
@@ -3316,7 +3316,7 @@ export interface MlbUmpiresRow {
  * One row of `sdv.mlb.mlb_venue({ parsed: true })` (returns schema `native/mlb/venue`, verified on a real sdv-py capture).
  */
 export interface MlbVenueRow {
-  /** Id. Schema `integer` (an id). */
+  /** Numeric identifier of the venue in the source's own id system. Schema `integer` (an id). */
   id?: string | null;
   /** Display name. Schema `character`. */
   name?: string | null;

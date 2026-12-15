@@ -1,0 +1,36 @@
+# Columns of sdv-py's `parse_athlete_eventlog` at the vendor pin (tools/codegen/vendor/upstream/schemas/athlete_eventlog.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# One row per game on one page of a Core v2 athlete event log.
+schema: athlete_eventlog
+kind: dataframe
+columns:
+- name: season
+  type: integer
+  description: 'Season year (from the payload `$ref`)'
+- name: event_id
+  type: character
+  description: 'ESPN event/game id'
+- name: competition_id
+  type: character
+  description: 'ESPN competition id'
+- name: team_id
+  type: character
+  description: 'ESPN team id'
+- name: played
+  type: logical
+  description: 'Whether the athlete played in the game'
+- name: event_ref
+  type: character
+  description: 'Core v2 `$ref` URL of the event'
+- name: competition_ref
+  type: character
+  description: 'Core v2 `$ref` URL of the competition'
+- name: statistics_ref
+  type: character
+  description: 'Core v2 `$ref` URL of the statistics resource'
+- name: count
+  type: integer
+  description: 'Total games in the event log (all pages)'
+- name: page_count
+  type: integer
+  description: 'Number of pages in the event log (pass `page` for the rest)'

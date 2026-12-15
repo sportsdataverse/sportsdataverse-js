@@ -16,7 +16,16 @@ function pyTruthy(v) {
   return Boolean(v);
 }
 export const TRANSFORMS = {
-  bool_str: (v) => (v === null || v === undefined ? v : pyTruthy(v) ? 'true' : 'false'),
+  bool_str: (v, _def, param = 'value') => {
+    if (v === null || v === undefined) return v;
+    if (typeof v === 'string') {
+      const t = v.trim().toLowerCase();
+      if (t === 'true' || t === '1') return 'true';
+      if (t === 'false' || t === '0') return 'false';
+      throw new Error(`${param} must be a bool or one of 'true'/'false'/'1'/'0'; got ${JSON.stringify(v)}`);
+    }
+    return pyTruthy(v) ? 'true' : 'false';
+  },
   _bool_str: (v) => (v === null || v === undefined ? v : String(v).toLowerCase()),
   format_nhl_season: (season) => {
     if (season === null || season === undefined) return season;
@@ -90,12 +99,13 @@ function cleanQuery(def, league, params) {
   for (const qp of def.queryParams || []) {
     // caller's value, else this league's default (sdv-py league_defaults REPLACES the param default), else the param's own default.
     // For a league-defaulted param an explicit `null` sends nothing (sdv-py `groups=None`) and `''` counts as omitted;
-    // `undefined` is "omitted". A param with no league default keeps the old fallback (null -> its own default).
+    // so does `null` for a `nullOmits` param (some other league defaults it: sdv-py `active=None`).
+    // `undefined` is "omitted". Any other param keeps the old fallback (null -> its own default).
     const given = lookup(params, qp.name);
     const leagueDefault = leagueDefaults?.[qp.name];
-    const optOut = params[qp.name] === null || params[toCamel(qp.name)] === null;
+    const optOut = (leagueDefault !== undefined || qp.nullOmits) && (params[qp.name] === null || params[toCamel(qp.name)] === null);
     const own = leagueDefault !== undefined && given === '' ? undefined : given;
-    const v = applyTransform(qp.transform, own ?? (leagueDefault === undefined ? qp.default : optOut ? undefined : leagueDefault));
+    const v = applyTransform(qp.transform, own ?? (optOut ? undefined : leagueDefault === undefined ? qp.default : leagueDefault), undefined, qp.name);
     if (v !== undefined && v !== null && v !== '') out[qp.queryKey] = v;
   }
   return out;
@@ -117,7 +127,7 @@ function buildPath(def, league, params) {
     }
     return pp ? pp.default : undefined;
   };
-  const resolve = (name) => applyTransform(byName.get(name)?.transform, raw(name));
+  const resolve = (name) => applyTransform(byName.get(name)?.transform, raw(name), undefined, name);
 
   let path = def.path
     .replace('{sport}', league.sport)
@@ -180,7 +190,7 @@ function cleanFlatQuery(def, params) {
   const out = {};
   for (const [k, v] of Object.entries(def.fixedParams || {})) out[k] = lookup(params, k) ?? v;
   for (const qp of def.queryParams || []) {
-    const v = applyTransform(qp.transform, lookup(params, qp.name) ?? qp.default, def);
+    const v = applyTransform(qp.transform, lookup(params, qp.name) ?? qp.default, def, qp.name);
     if (v !== undefined && v !== null && v !== '') out[qp.queryKey] = v;
   }
   redateDefaultSeasons(def, out);
@@ -200,7 +210,7 @@ export function resolveFlat(def, params = {}, flatHosts = {}) {
   const byName = new Map((def.pathParams || []).map((p) => [p.name, p]));
   const useNow = def.nowVariant && def.nowToggle && lookup(params, def.nowToggle) === undefined;
   const path = (useNow ? def.nowVariant : def.path).replace(/\{(\w+)\}/g, (_m, name) => {
-    const v = applyTransform(byName.get(name)?.transform, lookup(params, name) ?? byName.get(name)?.default, def);
+    const v = applyTransform(byName.get(name)?.transform, lookup(params, name) ?? byName.get(name)?.default, def, name);
     if (v === undefined || v === null || v === '') {
       const pp = byName.get(name);
       if (pp && pp.required === false) return '';

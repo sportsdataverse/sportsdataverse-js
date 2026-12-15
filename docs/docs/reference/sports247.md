@@ -399,8 +399,8 @@ Flat (non-ESPN) wrappers for the 247sports.com `*.json` page models. Host: `http
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `first_name` | character |  |
-| `last_name` | character |  |
+| `first_name` | character | Coach's given name. |
+| `last_name` | character | Coach's family name. |
 | `full_name` | character |  |
 | `birthdate` | character |  |
 | `hometown` | integer |  |
@@ -560,7 +560,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `name` | character |  |
+| `name` | character | Full event name, normally the matchup written as away team at home team. |
 | `event_group` | integer | Grouping or series the event belongs to (e.g. a camp circuit) on 247Sports. |
 | `event_type` | integer | Numeric code for the kind of 247Sports recruiting event on this row. |
 | `event_date` | character |  |

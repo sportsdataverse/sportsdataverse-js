@@ -577,9 +577,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `id` | integer | Id. |
-| `name` | character | Display name. |
+| `name` | character | Name of the conference or division group. |
 | `link` | character | API link to the game feed. |
-| `abbreviation` | character | Short abbreviation. |
+| `abbreviation` | character | Short abbreviation of the conference or division group. |
 | `has_wildcard` | logical | Whether the season has a wild card round. |
 | `name_short` | character |  |
 | `league_id` | integer | League MLBAM ID. |
@@ -1759,7 +1759,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_code` | character | Internal team code. |
 | `file_code` | character | File code abbreviation. |
 | `abbreviation` | character | Short abbreviation. |
-| `team_name` | character | Team name. |
+| `team_name` | character | Team nickname without the location. |
 | `location_name` | character | Team location (city). |
 | `first_year_of_play` | character | First year the franchise played. |
 | `short_name` | character | Short display name. |
@@ -2029,7 +2029,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `id` | integer | Id. |
+| `id` | integer | Numeric identifier of the venue in the source's own id system. |
 | `name` | character | Display name. |
 | `link` | character | API link to the game feed. |
 | `active` | logical | Whether the player is currently active. |

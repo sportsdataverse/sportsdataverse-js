@@ -583,6 +583,24 @@ export interface LoadMlbOaaRow {
   [column: string]: unknown;
 }
 
+/** One row of `sdv.mlb.loadMlbOaaDirection` (`mlb_fielding_models`; sdv-py loader schema `load_mlb_oaa_direction`). */
+export interface LoadMlbOaaDirectionRow {
+  /** MLBAM identifier of the fielder charged with the ball in play, resolved from whichever fielder_N column matches the responsible position and published as a string rather than an integer. `String` (an id) */
+  fielder_id?: string | null;
+  /** Responsible fielding position (Savant hit_location, 2 catcher through 9 right field) the fielder was charged at; balls the pitcher fields are not scored. `Int64` */
+  position?: number | bigint | null;
+  /** Where the ball went relative to the position's median landing spot: in (shallower), back (deeper) or lateral (the sideways arc is the larger move). An approximation of Savant's start-position split, which the public feed cannot reproduce. `String` */
+  direction?: string | null;
+  /** Balls in play charged to this fielder at this position in this direction. `UInt32` */
+  opportunities?: number | null;
+  /** Outs above average over this direction's balls in play; the in, back and lateral rows of a fielder-position sum to that fielder-position's load_mlb_oaa value. `Float64` */
+  oaa?: number | null;
+  /** Season the row describes. `Int64` */
+  season?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
 /** One row of `sdv.mlb.loadMlbCatcherFraming` (`mlb_fielding_models`; sdv-py loader schema `load_mlb_catcher_framing`). */
 export interface LoadMlbCatcherFramingRow {
   /** MLBAM identifier of the receiving catcher, taken from Savant's fielder_2 and published as a string rather than an integer. `String` (an id) */
