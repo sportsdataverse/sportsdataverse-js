@@ -34,10 +34,12 @@ export interface FormatConstants {
  * @remarks Test cricket is deferred and absent; look formats up through {@link get_format},
  *   which normalises case and rejects unknown slugs.
  */
-export const FORMAT_TABLE: Record<string, FormatConstants> = {
-  t20: { name: 't20', balls_total: 120, max_wickets: 10, par_score: 149.2, sigma_set: 43.0, sigma_chase: 34.0 },
-  odi: { name: 'odi', balls_total: 300, max_wickets: 10, par_score: 248.7, sigma_set: 71.0, sigma_chase: 58.0 },
-};
+export const FORMAT_TABLE: Record<string, FormatConstants> = Object.fromEntries(
+  Object.entries(tables.formats).map(([fmt, f]) => [fmt, {
+    name: f.name, balls_total: f.balls_total, max_wickets: f.max_wickets,
+    par_score: f.par_score, sigma_set: f.sigma_set, sigma_chase: f.sigma_chase,
+  }]),
+);
 
 /**
  * Resolve a format slug to its {@link FormatConstants} (case-insensitive, whitespace trimmed).
@@ -90,6 +92,8 @@ export interface CricketState {
   target: number | null;
   /** Format slug; resolved through {@link get_format} per row. */
   fmt: string;
+  /** Calendar date (YYYY-MM-DD), or null when unavailable. */
+  match_date?: string | null;
 }
 
 /**
@@ -97,6 +101,8 @@ export interface CricketState {
  * appends.
  */
 export interface CricketWinProb extends CricketState {
+  /** Era identified by the date; optional for callers supplying older, precomputed WP rows. */
+  regime?: string;
   /** Whole overs remaining: `floor((balls_total - balls_bowled) / 6)`. */
   overs_left: number;
   /** `10 - wickets`. */
@@ -159,6 +165,15 @@ function findCompetition(summary: any): Record<string, any> {
   return {};
 }
 
+function calendarDate(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const day = value.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+  if (day.startsWith('0000-')) return null;
+  const date = new Date(day + 'T00:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === day ? day : null;
+}
+
 function eventId(summary: any, comp: Record<string, any>): string | null {
   for (const c of [comp.id, summary?.id, summary?.header?.id]) {
     if (c !== undefined && c !== null) return String(c);
@@ -172,7 +187,8 @@ function eventId(summary: any, comp: Record<string, any>): string | null {
  *
  * @param summary - An ESPN cricket `summary` payload or one `scoreboard.events[i]` object. The
  *   competition is read from `header.competitions[0]`, else `competitions[0]`; the event id
- *   from `competition.id`, `summary.id`, then `summary.header.id`. A non-object yields no rows.
+ *   from `competition.id`, `summary.id`, then `summary.header.id`. The match date uses the same
+ *   competition/payload/header precedence. A non-object yields no rows.
  * @param opts - `fmt`: the format slug for every row (`'t20'` / `'odi'`, see {@link get_format}).
  * @returns {@link CricketState} rows sorted by `innings_number` (stable: `Array#sort`), innings
  *   `2` iff the score string carries a `target`. Competitors without a parseable score are skipped.
@@ -189,6 +205,7 @@ export function cricket_match_state(summary: any, opts: { fmt: string }): Cricke
   const fc = get_format(opts.fmt);
   const comp = findCompetition(summary);
   const id = eventId(summary, comp);
+  const match_date = calendarDate(comp.date) ?? calendarDate(summary?.date) ?? calendarDate(summary?.header?.date);
   const rows: CricketState[] = [];
   for (const c of comp.competitors ?? []) {
     const parsed = isObj(c) ? parse_score_string(c.score) : null;
@@ -205,6 +222,7 @@ export function cricket_match_state(summary: any, opts: { fmt: string }): Cricke
       balls_total: fc.balls_total,
       target,
       fmt: fc.name,
+      match_date,
     });
   }
   return rows.sort((a, b) => a.innings_number - b.innings_number); // Array#sort is stable
@@ -272,11 +290,29 @@ function erfSeriesSigned(z: number): number {
 
 // ---- bundled tables ---------------------------------------------------------
 interface Tables {
-  surface: { rows: [string, number, number, number][] };
+  pooled_regime: string;
+  t20_regime: string;
+  odi_regimes: [string, string][];
+  usable_regimes: string[];
+  regime_constants: Record<string, Pick<FormatConstants, 'par_score' | 'sigma_set' | 'sigma_chase'>>;
+  surface: { rows: [string, string, number, number, number][] };
   calibration: Record<string, { x: number[]; y: number[] }>;
 }
 const T = tables as unknown as Tables;
-const SURFACE = new Map<string, number>(T.surface.rows.map(([f, o, w, r]) => [`${f}|${o}|${w}`, r]));
+const USABLE = new Set(T.usable_regimes);
+const SURFACE = new Map<string, number>(
+  T.surface.rows.map(([f, regime, o, w, r]) => [`${f}|${regime}|${o}|${w}`, r]),
+);
+function getRegime(fmt: string, date: string | null): string {
+  if (fmt === 't20') return T.t20_regime;
+  if (date === null) return T.pooled_regime;
+  let selected = T.odi_regimes[0][0];
+  for (const [regime, starts] of T.odi_regimes) {
+    if (date < starts) break;
+    selected = regime;
+  }
+  return selected;
+}
 
 /** numpy.interp semantics (increasing xp, clamped ends). */
 function interp(x: number, xp: number[], fp: number[]): number {
@@ -299,7 +335,8 @@ function interp(x: number, xp: number[], fp: number[]): number {
  * In-play win probability for the batting / chasing team from match-state rows
  * (py `cricket_win_probability`).
  *
- * Per row: resource surface -> `proj_final = runs + resources_left * par_score` ->
+ * Per row: select the ODI rule era by match date (or the pooled model if no usable
+ * era is available), then resource surface -> `proj_final = runs + resources_left * par_score` ->
  * `win_prob_raw = Phi((proj_final - benchmark) / sigma)` -> per-(fmt, phase) isotonic
  * calibration (linear interpolation) -> `1e-6 * (raw - 0.5)` tie-breaker, clamped to [0, 1]
  * -> terminal overrides.
@@ -307,7 +344,8 @@ function interp(x: number, xp: number[], fp: number[]): number {
  * @param state - {@link CricketState} rows, the output of {@link cricket_match_state} or any
  *   rows with the same schema. An empty array returns an empty array.
  * @returns A new array of {@link CricketWinProb} rows (each a shallow copy of the input plus
- *   `overs_left`, `wickets_left`, `resources_left`, `proj_final`, `win_prob_raw`, `win_prob`),
+ *   normalised `match_date`, `regime`, `overs_left`, `wickets_left`, `resources_left`,
+ *   `proj_final`, `win_prob_raw`, and `win_prob`),
  *   in input order.
  * @throws Error From {@link get_format}, for a row whose `fmt` is `'test'` or unknown.
  * @remarks A row is a chase iff `innings_number === 2` and `target` is non-null; the benchmark
@@ -325,13 +363,17 @@ function interp(x: number, xp: number[], fp: number[]): number {
  * wp[0].win_prob; // chasing side's probability in [0, 1]
  * ```
  */
-export function cricket_win_probability(state: CricketState[]): CricketWinProb[] {
+export function cricket_win_probability(state: CricketState[]): (CricketWinProb & { regime: string })[] {
   return state.map((s) => {
-    const fc = get_format(s.fmt);
-    const fmt = fc.name;
+    const base = get_format(s.fmt);
+    const fmt = base.name;
+    const match_date = calendarDate(s.match_date);
+    const regime = getRegime(fmt, match_date);
+    const surfaceRegime = USABLE.has(regime) ? regime : T.pooled_regime;
+    const fc = { ...base, ...T.regime_constants[surfaceRegime] };
     const overs_left = Math.floor((s.balls_total - s.balls_bowled) / 6);
     const wickets_left = 10 - s.wickets;
-    const resources_left = SURFACE.get(`${fmt}|${overs_left}|${wickets_left}`) ?? 0.0;
+    const resources_left = SURFACE.get(`${fmt}|${surfaceRegime}|${overs_left}|${wickets_left}`) ?? 0.0;
     const proj_final = s.runs + resources_left * fc.par_score;
     const isChase = s.innings_number === 2 && s.target !== null && s.target !== undefined;
     const benchmark = isChase ? (s.target as number) : fc.par_score;
@@ -352,7 +394,7 @@ export function cricket_win_probability(state: CricketState[]): CricketWinProb[]
         raw = 0.0;
       }
     }
-    return { ...s, overs_left, wickets_left, resources_left, proj_final, win_prob_raw: raw, win_prob: wp };
+    return { ...s, match_date, regime, overs_left, wickets_left, resources_left, proj_final, win_prob_raw: raw, win_prob: wp };
   });
 }
 

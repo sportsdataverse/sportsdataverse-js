@@ -133,6 +133,10 @@ _Mirrors sdv-py #1540 (`active=None`)_
 
 ### Fixed
 
+#### Cricket win probability: sync the Python refit (#133)
+
+- Refresh the cricket win-probability tables and oracle to the same Python revision, including ODI regimes selected by match date.
+
 #### 247Sports site pages: labels stay text, the (0, 0) location is null (mirrors sdv-py #928)
 
 - `parse_sports247_site_page` keeps a jersey, colour or postal-code column as text whatever it holds (`postal_code` `"32605"`, `primary_color` `"000000"`); one 247 ships as a JSON number becomes text from the integer (`"3"`). Any other zero-padded column (`"007"`) stays text, so a cast never loses its zeros; id columns keep the v4 id rule. A latitude / longitude pair that is exactly (0, 0), 247's no-location sentinel, is `null`; a lone 0 is kept.

@@ -8,12 +8,12 @@ HEAD is ``pin`` and it has no local changes. It returns ``(pin, root)``; a gener
 reads sdv-py files (fixtures, model tables) from ``root``. It does not depend on the
 working directory, so ``uv run --project <sdv-py>`` from the sdv-js root works too.
 
-Five pins:
+Six pins:
 
 * ``vendor_pin()`` -- ``tools/codegen/vendor.yaml`` ``source.ref``. The vendored
   parsers' oracle (tools/parity/py_oracle.py) tracks the vendor pin.
 * ``PORT_PIN`` -- the sdv-py commit the hand-ported modules (the ESPN basketball
-  producers, HockeyTech analytics, cricket win probability, odds math) were ported
+  producers, HockeyTech analytics, odds math) were ported
   from; their committed oracles were generated there. Moving them to a newer pin is
   a deliberate change: bump ``PORT_PIN``, regenerate, re-check the JS ports.
 * ``BASKETBALL_PBP_PIN`` -- the ESPN basketball pbp producers alone
@@ -23,6 +23,8 @@ Five pins:
   (tools/oracle/hockeytech_analytics_oracle.py), moved ahead of ``PORT_PIN`` to take sdv-py
   #728 (``add_coord_transforms``: the derived ``x/y_coord_fixed``, ``_right`` and ``_vertical``
   columns are rotations of the rink-feet frame).
+* ``CRICKET_WP_PIN`` -- the cricket win-probability and WPA port, pinned to the ODI
+  regime refit without moving the unrelated ports.
 * ``ERROR_VOCAB_PIN`` -- the flat-API error vocabulary (sdv-py #696 / #700: 204 / 205,
   empty and non-JSON 2xx bodies, 400 / 422); tools/oracle/error_vocabulary_oracle.py.
 """
@@ -39,6 +41,7 @@ JS = Path(__file__).resolve().parents[1]
 PORT_PIN = "719de79edb685b89c524f8b4c0c146fea0b53855"
 BASKETBALL_PBP_PIN = "313587306d1031b0da46f5e1fef85dbaf5728200"
 HOCKEYTECH_PIN = "ac69bb72bbbffa12f4c0f92028f90872dbfa349a"
+CRICKET_WP_PIN = "76420aa4935d18b64f2f425c6675b7a551ae6107"
 ERROR_VOCAB_PIN = "938df901a5d50b3224c438dde817b3e1e48eb3ab"
 
 
