@@ -111,7 +111,13 @@ sdv.nba.getPlayByPlay;
 sdv.hockeytech.pwhlGameShifts;
 sdv.hockeytech.pwhl_game_corsi;
 sdv.hockeytech.hockeytech_shift_stints;
-sdv.cricket.cricketWinProbability;
+type CricketInput = Parameters<typeof sdv.cricket.cricketWinProbability>[0][number];
+type CricketResult = ReturnType<typeof sdv.cricket.cricketWinProbability>[number];
+type _cricket = [
+  Expect<Equal<CricketInput["match_date"], string | null | undefined>>,
+  Expect<Equal<CricketResult["match_date"], string | null>>,
+  Expect<Equal<CricketResult["regime"], string>>,
+];
 sdv.odds.probFromAmerican;
 sdv.odds.errors.ValueError;
 sdv.mlb.mlbStatcastSearch;

@@ -363,7 +363,7 @@ function interp(x: number, xp: number[], fp: number[]): number {
  * wp[0].win_prob; // chasing side's probability in [0, 1]
  * ```
  */
-export function cricket_win_probability(state: CricketState[]): (CricketWinProb & { regime: string })[] {
+export function cricket_win_probability(state: CricketState[]): (CricketWinProb & { match_date: string | null; regime: string })[] {
   return state.map((s) => {
     const base = get_format(s.fmt);
     const fmt = base.name;
