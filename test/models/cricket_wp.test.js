@@ -99,6 +99,25 @@ describe('models/cricket_wp (parity with sdv-py cricket pin)', () => {
     stateWith('2015-02-31', '2012-10-30', '2005-01-01').should.equal('2012-10-30');
     stateWith(null, null, '2005-01-01').should.equal('2005-01-01');
     should(stateWith(null, null, 'invalid')).be.null();
+    // Python's date.fromisoformat rejects year zero even though JS Date accepts it.
+    should(stateWith('0000-01-01', null, null)).be.null();
+  });
+
+  it('returns no state for an empty competition list', () => {
+    const { header } = fx('espn_ipl_8048_summary_header.json');
+    header.competitions = [];
+    delete header.id;
+    cricket_match_state({ header }, { fmt: 't20' }).should.eql([]);
+  });
+
+  it('uses zero resources for a malformed ball limit behind the captured IPL score', () => {
+    // The Python surface join misses at -1 overs. A completed chase still wins.
+    const [state] = oracle.espn.summary.state;
+    const [row] = cricket_win_probability([{ ...state, balls_total: state.balls_bowled - 6 }]);
+    row.overs_left.should.equal(-1);
+    row.resources_left.should.equal(0);
+    row.proj_final.should.equal(state.runs);
+    row.win_prob.should.equal(1);
   });
 
   it('win probability on the ESPN capture equals py', () => {
