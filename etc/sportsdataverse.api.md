@@ -14341,6 +14341,9 @@ export interface LoadCfbUsageDriveScriptingRow {
 // @public
 export interface LoadCfbUsagePlayersRow {
     [column: string]: unknown;
+    adot?: number | null;
+    air_yards?: number | null;
+    air_yards_targets?: number | bigint | null;
     epa?: number | null;
     epa_per_opportunity?: number | null;
     epa_per_rush?: number | null;
@@ -14364,7 +14367,9 @@ export interface LoadCfbUsagePlayersRow {
     rush_yards?: number | null;
     rushes?: number | bigint | null;
     rz_rushes?: number | bigint | null;
+    rz_target_share?: number | null;
     rz_targets?: number | bigint | null;
+    rz_touch_share?: number | null;
     rz_touchdown_rate?: number | null;
     rz_touchdowns?: number | bigint | null;
     rz_touches?: number | bigint | null;
@@ -14380,6 +14385,8 @@ export interface LoadCfbUsagePlayersRow {
     target_share?: number | null;
     targets?: number | bigint | null;
     team_first_downs?: number | bigint | null;
+    team_rz_targets?: number | bigint | null;
+    team_rz_touches?: number | bigint | null;
     team_targets?: number | bigint | null;
     team_touches?: number | bigint | null;
     third_down_conversions?: number | bigint | null;
@@ -14395,6 +14402,9 @@ export interface LoadCfbUsagePlayersRow {
 // @public
 export interface LoadCfbUsagePositionGroupsRow {
     [column: string]: unknown;
+    adot?: number | null;
+    air_yards?: number | null;
+    air_yards_targets?: number | bigint | null;
     epa?: number | null;
     epa_per_opportunity?: number | null;
     epa_per_rush?: number | null;
@@ -14416,7 +14426,9 @@ export interface LoadCfbUsagePositionGroupsRow {
     rush_yards?: number | null;
     rushes?: number | bigint | null;
     rz_rushes?: number | bigint | null;
+    rz_target_share?: number | null;
     rz_targets?: number | bigint | null;
+    rz_touch_share?: number | null;
     rz_touchdown_rate?: number | null;
     rz_touchdowns?: number | bigint | null;
     rz_touches?: number | bigint | null;
@@ -14432,6 +14444,8 @@ export interface LoadCfbUsagePositionGroupsRow {
     target_share?: number | null;
     targets?: number | bigint | null;
     team_first_downs?: number | bigint | null;
+    team_rz_targets?: number | bigint | null;
+    team_rz_touches?: number | bigint | null;
     team_targets?: number | bigint | null;
     team_touches?: number | bigint | null;
     third_down_conversions?: number | bigint | null;
@@ -14651,6 +14665,7 @@ export interface LoadCfbUsageTeamsRow {
     rz_targets?: number | bigint | null;
     rz_touchdown_rate?: number | null;
     rz_touchdowns?: number | bigint | null;
+    rz_touches?: number | bigint | null;
     rz_trips?: number | bigint | null;
     season?: number | bigint | null;
     so_epa?: number | null;
@@ -14664,6 +14679,7 @@ export interface LoadCfbUsageTeamsRow {
     so_targets?: number | bigint | null;
     so_touchdown_rate?: number | null;
     so_touchdowns?: number | bigint | null;
+    so_touches?: number | bigint | null;
     so_trips?: number | bigint | null;
     success_rate?: number | null;
     successful_plays?: number | bigint | null;
@@ -14674,6 +14690,7 @@ export interface LoadCfbUsageTeamsRow {
     third_down_over_expected?: number | null;
     third_down_rate?: number | null;
     touchdowns?: number | bigint | null;
+    touches?: number | bigint | null;
 }
 
 // @public

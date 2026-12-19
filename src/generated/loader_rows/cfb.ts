@@ -1267,11 +1267,11 @@ export interface LoadCfbPbpRow {
   two_pt_wp_diff?: number | null;
   /** Identifier of the ESPN media item (video clip) attached to the play in ESPN's play feed, passed through as published; null when no clip is attached. `String` (an id) */
   mediaId?: string | null;
-  /** The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". ESPN restarts week at 1 for the postseason, so filter season_type in ("regular", "spring_regular") before a week <= N cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". ESPN restarts week at 1 for the postseason, so filter season_type in ("regular", "spring_regular") before a week <= N cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
   season_type?: string | null;
-  /** load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. Equals seasonType; a game the schedule lacks takes seasonType's value. `Int64` (an id) */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. Equals seasonType; a game the schedule lacks takes seasonType's value. `Int64` (an id) */
   season_type_id?: string | null;
-  /** True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. Null only for a game neither the schedule nor seasonType types. Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. Null only for a game neither the schedule nor seasonType types. Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
   is_postseason?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -2191,11 +2191,11 @@ export interface LoadCfbTeamBoxRow {
   game_id?: string | null;
   /** Season (4-digit year). `Int64` */
   season?: number | bigint | null;
-  /** The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. The table has no week column; join the schedule's week and filter season_type in ("regular", "spring_regular") before a through-week cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. The table has no week column; join the schedule's week and filter season_type in ("regular", "spring_regular") before a through-week cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
   season_type?: string | null;
-  /** load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
   season_type_id?: string | null;
-  /** True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
   is_postseason?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -2325,11 +2325,11 @@ export interface LoadCfbPlayerBoxRow {
   passingTouchdowns?: string | null;
   /** Adjusted Total QBR for the quarterback. `String` */
   adjQBR?: string | null;
-  /** The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. The table has no week column; join the schedule's week and filter season_type in ("regular", "spring_regular") before a through-week cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. The table has no week column; join the schedule's week and filter season_type in ("regular", "spring_regular") before a through-week cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
   season_type?: string | null;
-  /** load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
   season_type_id?: string | null;
-  /** True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
   is_postseason?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -2377,11 +2377,11 @@ export interface LoadCfbDrivesRow {
   game_id?: string | null;
   /** Season (4-digit year). `Int64` */
   season?: number | bigint | null;
-  /** The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. The table has no week column; join the schedule's week and filter season_type in ("regular", "spring_regular") before a through-week cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. The table has no week column; join the schedule's week and filter season_type in ("regular", "spring_regular") before a through-week cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
   season_type?: string | null;
-  /** load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
   season_type_id?: string | null;
-  /** True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
   is_postseason?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -3693,11 +3693,11 @@ export interface LoadCfbModelPbpRow {
   wp_model_version?: string | null;
   /** Date on which the play was scored by the models. `String` */
   scored_date?: string | null;
-  /** The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. ESPN restarts week at 1 for the postseason, so filter season_type in ("regular", "spring_regular") before a week <= N cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The game's season-type label from load_cfb_schedule, joined on game_id at load: "regular", "postseason", "offseason" (all-star games), and 2020's "spring_regular" / "spring_postseason". A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. ESPN restarts week at 1 for the postseason, so filter season_type in ("regular", "spring_regular") before a week <= N cut. FCS caveat: ESPN labels the FCS playoff rounds before the semifinals "regular" in most seasons since at least 2014 (all 20 such games in 2024 and 2025), so pair it with is_postseason == False. `String` */
   season_type?: string | null;
-  /** load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. load_cfb_schedule's season-type integer for the game (1 preseason, 2 regular, 3 postseason, 4 offseason, 5 and 6 for 2020's spring regular season and postseason), joined on game_id at load. A game the schedule lacks keeps a pair the release already ships, else takes the play-by-play seasonType where the frame has one, else is null. `Int64` (an id) */
   season_type_id?: string | null;
-  /** True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. True for a postseason game: a postseason season type (season_type_id 3, or 6 for 2020's spring postseason), or a game whose load_cfb_schedule notes name the FCS (I-AA), Division II or Division III championship bracket. That catches the FCS playoff rounds before the semifinals that ESPN labels season_type "regular" (20 of the 23 FCS bracket games in both 2024 and 2025). Conference title games are False. For a game the schedule lacks it follows season_type_id (null when that is null). Before 2019 ESPN's notes leave some FCS rounds unnamed (every round in 2016-2018), so those read False. `Boolean` */
   is_postseason?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -8129,9 +8129,9 @@ export interface LoadCfbUsagePlayersRow {
   successful_plays?: number | bigint | null;
   /** Play EPA summed over the player's rushes and targets. `Float64` */
   epa?: number | null;
-  /** Play EPA summed over the player's rushes, the rush part of epa (a rush with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Play EPA summed over the player's rushes, the rush part of epa (a rush with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
   rush_epa?: number | null;
-  /** Play EPA summed over the player's targets, the target part of epa (a target with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Play EPA summed over the player's targets, the target part of epa (a target with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
   target_epa?: number | null;
   /** Rushes by the player snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). `Int64` */
   rz_rushes?: number | bigint | null;
@@ -8141,9 +8141,9 @@ export interface LoadCfbUsagePlayersRow {
   rz_touches?: number | bigint | null;
   /** Red-zone rushes and targets of the player that scored an offensive touchdown. `Int64` */
   rz_touchdowns?: number | bigint | null;
-  /** Air yards summed over the player's targets that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. Null on a season row whose games include one built before the column was added. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Air yards summed over the player's targets that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. Null on a season row whose games include one built before the column was added. `Float64` */
   air_yards?: number | null;
-  /** The player's targets that carry air yards -- the denominator of adot; at most targets, fewer where the play text names no catch or thrown-to spot. Null on a season row whose games include one built before the column was added. `Int64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The player's targets that carry air yards -- the denominator of adot; at most targets, fewer where the play text names no catch or thrown-to spot. Null on a season row whose games include one built before the column was added. `Int64` */
   air_yards_targets?: number | bigint | null;
   /** Rushes by the player snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). `Int64` */
   so_rushes?: number | bigint | null;
@@ -8165,9 +8165,9 @@ export interface LoadCfbUsagePlayersRow {
   team_first_downs?: number | bigint | null;
   /** The team's rushes plus completions over the same games -- the denominator of touch_share. `Int64` */
   team_touches?: number | bigint | null;
-  /** The team's red-zone touches (rushes plus completions on standing scrimmage plays snapped 20 or fewer yards from the end zone, the rz_touches definition) over the same games, whether or not a player was attributed -- the denominator of rz_touch_share. Null on a season row whose games include one built before the column was added. `Int64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The team's red-zone touches (rushes plus completions on standing scrimmage plays snapped 20 or fewer yards from the end zone, the rz_touches definition) over the same games, whether or not a player was attributed -- the denominator of rz_touch_share. Null on a season row whose games include one built before the column was added. `Int64` */
   team_rz_touches?: number | bigint | null;
-  /** The team's red-zone targets (standing scrimmage targets snapped 20 or fewer yards from the end zone) over the same games, whether or not a receiver was attributed -- the denominator of rz_target_share. Null on a season row whose games include one built before the column was added. `Int64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The team's red-zone targets (standing scrimmage targets snapped 20 or fewer yards from the end zone) over the same games, whether or not a receiver was attributed -- the denominator of rz_target_share. Null on a season row whose games include one built before the column was added. `Int64` */
   team_rz_targets?: number | bigint | null;
   /** Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. `UInt32` */
   games?: number | null;
@@ -8187,11 +8187,11 @@ export interface LoadCfbUsagePlayersRow {
   third_down_rate?: number | null;
   /** third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. `Float64` */
   third_down_over_expected?: number | null;
-  /** rush_epa / rushes; null with no rushes or when rush_epa is null. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. rush_epa / rushes; null with no rushes or when rush_epa is null. `Float64` */
   epa_per_rush?: number | null;
-  /** target_epa / targets; null with no targets or when target_epa is null. It counts only targets with a named receiver. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-71% caught in most seasons (the team completion rate is 56-62%), 74-89% in 2008 and 2021-2024, and 99.7% in 2004. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. target_epa / targets; null with no targets or when target_epa is null. It counts only targets with a named receiver. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-71% caught in most seasons (the team completion rate is 56-62%), 74-89% in 2008 and 2021-2024, and 99.7% in 2004. `Float64` */
   epa_per_target?: number | null;
-  /** Average depth of target: air_yards / air_yards_targets, the summed air yards over the targets that carry them (a season value is never a mean of game averages); null with no such target or when air_yards is null. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Average depth of target: air_yards / air_yards_targets, the summed air yards over the targets that carry them (a season value is never a mean of game averages); null with no such target or when air_yards is null. `Float64` */
   adot?: number | null;
   /** targets / team_targets: the player's share of the team's targets over the same games. `Float64` */
   target_share?: number | null;
@@ -8199,9 +8199,9 @@ export interface LoadCfbUsagePlayersRow {
   first_down_share?: number | null;
   /** touches / team_touches: the player's share of the team's touches. `Float64` */
   touch_share?: number | null;
-  /** rz_touches / team_rz_touches: the player's share of the team's red-zone touches; null with no team red-zone touches or when team_rz_touches is null. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. rz_touches / team_rz_touches: the player's share of the team's red-zone touches; null with no team red-zone touches or when team_rz_touches is null. `Float64` */
   rz_touch_share?: number | null;
-  /** rz_targets / team_rz_targets: the player's share of the team's red-zone targets; null with no team red-zone targets or when team_rz_targets is null. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. rz_targets / team_rz_targets: the player's share of the team's red-zone targets; null with no team red-zone targets or when team_rz_targets is null. `Float64` */
   rz_target_share?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -8243,9 +8243,9 @@ export interface LoadCfbUsagePositionGroupsRow {
   successful_plays?: number | bigint | null;
   /** Play EPA summed over the position group's rushes and targets. `Float64` */
   epa?: number | null;
-  /** Play EPA summed over the position group's rushes, the rush part of epa (a rush with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Play EPA summed over the position group's rushes, the rush part of epa (a rush with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
   rush_epa?: number | null;
-  /** Play EPA summed over the position group's targets, the target part of epa (a target with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Play EPA summed over the position group's targets, the target part of epa (a target with no EPA adds 0). Null for a season whose release was built before the rush / target split. `Float64` */
   target_epa?: number | null;
   /** Rushes by the position group snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). `Int64` */
   rz_rushes?: number | bigint | null;
@@ -8255,9 +8255,9 @@ export interface LoadCfbUsagePositionGroupsRow {
   rz_touches?: number | bigint | null;
   /** Red-zone rushes and targets of the position group that scored an offensive touchdown. `Int64` */
   rz_touchdowns?: number | bigint | null;
-  /** Air yards summed over the position group's targets that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. Null on a season row whose games include one built before the column was added. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Air yards summed over the position group's targets that carry them (the play's air_yards: yards from the line of scrimmage to the catch or thrown-to spot the play text names); a target with no spot, such as most interceptions, adds nothing -- the numerator of adot. Null on a season row whose games include one built before the column was added. `Float64` */
   air_yards?: number | null;
-  /** The position group's targets that carry air yards -- the denominator of adot; at most targets, fewer where the play text names no catch or thrown-to spot. Null on a season row whose games include one built before the column was added. `Int64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The position group's targets that carry air yards -- the denominator of adot; at most targets, fewer where the play text names no catch or thrown-to spot. Null on a season row whose games include one built before the column was added. `Int64` */
   air_yards_targets?: number | bigint | null;
   /** Rushes by the position group snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). `Int64` */
   so_rushes?: number | bigint | null;
@@ -8279,9 +8279,9 @@ export interface LoadCfbUsagePositionGroupsRow {
   team_first_downs?: number | bigint | null;
   /** The team's rushes plus completions over the same games -- the denominator of touch_share. `Int64` */
   team_touches?: number | bigint | null;
-  /** The team's red-zone touches (rushes plus completions on standing scrimmage plays snapped 20 or fewer yards from the end zone, the rz_touches definition) over the same games, whether or not a player was attributed -- the denominator of rz_touch_share. Null on a season row whose games include one built before the column was added. `Int64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The team's red-zone touches (rushes plus completions on standing scrimmage plays snapped 20 or fewer yards from the end zone, the rz_touches definition) over the same games, whether or not a player was attributed -- the denominator of rz_touch_share. Null on a season row whose games include one built before the column was added. `Int64` */
   team_rz_touches?: number | bigint | null;
-  /** The team's red-zone targets (standing scrimmage targets snapped 20 or fewer yards from the end zone) over the same games, whether or not a receiver was attributed -- the denominator of rz_target_share. Null on a season row whose games include one built before the column was added. `Int64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. The team's red-zone targets (standing scrimmage targets snapped 20 or fewer yards from the end zone) over the same games, whether or not a receiver was attributed -- the denominator of rz_target_share. Null on a season row whose games include one built before the column was added. `Int64` */
   team_rz_targets?: number | bigint | null;
   /** Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. `UInt32` */
   games?: number | null;
@@ -8301,11 +8301,11 @@ export interface LoadCfbUsagePositionGroupsRow {
   third_down_rate?: number | null;
   /** third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. `Float64` */
   third_down_over_expected?: number | null;
-  /** rush_epa / rushes; null with no rushes or when rush_epa is null. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. rush_epa / rushes; null with no rushes or when rush_epa is null. `Float64` */
   epa_per_rush?: number | null;
-  /** target_epa / targets; null with no targets or when target_epa is null. It counts only targets whose named receiver has a position group. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-68% caught in 2014-2020 and 2025 (the team completion rate is 56-62%) and 74-89% in 2021-2024. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. target_epa / targets; null with no targets or when target_epa is null. It counts only targets whose named receiver has a position group. The play-by-play names the receiver on nearly every completion but not on every incompletion, so it runs above a rate over all of the team's targets in every season; the named targets are 65-68% caught in 2014-2020 and 2025 (the team completion rate is 56-62%) and 74-89% in 2021-2024. `Float64` */
   epa_per_target?: number | null;
-  /** Average depth of target: air_yards / air_yards_targets, the summed air yards over the targets that carry them (a season value is never a mean of game averages); null with no such target or when air_yards is null. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Average depth of target: air_yards / air_yards_targets, the summed air yards over the targets that carry them (a season value is never a mean of game averages); null with no such target or when air_yards is null. `Float64` */
   adot?: number | null;
   /** targets / team_targets: the position group's share of the team's targets over the same games. `Float64` */
   target_share?: number | null;
@@ -8313,9 +8313,9 @@ export interface LoadCfbUsagePositionGroupsRow {
   first_down_share?: number | null;
   /** touches / team_touches: the position group's share of the team's touches. `Float64` */
   touch_share?: number | null;
-  /** rz_touches / team_rz_touches: the position group's share of the team's red-zone touches; null with no team red-zone touches or when team_rz_touches is null. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. rz_touches / team_rz_touches: the position group's share of the team's red-zone touches; null with no team red-zone touches or when team_rz_touches is null. `Float64` */
   rz_touch_share?: number | null;
-  /** rz_targets / team_rz_targets: the position group's share of the team's red-zone targets; null with no team red-zone targets or when team_rz_targets is null. `Float64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. rz_targets / team_rz_targets: the position group's share of the team's red-zone targets; null with no team red-zone targets or when team_rz_targets is null. `Float64` */
   rz_target_share?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -8393,7 +8393,7 @@ export interface LoadCfbUsageTeamsRow {
   targets?: number | bigint | null;
   /** Completed passes among the standing scrimmage plays. `Int64` */
   completions?: number | bigint | null;
-  /** Rushes plus completions among the standing scrimmage plays -- the team's total over the season's games; a player's team_touches is the same total over the player's games with an attributed rush or target. Null on a season row whose games include one built before the column was added. `Int64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Rushes plus completions among the standing scrimmage plays -- the team's total over the season's games; a player's team_touches is the same total over the player's games with an attributed rush or target. Null on a season row whose games include one built before the column was added. `Int64` */
   touches?: number | bigint | null;
   /** Scrimmage plays that created a first down (first_down_created). `Int64` */
   first_downs?: number | bigint | null;
@@ -8423,7 +8423,7 @@ export interface LoadCfbUsageTeamsRow {
   rz_targets?: number | bigint | null;
   /** Red-zone rushing plays. `Int64` */
   rz_rushes?: number | bigint | null;
-  /** Red-zone rushes plus completions (rz_play: 20 or fewer yards to the end zone at the snap) -- the team's total over the season's games; a player's team_rz_touches is the same total over the player's games with an attributed rush or target. Null on a season row whose games include one built before the column was added. `Int64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Red-zone rushes plus completions (rz_play: 20 or fewer yards to the end zone at the snap) -- the team's total over the season's games; a player's team_rz_touches is the same total over the player's games with an attributed rush or target. Null on a season row whose games include one built before the column was added. `Int64` */
   rz_touches?: number | bigint | null;
   /** Drives with at least one red-zone play. `Int64` */
   rz_trips?: number | bigint | null;
@@ -8441,7 +8441,7 @@ export interface LoadCfbUsageTeamsRow {
   so_targets?: number | bigint | null;
   /** Scoring-opportunity rushing plays. `Int64` */
   so_rushes?: number | bigint | null;
-  /** Scoring-opportunity rushes plus completions (scoring_opp: 40 or fewer yards to the end zone at the snap). Null on a season row whose games include one built before the column was added. `Int64` */
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Scoring-opportunity rushes plus completions (scoring_opp: 40 or fewer yards to the end zone at the snap). Null on a season row whose games include one built before the column was added. `Int64` */
   so_touches?: number | bigint | null;
   /** Drives with at least one play snapped in scoring-opportunity territory (the opponent's 40). `Int64` */
   so_trips?: number | bigint | null;
