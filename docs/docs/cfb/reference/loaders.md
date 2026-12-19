@@ -150,7 +150,7 @@ const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024, columns: ['game_id', 'per
 | `def_wp_before` | `number` | Win probability for the defensive team before the play (0-1). |
 | `def_wp_after` | `number` | Win probability for the defensive team after the play (0-1). |
 | `penalty_detail` | `string` | Parsed penalty description extracted from play text. |
-| `yds_penalty` | `number \| bigint \| string` | Yardage assessed on the penalty. |
+| `yds_penalty` | `number \| bigint` | Yardage assessed on the penalty. |
 | `penalty_1st_conv` | `boolean` | TRUE when the penalty resulted in a first down conversion. |
 | `new_series` | `boolean` | Binary flag for the start of a new series of downs. |
 | `firstD_by_kickoff` | `boolean` | Binary flag for a new first down arising from a kickoff. |

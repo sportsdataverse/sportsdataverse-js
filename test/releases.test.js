@@ -559,7 +559,7 @@ describe('release loaders', () => {
       use(releasesTransport(pbp));
       const rows = await sdv.cfb.loadCfbPbp({ seasons: 2024 });
       rows.length.should.equal(20);
-      Object.keys(rows[0]).length.should.equal(506);
+      Object.keys(rows[0]).length.should.equal(639);
       rows.every((r) => typeof r.id === 'string').should.be.true();
       rows[0].id.should.equal('401628579101849903'); // pyarrow reads the same value
       rows[0].game_id.should.equal('401628579'); // a safe INT64 id in the same file: a string too
@@ -573,10 +573,13 @@ describe('release loaders', () => {
       const old = await sdv.cfb.loadCfbPbp({ seasons: 2013 });
       old[0].id.should.equal('332830097002'); // pyarrow: 332830097002 (safe, was a number before v4)
       old[0].game_id.should.equal('332830097');
-      // polars pl.concat([2013, 2024], how="diagonal_relaxed"): id Int64, 40 rows, 506 columns
+      // polars pl.concat([2013, 2024], how="diagonal_relaxed"): id Int64, 40 rows, 639 columns
       const rows = await sdv.cfb.loadCfbPbp({ seasons: [2013, 2024] });
       rows.length.should.equal(40);
-      Object.keys(rows[0]).length.should.equal(506);
+      Object.keys(rows[0]).length.should.equal(639);
+      // yds_penalty is Int64 since the 2026-12-14 republish (sdv-py #1544): polars gives 10 on
+      // row 11 (2013) and -5 on row 28 (2024's ninth play), null elsewhere
+      rows.flatMap((r, i) => (r.yds_penalty === null || r.yds_penalty === undefined ? [] : [[i, r.yds_penalty]])).should.eql([[11, 10], [28, -5]]);
       rows.every((r) => typeof r.id === 'string' && typeof r.game_id === 'string').should.be.true();
       [rows[0].id, rows[39].id].should.eql(['332830097002', '401628579101877912']); // polars head / tail
       const cols = await sdv.cfb.loadCfbPbp({ seasons: [2013, 2024], format: 'columns', columns: ['id', 'game_id', 'period'] });

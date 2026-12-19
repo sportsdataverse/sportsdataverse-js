@@ -139,9 +139,12 @@ describe('overlay/loader_schemas.yaml: a dtype the published release still holds
     return () => loadLoaderSchemas(join(root, 'schemas'));
   };
 
-  it('types cfb_pbp yds_penalty as the union until the republish (row type and its doc)', () => {
+  it('types cfb_pbp yds_penalty as Int64 once the republish dropped its entry; an `also` gives the union', () => {
+    // The espn_cfb_pbp republish (2026-12-14) holds yds_penalty as Int64 in every season, so the
+    // row type no longer admits a string; the committed 2013 / 2024 fixtures carry 10 and -5.
     const src = readFileSync(join(ROOT, 'src', 'generated', 'loader_rows', 'cfb.ts'), 'utf8');
-    src.should.match(/`Int64` \(published seasons may still hold `String`\) \*\/\n {2}yds_penalty\?: number \| bigint \| string \| null;/);
+    src.should.match(/Yardage assessed on the penalty\. `Int64` \*\/\n {2}yds_penalty\?: number \| bigint \| null;/);
+    src.should.not.match(/published seasons may still hold/);
     loaderColumnType('yds_penalty', 'Int64', '', 'String').should.equal('number | bigint | string | null');
     loaderColumnType('game_id', 'Int64', '', 'String').should.equal('string | null'); // an id is a string either way
   });
@@ -149,7 +152,7 @@ describe('overlay/loader_schemas.yaml: a dtype the published release still holds
   it('every `also` entry is still needed: a committed release fixture of its loader holds that dtype', async () => {
     // A wider type admits every value, so the agreement test above cannot see a stale entry;
     // refreshing the fixtures after the republish makes this fail until the entry is dropped.
-    const overlay = parse(readFileSync(join(ROOT, 'tools', 'codegen', 'overlay', 'loader_schemas.yaml'), 'utf8'));
+    const overlay = parse(readFileSync(join(ROOT, 'tools', 'codegen', 'overlay', 'loader_schemas.yaml'), 'utf8')) ?? {};
     const JS_TYPE = { String: 'string' };
     const realEmit = _warn.emit;
     _warn.emit = () => {};
@@ -177,6 +180,7 @@ describe('overlay/loader_schemas.yaml: a dtype the published release still holds
   it('applies `also` and fails closed on a stale or no-op entry', () => {
     withOverlay('load_x:\n  yds:\n    also: String\n')().load_x[0].should.eql({ name: 'yds', type: 'Int64', also: 'String' });
     loadLoaderSchemas(join(tmp(), 'schemas')).load_x[0].should.eql({ name: 'yds', type: 'Int64' }); // no overlay file
+    withOverlay('# comments only: no entries\n')().load_x[0].should.eql({ name: 'yds', type: 'Int64' }); // parses to null
     withOverlay('load_x:\n  gone:\n    also: String\n').should.throw(/load_x\.gone is not in the vendored loader schemas/);
     withOverlay('load_y:\n  yds:\n    also: String\n').should.throw(/load_y\.yds is not in the vendored loader schemas/);
     withOverlay('load_x:\n  yds:\n    also: Int64\n').should.throw(/also must name a dtype other than the vendored Int64/);

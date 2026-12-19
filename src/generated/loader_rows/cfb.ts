@@ -47,8 +47,8 @@ export interface LoadCfbPbpRow {
   def_wp_after?: number | null;
   /** Parsed penalty description extracted from play text. `String` */
   penalty_detail?: string | null;
-  /** Yardage assessed on the penalty. `Int64` (published seasons may still hold `String`) */
-  yds_penalty?: number | bigint | string | null;
+  /** Yardage assessed on the penalty. `Int64` */
+  yds_penalty?: number | bigint | null;
   /** TRUE when the penalty resulted in a first down conversion. `Boolean` */
   penalty_1st_conv?: boolean | null;
   /** Binary flag for the start of a new series of downs. `Boolean` */
