@@ -36,7 +36,7 @@ function checkRows(got, want, label) {
   return maxd;
 }
 
-describe('models/cricket_wp (parity with sdv-py 719de79)', () => {
+describe('models/cricket_wp (parity with sdv-py cricket pin)', () => {
   it('parse_score_string matches py cases', () => {
     parse_score_string('161/5 (18/20 ov, target 156)').should.eql([161, 5, 108, 156]);
     parse_score_string('88/3 (12.4/20 ov)').should.eql([88, 3, 76, null]);
@@ -47,7 +47,7 @@ describe('models/cricket_wp (parity with sdv-py 719de79)', () => {
 
   it('get_format: case-insensitive; test + unknown throw', () => {
     get_format(' T20 ').balls_total.should.equal(120);
-    get_format('odi').par_score.should.equal(248.7);
+    get_format('odi').par_score.should.equal(249.3);
     (() => get_format('test')).should.throw(/deferred/);
     (() => get_format('hundred')).should.throw(/Unknown cricket format/);
   });
@@ -87,12 +87,45 @@ describe('models/cricket_wp (parity with sdv-py 719de79)', () => {
     summary.length.should.be.above(0);
   });
 
+  it('reads the competition, event, then header date for ESPN inputs', () => {
+    const { header } = fx('espn_ipl_8048_summary_header.json');
+    const [competition] = header.competitions;
+    const stateWith = (competitionDate, eventDate, headerDate) =>
+      cricket_match_state({
+        date: eventDate,
+        header: { ...header, date: headerDate, competitions: [{ ...competition, date: competitionDate }] },
+      }, { fmt: 'odi' })[0].match_date;
+    stateWith('2015-07-05T12:00:00Z', '2012-10-30', '2005-01-01').should.equal('2015-07-05');
+    stateWith('2015-02-31', '2012-10-30', '2005-01-01').should.equal('2012-10-30');
+    stateWith(null, null, '2005-01-01').should.equal('2005-01-01');
+    should(stateWith(null, null, 'invalid')).be.null();
+    // Python's date.fromisoformat rejects year zero even though JS Date accepts it.
+    should(stateWith('0000-01-01', null, null)).be.null();
+  });
+
+  it('returns no state for an empty competition list', () => {
+    const { header } = fx('espn_ipl_8048_summary_header.json');
+    header.competitions = [];
+    delete header.id;
+    cricket_match_state({ header }, { fmt: 't20' }).should.eql([]);
+  });
+
+  it('uses zero resources for a malformed ball limit behind the captured IPL score', () => {
+    // The Python surface join misses at -1 overs. A completed chase still wins.
+    const [state] = oracle.espn.summary.state;
+    const [row] = cricket_win_probability([{ ...state, balls_total: state.balls_bowled - 6 }]);
+    row.overs_left.should.equal(-1);
+    row.resources_left.should.equal(0);
+    row.proj_final.should.equal(state.runs);
+    row.win_prob.should.equal(1);
+  });
+
   it('win probability on the ESPN capture equals py', () => {
     const st = cricket_match_state(fx('espn_ipl_8048_summary_header.json'), { fmt: 't20' });
     checkRows(cricket_win_probability(st), oracle.espn.summary.wp, 'espn');
   });
 
-  it('win probability on real Cricsheet holdout states equals py (686 rows, T20 + ODI, set + chase + terminal)', () => {
+  it('win probability on real Cricsheet holdout states equals py (T20 + ODI, set + chase + terminal)', () => {
     const { state, wp } = oracle.holdout;
     state.length.should.be.above(500);
     new Set(state.map((s) => s.fmt)).size.should.equal(2);
@@ -102,6 +135,18 @@ describe('models/cricket_wp (parity with sdv-py 719de79)', () => {
     // terminal overrides are exercised
     got.some((r) => r.win_prob === 1).should.be.true();
     got.some((r) => r.win_prob === 0).should.be.true();
+  });
+
+  it('uses the Python ODI date boundaries and pooled fallback', () => {
+    const { state, wp } = oracle.odi_boundaries;
+    const got = cricket_win_probability(state);
+    checkRows(got, wp, 'odi-boundaries');
+    got.map((row) => row.regime).should.eql(wp.map((row) => row.regime));
+    got.map((row) => row.match_date).should.eql(state.map((row) => row.match_date));
+    got[3].win_prob.should.equal(got[8].win_prob);
+    const { match_date: _date, ...undated } = state[8];
+    cricket_win_probability([undated]).should.eql([got[8]]);
+    got[0].win_prob.should.not.equal(got[1].win_prob);
   });
 
   it('is exposed on sdv.cricket (snake + camel) and throws for test cricket', () => {

@@ -65,7 +65,7 @@ const wp = sdv.cricket.cricket_win_probability(state);
 In-play win probability of the batting / chasing team from match-state rows.
 
 ```ts
-export function cricket_win_probability(state: CricketState[]): CricketWinProb[]
+export function cricket_win_probability(state: CricketState[]): (CricketWinProb & { match_date: string | null; regime: string })[]
 ```
 
 **Aliases:** `cricketWinProbability`
@@ -123,7 +123,7 @@ export function norm_cdf(x: number): number
 The fitted constants per format.
 
 ```ts
-export const FORMAT_TABLE: Record<string, FormatConstants> =
+export const FORMAT_TABLE: Record<string, FormatConstants>
 ```
 
 ### `FormatConstants`
