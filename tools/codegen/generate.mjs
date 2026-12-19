@@ -2759,8 +2759,15 @@ for (const api of FLAT_API_FILES) {
 // Release loader schemas (vendored loader_schemas.yaml): the loaders' returns tables.
 const LOADER_SCHEMAS = loadLoaderSchemas(schemasDir);
 /** A loader's columns with descriptions (manual key = its `load_*` fn, R package = its league). */
-const describeLoader = (ns, ld, cols) =>
-  describeColumns("loaders", ld.fn, cols, { keys: [ld.fn, ld.deprecatedFor].filter(Boolean), league: ns });
+const describeLoader = (ns, ld, cols) => {
+  const described = describeColumns("loaders", ld.fn, cols, { keys: [ld.fn, ld.deprecatedFor].filter(Boolean), league: ns });
+  // Python may supply these columns after reading a release. JS reads only the published data.
+  if (!ld.postHookColumns.length) return described;
+  const availability = "JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`.";
+  return described.map((col) => ld.postHookColumns.includes(col.name)
+    ? { ...col, description: [availability, col.description].filter(Boolean).join(" ") }
+    : col);
+};
 
 // Breaking-change callouts (tools/codegen/breaking.yaml): an admonition at the top
 // of every affected generated page + the table on reference/deprecations.md.

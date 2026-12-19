@@ -28,6 +28,7 @@ import {
 } from '../dist/core/releases.js';
 import { _int64Warned } from '../dist/core/int64.js';
 import { loadReleaseLoaders } from '../tools/codegen/render-loaders.mjs';
+import { loaderRowName } from '../tools/codegen/loader-types.mjs';
 
 // No-network tests for the generated release loaders (src/generated/loaders/,
 // runtime src/core/releases.ts) against REAL release assets — see
@@ -82,6 +83,23 @@ describe('release loaders', () => {
         should(sdv[ld.league]).be.ok();
         sdv[ld.league][camel].should.be.a.Function();
         sdv[ld.league][ld.fn].should.equal(sdv[ld.league][camel]);
+      }
+    });
+
+    it('marks CFB usage columns supplied by Python hooks as optional in JS and explains missing values', () => {
+      const rows = readFileSync(new URL('../src/generated/loader_rows/cfb.ts', import.meta.url), 'utf8');
+      const docs = readFileSync(new URL('../docs/docs/cfb/reference/loaders.md', import.meta.url), 'utf8');
+      for (const name of ['players', 'position_groups', 'teams']) {
+        const ld = MANIFEST.loaders.find((l) => l.fn === `load_cfb_usage_${name}`);
+        const camel = ld.fn.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
+        const lines = rows.split(`export interface ${loaderRowName(ld.fn)} {`)[1].split('\n}')[0].split('\n');
+        const page = docs.split(`## \`${camel}\``)[1].split('\n## ')[0].split('\n');
+        for (const col of Object.keys(ld.post_hook_columns)) {
+          const i = lines.findIndex((line) => line.startsWith(`  ${col}?:`));
+          i.should.be.above(0, `${ld.fn}.${col}`);
+          lines[i - 1].should.match(/Parquet.*undefined/);
+          should(page.find((line) => line.startsWith(`| \`${col}\` |`))).match(/Parquet.*undefined/);
+        }
       }
     });
 

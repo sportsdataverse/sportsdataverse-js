@@ -140,6 +140,7 @@ export function loadReleaseLoaders(endpointsDir) {
       raiseOnMissing: onMissing === "raise",
       seasonTypes: seasonTypes.length ? Object.fromEntries(seasonTypes.map(([name, url]) => [name, `${base}${url}`])) : undefined,
       deprecatedFor: ld.deprecated_for ?? undefined,
+      postHookColumns: Object.keys(ld.post_hook_columns ?? {}),
       notes: loaderNotes(ld),
       exampleSeasons: ld.example_args?.seasons ?? 2024,
       exampleColumns: EXAMPLE_COLUMNS[ld.fn],
