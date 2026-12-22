@@ -138,15 +138,28 @@ describe('legacy getPlayByPlay / getBoxScore / getRankings: via the vendored CDN
     });
   }
 
-  it('cfb.getRankings({ year, week }) maps year -> year, week -> week (and sends neither when absent)', async () => {
+  it('cfb.getRankings({ year, week }) sends year, week and a season type (and none of them when absent)', async () => {
     const page = capture('rankings_cfb');
     const calls = cdn(answer(page));
     (await sdv.cfb.getRankings({ year: 2024, week: 5 })).should.equal(page);
+    await sdv.cfb.getRankings({ week: 5 });
+    await sdv.cfb.getRankings({ year: 2024, week: 1, seasontype: 3 });
     await sdv.cfb.getRankings({});
     calls.map((c) => [c.url, c.query]).should.eql([
-      ['https://cdn.espn.com/core/college-football/rankings', { xhr: 1, week: 5, year: 2024 }],
+      ['https://cdn.espn.com/core/college-football/rankings', { xhr: 1, week: 5, year: 2024, seasontype: 2 }],
+      ['https://cdn.espn.com/core/college-football/rankings', { xhr: 1, week: 5, seasontype: 2 }],
+      ['https://cdn.espn.com/core/college-football/rankings', { xhr: 1, week: 1, year: 2024, seasontype: 3 }],
       ['https://cdn.espn.com/core/college-football/rankings', { xhr: 1 }],
     ]);
+  });
+
+  it('cfb.getRankings rejects week 0, which ESPN would answer with its latest poll', async () => {
+    const calls = cdn(answer(capture('rankings_cfb')));
+    for (const week of [0, '0']) {
+      const err = await sdv.cfb.getRankings({ year: 2024, week }).then(() => null, (e) => e);
+      (err instanceof RangeError).should.equal(true);
+    }
+    calls.length.should.equal(0);
   });
 });
 
