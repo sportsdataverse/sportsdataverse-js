@@ -496,7 +496,7 @@ At `@3fa88e8fe8`:
 | `nba_stats/endpoints/handlescore.json` | `tests/nba/fixtures/cap_handlescore_nba.json` |  |
 | `nba_stats/endpoints/iststandings.json` | `tests/fixtures/nba_stats/endpoints/iststandings.json` |  |
 | `nba_stats/endpoints/leverageleaders.json` | `tests/nba/fixtures/cap_leverageleaders_nba.json` |  |
-| `nba_stats/endpoints/playbyplayv3.json.gz` | `tests/fixtures/nba_engine/0021700520/playbyplayv3.json` | gzipped |
+| `nba_stats/endpoints/playbyplayv3.json.gz` | `tests/fixtures/nba_engine/0021700520/playbyplayv3.json.gz` |  |
 | `nba_stats/endpoints/shotqualityleaders.json` | `tests/nba/fixtures/cap_shotqualityleaders_nba.json` |  |
 | `nba_stats/endpoints/zonedefenseteamleaders.json` | `tests/nba/fixtures/cap_zonedefenseteamleaders_nba.json` |  |
 | `wnba_stats/endpoints/gravityleaders.json` | `tests/nba/fixtures/cap_gravityleaders_wnba.json` |  |

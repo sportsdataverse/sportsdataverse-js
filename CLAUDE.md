@@ -436,8 +436,8 @@ transform is what made the provider families largely mechanical to add.
   no node-only HTTP deps). `npm run bundle:parsers` esbuilds it into the
   playground so parsing happens client-side. **Rebundle whenever a parser
   changes.** The public `sportsdataverse/parsers` subpath export is
-  `src/parsers/index.ts` = `browser.ts` + the node-only KenPom HTML parser
-  (cheerio), which registers itself in `PARSERS` on import (`NODE_ONLY_PARSERS`).
+  `src/parsers/index.ts` = `browser.ts` + the two node-only KenPom HTML parsers
+  (cheerio), which register themselves in `PARSERS` on import (`NODE_ONLY_PARSERS`).
 
 ### Namespace assembly (`src/index.ts`)
 

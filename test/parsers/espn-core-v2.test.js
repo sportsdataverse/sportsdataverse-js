@@ -59,10 +59,9 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
       for (const [name, py] of Object.entries(frames)) {
         got[name].length.should.equal(py.rows.length, `${file} ${name} rows`);
         got[name].forEach((row, i) => {
-          // py keeps the `$` of a link column; JS column names never carry one
-          Object.keys(row).should.eql(py.columns.map((c) => c.replace('_$ref', '_ref')), `${file} ${name} row ${i} columns`);
+          Object.keys(row).should.eql(py.columns, `${file} ${name} row ${i} columns`);
           for (const col of py.columns) {
-            const cell = row[col.replace('_$ref', '_ref')];
+            const cell = row[col];
             const pyCell = py.rows[i][col];
             // a list cell is JSON text here and Python's `str(list)` there: held to the payload below
             if (['parse_athlete_bio', 'parse_transactions'].includes(want.parser) && String(pyCell).startsWith('[')) JSON.parse(cell).should.be.an.Array();
@@ -115,7 +114,7 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
         const at = `${fn} ${name}`;
         const names = columns.map((c) => c.name);
         // a column sdv-py adds at the next vendor sync fails here until the parser and this schema follow
-        names.should.eql(py[name].map((c) => c.name.replace('_$ref', '_ref')), `${at} vs sdv-py`);
+        names.should.eql(py[name].map((c) => c.name), `${at} vs sdv-py`);
         const rows = parsed.flatMap((t) => t[name]);
         rows.length.should.be.above(0, at);
         // sdv-py lists the bio's columns by name; its parser returns them in the payload's order
@@ -209,16 +208,25 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
     lead({ team: { id: 1 }, athlete: { team: { id: 2 } } }).team_id.should.equal('1');
     lead({ team: {}, athlete: { team: { id: 2 } } }).team_id.should.equal('2');
     parse_statistics_league({ stats: 'x' }).should.eql([]);
+    // a number in a text column is text, as sdv-py's String columns give it
+    lead({ displayValue: 5, athlete: { displayName: 5 }, team: { abbreviation: 5 } })
+      .should.containEql({ display_value: '5', athlete_display_name: '5', team_abbreviation: '5' });
+    parse_draft_rounds({ items: [{ picks: [{ tradeNote: 1 }] }] })[0].trade_note.should.equal('1');
+    PARSERS.parse_season_qbr({ items: [{ splits: { name: 1, categories: [{ name: 2, stats: [{ name: 'q', abbreviation: 3, value: '4' }] }] } }] })[0]
+      .should.containEql({ split_name: '1', category_name: '2', stat_abbreviation: '3', stat_value: null });
     // a season type without a link takes the section's own value; null dates are dropped
     const cal = parse_league_calendar({ eventDate: { type: 'ondays', dates: ['a', null] }, sections: [{ value: '2', entries: [{ value: '1' }] }, { label: 'Off' }] });
     cal.dates.should.eql([{ date: 'a', calendar_type: 'ondays', start_date: null, end_date: null }]);
     cal.sections.map((r) => [r.season_type, r.week, r.section_label]).should.eql([[2, 1, null], [null, null, 'Off']]);
     parse_event_play_personnel({ playPersonnel: [{ entries: [{}] }, null, { entries: 'x' }] }).should.have.length(1);
-    parse_draft_rounds({ items: [{ number: 1, picks: [{ pick: 1, traded: false }] }] })[0].should.containEql({ traded: false, athlete_ref: null });
+    parse_draft_rounds({ items: [{ number: 1, picks: [{ pick: 1, traded: false }] }] })[0].should.containEql({ traded: false, 'athlete_$ref': null });
   });
 
   it('parse_team_depthcharts recovers a missing athlete id and keeps the depth of a malformed slot', () => {
     const chart = (athletes, group = {}) => parse_team_depthcharts({ depthchart: [{ ...group, positions: { wr1: { position: {}, athletes } } }] });
+    // a team id is ESPN's own spelling or null, never a blank
+    const teamId = (id) => parse_team_depthcharts({ team: { id }, depthchart: [{ positions: { qb: { position: {}, athletes: [{ id: 1 }] } } }] })[0].team_id;
+    [teamId(12), teamId('12'), teamId('')].should.eql(['12', '12', null]);
     chart([{ id: '33' }, 'x', { id: 44 }]).map((r) => [r.depth_rank, r.athlete_id]).should.eql([[1, '33'], [3, '44']]);
     chart([{ links: [{}, { href: 'https://www.espn.com/nfl/player/_/id/0123/x' }] }])[0].athlete_id.should.equal('123');
     chart([{ id: 'x', headshot: { href: 'https://a.espncdn.com/i/headshots/nfl/players/full/77.png' } }])[0].athlete_id.should.equal('77');

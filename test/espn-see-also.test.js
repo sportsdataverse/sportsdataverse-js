@@ -287,7 +287,7 @@ describe('codegen flatDeprecation: a flat endpoint `deprecated:` as one text', (
       .should.equal('use mlb_pbp() instead. 404 for `/game/{gamePk}/guids` (or `/v1/{id}`).');
     should(flatDeprecation(undefined, opts('guids'))).be.undefined();
     flatDeprecation({ note: `rank by sort='[{"a":"b c"}]' (a bare sort=points is ignored), not /x?sort=points.` }, opts('guids'))
-      .should.equal('rank by `{ sort: \'[{"a":"b c"}]\' }` (a bare `{ sort: points }` is ignored), not /x?sort=points.');
+      .should.equal('rank by `{ sort: \'[{"a":"b c"}]\' }` (a bare `{ sort: \'points\' }` is ignored), not /x?sort=points.');
   });
 
   it('drops a sentence naming a function JS lacks, and reports it', () => {

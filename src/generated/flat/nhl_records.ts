@@ -1311,7 +1311,7 @@ const SKATER_CAREER_LEADERS_DEF: WrapperDef = {
   "queryParams": [],
   "parser": "parse_nhl_records",
   "returnsSchema": "native/nhl_records/skater_career_leaders",
-  "deprecated": "use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{\"property\":\"points\",\"direction\":\"DESC\"}]' }` (a bare `{ sort: points }` is ignored)."
+  "deprecated": "use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{\"property\":\"points\",\"direction\":\"DESC\"}]' }` (a bare `{ sort: 'points' }` is ignored)."
 };
 
 /**
@@ -1323,12 +1323,12 @@ const SKATER_CAREER_LEADERS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlRecordsSkaterCareerLeaders({});
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-records
- * @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: points }` is ignored).
+ * @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: 'points' }` is ignored).
  */
 export const nhlRecordsSkaterCareerLeaders: Wrapper<Row[], NhlRecordsSkaterCareerLeadersParams> = (params: WrapperParams = {}) => callFlat(SKATER_CAREER_LEADERS_DEF, params);
 /**
  * snake_case alias of {@link nhlRecordsSkaterCareerLeaders} (py/R parity).
- * @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: points }` is ignored).
+ * @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: 'points' }` is ignored).
  */
 export const nhl_records_skater_career_leaders = nhlRecordsSkaterCareerLeaders;
 

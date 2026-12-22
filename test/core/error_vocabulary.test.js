@@ -188,7 +188,7 @@ describe('error vocabulary: status x family matrix through request()', () => {
   };
 
   for (const [family, { call, cases }] of Object.entries(TEXT_CASES)) {
-    it(`${family}: text stays text, an HTML page raises, a JSON-labelled body must decode, an empty 200 raises, statuses as everywhere`, async () => {
+    it(`${family}: text stays text, an HTML page raises, a JSON-labeled body must decode, an empty 200 raises, statuses as everywhere`, async () => {
       const stem = family === 'statcast' ? 'mlb_statcast' : family;
       const got = {};
       const want = {};
@@ -242,7 +242,7 @@ describe('error vocabulary: status x family matrix through request()', () => {
   // pro.nfl.com's empty 200 -> InvalidParameterError through classifyError: subscription_runtime.test.js
 });
 
-describe('error vocabulary: py parity (sdv-py #700 _get on the same wire answer)', () => {
+describe('error vocabulary: py parity (the sdv-py _get on the same wire answer)', () => {
   isolate();
   const oracle = JSON.parse(raw('error_vocabulary/py_oracle.json'));
   let server;

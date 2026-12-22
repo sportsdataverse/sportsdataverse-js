@@ -5,6 +5,12 @@ sidebar_position: 6
 toc_max_heading_level: 2
 ---
 
+:::danger Breaking in Unreleased
+
+- **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`; both came back as data. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
+
+:::
+
 :::danger Breaking in 4.0.0
 
 - **Public names are sportsdataverse-py's** — `athlete` → `player`, `event` → `game` on every ESPN league; sdv-py's `name_pattern` on the native families (`nhlApiWeb*` → `nhl*`, `nflApi*` → `nfl*`, CBS's 16 shorts, the 3.0.0 file-stem names). Every pre-v4 name still works as a deprecated alias that warns once. ([changelog](/CHANGELOG#public-names-are-sportsdataverse-pys-every-pre-v4-and-300-name-is-a-deprecated-alias))
@@ -3281,7 +3287,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `nhl_records_hof_players` / `nhlRecordsHofPlayers` | `https://records.nhl.com/site/api/hof/players` | — | — | `parse_nhl_records` | — |
 | `nhl_records_hof_players_by_office` / `nhlRecordsHofPlayersByOffice` | `https://records.nhl.com/site/api/hof/players/{office_id}` | `office_id`\* | — | `parse_nhl_records` | — |
 | `nhl_records_home_team_record` / `nhlRecordsHomeTeamRecord` | `https://records.nhl.com/site/api/home-team-record` | — | — | `parse_nhl_records` | — |
-| `nhl_records_skater_career_leaders` / `nhlRecordsSkaterCareerLeaders` — **deprecated:** use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: points }` is ignored). | `https://records.nhl.com/site/api/skater-career-leaders` | — | — | `parse_nhl_records` | — |
+| `nhl_records_skater_career_leaders` / `nhlRecordsSkaterCareerLeaders` — **deprecated:** use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: 'points' }` is ignored). | `https://records.nhl.com/site/api/skater-career-leaders` | — | — | `parse_nhl_records` | — |
 | `nhl_records_skater_career_stats` / `nhlRecordsSkaterCareerStats` | `https://records.nhl.com/site/api/skater-career-scoring-regular-season` | — | — | `parse_nhl_records` | — |
 
 ### Returns — `nhl_records_all_time_record_vs_franchise` / `nhlRecordsAllTimeRecordVsFranchise`

@@ -20,7 +20,7 @@
 // There is no `return_as_pandas` flag (JS has no pandas); the polars idioms
 // (`pl.DataFrame(rows)`, `with_columns`, `pl.lit`) collapse to plain object ops.
 
-import { normalize, snakeCase } from "./_normalize.js";
+import { isErrorEnvelope, normalize, snakeCase } from "./_normalize.js";
 import type { ParserFn } from "./_registry.js";
 import { pyUnderscore } from "./_frames.js";
 import { idColumnsToStrings } from "../core/int64.js";
@@ -645,15 +645,6 @@ function splitStatRows(payload: any): Record<string, any>[] {
   return rows;
 }
 
-/**
- * An ESPN error body (sdv-py `_error_envelope_code`): exactly the keys `code` and
- * `message`, `code` an HTTP status (400-599). A payload that merely carries `code` is data.
- */
-function isErrorEnvelope(payload: Record<string, any>): boolean {
-  const keys = Object.keys(payload);
-  return keys.length === 2 && "code" in payload && "message" in payload && Number.isInteger(payload.code) && payload.code >= 400 && payload.code <= 599;
-}
-
 /** Not data (sdv-py `_zero_rows_unless_dict`): a non-object body, an error envelope, `{}`. */
 const noData = (payload: any): boolean => !isPlainObject(payload) || isErrorEnvelope(payload) || !Object.keys(payload).length;
 
@@ -722,6 +713,10 @@ function warn(message: string, code: string): void {
   else console.warn(message);
 }
 
+/** {@link splitStatRows} with sdv-py's column types (`_CAREER_STATS_SCHEMA`): `stat_value` a number or null, the rest text. */
+const typedStatRows = (payload: any): Record<string, any>[] =>
+  splitStatRows(payload).map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, k === "stat_value" ? num(v) : text(v)])));
+
 /**
  * Parse a Core v2 athlete `statistics` response (`espn_{league}_player_career_stats`)
  * into one row per stat: the {@link parse_event_competitor_statistics} columns plus
@@ -731,7 +726,7 @@ function warn(message: string, code: string): void {
 export function parse_athlete_career_stats(payload: any): ParserRow[] {
   if (noData(payload)) return [];
   const athleteId = refId(payload.athlete, "athletes");
-  return normalize(splitStatRows(payload).map((r) => ({ athlete_id: athleteId, ...r, stat_value: num(r.stat_value) })));
+  return normalize(typedStatRows(payload).map((r) => ({ athlete_id: athleteId, ...r })));
 }
 
 /**
@@ -793,16 +788,16 @@ export function parse_core_leaders(payload: any): ParserRow[] {
         season,
         season_type: seasonType,
         event_id: eventId,
-        category_name: cat.name ?? null,
-        category_display_name: cat.displayName ?? null,
-        category_short_display_name: cat.shortDisplayName ?? null,
-        category_abbreviation: cat.abbreviation ?? null,
+        category_name: text(cat.name),
+        category_display_name: text(cat.displayName),
+        category_short_display_name: text(cat.shortDisplayName),
+        category_abbreviation: text(cat.abbreviation),
         sort_order: i + 1,
         athlete_id: refId(leader.athlete, "athletes"),
         team_id: refId(leader.team, "teams"),
         value: num(leader.value),
-        display_value: leader.displayValue ?? null,
-        short_display_value: leader.shortDisplayValue ?? null,
+        display_value: text(leader.displayValue),
+        short_display_value: text(leader.shortDisplayValue),
         active: bool(leader.active),
         athlete_ref: refUrl(leader.athlete),
         team_ref: refUrl(leader.team),
@@ -824,7 +819,7 @@ export function parse_athlete_vs_athlete(payload: any): ParserRow[] {
     athlete_id: refId(payload.athlete, "athletes"),
     opposing_athlete_id: refId(payload.opposingAthlete, "athletes"),
   };
-  return normalize(splitStatRows(payload).map((r) => ({ ...ids, ...r, stat_value: num(r.stat_value) })));
+  return normalize(typedStatRows(payload).map((r) => ({ ...ids, ...r })));
 }
 
 /**
@@ -845,7 +840,7 @@ export function parse_season_qbr(payload: any): ParserRow[] {
   return normalize(
     objects(payload.items).flatMap((item) => {
       const ids = { athlete_id: refId(item.athlete, "athletes"), team_id: refId(item.team, "teams") };
-      return splitStatRows(item).map((r) => ({ ...ids, ...r, stat_value: num(r.stat_value) }));
+      return typedStatRows(item).map((r) => ({ ...ids, ...r }));
     }),
   );
 }
@@ -873,8 +868,8 @@ export function parse_event_play_personnel(payload: any): ParserRow[] {
           athlete_id: refId(entry.athlete, "athletes"),
           position_id: refId(entry.position, "positions"),
           whereabouts_id: intText(where.id),
-          whereabouts_name: where.name ?? null,
-          whereabouts_description: where.description ?? null,
+          whereabouts_name: text(where.name),
+          whereabouts_description: text(where.description),
           athlete_ref: refUrl(entry.athlete),
           statistics_ref: refUrl(entry.statistics),
         };
@@ -893,9 +888,9 @@ export function parse_league_calendar(payload: any): Record<string, ParserRow[]>
   if (noData(payload)) return { dates: [], sections: [] };
   const eventDate = rec(payload.eventDate);
   const window = {
-    calendar_type: eventDate.type ?? null,
-    start_date: payload.startDate ?? null,
-    end_date: payload.endDate ?? null,
+    calendar_type: text(eventDate.type),
+    start_date: text(payload.startDate),
+    end_date: text(payload.endDate),
   };
   const dates = (Array.isArray(eventDate.dates) ? eventDate.dates : []).filter((d) => d !== null);
   const season = intCell(refId(payload.season, "seasons"));
@@ -909,16 +904,16 @@ export function parse_league_calendar(payload: any): Record<string, ParserRow[]>
         return (weeks.length ? weeks : [{}]).map((w) => ({
           season,
           season_type: Number(type) || intCell(sec.value),
-          section_label: sec.label ?? null,
-          section_detail: sec.detail ?? null,
-          section_start_date: sec.startDate ?? null,
-          section_end_date: sec.endDate ?? null,
+          section_label: text(sec.label),
+          section_detail: text(sec.detail),
+          section_start_date: text(sec.startDate),
+          section_end_date: text(sec.endDate),
           week: intCell(w.value),
-          week_label: w.label ?? null,
-          week_alternate_label: w.alternateLabel ?? null,
-          week_detail: w.detail ?? null,
-          week_start_date: w.startDate ?? null,
-          week_end_date: w.endDate ?? null,
+          week_label: text(w.label),
+          week_alternate_label: text(w.alternateLabel),
+          week_detail: text(w.detail),
+          week_start_date: text(w.startDate),
+          week_end_date: text(w.endDate),
         }));
       }),
     ),
@@ -941,12 +936,12 @@ export function parse_draft_rounds(payload: any): ParserRow[] {
           pick: intCell(pick.pick),
           overall: intCell(pick.overall),
           traded: bool(pick.traded),
-          trade_note: pick.tradeNote ?? null,
+          trade_note: text(pick.tradeNote),
           status_id: intText(status.id),
-          status_name: status.name ?? null,
-          status_description: status.description ?? null,
-          athlete_ref: refUrl(pick.athlete),
-          team_ref: refUrl(pick.team),
+          status_name: text(status.name),
+          status_description: text(status.description),
+          "athlete_$ref": refUrl(pick.athlete),
+          "team_$ref": refUrl(pick.team),
         };
       }),
     ),
@@ -977,22 +972,22 @@ export function parse_statistics_league(payload: any): ParserRow[] {
         return {
           season: intCell(season.year),
           season_type: intCell(season.type),
-          split_name: split.name ?? null,
-          category_name: cat.name ?? null,
-          category_display_name: cat.displayName ?? null,
-          category_short_display_name: cat.shortDisplayName ?? null,
-          category_abbreviation: cat.abbreviation ?? null,
+          split_name: text(split.name),
+          category_name: text(cat.name),
+          category_display_name: text(cat.displayName),
+          category_short_display_name: text(cat.shortDisplayName),
+          category_abbreviation: text(cat.abbreviation),
           sort_order: i + 1,
           athlete_id: intText(athlete.id),
-          athlete_display_name: athlete.displayName ?? null,
-          athlete_short_name: athlete.shortName ?? null,
+          athlete_display_name: text(athlete.displayName),
+          athlete_short_name: text(athlete.shortName),
           athlete_jersey: text(athlete.jersey),
           team_id: intText(team.id),
-          team_abbreviation: team.abbreviation ?? null,
-          team_display_name: team.displayName ?? null,
+          team_abbreviation: text(team.abbreviation),
+          team_display_name: text(team.displayName),
           value: num(leader.value),
-          display_value: leader.displayValue ?? null,
-          short_display_value: leader.shortDisplayValue ?? null,
+          display_value: text(leader.displayValue),
+          short_display_value: text(leader.shortDisplayValue),
         };
       }),
     ),
@@ -1024,22 +1019,22 @@ export function parse_site_draft(payload: any): ParserRow[] {
         pick: intCell(pick.pick),
         overall: intCell(pick.overall),
         team_id: intText(pick.teamId),
-        team_abbreviation: team.abbreviation ?? null,
-        team_display_name: team.displayName ?? null,
+        team_abbreviation: text(team.abbreviation),
+        team_display_name: text(team.displayName),
         traded: bool(pick.traded),
-        trade_note: pick.tradeNote ?? null,
-        pick_status: pick.status ?? null,
+        trade_note: text(pick.tradeNote),
+        pick_status: text(pick.status),
         athlete_id: alternativeId && alternativeId !== "0" ? alternativeId : uid ? digits(uid[1]) : null,
         prospect_id: intText(athlete.id),
-        athlete_display_name: athlete.displayName ?? null,
+        athlete_display_name: text(athlete.displayName),
         position_id: intText(positionId),
-        position_abbreviation: rec(positions.get(String(positionId))).abbreviation ?? null,
-        athlete_height: athlete.displayHeight ?? null,
-        athlete_weight: athlete.displayWeight ?? null,
-        prior_team_abbreviation: prior.abbreviation ?? null,
-        prior_team_location: prior.location ?? null,
-        prior_team_name: prior.name ?? null,
-        league_affiliation: athlete.leagueAffiliation ?? null,
+        position_abbreviation: text(rec(positions.get(String(positionId))).abbreviation),
+        athlete_height: text(athlete.displayHeight),
+        athlete_weight: text(athlete.displayWeight),
+        prior_team_abbreviation: text(prior.abbreviation),
+        prior_team_location: text(prior.location),
+        prior_team_name: text(prior.name),
+        league_affiliation: text(athlete.leagueAffiliation),
         position_rank: attrs.get("rank") ?? null,
         overall_rank: attrs.get("overall") ?? null,
         grade: attrs.get("grade") ?? null,

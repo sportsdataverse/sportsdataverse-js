@@ -8,8 +8,8 @@ stub that returns that answer, so the case runs sdv-py's own ``_check_status`` /
 ``mbb.torvik_runtime._get``, ``mlb.mlb_statcast_runtime._get``) with nothing else
 in the way. The outcome is ``{"ok": <returned value>}`` or ``{"error": <class>}``,
 with py's ``ValueError`` written as sdv-js's ``InvalidParameterError``. Run it from
-sdv-py checked out at ERROR_VOCAB_PIN (sdv-py #700; the shared guard in
-tools/sdv_py_pin.py refuses any other checkout, a dirty one, or another copy):
+sdv-py checked out at ERROR_VOCAB_PIN (tools/sdv_py_pin.py, whose shared guard
+refuses any other checkout, a dirty one, or another copy):
 
     git -C <sdv-py> worktree add --detach <scratch> <ERROR_VOCAB_PIN>
     cd <scratch> && uv sync --extra tests
@@ -46,6 +46,20 @@ CASES = [
     ("default", 404, JSON_CT, ""),
     ("default", 403, "text/html", HTML),
     ("default", 500, JSON_CT, ""),
+    *[
+        (getter, 200, JSON_CT, body)
+        for getter in ("default", "statcast", "torvik")
+        for body in (
+            "null",
+            "5",
+            '"x"',
+            '{"code": 404, "message": "x"}',
+            '{"code": 422, "message": "x"}',
+            '{"code": 500, "message": "x"}',
+        )
+    ],
+    ("default", 200, JSON_CT, '{"code": 404, "message": "x", "rows": []}'),
+    ("default", 200, JSON_CT, '{"code": 1001, "message": "x"}'),
     ("torvik", 200, "text/csv", "team,adj_o\nHouston,118.2\n"),
     ("torvik", 200, "text/html", HTML),
     ("torvik", 200, JSON_CT, HTML),

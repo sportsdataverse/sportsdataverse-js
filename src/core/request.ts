@@ -1,6 +1,7 @@
 // The single HTTP chokepoint: auth -> transport -> retry -> classify.
 // Port of the Python `dl_utils.download()` retry loop + `errors.py` vocabulary.
 
+import { isErrorEnvelope } from "../parsers/_normalize.js";
 import type { AuthContext } from "./auth.js";
 import { resolveFamily } from "./config.js";
 import { AssetFetchError, InvalidParameterError, NoDataError, SdvError, redactSecrets } from "./errors.js";
@@ -87,18 +88,45 @@ function hostPath(url: string): string {
   }
 }
 
-/** A bounded, single-line head of a body for an error message (sdv-py `_excerpt`). */
-function excerpt(data: unknown): string {
-  let text = "";
-  if (typeof data === "string") text = data;
-  else if (data !== undefined && data !== null && !(data instanceof ArrayBuffer) && !ArrayBuffer.isView(data)) {
-    try {
-      text = JSON.stringify(data) ?? "";
-    } catch {
-      // a BigInt / circular body: no excerpt
-    }
+/** A body as text; `""` for binary, missing or unserializable data. */
+function bodyText(data: unknown): string {
+  if (typeof data === "string") return data;
+  if (data === undefined || data === null || data instanceof ArrayBuffer || ArrayBuffer.isView(data)) return "";
+  try {
+    return JSON.stringify(data) ?? "";
+  } catch {
+    return ""; // a BigInt / circular body
   }
-  return text.trim().replace(/\s+/g, " ").slice(0, 200);
+}
+
+/** A bounded, single-line head of a body for an error message (sdv-py `_excerpt`). */
+const excerpt = (data: unknown): string => bodyText(data).trim().replace(/\s+/g, " ").slice(0, 200);
+
+/**
+ * An ESPN 400 saying the resource is "not supported" (all-time leaders in a sport that has none)
+ * is an absent resource, not a bad request; one about a query param is (sdv-py `_espn_not_supported`).
+ */
+function espnNotSupported(url: string, body: unknown): boolean {
+  const message = bodyText(body).toLowerCase();
+  return /^https?:\/\/(?:[^/?#]+\.)?espn\.com(?:[/?#]|$)/i.test(url) && message.includes("not supported") && !message.includes("query param");
+}
+
+/**
+ * Refuse a decoded 2xx JSON body that is not data (sdv-py `_json_data`): a bare null, number,
+ * string or boolean, or an exact `{ code: 4xx / 5xx, message }` error body, which is classified by
+ * its code like an HTTP status. A body that carries a `code` beside other keys is data.
+ */
+function checkJsonData(family: string, url: string, status: number, body: unknown): void {
+  if (typeof body !== "object" || body === null) {
+    throw failedBody(family, url, status, `with a JSON ${body === null ? "null" : typeof body}, not an object or array`);
+  }
+  if (!isErrorEnvelope(body)) return;
+  const { code: n, message } = body as { code: number; message: unknown };
+  const what = redactSecrets(`${family}: ${hostPath(url)} answered HTTP ${status} with an error body, code ${n}: ${excerpt(String(message))}`);
+  const at = { url, status };
+  if (n === 404 || (n === 400 && espnNotSupported(url, String(message)))) throw new NoDataError(what, at);
+  if (n === 400 || n === 422) throw new InvalidParameterError(what, at);
+  throw new AssetFetchError(what, at);
 }
 
 /** A 2xx body that carries nothing: no body, blank text, or zero bytes (204 / 205 aside). */
@@ -119,7 +147,8 @@ function failedBody(family: string, url: string, status: number, what: string): 
 /**
  * Decode the text body of a JSON-labelled response (sdv-py `_json_body`): a body
  * that does not decode is a failed fetch, never text for a parser. A blank body
- * is a 204 / 205 (`request()` already raised on every other empty 2xx) → `{}`.
+ * is a 204 / 205 (`request()` already raised on every other empty 2xx) → `{}`. A bare JSON
+ * scalar or an error body is refused ({@link checkJsonData}).
  * Used by the text getters that branch on content-type (statcast, torvik).
  *
  * @param family - Family stem, for the error message.
@@ -128,8 +157,8 @@ function failedBody(family: string, url: string, status: number, what: string): 
  * @param url - Request URL, for the error (reduced to host / path in the message).
  * @returns `res.data` unchanged when it is not a string (the transport already parsed it);
  *   `{}` for a blank string body; otherwise the parsed JSON.
- * @throws AssetFetchError when the string body does not parse as JSON; the message carries
- *   a bounded, redacted excerpt of the body.
+ * @throws AssetFetchError when the string body does not parse as JSON (the message carries
+ *   a bounded, redacted excerpt of the body) or is a bare scalar; an error body by its code.
  * @example
  * ```ts
  * import { jsonBody, requestResponse } from './core/request.js';
@@ -140,13 +169,17 @@ function failedBody(family: string, url: string, status: number, what: string): 
  * @internal
  */
 export function jsonBody(family: string, res: TransportResponse, url: string): unknown {
-  if (typeof res.data !== "string") return res.data;
-  if (!res.data.trim()) return {};
-  try {
-    return JSON.parse(res.data);
-  } catch {
-    throw failedBody(family, url, res.status, `with a JSON content-type but a body that does not decode: ${excerpt(res.data)}`);
+  let body: unknown = res.data;
+  if (typeof res.data === "string") {
+    if (!res.data.trim()) return {};
+    try {
+      body = JSON.parse(res.data);
+    } catch {
+      throw failedBody(family, url, res.status, `with a JSON content-type but a body that does not decode: ${excerpt(res.data)}`);
+    }
   }
+  checkJsonData(family, url, res.status, body);
+  return body;
 }
 
 /**
@@ -177,14 +210,14 @@ export function textBody(family: string, res: TransportResponse, url: string, ht
  *   `User-Agent` is added unless the request or the auth provider already sets one.
  * @returns The final 2xx {@link TransportResponse}. A 204 / 205 resolves with `data` `{}`
  *   (`""` when `req.responseType` is `"text"`).
- * @throws NoDataError on HTTP 404, or an ESPN-family (`site_v2`, `site_v2_alt`, `web_v3`,
- *   `core_v2`, `fitt_v3`, `cdn`) 2xx body `{ code: 404 }`.
- * @throws InvalidParameterError on HTTP 400 / 422 (never retried).
+ * @throws NoDataError on HTTP 404, an ESPN 400 saying the resource is "not supported", or an
+ *   ESPN-family (`site_v2`, `site_v2_alt`, `web_v3`, `core_v2`, `fitt_v3`, `cdn`) 2xx body `{ code: 404 }`.
+ * @throws InvalidParameterError on any other HTTP 400 / 422 (never retried).
  * @throws AssetFetchError when the answer is unknown: a network error that outlived
  *   `retries`, a non-2xx that outlived the retries, an empty 2xx body (204 / 205 aside), a JSON
- *   request whose 2xx body is a string (did not decode), an ESPN-family 2xx body that is not an
- *   object, or a throwing `auth.apply` / `auth.refresh` (`"<family>: auth failed (apply|refresh)"`).
- *   A family's `classifyError` may replace it with its own SdvError.
+ *   request whose 2xx body is not an object or array, or a throwing `auth.apply` / `auth.refresh` (`"<family>: auth failed (apply|refresh)"`).
+ *   A family's `classifyError` may replace it with its own SdvError. On a JSON request a 2xx
+ *   `{ code: 4xx / 5xx, message }` body is classified by its code, as that HTTP status would be.
  * @throws SdvError any SdvError thrown by the transport or the auth provider passes through
  *   unchanged and is never retried (e.g. `TransportUnavailableError`).
  * @example
@@ -275,32 +308,24 @@ export async function requestResponse(
       // request whose body is still text did not decode (an HTML challenge or
       // error page): both are failed fetches, never an empty result. The family's
       // `classifyError` may name it (pro.nfl.com: InvalidParameterError).
+      const json = (req.responseType ?? "json") === "json";
       const bad = isEmptyBody(res.data)
         ? "with an empty body"
-        : (req.responseType ?? "json") === "json" && typeof res.data === "string"
+        : json && typeof res.data === "string"
           ? `with a non-JSON body: ${excerpt(res.data)}`
           : undefined;
       if (bad) throw classifyError?.(res, req.url) ?? failedBody(family, req.url, status, bad);
-      if (ESPN_FAMILIES.has(family)) {
-        // ESPN's are JSON APIs: a 2xx body that is not a JSON object / array is a
-        // failed fetch too.
-        if (typeof res.data !== "object" || res.data === null) {
-          throw new AssetFetchError(
-            `${family}: HTTP ${status} with a non-JSON body (a bot challenge or error page?): ${req.url}`,
-            { ...where, status }
-          );
-        }
-        if (isEspnCode404(res.data)) {
-          throw new NoDataError(`${family}: no data (ESPN code 404): ${req.url}`, {
-            ...where,
-            status,
-          });
-        }
+      if (ESPN_FAMILIES.has(family) && isEspnCode404(res.data)) {
+        throw new NoDataError(`${family}: no data (ESPN code 404): ${req.url}`, { ...where, status });
       }
+      if (json) checkJsonData(family, req.url, status, res.data);
       return res;
     }
     if (status === 404) {
       throw new NoDataError(`${family}: HTTP 404: ${req.url}`, { ...where, status });
+    }
+    if (status === 400 && espnNotSupported(req.url, res.data)) {
+      throw new NoDataError(redactSecrets(`${family}: ${hostPath(req.url)} answered HTTP 400: ${excerpt(res.data)}`), { ...where, status });
     }
     if (status === 400 || status === 422) {
       // The request itself is wrong; no retry can help (sdv-py ValueError).
@@ -341,7 +366,7 @@ export async function requestResponse(
  * - Any other failure throws the family's `classifyError` result when it
  *   registered one (`registerFamilyDefaults`), else {@link AssetFetchError}:
  *   a non-2xx that outlived the retries (a persisting 403 included), an empty
- *   2xx body, or a JSON request whose 2xx body is not JSON (an HTML page).
+ *   2xx body, or a JSON request whose 2xx body is not a JSON object or array (an HTML page).
  *
  * A failed fetch never comes back as empty data. Error messages name the host,
  * path and status, never the query string, and are redacted.

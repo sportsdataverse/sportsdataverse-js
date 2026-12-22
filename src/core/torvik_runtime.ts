@@ -12,7 +12,7 @@
 // format (CSV via papaparse, or `JSON.parse` of the headerless positional arrays).
 // A failed fetch throws rather than masquerading as an empty table: `request()`
 // raises on a non-2xx and on the empty 200 barttorvik answers a blocked request
-// with; an HTML page (its outage answer) and a JSON-labelled body that does not decode
+// with; an HTML page (its outage answer) and a JSON-labeled body that does not decode
 // are an AssetFetchError here.
 
 import { jsonBody, requestResponse, textBody } from "./request.js";
@@ -28,7 +28,7 @@ import { jsonBody, requestResponse, textBody } from "./request.js";
  *               drops `undefined`/`null`).
  * @returns The raw response text (CSV or JSON, per endpoint).
  * @throws NoDataError on 404; InvalidParameterError on 400 / 422; AssetFetchError on any
- *         other failed fetch, an empty 200, an HTML page, or a JSON-labelled body that does not decode.
+ *         other failed fetch, an empty 200, an HTML page, or a JSON-labeled body that does not decode.
  */
 export async function torvikGet(
   url: string,
@@ -43,7 +43,7 @@ export async function torvikGet(
     headers: config.headers,
     responseType: "text",
   });
-  // sdv-py: a JSON-labelled body that will not decode is a failed fetch, never text to parse.
+  // sdv-py: a JSON-labeled body that will not decode is a failed fetch, never text to parse.
   if (String(res.headers["content-type"] ?? "").toLowerCase().includes("json")) jsonBody(family, res, url);
   return textBody(family, res, url); // every barttorvik file is CSV or JSON: a page is its outage answer
 }

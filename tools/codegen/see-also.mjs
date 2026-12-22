@@ -81,7 +81,7 @@ export function flatDeprecation(raw, { where, short, names, dead, onDrop = () =>
   return [replacement && `use ${names.get(replacement)}() instead.`, ...note]
     .filter(Boolean)
     .join(" ")
-    .replace(/(?<![\w?&/.])(\w+)=('[^']*'|[\w-]+)|[^\s()]*\{[^\s()]*/g, (m, name, value) => (name ? `\`{ ${name}: ${value} }\`` : `\`${m}\``));
+    .replace(/(?<![\w?&/.])(\w+)=('[^']*'|\w[\w.-]*\w|\w)|[^\s()]*\{[^\s()]*/g, (m, name, value) => (name ? `\`{ ${name}: ${jsArg(value)} }\`` : `\`${m}\``));
 }
 
 /** The JS control params every ESPN wrapper takes on top of its declared path / query params. */
@@ -89,6 +89,9 @@ export const CONTROL_PARAMS = Object.freeze(["parsed", "section", "league"]);
 
 /** A Python literal as JS: `True` / `False` -> `true` / `false`; anything else as written. `None` is refused by the caller. */
 const jsValue = (v) => ({ True: "true", False: "false" })[v.trim()] ?? v.trim();
+
+/** A bare word of a note's `name=word` as a JS string; a quoted value, a number or a boolean as JS writes it. */
+const jsArg = (v) => (/^('|-?\d+(\.\d+)?$|(True|False)$)/.test(v) ? jsValue(v) : `'${v}'`);
 
 /** One `name=value` / `'k': v` value: refused when it holds a `,` (two arguments, or a Python tuple) or is `None`. */
 function checkedValue(name, value, where) {

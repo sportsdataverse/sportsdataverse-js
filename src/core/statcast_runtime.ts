@@ -86,7 +86,7 @@ function savantParams(url: string, params: Record<string, unknown>): Record<stri
  * @returns Parsed JSON object for JSON responses, raw `string` for CSV/HTML.
  * @throws NoDataError on 404; InvalidParameterError on 400 / 422, or a list for a board that
  *         takes one season; AssetFetchError on any
- *         other failed fetch, an empty 200, a JSON-labelled body that does not decode, or an HTML
+ *         other failed fetch, an empty 200, a JSON-labeled body that does not decode, or an HTML
  *         page from a path that serves none (Savant's error page is not data).
  */
 export async function statcastGet(

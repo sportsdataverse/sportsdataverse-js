@@ -92,6 +92,18 @@ describe('parse_nba_stats_result_sets: real captures', () => {
     });
   }
 
+  it('iststandings numbers each game by its gameNumber, not its place in the list', () => {
+    const games = [{ gameId: 'b', gameNumber: 2 }, { gameId: 'a', gameNumber: 1 }, null, { gameId: 'd' }];
+    const [row] = parse_nba_stats_result_sets({ leagueId: '00', seasonYear: '2025-26', teams: [{ teamId: 1, games }] });
+    [row.game_id1, row.game_id2, row.game_id4].should.eql(['a', 'b', 'd']);
+  });
+
+  it('Inside the Game rows keep a type grouping of their own; the echoed one fills rows without', () => {
+    const grouping = (rows) => parse_nba_stats_result_sets({ typeGrouping: 'echo', leaders: rows }).map((r) => r.type_grouping);
+    grouping([{ PLAYERID: 1, TYPE_GROUPING: 'own' }]).should.eql(['own']);
+    grouping([{ PLAYERID: 1 }]).should.eql(['echo']);
+  });
+
   it('NBA 2023-24 leaguedashplayerstats has 572 rows', () => {
     parse_nba_stats_result_sets(fix('cap_leaguedashplayerstats_nba.json')).should.have.length(572);
   });

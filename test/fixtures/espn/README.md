@@ -72,7 +72,7 @@ trimmed by sdv-py of every `links`, `logos` and `headshot` key, which no parser 
 | `season_type_leaders_mlb_2024_2` (500 rows, 11 leaders without a team link), `season_type_leaders_eng1_2025_1` (soccer's `shortDisplayValue`), `leaders_core_nba`, `event_leaders_nfl`, `event_competitor_leaders_nba` | `parse_core_leaders` |
 | `athlete_vs_athlete_mlb` (Ohtani against Gerrit Cole) | `parse_athlete_vs_athlete` |
 | `season_qbr_nfl` (28 passers), `season_qbr_week_nfl` (32 passers) | `parse_season_qbr` |
-| `event_play_personnel_nhl` (6 skaters a side) | `parse_event_play_personnel` |
+| `event_play_personnel_nhl` (6 players a side: 5 skaters and the goalie) | `parse_event_play_personnel` |
 | `league_calendar_nba`, `league_calendar_nfl` (76 game days, 26 week entries) | `parse_league_calendar` |
 | `season_draft_rounds_nba` (60 picks), `season_draft_rounds_mlb` (ESPN lists no rounds) | `parse_draft_rounds` |
 | `statistics_league_nfl`, `statistics_league_nhl`, `statistics_league_epl` (soccer's list shape) | `parse_statistics_league` |

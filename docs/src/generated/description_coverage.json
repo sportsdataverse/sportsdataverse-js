@@ -13,9 +13,9 @@
       "rate": 0.9946
     },
     "espn": {
-      "filled": 14152,
+      "filled": 14190,
       "total": 16532,
-      "rate": 0.856
+      "rate": 0.8583
     },
     "fox": {
       "filled": 193,
@@ -139,9 +139,9 @@
     }
   },
   "totals": {
-    "filled": 74813,
+    "filled": 74851,
     "total": 78277,
-    "rate": 0.9557
+    "rate": 0.9562
   },
   "breaking_pages": 271
 }

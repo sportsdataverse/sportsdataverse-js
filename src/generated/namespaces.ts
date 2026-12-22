@@ -21528,7 +21528,7 @@ export interface NhlWrappers {
   nhl_records_hof_players_by_office: Wrapper<NhlRecordsHofPlayersByOfficeRow[], NhlRecordsHofPlayersByOfficeParams>;
   /** NHL Records — home team record. `GET https://records.nhl.com/site/api/home-team-record` */
   nhl_records_home_team_record: Wrapper<NhlRecordsHomeTeamRecordRow[], NhlRecordsHomeTeamRecordParams>;
-  /** NHL Records — skater career leaders. `GET https://records.nhl.com/site/api/skater-career-leaders` @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: points }` is ignored). */
+  /** NHL Records — skater career leaders. `GET https://records.nhl.com/site/api/skater-career-leaders` @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: 'points' }` is ignored). */
   nhl_records_skater_career_leaders: Wrapper<Row[], NhlRecordsSkaterCareerLeadersParams>;
   /** NHL Records — skater career stats. `GET https://records.nhl.com/site/api/skater-career-scoring-regular-season` */
   nhl_records_skater_career_stats: Wrapper<Row[], NhlRecordsSkaterCareerStatsParams>;
@@ -21858,7 +21858,7 @@ export interface NhlWrappers {
   nhlRecordsHofPlayersByOffice: Wrapper<NhlRecordsHofPlayersByOfficeRow[], NhlRecordsHofPlayersByOfficeParams>;
   /** NHL Records — home team record. `GET https://records.nhl.com/site/api/home-team-record` */
   nhlRecordsHomeTeamRecord: Wrapper<NhlRecordsHomeTeamRecordRow[], NhlRecordsHomeTeamRecordParams>;
-  /** NHL Records — skater career leaders. `GET https://records.nhl.com/site/api/skater-career-leaders` @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: points }` is ignored). */
+  /** NHL Records — skater career leaders. `GET https://records.nhl.com/site/api/skater-career-leaders` @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: 'points' }` is ignored). */
   nhlRecordsSkaterCareerLeaders: Wrapper<Row[], NhlRecordsSkaterCareerLeadersParams>;
   /** NHL Records — skater career stats. `GET https://records.nhl.com/site/api/skater-career-scoring-regular-season` */
   nhlRecordsSkaterCareerStats: Wrapper<Row[], NhlRecordsSkaterCareerStatsParams>;

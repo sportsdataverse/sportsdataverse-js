@@ -34,7 +34,7 @@ codegen:check` (every generated output, this site's pages included), `npm run ap
 | [Dataset loaders](./loaders) | sdv-py `releases.yaml` + `loader_schemas.yaml` | `src/generated/loaders/*.ts` | 441 loaders |
 | [Hand-written](./hand-written) | TypeScript under `src/` | `src/generated/utilities.ts`, `docs/docs/utilities/` | 209 utility exports |
 
-sdv-py pin: [`3fa88e8fe803`](https://github.com/sportsdataverse/sportsdataverse-py/commit/3fa88e8fe803ecd8bad145dc05a7e02247d70789). 1080 native wrappers in total; 459 verified endpoints carry row types; 34 breaking changes on record.
+sdv-py pin: [`3fa88e8fe803`](https://github.com/sportsdataverse/sportsdataverse-py/commit/3fa88e8fe803ecd8bad145dc05a7e02247d70789). 1080 native wrappers in total; 459 verified endpoints carry row types; 36 breaking changes on record.
 <!-- /gen:status -->
 
 ## The surfaces

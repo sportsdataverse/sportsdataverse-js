@@ -26,8 +26,8 @@ Six pins:
 * ``CRICKET_WP_PIN`` -- the cricket win-probability and WPA port, pinned to the ODI
   regime refit without moving the unrelated ports.
 * ``ERROR_VOCAB_PIN`` -- the flat-API error vocabulary (sdv-py #696 / #700: 204 / 205,
-  empty and non-JSON 2xx bodies, 400 / 422, and Savant's HTML error page on a data URL);
-  tools/oracle/error_vocabulary_oracle.py.
+  empty and non-JSON 2xx bodies, 400 / 422, error bodies and bare scalars on a 2xx, and
+  Savant's or Torvik's HTML page on a data URL); tools/oracle/error_vocabulary_oracle.py.
 """
 
 from __future__ import annotations
