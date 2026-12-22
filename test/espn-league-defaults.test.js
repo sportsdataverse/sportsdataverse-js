@@ -304,6 +304,8 @@ describe('league_defaults_when: a football CDN week without a season type means 
     query('cdn_scoreboard', 'cfb', { week: 1, season_type: null }).seasontype.should.equal(2);
     query('cdn_scoreboard', 'cfb', { week: 1, season_type: undefined }).seasontype.should.equal(2);
     query('cdn_scoreboard', 'cfb', { week: null }).should.eql({ xhr: 1 });
+    query('cdn_scoreboard', 'cfb', { week: 0 }).seasontype.should.equal(2);
+    query('cdn_scoreboard', 'cfb', { week: 1, season_type: '', seasonType: 3 }).seasontype.should.equal(3);
   });
 
   it("'' counts as left out, as the week and as the season type", () => {
@@ -314,6 +316,13 @@ describe('league_defaults_when: a football CDN week without a season type means 
   });
 
   it('other leagues send no season type', () => {
+    const others = LEAGUES.filter((l) => l.scopes.includes('universal') && !['cfb', 'nfl'].includes(l.prefix));
+    others.map((l) => l.prefix).should.containEql('ufl');
+    const def = WRAPPERS.find((w) => w.short === 'cdn_scoreboard');
+    for (const l of others) (pkgResolve(def, l, { week: 1 }).query ?? {}).should.not.have.property('seasontype');
+    Object.keys(def.leagueDefaultsWhen).should.eql(['cfb', 'nfl']);
+    Object.keys(WRAPPERS.find((w) => w.short === 'cdn_schedule').leagueDefaultsWhen).should.eql(['cfb', 'nfl']);
+    Object.keys(WRAPPERS.find((w) => w.short === 'cdn_rankings').leagueDefaultsWhen).should.eql(['cfb']);
     query('cdn_scoreboard', 'nba', { week: 1 }).should.eql({ xhr: 1, week: 1 });
   });
 
@@ -452,6 +461,9 @@ describe('validateLeagueKeys (sdv-py validate_league_keys)', () => {
     for (const rules of [null, {}, 2, 'season_type', ['season_type']]) (() => check({ cfb: rules })).should.throw(/must map query params/);
     for (const rule of [2, null, { value: 2 }, { ...good, extra: 1 }]) (() => check({ cfb: { season_type: rule } })).should.throw(/must be \{value/);
     for (const value of [null, [2], true, '', 'two', 2.5]) (() => check({ cfb: { season_type: { ...good, value } } })).should.throw(/of type int/);
+    const text = { queryParams: [{ name: 'week', type: 'int' }, { name: 'season_type', type: 'str' }] };
+    check({ cfb: { season_type: { ...good, value: 'regular' } } }, text);
+    for (const value of [2, true, '', null]) (() => check({ cfb: { season_type: { ...good, value } } }, text)).should.throw(/of type str/);
     for (const when of [[], 'week', ['weeks'], [['week']], ['season_type']]) {
       (() => check({ cfb: { season_type: { ...good, when } } })).should.throw(/when must list/);
     }
