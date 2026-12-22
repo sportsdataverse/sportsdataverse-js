@@ -142,6 +142,12 @@ export interface WrapperDef {
    * `active: None` for the leagues that answer HTTP 400 to `active`).
    */
   leagueDefaults?: Record<string, Record<string, string | number | boolean | null>>;
+  /**
+   * ESPN only: a query param's value for a league when the caller leaves it out but sends one of `when`
+   * (sdv-py `league_defaults_when`, e.g. `{ cfb: { season_type: { value: 2, when: ["week"] } } }`: ESPN's CDN
+   * football pages look a week up in the current season phase unless told which). `null` and `''` count as left out.
+   */
+  leagueDefaultsWhen?: Record<string, Record<string, { value: string | number; when: string[] }>>;
   path: string;
   /** Flat only (sdv-py `now_variant`): path used when the `nowToggle` param is absent. */
   nowVariant?: string;

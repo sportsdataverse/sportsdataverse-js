@@ -2199,6 +2199,24 @@ export const WRAPPERS: WrapperDef[] = [
         "queryKey": "seasontype"
       }
     ],
+    "leagueDefaultsWhen": {
+      "cfb": {
+        "season_type": {
+          "value": 2,
+          "when": [
+            "week"
+          ]
+        }
+      },
+      "nfl": {
+        "season_type": {
+          "value": 2,
+          "when": [
+            "week"
+          ]
+        }
+      }
+    },
     "fixedParams": {
       "xhr": 1
     }
@@ -2240,6 +2258,24 @@ export const WRAPPERS: WrapperDef[] = [
         "queryKey": "seasontype"
       }
     ],
+    "leagueDefaultsWhen": {
+      "cfb": {
+        "season_type": {
+          "value": 2,
+          "when": [
+            "week"
+          ]
+        }
+      },
+      "nfl": {
+        "season_type": {
+          "value": 2,
+          "when": [
+            "week"
+          ]
+        }
+      }
+    },
     "fixedParams": {
       "xhr": 1
     }
@@ -2267,6 +2303,17 @@ export const WRAPPERS: WrapperDef[] = [
         "queryKey": "seasontype"
       }
     ],
+    "leagueDefaultsWhen": {
+      "cfb": {
+        "season_type": {
+          "value": 2,
+          "when": [
+            "week",
+            "season"
+          ]
+        }
+      }
+    },
     "fixedParams": {
       "xhr": 1
     }

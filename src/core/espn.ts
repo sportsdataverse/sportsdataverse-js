@@ -37,6 +37,7 @@ function cleanQuery(
   // sdv-py league_query: the league slug as a query param (a leagueParam league honours a `league` override).
   if (def.leagueQuery) out[def.leagueQuery] = (cfg.leagueParam ? lookup(params, "league") : undefined) ?? cfg.league;
   const leagueDefaults = def.leagueDefaults?.[cfg.prefix];
+  const conditional = def.leagueDefaultsWhen?.[cfg.prefix];
   for (const qp of def.queryParams) {
     // caller's value, else this league's default (sdv-py league_defaults REPLACES the param default), else the param's own default.
     // For a league-defaulted param an explicit `null` sends nothing (sdv-py `groups=None`) and `''` counts as omitted;
@@ -45,9 +46,16 @@ function cleanQuery(
     const leagueDefault = leagueDefaults?.[qp.name];
     const leagueDefaulted = leagueDefault !== undefined || qp.nullOmits === true;
     const optOut = leagueDefaulted && (params[qp.name] === null || params[toCamel(qp.name)] === null);
-    const own = lookup(params, qp.name, leagueDefaulted);
+    const own = lookup(params, qp.name, leagueDefaulted || conditional?.[qp.name] !== undefined);
     const v = applyTransform(qp.transform, own ?? (optOut ? undefined : leagueDefault === undefined ? qp.default : leagueDefault), undefined, qp.name);
     if (v !== undefined && v !== null) out[qp.queryKey] = v;
+  }
+  // sdv-py league_defaults_when: fill a param the caller left out only when one of its `when` params is sent.
+  // Codegen checks that a rule names real query params (tools/codegen/league-keys.mjs).
+  const keyOf = (name: string) => def.queryParams.find((qp) => qp.name === name)!.queryKey;
+  const sent = (name: string) => (out[keyOf(name)] ?? "") !== "";
+  for (const [name, rule] of Object.entries(conditional ?? {})) {
+    if (!sent(name) && rule.when.some(sent)) out[keyOf(name)] = rule.value;
   }
   return Object.keys(out).length ? out : undefined;
 }

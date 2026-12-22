@@ -272,6 +272,86 @@ describe('league_defaults on a path param (sdv-py season_qbr: nfl group 9, cfb g
   });
 });
 
+describe('league_defaults_when: a football CDN week without a season type means the regular season', () => {
+  const ENDPOINTS = JSON.parse(read('../docs/src/playground/endpoints.json'));
+  const query = (short, prefix, params) => {
+    const a = pkgResolve(WRAPPERS.find((w) => w.short === short), LEAGUES.find((l) => l.prefix === prefix), params).query;
+    const b = resolveRequest(
+      ENDPOINTS.endpoints.find((w) => w.short === short), ENDPOINTS.leagues.find((l) => l.prefix === prefix), params, ENDPOINTS.hosts
+    ).query;
+    b.should.eql(a); // the package and the playground resolver agree on every case
+    return a;
+  };
+
+  for (const [prefix, short] of [['cfb', 'cdn_scoreboard'], ['cfb', 'cdn_schedule'], ['nfl', 'cdn_scoreboard'], ['nfl', 'cdn_schedule']]) {
+    it(`${prefix} ${short}: a week gets seasontype 2; a plain call and a season alone stay bare`, () => {
+      query(short, prefix, { week: 1 }).should.eql({ xhr: 1, week: 1, seasontype: 2 });
+      query(short, prefix, { season: 2024, week: 5 }).should.eql({ xhr: 1, week: 5, year: 2024, seasontype: 2 });
+      query(short, prefix, {}).should.eql({ xhr: 1 });
+      query(short, prefix, { season: 2024 }).should.eql({ xhr: 1, year: 2024 });
+    });
+  }
+
+  it('cfb cdn_rankings: a season alone gets it too', () => {
+    query('cdn_rankings', 'cfb', { season: 2024 }).should.eql({ xhr: 1, year: 2024, seasontype: 2 });
+    query('cdn_rankings', 'cfb', { week: 5 }).should.eql({ xhr: 1, week: 5, seasontype: 2 });
+    query('cdn_rankings', 'cfb', {}).should.eql({ xhr: 1 });
+  });
+
+  it("a caller's season type wins in either case; null and undefined count as left out", () => {
+    query('cdn_scoreboard', 'cfb', { week: 1, season_type: 3 }).seasontype.should.equal(3);
+    query('cdn_scoreboard', 'cfb', { week: 1, seasonType: 3 }).seasontype.should.equal(3);
+    query('cdn_scoreboard', 'cfb', { week: 1, season_type: null }).seasontype.should.equal(2);
+    query('cdn_scoreboard', 'cfb', { week: 1, season_type: undefined }).seasontype.should.equal(2);
+    query('cdn_scoreboard', 'cfb', { week: null }).should.eql({ xhr: 1 });
+    query('cdn_scoreboard', 'cfb', { week: 0 }).seasontype.should.equal(2);
+    query('cdn_scoreboard', 'cfb', { week: 1, season_type: '', seasonType: 3 }).seasontype.should.equal(3);
+  });
+
+  it("'' counts as left out, as the week and as the season type", () => {
+    const def = WRAPPERS.find((w) => w.short === 'cdn_scoreboard');
+    const cfb = LEAGUES.find((l) => l.prefix === 'cfb');
+    pkgResolve(def, cfb, { week: 1, season_type: '' }).query.seasontype.should.equal(2);
+    pkgResolve(def, cfb, { week: '' }).query.should.not.have.property('seasontype');
+  });
+
+  it('other leagues send no season type', () => {
+    const others = LEAGUES.filter((l) => l.scopes.includes('universal') && !['cfb', 'nfl'].includes(l.prefix));
+    others.map((l) => l.prefix).should.containEql('ufl');
+    const def = WRAPPERS.find((w) => w.short === 'cdn_scoreboard');
+    for (const l of others) (pkgResolve(def, l, { week: 1 }).query ?? {}).should.not.have.property('seasontype');
+    Object.keys(def.leagueDefaultsWhen).should.eql(['cfb', 'nfl']);
+    Object.keys(WRAPPERS.find((w) => w.short === 'cdn_schedule').leagueDefaultsWhen).should.eql(['cfb', 'nfl']);
+    Object.keys(WRAPPERS.find((w) => w.short === 'cdn_rankings').leagueDefaultsWhen).should.eql(['cfb']);
+    query('cdn_scoreboard', 'nba', { week: 1 }).should.eql({ xhr: 1, week: 1 });
+  });
+
+  it('the written league modules carry their own rule, and the docs name it', () => {
+    for (const prefix of ['cfb', 'nfl']) read(`../src/generated/espn/${prefix}.ts`).should.containEql('"leagueDefaultsWhen"');
+    read('../src/generated/espn/nba.ts').should.not.containEql('leagueDefaultsWhen');
+    read('../docs/docs/cfb/reference/cdn.md').should.containEql('the wrapper sends 2 when `week` is given without it');
+  });
+
+  it('the exported functions send it', async () => {
+    const seen = [];
+    configure({
+      retries: 0,
+      transport: async (req) => {
+        seen.push(req.query.seasontype);
+        return { status: 200, headers: { 'content-type': 'application/json' }, data: {}, url: req.url };
+      },
+    });
+    try {
+      await sdv.cfb.espnCfbCdnScoreboard({ week: 5 });
+      await sdv.nfl.espn_nfl_cdn_schedule({ week: 1 });
+      await sdv.cfb.espnCfbCdnScoreboard();
+    } finally {
+      resetConfig();
+    }
+    seen.map((v) => (v === undefined ? null : Number(v))).should.eql([2, 2, null]);
+  });
+});
+
 describe('league_example_args: a league example is used where the YAML gives one', () => {
   const src = (prefix) => read(`../src/generated/espn/${prefix}.ts`);
 
@@ -367,6 +447,36 @@ describe('validateLeagueKeys (sdv-py validate_league_keys)', () => {
     );
   });
 
+  it('rejects a league_defaults_when rule that is malformed or can never fire', () => {
+    const good = { value: 2, when: ['week'] };
+    const cfb = { prefix: 'cfb', league: 'college-football', scopes: ['universal'] };
+    const nfl = { prefix: 'nfl', league: 'nfl', scopes: ['universal'] };
+    const check = (leagueDefaultsWhen, over = {}, leagues = [cfb]) =>
+      validateLeagueKeys(
+        [{ api: 'a', short: 'x', scope: 'universal', queryParams: ['week', 'season_type'].map((name) => ({ name, type: 'int' })), leagueDefaultsWhen, ...over }],
+        leagues
+      );
+    check({ cfb: { season_type: good } });
+    for (const raw of [null, [], false, 0, '', ['cfb']]) (() => check(raw)).should.throw(/must map league prefixes/);
+    for (const rules of [null, {}, 2, 'season_type', ['season_type']]) (() => check({ cfb: rules })).should.throw(/must map query params/);
+    for (const rule of [2, null, { value: 2 }, { ...good, extra: 1 }]) (() => check({ cfb: { season_type: rule } })).should.throw(/must be \{value/);
+    for (const value of [null, [2], true, '', 'two', 2.5]) (() => check({ cfb: { season_type: { ...good, value } } })).should.throw(/of type int/);
+    const text = { queryParams: [{ name: 'week', type: 'int' }, { name: 'season_type', type: 'str' }] };
+    check({ cfb: { season_type: { ...good, value: 'regular' } } }, text);
+    for (const value of [2, true, '', null]) (() => check({ cfb: { season_type: { ...good, value } } }, text)).should.throw(/of type str/);
+    for (const when of [[], 'week', ['weeks'], [['week']], ['season_type']]) {
+      (() => check({ cfb: { season_type: { ...good, when } } })).should.throw(/when must list/);
+    }
+    (() => check({ cfb: { season_typ: good } })).should.throw(/not a query param/);
+    // not emitted for the league: an unknown prefix, a scope, either allowlist, an exclusion
+    const rule = { cfb: { season_type: good } };
+    (() => check({ cfbb: { season_type: good } })).should.throw(/\[cfbb\]: the endpoint is not emitted/);
+    for (const over of [{ scope: 'soccer' }, { includePrefixes: ['nfl'] }, { excludeLeagues: ['college-football'] }]) {
+      (() => check(rule, over, [cfb, nfl])).should.throw(/\[cfb\]: the endpoint is not emitted/);
+    }
+    (() => check(rule, {}, [{ ...cfb, endpoints: ['y'] }])).should.throw(/not emitted/);
+  });
+
   it('every shipped ESPN endpoint passes (the YAML as vendored)', () => {
     const decls = [];
     for (const stem of ESPN_YAML) {
@@ -379,7 +489,9 @@ describe('validateLeagueKeys (sdv-py validate_league_keys)', () => {
           excludeLeagues: e.exclude_leagues,
           leagueExampleArgs: e.league_example_args,
           leagueDefaults: e.league_defaults,
-          queryParams: def.queryParams,
+          leagueDefaultsWhen: e.league_defaults_when,
+          scope: e.scope ?? 'universal',
+          queryParams: def.queryParams.map((p, i) => ({ ...p, type: e.extra_params[i].type ?? 'str' })),
           path: e.path,
           pathParams: def.pathParams,
         });
