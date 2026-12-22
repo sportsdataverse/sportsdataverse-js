@@ -14,7 +14,7 @@
 // offline against the committed fixture instead (examples/_offline.mjs, logos skipped).
 // The workflow template is examples/workflows/rankings-ladder.yml.
 //
-// Sources: ESPN CDN — cdn.espn.com/core/college-football/rankings?xhr=1[&year=SEASON&week=WEEK]
+// Sources: ESPN CDN — cdn.espn.com/core/college-football/rankings?xhr=1[&year=SEASON&week=WEEK&seasontype=2]
 // Offline fixture: test/fixtures/espn/cdn/rankings_cfb.json.gz (2024 week 5).
 
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -29,7 +29,8 @@ if (!LIVE) await import('./_offline.mjs').then((m) => m.setup()); // repo-only: 
 const POLL = process.env.POLL || 'AP Top 25';
 const args = {};
 if (process.env.SEASON) args.season = Number(process.env.SEASON);
-if (process.env.WEEK) Object.assign(args, { week: Number(process.env.WEEK), season_type: 2 });
+if (process.env.WEEK) args.week = Number(process.env.WEEK);
+if (args.season || args.week) args.season_type = 2; // without it ESPN answers a web page, not data
 
 // One request: keep the raw page (for the week label below) and parse it with the same parser `parsed: true` uses.
 const raw = await sdv.cfb.espnCfbCdnRankings(args);

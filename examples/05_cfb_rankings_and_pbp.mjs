@@ -6,7 +6,7 @@
 // drives[] + scoringPlays[] instead of flat plays[], so ask for `drives`,
 // `drive_plays` (plays unrolled with drive_id / drive_sequence) or `scoring_plays`.
 //
-// Sources: ESPN CDN — cdn.espn.com/core/college-football/rankings?xhr=1&week=5
+// Sources: ESPN CDN — cdn.espn.com/core/college-football/rankings?xhr=1&week=5&seasontype=2
 //                     cdn.espn.com/core/college-football/playbyplay?xhr=1&gameId=401628551
 // Offline fixtures: test/fixtures/espn/cdn/rankings_cfb.json.gz, playbyplay_cfb.json.gz
 // (sdv-py captures, 2024 week 5 / Wisconsin at Oregon 2024-11-16).
@@ -17,7 +17,7 @@ import { printTable } from './_util.mjs';
 
 setup();
 
-const polls = await sdv.cfb.espnCfbCdnRankings({ week: 5, parsed: true });
+const polls = await sdv.cfb.espnCfbCdnRankings({ week: 5, season_type: 2, parsed: true });
 console.log(`${polls.length} poll entries across polls: ${[...new Set(polls.map((p) => p.poll_name))].join(' | ')}`);
 printTable(
   polls.filter((p) => p.poll_name === 'AP Top 25'),

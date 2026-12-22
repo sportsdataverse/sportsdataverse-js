@@ -310,13 +310,16 @@ export default {
      * @function
      * @param {*} year - Year (YYYY)
      * @param {*} week - Week
+     * @param {number} seasontype - Regular Season: 2, Postseason: 3 (sent with `year` or `week`; ESPN answers a web page
+     * instead of data when a year or week comes without it). The postseason poll needs `week: 1`; a year on its own gives week 1.
      * @returns json
      * @example
-     * const result = await sdv.cfb.getRankings(year = 2020, week = 4)
+     * const result = await sdv.cfb.getRankings({ year: 2020, week: 4 })
      */
-    getRankings: async function ({ year, week }: { year?: number | string | null; week?: number | string | null }) {
+    getRankings: async function ({ year, week, seasontype = 2 }: { year?: number | string | null; week?: number | string | null; seasontype?: number }) {
         // via espn_cfb_cdn_rankings (https; core request layer + error vocabulary)
-        const res = { data: (await espnCfbCdnRankings({ season: year || undefined, week: week || undefined })) };
+        const season_type = year || week ? seasontype : undefined;
+        const res = { data: (await espnCfbCdnRankings({ season: year || undefined, week: week || undefined, season_type })) };
         return res.data;
     },
     /**
