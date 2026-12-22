@@ -135,7 +135,9 @@ export interface WrapperDef {
    * ESPN only: per-league default query- and path-param values, keyed by league prefix
    * (sdv-py `league_defaults`, e.g. `{ mbb: { groups: 50 } }`). Applied between a
    * caller's value (which wins) and the param's own `default`. An explicit `null`
-   * from the caller opts out of the league default (sdv-py `groups=None`): nothing is sent.
+   * from the caller opts out of the league default (sdv-py `groups=None`): nothing is sent for a
+   * query param, or for a path param in an optional `[...]` segment, which drops. A path param
+   * outside one (`season_type`) keeps the league default: its place in the URL can't be left out.
    * A `null` league default sends nothing unless the caller passes a value (sdv-py
    * `active: None` for the leagues that answer HTTP 400 to `active`).
    */

@@ -13,13 +13,13 @@ export function toCamel(s: string): string {
 
 /**
  * Look a param up by its canonical (snake_case) name OR a camelCase alias, so
- * callers can pass either `{ event_id }` or `{ eventId }`.
+ * callers can pass either `{ event_id }` or `{ eventId }`. With `blankIsOmitted`,
+ * `''` counts as not given under either name.
  */
-function lookup(params: Record<string, any>, name: string): any {
-  if (params[name] !== undefined && params[name] !== null) return params[name];
-  const camel = toCamel(name);
-  if (camel !== name && params[camel] !== undefined && params[camel] !== null) {
-    return params[camel];
+function lookup(params: Record<string, any>, name: string, blankIsOmitted = false): any {
+  for (const key of [name, toCamel(name)]) {
+    const v = params[key];
+    if (v !== undefined && v !== null && !(blankIsOmitted && v === "")) return v;
   }
   return undefined;
 }
@@ -42,10 +42,10 @@ function cleanQuery(
     // For a league-defaulted param an explicit `null` sends nothing (sdv-py `groups=None`) and `''` counts as omitted;
     // so does `null` for a `nullOmits` param (some other league defaults it: sdv-py `active=None`).
     // `undefined` is "omitted". Any other param keeps the old fallback (null -> its own default).
-    const given = lookup(params, qp.name);
     const leagueDefault = leagueDefaults?.[qp.name];
-    const optOut = (leagueDefault !== undefined || qp.nullOmits) && (params[qp.name] === null || params[toCamel(qp.name)] === null);
-    const own = (leagueDefault !== undefined || qp.nullOmits) && given === '' ? undefined : given;
+    const leagueDefaulted = leagueDefault !== undefined || qp.nullOmits === true;
+    const optOut = leagueDefaulted && (params[qp.name] === null || params[toCamel(qp.name)] === null);
+    const own = lookup(params, qp.name, leagueDefaulted);
     const v = applyTransform(qp.transform, own ?? (optOut ? undefined : leagueDefault === undefined ? qp.default : leagueDefault), undefined, qp.name);
     if (v !== undefined && v !== null) out[qp.queryKey] = v;
   }
@@ -67,22 +67,21 @@ function buildPath(
   const byName = new Map(def.pathParams.map((p) => [p.name, p]));
   const leagueDefaults = def.leagueDefaults?.[cfg.prefix];
 
-  // Resolve a path token: explicit param -> `defaultFrom` param -> this league's
-  // default (sdv-py league_defaults REPLACES the param default) or `default` (each
-  // lookup accepts the snake_case name or a camelCase alias), then the param's
-  // `transform`. As in cleanQuery, `''` counts as omitted for a param some league
-  // defaults, and an explicit `null` on a `nullOmits` param drops its segment.
+  // Resolve a path token: explicit param -> an explicit `null` on a `nullOmits` param,
+  // which drops its segment -> `defaultFrom` param -> this league's default (sdv-py
+  // league_defaults REPLACES the param default) or `default` (each lookup accepts the
+  // snake_case name or a camelCase alias), then the param's `transform`. As in
+  // cleanQuery, `''` counts as omitted for a param some league defaults.
   const raw = (name: string): any => {
-    const v = lookup(params, name);
     const pp = byName.get(name);
     const leagueDefault = leagueDefaults?.[name];
-    const blank = v === '' && (leagueDefault !== undefined || pp?.nullOmits);
-    if (v !== undefined && v !== null && !blank) return v;
+    const v = lookup(params, name, leagueDefault !== undefined || pp?.nullOmits === true);
+    if (v !== undefined) return v;
+    if (pp?.nullOmits && (params[name] === null || params[toCamel(name)] === null)) return undefined;
     if (pp?.defaultFrom != null) {
       const from = lookup(params, pp.defaultFrom);
-      if (from !== undefined && from !== null) return from;
+      if (from !== undefined) return from;
     }
-    if (pp?.nullOmits && (params[name] === null || params[toCamel(name)] === null)) return undefined;
     return leagueDefault === undefined ? pp?.default : leagueDefault;
   };
   const resolve = (name: string): any => applyTransform(byName.get(name)?.transform, raw(name), undefined, name);

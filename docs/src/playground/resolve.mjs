@@ -118,17 +118,17 @@ function buildPath(def, league, params) {
   const byName = new Map((def.pathParams || []).map((p) => [p.name, p]));
   const leagueDefaults = def.leagueDefaults?.[league.prefix];
 
-  // caller's value, else `defaultFrom`, else this league's default (it REPLACES the param default), else the
-  // param's own; an explicit `null` on a `nullOmits` param drops its optional segment (mirrors src/core/espn.ts).
+  // caller's value, else nothing for an explicit `null` on a `nullOmits` param (its optional segment drops), else
+  // `defaultFrom`, else this league's default (it REPLACES the param default), else the param's own (mirrors src/core/espn.ts).
   const raw = (name) => {
     const v = lookup(params, name);
     if (v !== undefined) return v;
     const pp = byName.get(name);
+    if (pp && pp.nullOmits && (params[name] === null || params[toCamel(name)] === null)) return undefined;
     if (pp && pp.defaultFrom != null) {
       const from = lookup(params, pp.defaultFrom);
       if (from !== undefined) return from;
     }
-    if (pp && pp.nullOmits && (params[name] === null || params[toCamel(name)] === null)) return undefined;
     const leagueDefault = leagueDefaults?.[name];
     return leagueDefault === undefined ? pp?.default : leagueDefault;
   };

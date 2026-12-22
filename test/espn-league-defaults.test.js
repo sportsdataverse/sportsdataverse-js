@@ -194,6 +194,7 @@ describe('league default REPLACES the param default (made-up def: season_type de
 
   it("'' is omitted for a league-defaulted param, and null keeps the param default where there is no league default", () => {
     st({ season_type: '' }).should.equal(3);
+    st({ season_type: '', seasonType: 1 }).should.equal(1); // a blank name does not hide its alias
     st({ season_type: null }, nba, ENDPOINTS.leagues.find((l) => l.prefix === 'nba')).should.equal(2);
   });
 });
@@ -235,6 +236,7 @@ describe('league_defaults on a path param (sdv-py season_qbr: nfl group 9, cfb g
     path('nfl', { group_id: undefined }).should.equal('2025/types/2/groups/9/qbr/0');
     path('nfl', { group_id: '' }).should.equal('2025/types/2/groups/9/qbr/0');
     path('ufl', { group_id: '' }).should.equal('2025/types/2/qbr/0');
+    path('nfl', { group_id: '', groupId: 7 }).should.equal('2025/types/2/groups/7/qbr/0'); // a blank name does not hide its alias
   });
 
   it('an explicit null drops the optional segment (sdv-py group_id=None), in either case', () => {
@@ -242,6 +244,12 @@ describe('league_defaults on a path param (sdv-py season_qbr: nfl group 9, cfb g
     path('nfl', { groupId: null }).should.equal('2025/types/2/qbr/0');
     path('nfl', { group_id: null, groupId: 7 }).should.equal('2025/types/2/groups/7/qbr/0');
     path('ufl', { group_id: null }).should.equal('2025/types/2/qbr/0');
+  });
+
+  it('an explicit null drops the segment even where a `defaultFrom` param has a value', () => {
+    const pathParams = def.pathParams.map((p) => (p.name === 'group_id' ? { ...p, defaultFrom: 'season' } : p));
+    path('nfl', { group_id: null }, { pathParams }).should.equal('2025/types/2/qbr/0');
+    path('nfl', {}, { pathParams }).should.equal('2025/types/2/groups/2025/qbr/0');
   });
 
   it('a null league default sends no segment unless the caller passes a value', () => {
