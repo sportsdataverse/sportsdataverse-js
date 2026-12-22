@@ -46,7 +46,7 @@
 # A family with an overlay/<family>.yaml gets it merged on top.
 source:
   repo: sportsdataverse/sportsdataverse-py
-  ref: ab566ac7ee19a1865091a40ac5a840779e7ace3c
+  ref: 3fa88e8fe803ecd8bad145dc05a7e02247d70789
 
 # Copied verbatim (no transform, not generated here).
 # espn_rename_map.yaml: sdv-py's curated ESPN renames, read by generate.mjs.

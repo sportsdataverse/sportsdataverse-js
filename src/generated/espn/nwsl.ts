@@ -67,6 +67,7 @@ import type {
   EspnInjuriesParams,
   EspnLeadersCoreParams,
   EspnLeadersParams,
+  EspnLeagueCalendarParams,
   EspnLeagueNotesParams,
   EspnLeagueRootParams,
   EspnNewsParams,
@@ -78,6 +79,7 @@ import type {
   EspnSeasonCoachesParams,
   EspnSeasonDraftParams,
   EspnSeasonDraftRoundPicksParams,
+  EspnSeasonDraftRoundsParams,
   EspnSeasonFreeagentsParams,
   EspnSeasonFuturesParams,
   EspnSeasonGroupChildrenParams,
@@ -143,7 +145,13 @@ const ATHLETE_AWARDS_DEF: WrapperDef = {
       "name": "athlete_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [
+    {
+      "name": "limit",
+      "queryKey": "limit",
+      "default": 500
+    }
+  ]
 };
 /**
  * NWSL — player awards (ESPN sports.core.api.espn.com (core v2)).
@@ -151,6 +159,7 @@ const ATHLETE_AWARDS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/athletes/{athlete_id}/awards`
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
+ * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslPlayerAwards({ athlete_id: '…' });
@@ -163,7 +172,7 @@ export const espn_nwsl_player_awards = espnNwslPlayerAwards;
 
 const ATHLETE_BIO_DEF: WrapperDef = {
   "short": "athlete_bio",
-  "family": "site_v2",
+  "family": "web_v3",
   "scope": "universal",
   "path": "/{sport}/{league}/athletes/{athlete_id}/bio",
   "pathParams": [
@@ -174,17 +183,17 @@ const ATHLETE_BIO_DEF: WrapperDef = {
   "queryParams": []
 };
 /**
- * NWSL — player bio (ESPN site.api.espn.com).
+ * NWSL — player bio (ESPN site.web.api.espn.com (web v3)).
  *
- * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}/bio`
+ * **Endpoint:** `GET https://site.web.api.espn.com/apis/common/v3/sports/soccer/usa.nwsl/athletes/{athlete_id}/bio`
  *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (`team_history`, `awards`); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslPlayerBio({ athlete_id: '…' });
- * @see https://js.sportsdataverse.org/docs/nwsl/reference/site#espnnwslplayerbio
+ * @see https://js.sportsdataverse.org/docs/nwsl/reference/web#espnnwslplayerbio
  */
-export const espnNwslPlayerBio: Wrapper<Row[], EspnAthleteBioParams> = (params: WrapperParams = {}) =>
+export const espnNwslPlayerBio: Wrapper<ParsedTables, EspnAthleteBioParams> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_BIO_DEF, CFG, params);
 /** snake_case alias of {@link espnNwslPlayerBio} (py/R parity). */
 export const espn_nwsl_player_bio = espnNwslPlayerBio;
@@ -356,22 +365,30 @@ const ATHLETE_INFO_DEF: WrapperDef = {
       "name": "athlete_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "athlete_core",
+    "note": "ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes (2026-12-15). The Core v2 athlete document carries the same profile (name, team, position, status, draft, headshot)."
+  }
 };
 /**
  * NWSL — player info (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/athletes/{athlete_id}`
  *
+ * Deprecated: warns once per process when called. Use {@link espnNwslPlayerCore} instead. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes (2026-12-15). The Core v2 athlete document carries the same profile (name, team, position, status, draft, headshot).
+ *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslPlayerInfo({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/site#espnnwslplayerinfo
+ * @see {@link espnNwslPlayerCore} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnNwslPlayerCore} instead. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes (2026-12-15). The Core v2 athlete document carries the same profile (name, team, position, status, draft, headshot).
  */
 export const espnNwslPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_INFO_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslPlayerInfo} (py/R parity). */
+/** snake_case alias of {@link espnNwslPlayerInfo} (py/R parity). @deprecated Use {@link espnNwslPlayerCore} instead. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes (2026-12-15). The Core v2 athlete document carries the same profile (name, team, position, status, draft, headshot). */
 export const espn_nwsl_player_info = espnNwslPlayerInfo;
 
 const ATHLETE_NEWS_DEF: WrapperDef = {
@@ -420,22 +437,28 @@ const ATHLETE_NOTES_DEF: WrapperDef = {
       "name": "athlete_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "note": "ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15), and the athlete document links no notes route."
+  }
 };
 /**
  * NWSL — player notes (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/athletes/{athlete_id}/notes`
  *
+ * Deprecated: warns once per process when called. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15), and the athlete document links no notes route.
+ *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslPlayerNotes({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/core#espnnwslplayernotes
+ * @deprecated ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15), and the athlete document links no notes route.
  */
 export const espnNwslPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_NOTES_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslPlayerNotes} (py/R parity). */
+/** snake_case alias of {@link espnNwslPlayerNotes} (py/R parity). @deprecated ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15), and the athlete document links no notes route. */
 export const espn_nwsl_player_notes = espnNwslPlayerNotes;
 
 const ATHLETE_OVERVIEW_DEF: WrapperDef = {
@@ -476,22 +499,28 @@ const ATHLETE_RECORDS_DEF: WrapperDef = {
       "name": "athlete_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "note": "ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15)."
+  }
 };
 /**
  * NWSL — player records (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/athletes/{athlete_id}/records`
  *
+ * Deprecated: warns once per process when called. ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15).
+ *
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslPlayerRecords({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/core#espnnwslplayerrecords
+ * @deprecated ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15).
  */
 export const espnNwslPlayerRecords: Wrapper<Row[], EspnAthleteRecordsParams> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_RECORDS_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslPlayerRecords} (py/R parity). */
+/** snake_case alias of {@link espnNwslPlayerRecords} (py/R parity). @deprecated ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15). */
 export const espn_nwsl_player_records = espnNwslPlayerRecords;
 
 const ATHLETE_SEASONS_DEF: WrapperDef = {
@@ -763,21 +792,29 @@ const CALENDAR_DEF: WrapperDef = {
   "scope": "universal",
   "path": "/{sport}/{league}/calendar",
   "pathParams": [],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "league_calendar",
+    "note": "ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The Core v2 league calendar lists the season's game days, and its sections frame the season types and weeks."
+  }
 };
 /**
  * NWSL — calendar (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/calendar`
  *
+ * Deprecated: warns once per process when called. Use {@link espnNwslLeagueCalendar} instead. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The Core v2 league calendar lists the season's game days, and its sections frame the season types and weeks.
+ *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslCalendar({});
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/site#espnnwslcalendar
+ * @see {@link espnNwslLeagueCalendar} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnNwslLeagueCalendar} instead. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The Core v2 league calendar lists the season's game days, and its sections frame the season types and weeks.
  */
 export const espnNwslCalendar: Wrapper<Row[], EspnCalendarParams> = (params: WrapperParams = {}) =>
   callWrapper(CALENDAR_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslCalendar} (py/R parity). */
+/** snake_case alias of {@link espnNwslCalendar} (py/R parity). @deprecated Use {@link espnNwslLeagueCalendar} instead. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The Core v2 league calendar lists the season's game days, and its sections frame the season types and weeks. */
 export const espn_nwsl_calendar = espnNwslCalendar;
 
 const COACH_DEF: WrapperDef = {
@@ -846,7 +883,7 @@ const COACH_SEASON_DEF: WrapperDef = {
   "short": "coach_season",
   "family": "core_v2",
   "scope": "universal",
-  "path": "/{sport}/leagues/{league}/coaches/{coach_id}/seasons/{season}",
+  "path": "/{sport}/leagues/{league}/seasons/{season}/coaches/{coach_id}",
   "pathParams": [
     {
       "name": "coach_id"
@@ -860,7 +897,7 @@ const COACH_SEASON_DEF: WrapperDef = {
 /**
  * NWSL — coach season (ESPN sports.core.api.espn.com (core v2)).
  *
- * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/coaches/{coach_id}/seasons/{season}`
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/seasons/{season}/coaches/{coach_id}`
  *
  * @param params.coach_id - `number | string` — the ESPN coach id.
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
@@ -903,13 +940,19 @@ const DRAFT_DEF: WrapperDef = {
   "scope": "universal",
   "path": "/{sport}/{league}/draft",
   "pathParams": [],
-  "queryParams": []
+  "queryParams": [
+    {
+      "name": "season",
+      "queryKey": "season"
+    }
+  ]
 };
 /**
  * NWSL — draft (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/draft`
  *
+ * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslDraft({});
@@ -1134,7 +1177,7 @@ const EVENT_COMPETITOR_RECORD_DEF: WrapperDef = {
   "short": "event_competitor_record",
   "family": "core_v2",
   "scope": "universal",
-  "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/record",
+  "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/records",
   "pathParams": [
     {
       "name": "event_id"
@@ -1153,7 +1196,7 @@ const EVENT_COMPETITOR_RECORD_DEF: WrapperDef = {
 /**
  * NWSL — game team record (ESPN sports.core.api.espn.com (core v2)).
  *
- * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/events/{event_id}/competitions/{cid}/competitors/{team_id}/record`
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/events/{event_id}/competitions/{cid}/competitors/{team_id}/records`
  *
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
@@ -1648,10 +1691,13 @@ const EVENT_PROPBETS_DEF: WrapperDef = {
   "short": "event_propbets",
   "family": "core_v2",
   "scope": "universal",
-  "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/propbets",
+  "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/odds/{provider_id}/propBets",
   "pathParams": [
     {
       "name": "event_id"
+    },
+    {
+      "name": "provider_id"
     },
     {
       "name": "cid",
@@ -1659,18 +1705,26 @@ const EVENT_PROPBETS_DEF: WrapperDef = {
       "defaultFrom": "event_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [
+    {
+      "name": "limit",
+      "queryKey": "limit",
+      "default": 500
+    }
+  ]
 };
 /**
  * NWSL — game propbets (ESPN sports.core.api.espn.com (core v2)).
  *
- * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/events/{event_id}/competitions/{cid}/propbets`
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/events/{event_id}/competitions/{cid}/odds/{provider_id}/propBets`
  *
  * @param params.event_id - `number | string` — the ESPN event (game) id.
+ * @param params.provider_id - `number | string` — ESPN odds provider id (`100` is DraftKings); the `provider_id` column of the `event_odds` wrapper lists the books quoting the game.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
+ * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.nwsl.espnNwslGamePropbets({ event_id: '…' });
+ * @example await sdv.nwsl.espnNwslGamePropbets({ event_id: '…', provider_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/core#espnnwslgamepropbets
  */
 export const espnNwslGamePropbets: Wrapper<Row[], EspnEventPropbetsParams> = (params: WrapperParams = {}) =>
@@ -1693,12 +1747,18 @@ const EVENT_SCORINGPLAYS_DEF: WrapperDef = {
       "defaultFrom": "event_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "summary",
+    "note": "ESPN answered HTTP 404 for a played game in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15), and the competition document links no scoringplays route. The game summary has them: football in its scoring_plays frame, other sports in its plays rows where scoring_play is true."
+  }
 };
 /**
  * NWSL — game scoringplays (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/events/{event_id}/competitions/{cid}/scoringplays`
+ *
+ * Deprecated: warns once per process when called. Use {@link espnNwslSummary} instead. ESPN answered HTTP 404 for a played game in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15), and the competition document links no scoringplays route. The game summary has them: football in its scoring_plays frame, other sports in its plays rows where scoring_play is true.
  *
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
@@ -1706,10 +1766,12 @@ const EVENT_SCORINGPLAYS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslGameScoringplays({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/core#espnnwslgamescoringplays
+ * @see {@link espnNwslSummary} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnNwslSummary} instead. ESPN answered HTTP 404 for a played game in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15), and the competition document links no scoringplays route. The game summary has them: football in its scoring_plays frame, other sports in its plays rows where scoring_play is true.
  */
 export const espnNwslGameScoringplays: Wrapper<Row[], EspnEventScoringplaysParams> = (params: WrapperParams = {}) =>
   callWrapper(EVENT_SCORINGPLAYS_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslGameScoringplays} (py/R parity). */
+/** snake_case alias of {@link espnNwslGameScoringplays} (py/R parity). @deprecated Use {@link espnNwslSummary} instead. ESPN answered HTTP 404 for a played game in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15), and the competition document links no scoringplays route. The game summary has them: football in its scoring_plays frame, other sports in its plays rows where scoring_play is true. */
 export const espn_nwsl_game_scoringplays = espnNwslGameScoringplays;
 
 const EVENT_SITUATION_DEF: WrapperDef = {
@@ -2015,27 +2077,63 @@ export const espnNwslLeadersCore: Wrapper<Row[], EspnLeadersCoreParams> = (param
 /** snake_case alias of {@link espnNwslLeadersCore} (py/R parity). */
 export const espn_nwsl_leaders_core = espnNwslLeadersCore;
 
+const LEAGUE_CALENDAR_DEF: WrapperDef = {
+  "short": "league_calendar",
+  "family": "core_v2",
+  "scope": "universal",
+  "path": "/{sport}/leagues/{league}/calendar/{calendar_type}",
+  "pathParams": [
+    {
+      "name": "calendar_type",
+      "required": false,
+      "default": "ondays"
+    }
+  ],
+  "queryParams": []
+};
+/**
+ * NWSL — league calendar (ESPN sports.core.api.espn.com (core v2)).
+ *
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/calendar/{calendar_type}`
+ *
+ * @param params.calendar_type - `number | string` — `ondays` (days with games, the default), `offdays`, or ESPN's `whitelist` / `blacklist` date lists; optional; default `ondays`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
+ * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (`dates`, `sections`); the raw ESPN payload (`unknown`) otherwise.
+ * @example await sdv.nwsl.espnNwslLeagueCalendar({  });
+ * @see https://js.sportsdataverse.org/docs/nwsl/reference/core#espnnwslleaguecalendar
+ */
+export const espnNwslLeagueCalendar: Wrapper<ParsedTables, EspnLeagueCalendarParams> = (params: WrapperParams = {}) =>
+  callWrapper(LEAGUE_CALENDAR_DEF, CFG, params);
+/** snake_case alias of {@link espnNwslLeagueCalendar} (py/R parity). */
+export const espn_nwsl_league_calendar = espnNwslLeagueCalendar;
+
 const LEAGUE_NOTES_DEF: WrapperDef = {
   "short": "league_notes",
   "family": "core_v2",
   "scope": "universal",
   "path": "/{sport}/leagues/{league}/notes",
   "pathParams": [],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "note": "ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15; also zero in all eight on 2026-10-07)."
+  }
 };
 /**
  * NWSL — league notes (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/notes`
  *
+ * Deprecated: warns once per process when called. ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15; also zero in all eight on 2026-10-07).
+ *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslLeagueNotes({});
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/core#espnnwslleaguenotes
+ * @deprecated ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15; also zero in all eight on 2026-10-07).
  */
 export const espnNwslLeagueNotes: Wrapper<Row[], EspnLeagueNotesParams> = (params: WrapperParams = {}) =>
   callWrapper(LEAGUE_NOTES_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslLeagueNotes} (py/R parity). */
+/** snake_case alias of {@link espnNwslLeagueNotes} (py/R parity). @deprecated ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15; also zero in all eight on 2026-10-07). */
 export const espn_nwsl_league_notes = espnNwslLeagueNotes;
 
 const LEAGUE_ROOT_DEF: WrapperDef = {
@@ -2357,12 +2455,18 @@ const SEASON_DRAFT_ROUND_PICKS_DEF: WrapperDef = {
       "name": "round_num"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "season_draft_rounds",
+    "note": "ESPN answered HTTP 404 for round 1 of the latest draft in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The draft's rounds route lists every round with its picks; filter it by round_number."
+  }
 };
 /**
  * NWSL — season draft round picks (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/seasons/{season}/draft/rounds/{round_num}/picks`
+ *
+ * Deprecated: warns once per process when called. Use {@link espnNwslSeasonDraftRounds} instead. ESPN answered HTTP 404 for round 1 of the latest draft in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The draft's rounds route lists every round with its picks; filter it by round_number.
  *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.round_num - `number | string` — the `{round_num}` path segment.
@@ -2370,11 +2474,41 @@ const SEASON_DRAFT_ROUND_PICKS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslSeasonDraftRoundPicks({ season: '…', round_num: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/core#espnnwslseasondraftroundpicks
+ * @see {@link espnNwslSeasonDraftRounds} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnNwslSeasonDraftRounds} instead. ESPN answered HTTP 404 for round 1 of the latest draft in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The draft's rounds route lists every round with its picks; filter it by round_number.
  */
 export const espnNwslSeasonDraftRoundPicks: Wrapper<Row[], EspnSeasonDraftRoundPicksParams> = (params: WrapperParams = {}) =>
   callWrapper(SEASON_DRAFT_ROUND_PICKS_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslSeasonDraftRoundPicks} (py/R parity). */
+/** snake_case alias of {@link espnNwslSeasonDraftRoundPicks} (py/R parity). @deprecated Use {@link espnNwslSeasonDraftRounds} instead. ESPN answered HTTP 404 for round 1 of the latest draft in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The draft's rounds route lists every round with its picks; filter it by round_number. */
 export const espn_nwsl_season_draft_round_picks = espnNwslSeasonDraftRoundPicks;
+
+const SEASON_DRAFT_ROUNDS_DEF: WrapperDef = {
+  "short": "season_draft_rounds",
+  "family": "core_v2",
+  "scope": "universal",
+  "path": "/{sport}/leagues/{league}/seasons/{season}/draft/rounds",
+  "pathParams": [
+    {
+      "name": "season"
+    }
+  ],
+  "queryParams": []
+};
+/**
+ * NWSL — season draft rounds (ESPN sports.core.api.espn.com (core v2)).
+ *
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/seasons/{season}/draft/rounds`
+ *
+ * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
+ * @example await sdv.nwsl.espnNwslSeasonDraftRounds({ season: '…' });
+ * @see https://js.sportsdataverse.org/docs/nwsl/reference/core#espnnwslseasondraftrounds
+ */
+export const espnNwslSeasonDraftRounds: Wrapper<Row[], EspnSeasonDraftRoundsParams> = (params: WrapperParams = {}) =>
+  callWrapper(SEASON_DRAFT_ROUNDS_DEF, CFG, params);
+/** snake_case alias of {@link espnNwslSeasonDraftRounds} (py/R parity). */
+export const espn_nwsl_season_draft_rounds = espnNwslSeasonDraftRounds;
 
 const SEASON_FREEAGENTS_DEF: WrapperDef = {
   "short": "season_freeagents",
@@ -2386,22 +2520,30 @@ const SEASON_FREEAGENTS_DEF: WrapperDef = {
       "name": "season"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "transactions",
+    "note": "ESPN answered zero items for nfl, cfb, mlb and nhl (seasons 2025 to 2027) and HTTP 400 (\"FreeAgent not supported\") for nba, wnba, mbb and wbb (2026-12-15); hoopR documents the route as dead since 2026-05. Signings appear in the league transactions feed."
+  }
 };
 /**
  * NWSL — season freeagents (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl/seasons/{season}/freeagents`
  *
+ * Deprecated: warns once per process when called. Use {@link espnNwslTransactions} instead. ESPN answered zero items for nfl, cfb, mlb and nhl (seasons 2025 to 2027) and HTTP 400 ("FreeAgent not supported") for nba, wnba, mbb and wbb (2026-12-15); hoopR documents the route as dead since 2026-05. Signings appear in the league transactions feed.
+ *
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslSeasonFreeagents({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/core#espnnwslseasonfreeagents
+ * @see {@link espnNwslTransactions} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnNwslTransactions} instead. ESPN answered zero items for nfl, cfb, mlb and nhl (seasons 2025 to 2027) and HTTP 400 ("FreeAgent not supported") for nba, wnba, mbb and wbb (2026-12-15); hoopR documents the route as dead since 2026-05. Signings appear in the league transactions feed.
  */
 export const espnNwslSeasonFreeagents: Wrapper<Row[], EspnSeasonFreeagentsParams> = (params: WrapperParams = {}) =>
   callWrapper(SEASON_FREEAGENTS_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslSeasonFreeagents} (py/R parity). */
+/** snake_case alias of {@link espnNwslSeasonFreeagents} (py/R parity). @deprecated Use {@link espnNwslTransactions} instead. ESPN answered zero items for nfl, cfb, mlb and nhl (seasons 2025 to 2027) and HTTP 400 ("FreeAgent not supported") for nba, wnba, mbb and wbb (2026-12-15); hoopR documents the route as dead since 2026-05. Signings appear in the league transactions feed. */
 export const espn_nwsl_season_freeagents = espnNwslSeasonFreeagents;
 
 const SEASON_FUTURES_DEF: WrapperDef = {
@@ -3317,7 +3459,7 @@ const TEAM_HISTORY_DEF: WrapperDef = {
   ],
   "queryParams": [],
   "deprecation": {
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route."
   }
 };
 /**
@@ -3325,18 +3467,18 @@ const TEAM_HISTORY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/history`
  *
- * Deprecated: warns once per process when called. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+ * Deprecated: warns once per process when called. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route.
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.nwsl.espnNwslTeamHistory({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/site#espnnwslteamhistory
- * @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+ * @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route.
  */
 export const espnNwslTeamHistory: Wrapper<Row[], EspnTeamHistoryParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_HISTORY_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslTeamHistory} (py/R parity). @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route. */
+/** snake_case alias of {@link espnNwslTeamHistory} (py/R parity). @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route. */
 export const espn_nwsl_team_history = espnNwslTeamHistory;
 
 const TEAM_INJURIES_DEF: WrapperDef = {
@@ -3388,7 +3530,7 @@ const TEAM_LEADERS_DEF: WrapperDef = {
   "queryParams": [],
   "deprecation": {
     "replacement": "season_type_leaders",
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders."
   }
 };
 /**
@@ -3396,7 +3538,7 @@ const TEAM_LEADERS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/leaders`
  *
- * Deprecated: warns once per process when called. Use {@link espnNwslSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
+ * Deprecated: warns once per process when called. Use {@link espnNwslSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
@@ -3404,11 +3546,11 @@ const TEAM_LEADERS_DEF: WrapperDef = {
  * @example await sdv.nwsl.espnNwslTeamLeaders({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/site#espnnwslteamleaders
  * @see {@link espnNwslSeasonTypeLeaders} — its replacement; this wrapper is deprecated.
- * @deprecated Use {@link espnNwslSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
+ * @deprecated Use {@link espnNwslSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
  */
 export const espnNwslTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_LEADERS_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslTeamLeaders} (py/R parity). @deprecated Use {@link espnNwslSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
+/** snake_case alias of {@link espnNwslTeamLeaders} (py/R parity). @deprecated Use {@link espnNwslSeasonTypeLeaders} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
 export const espn_nwsl_team_leaders = espnNwslTeamLeaders;
 
 const TEAM_NEWS_DEF: WrapperDef = {
@@ -3467,7 +3609,7 @@ const TEAM_RECORD_DEF: WrapperDef = {
   "queryParams": [],
   "deprecation": {
     "replacement": "team",
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its record.items)."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The team document carries the record (its record.items)."
   }
 };
 /**
@@ -3475,7 +3617,7 @@ const TEAM_RECORD_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/record`
  *
- * Deprecated: warns once per process when called. Use {@link espnNwslTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+ * Deprecated: warns once per process when called. Use {@link espnNwslTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The team document carries the record (its `record.items`).
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
@@ -3483,11 +3625,11 @@ const TEAM_RECORD_DEF: WrapperDef = {
  * @example await sdv.nwsl.espnNwslTeamRecord({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/site#espnnwslteamrecord
  * @see {@link espnNwslTeam} — its replacement; this wrapper is deprecated.
- * @deprecated Use {@link espnNwslTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+ * @deprecated Use {@link espnNwslTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The team document carries the record (its `record.items`).
  */
 export const espnNwslTeamRecord: Wrapper<Row[], EspnTeamRecordParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_RECORD_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslTeamRecord} (py/R parity). @deprecated Use {@link espnNwslTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
+/** snake_case alias of {@link espnNwslTeamRecord} (py/R parity). @deprecated Use {@link espnNwslTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The team document carries the record (its `record.items`). */
 export const espn_nwsl_team_record = espnNwslTeamRecord;
 
 const TEAM_ROSTER_DEF: WrapperDef = {
@@ -3572,7 +3714,7 @@ const TEAM_TRANSACTIONS_DEF: WrapperDef = {
   "queryParams": [],
   "deprecation": {
     "replacement": "transactions",
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The league feed lists every team; filter it by team."
   }
 };
 /**
@@ -3580,7 +3722,7 @@ const TEAM_TRANSACTIONS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/usa.nwsl/teams/{team_id}/transactions`
  *
- * Deprecated: warns once per process when called. Use {@link espnNwslTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+ * Deprecated: warns once per process when called. Use {@link espnNwslTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The league feed lists every team; filter it by team.
  *
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
@@ -3588,11 +3730,11 @@ const TEAM_TRANSACTIONS_DEF: WrapperDef = {
  * @example await sdv.nwsl.espnNwslTeamTransactions({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/site#espnnwslteamtransactions
  * @see {@link espnNwslTransactions} — its replacement; this wrapper is deprecated.
- * @deprecated Use {@link espnNwslTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+ * @deprecated Use {@link espnNwslTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The league feed lists every team; filter it by team.
  */
 export const espnNwslTeamTransactions: Wrapper<Row[], EspnTeamTransactionsParams> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_TRANSACTIONS_DEF, CFG, params);
-/** snake_case alias of {@link espnNwslTeamTransactions} (py/R parity). @deprecated Use {@link espnNwslTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team. */
+/** snake_case alias of {@link espnNwslTeamTransactions} (py/R parity). @deprecated Use {@link espnNwslTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The league feed lists every team; filter it by team. */
 export const espn_nwsl_team_transactions = espnNwslTeamTransactions;
 
 const TEAMS_CORE_DEF: WrapperDef = {

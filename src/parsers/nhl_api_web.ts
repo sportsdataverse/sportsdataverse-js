@@ -17,25 +17,13 @@
 // (MULTI_TABLE_SECTIONS). The every-frame forms are exported as
 // `parse_nhl_web_right_rail_tables` / `parse_nhl_web_club_stats_tables`.
 
-import { normalize } from "./_normalize.js";
+import { isErrorEnvelope, normalize } from "./_normalize.js";
 import { pickSection } from "./_frames.js";
 import type { ParserRow } from "../core/types.js";
 
 /** Is `v` a plain object (not null, not an array)? */
 function isPlainObject(v: any): boolean {
   return v !== null && typeof v === "object" && !Array.isArray(v);
-}
-
-/**
- * sdv-py `_error_envelope_code`: a body of exactly `{code, message}` with an HTTP
- * 4xx/5xx `code` is an error, not data.
- */
-function isErrorEnvelope(raw: Record<string, any>): boolean {
-  const keys = Object.keys(raw);
-  return (
-    keys.length === 2 && "code" in raw && "message" in raw &&
-    Number.isInteger(raw.code) && raw.code >= 400 && raw.code <= 599
-  );
 }
 
 /** A data object for a single-row parser: not empty and not an error envelope (py `_as_dict`). */

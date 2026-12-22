@@ -4,6 +4,12 @@ sidebar_label: Dataset loaders
 sidebar_position: 1
 ---
 
+:::danger Breaking in Unreleased
+
+- **Four cfb usage loaders start later** — `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from 2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws. ([changelog](/CHANGELOG#four-cfb-usage-loaders-start-later))
+
+:::
+
 :::danger Breaking in 4.0.0
 
 - **Integer id columns are decimal strings** — Every id column of integers (`id`, `*_id`, `game_pk`, `playerId`, …) comes back as exact decimal strings on every surface — parsers, producers, loaders, HockeyTech analytics. Compare and join ids as strings; `Number(row.game_id)` for a safe number back. ([changelog](/CHANGELOG#integer-id-columns-are-decimal-strings-everywhere))
@@ -68,7 +74,7 @@ const rows = await sdv.pwhl.loadPhfPbp({ seasons: 2023, columns: ['game_id', 'pe
 
 | col_name | type | description |
 |---|---|---|
-| `play_type` | `string` |  |
+| `play_type` | `string` | Category of the play-by-play event (e.g., "Goalie", "Faceoff", "Shot", "Goal"). |
 | `team` | `string` | Team name. |
 | `time` | `string` | Game clock at infraction (MM:SS). |
 | `play_description` | `string` | Free-text description of the play as published by the league. |
@@ -88,7 +94,7 @@ const rows = await sdv.pwhl.loadPhfPbp({ seasons: 2023, columns: ['game_id', 'pe
 | `away_goalie` | `string` | Name of the away goalie on the ice. |
 | `away_goalie_jersey` | `string` | Jersey number of the away goaltender on the ice. |
 | `goalie_change` | `string` | True when the play records a goaltender change. |
-| `penalty` | `number` |  |
+| `penalty` | `number` | Indicator equal to 1 when the play is a penalty and 0 otherwise. |
 | `on_ice_situation` | `string` | Strength situation on the ice for the play (e.g. even strength, power play). |
 | `score` | `string` | Final score string. |
 | `minute_start` | `number` | Minute mark of the period when the event started. |
@@ -99,8 +105,8 @@ const rows = await sdv.pwhl.loadPhfPbp({ seasons: 2023, columns: ['game_id', 'pe
 | `home_goals` | `string` | Home goals in the period. |
 | `sec_from_start` | `number` | Seconds elapsed since the start of the game. |
 | `power_play_seconds` | `number` | Elapsed seconds of the power play at this play. |
-| `time_elapsed` | `string` |  |
-| `time_remaining` | `string` |  |
+| `time_elapsed` | `string` | Game-clock time elapsed in the period at the play, as an "MM:SS" string (e.g., "00:27"). |
+| `time_remaining` | `string` | Game-clock time remaining in the period at the play, as an "MM:SS" string (e.g., "19:33"). |
 | `player_name_1` | `string` | Name of the player in slot 1 of the play's participant list. |
 | `player_jersey_1` | `string` | Jersey number of the player in slot 1 of the play's participant list. |
 | `home_skaters` | `number` | Number of home skaters on the ice. |
@@ -109,9 +115,9 @@ const rows = await sdv.pwhl.loadPhfPbp({ seasons: 2023, columns: ['game_id', 'pe
 | `home_goalie_jersey` | `string` | Jersey number of the home goaltender on the ice. |
 | `player_name_2` | `string` | Name of the player in slot 2 of the play's participant list. |
 | `player_jersey_2` | `string` | Jersey number of the player in slot 2 of the play's participant list. |
-| `shot_result` | `string` |  |
+| `shot_result` | `string` | Shot outcome: "made" on goal plays, otherwise "saved", "blocked" or "failed attempt" when the play description contains that phrase; null when it contains none of them, which covers most non-shot plays. |
 | `goalie_involved` | `string` | Name of the goaltender involved in the play. |
-| `penalty_type` | `string` |  |
+| `penalty_type` | `string` | Infraction called on a penalty play (e.g., "Hooking", "Tripping"); null on plays that are not penalties. |
 | `penalty_level` | `string` | Severity classification of the penalty (e.g. minor, major). |
 | `penalty_length` | `string` | Penalty length in minutes. |
 | `start_power_play` | `number` | True on the play where a power play begins. |
@@ -180,7 +186,7 @@ const rows = await sdv.pwhl.loadPhfPlayerBoxscores({ seasons: 2023 });
 | `penalty_minutes` | `number` | Penalty minutes. |
 | `plus_minus` | `number` | Plus/minus rating. |
 | `shots_on_goal` | `number` | Shots on goal. |
-| `blocks` | `number` |  |
+| `blocks` | `number` | Blocks credited to the skater in the game (the box score's skater-table "Blk" column, separate from shots_blocked); null on goalie rows, which come from the goalie table. |
 | `giveaways` | `number` | Giveaways. |
 | `takeaways` | `number` | Takeaways. |
 | `faceoffs_won_lost` | `string` | Faceoffs won and lost, as the league's combined won-lost string. |
@@ -262,7 +268,7 @@ const rows = await sdv.pwhl.loadPhfSchedules({ seasons: 2023 });
 | `home_division_id` | `string` | League identifier for the home team's division. |
 | `home_division` | `string` | Home team division. |
 | `away_division_id` | `string` | League identifier for the away team's division. |
-| `away_division` | `string` |  |
+| `away_division` | `string` | Name of the away team's division as the league's schedule feed labels it; in the 2023 release every game reads "PHF", the league name. |
 | `home_score` | `number` | Home team final score. |
 | `away_score` | `number` | Away team final score. |
 | `home_shots` | `number` | Home team shots in the period. |
@@ -279,14 +285,14 @@ const rows = await sdv.pwhl.loadPhfSchedules({ seasons: 2023 });
 | `game_type` | `string` | Game type the row belongs to. |
 | `notes` | `string` | Notes flag for the pick. |
 | `status` | `string` | Status string (e.g. captain markers). |
-| `overtime` | `boolean` |  |
+| `overtime` | `boolean` | True when the game went to overtime. |
 | `shootout` | `boolean` | Whether shootout data is available. |
 | `allow_players` | `boolean` | League flag for whether player-level detail is published for the game. |
 | `tickets_url` | `string` | Link to purchase tickets for the game. |
 | `watch_live_url` | `string` | Link to the live broadcast of the game. |
 | `external_url` | `boolean` | League-published external link for the game. |
 | `has_play_by_play` | `boolean` | True when a play-by-play feed exists for the game. |
-| `highlight_color` | `boolean` | Display colour the league uses for the game in its schedule UI. |
+| `highlight_color` | `boolean` | Display color the league uses for the game in its schedule UI. |
 | `attendance` | `number` | Game attendance. |
 | `date_group` | `Date` | League grouping key for the game's date, used to bucket a slate. |
 | `winner` | `string` | Whether this competitor won the game. |

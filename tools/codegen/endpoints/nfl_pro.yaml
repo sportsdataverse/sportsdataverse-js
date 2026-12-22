@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@ab566ac7ee19a1865091a40ac5a840779e7ace3c
+# VENDORED from sportsdataverse/sportsdataverse-py@3fa88e8fe803ecd8bad145dc05a7e02247d70789
 # tools/codegen/endpoints/nflpro.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/nfl_pro.yaml; shared changes land in sdv-py first.

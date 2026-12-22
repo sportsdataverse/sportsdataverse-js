@@ -1,0 +1,38 @@
+# Columns of sdv-py's `parse_team_depthcharts` at the vendor pin (tools/codegen/vendor/upstream/schemas/team_depthcharts.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# One row per athlete slot of a Site v2 team depth chart.
+schema: team_depthcharts
+kind: dataframe
+columns:
+- name: season
+  type: integer
+- name: season_type
+  type: integer
+- name: team_id
+  type: character
+- name: team_display_name
+  type: character
+- name: team_abbreviation
+  type: character
+- name: group_id
+  type: character
+- name: group_name
+  type: character
+- name: position_slot
+  type: character
+- name: position_id
+  type: character
+- name: position_abbreviation
+  type: character
+- name: position_name
+  type: character
+- name: depth_rank
+  type: integer
+- name: athlete_id
+  type: character
+- name: athlete_display_name
+  type: character
+- name: athlete_short_name
+  type: character
+- name: espn_timestamp
+  type: character

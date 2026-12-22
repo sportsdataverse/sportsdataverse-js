@@ -37,7 +37,7 @@ import { registerUtilityDocs, utilitiesCoverage, utilitiesSidebar, loadUtilities
 import { architectureSidebar, registerArchitectureDocs } from "./architecture.mjs";
 import { renderSourcesJson } from "./sources.mjs";
 import { optionalSegmentParams, validateLeagueKeys } from "./league-keys.mjs";
-import { espnDeprecation as resolveEspnDeprecation, parseDeprecated, parseRelated, parseSlugDoc, pyToJsNote, seeAlsoFns, validateRelated } from "./see-also.mjs";
+import { espnDeprecation as resolveEspnDeprecation, flatDeprecation, parseDeprecated, parseRelated, parseSlugDoc, pyToJsNote, seeAlsoFns, validateRelated } from "./see-also.mjs";
 import {
   CONTROL_TYPES,
   espnParamsName,
@@ -716,10 +716,20 @@ function loadFlatWrappers() {
     // sdv-py merges a family-level fixed_params only for ESPN API YAML; a flat one
     // would be dropped there too, so refuse it rather than silently ignore it.
     if (doc.fixed_params) throw new Error(`${doc.api}: family-level fixed_params is ESPN-only; set it per endpoint`);
+    const publicNames = new Map((doc.endpoints ?? []).map((ep) => [ep.short, ep.public_name ?? names.get(ep.short) ?? `${doc.api}_${ep.short}`]));
+    const dead = new Set((doc.endpoints ?? []).filter((ep) => ep.deprecated).map((ep) => ep.short));
     for (const ep of doc.endpoints ?? []) {
       if (ep.legacy_short) FLAT_LEGACY_SHORT.set(`${doc.api}.${ep.short}`, ep.legacy_short);
       // An overlay addition may pin its pre-v4 name (`public_name`, see vendor.yaml).
       const publicName = ep.public_name ?? names.get(ep.short);
+      const where = `${stem}.yaml ${ep.short}`;
+      const deprecated = flatDeprecation(ep.deprecated, {
+        where,
+        short: ep.short,
+        names: publicNames,
+        dead,
+        onDrop: (sentence, reason) => NOTE_DROPS.push(`${where}.deprecated: dropped "${sentence}" (${reason})`),
+      });
       wrappers.push({
         short: ep.short,
         // sdv-py's public name, when it isn't JS's pre-v4 `<api>_<short>`.
@@ -742,7 +752,7 @@ function loadFlatWrappers() {
         ...(ep.parser ? { parser: ep.parser } : {}),
         ...(ep.returns_schema ? { returnsSchema: ep.returns_schema } : {}),
         ...(auth ? { auth: true } : {}),
-        ...(ep.deprecated ? { deprecated: String(ep.deprecated) } : {}),
+        ...(deprecated ? { deprecated } : {}),
       });
     }
   }
@@ -972,6 +982,12 @@ const SECTIONED_SHORTS = new Set(
     .map(([short]) => short)
 );
 
+/**
+ * The table names of an ESPN parser that returns several tables (a `kind: frames` schema in
+ * schemas/espn, e.g. parse_athlete_bio's team_history + awards), else undefined.
+ */
+const espnTables = (parser) => loadSchemaDoc(parser && espnSchemaRef(parser))?.frames?.map((f) => f.section);
+
 /** Humanize a wrapper `short` for the JSDoc summary (`athlete_gamelog` -> `athlete gamelog`). */
 function humanizeShort(short) {
   return short.replace(/_/g, " ");
@@ -1145,6 +1161,7 @@ function renderWrittenEspnModule(league, wrappers) {
     // The `summary` endpoint is the Site v2 dispatcher: `{ parsed: true }` yields
     // an object of all sub-frames, and `section` narrows to one named sub-frame.
     const isSummary = SECTIONED_SHORTS.has(w.short);
+    const tables = espnTables(ESPN_PARSER_MAP_DOC.endpoints?.[w.short]);
 
     // JSDoc: summary, endpoint URL, @param per path/query param (+ parsed, +
     // section for the summary dispatcher), @returns, @example.
@@ -1179,6 +1196,8 @@ function renderWrittenEspnModule(league, wrappers) {
     }
     jsdoc += isSummary
       ? ` * @returns \`Promise<ParsedTables>\` with \`{ parsed: true }\` (an object of sub-frames, or the chosen \`section\`'s \`Row[]\`); the raw ESPN payload (\`unknown\`) otherwise.\n`
+      : tables
+      ? ` * @returns \`Promise<ParsedTables>\` with \`{ parsed: true }\`: an object of tables (${tables.map((t) => `\`${t}\``).join(", ")}); the raw ESPN payload (\`unknown\`) otherwise.\n`
       : ` * @returns \`Promise<Row[]>\` with \`{ parsed: true }\` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (\`unknown\`) otherwise.\n`;
     const exampleArgs =
       leagueExampleArgsLiteral(league, w) ??
@@ -1201,7 +1220,7 @@ function renderWrittenEspnModule(league, wrappers) {
     body += jsdoc;
     // The summary dispatcher's parsed result is every sub-frame as a dict; `section` picks one.
     const params = `${espnParamsName(w.short)}${league.leagueParam ? " & LeagueParam" : ""}`;
-    const espnType = isSummary ? `SectionedWrapper<ParsedTables, {}, ${params}>` : `Wrapper<Row[], ${params}>`;
+    const espnType = isSummary ? `SectionedWrapper<ParsedTables, {}, ${params}>` : `Wrapper<${tables ? "ParsedTables" : "Row[]"}, ${params}>`;
     const memberDoc = `${summary} \`GET ${host}${httpPath}${fixedQuery(w)}\`${deprecatedTag}`;
     nsMember(league.prefix, camel, espnType, memberDoc);
     nsMember(league.prefix, snake, espnType, memberDoc);
@@ -1500,7 +1519,7 @@ function renderNativeFamilySection(api, rows, nsPrefix) {
     const was = aliasesOf(ALIASES.flat[api], snake).map((o) => `\`${o}\``).join(", ");
     const method =
       `\`${snake}\` / \`${toCamel(snake)}\`${was ? ` *(was ${was})*` : ""}` +
-      (w.deprecated ? ` — **deprecated:** ${escapeCell(w.deprecated)}` : "");
+      (w.deprecated ? ` — **deprecated:** ${mdxProse(escapeCell(w.deprecated))}` : "");
     const http = `\`${w.host}${w.path}\``;
     const auth = w.auth ? "yes" : "—";
     body += `| ${method} | ${http} | ${pathParamsCell(w)} | ${queryParamsCell(w)} | ${flatParserCell(w)} | ${auth} |\n`;
@@ -1763,7 +1782,11 @@ function renderFunctionBlock(league, wrapper, parserMap) {
   if (parser && !SUMMARY_DISPATCH.has(parser)) {
     cols = espnColumns(parser, league.prefix, wrapper.short, espnPublicShort(league, wrapper));
   }
-  if (cols) {
+  const tables = espnTables(parser);
+  if (tables) {
+    body += `\n**Returns** (with \`{ parsed: true }\`, via \`${parser}\`): an object of ${tables.length} tables.\n`;
+    body += renderEspnTables(parser, league.prefix);
+  } else if (cols) {
     body += `\n**Returns** (with \`{ parsed: true }\`, via \`${parser}\`):\n\n`;
     body += renderColumnsTable(cols);
   } else if (SUMMARY_DISPATCH.has(parser)) {
@@ -2022,10 +2045,11 @@ const ESPN_PARSER_ORDER = [
   "parse_scoreboard", "parse_teams", "parse_standings", "parse_groups",
   "parse_athlete_overview", "parse_athlete_stats", "parse_athlete_gamelog", "parse_athlete_splits",
   "parse_leaders", "parse_core_leaders", "parse_athlete_career_stats", "parse_athlete_eventlog", "parse_fpi",
-  "parse_coaches", "parse_draft",
+  "parse_athlete_vs_athlete", "parse_season_qbr", "parse_statistics_league", "parse_athlete_bio",
+  "parse_coaches", "parse_draft", "parse_site_draft", "parse_draft_rounds", "parse_team_depthcharts", "parse_league_calendar",
   "parse_event_competitor_roster", "parse_event_competitor_statistics",
-  "parse_event_competitor_linescores", "parse_event_plays",
-  "parse_team_schedule", "parse_team_roster", "parse_news", "parse_injuries", "parse_rankings", "parse_leaderboard",
+  "parse_event_competitor_linescores", "parse_event_plays", "parse_event_play_personnel",
+  "parse_team_schedule", "parse_team_roster", "parse_news", "parse_transactions", "parse_injuries", "parse_rankings", "parse_leaderboard",
   "parse_summary", "parse_items", "parse_single_entity",
   "parse_cdn_game", "parse_cdn_scoreboard", "parse_cdn_schedule", "parse_cdn_rankings",
 ];
@@ -2048,15 +2072,27 @@ const ESPN_PARSER_DESC = {
   parse_athlete_gamelog: "Web v3 athlete game log (one row per game).",
   parse_athlete_splits: "Web v3 athlete splits.",
   parse_leaders: "League statistical leaders (one row per leader entry).",
-  parse_core_leaders: "Core v2 season-type leaders: one row per (category, leader), with the athlete and team ids and `$ref` links.",
+  parse_core_leaders: "Core v2 leaders (season type, league, event or competitor): one row per (category, leader), with the athlete and team ids and `$ref` links.",
   parse_athlete_career_stats: "Core v2 athlete career statistics: one row per stat, with `athlete_id`.",
   parse_athlete_eventlog:
     "Core v2 athlete event log: one row per game on the requested page (a later page warns and names the `page` param).",
   parse_fpi:
     "Power index (cfb FPI, BPI elsewhere): one row per team, its stat columns named from the payload's categories, so they vary by league.",
   parse_leaderboard: "Golf leaderboard: one row per player in the event's field, sorted by leaderboard order.",
+  parse_athlete_vs_athlete: "Core v2 athlete-versus-athlete matchup: one row per stat, with both athletes' ids.",
+  parse_season_qbr:
+    "Core v2 season or week QBR: one row per (passer, stat). A page that is not the whole list warns and names the `limit` param.",
+  parse_statistics_league: "Site v2 league statistics: one row per (category, leader), with the athlete and team.",
+  parse_athlete_bio: "Web v3 athlete bio: `{ team_history, awards }`, one row per team played for and one per award.",
+  parse_transactions: "Site v2 transactions: one row per transaction, with the date, the text and the team.",
   parse_coaches: "Coaches catalog.",
   parse_draft: "Draft rounds / picks.",
+  parse_site_draft: "Site v2 draft: one row per pick, with the team, athlete, position and prospect grades.",
+  parse_draft_rounds: "Core v2 draft, every round: one row per pick, with the athlete and team `$ref` links.",
+  parse_team_depthcharts: "Site v2 team depth chart: one row per athlete slot (group, position slot, depth rank).",
+  parse_league_calendar:
+    "Core v2 league calendar: `{ dates, sections }`, one row per date with games, and one per season type and week.",
+  parse_event_play_personnel: "Core v2 play personnel: one row per athlete on the ice or field for one play.",
   parse_event_competitor_roster: "Per-competitor roster on an event.",
   parse_event_competitor_statistics: "Per-competitor statistics on an event.",
   parse_event_competitor_linescores: "Per-competitor linescores on an event.",
@@ -2076,6 +2112,17 @@ const ESPN_PARSER_DESC = {
   parse_cdn_schedule: "CDN schedule page: every day's games, one row per game — the `parse_scoreboard` columns.",
   parse_cdn_rankings: "CDN poll rankings page (cfb): one row per (poll, team), ranked teams and those receiving votes.",
 };
+
+/** One `**name**` heading and column table per table of a multi-table ESPN parser. */
+function renderEspnTables(parser, league = null) {
+  const ref = espnSchemaRef(parser);
+  return loadSchemaDoc(ref)
+    .frames.map((f) => {
+      const cols = describeColumns("espn", `${ref}#${f.section}`, f.columns, { keys: [...schemaKeys(ref, parser), f.section], league });
+      return `\n**\`${f.section}\`**\n\n${renderColumnsTable(cols)}`;
+    })
+    .join("");
+}
 
 /** Load the committed ESPN short-name -> parser fn map (drift-guarded by a test). */
 function loadEspnParserMap() {
@@ -2137,7 +2184,8 @@ function renderEspnParsedReturns() {
       continue;
     }
     const cols = espnColumns(fn, null);
-    if (cols) body += renderColumnsTable(cols);
+    if (espnTables(fn)) body += renderEspnTables(fn).trimStart();
+    else if (cols) body += renderColumnsTable(cols);
     else
       body +=
         `_Generic / dynamic passthrough — the column set varies by league and ` +
@@ -2182,7 +2230,8 @@ function renderReferenceIndex(leagues, wrappers, flatWrappers = [], standaloneNs
     `table, or try any call live in the [playground](/playground).\n\n` +
     `Every endpoint also accepts \`{ parsed: true }\` to return tidy rows instead ` +
     `of raw JSON — see [**ESPN parsed returns**](./espn-parsed-returns) for the ` +
-    `column reference (116 endpoints across 22 parsers).\n\n` +
+    `column reference (${Object.keys(ESPN_PARSER_MAP_DOC.endpoints).length} endpoints across ` +
+    `${new Set(Object.values(ESPN_PARSER_MAP_DOC.endpoints)).size} parsers).\n\n` +
     `Some leagues additionally ship **native (non-ESPN) API** wrappers — ` +
     leagues
       .filter((l) => flatWrappersForLeague(l.prefix, flatWrappers).length)

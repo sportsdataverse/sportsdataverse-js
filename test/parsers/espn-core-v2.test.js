@@ -2,26 +2,30 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import should from 'should';
 import { parse as parseYaml } from 'yaml';
-import {
-  parse_athlete_career_stats,
-  parse_athlete_eventlog,
-  parse_core_leaders,
-  parse_event_competitor_statistics,
-  ESPN_ENDPOINT_PARSERS,
-} from '../../dist/parsers/espn.js';
+import * as espn from '../../dist/parsers/espn.js';
 import sdv, { configure, resetConfig } from '../../dist/index.js';
 
-// ESPN Core v2 athlete statistics / eventlog and season-type leaders parsers (ports of
-// sdv-py #1540) held to sdv-py's own output on five REAL captures (test/fixtures/espn/,
+// The typed ESPN parsers sdv-py wrote for endpoints the generic parsers flattened (sdv-py #1540
+// and #1676) held to sdv-py's own output on REAL captures (test/fixtures/espn/,
 // provenance in test/fixtures/espn/README.md): every row and column of
 // test/fixtures/espn/core_v2_oracle.json.gz, written by tools/parity/espn_core_v2_oracle.py
 // at the vendor pin. Ids py types Int64 are decimal strings in JS (the v4 id rule).
 
 const dir = new URL('../fixtures/espn/', import.meta.url);
 const load = (name) => JSON.parse(gunzipSync(readFileSync(new URL(name, dir))).toString('utf8'));
-const oracle = load('core_v2_oracle.json.gz');
-const PARSERS = { parse_athlete_career_stats, parse_athlete_eventlog, parse_core_leaders };
-const captures = readdirSync(dir).filter((f) => /^(athlete_career_stats|athlete_eventlog|season_type_leaders)_.*\.json\.gz$/.test(f));
+// an integer JSON.parse would round (a 18-digit play id) is quoted first, so it compares exactly
+const oracle = JSON.parse(
+  gunzipSync(readFileSync(new URL('core_v2_oracle.json.gz', dir))).toString('utf8').replace(/([:[,]\s*)(\d{16,})(?=\s*[,\]}])/g, '$1"$2"')
+);
+const {
+  parse_athlete_bio, parse_athlete_career_stats, parse_athlete_eventlog, parse_core_leaders, parse_draft_rounds,
+  parse_event_competitor_statistics, parse_event_play_personnel, parse_league_calendar, parse_season_qbr,
+  parse_site_draft, parse_statistics_league, parse_team_depthcharts, ESPN_ENDPOINT_PARSERS,
+} = espn;
+const captures = Object.keys(oracle).filter((k) => k !== '_provenance');
+const PARSERS = Object.fromEntries(captures.map((f) => [oracle[f].parser, espn[oracle[f].parser]]));
+/** A parser's result (or its oracle) as named tables: `{ '': rows }` for a one-table parser. */
+const tablesOf = (out) => (Array.isArray(out) ? { '': out } : out);
 const ID = /(^|_)id$/;
 
 /** Run `fn` with process warnings captured; returns [result, messages]. */
@@ -37,27 +41,49 @@ function withWarnings(fn) {
 }
 
 describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, season-type leaders)', () => {
-  it('has an oracle entry for every capture', () => {
-    captures.length.should.equal(5);
-    captures.forEach((f) => oracle.should.have.property(f));
+  it('has an oracle entry for every capture its tool reads', () => {
+    captures.length.should.equal(26);
+    const committed = readdirSync(dir).filter((f) => f.endsWith('.json.gz'));
+    captures.forEach((f) => committed.should.containEql(f));
+    Object.keys(PARSERS).length.should.equal(13);
   });
 
   for (const file of captures) {
-    it(`${file}: same columns, row count and every cell`, () => {
+    it(`${file}: same tables, columns, row count and every cell`, () => {
       const want = oracle[file];
-      const [got, warned] = withWarnings(() => PARSERS[want.parser](load(file)));
-      want.rows.length.should.be.above(0);
-      got.length.should.equal(want.rows.length);
-      got.forEach((row, i) => {
-        Object.keys(row).should.eql(want.columns, `${file} row ${i} columns`);
-        for (const col of want.columns) {
-          const py = want.rows[i][col];
-          should(row[col]).eql(ID.test(col) && py !== null ? String(py) : py, `${file} row ${i} ${col}`);
-        }
-      });
+      const raw = load(file);
+      const [out, warned] = withWarnings(() => PARSERS[want.parser](raw));
+      const got = tablesOf(out);
+      const frames = want.frames ?? { '': want };
+      Object.keys(got).should.eql(Object.keys(frames));
+      for (const [name, py] of Object.entries(frames)) {
+        got[name].length.should.equal(py.rows.length, `${file} ${name} rows`);
+        got[name].forEach((row, i) => {
+          Object.keys(row).should.eql(py.columns, `${file} ${name} row ${i} columns`);
+          for (const col of py.columns) {
+            const cell = row[col];
+            const pyCell = py.rows[i][col];
+            // a list cell is JSON text here and Python's `str(list)` there: held to the payload below
+            if (['parse_athlete_bio', 'parse_transactions'].includes(want.parser) && String(pyCell).startsWith('[')) JSON.parse(cell).should.be.an.Array();
+            else should(cell).eql(ID.test(col) && pyCell !== null ? String(pyCell) : pyCell, `${file} ${name} row ${i} ${col}`);
+          }
+        });
+      }
+      // ESPN answers MLB's draft with no rounds
+      Object.values(got).flat().length.should[file === 'season_draft_rounds_mlb.json.gz' ? 'equal' : 'above'](0);
       warned.length.should.equal(want.warnings.length, `${file} warnings`);
     });
   }
+
+  it('parse_athlete_bio and parse_transactions keep a list cell as the payload list, in JSON', () => {
+    const moves = load('transactions_nba.json.gz');
+    espn.parse_transactions(moves).forEach((r, i) => JSON.parse(r.team_links).should.eql(moves.transactions[i].team.links));
+    for (const nothing of [null, [], {}, { count: 0 }, { transactions: 'x' }]) espn.parse_transactions(nothing).should.eql([]);
+    const raw = load('athlete_bio_nba.json.gz');
+    const { team_history, awards } = parse_athlete_bio(raw);
+    team_history.forEach((r, i) => JSON.parse(r.links).should.eql(raw.teamHistory[i].links));
+    awards.forEach((r, i) => JSON.parse(r.seasons).should.eql(raw.awards[i].seasons));
+  });
 
   it('the 2024 MLB leaders keep the leaders ESPN gives no team link (team_id null)', () => {
     const rows = parse_core_leaders(load('season_type_leaders_mlb_2024_2.json.gz'));
@@ -74,42 +100,71 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
 
   it('the docs returns schemas (tools/codegen/schemas/espn) are sdv-py\'s columns and the parsers\' columns and types on the captures', () => {
     const typeOf = (v) => (typeof v === 'boolean' ? 'logical' : typeof v === 'string' ? 'character' : Number.isInteger(v) ? 'integer' : 'double');
-    // [docs schema stem, sdv-py's vendored schema stem]
-    const stems = { parse_core_leaders: ['core_leaders', 'season_type_leaders'], parse_athlete_career_stats: ['athlete_career_stats', 'athlete_career_stats'], parse_athlete_eventlog: ['athlete_eventlog', 'athlete_eventlog'] };
+    // parser -> sdv-py's vendored schema stem, where it is not the docs schema's own stem
+    const upstream = { core_leaders: 'season_type_leaders', site_draft: 'draft', draft_rounds: 'season_draft_rounds' };
     const yaml = (rel) => parseYaml(readFileSync(new URL(`../../tools/codegen/${rel}.yaml`, import.meta.url), 'utf8'));
-    for (const [fn, [stem, upstream]] of Object.entries(stems)) {
-      const schema = yaml(`schemas/espn/${stem}`);
-      // a column sdv-py adds at the next vendor sync fails here until the parser and this schema follow
-      schema.columns.map((c) => c.name).should.eql(yaml(`vendor/upstream/schemas/${upstream}`).columns.map((c) => c.name), `${fn} vs sdv-py`);
-      const rows = withWarnings(() => captures.filter((f) => oracle[f].parser === fn).flatMap((f) => PARSERS[fn](load(f))))[0];
-      rows.length.should.be.above(0, fn);
-      const keys = [...new Set(rows.flatMap((r) => Object.keys(r)))];
-      schema.columns.map((c) => c.name).should.eql(keys, fn);
-      for (const c of schema.columns) {
-        // a double column also holds integral values (JSON has one number type)
-        const seen = new Set(rows.map((r) => r[c.name]).filter((v) => v !== null && v !== undefined).map(typeOf)
-          .map((t) => (c.type === 'double' && t === 'integer' ? 'double' : t)));
-        [...seen].should.eql([c.type], `${fn}.${c.name}`);
+    const tables = (doc) => Object.fromEntries((doc.frames ?? [{ section: '', columns: doc.columns }]).map((f) => [f.section, f.columns]));
+    for (const fn of Object.keys(PARSERS)) {
+      const stem = fn.replace('parse_', '');
+      const schema = tables(yaml(`schemas/espn/${stem}`));
+      const py = tables(yaml(`vendor/upstream/schemas/${upstream[stem] ?? stem}`));
+      const parsed = withWarnings(() => captures.filter((f) => oracle[f].parser === fn).map((f) => tablesOf(PARSERS[fn](load(f)))))[0];
+      Object.keys(schema).should.eql(Object.keys(py), fn);
+      for (const [name, columns] of Object.entries(schema)) {
+        const at = `${fn} ${name}`;
+        const names = columns.map((c) => c.name);
+        // a column sdv-py adds at the next vendor sync fails here until the parser and this schema follow
+        names.should.eql(py[name].map((c) => c.name), `${at} vs sdv-py`);
+        const rows = parsed.flatMap((t) => t[name]);
+        rows.length.should.be.above(0, at);
+        // sdv-py lists the bio's columns by name; its parser returns them in the payload's order
+        const keys = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+        if (fn === 'parse_athlete_bio') keys.sort();
+        names.should.eql(keys, at);
+        for (const c of columns) {
+          // a double column also holds integral values (JSON has one number type)
+          const seen = new Set(rows.map((r) => r[c.name]).filter((v) => v !== null && v !== undefined).map(typeOf)
+            .map((t) => (c.type === 'double' && t === 'integer' ? 'double' : t)));
+          // a column no capture fills has no type to check
+          if (seen.size) [...seen].should.eql([c.type], `${at}.${c.name}`);
+        }
       }
     }
   });
 
-  it('wires the three Core v2 endpoints to their parsers', () => {
-    ESPN_ENDPOINT_PARSERS.athlete_career_stats.should.equal(parse_athlete_career_stats);
-    ESPN_ENDPOINT_PARSERS.athlete_eventlog.should.equal(parse_athlete_eventlog);
-    ESPN_ENDPOINT_PARSERS.season_type_leaders.should.equal(parse_core_leaders);
+  it('every endpoint uses the parser sdv-py gives it', () => {
+    const api = (f) => parseYaml(readFileSync(new URL(`../../tools/codegen/vendor/upstream/endpoints/${f}`, import.meta.url), 'utf8'));
+    const files = readdirSync(new URL('../../tools/codegen/vendor/upstream/endpoints/', import.meta.url)).filter((f) => /^espn_.*\.yaml$/.test(f));
+    const all = files.flatMap((f) => api(f).endpoints ?? []).filter((ep) => ep.short);
+    all.length.should.equal(129);
+    // season_week_powerindex: vendor.yaml maps parse_weekly_powerindex to parse_items
+    all.filter((ep) => ESPN_ENDPOINT_PARSERS[ep.short] !== espn[ep.parser]).map((ep) => ep.short).should.eql(['season_week_powerindex']);
+    ESPN_ENDPOINT_PARSERS.event_competitor_record.should.equal(espn.parse_items); // one row per record, not one entity
+    const records = load('event_competitor_record_nba.json.gz');
+    espn.parse_items(records).length.should.equal(records.items.length);
+  });
+
+  it('a one-page QBR answer is silent; a page of several warns and names the limit param', () => {
+    const raw = load('season_qbr_nfl.json.gz');
+    const [rows, warned] = withWarnings(() => parse_season_qbr({ ...raw, pageCount: 3, pageIndex: 1, count: 70 }));
+    rows.length.should.equal(parse_season_qbr(raw).length);
+    warned.should.eql([`SDV_ESPN_PAGE_TRUNCATED: ESPN returned page 1 of 3 (${raw.items.length} of 70 passers); pass { limit: n } to fetch the rest`]);
+    withWarnings(() => parse_season_qbr({ pageCount: 2 }))[1].should.eql([
+      'SDV_ESPN_PAGE_TRUNCATED: ESPN returned page ? of 2 (0 of ? passers); pass { limit: n } to fetch the rest',
+    ]);
   });
 
   it('never throws on malformed input or an error envelope and returns []', () => {
     const bad = [null, undefined, 3, 'x', [], {}, { code: 404, message: 'not found' }];
-    for (const parse of Object.values(PARSERS)) {
-      for (const b of bad) parse(b).should.eql([]);
+    const empty = { parse_athlete_bio: { team_history: [], awards: [] }, parse_league_calendar: { dates: [], sections: [] } };
+    for (const [name, parse] of Object.entries(PARSERS)) {
+      for (const b of bad) parse(b).should.eql(empty[name] ?? [], name);
     }
     parse_core_leaders({ categories: ['x', { leaders: 'x' }, { name: 'a', leaders: [null, { value: '--' }] }] }).should.eql([
       {
-        season: null, season_type: null, category_name: 'a', category_display_name: null,
+        season: null, season_type: null, event_id: null, category_name: 'a', category_display_name: null,
         category_short_display_name: null, category_abbreviation: null, sort_order: 1,
-        athlete_id: null, team_id: null, value: null, display_value: null, short_display_value: null,
+        athlete_id: null, team_id: null, value: null, display_value: null, short_display_value: null, active: null,
         athlete_ref: null, team_ref: null, statistics_ref: null,
       },
     ]);
@@ -134,6 +189,80 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
     should(team(13)).equal('13');
     should(team(['13'])).be.null();
     should(team('1a')).be.null();
+  });
+
+  it('matches sdv-py on the edge shapes of the Site v2 and calendar parsers', () => {
+    // py `_int_or_none`: digits only, exact ids, no bool or float
+    const [pick] = parse_site_draft({
+      year: '2026', teams: [{ id: '9', abbreviation: 'GS' }],
+      picks: [{ round: 1, pick: ' 2 ', overall: 1.5, teamId: 9, traded: 'yes', athlete: { id: '007', alternativeId: '0', uid: 's:40~l:46~a:5105' } }],
+    });
+    pick.should.containEql({
+      year: 2026, round: 1, pick: 2, overall: null, team_id: '9', team_abbreviation: 'GS', traded: null,
+      prospect_id: '7', athlete_id: '5105', position_abbreviation: null, grade: null,
+    });
+    should(parse_site_draft({ picks: [{ athlete: { id: 1 } }] })[0].athlete_id).be.null();
+    parse_site_draft({ picks: [{ athlete: { alternativeId: 12, uid: '~a:5' } }] })[0].athlete_id.should.equal('12');
+    // the leader's own team wins; an empty one falls back to the athlete's
+    const lead = (leader) => parse_statistics_league({ stats: [{ name: 'g', leaders: [leader] }] })[0];
+    lead({ team: { id: 1 }, athlete: { team: { id: 2 } } }).team_id.should.equal('1');
+    lead({ team: {}, athlete: { team: { id: 2 } } }).team_id.should.equal('2');
+    parse_statistics_league({ stats: 'x' }).should.eql([]);
+    // a number in a text column is text, as sdv-py's String columns give it
+    lead({ displayValue: 5, athlete: { displayName: 5 }, team: { abbreviation: 5 } })
+      .should.containEql({ display_value: '5', athlete_display_name: '5', team_abbreviation: '5' });
+    parse_draft_rounds({ items: [{ picks: [{ tradeNote: 1 }] }] })[0].trade_note.should.equal('1');
+    PARSERS.parse_season_qbr({ items: [{ splits: { name: 1, categories: [{ name: 2, stats: [{ name: 'q', abbreviation: 3, value: '4' }] }] } }] })[0]
+      .should.containEql({ split_name: '1', category_name: '2', stat_abbreviation: '3', stat_value: null });
+    // a season type without a link takes the section's own value; null dates are dropped
+    const cal = parse_league_calendar({ eventDate: { type: 'ondays', dates: ['a', null] }, sections: [{ value: '2', entries: [{ value: '1' }] }, { label: 'Off' }] });
+    cal.dates.should.eql([{ date: 'a', calendar_type: 'ondays', start_date: null, end_date: null }]);
+    cal.sections.map((r) => [r.season_type, r.week, r.section_label]).should.eql([[2, 1, null], [null, null, 'Off']]);
+    parse_event_play_personnel({ playPersonnel: [{ entries: [{}] }, null, { entries: 'x' }] }).should.have.length(1);
+    parse_draft_rounds({ items: [{ number: 1, picks: [{ pick: 1, traded: false }] }] })[0].should.containEql({ traded: false, 'athlete_$ref': null });
+  });
+
+  it('every text column of the typed parsers is text or null, whatever ESPN sends', () => {
+    const typed = ['core_leaders', 'statistics_league', 'site_draft', 'draft_rounds', 'event_play_personnel', 'league_calendar', 'athlete_career_stats', 'athlete_vs_athlete', 'season_qbr', 'team_depthcharts'];
+    // the payload with every text cell a number (links and ids aside)
+    const numbered = (v, k) =>
+      Array.isArray(v) ? v.map((x) => numbered(x, k))
+        : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([key, x]) => [key, numbered(x, key)]))
+          : typeof v === 'string' && !/^http|~a:/.test(v) && !/^id$|Id$/.test(k ?? '') ? 5 : v;
+    let checked = 0;
+    for (const stem of typed) {
+      const fn = `parse_${stem}`;
+      const doc = parseYaml(readFileSync(new URL(`../../tools/codegen/schemas/espn/${stem}.yaml`, import.meta.url), 'utf8'));
+      const frames = doc.frames ?? [{ section: '', columns: doc.columns }];
+      for (const file of captures.filter((f) => oracle[f].parser === fn)) {
+        const [before, after] = [load(file), numbered(load(file))].map((p) => withWarnings(() => tablesOf(PARSERS[fn](p)))[0]);
+        for (const { section, columns } of frames) {
+          for (const { name } of columns.filter((c) => c.type === 'character')) {
+            const cells = after[section].map((r) => r[name]);
+            cells.filter((c) => c !== null && typeof c !== 'string').should.eql([], `${file} ${section} ${name}`);
+            if (before[section].some((r) => r[name] !== null)) cells.some((c) => c !== null).should.be.true(`${file} ${section} ${name} emptied`);
+            checked++;
+          }
+        }
+      }
+    }
+    checked.should.be.above(80);
+    // an object is JSON, never "[object Object]"
+    parse_site_draft({ picks: [{ status: { id: 1 } }] })[0].pick_status.should.equal('{"id":1}');
+  });
+
+  it('parse_team_depthcharts recovers a missing athlete id and keeps the depth of a malformed slot', () => {
+    const chart = (athletes, group = {}) => parse_team_depthcharts({ depthchart: [{ ...group, positions: { wr1: { position: {}, athletes } } }] });
+    // a team id is ESPN's own spelling or null, never a blank
+    const teamId = (id) => parse_team_depthcharts({ team: { id }, depthchart: [{ positions: { qb: { position: {}, athletes: [{ id: 1 }] } } }] })[0].team_id;
+    [teamId(12), teamId('12'), teamId('')].should.eql(['12', '12', null]);
+    chart([{ id: '33' }, 'x', { id: 44 }]).map((r) => [r.depth_rank, r.athlete_id]).should.eql([[1, '33'], [3, '44']]);
+    chart([{ links: [{}, { href: 'https://www.espn.com/nfl/player/_/id/0123/x' }] }])[0].athlete_id.should.equal('123');
+    chart([{ id: 'x', headshot: { href: 'https://a.espncdn.com/i/headshots/nfl/players/full/77.png' } }])[0].athlete_id.should.equal('77');
+    should(chart([{ id: '007' }])[0].athlete_id).be.null(); // zero-padded is not the id 7
+    should(chart([{ id: 1.5 }])[0].athlete_id).be.null();
+    chart('x').should.eql([]);
+    chart([{ displayName: 5 }], { id: '-1', name: 'Base' })[0].should.containEql({ athlete_display_name: '5', group_id: '-1', group_name: 'Base' });
   });
 
   it('parse_event_competitor_statistics: no rows for an error envelope, a non-object body or {} (sdv-py _zero_rows_unless_dict)', () => {

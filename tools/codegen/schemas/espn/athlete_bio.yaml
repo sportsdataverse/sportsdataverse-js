@@ -1,0 +1,40 @@
+# Columns of sdv-py's `parse_athlete_bio` at the vendor pin (tools/codegen/vendor/upstream/schemas/athlete_bio.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# A Web v3 athlete bio: one row per team played for, one per award.
+schema: athlete_bio
+kind: frames
+frames:
+- section: team_history
+  columns:
+  - name: display_name
+    type: character
+  - name: id
+    type: character
+  - name: is_active
+    type: logical
+  - name: links
+    type: character
+  - name: logo
+    type: character
+  - name: logo_dark
+    type: character
+  - name: season_count
+    type: character
+  - name: seasons
+    type: character
+  - name: slug
+    type: character
+  - name: uid
+    type: character
+- section: awards
+  columns:
+  - name: display_count
+    type: character
+  - name: id
+    type: character
+  - name: league
+    type: character
+  - name: name
+    type: character
+  - name: seasons
+    type: character

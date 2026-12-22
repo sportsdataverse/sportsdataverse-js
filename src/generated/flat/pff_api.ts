@@ -122,12 +122,12 @@ const FACET_DEFENSE_COVERAGE_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/defense/coverage`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -185,12 +185,12 @@ const FACET_DEFENSE_COVERAGE_MATCHUP_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/defense/coverage_matchup`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -248,12 +248,12 @@ const FACET_DEFENSE_COVERAGE_SCHEME_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/defense/coverage_scheme`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -311,12 +311,12 @@ const FACET_DEFENSE_PASS_RUSH_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/defense/pass_rush`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -374,12 +374,12 @@ const FACET_DEFENSE_RUN_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/defense/run`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -437,12 +437,12 @@ const FACET_DEFENSE_SUMMARY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/defense/summary`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -500,12 +500,12 @@ const FACET_FIELD_GOAL_SUMMARY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/field_goal/summary`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -563,12 +563,12 @@ const FACET_KICKOFF_SUMMARY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/kickoff/summary`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -626,12 +626,12 @@ const FACET_OFFENSE_BLOCKING_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/offense/blocking`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -689,12 +689,12 @@ const FACET_OFFENSE_PASS_BLOCKING_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/offense/pass_blocking`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -752,12 +752,12 @@ const FACET_OFFENSE_RUN_BLOCKING_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/offense/run_blocking`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -815,12 +815,12 @@ const FACET_OFFENSE_SUMMARY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/offense/summary`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -878,12 +878,12 @@ const FACET_PASSING_ALLOWED_PRESSURE_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/passing/allowed_pressure`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -941,12 +941,12 @@ const FACET_PASSING_CONCEPT_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/passing/concept`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1004,12 +1004,12 @@ const FACET_PASSING_DEPTH_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/passing/depth`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1067,12 +1067,12 @@ const FACET_PASSING_DETAIL_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/passing/detail`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1130,12 +1130,12 @@ const FACET_PASSING_PRESSURE_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/passing/pressure`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1193,12 +1193,12 @@ const FACET_PASSING_SUMMARY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/passing/summary`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1256,12 +1256,12 @@ const FACET_PUNTING_SUMMARY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/punting/summary`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1319,12 +1319,12 @@ const FACET_RECEIVING_CONCEPT_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/receiving/concept`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1382,12 +1382,12 @@ const FACET_RECEIVING_COVERAGE_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/receiving/coverage`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1445,12 +1445,12 @@ const FACET_RECEIVING_DEPTH_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/receiving/depth`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1508,12 +1508,12 @@ const FACET_RECEIVING_SCHEME_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/receiving/scheme`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1571,12 +1571,12 @@ const FACET_RECEIVING_SUMMARY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/receiving/summary`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1634,12 +1634,12 @@ const FACET_RETURN_SUMMARY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/return/summary`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1697,12 +1697,12 @@ const FACET_RUSHING_DIRECTION_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/rushing/direction`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1760,12 +1760,12 @@ const FACET_RUSHING_SUMMARY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/rushing/summary`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.
@@ -1823,12 +1823,12 @@ const FACET_SPECIAL_SUMMARY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api.pff.com/v1/facet/special/summary`
  *
- * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+ * @param params.league - `number | string` — League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
  * @param params.season - `number | string` — Season for the leaderboard commands.
  * @param params.week - `number | string` — Week filter.
  * @param params.franchise_id - `number | string` — Franchise (team) id.
  * @param params.game_id - `number | string` — Single-game filter, facet family only, forwarded uncoerced.
- * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+ * @param params.division - `number | string` — NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
  * @param params.headers - `Record<string, string>` — optional headers; an `Authorization` here wins over `api_key` and the environment.
  * @param params.api_key - `string` — PFF API key (`ak_live_…`); falls back to `SDV_PFF_API_KEY` then `PFF_API_KEY`.
  * @param params.strict - `boolean` — throw `AssetFetchError` (instead of warning) when PFF withholds columns; default `SDV_PFF_STRICT`.

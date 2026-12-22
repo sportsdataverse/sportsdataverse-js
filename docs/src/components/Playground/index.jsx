@@ -353,6 +353,12 @@ export default function Playground() {
       }
       const out = parseEndpoint(sel.kind, key, rawData, undefined, league.sport);
       if (out == null) return { error: 'No parser registered for this endpoint.' };
+      // an ESPN parser that returns several tables (athlete_bio, league_calendar)
+      if (!Array.isArray(out)) {
+        const sections = Object.keys(out);
+        const active = sections.includes(section) ? section : sections[0];
+        return { kind: 'sections', sections, active, rows: out[active] };
+      }
       return { kind: 'table', rows: out };
     } catch (e) {
       return { error: String(e.message || e) };

@@ -57,18 +57,33 @@ season (73, of which 71 count), play-in and postseason blocks. Served to
 `test/tutorial-fixtures.test.js` checks the sha256 and re-derives the official
 regular season (71 games, 1,822 points).
 
-## athlete_career_stats_\* / athlete_eventlog_\* / season_type_leaders_\*.json.gz, core_v2_oracle.json.gz
+## Core v2, Site v2 and Web v3 parser captures (\*.json.gz) and core_v2_oracle.json.gz
 
-sportsdataverse-py's real Core v2 captures (`tests/fixtures/espn/` at
-`76420aa4935d18b64f2f425c6675b7a551ae6107`, the vendor pin; captured 2026-12-05 for
-sdv-py #1520 / #1540, URLs in that directory's README), each file byte for byte, gzipped
-(`gzip -9 -n`): `athlete_career_stats_nba` (114 stats in 3 categories),
-`athlete_eventlog_nba` (20 games, one page), `athlete_eventlog_nhl_3895074_p1` (page 1 of
-2: 25 of 31 games), `season_type_leaders_mlb_2024_2` (500 rows, 11 leaders without a team
-link) and `season_type_leaders_eng1_2025_1` (soccer's `shortDisplayValue`).
-`core_v2_oracle.json.gz` is sdv-py's `parse_athlete_career_stats` /
-`parse_athlete_eventlog` / `parse_core_leaders` output on each one (every row, column and
-warning), written by `tools/parity/espn_core_v2_oracle.py` at the vendor pin;
+sportsdataverse-py's real captures (`tests/fixtures/espn/` at
+`3fa88e8fe803ecd8bad145dc05a7e02247d70789`, the vendor pin; captured 2026-12-05 and 2026-12-15 for
+sdv-py #1520 / #1540 / #1676, `transactions_nba` earlier; URLs in that directory's README), each file byte for byte,
+gzipped (`gzip -9 -n`). The `statistics_league_*` and `team_depthcharts_*` captures were
+trimmed by sdv-py of every `links`, `logos` and `headshot` key, which no parser reads.
+
+| file | parser |
+|---|---|
+| `athlete_career_stats_nba` (114 stats in 3 categories) | `parse_athlete_career_stats` |
+| `athlete_eventlog_nba` (20 games, one page), `athlete_eventlog_nhl_3895074_p1` (page 1 of 2: 25 of 31 games) | `parse_athlete_eventlog` |
+| `season_type_leaders_mlb_2024_2` (500 rows, 11 leaders without a team link), `season_type_leaders_eng1_2025_1` (soccer's `shortDisplayValue`), `leaders_core_nba`, `event_leaders_nfl`, `event_competitor_leaders_nba` | `parse_core_leaders` |
+| `athlete_vs_athlete_mlb` (Ohtani against Gerrit Cole) | `parse_athlete_vs_athlete` |
+| `season_qbr_nfl` (28 passers), `season_qbr_week_nfl` (32 passers) | `parse_season_qbr` |
+| `event_play_personnel_nhl` (6 players a side: 5 skaters and the goalie) | `parse_event_play_personnel` |
+| `league_calendar_nba`, `league_calendar_nfl` (76 game days, 26 week entries) | `parse_league_calendar` |
+| `season_draft_rounds_nba` (60 picks), `season_draft_rounds_mlb` (ESPN lists no rounds) | `parse_draft_rounds` |
+| `statistics_league_nfl`, `statistics_league_nhl`, `statistics_league_epl` (soccer's list shape) | `parse_statistics_league` |
+| `draft_nba` (58 picks), `draft_wnba` (pick 30 has no `alternativeId`) | `parse_site_draft` |
+| `team_depthcharts_nfl` (3 groups, 67 slots), `team_depthcharts_nhl` (3 groups, 45 slots) | `parse_team_depthcharts` |
+| `transactions_nba` (25 rows), `transactions_nfl` (6 rows) | `parse_transactions` |
+| `athlete_bio_nba` (team history and awards) | `parse_athlete_bio` |
+| `event_competitor_record_nba` (5 records) | `parse_items` |
+
+`core_v2_oracle.json.gz` is sdv-py's output of each parser on each capture (every row,
+column and warning), written by `tools/parity/espn_core_v2_oracle.py` at the vendor pin;
 `test/parsers/espn-core-v2.test.js` holds the JS ports to it cell by cell. Regenerate it
 when the pin moves.
 

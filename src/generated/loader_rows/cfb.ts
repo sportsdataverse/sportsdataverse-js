@@ -47,7 +47,7 @@ export interface LoadCfbPbpRow {
   def_wp_after?: number | null;
   /** Parsed penalty description extracted from play text. `String` */
   penalty_detail?: string | null;
-  /** Yardage assessed on the penalty. `Int64` */
+  /** Enforced penalty yards, signed by the fouling side in the offense's frame -- positive when penalized_team is the defense, negative when it is the offense. The yards are the clause's enforced yards ("15 yards to the ...", Fox's "4 yards, accepted"), else ESPN's statYardage less the play's own gain; 0 when every foul on the play is declined or offsetting; null when no penalty or above 25 yards (50 before 2014). Releases built before 2026-12 carry the play text's own sign instead (always positive before 2014). `Int64` */
   yds_penalty?: number | bigint | null;
   /** TRUE when the penalty resulted in a first down conversion. `Boolean` */
   penalty_1st_conv?: boolean | null;
@@ -103,7 +103,7 @@ export interface LoadCfbPbpRow {
   rusher_player_name?: string | null;
   /** Rushing yards gained on the play. `Int64` */
   yds_rushed?: number | bigint | null;
-  /** Name of the passer on a passing play. `String` */
+  /** Name of the passer on a passing play: ESPN's participant from 2014, else the play text. Text with no passer ("pass incomplete to X", mostly 2021-24) is filled from the box score when the team has exactly one passer there and the throws fit his official attempts. Else it reads TEAM, always so with two or more box passers. `String` */
   passer_player_name?: string | null;
   /** Name of the receiver on a passing play. `String` */
   receiver_player_name?: string | null;
@@ -401,13 +401,13 @@ export interface LoadCfbPbpRow {
   awayTeamNameAlt?: string | null;
   /** Point spread used as an input to the win-probability model. `Float64` */
   gameSpread?: number | null;
-  /** True when the home team was favoured by the spread. `Boolean` */
+  /** True when the home team was favored by the spread. `Boolean` */
   homeFavorite?: boolean | null;
-  /** True when a spread was available for the game. `Boolean` */
+  /** True when gameSpread / homeFavorite are a market line, False when no line was found and they are the neutral default model inputs. `Boolean` */
   gameSpreadAvailable?: boolean | null;
   /** Over/under total used as a model input. `Float64` */
   overUnder?: number | null;
-  /** False when overUnder is the 55.5 default (the line had a spread and no total), True for a market total; null when an odds_override did not say. Absent from releases built before the column existed. `Boolean` */
+  /** True when overUnder is a market total, False when it is the 55.5 default model input (no line, or a spread with no total); never null. An odds_override without the flag reads a market total of exactly 55.5 as False. Null in releases built before 2026-12-15, absent from releases built before the column existed. `Boolean` */
   overUnderAvailable?: boolean | null;
   /** ESPN's home-team Spread for the game, stamped on every play. `Float64` */
   homeTeamSpread?: number | null;
@@ -577,7 +577,7 @@ export interface LoadCfbPbpRow {
   qb_hurry_player_name?: string | null;
   /** Jersey number the play text gives the hurrier ("#94 B.Mohr" -> "94"), as text, else the game roster's or box score's for qb_hurry_player_id; null when neither has one. `String` */
   qb_hurry_player_jersey?: string | null;
-  /** ESPN athlete id of the hurrier, the defense's player with that jersey and surname in the game roster or box score (98.5% of 2026 FBS hurriers), else a name match on the defense; null when neither finds one. Same coverage caveat as qb_hurry. `Int64` (an id) */
+  /** ESPN athlete id of the hurrier, the defense's player with that jersey and surname in the game roster or box score (98.5% of 2026 FBS hurriers), else a name match on the defense; null when neither finds one. Same coverage caveat as qb_hurry. The name match follows rusher_player_id, with the same two limits. `Int64` (an id) */
   qb_hurry_player_id?: string | null;
   /** Second hurrier on a play that names two ("hurried by #8 J.Fedd and #59 J.Lopez"); no play names three. `String` */
   qb_hurry_player_name2?: string | null;
@@ -603,7 +603,7 @@ export interface LoadCfbPbpRow {
   holder_player_name?: string | null;
   /** Long snapper on a field goal or extra point ("LS: #59 M.Allen" -> "M.Allen"), read as holder_player_name is. `String` */
   long_snapper_player_name?: string | null;
-  /** First tackler the play text names, from its last parenthesised group before any penalty note, without the jersey ("(#22 L.Overton; #17 L.Brooks)" -> "L.Overton", "(Campbell,Neil)", "(Jonathan Jones)"). Text only, the fallback for plays whose ESPN participants name no tackler; a sack's group (the sacker) and an incompletion's (the pass defender) are not read. On 2026 FBS plays it is filled on 56.8%, and where the participants also name tacklers the count agrees on 99.7%. `String` */
+  /** First tackler the play text names, from its last parenthesized group before any penalty note, without the jersey ("(#22 L.Overton; #17 L.Brooks)" -> "L.Overton", "(Campbell,Neil)", "(Jonathan Jones)"). Text only, the fallback for plays whose ESPN participants name no tackler; a sack's group (the sacker) and an incompletion's (the pass defender) are not read. On 2026 FBS plays it is filled on 56.8%, and where the participants also name tacklers the count agrees on 99.7%. `String` */
   text_tackler_1_player_name?: string | null;
   /** Second tackler in the same group ("#17 L.Brooks"); null when the group names one. `String` */
   text_tackler_2_player_name?: string | null;
@@ -613,7 +613,7 @@ export interface LoadCfbPbpRow {
   qb_spike?: number | bigint | null;
   /** Binary indicator (1/0) that a kicked try was blocked, in any of ESPN's wordings: "kick attempt failed ( blocked by #2 J.Mayo)", "PAT kick attempt blocked, blocked by RILEY, Quincy", "(Kason Mullis PAT blocked)", "Extra point by Ben Jones (PU) is blocked", "Blocked PAT returned by ...". A blocked punt or field goal returned for the touchdown is not one, nor a try a penalty wiped out (NO PLAY; the down is replayed). xp_block_player_name is null on that row too. `Int64` */
   xp_blocked?: number | bigint | null;
-  /** The player who blocked the kicked try, as a "blocked by" form names him, without the jersey ("blocked by #9 Z.Saez" gives "Z.Saez"). Null when xp_blocked is 0, on a form that names no blocker ("PAT blocked"), and on a surname alone ("blocked by Wichmann"). `String` */
+  /** The player who blocked the kicked try, as a "blocked by" form names the player, without the jersey ("blocked by #9 Z.Saez" gives "Z.Saez"). Null when xp_blocked is 0, on a form that names no blocker ("PAT blocked"), and on a surname alone ("blocked by Wichmann"). `String` */
   xp_block_player_name?: string | null;
   /** How the possession began, in nflverse's vocabulary (KICKOFF, PUNT, INTERCEPTION, FUMBLE, DOWNS, MISSED_FG, BLOCKED_FG, BLOCKED_PUNT, MUFFED_PUNT, ONSIDE_KICK), read from the previous ESPN drive's result (older spellings mapped): a score, the end of a half or a defensive / return touchdown is followed by a KICKOFF; ONSIDE_KICK, MUFFED_PUNT and a return FUMBLE are read from the plays and need the same team to keep the ball. Constant within a drive; null where ESPN states no previous result, outside the vocabulary, and on a college overtime possession. `String` */
   drive_start_transition?: string | null;
@@ -819,6 +819,10 @@ export interface LoadCfbPbpRow {
   kickoff_return_player_name?: string | null;
   /** Name of the player returning the punt, when the punt was returned. `String` */
   punt_return_player_name?: string | null;
+  /** True when the play's text names a lateral ("lateral to ...", "laterals back to ...", 2004's "took lateral"); 2017-20 texts never name one. `Boolean` */
+  lateral_play?: boolean | null;
+  /** The first player to take a lateral on the play, as the text names the player (nflfastR's lateral_receiver); null when there is no lateral or no name was read. `String` */
+  lateral_player_name?: string | null;
   /** Whether an extra-point kick was attempted on the play. `Boolean` */
   xp_attempt?: boolean | null;
   /** Whether the extra-point kick was successful. `Boolean` */
@@ -831,9 +835,9 @@ export interface LoadCfbPbpRow {
   solo_tackle_1_player_id?: string | null;
   /** Name of the tackler on a play where ESPN names a `tackler` and no `assistedBy`, or the lone sacker. Where ESPN names no tackler and no penalty wiped the play out, the name is the play text's (`text_tackler_1/2_player_name`: one name the solo tackler, two the assisting pair) and the id is the tackling team's athlete with the text's jersey and surname, where one matches. Before 2014 (no ESPN participants) only the text's; null on a no-play. `String` */
   solo_tackle_1_player_name?: string | null;
-  /** ESPN athlete id of the `tackler` when ESPN also names `assistedBy` (from 2025; ESPN mostly lists the tackler under `assistedBy` too, and there he is left out); null on CFB's usual shared tackle, two `assistedBy` and no `tackler`. Null before 2014 (no ESPN participants) and on a no-play. `Int64` (an id) */
+  /** ESPN athlete id of the `tackler` when ESPN also names `assistedBy` (from 2025; ESPN mostly lists the tackler under `assistedBy` too, and there they are left out); null on CFB's usual shared tackle, two `assistedBy` and no `tackler`. Null before 2014 (no ESPN participants) and on a no-play. `Int64` (an id) */
   tackle_with_assist_1_player_id?: string | null;
-  /** Name of the `tackler` when ESPN also names `assistedBy` (from 2025; ESPN mostly lists the tackler under `assistedBy` too, and there he is left out); null on CFB's usual shared tackle, two `assistedBy` and no `tackler`. Null before 2014 (no ESPN participants) and on a no-play. `String` */
+  /** Name of the `tackler` when ESPN also names `assistedBy` (from 2025; ESPN mostly lists the tackler under `assistedBy` too, and there they are left out); null on CFB's usual shared tackle, two `assistedBy` and no `tackler`. Null before 2014 (no ESPN participants) and on a no-play. `String` */
   tackle_with_assist_1_player_name?: string | null;
   /** ESPN athlete id of the first assisting tackler (ESPN `assistedBy`), or the first sacker on a split sack. Null before 2014 (no ESPN participants) and on a no-play. `Int64` (an id) */
   assist_tackle_1_player_id?: string | null;
@@ -929,7 +933,7 @@ export interface LoadCfbPbpRow {
   punt_team?: number | bigint | null;
   /** Team id the penalty was assessed against, from the home/away text resolver with a foul-direction fallback. `Int64` */
   penalized_team?: number | bigint | null;
-  /** Penalty yardage parsed from the play text with era-aware bounds; the printed sign is retained but is not a reliable enforcement direction. `Int64` */
+  /** yds_penalty as an integer, 0 when none -- signed by the fouling side in the offense's frame (positive when penalized_team is the defense, negative when it is the offense). `Int64` */
   penalty_yards_signed?: number | bigint | null;
   /** Which side committed the penalty -- 'off' (offense) or 'def' (defense). `String` */
   penalty_side?: string | null;
@@ -937,6 +941,12 @@ export interface LoadCfbPbpRow {
   penalty_yards_net?: number | bigint | null;
   /** Team id of the side that committed the penalty. `Int64` (an id) */
   penalty_team_id?: string | null;
+  /** True on the offense's two-point try, counted once: its own try row, else the touchdown row it is folded into, else a "Defensive 2pt Conversion" row that names it. A kick returned for two, or a try a penalty wiped out, is not one. `Boolean` */
+  two_point_attempt?: boolean | null;
+  /** True on a two-point try ESPN types as a pass (its row type or pointAfterAttempt.text), else whose own words describe a pass or an interception. `Boolean` */
+  two_point_pass?: boolean | null;
+  /** True on a two-point try ESPN types as a rush, else whose own words describe a run; a try that names neither is False in both two_point_pass and two_point_rush. `Boolean` */
+  two_point_rush?: boolean | null;
   /** Down after the play, including any penalty enforcement. `Int64` */
   new_down?: number | bigint | null;
   /** Distance to go after the play, including any penalty enforcement. `Int64` */
@@ -999,7 +1009,7 @@ export interface LoadCfbPbpRow {
   first_down_yards?: boolean | null;
   /** `Boolean` */
   first_down_penalty?: boolean | null;
-  /** Whether the play earned a first down by means other than yardage (e.g. by penalty). `Boolean` */
+  /** Whether the play earned a first down, by yards or by penalty. `Boolean` */
   first_down_earned?: boolean | null;
   /** ESPN's `pos_team_spread` value for the play state at the start of the play. `Float64` */
   "start.pos_team_spread"?: number | null;
@@ -1045,7 +1055,7 @@ export interface LoadCfbPbpRow {
   EPA_explosive_pass?: boolean | null;
   /** True when the rush play was explosive. `Boolean` */
   EPA_explosive_rush?: boolean | null;
-  /** True when the play produced a first down for the offense. `Boolean` */
+  /** True when the play gave the offense a first down, by yards or by penalty, as ESPN's box counts them: a touchdown counts when it passed the line to gain, a goal-to-go touchdown does not. `Boolean` */
   first_down_created?: boolean | null;
   /** True when the play was successful by EPA. `Boolean` */
   EPA_success?: boolean | null;
@@ -1097,6 +1107,8 @@ export interface LoadCfbPbpRow {
   EPA_punt?: number | null;
   /** EPA credited to the play on kickoff plays. `Float64` */
   EPA_kickoff?: number | null;
+  /** nflfastR's qb_epa: EPA, except on a completion the receiver then fumbled away, where the play is re-spotted as if they were tackled at the catch's gain (6 seconds run) and qb_epa is that state's expected points (negated on a turnover on downs) minus EP_start. Null wherever EPA is. `Float64` */
+  qb_epa?: number | null;
   /** ESPN's `ExpScoreDiff_touchback` value for the play state at the start of the play. `Float64` */
   "start.ExpScoreDiff_touchback"?: number | null;
   /** ESPN's `ExpScoreDiff` value for the play state at the start of the play. `Float64` */
@@ -1191,44 +1203,46 @@ export interface LoadCfbPbpRow {
   action_play?: boolean | null;
   /** Player full name. `String` */
   athlete_name?: string | null;
-  /** `Int64` (an id) */
+  /** ESPN athlete id of the ball carrier: ESPN's participant from 2014, else the text's name matched on the game roster and box score. Null when unmatched, and when the text's first name is neither his, a form of it nor his initial, unless the box score's counts put the plays in his line (Selvin Young is not Vince Young). Every matched player id follows this rule, with two limits, both nearly all 2004-13. Where the text names one player and ESPN's box score credits a teammate, the id follows the box score (about 64 matches, 261 ids). Where nothing proves a nickname, the id stays null (about 178 correct ids, of the about 2,305 this rule leaves null). `Int64` (an id) */
   rusher_player_id?: string | null;
-  /** `Int64` (an id) */
+  /** ESPN athlete id of the passer, matched as rusher_player_id is, with the same two limits, and filled with passer_player_name. A play filed as TEAM has a negative team id or null. `Int64` (an id) */
   passer_player_id?: string | null;
-  /** `Int64` (an id) */
+  /** ESPN athlete id of the targeted receiver. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   receiver_player_id?: string | null;
-  /** CFBD athlete_id of the player who fumbled. `Int64` (an id) */
+  /** ESPN athlete id of the player who fumbled. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   fumble_player_id?: string | null;
-  /** Comma-separated CFBD athlete_id(s) of the sacking defender(s). `Int64` (an id) */
+  /** ESPN athlete id of the sacker, the first of two on a split sack. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   sack_player_id?: string | null;
-  /** ESPN athlete id of the second sacker on a split sack (regex fallback for an ESPN sidecar blind spot). `Int64` (an id) */
+  /** ESPN athlete id of the second sacker on a split sack (regex fallback for an ESPN sidecar blind spot). Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   sack_player_id2?: string | null;
-  /** CFBD athlete_id of the defender credited with an interception. `Int64` (an id) */
+  /** ESPN athlete id of the defender who made the interception. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   interception_player_id?: string | null;
-  /** CFBD athlete_id of the defender credited with the pass breakup (PBU). `Int64` (an id) */
+  /** ESPN athlete id of the defender credited with the pass breakup. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   pass_breakup_player_id?: string | null;
-  /** CFBD athlete_id of the defender credited with forcing the fumble. `Int64` (an id) */
+  /** ESPN athlete id of the defender who forced the fumble. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   fumble_forced_player_id?: string | null;
-  /** CFBD athlete_id of the player recovering the fumble. `Int64` (an id) */
+  /** ESPN athlete id of the player who recovered the fumble. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   fumble_recovered_player_id?: string | null;
-  /** ESPN athlete id of the field-goal kicker. `Int64` (an id) */
+  /** ESPN athlete id of the field-goal kicker. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   fg_kicker_player_id?: string | null;
-  /** `Int64` (an id) */
+  /** ESPN athlete id of the punter. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   punter_player_id?: string | null;
-  /** ESPN athlete id of the player kicking off. An onside kicker ("#91 P.Woodring onside kickoff"), whom the participants feed omits, is matched by name first, then as the kicking team's athlete with that jersey and surname. `Int64` (an id) */
+  /** ESPN athlete id of the player kicking off. An onside kicker ("#91 P.Woodring onside kickoff"), whom the participants feed omits, is matched by name first (as rusher_player_id is, with the same two limits), then as the kicking team's athlete with that jersey and surname. `Int64` (an id) */
   kickoff_player_id?: string | null;
-  /** ESPN athlete id of the kickoff returner. A fair catcher, whom the participants feed omits, is matched by name first, then as the receiving team's athlete with the text's jersey and surname. `Int64` (an id) */
+  /** ESPN athlete id of the kickoff returner. A fair catcher, whom the participants feed omits, is matched by name first, then as the receiving team's athlete with the text's jersey and surname. The name match follows rusher_player_id, with the same two limits. `Int64` (an id) */
   kickoff_return_player_id?: string | null;
-  /** ESPN athlete id of the punt returner. A fair catcher, whom the participants feed omits, is matched by name first, then as the receiving team's athlete with the text's jersey and surname. `Int64` (an id) */
+  /** ESPN athlete id of the punt returner. A fair catcher, whom the participants feed omits, is matched by name first, then as the receiving team's athlete with the text's jersey and surname. The name match follows rusher_player_id, with the same two limits. `Int64` (an id) */
   punt_return_player_id?: string | null;
-  /** ESPN athlete id of the player who blocked the field goal. `Int64` (an id) */
+  /** ESPN athlete id of the player who blocked the field goal. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   fg_block_player_id?: string | null;
-  /** ESPN athlete id of the player who blocked the punt. `Int64` (an id) */
+  /** ESPN athlete id of the player who blocked the punt. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   punt_block_player_id?: string | null;
-  /** ESPN athlete id of the player who returned the blocked or missed field goal. `Int64` (an id) */
+  /** ESPN athlete id of the player who returned the blocked or missed field goal. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
   fg_return_player_id?: string | null;
-  /** ESPN athlete id of the player who returned the blocked punt. `Null` (an id) */
+  /** ESPN athlete id of the player who returned the blocked punt. Matched as rusher_player_id is, with the same two limits. `Null` (an id) */
   punt_block_return_player_id?: unknown;
+  /** ESPN athlete id of lateral_player_name, matched on the offense's roster (else the globally unique name); null when unmatched. Matched as rusher_player_id is, with the same two limits. `Int64` (an id) */
+  lateral_player_id?: string | null;
   /** Win probability from going for it on fourth down: conversion-probability-weighted mean of the success and failure states (cfb4th port). `Float64` */
   go_wp?: number | null;
   /** Modeled probability of converting the fourth down when going for it. `Float64` */
@@ -1363,9 +1377,9 @@ export interface LoadCfbPlayerWarRow {
   targets?: number | bigint | null;
   /** QB pooled into the replacement level (under 10% of every team's QB plays); null for others. `Boolean` */
   replacement_passer?: boolean | null;
-  /** Receiver past his position's per-season FBS depth by targets; null for QBs. `Boolean` */
+  /** Receiver past the position's per-season FBS depth by targets; null for QBs. `Boolean` */
   replacement_receiver?: boolean | null;
-  /** Non-QB rusher past the per-season FBS depth by rushes of his rushing pool (RBs alone; WRs and TEs ranked together); null for QBs. `Boolean` */
+  /** Non-QB rusher past the per-season FBS depth by rushes of their rushing pool (RBs alone; WRs and TEs ranked together); null for QBs. `Boolean` */
   replacement_rusher?: boolean | null;
   /** Air-yards WPA added per target: the model intercept (receivers in `split`; null otherwise). `Float64` */
   air_ipa?: number | null;
@@ -1469,7 +1483,7 @@ export interface LoadCfbRecruitsRow {
   team?: string | null;
   /** ESPN recruit id. `String` (an id) */
   recruit_id?: string | null;
-  /** `String` */
+  /** Full name of the recruit, including suffixes such as "Jr." when present (e.g., "Chris Durr Jr."). `String` */
   player_name?: string | null;
   /** Recruit star rating on the 247Sports scale (2-5). `Int64` */
   stars?: number | bigint | null;
@@ -1627,13 +1641,13 @@ export interface LoadCfbRostersRow {
   draft_selection?: string | null;
   /** URL of the drafting team's ESPN resource, from which the team can be resolved. `String` */
   draft_team_href?: string | null;
-  /** Opaque ESPN global identifier of the athlete's team, denormalised onto the roster row. `String` */
+  /** Opaque ESPN global identifier of the athlete's team, denormalized onto the roster row. `String` */
   team_guid?: string | null;
   /** ESPN's fully-qualified resource key for the team. `String` */
   team_uid?: string | null;
   /** URL fragment ESPN uses for the team. `String` */
   team_slug?: string | null;
-  /** School or city ESPN attaches to the team, denormalised for convenience. `String` */
+  /** School or city ESPN attaches to the team, denormalized for convenience. `String` */
   team_location?: string | null;
   /** Team nickname as ESPN stores it, e.g. Crimson Tide. `String` */
   team_name?: string | null;
@@ -1645,13 +1659,13 @@ export interface LoadCfbRostersRow {
   team_display_name?: string | null;
   /** Condensed team label ESPN uses where space is tight. `String` */
   team_short_display_name?: string | null;
-  /** Primary team colour as a hex string without the leading hash, denormalised from the team record. `String` */
+  /** Primary team color as a hex string without the leading hash, denormalized from the team record. `String` */
   team_color?: string | null;
-  /** Secondary team colour as a hex string without the leading hash. `String` */
+  /** Secondary team color as a hex string without the leading hash. `String` */
   team_alternate_color?: string | null;
   /** ESPN's secondary SDR identifier for the team. `String` */
   team_alternate_ids_sdr?: string | null;
-  /** Whether ESPN marks the team as active. Denormalised from the team record and reflects capture time. `Boolean` */
+  /** Whether ESPN marks the team as active. Denormalized from the team record and reflects capture time. `Boolean` */
   is_active?: boolean | null;
   /** Whether the team is one of the all-star or exhibition squads ESPN files alongside real programs. Filter these out for a true roster count. `Boolean` */
   is_all_star?: boolean | null;
@@ -1739,7 +1753,7 @@ export interface LoadCfbScheduleRow {
   start_date?: string | null;
   /** True while ESPN has announced the date but not the kickoff time, which is normal for games more than a few weeks out. When true, treat the time portion of start_date as a placeholder rather than a real kickoff. `Boolean` */
   start_time_tbd?: boolean | null;
-  /** True once the game has been played to a final. False covers both a future game and one that was cancelled or postponed -- read status to tell those apart. Filter on this before aggregating points or winners. `Boolean` */
+  /** True once the game has been played to a final. False covers both a future game and one that was canceled or postponed -- read status to tell those apart. Filter on this before aggregating points or winners. `Boolean` */
   completed?: boolean | null;
   /** True when neither team was hosting -- bowls, playoff games, and neutral kickoff-weekend matchups. The home/away labels still populate, so use this flag rather than assuming the home team had home-field advantage. `Boolean` */
   neutral_site?: boolean | null;
@@ -1753,7 +1767,7 @@ export interface LoadCfbScheduleRow {
   venue_id?: string | null;
   /** Stadium the game was played in, as ESPN spells it that season. Sponsor renames change this string between seasons for the same building -- join on venue_id instead of on this text. `String` */
   venue?: string | null;
-  /** ESPN's game-status enum ("STATUS_FINAL", "STATUS_SCHEDULED", "STATUS_POSTPONED", "STATUS_CANCELED", ...). This is what separates a scheduled-then-cancelled game from an unplayed future one -- the 121 COVID postponements and cancellations in 2020 are found here, not through completed. Null for games ESPN's native feed does not carry. `String` */
+  /** ESPN's game-status enum ("STATUS_FINAL", "STATUS_SCHEDULED", "STATUS_POSTPONED", "STATUS_CANCELED", ...). This is what separates a scheduled-then-canceled game from an unplayed future one -- the 121 COVID postponements and cancellations in 2020 are found here, not through completed. Null for games ESPN's native feed does not carry. `String` */
   status?: string | null;
   /** ESPN team id of the home team. The join key to every other team-level CFB table in this package; join on it rather than on home_team, which is a display string. `Int64` (an id) */
   home_id?: string | null;
@@ -1841,7 +1855,7 @@ export interface LoadCfbTeamInfoRow {
   color?: string | null;
   /** Team color (alternate). `String` */
   alt_color?: string | null;
-  /** `String` */
+  /** URL of the team's primary logo image hosted on the College Football Data CDN; null for some teams with no logo listed. `String` */
   logo?: string | null;
   /** URL of the team's alternate dark-background 500-pixel logo on ESPN's CDN, null for programs with no dark variant. `String` */
   logo_2?: string | null;
@@ -1931,9 +1945,9 @@ export interface LoadCfbTeamsRow {
   nickname?: string | null;
   /** School or city ESPN attaches to the team, e.g. Alabama. Combined with name to build display_name. `String` */
   location?: string | null;
-  /** Primary team colour ESPN publishes, as a hex string without the leading hash. Useful for plotting; null for teams ESPN has no branding for. `String` */
+  /** Primary team color ESPN publishes, as a hex string without the leading hash. Useful for plotting; null for teams ESPN has no branding for. `String` */
   color?: string | null;
-  /** Secondary team colour as a hex string without the leading hash. Frequently null outside Division I. `String` */
+  /** Secondary team color as a hex string without the leading hash. Frequently null outside Division I. `String` */
   alternate_color?: string | null;
   /** ESPN's flag for whether the program was active that season. Do not use it as a division filter -- it stays true for teams ESPN has stopped classifying. `Boolean` */
   is_active?: boolean | null;
@@ -2009,7 +2023,7 @@ export interface LoadCfbTeamsRow {
   latitude?: number | null;
   /** Longitude of the school or its stadium in decimal degrees. `Float64` */
   longitude?: number | null;
-  /** Stadium elevation in metres. Carried as text on the source feed, so cast it before doing arithmetic. `String` */
+  /** Stadium elevation in meters. Carried as text on the source feed, so cast it before doing arithmetic. `String` */
   elevation?: string | null;
   /** Listed seating capacity of the home stadium. Null where the feed has no figure, which is common below Division I. `Int64` */
   capacity?: number | bigint | null;
@@ -2073,7 +2087,7 @@ export interface LoadCfbTeamsCrosswalkRow {
   espn_team_id?: string | null;
   /** ESPN's full team display name, school plus mascot, null when the row was anchored on a non-ESPN provider. `String` */
   espn_team?: string | null;
-  /** `String` */
+  /** ESPN's short team code for the school (e.g., "ACU"), null when the row has no ESPN match. `String` */
   espn_abbreviation?: string | null;
   /** Fox Sports team id for the same team. `String` (an id) */
   fox_team_id?: string | null;
@@ -2233,7 +2247,7 @@ export interface LoadCfbPlayerBoxRow {
   rushingTouchdowns?: string | null;
   /** Longest rush of the game, in yards. `String` */
   longRushing?: string | null;
-  /** `String` */
+  /** Passes the player caught in the game (ESPN box score), stored as a numeric string (e.g., "4"); null on rows from non-receiving stat categories. `String` */
   receptions?: string | null;
   /** Receiving yards gained. `String` */
   receivingYards?: string | null;
@@ -2575,11 +2589,11 @@ export interface LoadCfbPlayParticipantsRow {
 export interface LoadCfbGameRostersRow {
   /** ESPN athlete id. `Int64` (an id) */
   athlete_id?: string | null;
-  /** `String` */
+  /** ESPN universal identifier for the athlete, a tilde-delimited string encoding sport, league and athlete id (e.g., "s:20~l:23~a:4427461"). `String` */
   athlete_uid?: string | null;
-  /** `String` */
+  /** ESPN globally unique identifier for the athlete, as a hyphenated UUID-style string. `String` */
   athlete_guid?: string | null;
-  /** `String` */
+  /** Sport type ESPN assigns to the athlete record (e.g., "football"). `String` */
   athlete_type?: string | null;
   /** Athlete first name. `String` */
   first_name?: string | null;
@@ -2603,25 +2617,25 @@ export interface LoadCfbGameRostersRow {
   slug?: string | null;
   /** Jersey number. `String` */
   jersey?: string | null;
-  /** `Boolean` */
+  /** Boolean flag ESPN carries on the athlete record; true on every row of the 2024 file. `Boolean` */
   linked?: boolean | null;
   /** `TRUE` if the player was active for the game. `Boolean` */
   active?: boolean | null;
-  /** `String` */
+  /** ESPN's alternate SDR identifier for the athlete, from the athlete resource's alternateIds node, as a string (e.g., "4427461"). In the 2024 file it is the same number as the athlete id. `String` */
   alternate_ids_sdr?: string | null;
-  /** `String` */
+  /** City where the athlete was born (e.g., "Delray Beach"). `String` */
   birth_place_city?: string | null;
-  /** `String` */
+  /** State abbreviation of the athlete's birthplace (e.g., "FL"); null on about 1% of rows (2,226 of 231,077) in the 2024 release. `String` */
   birth_place_state?: string | null;
-  /** `String` */
+  /** Country of the athlete's birthplace (e.g., "USA", "Canada"). `String` */
   birth_place_country?: string | null;
   /** ESPN's internal alternate identifier for the athlete's birth country, paired with birth_place_country and the flag fields. `String` (an id) */
   birth_country_alternate_id?: string | null;
-  /** `String` */
+  /** Abbreviation of the athlete's birth country (e.g., "USA", "CAN"). `String` */
   birth_country_abbreviation?: string | null;
   /** URL of the athlete headshot image. `String` */
   headshot_href?: string | null;
-  /** `String` */
+  /** Alt text attached to the athlete's headshot image, typically the player's name; null when no headshot is available. `String` */
   headshot_alt?: string | null;
   /** URL of the birth-country flag image hosted on ESPN's CDN under teamlogos/countries. `String` */
   flag_href?: string | null;
@@ -2631,9 +2645,9 @@ export interface LoadCfbGameRostersRow {
   flag_rel?: string | null;
   /** Years of experience. `Float64` */
   experience_years?: number | null;
-  /** `String` */
+  /** Class-year label for the athlete's eligibility (e.g., "Senior", "Freshman"). `String` */
   experience_display_value?: string | null;
-  /** `String` */
+  /** Abbreviated class year of the athlete (e.g., "SR", "FR"). `String` */
   experience_abbreviation?: string | null;
   /** ESPN commitment status id. `String` (an id) */
   status_id?: string | null;
@@ -2641,13 +2655,13 @@ export interface LoadCfbGameRostersRow {
   status_name?: string | null;
   /** Status type. `String` */
   status_type?: string | null;
-  /** `String` */
+  /** Status label ESPN ships in the abbreviation slot; despite the name it holds the full word (e.g., "Active", "Inactive"). `String` */
   status_abbreviation?: string | null;
-  /** `String` */
+  /** Uppercase handedness code for the athlete (e.g., "LEFT", "RIGHT", "BOTH"); null for most players. `String` */
   hand_type?: string | null;
-  /** `String` */
+  /** One-letter handedness abbreviation (e.g., "L", "R", "B"); null for most players. `String` */
   hand_abbreviation?: string | null;
-  /** `String` */
+  /** Display label for the athlete's handedness (e.g., "Left", "Both"); null for most players. `String` */
   hand_display_value?: string | null;
   /** `TRUE` if the athlete started the game. `Boolean` */
   starter?: boolean | null;
@@ -2673,9 +2687,9 @@ export interface LoadCfbGameRostersRow {
   home_away?: string | null;
   /** `TRUE` if this team won the game. `Boolean` */
   winner?: boolean | null;
-  /** `String` */
+  /** ESPN globally unique identifier for the athlete's team, as a hyphenated UUID-style string. `String` */
   team_guid?: string | null;
-  /** `String` */
+  /** ESPN universal identifier for the team, a tilde-delimited string encoding sport, league and team id (e.g., "s:20~l:23~t:48"). `String` */
   team_uid?: string | null;
   /** Team slug for the stat row. `String` */
   team_slug?: string | null;
@@ -2711,11 +2725,11 @@ export interface LoadCfbGameRostersRow {
   season?: number | bigint | null;
   /** Game week of the season. `Int64` */
   week?: number | bigint | null;
-  /** `String` */
+  /** Country of the athlete's citizenship (e.g., "USA"); null for nearly all rows. `String` */
   citizenship?: string | null;
-  /** `String` */
+  /** Athlete's middle name or initial (e.g., "J."); null for nearly all rows. `String` */
   middle_name?: string | null;
-  /** `Float64` */
+  /** Athlete's age in years as listed by ESPN; null for most rows. `Float64` */
   age?: number | null;
   /** Player date of birth (if published). `String` */
   date_of_birth?: string | null;
@@ -2763,7 +2777,7 @@ export interface LoadCfbBettingRow {
   over_under?: number | null;
   /** `TRUE` if the home team is the favorite. `Boolean` */
   home_favorite?: boolean | null;
-  /** `Float64` */
+  /** Point spread for the game expressed from the home team's side, in points (e.g., -13.5). `Float64` */
   home_team_spread?: number | null;
   /** `Boolean` */
   game_spread_available?: boolean | null;
@@ -2913,9 +2927,9 @@ export interface LoadCfbAdvTeamRow {
   total_pen_yards?: number | bigint | null;
   /** Total EPA attributed to penalties. `Float64` */
   EPA_penalty?: number | null;
-  /** Number of first downs the team gained via opponent penalty. `Int64` */
+  /** Accepted penalties that awarded the team a first down. The same play can also count in `first_downs_created`; see `penalty_first_downs`. `Int64` */
   penalty_first_downs_created?: number | bigint | null;
-  /** Share of the team's first downs that came via opponent penalty. `Float64` */
+  /** Share of the flagged plays with the team in possession, special teams included, on which an accepted penalty awarded a first down. `Float64` */
   penalty_first_downs_created_rate?: number | null;
   /** Number of penalties assessed against the team. `Int64` */
   penalties?: number | bigint | null;
@@ -2947,9 +2961,9 @@ export interface LoadCfbAdvTeamRow {
   yards_per_rush?: number | null;
   /** Share of carries that were power rushing attempts. `Float64` */
   rushing_power_rate?: number | null;
-  /** Number of first downs created on rush plays. `Int64` */
+  /** Rush plays that gave the team a first down, by yards or by penalty. `rushing_first_downs` is the part by yards. `Int64` */
   rushing_first_downs_created?: number | bigint | null;
-  /** Share of rush plays that created a first down. `Float64` */
+  /** Share of rush plays counted in `rushing_first_downs_created`. `Float64` */
   rushing_first_downs_created_rate?: number | null;
   /** Total EPA on rush plays. `Float64` */
   EPA_rushing_overall?: number | null;
@@ -2969,9 +2983,9 @@ export interface LoadCfbAdvTeamRow {
   pass_yards?: number | null;
   /** Team game yards per pass. `Float64` */
   yards_per_pass?: number | null;
-  /** Number of first downs created on pass plays. `Int64` */
+  /** Pass plays that gave the team a first down, by yards or by penalty. `passing_first_downs` is the part by yards. `Int64` */
   passing_first_downs_created?: number | bigint | null;
-  /** Share of pass plays that created a first down. `Float64` */
+  /** Share of pass plays counted in `passing_first_downs_created`. `Float64` */
   passing_first_downs_created_rate?: number | null;
   /** Total EPA on pass plays. `Float64` */
   EPA_passing_overall?: number | null;
@@ -3017,9 +3031,9 @@ export interface LoadCfbAdvTeamRow {
   EPA_overall_total?: number | null;
   /** Share of the team's plays from scrimmage that were rush plays. `Float64` */
   rushes_rate?: number | null;
-  /** Number of first downs the team created. `Int64` */
+  /** Scrimmage plays that gave the team a first down, by yards or by penalty. `first_downs` also counts the penalty first downs of plays that were no snap. `Int64` */
   first_downs_created?: number | bigint | null;
-  /** Share of the team's plays that created a first down. `Float64` */
+  /** Share of the team's scrimmage plays counted in `first_downs_created`. `Float64` */
   first_downs_created_rate?: number | null;
   /** Total EPA on power rushing situations, as classified by ESPN's advanced box score. `Float64` */
   EPA_rushing_power?: number | null;
@@ -3057,6 +3071,14 @@ export interface LoadCfbAdvTeamRow {
   second_level_yards?: number | null;
   /** Open-field yards -- rushing yardage earned well downfield, past the second level. `Float64` */
   open_field_yards?: number | null;
+  /** First downs the team gained, the sum of its passing, rushing and penalty parts. Each play counts once. A touchdown that reached the line to gain counts; a goal-to-go touchdown does not. The usage tables' `first_downs` counts only scrimmage plays that stood. `Int64` */
+  first_downs?: number | bigint | null;
+  /** Part of `first_downs` gained by yards on pass plays, touchdowns included unless goal-to-go. `Int64` */
+  passing_first_downs?: number | bigint | null;
+  /** Part of `first_downs` gained by yards on every play that is not a pass, touchdowns included unless goal-to-go. `Int64` */
+  rushing_first_downs?: number | bigint | null;
+  /** Part of `first_downs` awarded by a penalty on a play that did not gain the line itself. `Int64` */
+  penalty_first_downs?: number | bigint | null;
   /** ESPN game identifier. `Int64` (an id) */
   game_id?: string | null;
   /** Season (4-digit year). `Int64` */
@@ -3105,7 +3127,7 @@ export interface LoadCfbAdvPassingRow {
   xCompPct?: number | null;
   /** Completion rate over expected: CompPct minus xCompPct, both over the passer's attempts (sacks excluded), as a 0-to-1 difference. `Float64` */
   CPOE?: number | null;
-  /** Air yards -- distance the ball travelled in the air, past the line of scrimmage, summed over the player's attempts/targets. `Int64` */
+  /** Air yards -- distance the ball traveled in the air, past the line of scrimmage, summed over the player's attempts/targets. `Int64` */
   AirYds?: number | bigint | null;
   /** Average depth of target -- mean air yards per attempt/target. `Float64` */
   aDOT?: number | null;
@@ -3127,13 +3149,13 @@ export interface LoadCfbAdvPassingRow {
   pen_epa?: number | null;
   /** Pre-game point spread from the selected provider. `Float64` */
   spread?: number | null;
-  /** Rule-era indicator for the earliest modelled era. `Int64` */
+  /** Rule-era indicator for the earliest modeled era. `Int64` */
   era0?: number | bigint | null;
-  /** Rule-era indicator for the second modelled era. `Int64` */
+  /** Rule-era indicator for the second modeled era. `Int64` */
   era1?: number | bigint | null;
-  /** Rule-era indicator for the third modelled era. `Int64` */
+  /** Rule-era indicator for the third modeled era. `Int64` */
   era2?: number | bigint | null;
-  /** Rule-era indicator for the most recent modelled era. `Int64` */
+  /** Rule-era indicator for the most recent modeled era. `Int64` */
   era3?: number | bigint | null;
   /** Expected QBR for the passer. `Float64` */
   exp_qbr?: number | null;
@@ -3155,7 +3177,7 @@ export interface LoadCfbAdvRushingRow {
   pos_team?: string | null;
   /** Display name of the ball carrier on a rush -- the FIRST participant in that role on the play. `String` */
   rusher_player_name?: string | null;
-  /** Rushing attempts credited to this ball carrier in the game, by the NCAA box convention ESPN's box uses -- a passer's sacks are his rushes and kneel-downs are rushes by `TEAM` (builds before 2026-11 count designed rushes only). `Int64` */
+  /** Rushing attempts credited to this ball carrier in the game, by the NCAA box convention ESPN's box uses -- a passer's sacks are their rushes and kneel-downs are rushes by `TEAM` (builds before 2026-11 count designed rushes only). `Int64` */
   Car?: number | bigint | null;
   /** Rushing yards on the carrier's `Car` attempts, sack yardage included. `Float64` */
   Yds?: number | null;
@@ -3167,7 +3189,7 @@ export interface LoadCfbAdvRushingRow {
   EPA?: number | null;
   /** EPA per play on the carrier's designed rushes (sacks and kneel-downs excluded). `Float64` */
   EPA_per_Play?: number | null;
-  /** `Float64` */
+  /** Total win probability added on this ball carrier's rushes in the game, as a change in win probability (fraction, not percent). Positive values mean the rushes raised the team's chance of winning. `Float64` */
   WPA?: number | null;
   /** Success rate on the carrier's designed rushes (sacks and kneel-downs excluded). `Float64` */
   SR?: number | null;
@@ -3215,7 +3237,7 @@ export interface LoadCfbAdvReceivingRow {
   Fum?: number | bigint | null;
   /** Count of the receiver's targeted plays on which a fumble was lost to the opponent. `Int64` */
   Fum_Lost?: number | bigint | null;
-  /** Air yards -- distance the ball travelled in the air, past the line of scrimmage, summed over the player's attempts/targets. `Int64` */
+  /** Air yards -- distance the ball traveled in the air, past the line of scrimmage, summed over the player's attempts/targets. `Int64` */
   AirYds?: number | bigint | null;
   /** Average depth of target -- mean air yards per attempt/target. `Float64` */
   aDOT?: number | null;
@@ -3509,7 +3531,7 @@ export interface LoadCfbAdvSpecialistsRow {
   pos_team_id?: string | null;
   /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
   pos_team?: string | null;
-  /** `String` */
+  /** Name of the special-teams player (kicker, punter, or kick/punt returner) that the row's per-game totals belong to. `String` */
   player_name?: string | null;
   /** Field-goal attempts credited to this kicker, counted on field-goal attempts only (never kickoffs or PATs), under the kicking team. `Int64` */
   field_goals?: number | bigint | null;
@@ -3577,7 +3599,7 @@ export interface LoadCfbAdvTurnoverRow {
   turnover_margin?: number | bigint | null;
   /** Points of scoring luck attributed to turnovers, five points per turnover times the gap between turnover_margin and expected_turnover_margin. `Float64` */
   turnover_luck?: number | null;
-  /** `Int64` */
+  /** Turnovers this team gained from the opponent in the game, i.e. the opponent's turnovers seen from this side (e.g., 2). `Int64` */
   takeaways?: number | bigint | null;
   /** Special-teams turnovers this team recovered, taken as the opponent's st_turnovers_lost. `Int64` */
   st_turnovers_gained?: number | bigint | null;
@@ -3601,7 +3623,7 @@ export interface LoadCfbModelPbpRow {
   id?: string | null;
   /** ESPN play id, the same value as id as an Int64, under the name the game-story and win-probability frames use; sdv-py adds it at load when the release does not ship it. `Int64` (an id) */
   play_id?: string | null;
-  /** `Int64` */
+  /** ESPN's sequence number for the play, a large integer used to order plays within a game. `Int64` */
   sequenceNumber?: number | bigint | null;
   /** Sequential play number within the game (excludes timeouts/end markers). `Int64` */
   game_play_number?: number | bigint | null;
@@ -3671,7 +3693,7 @@ export interface LoadCfbModelPbpRow {
   ep_before?: number | null;
   /** Expected points value after the play (cfbfastR EPA model). `Float64` */
   ep_after?: number | null;
-  /** `Float64` */
+  /** Expected points added on the play, the modeled change in expected points from before the play (ep_before) to after it (ep_after). `Float64` */
   epa?: number | null;
   /** Win probability for the possession team before the play (0-1). `Float64` */
   wp_before?: number | null;
@@ -3679,7 +3701,7 @@ export interface LoadCfbModelPbpRow {
   wp_after?: number | null;
   /** Win Probability Added on the play (cfbfastR WP model output). `Float64` */
   wpa?: number | null;
-  /** Modelled probability the pass is completed. `Float64` */
+  /** Modeled probability the pass is completed. `Float64` */
   completion_prob?: number | null;
   /** `Float64` */
   cpoe?: number | null;
@@ -3843,7 +3865,7 @@ export interface LoadCfbPassingRow {
   pass_int_pct?: number | null;
   /** Percentile position (0-100) of the player's times sacked among qualifying players that season. `Float64` */
   sacked_pct?: number | null;
-  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among passers clearing the leaderboard minimum of 14 dropbacks per team game, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, and null rows are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among passers clearing the leaderboard minimum of 14 dropbacks per team game, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, and null rows are excluded from the denominator. `Float64` */
   boom_rate_pct?: number | null;
   /** Sample size behind EPAplay: the number of dropbacks (completions, incompletions, sacks and interceptions) the passer's value is computed over. 0 where EPAplay is null. `Int64` */
   EPAplay_n?: number | bigint | null;
@@ -3869,37 +3891,37 @@ export interface LoadCfbPassingRow {
   fbs_class?: string | null;
   /** Position group from the season's ESPN roster (espn_cfb_rosters position_abbreviation): QB; RB (RB and FB); WR; TE; other for any other listed position. Null when the player is not on the season roster, is listed without a position ('-'), or is listed under two different groups. The cohort of the _pos_pct columns. `String` */
   position_group?: string | null;
-  /** Percentile (0-100) of total EPA summed over every play among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_pos_pct?: number | null;
-  /** Percentile (0-100) of EPA generated per game among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA generated per game among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_pos_pct?: number | null;
-  /** Percentile (0-100) of EPA generated per play among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA generated per play among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_pos_pct?: number | null;
-  /** Percentile (0-100) of success rate across their plays among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate across their plays among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_pos_pct?: number | null;
-  /** Percentile (0-100) of completion percentage among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of completion percentage among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   comppct_pos_pct?: number | null;
-  /** Percentile (0-100) of total yards among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_pos_pct?: number | null;
-  /** Percentile (0-100) of yards per play among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards per play among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_pos_pct?: number | null;
-  /** Percentile (0-100) of yards per game among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards per game among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_pos_pct?: number | null;
-  /** Percentile (0-100) of passing yards adjusted for sack yardage lost among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of passing yards adjusted for sack yardage lost among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   sack_adj_yards_pos_pct?: number | null;
-  /** Percentile (0-100) of yards per dropback among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards per dropback among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdropback_pos_pct?: number | null;
-  /** Percentile (0-100) of detmer rating -- the composite passing-efficiency measure this pipeline publishes, named for the college passing-efficiency tradition among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of detmer rating -- the composite passing-efficiency measure this pipeline publishes, named for the college passing-efficiency tradition among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   detmer_pos_pct?: number | null;
-  /** Percentile (0-100) of detmer rating expressed per game among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of detmer rating expressed per game among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   detmergame_pos_pct?: number | null;
-  /** Percentile (0-100) of passing touchdowns among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of passing touchdowns among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passing_td_pos_pct?: number | null;
-  /** Percentile (0-100) of interceptions thrown among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of interceptions thrown among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pass_int_pos_pct?: number | null;
-  /** Percentile (0-100) of times sacked among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of times sacked among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   sacked_pos_pct?: number | null;
-  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among passers clearing the leaderboard minimum of 14 dropbacks per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   boom_rate_pos_pct?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -4041,7 +4063,7 @@ export interface LoadCfbReceivingRow {
   comp_rank?: number | null;
   /** Ordinal rank of the player's targets among qualifying players that season; ties share a fractional rank. `Float64` */
   targets_rank?: number | null;
-  /** Season rank of catchpct with the best catch rate first, computed only for receivers clearing the leaderboard minimum of 1.875 targets per team game and using averaged ranks for ties. `Float64` */
+  /** Season rank of catchpct with the best catch rate first, computed only for receivers clearing the leaderboard minimum of 1.875 targets per team game, ties sharing the best place (1, 2, 2, 4). `Float64` */
   catchpct_rank?: number | null;
   /** Rank of the receiver's total yards among receivers clearing the leaderboard minimum of 1.875 targets per team game, where 1 is best. `Float64` */
   yards_rank?: number | null;
@@ -4079,7 +4101,7 @@ export interface LoadCfbReceivingRow {
   yardsplay_pct?: number | null;
   /** Percentile position (0-100) of the player's yards per game among qualifying players that season. `Float64` */
   yardsgame_pct?: number | null;
-  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among receivers clearing the leaderboard minimum of 1.875 targets per team game, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, and null rows are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among receivers clearing the leaderboard minimum of 1.875 targets per team game, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, and null rows are excluded from the denominator. `Float64` */
   boom_rate_pct?: number | null;
   /** Sample size behind EPAplay: the number of targets the receiver's value is computed over. 0 where EPAplay is null. `Int64` */
   EPAplay_n?: number | bigint | null;
@@ -4099,31 +4121,31 @@ export interface LoadCfbReceivingRow {
   fbs_class?: string | null;
   /** Position group from the season's ESPN roster (espn_cfb_rosters position_abbreviation): QB; RB (RB and FB); WR; TE; other for any other listed position. Null when the player is not on the season roster, is listed without a position ('-'), or is listed under two different groups. The cohort of the _pos_pct columns. `String` */
   position_group?: string | null;
-  /** Percentile (0-100) of total EPA summed over every play among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_pos_pct?: number | null;
-  /** Percentile (0-100) of EPA generated per game among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA generated per game among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_pos_pct?: number | null;
-  /** Percentile (0-100) of EPA generated per play among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA generated per play among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_pos_pct?: number | null;
-  /** Percentile (0-100) of success rate across their plays among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate across their plays among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_pos_pct?: number | null;
-  /** Percentile (0-100) of completions among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of completions among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   comp_pos_pct?: number | null;
-  /** Percentile (0-100) of targets among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of targets among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   targets_pos_pct?: number | null;
-  /** Percentile (0-100) of catch rate among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of catch rate among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   catchpct_pos_pct?: number | null;
-  /** Percentile (0-100) of total yards among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_pos_pct?: number | null;
-  /** Percentile (0-100) of passing touchdowns among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of passing touchdowns among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passing_td_pos_pct?: number | null;
-  /** Percentile (0-100) of fumbles among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of fumbles among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   fumbles_pos_pct?: number | null;
-  /** Percentile (0-100) of yards per play among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards per play among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_pos_pct?: number | null;
-  /** Percentile (0-100) of yards per game among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards per game among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_pos_pct?: number | null;
-  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among receivers clearing the leaderboard minimum of 1.875 targets per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   boom_rate_pos_pct?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -4243,9 +4265,9 @@ export interface LoadCfbRushingRow {
   yardsplay_pct?: number | null;
   /** Percentile position (0-100) of the player's yards per game among qualifying players that season. `Float64` */
   yardsgame_pct?: number | null;
-  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among rushers clearing the leaderboard minimum of 6.25 plays per team game, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, and null rows are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among rushers clearing the leaderboard minimum of 6.25 plays per team game, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, and null rows are excluded from the denominator. `Float64` */
   boom_rate_pct?: number | null;
-  /** Percentile (0-100) of stuff rate (share of carries for 0 or fewer yards) among rushers clearing the leaderboard minimum of 6.25 plays per team game, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, and null rows are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of stuff rate (share of carries for 0 or fewer yards) among rushers clearing the leaderboard minimum of 6.25 plays per team game, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, and null rows are excluded from the denominator. `Float64` */
   stuff_rate_pct?: number | null;
   /** Sample size behind EPAplay: the number of carries the rusher's value is computed over. 0 where EPAplay is null. `Int64` */
   EPAplay_n?: number | bigint | null;
@@ -4263,29 +4285,29 @@ export interface LoadCfbRushingRow {
   fbs_class?: string | null;
   /** Position group from the season's ESPN roster (espn_cfb_rosters position_abbreviation): QB; RB (RB and FB); WR; TE; other for any other listed position. Null when the player is not on the season roster, is listed without a position ('-'), or is listed under two different groups. The cohort of the _pos_pct columns. `String` */
   position_group?: string | null;
-  /** Percentile (0-100) of total EPA summed over every play among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_pos_pct?: number | null;
-  /** Percentile (0-100) of EPA generated per game among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA generated per game among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_pos_pct?: number | null;
-  /** Percentile (0-100) of EPA generated per play among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA generated per play among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_pos_pct?: number | null;
-  /** Percentile (0-100) of success rate across their plays among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate across their plays among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_pos_pct?: number | null;
-  /** Percentile (0-100) of plays among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   plays_pos_pct?: number | null;
-  /** Percentile (0-100) of total yards among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_pos_pct?: number | null;
-  /** Percentile (0-100) of rushing touchdowns among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of rushing touchdowns among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushing_td_pos_pct?: number | null;
-  /** Percentile (0-100) of fumbles among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of fumbles among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   fumbles_pos_pct?: number | null;
-  /** Percentile (0-100) of yards per play among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards per play among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_pos_pct?: number | null;
-  /** Percentile (0-100) of yards per game among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards per game among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_pos_pct?: number | null;
-  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of boom rate (share of games more than one standard deviation above their own per-game EPA per play) among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   boom_rate_pos_pct?: number | null;
-  /** Percentile (0-100) of stuff rate (share of carries for 0 or fewer yards) among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of stuff rate (share of carries for 0 or fewer yards) among rushers clearing the leaderboard minimum of 6.25 plays per team game at the same position group (position_group), where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, when position_group is null, or when fewer than 10 qualifiers in the group have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   stuff_rate_pos_pct?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -4667,15 +4689,15 @@ export interface LoadCfbTeamSummariesRow {
   drive_start_ep_off?: number | null;
   /** Share of available yards the team's offense actually gained (total_gained_yards_off divided by total_available_yards_off), from 0 to 1. Null when no available yards are on record. Higher is better. `Float64` */
   available_yards_pct_off?: number | null;
-  /** Points per scoring opportunity. A scoring opportunity is a drive with a run or pass snap at or inside the opponent 40, charged only to the drive's owner (ESPN's drive team); it scores its ESPN drive result, 7 for a touchdown, 3 for a field goal and 0 otherwise. Counted on the team's own drives. Null when the team had no scoring opportunity. `Float64` */
+  /** Points per scoring opportunity. A scoring opportunity is a drive with a run or pass snap at or inside the opponent 40, charged only to the drive's owner (ESPN's drive team); it scores the drive as pts_per_drive does, 7 for the owner's touchdown, 3 for its field goal and 0 otherwise. Counted on the team's own drives. Null when the team had no scoring opportunity. `Float64` */
   pts_per_opp_off?: number | null;
-  /** Drive-result points per drive, attributed to the drive's owner (not always points the team scored or allowed; see the return-touchdown note). A drive is one with at least one run or pass snap (kneel-downs excluded) in an FBS-vs-FBS game, charged only to its owner: ESPN's drive team, or the team with the most snaps in it when that label fits none of its snaps. It scores its ESPN drive result, 7 for a touchdown, 3 for a field goal and 0 otherwise. A drive ESPN labels as a return touchdown ("INT TD", "PUNT RETURN TD") scores 0, but a return or defensive touchdown on a drive ESPN labels plain "TD" is credited to the drive's owner, the team that gave it up. Counted on the team's own drives. Higher is better. Null when the team owned no drive. `Float64` */
+  /** Points per drive: 7 for a touchdown (whatever the try), 3 for a field goal and 0 otherwise, read from the drive's plays and not from ESPN's drive result, so a defensive or return touchdown scores 0 for the offense that gave it up. A drive is one with at least one run or pass snap (kneel-downs excluded) in an FBS-vs-FBS game, charged only to its owner: ESPN's drive team, or the team with the most snaps in it when that label fits none of its snaps. Counted on the team's own drives. Higher is better. Null when the team owned no drive. `Float64` */
   pts_per_drive_off?: number | null;
   /** National rank of the team's offensive available-yards share, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   available_yards_pct_off_rank?: number | null;
   /** National rank of pts_per_opp_off, where 1 is best (most points per opportunity). Null when pts_per_opp_off is null: unranked, not last. `Float64` */
   pts_per_opp_off_rank?: number | null;
-  /** National rank of pts_per_drive_off, where 1 is best (most points per drive). Ties share the average rank. Null when pts_per_drive_off is null: unranked, not last. `Float64` */
+  /** National rank of pts_per_drive_off, where 1 is best (most points per drive). Ties share the best place (1, 2, 2, 4). Null when pts_per_drive_off is null: unranked, not last. `Float64` */
   pts_per_drive_off_rank?: number | null;
   /** National rank of the team's average drive start position, measured in yards from the opponent goal line with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   start_position_off_rank?: number | null;
@@ -4697,15 +4719,15 @@ export interface LoadCfbTeamSummariesRow {
   drive_start_ep_def?: number | null;
   /** Share of available yards the team's defense allowed opponents to gain (total_gained_yards_def divided by total_available_yards_def), from 0 to 1. Null when no available yards are on record. Lower is better. `Float64` */
   available_yards_pct_def?: number | null;
-  /** Points per scoring opportunity. A scoring opportunity is a drive with a run or pass snap at or inside the opponent 40, charged only to the drive's owner (ESPN's drive team); it scores its ESPN drive result, 7 for a touchdown, 3 for a field goal and 0 otherwise. Counted on opponents' drives against the team's defense. Null when opponents had no scoring opportunity. `Float64` */
+  /** Points per scoring opportunity. A scoring opportunity is a drive with a run or pass snap at or inside the opponent 40, charged only to the drive's owner (ESPN's drive team); it scores the drive as pts_per_drive does, 7 for the owner's touchdown, 3 for its field goal and 0 otherwise. Counted on opponents' drives against the team's defense. Null when opponents had no scoring opportunity. `Float64` */
   pts_per_opp_def?: number | null;
-  /** Drive-result points per drive, attributed to the drive's owner (not always points the team scored or allowed; see the return-touchdown note). A drive is one with at least one run or pass snap (kneel-downs excluded) in an FBS-vs-FBS game, charged only to its owner: ESPN's drive team, or the team with the most snaps in it when that label fits none of its snaps. It scores its ESPN drive result, 7 for a touchdown, 3 for a field goal and 0 otherwise. A drive ESPN labels as a return touchdown ("INT TD", "PUNT RETURN TD") scores 0, but a return or defensive touchdown on a drive ESPN labels plain "TD" is credited to the drive's owner, the team that gave it up. Counted on opponents' drives against the team's defense. Lower is better. Null when opponents owned no drive. `Float64` */
+  /** Points per drive: 7 for a touchdown (whatever the try), 3 for a field goal and 0 otherwise, read from the drive's plays and not from ESPN's drive result, so a defensive or return touchdown scores 0 for the offense that gave it up. A drive is one with at least one run or pass snap (kneel-downs excluded) in an FBS-vs-FBS game, charged only to its owner: ESPN's drive team, or the team with the most snaps in it when that label fits none of its snaps. Counted on opponents' drives against the team's defense. Lower is better. Null when opponents owned no drive. `Float64` */
   pts_per_drive_def?: number | null;
   /** National rank of the team's defensive available-yards share, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   available_yards_pct_def_rank?: number | null;
   /** National rank of pts_per_opp_def, where 1 is best (fewest points allowed per opportunity). Null when pts_per_opp_def is null: unranked, not last. `Float64` */
   pts_per_opp_def_rank?: number | null;
-  /** National rank of pts_per_drive_def, where 1 is best (fewest points allowed per drive). Ties share the average rank. Null when pts_per_drive_def is null: unranked, not last. `Float64` */
+  /** National rank of pts_per_drive_def, where 1 is best (fewest points allowed per drive). Ties share the best place (1, 2, 2, 4). Null when pts_per_drive_def is null: unranked, not last. `Float64` */
   pts_per_drive_def_rank?: number | null;
   /** National rank of the team's average drive start position, measured in yards from the opponent goal line with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   start_position_def_rank?: number | null;
@@ -4719,7 +4741,7 @@ export interface LoadCfbTeamSummariesRow {
   available_yards_pct_margin?: number | null;
   /** pts_per_opp_off minus pts_per_opp_def. Null when either side is null. Higher is better. `Float64` */
   pts_per_opp_margin?: number | null;
-  /** pts_per_drive_off minus pts_per_drive_def: attributed drive-result points per owned drive minus those per opponents' owned drive. Null when either side is null. Higher is better. `Float64` */
+  /** pts_per_drive_off minus pts_per_drive_def: the team's points per drive minus its opponents'. Null when either side is null. Higher is better. `Float64` */
   pts_per_drive_margin?: number | null;
   /** Margin in average expected points (EP) at the first snap of a drive, over the drives the side owned: the team's offensive value minus the value it allowed on defense. `Float64` */
   drive_start_ep_margin?: number | null;
@@ -4733,7 +4755,7 @@ export interface LoadCfbTeamSummariesRow {
   available_yards_pct_margin_rank?: number | null;
   /** National rank of pts_per_opp_margin, 1 = largest margin. Null when pts_per_opp_margin is null: unranked, not last. `Float64` */
   pts_per_opp_margin_rank?: number | null;
-  /** National rank of pts_per_drive_margin, 1 = largest margin. Ties share the average rank. Null when pts_per_drive_margin is null: unranked, not last. `Float64` */
+  /** National rank of pts_per_drive_margin, 1 = largest margin. Ties share the best place (1, 2, 2, 4). Null when pts_per_drive_margin is null: unranked, not last. `Float64` */
   pts_per_drive_margin_rank?: number | null;
   /** Margin in average expected points (EP) at the first snap of a drive, over the drives the side owned: the team's offensive value minus the value it allowed on defense. National rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   drive_start_ep_margin_rank?: number | null;
@@ -5423,6 +5445,30 @@ export interface LoadCfbTeamSummariesRow {
   turnover_luck_def_rank?: number | null;
   /** National rank of turnover_luck, 1 = luckiest (largest). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   turnover_luck_rank?: number | null;
+  /** The team's own fumbles and muffs over every play of the team's games, special teams included, less plays a penalty wiped out. A running count, not per game: the whole season, or the weeks up to through_week in the weekly table. `Int64` */
+  fumbles_off?: number | bigint | null;
+  /** Share (0 to 1) of the team's own fumbles it kept: 1 minus fumbles lost / fumbles_off. Null with no fumbles. Higher is luckier. `Float64` */
+  luck_fumble_rec_pct_off?: number | null;
+  /** Sample size behind luck_fumble_rec_pct_off: the team's own fumbles, equal to fumbles_off. `Int64` */
+  luck_fumble_rec_pct_off_n?: number | bigint | null;
+  /** The opponents' fumbles and muffs over every play of the team's games, special teams included, less plays a penalty wiped out. Counts every opponent fumble, forced or not. A running count, not per game: the whole season, or the weeks up to through_week in the weekly table. `Int64` */
+  fumbles_forced_def?: number | bigint | null;
+  /** Share (0 to 1) of the opponents' fumbles they lost to the team: opponents' fumbles lost / fumbles_forced_def. Null with no opponent fumbles. Higher is luckier. `Float64` */
+  luck_fumble_rec_pct_def?: number | null;
+  /** Sample size behind luck_fumble_rec_pct_def: the opponents' fumbles, equal to fumbles_forced_def. `Int64` */
+  luck_fumble_rec_pct_def_n?: number | bigint | null;
+  /** Opponents' field-goal attempts against the team, less attempts a penalty nullified. A running count, not per game: the whole season, or the weeks up to through_week in the weekly table. `Int64` */
+  opp_fg_att_def?: number | bigint | null;
+  /** Opponents' field-goal percentage against the team, as a share (0 to 1): makes / opp_fg_att_def. Null with no attempts. Lower is luckier. `Float64` */
+  luck_opp_fg_pct_def?: number | null;
+  /** Sample size behind luck_opp_fg_pct_def: the opponents' field-goal attempts, equal to opp_fg_att_def. `Int64` */
+  luck_opp_fg_pct_def_n?: number | bigint | null;
+  /** National rank of luck_fumble_rec_pct_off, 1 = luckiest (kept the largest share of its own fumbles). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
+  luck_fumble_rec_pct_off_rank?: number | null;
+  /** National rank of luck_fumble_rec_pct_def, 1 = luckiest (took the largest share of the opponents' fumbles). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
+  luck_fumble_rec_pct_def_rank?: number | null;
+  /** National rank of luck_opp_fg_pct_def, 1 = luckiest (opponents made the smallest share of their field goals). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
+  luck_opp_fg_pct_def_rank?: number | null;
   /** Power/Group classification for the season: P4 or G6 from 2024 on, P5 or G5 through 2023, derived from conference membership (Notre Dame is classified with the power group). Null for teams outside FBS. `String` */
   fbs_class?: string | null;
   /** Number of the team's games that produced both an offensive and a defensive adjusted-EPA value; teams below two valid games are dropped from the adjusted ratings. `UInt32` */
@@ -5443,417 +5489,423 @@ export interface LoadCfbTeamSummariesRow {
   adj_def_epa_rank?: number | null;
   /** National rank of the team's net_adj_epa, 1 = largest net adjusted EPA. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   net_adj_epa_rank?: number | null;
-  /** National rank of off_strength_faced, where 1 = toughest slate (the strongest opposing offenses). Ties share the average rank. Null when off_strength_faced is null: unranked, not last. `Float64` */
+  /** National rank of off_strength_faced, where 1 = toughest slate (the strongest opposing offenses). Ties share the best place (1, 2, 2, 4). Null when off_strength_faced is null: unranked, not last. `Float64` */
   off_strength_faced_rank?: number | null;
-  /** National rank of def_strength_faced, where 1 = toughest slate (the strongest opposing defenses, i.e. the lowest def_strength_faced). Ties share the average rank. Null when def_strength_faced is null: unranked, not last. `Float64` */
+  /** National rank of def_strength_faced, where 1 = toughest slate (the strongest opposing defenses, i.e. the lowest def_strength_faced). Ties share the best place (1, 2, 2, 4). Null when def_strength_faced is null: unranked, not last. `Float64` */
   def_strength_faced_rank?: number | null;
-  /** Percentile (0-100) of plays run per game with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_off_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_off_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_off_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_off_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_off_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_off_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_off_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_off_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_off_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_off_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_off_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_off_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_off_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_off_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_off_conf_pct?: number | null;
-  /** Percentile (0-100) of turnovers_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnovers_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnovers_off_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_off_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_off_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_off_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_off_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_off_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_def_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_def_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_def_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_def_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_def_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_def_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_def_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_def_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_def_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_def_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_def_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_def_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_def_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_def_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_def_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_def_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_def_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_def_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_def_conf_pct?: number | null;
-  /** Percentile (0-100) of turnovers_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnovers_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnovers_def_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_def_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_def_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_def_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_def_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_def_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_def_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in total EPA summed over every play (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in total EPA summed over every play (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per play (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per play (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in explosive-play rate -- the share of plays carrying the explosive flag (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in explosive-play rate -- the share of plays carrying the explosive flag (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of turnover_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnover_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnover_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in havoc rate -- the share of plays carrying the defensive-disruption flag (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in havoc rate -- the share of plays carrying the defensive-disruption flag (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of available_yards_pct_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of available_yards_pct_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   available_yards_pct_off_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_opp_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_opp_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_opp_off_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_drive_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_drive_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_drive_off_conf_pct?: number | null;
-  /** Percentile (0-100) of average drive start position, measured in yards from the opponent goal line with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average drive start position, measured in yards from the opponent goal line with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   start_position_off_conf_pct?: number | null;
-  /** Percentile (0-100) of average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drive_start_ep_off_conf_pct?: number | null;
-  /** Percentile (0-100) of available_yards_pct_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of available_yards_pct_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   available_yards_pct_def_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_opp_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_opp_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_opp_def_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_drive_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_drive_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_drive_def_conf_pct?: number | null;
-  /** Percentile (0-100) of average drive start position, measured in yards from the opponent goal line with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average drive start position, measured in yards from the opponent goal line with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   start_position_def_conf_pct?: number | null;
-  /** Percentile (0-100) of average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drive_start_ep_def_conf_pct?: number | null;
-  /** Percentile (0-100) of total_available_yards_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total_available_yards_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   total_available_yards_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of total_gained_yards_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total_gained_yards_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   total_gained_yards_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of available_yards_pct_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of available_yards_pct_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   available_yards_pct_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_opp_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_opp_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_opp_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_drive_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_drive_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_drive_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in average expected points (EP) at the first snap of a drive, over the drives the side owned (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in average expected points (EP) at the first snap of a drive, over the drives the side owned (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drive_start_ep_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in average drive start position, measured in yards from the opponent goal line (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in average drive start position, measured in yards from the opponent goal line (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   start_position_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per game on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in total EPA summed over every play on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in total EPA summed over every play on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per play on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per play on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per game on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in total EPA summed over every play on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in total EPA summed over every play on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per play on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per play on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_EPAgame_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_EPAgame_def_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_EPAgame_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of expected_turnovers_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of expected_turnovers_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   expected_turnovers_off_conf_pct?: number | null;
-  /** Percentile (0-100) of expected_turnovers_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of expected_turnovers_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   expected_turnovers_def_conf_pct?: number | null;
-  /** Percentile (0-100) of expected_turnover_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of expected_turnover_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   expected_turnover_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of turnover_luck_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnover_luck_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnover_luck_off_conf_pct?: number | null;
-  /** Percentile (0-100) of turnover_luck_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnover_luck_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnover_luck_def_conf_pct?: number | null;
-  /** Percentile (0-100) of turnover_luck among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnover_luck among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnover_luck_conf_pct?: number | null;
-  /** Percentile (0-100) of adj_off_epa among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of luck_fumble_rec_pct_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  luck_fumble_rec_pct_off_conf_pct?: number | null;
+  /** Percentile (0-100) of luck_fumble_rec_pct_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  luck_fumble_rec_pct_def_conf_pct?: number | null;
+  /** Percentile (0-100) of luck_opp_fg_pct_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  luck_opp_fg_pct_def_conf_pct?: number | null;
+  /** Percentile (0-100) of adj_off_epa among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   adj_off_epa_conf_pct?: number | null;
-  /** Percentile (0-100) of adj_def_epa among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of adj_def_epa among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   adj_def_epa_conf_pct?: number | null;
-  /** Percentile (0-100) of net_adj_epa among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of net_adj_epa among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   net_adj_epa_conf_pct?: number | null;
-  /** Percentile (0-100) of off_strength_faced among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of off_strength_faced among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   off_strength_faced_conf_pct?: number | null;
-  /** Percentile (0-100) of def_strength_faced among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of def_strength_faced among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   def_strength_faced_conf_pct?: number | null;
   /** Sum of the team's paper_share over the games in the row's span: the wins the Paper Index says its play earned (sportsdataverse.analytics.paper_index.deserved_wins). `Float64` */
   deserved_wins?: number | null;
@@ -5895,17 +5947,17 @@ export interface LoadCfbAdvTeamGamelogRow {
   opponent_id?: string | null;
   /** Opponent team name. `String` */
   opponent?: string | null;
-  /** `Boolean` */
+  /** Whether this team was the home team in the game; true for the home side, false for the away side. `Boolean` */
   is_home?: boolean | null;
   /** TRUE/FALSE flag for if the game took place at a neutral site. `Boolean` */
   neutral_site?: boolean | null;
-  /** `Int64` */
+  /** Final points scored by this team in the game. `Int64` */
   points_for?: number | bigint | null;
-  /** `Int64` */
+  /** Final points scored by this team's opponent in the game. `Int64` */
   points_against?: number | bigint | null;
   /** Final scoring margin from this team's perspective, exactly points_for minus points_against. `Int64` */
   margin?: number | bigint | null;
-  /** `Boolean` */
+  /** Whether this team won the game, i.e. finished with more points than its opponent. `Boolean` */
   win?: boolean | null;
   /** Highlight yards per rushing opportunity. `Float64` */
   rushing_highlight_yards_per_opp?: number | null;
@@ -5913,9 +5965,9 @@ export interface LoadCfbAdvTeamGamelogRow {
   total_pen_yards?: number | bigint | null;
   /** Total EPA attributed to penalties. `Float64` */
   EPA_penalty?: number | null;
-  /** Number of first downs the team gained via opponent penalty. `Int64` */
+  /** Accepted penalties that awarded the team a first down. The same play can also count in `first_downs_created`; see `penalty_first_downs`. `Int64` */
   penalty_first_downs_created?: number | bigint | null;
-  /** Share of the team's first downs that came via opponent penalty. `Float64` */
+  /** Share of the flagged plays with the team in possession, special teams included, on which an accepted penalty awarded a first down. `Float64` */
   penalty_first_downs_created_rate?: number | null;
   /** Number of penalties assessed against the team. `Int64` */
   penalties?: number | bigint | null;
@@ -5947,9 +5999,9 @@ export interface LoadCfbAdvTeamGamelogRow {
   yards_per_rush?: number | null;
   /** Share of carries that were power rushing attempts. `Float64` */
   rushing_power_rate?: number | null;
-  /** Number of first downs created on rush plays. `Int64` */
+  /** Rush plays that gave the team a first down, by yards or by penalty. `rushing_first_downs` is the part by yards. `Int64` */
   rushing_first_downs_created?: number | bigint | null;
-  /** Share of rush plays that created a first down. `Float64` */
+  /** Share of rush plays counted in `rushing_first_downs_created`. `Float64` */
   rushing_first_downs_created_rate?: number | null;
   /** Total EPA on rush plays. `Float64` */
   EPA_rushing_overall?: number | null;
@@ -5969,9 +6021,9 @@ export interface LoadCfbAdvTeamGamelogRow {
   pass_yards?: number | null;
   /** Team game yards per pass. `Float64` */
   yards_per_pass?: number | null;
-  /** Number of first downs created on pass plays. `Int64` */
+  /** Pass plays that gave the team a first down, by yards or by penalty. `passing_first_downs` is the part by yards. `Int64` */
   passing_first_downs_created?: number | bigint | null;
-  /** Share of pass plays that created a first down. `Float64` */
+  /** Share of pass plays counted in `passing_first_downs_created`. `Float64` */
   passing_first_downs_created_rate?: number | null;
   /** Total EPA on pass plays. `Float64` */
   EPA_passing_overall?: number | null;
@@ -6017,9 +6069,9 @@ export interface LoadCfbAdvTeamGamelogRow {
   EPA_overall_total?: number | null;
   /** Share of the team's plays from scrimmage that were rush plays. `Float64` */
   rushes_rate?: number | null;
-  /** Number of first downs the team created. `Int64` */
+  /** Scrimmage plays that gave the team a first down, by yards or by penalty. `first_downs` also counts the penalty first downs of plays that were no snap. `Int64` */
   first_downs_created?: number | bigint | null;
-  /** Share of the team's plays that created a first down. `Float64` */
+  /** Share of the team's scrimmage plays counted in `first_downs_created`. `Float64` */
   first_downs_created_rate?: number | null;
   /** Total EPA on power rushing situations, as classified by ESPN's advanced box score. `Float64` */
   EPA_rushing_power?: number | null;
@@ -6057,6 +6109,14 @@ export interface LoadCfbAdvTeamGamelogRow {
   second_level_yards?: number | null;
   /** Open-field yards -- rushing yardage earned well downfield, past the second level. `Float64` */
   open_field_yards?: number | null;
+  /** First downs the team gained, the sum of its passing, rushing and penalty parts. Each play counts once. A touchdown that reached the line to gain counts; a goal-to-go touchdown does not. The usage tables' `first_downs` counts only scrimmage plays that stood. `Int64` */
+  first_downs?: number | bigint | null;
+  /** Part of `first_downs` gained by yards on pass plays, touchdowns included unless goal-to-go. `Int64` */
+  passing_first_downs?: number | bigint | null;
+  /** Part of `first_downs` gained by yards on every play that is not a pass, touchdowns included unless goal-to-go. `Int64` */
+  rushing_first_downs?: number | bigint | null;
+  /** Part of `first_downs` awarded by a penalty on a play that did not gain the line itself. `Int64` */
+  penalty_first_downs?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -6481,15 +6541,15 @@ export interface LoadCfbTeamSummariesWeeklyRow {
   drive_start_ep_off?: number | null;
   /** Share of available yards the team's offense actually gained (total_gained_yards_off divided by total_available_yards_off), from 0 to 1. Null when no available yards are on record. Higher is better. `Float64` */
   available_yards_pct_off?: number | null;
-  /** Points per scoring opportunity. A scoring opportunity is a drive with a run or pass snap at or inside the opponent 40, charged only to the drive's owner (ESPN's drive team); it scores its ESPN drive result, 7 for a touchdown, 3 for a field goal and 0 otherwise. Counted on the team's own drives. Null when the team had no scoring opportunity. `Float64` */
+  /** Points per scoring opportunity. A scoring opportunity is a drive with a run or pass snap at or inside the opponent 40, charged only to the drive's owner (ESPN's drive team); it scores the drive as pts_per_drive does, 7 for the owner's touchdown, 3 for its field goal and 0 otherwise. Counted on the team's own drives. Null when the team had no scoring opportunity. `Float64` */
   pts_per_opp_off?: number | null;
-  /** Drive-result points per drive, attributed to the drive's owner (not always points the team scored or allowed; see the return-touchdown note). A drive is one with at least one run or pass snap (kneel-downs excluded) in an FBS-vs-FBS game, charged only to its owner: ESPN's drive team, or the team with the most snaps in it when that label fits none of its snaps. It scores its ESPN drive result, 7 for a touchdown, 3 for a field goal and 0 otherwise. A drive ESPN labels as a return touchdown ("INT TD", "PUNT RETURN TD") scores 0, but a return or defensive touchdown on a drive ESPN labels plain "TD" is credited to the drive's owner, the team that gave it up. Counted on the team's own drives. Higher is better. Null when the team owned no drive. `Float64` */
+  /** Points per drive: 7 for a touchdown (whatever the try), 3 for a field goal and 0 otherwise, read from the drive's plays and not from ESPN's drive result, so a defensive or return touchdown scores 0 for the offense that gave it up. A drive is one with at least one run or pass snap (kneel-downs excluded) in an FBS-vs-FBS game, charged only to its owner: ESPN's drive team, or the team with the most snaps in it when that label fits none of its snaps. Counted on the team's own drives. Higher is better. Null when the team owned no drive. `Float64` */
   pts_per_drive_off?: number | null;
   /** National rank of the team's offensive available-yards share, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   available_yards_pct_off_rank?: number | null;
   /** National rank of pts_per_opp_off, where 1 is best (most points per opportunity). Null when pts_per_opp_off is null: unranked, not last. `Float64` */
   pts_per_opp_off_rank?: number | null;
-  /** National rank of pts_per_drive_off, where 1 is best (most points per drive). Ties share the average rank. Null when pts_per_drive_off is null: unranked, not last. `Float64` */
+  /** National rank of pts_per_drive_off, where 1 is best (most points per drive). Ties share the best place (1, 2, 2, 4). Null when pts_per_drive_off is null: unranked, not last. `Float64` */
   pts_per_drive_off_rank?: number | null;
   /** National rank of the team's average drive start position, measured in yards from the opponent goal line with the team on offense, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   start_position_off_rank?: number | null;
@@ -6511,15 +6571,15 @@ export interface LoadCfbTeamSummariesWeeklyRow {
   drive_start_ep_def?: number | null;
   /** Share of available yards the team's defense allowed opponents to gain (total_gained_yards_def divided by total_available_yards_def), from 0 to 1. Null when no available yards are on record. Lower is better. `Float64` */
   available_yards_pct_def?: number | null;
-  /** Points per scoring opportunity. A scoring opportunity is a drive with a run or pass snap at or inside the opponent 40, charged only to the drive's owner (ESPN's drive team); it scores its ESPN drive result, 7 for a touchdown, 3 for a field goal and 0 otherwise. Counted on opponents' drives against the team's defense. Null when opponents had no scoring opportunity. `Float64` */
+  /** Points per scoring opportunity. A scoring opportunity is a drive with a run or pass snap at or inside the opponent 40, charged only to the drive's owner (ESPN's drive team); it scores the drive as pts_per_drive does, 7 for the owner's touchdown, 3 for its field goal and 0 otherwise. Counted on opponents' drives against the team's defense. Null when opponents had no scoring opportunity. `Float64` */
   pts_per_opp_def?: number | null;
-  /** Drive-result points per drive, attributed to the drive's owner (not always points the team scored or allowed; see the return-touchdown note). A drive is one with at least one run or pass snap (kneel-downs excluded) in an FBS-vs-FBS game, charged only to its owner: ESPN's drive team, or the team with the most snaps in it when that label fits none of its snaps. It scores its ESPN drive result, 7 for a touchdown, 3 for a field goal and 0 otherwise. A drive ESPN labels as a return touchdown ("INT TD", "PUNT RETURN TD") scores 0, but a return or defensive touchdown on a drive ESPN labels plain "TD" is credited to the drive's owner, the team that gave it up. Counted on opponents' drives against the team's defense. Lower is better. Null when opponents owned no drive. `Float64` */
+  /** Points per drive: 7 for a touchdown (whatever the try), 3 for a field goal and 0 otherwise, read from the drive's plays and not from ESPN's drive result, so a defensive or return touchdown scores 0 for the offense that gave it up. A drive is one with at least one run or pass snap (kneel-downs excluded) in an FBS-vs-FBS game, charged only to its owner: ESPN's drive team, or the team with the most snaps in it when that label fits none of its snaps. Counted on opponents' drives against the team's defense. Lower is better. Null when opponents owned no drive. `Float64` */
   pts_per_drive_def?: number | null;
   /** National rank of the team's defensive available-yards share, where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   available_yards_pct_def_rank?: number | null;
   /** National rank of pts_per_opp_def, where 1 is best (fewest points allowed per opportunity). Null when pts_per_opp_def is null: unranked, not last. `Float64` */
   pts_per_opp_def_rank?: number | null;
-  /** National rank of pts_per_drive_def, where 1 is best (fewest points allowed per drive). Ties share the average rank. Null when pts_per_drive_def is null: unranked, not last. `Float64` */
+  /** National rank of pts_per_drive_def, where 1 is best (fewest points allowed per drive). Ties share the best place (1, 2, 2, 4). Null when pts_per_drive_def is null: unranked, not last. `Float64` */
   pts_per_drive_def_rank?: number | null;
   /** National rank of the team's average drive start position, measured in yards from the opponent goal line with the team on defense (i.e. allowed to opponents), where 1 is best. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   start_position_def_rank?: number | null;
@@ -6533,7 +6593,7 @@ export interface LoadCfbTeamSummariesWeeklyRow {
   available_yards_pct_margin?: number | null;
   /** pts_per_opp_off minus pts_per_opp_def. Null when either side is null. Higher is better. `Float64` */
   pts_per_opp_margin?: number | null;
-  /** pts_per_drive_off minus pts_per_drive_def: attributed drive-result points per owned drive minus those per opponents' owned drive. Null when either side is null. Higher is better. `Float64` */
+  /** pts_per_drive_off minus pts_per_drive_def: the team's points per drive minus its opponents'. Null when either side is null. Higher is better. `Float64` */
   pts_per_drive_margin?: number | null;
   /** Margin in average expected points (EP) at the first snap of a drive, over the drives the side owned: the team's offensive value minus the value it allowed on defense. `Float64` */
   drive_start_ep_margin?: number | null;
@@ -6547,7 +6607,7 @@ export interface LoadCfbTeamSummariesWeeklyRow {
   available_yards_pct_margin_rank?: number | null;
   /** National rank of pts_per_opp_margin, 1 = largest margin. Null when pts_per_opp_margin is null: unranked, not last. `Float64` */
   pts_per_opp_margin_rank?: number | null;
-  /** National rank of pts_per_drive_margin, 1 = largest margin. Ties share the average rank. Null when pts_per_drive_margin is null: unranked, not last. `Float64` */
+  /** National rank of pts_per_drive_margin, 1 = largest margin. Ties share the best place (1, 2, 2, 4). Null when pts_per_drive_margin is null: unranked, not last. `Float64` */
   pts_per_drive_margin_rank?: number | null;
   /** Margin in average expected points (EP) at the first snap of a drive, over the drives the side owned: the team's offensive value minus the value it allowed on defense. National rank of that margin, 1 = largest. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   drive_start_ep_margin_rank?: number | null;
@@ -7237,6 +7297,30 @@ export interface LoadCfbTeamSummariesWeeklyRow {
   turnover_luck_def_rank?: number | null;
   /** National rank of turnover_luck, 1 = luckiest (largest). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   turnover_luck_rank?: number | null;
+  /** The team's own fumbles and muffs over every play of the team's games, special teams included, less plays a penalty wiped out. A running count, not per game: the whole season, or the weeks up to through_week in the weekly table. `Int64` */
+  fumbles_off?: number | bigint | null;
+  /** Share (0 to 1) of the team's own fumbles it kept: 1 minus fumbles lost / fumbles_off. Null with no fumbles. Higher is luckier. `Float64` */
+  luck_fumble_rec_pct_off?: number | null;
+  /** Sample size behind luck_fumble_rec_pct_off: the team's own fumbles, equal to fumbles_off. `Int64` */
+  luck_fumble_rec_pct_off_n?: number | bigint | null;
+  /** The opponents' fumbles and muffs over every play of the team's games, special teams included, less plays a penalty wiped out. Counts every opponent fumble, forced or not. A running count, not per game: the whole season, or the weeks up to through_week in the weekly table. `Int64` */
+  fumbles_forced_def?: number | bigint | null;
+  /** Share (0 to 1) of the opponents' fumbles they lost to the team: opponents' fumbles lost / fumbles_forced_def. Null with no opponent fumbles. Higher is luckier. `Float64` */
+  luck_fumble_rec_pct_def?: number | null;
+  /** Sample size behind luck_fumble_rec_pct_def: the opponents' fumbles, equal to fumbles_forced_def. `Int64` */
+  luck_fumble_rec_pct_def_n?: number | bigint | null;
+  /** Opponents' field-goal attempts against the team, less attempts a penalty nullified. A running count, not per game: the whole season, or the weeks up to through_week in the weekly table. `Int64` */
+  opp_fg_att_def?: number | bigint | null;
+  /** Opponents' field-goal percentage against the team, as a share (0 to 1): makes / opp_fg_att_def. Null with no attempts. Lower is luckier. `Float64` */
+  luck_opp_fg_pct_def?: number | null;
+  /** Sample size behind luck_opp_fg_pct_def: the opponents' field-goal attempts, equal to opp_fg_att_def. `Int64` */
+  luck_opp_fg_pct_def_n?: number | bigint | null;
+  /** National rank of luck_fumble_rec_pct_off, 1 = luckiest (kept the largest share of its own fumbles). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
+  luck_fumble_rec_pct_off_rank?: number | null;
+  /** National rank of luck_fumble_rec_pct_def, 1 = luckiest (took the largest share of the opponents' fumbles). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
+  luck_fumble_rec_pct_def_rank?: number | null;
+  /** National rank of luck_opp_fg_pct_def, 1 = luckiest (opponents made the smallest share of their field goals). Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
+  luck_opp_fg_pct_def_rank?: number | null;
   /** Power/Group classification for the season: P4 or G6 from 2024 on, P5 or G5 through 2023, derived from conference membership (Notre Dame is classified with the power group). Null for teams outside FBS. `String` */
   fbs_class?: string | null;
   /** Number of the team's games that produced both an offensive and a defensive adjusted-EPA value; teams below two valid games are dropped from the adjusted ratings. `UInt32` */
@@ -7257,417 +7341,423 @@ export interface LoadCfbTeamSummariesWeeklyRow {
   adj_def_epa_rank?: number | null;
   /** National rank of the team's net_adj_epa, 1 = largest net adjusted EPA. Null when the metric is null or the column holds fewer than two distinct values: unranked, not last. `Float64` */
   net_adj_epa_rank?: number | null;
-  /** National rank of off_strength_faced, where 1 = toughest slate (the strongest opposing offenses). Ties share the average rank. Null when off_strength_faced is null: unranked, not last. `Float64` */
+  /** National rank of off_strength_faced, where 1 = toughest slate (the strongest opposing offenses). Ties share the best place (1, 2, 2, 4). Null when off_strength_faced is null: unranked, not last. `Float64` */
   off_strength_faced_rank?: number | null;
-  /** National rank of def_strength_faced, where 1 = toughest slate (the strongest opposing defenses, i.e. the lowest def_strength_faced). Ties share the average rank. Null when def_strength_faced is null: unranked, not last. `Float64` */
+  /** National rank of def_strength_faced, where 1 = toughest slate (the strongest opposing defenses, i.e. the lowest def_strength_faced). Ties share the best place (1, 2, 2, 4). Null when def_strength_faced is null: unranked, not last. `Float64` */
   def_strength_faced_rank?: number | null;
-  /** Percentile (0-100) of plays run per game with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_off_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_off_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_off_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_off_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_off_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_off_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_off_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_off_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_off_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_off_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_off_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_off_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_off_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_off_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_off_conf_pct?: number | null;
-  /** Percentile (0-100) of turnovers_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnovers_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnovers_off_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_off_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_off_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_off_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_off_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_off_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_def_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_def_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_def_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_def_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_def_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_def_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_def_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_def_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_def_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_def_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_def_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_def_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_def_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_def_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_def_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_def_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_def_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_def_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_def_conf_pct?: number | null;
-  /** Percentile (0-100) of turnovers_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnovers_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnovers_def_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_def_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_def_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_def_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_def_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_def_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_def_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in total EPA summed over every play (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in total EPA summed over every play (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per play (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per play (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in explosive-play rate -- the share of plays carrying the explosive flag (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in explosive-play rate -- the share of plays carrying the explosive flag (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of turnover_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnover_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnover_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in havoc rate -- the share of plays carrying the defensive-disruption flag (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in havoc rate -- the share of plays carrying the defensive-disruption flag (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of available_yards_pct_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of available_yards_pct_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   available_yards_pct_off_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_opp_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_opp_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_opp_off_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_drive_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_drive_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_drive_off_conf_pct?: number | null;
-  /** Percentile (0-100) of average drive start position, measured in yards from the opponent goal line with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average drive start position, measured in yards from the opponent goal line with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   start_position_off_conf_pct?: number | null;
-  /** Percentile (0-100) of average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drive_start_ep_off_conf_pct?: number | null;
-  /** Percentile (0-100) of available_yards_pct_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of available_yards_pct_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   available_yards_pct_def_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_opp_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_opp_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_opp_def_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_drive_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_drive_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_drive_def_conf_pct?: number | null;
-  /** Percentile (0-100) of average drive start position, measured in yards from the opponent goal line with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average drive start position, measured in yards from the opponent goal line with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   start_position_def_conf_pct?: number | null;
-  /** Percentile (0-100) of average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average expected points (EP) at the first snap of a drive, over the drives the side owned with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drive_start_ep_def_conf_pct?: number | null;
-  /** Percentile (0-100) of total_available_yards_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total_available_yards_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   total_available_yards_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of total_gained_yards_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total_gained_yards_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   total_gained_yards_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of available_yards_pct_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of available_yards_pct_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   available_yards_pct_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_opp_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_opp_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_opp_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of pts_per_drive_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of pts_per_drive_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   pts_per_drive_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in average expected points (EP) at the first snap of a drive, over the drives the side owned (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in average expected points (EP) at the first snap of a drive, over the drives the side owned (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drive_start_ep_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in average drive start position, measured in yards from the opponent goal line (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in average drive start position, measured in yards from the opponent goal line (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   start_position_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per game on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_off_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate (always null: only rushes carry the stuffed flag) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate (always null: only rushes carry the opportunity flag) on pass plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_def_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in total EPA summed over every play on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in total EPA summed over every play on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per play on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per play on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) on pass plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) on pass plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_margin_pass_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per game on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_off_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsgame_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of total EPA summed over every play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total EPA summed over every play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game (total EPA divided by games) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game (total EPA divided by games) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per drive (total EPA divided by drives) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per early-down play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per early-down play on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   early_down_EPA_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate -- the share of plays flagged as successful by EPA on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of total yards gained (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yards_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per play (an interception counts as 0 yards) on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsgame_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of drives per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of drives per game on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   drivesgame_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of yards gained per drive on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of yards gained per drive on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsdrive_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of plays run per drive on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of plays run per drive on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   playsdrive_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of run-stuff rate -- the share of rushes stopped for 0 or fewer yards on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   play_stuffed_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on red-zone plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on red-zone plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   red_zone_success_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on third-down plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on third-down plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_success_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of success rate on late-down plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of success rate on late-down plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   late_down_success_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of average yards to go on third down on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average yards to go on third down on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   third_down_distance_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of havoc rate -- the share of plays carrying the defensive-disruption flag on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of explosive-play rate -- the share of plays carrying the explosive flag on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   explosive_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were pass plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were pass plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   passrate_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of share of plays that were rush plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of share of plays that were rush plays on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   rushrate_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per play with explosive plays excluded on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per play with explosive plays excluded on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   nonExplosiveEpaPerPlay_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of average line yards credited to the offensive line on rushes on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   line_yards_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of opportunity rate -- the share of rushes gaining 4 or more yards on rush plays with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   opportunity_rate_def_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in total EPA summed over every play on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in total EPA summed over every play on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   TEPA_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per play on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per play on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAplay_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per drive (total EPA divided by drives) on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAdrive_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per game (total EPA divided by games) on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   EPAgame_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in success rate -- the share of plays flagged as successful by EPA on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   success_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) on rush plays (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in yards gained per play (an interception counts as 0 yards) on rush plays (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   yardsplay_margin_rush_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on offense among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on offense among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_EPAgame_off_conf_pct?: number | null;
-  /** Percentile (0-100) of EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on defense (i.e. allowed to opponents) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps with the team on defense (i.e. allowed to opponents) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_EPAgame_def_conf_pct?: number | null;
-  /** Percentile (0-100) of the margin in EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps (offense minus defense allowed) among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of the margin in EPA per game on havoc-flagged plays -- the EPA cost of the disruption to the offense on those snaps (offense minus defense allowed) among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   havoc_EPAgame_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of expected_turnovers_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of expected_turnovers_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   expected_turnovers_off_conf_pct?: number | null;
-  /** Percentile (0-100) of expected_turnovers_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of expected_turnovers_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   expected_turnovers_def_conf_pct?: number | null;
-  /** Percentile (0-100) of expected_turnover_margin among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of expected_turnover_margin among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   expected_turnover_margin_conf_pct?: number | null;
-  /** Percentile (0-100) of turnover_luck_off among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnover_luck_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnover_luck_off_conf_pct?: number | null;
-  /** Percentile (0-100) of turnover_luck_def among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnover_luck_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnover_luck_def_conf_pct?: number | null;
-  /** Percentile (0-100) of turnover_luck among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of turnover_luck among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   turnover_luck_conf_pct?: number | null;
-  /** Percentile (0-100) of adj_off_epa among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of luck_fumble_rec_pct_off among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  luck_fumble_rec_pct_off_conf_pct?: number | null;
+  /** Percentile (0-100) of luck_fumble_rec_pct_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  luck_fumble_rec_pct_def_conf_pct?: number | null;
+  /** Percentile (0-100) of luck_opp_fg_pct_def among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  luck_opp_fg_pct_def_conf_pct?: number | null;
+  /** Percentile (0-100) of adj_off_epa among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   adj_off_epa_conf_pct?: number | null;
-  /** Percentile (0-100) of adj_def_epa among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of adj_def_epa among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   adj_def_epa_conf_pct?: number | null;
-  /** Percentile (0-100) of net_adj_epa among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of net_adj_epa among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   net_adj_epa_conf_pct?: number | null;
-  /** Percentile (0-100) of off_strength_faced among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of off_strength_faced among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   off_strength_faced_conf_pct?: number | null;
-  /** Percentile (0-100) of def_strength_faced among teams in the same conference, where 100 is best. Direction is already encoded in the matching rank, so a lower-is-better metric still scores 100 at its best. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
+  /** Percentile (0-100) of def_strength_faced among teams in the same conference, where higher is better. Direction is already encoded in the matching rank, so a lower-is-better metric also scores high when it is good. The best of n scores 100 * n / (n + 1), less in a tie, so never 100. Null when the metric is null, for an FBS Independent (not a conference), or when fewer than 5 teams in the conference have the metric. Rows with a null metric are excluded from the denominator. `Float64` */
   def_strength_faced_conf_pct?: number | null;
   /** Sum of the team's paper_share over the games in the row's span: the wins the Paper Index says its play earned (sportsdataverse.analytics.paper_index.deserved_wins). `Float64` */
   deserved_wins?: number | null;
@@ -8067,7 +8157,7 @@ export interface LoadCfbSpecialTeamsPhaseRow {
   kick_return_n?: number | bigint | null;
   /** Raw value: the receiving team's EPA per kickoff received, mean over its opportunities outside garbage time; null when none. `Float64` */
   kick_return_epa_raw?: number | null;
-  /** Display value: kick return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 119.5); null when none. Labelled noisier: kick returns are the one phase whose shrunk value was less reliable split-half than the raw value on 2014-2023 (.259 vs .267), so read it as a weak signal. `Float64` */
+  /** Display value: kick return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 119.5); null when none. Labeled noisier: kick returns are the one phase whose shrunk value was less reliable split-half than the raw value on 2014-2023 (.259 vs .267), so read it as a weak signal. `Float64` */
   kick_return_epa_shrunk?: number | null;
   /** The shrunk kick return EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. Noisier phase: see kick_return_epa_shrunk. `Float64` */
   kick_return_epa_per_game?: number | null;
@@ -8097,11 +8187,11 @@ export interface LoadCfbUsagePlayersRow {
   pos_team_id?: string | null;
   /** Display name of the possession team (offense), as carried on the released play-by-play (e.g. "Kansas City Chiefs", "Georgia Bulldogs"). `String` */
   pos_team?: string | null;
-  /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
+  /** ESPN athlete id of the player, as an integer; null when the play-by-play named the player without an id (the row is then keyed on the name). `Int64` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
-  /** Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries his most frequent non-null group, so a game with no group does not split his season. `String` */
+  /** Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries their most frequent non-null group, so a game with no group does not split their season. `String` */
   position_group?: string | null;
   /** Rushing attempts on which the player was the rusher, on standing scrimmage plays (plays nullified by penalty are excluded). `Int64` */
   rushes?: number | bigint | null;
@@ -8117,7 +8207,7 @@ export interface LoadCfbUsagePlayersRow {
   rush_yards?: number | null;
   /** Yards gained on the player's receptions (yds_receiving, falling back to statYardage); an incomplete target adds 0. `Float64` */
   receiving_yards?: number | null;
-  /** Rushes and targets of the player that created a first down (first_down_created). `Int64` */
+  /** Rushes and targets of the player that created a first down (first_down_created); a touchdown is one only past the line to gain. `Int64` */
   first_downs?: number | bigint | null;
   /** Rushes and targets of the player that scored an offensive touchdown. `Int64` */
   touchdowns?: number | bigint | null;
@@ -8157,7 +8247,7 @@ export interface LoadCfbUsagePlayersRow {
   third_down_opportunities?: number | bigint | null;
   /** Third-down rushes and targets of the player that converted (a first down or an offensive touchdown). `Int64` */
   third_down_conversions?: number | bigint | null;
-  /** Expected third-down conversions for the player: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. `Float64` */
+  /** Expected third-down conversions for the player: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. `Float64` */
   third_down_expected?: number | null;
   /** The team's targets over the same games, counting every standing scrimmage target whether or not a receiver was attributed -- the denominator of target_share. `Int64` */
   team_targets?: number | bigint | null;
@@ -8231,7 +8321,7 @@ export interface LoadCfbUsagePositionGroupsRow {
   rush_yards?: number | null;
   /** Yards gained on the position group's receptions (yds_receiving, falling back to statYardage); an incomplete target adds 0. `Float64` */
   receiving_yards?: number | null;
-  /** Rushes and targets of the position group that created a first down (first_down_created). `Int64` */
+  /** Rushes and targets of the position group that created a first down (first_down_created); a touchdown is one only past the line to gain. `Int64` */
   first_downs?: number | bigint | null;
   /** Rushes and targets of the position group that scored an offensive touchdown. `Int64` */
   touchdowns?: number | bigint | null;
@@ -8271,7 +8361,7 @@ export interface LoadCfbUsagePositionGroupsRow {
   third_down_opportunities?: number | bigint | null;
   /** Third-down rushes and targets of the position group that converted (a first down or an offensive touchdown). `Int64` */
   third_down_conversions?: number | bigint | null;
-  /** Expected third-down conversions for the position group: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. `Float64` */
+  /** Expected third-down conversions for the position group: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. `Float64` */
   third_down_expected?: number | null;
   /** The team's targets over the same games, counting every standing scrimmage target whether or not a receiver was attributed -- the denominator of target_share. `Int64` */
   team_targets?: number | bigint | null;
@@ -8325,26 +8415,30 @@ export interface LoadCfbUsagePositionGroupsRow {
 export interface LoadCfbUsageTacklesRow {
   /** Season the rows were summed over, keyed by the season's starting calendar year -- the same season stamp the released play-by-play carries. `Int64` */
   season?: number | bigint | null;
-  /** ESPN team id of the tackler's own team (his game-roster team, else the play's defense); joins to the ESPN teams dataset on team_id. `Int64` (an id) */
+  /** ESPN team id of the tackler's own team (the tackler's game-roster team, else the play's defense); joins to the ESPN teams dataset on team_id. `Int64` (an id) */
   def_pos_team_id?: string | null;
-  /** Display name of the tackler's own team -- the team the game roster lists him under (a punt-coverage tackle or a tackle after a turnover belongs to the play's offense), else the play's defense. `String` */
+  /** Display name of the tackler's own team -- the team the game roster lists the tackler under (a punt-coverage tackle or a tackle after a turnover belongs to the play's offense), else the play's defense. `String` */
   def_pos_team?: string | null;
-  /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
+  /** ESPN athlete id of the player, as an integer; null when the play-by-play named the player without an id (the row is then keyed on the name). `Int64` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
-  /** Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries his most frequent non-null group, so a game with no group does not split his season. `String` */
+  /** Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries their most frequent non-null group, so a game with no group does not split their season. `String` */
   position_group?: string | null;
   /** Solo tackles credited to the player in the play participants (tackler_player_ids). `Int64` */
   tackles?: number | bigint | null;
   /** Assisted tackles credited to the player in the play participants (assisted_by_player_ids). `Int64` */
   assists?: number | bigint | null;
+  /** tackle_points (tackles plus 0.5 times assists) earned by the player on the defense's own standing scrimmage snaps only -- kickoff, punt and field-goal coverage, plays a penalty wiped out and the offense's tackles after a turnover are excluded; tackle_share's numerator. `Float64` */
+  scrimmage_tackle_points?: number | null;
   /** tackles plus 0.5 times assists. `Float64` */
   tackle_points?: number | null;
   /** Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. `UInt32` */
   games?: number | null;
   /** tackle_points summed over every player on the team for the season, special-teams and post-turnover tackles included; tackle_share's denominator is the scrimmage-only total. `Float64` */
   team_tackle_points?: number | null;
+  /** scrimmage_tackle_points summed over every player on the team for the season; tackle_share's denominator. `Float64` */
+  team_scrimmage_tackle_points?: number | null;
   /** scrimmage_tackle_points / team_scrimmage_tackle_points: the player's share of the defense's tackle points on its own standing scrimmage snaps -- kickoff, punt and field-goal coverage, plays a penalty wiped out and the offense's tackles after a turnover are left out; null when the defense has none. `Float64` */
   tackle_share?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
@@ -8355,9 +8449,9 @@ export interface LoadCfbUsageTacklesRow {
 export interface LoadCfbUsagePositionGroupTacklesRow {
   /** Season the rows were summed over, keyed by the season's starting calendar year -- the same season stamp the released play-by-play carries. `Int64` */
   season?: number | bigint | null;
-  /** ESPN team id of the tackler's own team (his game-roster team, else the play's defense); joins to the ESPN teams dataset on team_id. `Int64` (an id) */
+  /** ESPN team id of the tackler's own team (the tackler's game-roster team, else the play's defense); joins to the ESPN teams dataset on team_id. `Int64` (an id) */
   def_pos_team_id?: string | null;
-  /** Display name of the tackler's own team -- the team the game roster lists him under (a punt-coverage tackle or a tackle after a turnover belongs to the play's offense), else the play's defense. `String` */
+  /** Display name of the tackler's own team -- the team the game roster lists the tackler under (a punt-coverage tackle or a tackle after a turnover belongs to the play's offense), else the play's defense. `String` */
   def_pos_team?: string | null;
   /** Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player. `String` */
   position_group?: string | null;
@@ -8365,12 +8459,16 @@ export interface LoadCfbUsagePositionGroupTacklesRow {
   tackles?: number | bigint | null;
   /** Assisted tackles credited to the position group in the play participants (assisted_by_player_ids). `Int64` */
   assists?: number | bigint | null;
+  /** tackle_points (tackles plus 0.5 times assists) earned by the position group on the defense's own standing scrimmage snaps only -- kickoff, punt and field-goal coverage, plays a penalty wiped out and the offense's tackles after a turnover are excluded; tackle_share's numerator. `Float64` */
+  scrimmage_tackle_points?: number | null;
   /** tackles plus 0.5 times assists. `Float64` */
   tackle_points?: number | null;
   /** Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. `UInt32` */
   games?: number | null;
   /** tackle_points summed over every player on the team for the season, special-teams and post-turnover tackles included; tackle_share's denominator is the scrimmage-only total. `Float64` */
   team_tackle_points?: number | null;
+  /** scrimmage_tackle_points summed over every position group on the team for the season; tackle_share's denominator. `Float64` */
+  team_scrimmage_tackle_points?: number | null;
   /** scrimmage_tackle_points / team_scrimmage_tackle_points: the position group's share of the defense's tackle points on its own standing scrimmage snaps -- kickoff, punt and field-goal coverage, plays a penalty wiped out and the offense's tackles after a turnover are left out; null when the defense has none. `Float64` */
   tackle_share?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
@@ -8395,7 +8493,7 @@ export interface LoadCfbUsageTeamsRow {
   completions?: number | bigint | null;
   /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. Rushes plus completions among the standing scrimmage plays -- the team's total over the season's games; a player's team_touches is the same total over the player's games with an attributed rush or target. Null on a season row whose games include one built before the column was added. `Int64` */
   touches?: number | bigint | null;
-  /** Scrimmage plays that created a first down (first_down_created). `Int64` */
+  /** Scrimmage plays that created a first down (first_down_created); a touchdown is one only past the line to gain. `Int64` */
   first_downs?: number | bigint | null;
   /** Scrimmage plays that scored an offensive touchdown. `Int64` */
   touchdowns?: number | bigint | null;
@@ -8409,7 +8507,7 @@ export interface LoadCfbUsageTeamsRow {
   third_down_opportunities?: number | bigint | null;
   /** Third-down plays that produced a first down or an offensive touchdown. `Int64` */
   third_down_conversions?: number | bigint | null;
-  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. `Float64` */
+  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. `Float64` */
   third_down_expected?: number | null;
   /** Scrimmage plays snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). `Int64` */
   rz_plays?: number | bigint | null;
@@ -8427,7 +8525,7 @@ export interface LoadCfbUsageTeamsRow {
   rz_touches?: number | bigint | null;
   /** Drives with at least one red-zone play. `Int64` */
   rz_trips?: number | bigint | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives that reached the red zone. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives that reached the red zone. `Float64` */
   rz_points?: number | null;
   /** Scrimmage plays snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). `Int64` */
   so_plays?: number | bigint | null;
@@ -8445,7 +8543,7 @@ export interface LoadCfbUsageTeamsRow {
   so_touches?: number | bigint | null;
   /** Drives with at least one play snapped in scoring-opportunity territory (the opponent's 40). `Int64` */
   so_trips?: number | bigint | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives that reached the opponent's 40. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives that reached the opponent's 40. `Float64` */
   so_points?: number | null;
   /** Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. `UInt32` */
   games?: number | null;
@@ -8499,7 +8597,7 @@ export interface LoadCfbUsageDriveScriptingRow {
   successes?: number | bigint | null;
   /** statYardage summed over the plays on those drives. `Float64` */
   yards?: number | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over those drives. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over those drives. `Float64` */
   points?: number | null;
   /** Drives that included an offensive touchdown play. `Int64` */
   touchdowns?: number | bigint | null;
@@ -8531,9 +8629,9 @@ export interface LoadCfbUsageStKickersRow {
   pos_team_id?: string | null;
   /** Display name of the kicking team (the kicker's own team), as carried on the released play-by-play (e.g. "Kansas City Chiefs", "Georgia Bulldogs"). `String` */
   pos_team?: string | null;
-  /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
+  /** ESPN athlete id of the player, as an integer; null when the play-by-play named the player without an id (the row is then keyed on the name). `Int64` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
   /** Kickoffs by the kicker that stood (kicks nullified by penalty are excluded). `Int64` */
   kickoffs?: number | bigint | null;
@@ -8603,9 +8701,9 @@ export interface LoadCfbUsageStPuntersRow {
   pos_team_id?: string | null;
   /** Display name of the punting team (the punter's own team), as carried on the released play-by-play (e.g. "Kansas City Chiefs", "Georgia Bulldogs"). `String` */
   pos_team?: string | null;
-  /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
+  /** ESPN athlete id of the player, as an integer; null when the play-by-play named the player without an id (the row is then keyed on the name). `Int64` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
   /** Punts by the punter that stood (punts nullified by penalty are excluded). `Int64` */
   punts?: number | bigint | null;
@@ -8657,9 +8755,9 @@ export interface LoadCfbUsageStReturnersRow {
   pos_team_id?: string | null;
   /** Display name of the returning team (the returner's own team), as carried on the released play-by-play (e.g. "Kansas City Chiefs", "Georgia Bulldogs"). `String` */
   pos_team?: string | null;
-  /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
+  /** ESPN athlete id of the player, as an integer; null when the play-by-play named the player without an id (the row is then keyed on the name). `Int64` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
   /** Kickoff returns by the returner (kickoffs that were neither a touchback, onside, out of bounds nor fair caught). `Int64` */
   kick_returns?: number | bigint | null;
@@ -8699,9 +8797,9 @@ export interface LoadCfbUsageStBlocksRow {
   def_pos_team_id?: string | null;
   /** Display name of the team that made the block (the defense on the kick). `String` */
   def_pos_team?: string | null;
-  /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
+  /** ESPN athlete id of the player, as an integer; null when the play-by-play named the player without an id (the row is then keyed on the name). `Int64` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
   /** Punts the player blocked (credited as the punt_block_player on the play). `Int64` */
   punt_blocks?: number | bigint | null;
@@ -8847,7 +8945,7 @@ export interface LoadCfbTeamTendenciesRow {
   third_down_opportunities?: number | null;
   /** Third-down plays that produced a first down or an offensive touchdown. `UInt32` */
   third_down_conversions?: number | null;
-  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. `Float64` */
+  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. `Float64` */
   third_down_expected?: number | null;
   /** Plays in situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. `UInt32` */
   plays_neutral?: number | null;
@@ -9123,7 +9221,7 @@ export interface LoadCfbTeamTendenciesRow {
   drive_seconds_neutral?: number | null;
   /** ESPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   drive_plays_neutral?: number | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives. `Float64` */
   drive_points?: number | null;
   /** Drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   rz_trips?: number | null;
@@ -9715,7 +9813,7 @@ export interface LoadCfbTeamTendenciesRow {
   def_drive_seconds_neutral?: number | null;
   /** Defense-allowed twin of drive_plays_neutral -- the same measure over the opposing offenses' plays while this team's defense was on the field: eSPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   def_drive_plays_neutral?: number | null;
-  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this team's defense was on the field: drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this team's defense was on the field: drive points (touchdown 7, field goal 3, the offense's own, scored from the drive's plays as football.drive_points does) summed over the drives. `Float64` */
   def_drive_points?: number | null;
   /** Defense-allowed twin of rz_trips -- the same measure over the opposing offenses' plays while this team's defense was on the field: drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   def_rz_trips?: number | null;
@@ -10053,7 +10151,7 @@ export interface LoadCfbCoachTendenciesRow {
   third_down_opportunities?: number | null;
   /** Third-down plays that produced a first down or an offensive touchdown. `UInt32` */
   third_down_conversions?: number | null;
-  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. `Float64` */
+  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. `Float64` */
   third_down_expected?: number | null;
   /** Plays in situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. `UInt32` */
   plays_neutral?: number | null;
@@ -10329,7 +10427,7 @@ export interface LoadCfbCoachTendenciesRow {
   drive_seconds_neutral?: number | null;
   /** ESPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   drive_plays_neutral?: number | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives. `Float64` */
   drive_points?: number | null;
   /** Drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   rz_trips?: number | null;
@@ -10921,7 +11019,7 @@ export interface LoadCfbCoachTendenciesRow {
   def_drive_seconds_neutral?: number | null;
   /** Defense-allowed twin of drive_plays_neutral -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   def_drive_plays_neutral?: number | null;
-  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, the offense's own, scored from the drive's plays as football.drive_points does) summed over the drives. `Float64` */
   def_drive_points?: number | null;
   /** Defense-allowed twin of rz_trips -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   def_rz_trips?: number | null;
@@ -11261,7 +11359,7 @@ export interface LoadCfbCoachCareersRow {
   third_down_opportunities?: number | null;
   /** Third-down plays that produced a first down or an offensive touchdown. `UInt32` */
   third_down_conversions?: number | null;
-  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. `Float64` */
+  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. `Float64` */
   third_down_expected?: number | null;
   /** Plays in situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. `UInt32` */
   plays_neutral?: number | null;
@@ -11537,7 +11635,7 @@ export interface LoadCfbCoachCareersRow {
   drive_seconds_neutral?: number | null;
   /** ESPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   drive_plays_neutral?: number | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives. `Float64` */
   drive_points?: number | null;
   /** Drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   rz_trips?: number | null;
@@ -11869,7 +11967,7 @@ export interface LoadCfbCoachCareersRow {
   def_drive_seconds_neutral?: number | null;
   /** Defense-allowed twin of drive_plays_neutral -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   def_drive_plays_neutral?: number | null;
-  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, the offense's own, scored from the drive's plays as football.drive_points does) summed over the drives. `Float64` */
   def_drive_points?: number | null;
   /** Defense-allowed twin of rz_trips -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   def_rz_trips?: number | null;
@@ -13151,7 +13249,7 @@ export interface LoadCfbPbpRRow {
 
 /** One row of `sdv.cfb.loadNcaaMfbPbp` (`ncaa_mfb_pbp`; sdv-py loader schema `load_ncaa_mfb_pbp`). */
 export interface LoadNcaaMfbPbpRow {
-  /** `String` (an id) */
+  /** NCAA contest identifier for the game, as a numeric string (e.g., "5336664"). `String` (an id) */
   contest_id?: string | null;
   /** Sequential drive number within the game (1-indexed). `Int64` */
   drive_number?: number | bigint | null;
@@ -13181,11 +13279,11 @@ export interface LoadNcaaMfbPbpRow {
   yards_gained?: number | bigint | null;
   /** Offensive formation or personnel grouping reported for the play (e.g. 'Shotgun', 'I-Formation'), when the source narrative names it. `String` */
   formation?: string | null;
-  /** `String` */
+  /** Name of the player who threw the pass on the play, usually in "Last,First" form (e.g., "Rourke,Kurtis"). `String` */
   passer?: string | null;
-  /** `String` */
+  /** Name of the ball carrier on a rushing play, usually in "Last,First" form (e.g., "Joseph,Lexington"). `String` */
   rusher?: string | null;
-  /** `String` */
+  /** Name of the targeted or receiving player on a pass play, usually in "Last,First" form (e.g., "Sarratt,Elijah"). `String` */
   receiver?: string | null;
   /** Name of the player who kicked off, punted, or attempted the field goal/PAT on this play. `String` */
   kicker?: string | null;
@@ -13195,7 +13293,7 @@ export interface LoadNcaaMfbPbpRow {
   returner?: string | null;
   /** Hole or side the ball carrier ran through on a rush play (e.g. 'left end', 'right guard'), when the narrative reports it. `String` */
   run_direction?: string | null;
-  /** `Boolean` */
+  /** Whether the play was a quarterback scramble; null on plays where it does not apply. `Boolean` */
   qb_scramble?: boolean | null;
   /** Whether a pass attempt on this play was completed. `Boolean` */
   pass_complete?: boolean | null;
@@ -13221,7 +13319,7 @@ export interface LoadNcaaMfbPbpRow {
   long_snapper?: string | null;
   /** Yards traveled on a kickoff. `Int64` */
   kick_yards?: number | bigint | null;
-  /** `Int64` */
+  /** Return yards on a kickoff or punt, parsed from the play text's "return N yards"; null on all other plays (interception and fumble returns are not captured) and on kicks with no return. `Int64` */
   return_yards?: number | bigint | null;
   /** Gross yards traveled on a punt, before any return. `Int64` */
   punt_yards?: number | bigint | null;
@@ -13241,7 +13339,7 @@ export interface LoadNcaaMfbPbpRow {
   is_turnover?: boolean | null;
   /** Kind of turnover on the play, if any (e.g. 'interception', 'fumble lost'); null when no turnover occurred. `String` */
   turnover_type?: string | null;
-  /** `Boolean` */
+  /** True when the play text mentions "out of bounds", false otherwise; null on non-play rows (drive starts, period markers, timeouts, coin tosses). `Boolean` */
   out_of_bounds?: boolean | null;
   /** Whether the play was negated (e.g. by a penalty on the preceding down) and is excluded from drive/stat totals. `Boolean` */
   no_play?: boolean | null;
@@ -13249,13 +13347,13 @@ export interface LoadNcaaMfbPbpRow {
   fair_catch?: boolean | null;
   /** TRUE when a penalty was flagged on the play. `Boolean` */
   penalty_flag?: boolean | null;
-  /** `String` */
+  /** Abbreviation of the penalized team (e.g., "IND"); null when no penalty was recorded. `String` */
   penalty_team?: string | null;
-  /** `String` */
+  /** Name of the penalty called on the play (e.g., "False Start", "Personal Foul"); null when no penalty occurred. `String` */
   penalty_type?: string | null;
   /** Name of the player penalized on the play, when a penalty occurred. `String` */
   penalty_player?: string | null;
-  /** `Int64` */
+  /** Yards assessed for the penalty on the play; null when no penalty occurred. `Int64` */
   penalty_yards?: number | bigint | null;
   /** Yard line at the end of the play. `String` */
   end_yard_line?: string | null;
@@ -13517,7 +13615,7 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
 
 /** One row of `sdv.cfb.loadNcaaMfbDrives` (`ncaa_mfb_drives`; sdv-py loader schema `load_ncaa_mfb_drives`). */
 export interface LoadNcaaMfbDrivesRow {
-  /** `String` (an id) */
+  /** NCAA contest identifier of the game the drive belongs to, stored as a string (e.g., "5336664"). `String` (an id) */
   contest_id?: string | null;
   /** Sequential drive number within the game (1-indexed). `Int64` */
   drive_number?: number | bigint | null;
@@ -13575,7 +13673,7 @@ export interface LoadNcaaMfbScheduleRow {
   team_score?: number | bigint | null;
   /** Defense / opponent team score at the time of the play. `Int64` */
   opponent_score?: number | bigint | null;
-  /** `String` (an id) */
+  /** NCAA stats-site contest identifier for the game, stored as a numeric string (e.g., "5361965"); null for a few games. `String` (an id) */
   contest_id?: string | null;
   /** Reported attendance at the game. `Int64` */
   attendance?: number | bigint | null;
@@ -13613,11 +13711,11 @@ export interface LoadNcaaMfbRostersRow {
   weight?: number | bigint | null;
   /** `String` */
   hometown?: string | null;
-  /** `String` */
+  /** Name of the high school the player attended, as listed on the NCAA roster (e.g., "Quince Orchard HS"); null when the roster omits it. `String` */
   high_school?: string | null;
   /** `Int64` */
   games_played?: number | bigint | null;
-  /** `Int64` */
+  /** Number of games the player started during the season, as recorded on the NCAA roster (e.g., 12). `Int64` */
   games_started?: number | bigint | null;
   /** Academic year the roster snapshot covers (the ENDING year of the fall/spring split) -- distinct from `season`, which is the STARTING year. `Int32` */
   academic_year?: number | null;
@@ -13645,7 +13743,7 @@ export interface LoadNcaaMfbTeamsRow {
 
 /** One row of `sdv.cfb.loadNcaaMfbTeamStats` (`ncaa_mfb_team_stats`; sdv-py loader schema `load_ncaa_mfb_team_stats`). */
 export interface LoadNcaaMfbTeamStatsRow {
-  /** `String` (an id) */
+  /** stats.ncaa.org contest identifier for the game, stored as a numeric string (e.g., "5336664"); it repeats on every row of the game, one row per category, stat and period. `String` (an id) */
   contest_id?: string | null;
   /** stats.ncaa.org box-score section the stat belongs to (Passing, Rushing, First Downs, Total Offense, Kicking, Punt Returns, Kickoffs and KO Returns, Sacks, Passes Defended); not a CFBD category. `String` */
   category?: string | null;
@@ -13671,7 +13769,7 @@ export interface LoadNcaaMfbTeamStatsRow {
 
 /** One row of `sdv.cfb.loadNcaaMfbPlayerStats` (`ncaa_mfb_player_stats`; sdv-py loader schema `load_ncaa_mfb_player_stats`). */
 export interface LoadNcaaMfbPlayerStatsRow {
-  /** `String` (an id) */
+  /** NCAA stats contest identifier for the game (e.g., "5336664"). `String` (an id) */
   contest_id?: string | null;
   /** ESPN team id. `String` (an id) */
   team_id?: string | null;
@@ -13681,7 +13779,7 @@ export interface LoadNcaaMfbPlayerStatsRow {
   name?: string | null;
   /** Athlete position. `String` */
   position?: string | null;
-  /** `String` */
+  /** Rushing attempts (carries) for the game. Populated only on this player-game's 'rushing' category row and null otherwise. `String` */
   rush_attempts?: string | null;
   /** Total positive rushing yards gained on carries, before subtracting yards lost to tackles for loss. `String` */
   rush_yds_gained?: string | null;
@@ -13699,9 +13797,9 @@ export interface LoadNcaaMfbPlayerStatsRow {
   espn_game_id?: string | null;
   /** Pass attempts for the game. Populated only on this player-game's 'passing' category row (null on the 'rushing'/'receiving' rows for the same player-game) -- the loader returns one row per player-game-category. `String` */
   pass_attempts?: string | null;
-  /** `String` */
+  /** Pass completions for the game. Populated only on this player-game's 'passing' category row and null otherwise. `String` */
   completions?: string | null;
-  /** `String` */
+  /** Passing yards for the game. Populated only on this player-game's 'passing' category row and null otherwise. `String` */
   pass_yards?: string | null;
   /** Passing interceptions. `String` */
   interceptions?: string | null;
@@ -13717,7 +13815,7 @@ export interface LoadNcaaMfbPlayerStatsRow {
   long_pass?: string | null;
   /** Total receptions for the game. `String` */
   rec?: string | null;
-  /** `String` */
+  /** Player's receiving yards in the game, stored as a string (e.g., "18"); populated only on rows whose category is "receiving" and null on the rushing and passing rows. `String` */
   receiving_yards?: string | null;
   /** Receiving yards divided by receptions. `String` */
   yards_per_reception?: string | null;
@@ -13777,7 +13875,7 @@ export interface LoadNcaaMfbPlayerStatsRow {
 
 /** One row of `sdv.cfb.loadNcaaMfbOfficials` (`ncaa_mfb_officials`; sdv-py loader schema `load_ncaa_mfb_officials`). */
 export interface LoadNcaaMfbOfficialsRow {
-  /** `String` (an id) */
+  /** stats.ncaa.org contest (game) identifier for the game the official worked, stored as a numeric string (e.g., "5336664"). `String` (an id) */
   contest_id?: string | null;
   /** `String` */
   role?: string | null;
@@ -13793,7 +13891,7 @@ export interface LoadNcaaMfbOfficialsRow {
 
 /** One row of `sdv.cfb.loadNcaaMfbLinescore` (`ncaa_mfb_linescore`; sdv-py loader schema `load_ncaa_mfb_linescore`). */
 export interface LoadNcaaMfbLinescoreRow {
-  /** `String` (an id) */
+  /** NCAA stats contest identifier for the game, stored as a string (e.g., "5336664"). `String` (an id) */
   contest_id?: string | null;
   /** Team name. `String` */
   team?: string | null;
@@ -13803,7 +13901,7 @@ export interface LoadNcaaMfbLinescoreRow {
   period?: string | null;
   /** Total points accumulated by the school in the poll's weighted voting. `Int64` */
   points?: number | bigint | null;
-  /** `Int64` */
+  /** Team's final score for the game, repeated on each period row of that team's linescore. `Int64` */
   final?: number | bigint | null;
   /** Kickoff date-time (ISO 8601, UTC). `String` */
   game_date?: string | null;
@@ -13967,6 +14065,984 @@ export interface LoadCfbPlayerAliasesRow {
   match_confidence?: number | null;
   /** The release asset or sportsdataverse/sdv-reference-data file the row came from. `String` */
   evidence?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbDefenseVsPosition` (`cfb_defense_vs_position`; sdv-py loader schema `load_cfb_defense_vs_position`). */
+export interface LoadCfbDefenseVsPositionRow {
+  /** Season (START year, Int64) of the plays the row summarizes, regular season plus postseason. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN team id (Int64) of the DEFENSE the row describes. `Int64` (an id) */
+  team_id?: string | null;
+  /** The defense's school name from the unified schedule (e.g. 'Auburn'); named pos_team like the summaries tables, though it is the defense here. `String` */
+  pos_team?: string | null;
+  /** The defense's division from the unified schedule, e.g. 'fbs' or 'fcs' (the only two values in 2026); only fbs rows get a _pct. `String` */
+  division?: string | null;
+  /** The defense's conference that season (e.g. 'Big Ten'). `String` */
+  conference?: string | null;
+  /** Offensive group the row's plays belong to: 'QB' (every dropback), 'RB' (RB and FB), 'WR' or 'TE'; carriers and receivers are grouped by their ESPN roster position that season. `String` */
+  position_group?: string | null;
+  /** Plays counted for the group: for QB every dropback (pass attempt or sack) plus carries by rostered QBs; for RB, WR and TE the carries and named targets of the group's players. A completion to a TE counts for QB and for TE. `Int64` */
+  plays?: number | bigint | null;
+  /** Games in which the defense faced at least one of the group's plays. `Int64` */
+  games?: number | bigint | null;
+  /** Mean EPA of the group's plays against this defense; lower is the better defense. WR / TE rows are on targets naming a receiver. `Float64` */
+  epa_per_play_allowed?: number | null;
+  /** Share (0-1) of the group's plays with EPA > 0; lower is the better defense. `Float64` */
+  success_rate_allowed?: number | null;
+  /** Share (0-1) of the group's plays that are explosive: a dropback with EPA >= 2.4 or a carry with EPA >= 1.8; lower is the better defense. `Float64` */
+  explosive_rate_allowed?: number | null;
+  /** QB rows only (null otherwise): dropbacks faced, pass attempts plus sacks. ESPN's CFB pbp has no scramble flag, so a scramble is a carry. `Int64` */
+  dropbacks?: number | bigint | null;
+  /** QB rows only: sacks per dropback, the rate at which the defense got sacks (0-1). Here HIGHER is the better defense. `Float64` */
+  sack_rate_allowed?: number | null;
+  /** RB rows only (null otherwise): carries by the season's rostered RBs and FBs against this defense. `Int64` */
+  carries?: number | bigint | null;
+  /** RB rows only: rushing yards per RB / FB carry (the pbp's yds_rushed, statYardage where that is null); lower is the better defense. `Float64` */
+  rush_yards_per_carry_allowed?: number | null;
+  /** WR / TE rows only (null otherwise): targets naming a receiver of the group. `Int64` */
+  targets?: number | bigint | null;
+  /** WR / TE rows only: receiving yards per target naming a receiver, an incompletion or interception counting 0; lower is the better defense. `Float64` */
+  yards_per_target_allowed?: number | null;
+  /** True when games >= 3; only qualified FBS defenses get a _pct. `Boolean` */
+  qualified?: boolean | null;
+  /** WR / TE rows only, the same value on both: of the throws the defense faced (dropbacks that are not sacks), the share naming no receiver, i.e. pass volume missing from the WR and TE rows (producer docs: FBS median 0.12 in 2014, 0.33 in 2024). `Float64` */
+  unattributed_target_share?: number | null;
+  /** Percentile (0-100) of epa_per_play_allowed among FBS defenses with qualified true in the season's position group, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed less EPA per play. Null for FCS defenses, non-qualifiers and a cohort under 5 teams. `Float64` */
+  epa_per_play_allowed_pct?: number | null;
+  /** Percentile (0-100) of success_rate_allowed among FBS defenses with qualified true in the season's position group, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed a lower success rate. Null for FCS defenses, non-qualifiers and a cohort under 5 teams. `Float64` */
+  success_rate_allowed_pct?: number | null;
+  /** Percentile (0-100) of explosive_rate_allowed among FBS defenses with qualified true in the season's position group, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed a lower explosive rate. Null for FCS defenses, non-qualifiers and a cohort under 5 teams. `Float64` */
+  explosive_rate_allowed_pct?: number | null;
+  /** QB rows only. Percentile (0-100) of sack_rate_allowed among FBS defenses with qualified true in the season's position group, Weibull 100 * (n + 1 - rank) / (n + 1); higher = a HIGHER sack rate (the one reversed column). Null for FCS defenses, non-qualifiers and a cohort under 5 teams. `Float64` */
+  sack_rate_allowed_pct?: number | null;
+  /** RB rows only. Percentile (0-100) of rush_yards_per_carry_allowed among FBS defenses with qualified true in the season's position group, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed fewer yards per carry. Null for FCS defenses, non-qualifiers and a cohort under 5 teams. `Float64` */
+  rush_yards_per_carry_allowed_pct?: number | null;
+  /** WR / TE rows only. Percentile (0-100) of yards_per_target_allowed among FBS defenses with qualified true in the season's position group, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed fewer yards per named target. Null for FCS defenses, non-qualifiers and a cohort under 5 teams. `Float64` */
+  yards_per_target_allowed_pct?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbLeagueAverages` (`cfb_league_averages`; sdv-py loader schema `load_cfb_league_averages`). */
+export interface LoadCfbLeagueAveragesRow {
+  /** Season (START year, Int64) the baseline describes. `Int64` */
+  season?: number | bigint | null;
+  /** Tier the row is scoped to: 'fbs' (all FBS), 'p4' (Power 5 including the Pac-12 through 2023, Power 4 from 2024) or 'g5' (Group of 5 / 6, same cutover). No 'fcs' level. `String` */
+  level?: string | null;
+  /** Population the statistics are taken over: 'team' (team_summaries, team_game) or 'player' (passing, rushing, receiving). `String` */
+  entity?: string | null;
+  /** Source table of the metric: 'team_summaries', 'passing', 'rushing', 'receiving', or 'team_game' (the per-game frame behind cfb percentiles). `String` */
+  category?: string | null;
+  /** Name of the summarized column in that table (e.g. 'EPAplay', 'TEPA'). Ids, ranks, percentiles (incl. _pos_pct / _conf_pct) and sample-size columns are never metrics. `String` */
+  metric?: string | null;
+  /** Unweighted mean of the metric across the qualifying rows with a finite value, not a pooled per-play rate. `Float64` */
+  mean?: number | null;
+  /** Median of the metric across the same qualifying, finite rows. `Float64` */
+  median?: number | null;
+  /** Sample standard deviation (ddof = 1) of the metric across the same rows; null when n == 1. `Float64` */
+  sd?: number | null;
+  /** Count of qualifying rows with a finite value the statistics are computed over, the same denominator as the matching _pct column. `Int64` */
+  n?: number | bigint | null;
+  /** Per-team-game leaderboard gate applied before summarizing a player category: 14.0 dropbacks (passing), 6.25 carries (rushing), 1.875 targets (receiving); null on the team categories. `Float64` */
+  qualifier_min?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbMetricCurves` (`cfb_metric_curves`; sdv-py loader schema `load_cfb_metric_curves`). */
+export interface LoadCfbMetricCurvesRow {
+  /** Season the curve covers (START year, Int64), regular season plus postseason. `Int64` */
+  season?: number | bigint | null;
+  /** 'league' (every attempt), 'team' (the offense, or the kicking team) or 'player' (the passer on the air-yards curves, the kicker on fg_pct_by_distance; the other two curves have no player rows). `String` */
+  entity_type?: string | null;
+  /** ESPN team id on team rows, ESPN athlete id on player rows, null on league rows; String, as published and as metric_curves emits it. `String` (an id) */
+  entity_id?: string | null;
+  /** Team display name on team rows (e.g. 'Boston College Eagles'), the kicker's or passer's name as the pbp carries it on player rows; null on league rows. `String` */
+  entity_name?: string | null;
+  /** On player rows, the ESPN team id (Int64) of the team of most of the player's attempts in that bucket; null on league and team rows. `Int64` (an id) */
+  team_id?: string | null;
+  /** Id system of entity_id and team_id; always 'espn' here. `String` */
+  id_source?: string | null;
+  /** Curve name: 'fg_pct_by_distance', 'fourth_conv_by_ytg', 'success_by_down_distance', 'cmp_pct_by_air_yards' or 'epa_by_air_yards' (the last two from 2025 on). `String` */
+  metric?: string | null;
+  /** Down (1-4) on success_by_down_distance rows, that curve's second axis; null on every other metric. `Int64` */
+  down?: number | bigint | null;
+  /** Inclusive lower edge of the bucket, in yards: kick distance (yds_fg) for fg_pct_by_distance, air yards for the air-yards curves, yards to go for the fourth-down and down-distance curves. Edges are fixed in metric_curves.BUCKET_EDGES. `Float64` */
+  x_lo?: number | null;
+  /** Exclusive upper edge of the bucket, in the same yards (100 is an open top); an attempt at exactly x_hi falls in the next bucket, and one outside every bucket (e.g. a field goal under 15 yards) is dropped. `Float64` */
+  x_hi?: number | null;
+  /** Attempts in the bucket, always at least 1: field-goal attempts, pass attempts with air yards, fourth-down rushes and passes that stood, or standing scrimmage plays on downs 1-4. `Int64` */
+  attempts?: number | bigint | null;
+  /** Attempts in the bucket that succeeded: a made field goal, a completion (cmp_pct_by_air_yards), an EPA success (epa_by_air_yards, success_by_down_distance), or a fourth-down first down or offensive touchdown. `Int64` */
+  successes?: number | bigint | null;
+  /** successes / attempts (0-1), computed exactly with no smoothing. `Float64` */
+  rate?: number | null;
+  /** Mean pbp EPA of the bucket's attempts that have one (the kick or the play); null when none does. `Float64` */
+  epa_per_att?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbPollAnalytics` (`cfb_poll_analytics`; sdv-py loader schema `load_cfb_poll_analytics`). */
+export interface LoadCfbPollAnalyticsRow {
+  /** Season (START year, Int64) of the poll. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN season type of the poll: 2 regular season, 3 postseason (whose week 1 is the final poll). `Int64` */
+  season_type?: number | bigint | null;
+  /** ESPN week slot the poll was published in, i.e. the poll released entering that week. `Int64` */
+  week?: number | bigint | null;
+  /** Which poll: 'ap' (AP), 'coaches' (AFCA Coaches) or 'cfp' (CFP committee). `String` */
+  poll?: string | null;
+  /** ESPN team id (Int64) of the ranked team, parsed from the ranking entry's team $ref. `Int64` (an id) */
+  team_id?: string | null;
+  /** The team's rank this week, 1-25; null on an exit row. `Int64` */
+  rank?: number | bigint | null;
+  /** The team's rank in this poll's previous published week; null when it was unranked then, or in the poll's first week. `Int64` */
+  prev_rank?: number | bigint | null;
+  /** prev_rank - rank, so a rise is positive; null unless both are set. `Int64` */
+  move?: number | bigint | null;
+  /** True when the team is ranked this week and was not in the poll's previous week; never true in the poll's first week. `Boolean` */
+  entered?: boolean | null;
+  /** True on an exit row: the team was ranked last week and is not this week (rank, points and first_place_votes null). `Boolean` */
+  exited?: boolean | null;
+  /** Cumulative weeks the team has been ranked in this poll and season through this week; carried on exit rows. `Int64` */
+  weeks_ranked?: number | bigint | null;
+  /** Poll points the team received this week (Float64); null on exit rows. `Float64` */
+  points?: number | null;
+  /** First-place votes the team received this week; null on exit rows and where ESPN omits the count. `Int64` */
+  first_place_votes?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbPollWeekSummary` (`cfb_poll_week_summary`; sdv-py loader schema `load_cfb_poll_week_summary`). */
+export interface LoadCfbPollWeekSummaryRow {
+  /** Season (START year, Int64) of the poll. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN season type of the poll: 2 regular season, 3 postseason. `Int64` */
+  season_type?: number | bigint | null;
+  /** ESPN week slot the poll was published in (entering that week), as in cfb_poll_analytics. `Int64` */
+  week?: number | bigint | null;
+  /** Which poll: 'ap', 'coaches' or 'cfp'. `String` */
+  poll?: string | null;
+  /** Population standard deviation of prev26 - rank26 (each rank with unranked = 26) over the teams ranked in this or the previous week; null in the poll's first week. `Float64` */
+  volatility?: number | null;
+  /** Sum of abs(prev26 - rank26) over the same teams (unranked = 26): total places moved; null in the poll's first week. `Int64` */
+  chaos?: number | bigint | null;
+  /** Teams that entered the poll this week (count of the week's entered rows in cfb_poll_analytics). `Int64` */
+  entries?: number | bigint | null;
+  /** Teams that dropped out of the poll this week (count of the week's exited rows in cfb_poll_analytics). `Int64` */
+  exits?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbRollingWindows` (`cfb_rolling_windows`; sdv-py loader schema `load_cfb_rolling_windows`). */
+export interface LoadCfbRollingWindowsRow {
+  /** Season (START year, Int64) the rows run through; only entities with an event in this season appear. `Int64` */
+  season?: number | bigint | null;
+  /** 'player' (dropback, target and carry windows) or 'team' (play windows). `String` */
+  entity_type?: string | null;
+  /** ESPN athlete id on player rows, ESPN team id on team rows; String, as published and as rolling_windows emits it. `String` (an id) */
+  entity_id?: string | null;
+  /** Name on the entity's latest event: the passer, receiver or rusher as the pbp names him, or the offense's display name on team rows (e.g. 'Boston College Eagles'). `String` */
+  entity_name?: string | null;
+  /** ESPN team id (Int64) of the offense on the entity's latest event, so a transfer carries his current team; equals entity_id on team rows. `Int64` (an id) */
+  team_id?: string | null;
+  /** Value the window averages: 'epa' (EPA per event) or 'success_rate' (share of events that are an EPA success, the pbp's EPA_success flag). `String` */
+  metric?: string | null;
+  /** Event the window counts: 'dropback' (pass plays, sacks included), 'target', 'carry' (a CFB scramble is a carry) or 'play' (every counted offensive play of a team). `String` */
+  window_unit?: string | null;
+  /** Window size in window_unit events: dropback 50 / 100 / 300, target 30 / 60, carry 50 / 100, play 150 / 300 (sdv-py rolling_windows.WINDOWS). `Int64` */
+  window_n?: number | bigint | null;
+  /** Mean of the entity's last window_n events through the season (over fewer when the history is shorter; see n). `Float64` */
+  cur?: number | null;
+  /** Mean of the window_n events immediately before cur's window; null unless a full window of earlier history (back to 2004) exists. `Float64` */
+  prev?: number | null;
+  /** Mean of the window_n events immediately before the season began, the entity's form entering it (no event of this season); null unless that full window exists. `Float64` */
+  season_start?: number | null;
+  /** Mean of every event before cur's window back to 2004, this season's earlier events included; null unless at least window_n such events exist. `Float64` */
+  career_baseline?: number | null;
+  /** cur minus prev, rounded to 12 decimals; null when prev is. `Float64` */
+  delta_prev?: number | null;
+  /** cur minus season_start, rounded to 12 decimals; null when season_start is. `Float64` */
+  delta_season?: number | null;
+  /** cur minus career_baseline, rounded to 12 decimals; null when career_baseline is. `Float64` */
+  delta_career?: number | null;
+  /** Rank of delta_prev among qualified rows with a prev that share entity_type, window_unit, window_n and metric (1 = biggest riser, ties share the lowest rank); null otherwise. `Int64` */
+  delta_prev_rank?: number | bigint | null;
+  /** Events in cur's window: window_n, or fewer when the entity's history is shorter. `Int64` */
+  n?: number | bigint | null;
+  /** True when n equals window_n (the window is full); filter on it before building a hottest list. `Boolean` */
+  qualified?: boolean | null;
+  /** Date of the entity's latest event: its game's kickoff day in US/Eastern. `Date` */
+  last_event_date?: Date | null;
+  /** Date of the season's latest event (US/Eastern kickoff day), the cutoff every row is computed through; one value per asset. `Date` */
+  as_of_date?: Date | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbTeamOpponentSplits` (`cfb_team_opponent_splits`; sdv-py loader schema `load_cfb_team_opponent_splits`). */
+export interface LoadCfbTeamOpponentSplitsRow {
+  /** Season (START year, Int64) of the game. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN season type of the game: 2 regular season, 3 postseason; 4 is an all-star game (e.g. East-West Shrine), 5 the 2020-21 spring games. `Int64` */
+  season_type?: number | bigint | null;
+  /** ESPN week of the game; the postseason restarts at 1. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN game id (Int64). `Int64` (an id) */
+  game_id?: string | null;
+  /** ESPN team id (Int64) of the team the row describes. `Int64` (an id) */
+  team_id?: string | null;
+  /** ESPN team id (Int64) of its opponent in the game. `Int64` (an id) */
+  opponent_id?: string | null;
+  /** Opponent's display name (e.g. 'Utah Utes'). `String` */
+  opponent?: string | null;
+  /** True when the team was the listed home side (also at a neutral site). `Boolean` */
+  is_home?: boolean | null;
+  /** The team's final score. `Int64` */
+  points_for?: number | bigint | null;
+  /** The opponent's final score. `Int64` */
+  points_against?: number | bigint | null;
+  /** The team's offensive scrimmage plays in the game (adv_team_gamelog.scrimmage_plays), the plays epa_per_play averages over. `Int64` */
+  plays?: number | bigint | null;
+  /** The team's offensive EPA per scrimmage play in the game (adv_team_gamelog.EPA_per_play). `Float64` */
+  epa_per_play?: number | null;
+  /** The team's offensive EPA success rate in the game, 0-1 (adv_situational.EPA_success_rate); null when the game has no adv_situational row for the team. `Float64` */
+  success_rate?: number | null;
+  /** The team's offensive pass plays in the game (adv_team_gamelog.passes), the plays epa_per_pass averages over. `Int64` */
+  pass_plays?: number | bigint | null;
+  /** The team's offensive rush plays in the game (adv_team_gamelog.rushes), the plays epa_per_rush averages over. `Int64` */
+  rush_plays?: number | bigint | null;
+  /** The team's offensive EPA per pass play in the game (adv_team_gamelog.EPA_passing_per_play). `Float64` */
+  epa_per_pass?: number | null;
+  /** The team's offensive EPA per rush play in the game (adv_team_gamelog.EPA_rushing_per_play). `Float64` */
+  epa_per_rush?: number | null;
+  /** The team's EPA success rate on pass plays, 0-1 (adv_situational.EPA_success_pass_rate); null when the game has no adv_situational row for the team. `Float64` */
+  success_rate_pass?: number | null;
+  /** The team's EPA success rate on rush plays, 0-1 (adv_situational.EPA_success_rush_rate); null when the game has no adv_situational row for the team. `Float64` */
+  success_rate_rush?: number | null;
+  /** ESPN's conferenceCompetition flag (schedule master conference_competition): false for conference title games, bowls and the CFP; null before 2014, when ESPN did not set it. `Boolean` */
+  is_conference_game?: boolean | null;
+  /** True when the game was at a neutral site (is_home is then the listed home side). `Boolean` */
+  neutral_site?: boolean | null;
+  /** True when the opponent was FBS that season (cfb_teams.is_fbs); null if ESPN lists no such team. `Boolean` */
+  opponent_fbs?: boolean | null;
+  /** Kickoff's calendar day in US/Eastern. `Date` */
+  game_date?: Date | null;
+  /** points_for > points_against: true for a win, false for a loss; null when the game has no final score or ended tied. `Boolean` */
+  win?: boolean | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvDriveScripting` (`espn_cfb_adv_drive_scripting`; sdv-py loader schema `load_cfb_adv_drive_scripting`). */
+export interface LoadCfbAdvDriveScriptingRow {
+  /** ESPN team id (Int64) of the offense (possession team) on the drives. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the offense (possession team), joined on pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  pos_team?: string | null;
+  /** "scripted" for the offense's first two drives of each half (in order of their first play), "non_scripted" for every later drive; only drives with a standing scrimmage play count. `String` */
+  script?: string | null;
+  /** Drives of this script type in this game (distinct drive.id values with at least one standing scrimmage play). `Int64` */
+  drives?: number | bigint | null;
+  /** Standing scrimmage plays on those drives. `Int64` */
+  plays?: number | bigint | null;
+  /** Play EPA summed over the standing scrimmage plays on those drives. `Float64` */
+  epa?: number | null;
+  /** Standing scrimmage plays on those drives flagged EPA_success. `Int64` */
+  successes?: number | bigint | null;
+  /** statYardage summed over the standing scrimmage plays on those drives. `Float64` */
+  yards?: number | null;
+  /** Drive points summed over those drives: 7 for a drive whose drive.result is TD, 3 for FG, else 0 (the try after a touchdown is not counted). `Float64` */
+  points?: number | null;
+  /** Drives on which the offense scored a touchdown on a standing scrimmage play. `Int64` */
+  touchdowns?: number | bigint | null;
+  /** Drives with a standing scrimmage play snapped 40 or fewer yards from the end zone (scoring_opp). `Int64` */
+  scoring_opps?: number | bigint | null;
+  /** epa / plays for this game and script type. `Float64` */
+  epa_per_play?: number | null;
+  /** successes / plays for this game and script type. `Float64` */
+  success_rate?: number | null;
+  /** yards / plays for this game and script type. `Float64` */
+  yards_per_play?: number | null;
+  /** points / drives for this game and script type. `Float64` */
+  points_per_drive?: number | null;
+  /** touchdowns / drives: the share of the drives that scored a touchdown. `Float64` */
+  touchdown_rate?: number | null;
+  /** scoring_opps / drives: the share of the drives that reached 40 or fewer yards from the end zone. `Float64` */
+  scoring_opp_rate?: number | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvPlayerUsage` (`espn_cfb_adv_player_usage`; sdv-py loader schema `load_cfb_adv_player_usage`). */
+export interface LoadCfbAdvPlayerUsageRow {
+  /** ESPN team id (Int64) of the offense (possession team) on the plays counted. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the offense (possession team), joined on pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  pos_team?: string | null;
+  /** Rushes by the player in this game, on standing scrimmage plays (scrimmage_play true, not nullified by a penalty). `Int64` */
+  rushes?: number | bigint | null;
+  /** Pass targets on which the player was the named receiver in this game, complete or not, on standing scrimmage plays. `Int64` */
+  targets?: number | bigint | null;
+  /** Targets the player caught (completions) in this game. `Int64` */
+  receptions?: number | bigint | null;
+  /** Rushes plus receptions in this game. `Int64` */
+  touches?: number | bigint | null;
+  /** Rushes plus targets in this game -- the denominator of the per-opportunity rates (at least 1 on every row). `Int64` */
+  opportunities?: number | bigint | null;
+  /** Yards on the player's rushes in this game (yds_rushed, falling back to the play's statYardage); can be negative. `Float64` */
+  rush_yards?: number | null;
+  /** Yards on the player's receptions in this game (yds_receiving, falling back to statYardage); an incomplete target adds 0. `Float64` */
+  receiving_yards?: number | null;
+  /** The player's rushes and targets in this game that created a first down (first_down_created); a touchdown is one only past the line to gain. `Int64` */
+  first_downs?: number | bigint | null;
+  /** The player's rushes and targets in this game that scored an offensive touchdown (a defensive return score is excluded). `Int64` */
+  touchdowns?: number | bigint | null;
+  /** The player's rushes and targets in this game that produced a first down or an offensive touchdown, each play counted once. `Int64` */
+  fd_or_td?: number | bigint | null;
+  /** The player's rushes and targets in this game flagged EPA_explosive on the play-by-play. `Int64` */
+  explosive_plays?: number | bigint | null;
+  /** The player's rushes and targets in this game flagged EPA_success on the play-by-play. `Int64` */
+  successful_plays?: number | bigint | null;
+  /** Play EPA summed over the player's rushes and targets in this game (a play with no EPA adds 0). `Float64` */
+  epa?: number | null;
+  /** Play EPA summed over the player's rushes in this game -- the rush part of epa. `Float64` */
+  rush_epa?: number | null;
+  /** Play EPA summed over the player's targets in this game, incompletions included -- the target part of epa. `Float64` */
+  target_epa?: number | null;
+  /** The player's rushes in this game snapped in the red zone (rz_play: 20 or fewer yards to the end zone). `Int64` */
+  rz_rushes?: number | bigint | null;
+  /** The player's targets in this game snapped in the red zone. `Int64` */
+  rz_targets?: number | bigint | null;
+  /** The player's touches (rushes plus receptions) in this game snapped in the red zone. `Int64` */
+  rz_touches?: number | bigint | null;
+  /** The player's red-zone rushes and targets in this game that scored an offensive touchdown. `Int64` */
+  rz_touchdowns?: number | bigint | null;
+  /** The player's rushes in this game snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone). `Int64` */
+  so_rushes?: number | bigint | null;
+  /** The player's targets in this game snapped in scoring-opportunity territory. `Int64` */
+  so_targets?: number | bigint | null;
+  /** The player's touches (rushes plus receptions) in this game snapped in scoring-opportunity territory. `Int64` */
+  so_touches?: number | bigint | null;
+  /** The player's scoring-opportunity rushes and targets in this game that scored an offensive touchdown. `Int64` */
+  so_touchdowns?: number | bigint | null;
+  /** The player's rushes and targets in this game that came on third down. `Int64` */
+  third_down_opportunities?: number | bigint | null;
+  /** Of those third-down plays, the ones that converted (a first down or an offensive touchdown). `Int64` */
+  third_down_conversions?: number | bigint | null;
+  /** Expected conversions on those third-down plays: sdv-py's bundled CFB third-down curve (conversion rate by yards to go, clipped to 1-25) summed over them; null when there was no third-down play in this game. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. `Float64` */
+  third_down_expected?: number | null;
+  /** fd_or_td / opportunities for this game: the share of opportunities that produced a first down or an offensive touchdown. `Float64` */
+  fd_td_rate?: number | null;
+  /** explosive_plays / opportunities for this game. `Float64` */
+  explosive_rate?: number | null;
+  /** successful_plays / opportunities for this game. `Float64` */
+  success_rate?: number | null;
+  /** epa / opportunities for this game. `Float64` */
+  epa_per_opportunity?: number | null;
+  /** rush_epa / rushes for this game; null when there was no rush. `Float64` */
+  epa_per_rush?: number | null;
+  /** target_epa / targets for this game; null when there was no target. `Float64` */
+  epa_per_target?: number | null;
+  /** rz_touchdowns / rz_touches for this game; null when there was no red-zone touch. `Float64` */
+  rz_touchdown_rate?: number | null;
+  /** so_touchdowns / so_touches for this game; null when there was no scoring-opportunity touch. `Float64` */
+  so_touchdown_rate?: number | null;
+  /** third_down_conversions / third_down_opportunities for this game; null when there was no third-down play. `Float64` */
+  third_down_rate?: number | null;
+  /** third_down_conversions minus third_down_expected for this game; null when there was no third-down play. `Float64` */
+  third_down_over_expected?: number | null;
+  /** The offense's targets in this game on every standing scrimmage play, whether or not a receiver was named -- the denominator of target_share. `Int64` */
+  team_targets?: number | bigint | null;
+  /** The offense's first downs created on standing scrimmage plays in this game -- the denominator of first_down_share. `Int64` */
+  team_first_downs?: number | bigint | null;
+  /** The offense's rushes plus completions in this game -- the denominator of touch_share. `Int64` */
+  team_touches?: number | bigint | null;
+  /** targets / team_targets: the player's share of the offense's targets in this game. `Float64` */
+  target_share?: number | null;
+  /** first_downs / team_first_downs: the player's share of the offense's first downs in this game. `Float64` */
+  first_down_share?: number | null;
+  /** touches / team_touches: the player's share of the offense's touches in this game. `Float64` */
+  touch_share?: number | null;
+  /** ESPN athlete id of the rusher or receiver (Int64); null when the play-by-play named him without an id (138 of 21,428 rows in 2026, several of them team names such as "TCU"). One 2026 row carries id -5866 named "TEAM". `Int64` (an id) */
+  player_id?: string | null;
+  /** Rusher or receiver name as carried on the plays (rusher_player_name / receiver_player_name), the first non-null spelling in the game; can be abbreviated ("C.Kouemi") or a team name. Null on one 2026 row. `String` */
+  player_name?: string | null;
+  /** Position group, one of QB, RB, WR, TE, OL, DL, LB, DB or ST (sportsdataverse.football.positions.position_group), from the ESPN position id on the play participants or, failing that, the game roster; null when neither lists the player (296 of 21,428 rows in 2026). `String` */
+  position_group?: string | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvPositionGroupTackles` (`espn_cfb_adv_position_group_tackles`; sdv-py loader schema `load_cfb_adv_position_group_tackles`). */
+export interface LoadCfbAdvPositionGroupTacklesRow {
+  /** ESPN team id (Int64) of the tackler's own team: the team the game roster lists him under (so a punt-coverage tackle or a tackle after a turnover stays with his side), else the play's defense. `Int64` (an id) */
+  def_pos_team_id?: string | null;
+  /** Display name of that team, joined on def_pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  def_pos_team?: string | null;
+  /** Position group of the tacklers, one of QB, RB, WR, TE, OL, DL, LB, DB or ST (sportsdataverse.football.positions.position_group), from the play participants' position ids or, failing that, the game roster. Tacklers with no known group are left out of every row and of the team totals. `String` */
+  position_group?: string | null;
+  /** Tackles credited to the group's players as the tackler (tackler_player_ids on the play participants) in this game, on every play: special teams, penalty-nullified and post-turnover plays included. `Int64` */
+  tackles?: number | bigint | null;
+  /** Tackles the group's players assisted on (assisted_by_player_ids) in this game, on every play. `Int64` */
+  assists?: number | bigint | null;
+  /** The group's tackle points (1 per tackle, 0.5 per assist) on the defense's own standing scrimmage snaps in this game: no kickoff, punt or field-goal play, no play a penalty wiped out, and no credit earned while on the play's offense (e.g. after a turnover). `Float64` */
+  scrimmage_tackle_points?: number | null;
+  /** tackles + 0.5 * assists over every credit in this game. `Float64` */
+  tackle_points?: number | null;
+  /** tackle_points summed over the tacklers with a known position group of def_pos_team in this game, special-teams and post-turnover credits included. `Float64` */
+  team_tackle_points?: number | null;
+  /** scrimmage_tackle_points summed over the tacklers with a known position group of def_pos_team in this game -- the denominator of tackle_share. `Float64` */
+  team_scrimmage_tackle_points?: number | null;
+  /** scrimmage_tackle_points / team_scrimmage_tackle_points: the group's share of the team's scrimmage tackle points in this game (shares sum to 1 per team and game); null when the team has none. `Float64` */
+  tackle_share?: number | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvPositionGroupUsage` (`espn_cfb_adv_position_group_usage`; sdv-py loader schema `load_cfb_adv_position_group_usage`). */
+export interface LoadCfbAdvPositionGroupUsageRow {
+  /** ESPN team id (Int64) of the offense (possession team) on the plays counted. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the offense (possession team), joined on pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  pos_team?: string | null;
+  /** Position group, one of QB, RB, WR, TE, OL, DL, LB, DB or ST (sportsdataverse.football.positions.position_group); its players' ESPN position ids come from the play participants or, failing that, the game roster. Rushers and receivers with no known group are left out of every group row. `String` */
+  position_group?: string | null;
+  /** Rushes by the group's players in this game, on standing scrimmage plays (scrimmage_play true, not nullified by a penalty). `Int64` */
+  rushes?: number | bigint | null;
+  /** Pass targets on which the group's players were the named receiver in this game, complete or not, on standing scrimmage plays. `Int64` */
+  targets?: number | bigint | null;
+  /** Targets the group's players caught (completions) in this game. `Int64` */
+  receptions?: number | bigint | null;
+  /** Rushes plus receptions in this game. `Int64` */
+  touches?: number | bigint | null;
+  /** Rushes plus targets in this game -- the denominator of the per-opportunity rates (at least 1 on every row). `Int64` */
+  opportunities?: number | bigint | null;
+  /** Yards on the group's rushes in this game (yds_rushed, falling back to the play's statYardage); can be negative. `Float64` */
+  rush_yards?: number | null;
+  /** Yards on the group's receptions in this game (yds_receiving, falling back to statYardage); an incomplete target adds 0. `Float64` */
+  receiving_yards?: number | null;
+  /** The group's rushes and targets in this game that created a first down (first_down_created); a touchdown is one only past the line to gain. `Int64` */
+  first_downs?: number | bigint | null;
+  /** The group's rushes and targets in this game that scored an offensive touchdown (a defensive return score is excluded). `Int64` */
+  touchdowns?: number | bigint | null;
+  /** The group's rushes and targets in this game that produced a first down or an offensive touchdown, each play counted once. `Int64` */
+  fd_or_td?: number | bigint | null;
+  /** The group's rushes and targets in this game flagged EPA_explosive on the play-by-play. `Int64` */
+  explosive_plays?: number | bigint | null;
+  /** The group's rushes and targets in this game flagged EPA_success on the play-by-play. `Int64` */
+  successful_plays?: number | bigint | null;
+  /** Play EPA summed over the group's rushes and targets in this game (a play with no EPA adds 0). `Float64` */
+  epa?: number | null;
+  /** Play EPA summed over the group's rushes in this game -- the rush part of epa. `Float64` */
+  rush_epa?: number | null;
+  /** Play EPA summed over the group's targets in this game, incompletions included -- the target part of epa. `Float64` */
+  target_epa?: number | null;
+  /** The group's rushes in this game snapped in the red zone (rz_play: 20 or fewer yards to the end zone). `Int64` */
+  rz_rushes?: number | bigint | null;
+  /** The group's targets in this game snapped in the red zone. `Int64` */
+  rz_targets?: number | bigint | null;
+  /** The group's touches (rushes plus receptions) in this game snapped in the red zone. `Int64` */
+  rz_touches?: number | bigint | null;
+  /** The group's red-zone rushes and targets in this game that scored an offensive touchdown. `Int64` */
+  rz_touchdowns?: number | bigint | null;
+  /** The group's rushes in this game snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone). `Int64` */
+  so_rushes?: number | bigint | null;
+  /** The group's targets in this game snapped in scoring-opportunity territory. `Int64` */
+  so_targets?: number | bigint | null;
+  /** The group's touches (rushes plus receptions) in this game snapped in scoring-opportunity territory. `Int64` */
+  so_touches?: number | bigint | null;
+  /** The group's scoring-opportunity rushes and targets in this game that scored an offensive touchdown. `Int64` */
+  so_touchdowns?: number | bigint | null;
+  /** The group's rushes and targets in this game that came on third down. `Int64` */
+  third_down_opportunities?: number | bigint | null;
+  /** Of those third-down plays, the ones that converted (a first down or an offensive touchdown). `Int64` */
+  third_down_conversions?: number | bigint | null;
+  /** Expected conversions on those third-down plays: sdv-py's bundled CFB third-down curve (conversion rate by yards to go, clipped to 1-25) summed over them; null when there was no third-down play in this game. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. `Float64` */
+  third_down_expected?: number | null;
+  /** fd_or_td / opportunities for this game: the share of opportunities that produced a first down or an offensive touchdown. `Float64` */
+  fd_td_rate?: number | null;
+  /** explosive_plays / opportunities for this game. `Float64` */
+  explosive_rate?: number | null;
+  /** successful_plays / opportunities for this game. `Float64` */
+  success_rate?: number | null;
+  /** epa / opportunities for this game. `Float64` */
+  epa_per_opportunity?: number | null;
+  /** rush_epa / rushes for this game; null when there was no rush. `Float64` */
+  epa_per_rush?: number | null;
+  /** target_epa / targets for this game; null when there was no target. `Float64` */
+  epa_per_target?: number | null;
+  /** rz_touchdowns / rz_touches for this game; null when there was no red-zone touch. `Float64` */
+  rz_touchdown_rate?: number | null;
+  /** so_touchdowns / so_touches for this game; null when there was no scoring-opportunity touch. `Float64` */
+  so_touchdown_rate?: number | null;
+  /** third_down_conversions / third_down_opportunities for this game; null when there was no third-down play. `Float64` */
+  third_down_rate?: number | null;
+  /** third_down_conversions minus third_down_expected for this game; null when there was no third-down play. `Float64` */
+  third_down_over_expected?: number | null;
+  /** The offense's targets in this game on every standing scrimmage play, whether or not a receiver was named -- the denominator of target_share. `Int64` */
+  team_targets?: number | bigint | null;
+  /** The offense's first downs created on standing scrimmage plays in this game -- the denominator of first_down_share. `Int64` */
+  team_first_downs?: number | bigint | null;
+  /** The offense's rushes plus completions in this game -- the denominator of touch_share. `Int64` */
+  team_touches?: number | bigint | null;
+  /** targets / team_targets: the group's share of the offense's targets in this game (the team total counts every target, so group shares sum to at most 1). `Float64` */
+  target_share?: number | null;
+  /** first_downs / team_first_downs: the group's share of the offense's first downs in this game. `Float64` */
+  first_down_share?: number | null;
+  /** touches / team_touches: the group's share of the offense's touches in this game. `Float64` */
+  touch_share?: number | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvStBlocks` (`espn_cfb_adv_st_blocks`; sdv-py loader schema `load_cfb_adv_st_blocks`). */
+export interface LoadCfbAdvStBlocksRow {
+  /** ESPN team id (Int64) of the blocking team: the punt's return team for a punt block, the play's defense for a field-goal block. `Int64` (an id) */
+  def_pos_team_id?: string | null;
+  /** Display name of the blocking team, joined on def_pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  def_pos_team?: string | null;
+  /** ESPN athlete id of the blocker (Int64); null when the play named him without an id (3 of 124 rows in 2026). `Int64` (an id) */
+  player_id?: string | null;
+  /** Blocker name from the plays (punt_block_player_name / fg_block_player_name), usually abbreviated ("M.Moore"). `String` */
+  player_name?: string | null;
+  /** Punts the player blocked in this game (credited as punt_block_player). `Int64` */
+  punt_blocks?: number | bigint | null;
+  /** Field-goal attempts the player blocked in this game (credited as fg_block_player). `Int64` */
+  fg_blocks?: number | bigint | null;
+  /** punt_blocks plus fg_blocks (at least 1 on every row). `Int64` */
+  blocks?: number | bigint | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvStKickers` (`espn_cfb_adv_st_kickers`; sdv-py loader schema `load_cfb_adv_st_kickers`). */
+export interface LoadCfbAdvStKickersRow {
+  /** ESPN team id (Int64) of the team the kicks are credited to: the kicker's own team, except on the extra-point rows the producer credits to the opponent (see the loader notes). `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the kicking team, joined on pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  pos_team?: string | null;
+  /** ESPN athlete id of the kicker (Int64), resolved across his kickoff, field-goal and extra-point plays so one kicker is usually one row (see the loader notes for the opponent-credited extra-point rows); null when no play carried an id for him (23 of 3,335 rows in 2026). `Int64` (an id) */
+  player_id?: string | null;
+  /** Kicker name from the plays (kickoff_player_name / fg_kicker_player_name / xp_kicker_player_name); text-parsed names can be abbreviated ("G.White"), clipped or a team name. `String` */
+  player_name?: string | null;
+  /** Kickoffs by the kicker in this game that stood (a kick nullified by a penalty is excluded). `Int64` */
+  kickoffs?: number | bigint | null;
+  /** Kickoff distance (yds_kickoff) summed over those kickoffs. `Float64` */
+  kickoff_yards?: number | null;
+  /** Kickoffs flagged as a touchback. `Int64` */
+  kickoff_touchbacks?: number | bigint | null;
+  /** Kickoffs flagged as onside kicks. `Int64` */
+  kickoff_onside?: number | bigint | null;
+  /** Kickoffs flagged as out of bounds. `Int64` */
+  kickoff_out_of_bounds?: number | bigint | null;
+  /** Kickoffs that were returned: not a touchback, onside, out of bounds or fair catch, and with a named returner. `Int64` */
+  kickoff_returns_allowed?: number | bigint | null;
+  /** Return yards (yds_kickoff_return) on the returned kickoffs; can be negative. `Float64` */
+  kickoff_return_yards_allowed?: number | null;
+  /** Returned kickoffs flagged as a touchdown play. `Int64` */
+  kickoff_return_tds_allowed?: number | bigint | null;
+  /** Play EPA summed over the kickoffs from the kicking side (the play EPA negated, because the receiving team is the possession team on a kickoff). `Float64` */
+  kickoff_epa?: number | null;
+  /** Field-goal attempts by the kicker in this game that stood. `Int64` */
+  fg_attempts?: number | bigint | null;
+  /** Field goals made by the kicker in this game. `Int64` */
+  fg_made?: number | bigint | null;
+  /** Longest made field goal in this game, in yards (yds_fg); null when he made none. `Float64` */
+  fg_long?: number | null;
+  /** Field-goal attempts that were blocked (field_goal_result "blocked" or a named blocker). Null when neither team attempted a field goal in the game, as are the range columns and fg_epa below. `Int64` */
+  fg_blocked?: number | bigint | null;
+  /** Field-goal attempts from under 40 yards (yds_fg); null when the game had no field-goal attempt. `Int64` */
+  fg_0_39_attempts?: number | bigint | null;
+  /** Field goals made from under 40 yards; null when the game had no field-goal attempt. `Int64` */
+  fg_0_39_made?: number | bigint | null;
+  /** Field-goal attempts from 40 to 49 yards; null when the game had no field-goal attempt. `Int64` */
+  fg_40_49_attempts?: number | bigint | null;
+  /** Field goals made from 40 to 49 yards; null when the game had no field-goal attempt. `Int64` */
+  fg_40_49_made?: number | bigint | null;
+  /** Field-goal attempts from 50 yards or more; null when the game had no field-goal attempt. `Int64` */
+  fg_50_plus_attempts?: number | bigint | null;
+  /** Field goals made from 50 yards or more; null when the game had no field-goal attempt. `Int64` */
+  fg_50_plus_made?: number | bigint | null;
+  /** Play EPA summed over the field-goal attempts (the kicking team is the possession team); null when the game had no field-goal attempt. `Float64` */
+  fg_epa?: number | null;
+  /** Extra-point kick attempts by the kicker in this game that stood. `Int64` */
+  xp_attempts?: number | bigint | null;
+  /** Extra-point kicks made by the kicker in this game. `Int64` */
+  xp_made?: number | bigint | null;
+  /** kickoff_yards / kickoffs for this game; null when he had no kickoff. `Float64` */
+  kickoff_avg?: number | null;
+  /** kickoff_touchbacks / kickoffs for this game; null when he had no kickoff. `Float64` */
+  kickoff_touchback_rate?: number | null;
+  /** kickoff_return_yards_allowed / kickoff_returns_allowed for this game; null with no return allowed. `Float64` */
+  kickoff_return_avg_allowed?: number | null;
+  /** fg_made / fg_attempts for this game; null when he had no attempt. `Float64` */
+  fg_pct?: number | null;
+  /** xp_made / xp_attempts for this game; null when he had no attempt. `Float64` */
+  xp_pct?: number | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvStPunters` (`espn_cfb_adv_st_punters`; sdv-py loader schema `load_cfb_adv_st_punters`). */
+export interface LoadCfbAdvStPuntersRow {
+  /** ESPN team id (Int64) of the punting team (the punter's own team). `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the punting team, joined on pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  pos_team?: string | null;
+  /** ESPN athlete id of the punter (Int64); null when no punt carried an id for him (11 of 1,914 rows in 2026). `Int64` (an id) */
+  player_id?: string | null;
+  /** Punter name from the plays (punter_player_name); text-parsed names can be abbreviated ("G.White"), clipped or a team name (2026 has "New Mexico State" and surname-only rows). `String` */
+  player_name?: string | null;
+  /** Punts by the punter in this game that stood (a punt nullified by a penalty is excluded). `Int64` */
+  punts?: number | bigint | null;
+  /** Punt distance (yds_punted) summed over those punts. `Float64` */
+  punt_yards?: number | null;
+  /** Longest punt in this game, in yards (yds_punted). `Float64` */
+  punt_long?: number | null;
+  /** Punts flagged as a touchback. `Int64` */
+  punt_touchbacks?: number | bigint | null;
+  /** Punts that were not touchbacks and landed 0-20 yards from the end zone (yards to the end zone at the snap minus the punt distance). `Int64` */
+  punt_inside_20?: number | bigint | null;
+  /** Punts flagged as fair catches. `Int64` */
+  punt_fair_catches?: number | bigint | null;
+  /** Punts flagged punt_downed on the play-by-play; the flag almost never fires in CFB (2 of 7,662 punts in 2026), so read it as unreliable. `Int64` */
+  punt_downed?: number | bigint | null;
+  /** Punts flagged as out of bounds. `Int64` */
+  punt_out_of_bounds?: number | bigint | null;
+  /** Punts flagged as blocked. `Int64` */
+  punt_blocked?: number | bigint | null;
+  /** Punts that were returned: not a touchback, fair catch, downed, out of bounds or blocked, and with a named returner. `Int64` */
+  punt_returns_allowed?: number | bigint | null;
+  /** Return yards (yds_punt_return) on the returned punts. `Float64` */
+  punt_return_yards_allowed?: number | null;
+  /** Returned punts flagged as a touchdown play. `Int64` */
+  punt_return_tds_allowed?: number | bigint | null;
+  /** Play EPA summed over the punts (the punting team is the possession team on a punt). `Float64` */
+  punt_epa?: number | null;
+  /** punt_yards / punts for this game (gross average). `Float64` */
+  punt_avg?: number | null;
+  /** punt_yards minus punt_return_yards_allowed minus 20 per touchback, for this game. `Float64` */
+  punt_net_yards?: number | null;
+  /** punt_net_yards / punts for this game. `Float64` */
+  punt_net_avg?: number | null;
+  /** punt_inside_20 / punts for this game. `Float64` */
+  punt_inside_20_rate?: number | null;
+  /** punt_return_yards_allowed / punt_returns_allowed for this game; null with no return allowed. `Float64` */
+  punt_return_avg_allowed?: number | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvStReturners` (`espn_cfb_adv_st_returners`; sdv-py loader schema `load_cfb_adv_st_returners`). */
+export interface LoadCfbAdvStReturnersRow {
+  /** ESPN team id (Int64) of the returning team (the returner's own team). `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the returning team, joined on pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  pos_team?: string | null;
+  /** ESPN athlete id of the returner (Int64), resolved across his kickoff and punt returns; null when no return carried an id for him. `Int64` (an id) */
+  player_id?: string | null;
+  /** Returner name from the plays (kickoff_return_player_name / punt_return_player_name). `String` */
+  player_name?: string | null;
+  /** Kickoffs the player returned in this game: not a touchback, onside, out of bounds or fair catch, with him named as returner. `Int64` */
+  kick_returns?: number | bigint | null;
+  /** Return yards (yds_kickoff_return) summed over his kick returns. `Float64` */
+  kick_return_yards?: number | null;
+  /** Longest kick return in this game, in yards; null when he had no kick return. `Float64` */
+  kick_return_long?: number | null;
+  /** Kick returns flagged as a touchdown play; null when neither team returned a kickoff in the game (kick_return_epa too). `Int64` */
+  kick_return_tds?: number | bigint | null;
+  /** Play EPA summed over his kick returns (the returning team is the possession team on a kickoff). `Float64` */
+  kick_return_epa?: number | null;
+  /** Punts the player returned in this game: not a touchback, fair catch, downed, out of bounds or blocked, with him named as returner. `Int64` */
+  punt_returns?: number | bigint | null;
+  /** Return yards (yds_punt_return) summed over his punt returns. `Float64` */
+  punt_return_yards?: number | null;
+  /** Longest punt return in this game, in yards; null when he had no punt return. `Float64` */
+  punt_return_long?: number | null;
+  /** Punt returns flagged as a touchdown play; null when neither team returned a punt in the game (punt_return_epa too). `Int64` */
+  punt_return_tds?: number | bigint | null;
+  /** Play EPA summed over his punt returns, negated so it reads from the returning side (the punting team is the possession team on a punt). `Float64` */
+  punt_return_epa?: number | null;
+  /** kick_return_yards / kick_returns for this game; null with no kick return. `Float64` */
+  kick_return_avg?: number | null;
+  /** punt_return_yards / punt_returns for this game; null with no punt return. `Float64` */
+  punt_return_avg?: number | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvStTeam` (`espn_cfb_adv_st_team`; sdv-py loader schema `load_cfb_adv_st_team`). */
+export interface LoadCfbAdvStTeamRow {
+  /** ESPN team id (Int64) of the team: its own kickoffs, punts, field goals and returns, plus what it allowed on them. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team, joined on pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  pos_team?: string | null;
+  /** The team's kickoffs in this game that stood. `Int64` */
+  kickoffs?: number | bigint | null;
+  /** The team's kickoffs flagged as a touchback. `Int64` */
+  kickoff_touchbacks?: number | bigint | null;
+  /** The team's kickoffs that were returned: not a touchback, onside, out of bounds or fair catch, and with a named returner. `Int64` */
+  kickoff_returns_allowed?: number | bigint | null;
+  /** Return yards (yds_kickoff_return) on those returned kickoffs. `Float64` */
+  kickoff_return_yards_allowed?: number | null;
+  /** Returned kickoffs of the team flagged as a touchdown play. `Int64` */
+  kickoff_return_tds_allowed?: number | bigint | null;
+  /** Play EPA summed over the team's kickoffs from the kicking side (the play EPA negated, because the receiving team is the possession team on a kickoff). `Float64` */
+  kickoff_epa?: number | null;
+  /** Opponent kickoffs the team returned in this game. `Int64` */
+  kick_returns?: number | bigint | null;
+  /** Return yards summed over those kick returns. `Float64` */
+  kick_return_yards?: number | null;
+  /** Kick returns flagged as a touchdown play; null for both teams when neither returned a kickoff in the game (kick_return_epa too). `Int64` */
+  kick_return_tds?: number | bigint | null;
+  /** Play EPA summed over the team's kick returns (the returning team is the possession team on a kickoff). `Float64` */
+  kick_return_epa?: number | null;
+  /** The team's punts in this game that stood. `Int64` */
+  punts?: number | bigint | null;
+  /** Punt distance (yds_punted) summed over those punts. `Float64` */
+  punt_yards?: number | null;
+  /** The team's punts flagged as a touchback. `Int64` */
+  punt_touchbacks?: number | bigint | null;
+  /** The team's punts flagged as blocked; null for both teams when the game had no punt (punt_return_tds_allowed and punt_epa too). `Int64` */
+  punts_blocked?: number | bigint | null;
+  /** The team's punts that were returned: not a touchback, fair catch, downed, out of bounds or blocked, and with a named returner. `Int64` */
+  punt_returns_allowed?: number | bigint | null;
+  /** Return yards (yds_punt_return) on those returned punts. `Float64` */
+  punt_return_yards_allowed?: number | null;
+  /** Returned punts of the team flagged as a touchdown play. `Int64` */
+  punt_return_tds_allowed?: number | bigint | null;
+  /** Play EPA summed over the team's punts (the punting team is the possession team on a punt). `Float64` */
+  punt_epa?: number | null;
+  /** Opponent punts the team returned in this game. `Int64` */
+  punt_returns?: number | bigint | null;
+  /** Return yards summed over those punt returns. `Float64` */
+  punt_return_yards?: number | null;
+  /** Punt returns flagged as a touchdown play; null for both teams when neither returned a punt in the game (punt_return_epa too). `Int64` */
+  punt_return_tds?: number | bigint | null;
+  /** Play EPA summed over the team's punt returns, negated so it reads from the returning side. `Float64` */
+  punt_return_epa?: number | null;
+  /** The team's field-goal attempts in this game that stood. `Int64` */
+  fg_attempts?: number | bigint | null;
+  /** The team's field goals made in this game. `Int64` */
+  fg_made?: number | bigint | null;
+  /** The team's field-goal attempts that were blocked (field_goal_result "blocked" or a named blocker); null for both teams when the game had no field-goal attempt (fg_epa too). `Int64` */
+  fgs_blocked?: number | bigint | null;
+  /** Play EPA summed over the team's field-goal attempts. `Float64` */
+  fg_epa?: number | null;
+  /** punt_yards minus punt_return_yards_allowed minus 20 per touchback, for this game. `Float64` */
+  punt_net_yards?: number | null;
+  /** kickoff_touchbacks / kickoffs for this game. `Float64` */
+  kickoff_touchback_rate?: number | null;
+  /** kickoff_return_yards_allowed / kickoff_returns_allowed for this game; null with no return allowed. `Float64` */
+  kickoff_return_avg_allowed?: number | null;
+  /** punt_net_yards / punts for this game; null when the team did not punt. `Float64` */
+  punt_net_avg?: number | null;
+  /** punt_return_yards_allowed / punt_returns_allowed for this game; null with no return allowed. `Float64` */
+  punt_return_avg_allowed?: number | null;
+  /** kick_return_yards / kick_returns for this game; null with no kick return. `Float64` */
+  kick_return_avg?: number | null;
+  /** punt_return_yards / punt_returns for this game; null with no punt return. `Float64` */
+  punt_return_avg?: number | null;
+  /** fg_made / fg_attempts for this game; null with no attempt. `Float64` */
+  fg_pct?: number | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
+  /** Opponent punts the team blocked in this game; null for both teams when no punt or field goal was blocked in the game (fg_blocks_by too). `Int64` */
+  punt_blocks_by?: number | bigint | null;
+  /** Opponent field-goal attempts the team blocked in this game (whether or not a blocker is named). `Int64` */
+  fg_blocks_by?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvTackles` (`espn_cfb_adv_tackles`; sdv-py loader schema `load_cfb_adv_tackles`). */
+export interface LoadCfbAdvTacklesRow {
+  /** ESPN team id (Int64) of the tackler's own team: the team the game roster lists him under (so a punt-coverage tackle or a tackle after a turnover stays with his side), else the play's defense. `Int64` (an id) */
+  def_pos_team_id?: string | null;
+  /** Display name of that team, joined on def_pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  def_pos_team?: string | null;
+  /** ESPN athlete id of the tackler (Int64), from the play participants' tackler / assist id lists; never null (a credit with no id is dropped). `Int64` (an id) */
+  player_id?: string | null;
+  /** Tackles credited to the player as the tackler (tackler_player_ids on the play participants) in this game, on every play: special teams, penalty-nullified and post-turnover plays included. `Int64` */
+  tackles?: number | bigint | null;
+  /** Tackles the player assisted on (assisted_by_player_ids) in this game, on every play. `Int64` */
+  assists?: number | bigint | null;
+  /** The player's tackle points (1 per tackle, 0.5 per assist) on the defense's own standing scrimmage snaps in this game: no kickoff, punt or field-goal play, no play a penalty wiped out, and no credit earned while on the play's offense (e.g. after a turnover). `Float64` */
+  scrimmage_tackle_points?: number | null;
+  /** tackles + 0.5 * assists over every credit in this game. `Float64` */
+  tackle_points?: number | null;
+  /** tackle_points summed over every tackler of def_pos_team in this game, special-teams and post-turnover credits included. `Float64` */
+  team_tackle_points?: number | null;
+  /** scrimmage_tackle_points summed over every tackler of def_pos_team in this game -- the denominator of tackle_share. `Float64` */
+  team_scrimmage_tackle_points?: number | null;
+  /** scrimmage_tackle_points / team_scrimmage_tackle_points: the player's share of the team's scrimmage tackle points in this game (shares sum to 1 per team and game); null when the team has none. `Float64` */
+  tackle_share?: number | null;
+  /** Tackler name from the play participants' name lists (tackler_player_names / assisted_by_player_names), the first non-null spelling in the game. `String` */
+  player_name?: string | null;
+  /** Position group, one of QB, RB, WR, TE, OL, DL, LB, DB or ST (sportsdataverse.football.positions.position_group), from the play participants' position ids or, failing that, the game roster; null when neither lists the player (304 of 38,158 rows in 2026). Offensive groups appear too (tackles in kick coverage or after a turnover). `String` */
+  position_group?: string | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbAdvTeamUsage` (`espn_cfb_adv_team_usage`; sdv-py loader schema `load_cfb_adv_team_usage`). */
+export interface LoadCfbAdvTeamUsageRow {
+  /** ESPN team id (Int64) of the offense (possession team) on the plays counted. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the offense (possession team), joined on pos_team_id from the season's schedule (home/away display_name), e.g. "Georgia Bulldogs". `String` */
+  pos_team?: string | null;
+  /** The offense's standing scrimmage plays (scrimmage_play true, not nullified by a penalty) in this game. `Int64` */
+  plays?: number | bigint | null;
+  /** Of those plays, the rushes (rush flag). `Int64` */
+  rushes?: number | bigint | null;
+  /** Of those plays, the pass targets (target flag), whether or not a receiver was named. `Int64` */
+  targets?: number | bigint | null;
+  /** Of those plays, the completed passes (completion flag). `Int64` */
+  completions?: number | bigint | null;
+  /** Of those plays, the ones that created a first down (first_down_created); a touchdown is one only past the line to gain. `Int64` */
+  first_downs?: number | bigint | null;
+  /** Offensive touchdowns scored on those plays (a defensive return score is excluded). `Int64` */
+  touchdowns?: number | bigint | null;
+  /** Of those plays, the ones flagged EPA_explosive on the play-by-play. `Int64` */
+  explosive_plays?: number | bigint | null;
+  /** Of those plays, the ones flagged EPA_success on the play-by-play. `Int64` */
+  successful_plays?: number | bigint | null;
+  /** Play EPA summed over those plays. `Float64` */
+  epa?: number | null;
+  /** Third-down standing scrimmage plays with a known yards to go in this game. `Int64` */
+  third_down_opportunities?: number | bigint | null;
+  /** Of those third downs, the ones converted (a first down or an offensive touchdown). `Int64` */
+  third_down_conversions?: number | bigint | null;
+  /** Expected conversions on those third downs: sdv-py's bundled CFB third-down curve (conversion rate by yards to go, clipped to 1-25) summed over them; null when the team had no third down or no curve was loaded. The curve is fitted on 2022-2025: on third and 1-3 it is 3.6 points too high in 2004-2013 and 1.4 in 2014-2021, and on third and 8 or more 1.2 too high in 2026 so far. `Float64` */
+  third_down_expected?: number | null;
+  /** Standing scrimmage plays the offense snapped in the red zone (rz_play: 20 or fewer yards to the end zone) in this game; every rz_* column is null when it ran none (75 of 1,846 team-games in 2026). `Int64` */
+  rz_plays?: number | bigint | null;
+  /** Red-zone plays flagged EPA_success. `Int64` */
+  rz_successes?: number | bigint | null;
+  /** Play EPA summed over the red-zone plays. `Float64` */
+  rz_epa?: number | null;
+  /** Red-zone plays that scored an offensive touchdown. `Int64` */
+  rz_touchdowns?: number | bigint | null;
+  /** Red-zone plays that were pass targets. `Int64` */
+  rz_targets?: number | bigint | null;
+  /** Red-zone plays that were rushes. `Int64` */
+  rz_rushes?: number | bigint | null;
+  /** Drives with at least one standing scrimmage play in the red zone. `Int64` */
+  rz_trips?: number | bigint | null;
+  /** Drive points summed over the red-zone trips: 7 for a drive whose drive.result is TD, 3 for FG, else 0. `Float64` */
+  rz_points?: number | null;
+  /** rz_touchdowns / rz_trips: red-zone touchdowns per trip. `Float64` */
+  rz_touchdown_rate?: number | null;
+  /** rz_points / rz_trips. `Float64` */
+  rz_points_per_trip?: number | null;
+  /** rz_successes / rz_plays. `Float64` */
+  rz_success_rate?: number | null;
+  /** Red-zone EPA per play in this game, rz_epa / rz_plays; null when the offense ran no red-zone play. `Float64` */
+  rz_epa_per_play?: number | null;
+  /** Standing scrimmage plays the offense snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone) in this game; every so_* column is null when it ran none (11 of 1,846 team-games in 2026). `Int64` */
+  so_plays?: number | bigint | null;
+  /** Scoring-opportunity plays flagged EPA_success. `Int64` */
+  so_successes?: number | bigint | null;
+  /** Play EPA summed over the scoring-opportunity plays. `Float64` */
+  so_epa?: number | null;
+  /** Scoring-opportunity plays that scored an offensive touchdown. `Int64` */
+  so_touchdowns?: number | bigint | null;
+  /** Scoring-opportunity plays that were pass targets. `Int64` */
+  so_targets?: number | bigint | null;
+  /** Scoring-opportunity plays that were rushes. `Int64` */
+  so_rushes?: number | bigint | null;
+  /** Drives with at least one standing scrimmage play in scoring-opportunity territory. `Int64` */
+  so_trips?: number | bigint | null;
+  /** Drive points summed over the scoring-opportunity trips: 7 for a drive whose drive.result is TD, 3 for FG, else 0. `Float64` */
+  so_points?: number | null;
+  /** so_touchdowns / so_trips: scoring-opportunity touchdowns per trip. `Float64` */
+  so_touchdown_rate?: number | null;
+  /** so_points / so_trips. `Float64` */
+  so_points_per_trip?: number | null;
+  /** so_successes / so_plays. `Float64` */
+  so_success_rate?: number | null;
+  /** Scoring-opportunity EPA per play in this game, so_epa / so_plays; null when the offense ran no play at or inside the opponent's 40. `Float64` */
+  so_epa_per_play?: number | null;
+  /** successful_plays / plays for this game. `Float64` */
+  success_rate?: number | null;
+  /** explosive_plays / plays for this game. `Float64` */
+  explosive_rate?: number | null;
+  /** epa / plays for this game. `Float64` */
+  epa_per_play?: number | null;
+  /** third_down_conversions / third_down_opportunities for this game; null with no third down. `Float64` */
+  third_down_rate?: number | null;
+  /** third_down_conversions minus third_down_expected for this game: conversions above the distance-adjusted expectation. `Float64` */
+  third_down_over_expected?: number | null;
+  /** ESPN game id of the game the row covers (Int64), stamped on every row by the producer. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game, keyed by the season's starting calendar year (Int64), stamped from the game payload. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
+  week?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

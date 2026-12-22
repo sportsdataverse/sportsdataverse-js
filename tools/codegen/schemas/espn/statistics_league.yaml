@@ -1,0 +1,42 @@
+# Columns of sdv-py's `parse_statistics_league` at the vendor pin (tools/codegen/vendor/upstream/schemas/statistics_league.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# One row per (category, leader) on a Site v2 league statistics page.
+schema: statistics_league
+kind: dataframe
+columns:
+- name: season
+  type: integer
+- name: season_type
+  type: integer
+- name: split_name
+  type: character
+- name: category_name
+  type: character
+- name: category_display_name
+  type: character
+- name: category_short_display_name
+  type: character
+- name: category_abbreviation
+  type: character
+- name: sort_order
+  type: integer
+- name: athlete_id
+  type: character
+- name: athlete_display_name
+  type: character
+- name: athlete_short_name
+  type: character
+- name: athlete_jersey
+  type: character
+- name: team_id
+  type: character
+- name: team_abbreviation
+  type: character
+- name: team_display_name
+  type: character
+- name: value
+  type: double
+- name: display_value
+  type: character
+- name: short_display_value
+  type: character

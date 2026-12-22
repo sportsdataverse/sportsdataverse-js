@@ -11,6 +11,9 @@ sidebar_position: 3
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
 - **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
+- **`espn_<league>_game_propbets` requires `provider_id`** — It requests one sportsbook's prop bets, `.../odds/{provider_id}/propBets` (sdv-py #1676; 100 is DraftKings). A call without `provider_id` is a TypeScript type error; the old route always answered 404. ([changelog](/CHANGELOG#espn_league_game_propbets-requires-provider_id))
+- **`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat** — They gave one row per passer (or one row in all) with the stats as JSON text in `splits_categories` (sdv-py #1676). The `splits_*`, `$ref` and `*_$ref` columns are gone: read `split_name`, `athlete_id` / `team_id`. Raw QBR keeps its shape and now sends a `limit` of 500, so it returns every passer, not 25. ([changelog](/CHANGELOG#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat))
+- **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
 
 :::
 
@@ -28,7 +31,54 @@ sidebar_position: 3
 
 # `nbagl` — Web API
 
-5 endpoints on `sdv.nbagl`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+6 endpoints on `sdv.nbagl`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+
+## `espnNbaglPlayerBio`
+
+NBAGL — player bio (ESPN site.web.api.espn.com (web v3)).
+
+**Endpoint URL:** `GET https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba-development/athletes/{athlete_id}/bio`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_athlete_bio`): an object of 2 tables.
+
+**`team_history`**
+
+| col_name | type | description |
+|---|---|---|
+| `display_name` | character | Team's full name (team_history). |
+| `id` | character | ESPN id of the team (team_history) or of the award (awards). |
+| `is_active` | logical | Whether the athlete is on this team now (team_history). |
+| `links` | character | JSON-encoded list of the team's espn.com links (team_history). |
+| `logo` | character | URL of the team's logo (team_history). |
+| `logo_dark` | character | URL of the team's logo for dark backgrounds (team_history). |
+| `season_count` | character | Number of seasons the athlete spent with the team (team_history). |
+| `seasons` | character | Every stint with the team as season spans (team_history, e.g., "2003-2010, 2014-2018"), or the list of seasons the award was won (awards). |
+| `slug` | character | ESPN slug of the team (team_history). |
+| `uid` | character | ESPN universal id of the team (team_history). |
+
+**`awards`**
+
+| col_name | type | description |
+|---|---|---|
+| `display_count` | character | How many times the athlete won the award, as displayed (awards, e.g., "4x"). |
+| `id` | character | ESPN id of the team (team_history) or of the award (awards). |
+| `league` | character | League of the award (awards). |
+| `name` | character | Name of the award (awards, e.g., "All-NBA 2nd Team"). |
+| `seasons` | character | Every stint with the team as season spans (team_history, e.g., "2003-2010, 2014-2018"), or the list of seasons the award was won (awards). |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.nbagl.espnNbaglPlayerBio({ athlete_id: '…' });
+// snake_case alias (py/R parity): sdv.nbagl.espn_nbagl_player_bio(...)
+```
 
 ## `espnNbaglPlayerGamelog`
 

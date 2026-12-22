@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@ab566ac7ee19a1865091a40ac5a840779e7ace3c
+# VENDORED from sportsdataverse/sportsdataverse-py@3fa88e8fe803ecd8bad145dc05a7e02247d70789
 # tools/codegen/endpoints/mlb_statcast.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/mlb_statcast.yaml; shared changes land in sdv-py first.
@@ -300,7 +300,7 @@ endpoints:
   parser: parse_mlb_statcast_leaderboard
   returns_schema: native/mlb_statcast/leaderboard_pitch_tempo
 - short: leaderboard_active_spin
-  summary: "GET /leaderboard/active-spin — active-spin leaderboard."
+  summary: "GET /leaderboard/active-spin — active-spin leaderboard. A bare year is Savant's spin-based method (2020 on); year='2018_observed' picks the observed one."
   path: /leaderboard/active-spin
   extra_params:
   - name: type

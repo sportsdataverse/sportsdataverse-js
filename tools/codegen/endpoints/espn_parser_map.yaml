@@ -13,7 +13,7 @@ sport_overrides:
     scoreboard: parse_leaderboard
 endpoints:
   athlete_awards: parse_items
-  athlete_bio: parse_single_entity
+  athlete_bio: parse_athlete_bio
   athlete_career_stats: parse_athlete_career_stats
   athlete_contracts: parse_items
   athlete_core: parse_single_entity
@@ -30,7 +30,7 @@ endpoints:
   athlete_splits: parse_athlete_splits
   athlete_statisticslog: parse_items
   athlete_stats: parse_athlete_stats
-  athlete_vs_athlete: parse_single_entity
+  athlete_vs_athlete: parse_athlete_vs_athlete
   athletes_index: parse_items
   award: parse_single_entity
   awards: parse_items
@@ -44,23 +44,23 @@ endpoints:
   coach_record: parse_single_entity
   coach_season: parse_single_entity
   conferences: parse_groups
-  draft: parse_items
+  draft: parse_site_draft
   event: parse_single_entity
   event_broadcasts: parse_items
   event_competition: parse_single_entity
   event_competitor: parse_single_entity
-  event_competitor_leaders: parse_items
+  event_competitor_leaders: parse_core_leaders
   event_competitor_linescores: parse_event_competitor_linescores
-  event_competitor_record: parse_single_entity
+  event_competitor_record: parse_items
   event_competitor_roster: parse_event_competitor_roster
   event_competitor_statistics: parse_event_competitor_statistics
   event_competitors: parse_items
-  event_leaders: parse_items
+  event_leaders: parse_core_leaders
   event_odds: parse_items
   event_official_detail: parse_single_entity
   event_officials: parse_items
   event_play: parse_single_entity
-  event_play_personnel: parse_items
+  event_play_personnel: parse_event_play_personnel
   event_plays: parse_event_plays
   event_powerindex: parse_single_entity
   event_predictor: parse_single_entity
@@ -76,7 +76,8 @@ endpoints:
   injuries: parse_injuries
   leaderboard: parse_leaderboard
   leaders: parse_leaders
-  leaders_core: parse_items
+  leaders_core: parse_core_leaders
+  league_calendar: parse_league_calendar
   league_notes: parse_items
   league_root: parse_single_entity
   news: parse_news
@@ -92,6 +93,7 @@ endpoints:
   season_coaches: parse_coaches
   season_draft: parse_draft
   season_draft_round_picks: parse_items
+  season_draft_rounds: parse_draft_rounds
   season_freeagents: parse_items
   season_futures: parse_items
   season_group: parse_single_entity
@@ -102,8 +104,8 @@ endpoints:
   season_pointer: parse_single_entity
   season_powerindex: parse_items
   season_powerindex_leaders: parse_items
-  season_qbr: parse_items
-  season_qbr_week: parse_items
+  season_qbr: parse_season_qbr
+  season_qbr_week: parse_season_qbr
   season_recruits: parse_items
   season_team: parse_single_entity
   season_teams: parse_items
@@ -119,12 +121,12 @@ endpoints:
   seasons: parse_items
   standings: parse_standings
   standings_core: parse_single_entity
-  statistics_league: parse_items
+  statistics_league: parse_statistics_league
   summary: parse_summary
   talentpicks: parse_items
   team: parse_single_entity
   team_core: parse_single_entity
-  team_depthcharts: parse_items
+  team_depthcharts: parse_team_depthcharts
   team_history: parse_items
   team_injuries: parse_injuries
   team_leaders: parse_items
@@ -136,6 +138,6 @@ endpoints:
   teams_core: parse_items
   teams_site: parse_teams
   tournaments: parse_items
-  transactions: parse_items
+  transactions: parse_transactions
   venue: parse_single_entity
   venues: parse_items

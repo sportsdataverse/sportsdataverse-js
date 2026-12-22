@@ -11,6 +11,9 @@ sidebar_position: 2
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
 - **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
+- **`espn_<league>_game_propbets` requires `provider_id`** — It requests one sportsbook's prop bets, `.../odds/{provider_id}/propBets` (sdv-py #1676; 100 is DraftKings). A call without `provider_id` is a TypeScript type error; the old route always answered 404. ([changelog](/CHANGELOG#espn_league_game_propbets-requires-provider_id))
+- **`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat** — They gave one row per passer (or one row in all) with the stats as JSON text in `splits_categories` (sdv-py #1676). The `splits_*`, `$ref` and `*_$ref` columns are gone: read `split_name`, `athlete_id` / `team_id`. Raw QBR keeps its shape and now sends a `limit` of 500, so it returns every passer, not 25. ([changelog](/CHANGELOG#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat))
+- **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
 
 :::
 
@@ -28,7 +31,7 @@ sidebar_position: 2
 
 # `epl` — Core API
 
-82 endpoints on `sdv.epl`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+84 endpoints on `sdv.epl`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
 
 ## `espnEplPlayerAwards`
 
@@ -41,6 +44,7 @@ EPL — player awards (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -225,6 +229,12 @@ EPL — player notes (ESPN sports.core.api.espn.com (core v2)).
 
 **Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/athletes/{athlete_id}/notes`
 
+:::warning Deprecated
+
+`espnEplPlayerNotes` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15), and the athlete document links no notes route.
+
+:::
+
 **Deprecated aliases (pre-v4 names, still callable):** `espn_epl_athlete_notes` / `espnEplAthleteNotes`
 
 | API param | JS | required | description |
@@ -252,6 +262,12 @@ await sdv.epl.espnEplPlayerNotes({ athlete_id: '…' });
 EPL — player records (ESPN sports.core.api.espn.com (core v2)).
 
 **Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/athletes/{athlete_id}/records`
+
+:::warning Deprecated
+
+`espnEplPlayerRecords` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15).
+
+:::
 
 **Deprecated aliases (pre-v4 names, still callable):** `espn_epl_athlete_records` / `espnEplAthleteRecords`
 
@@ -345,7 +361,19 @@ EPL — player vs player (ESPN sports.core.api.espn.com (core v2)).
 | `{opp_id}` | `opp_id` | yes | `number \| string` — the `{opp_id}` path segment |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 40 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+**Returns** (with `{ parsed: true }`, via `parse_athlete_vs_athlete`):
+
+| col_name | type | description |
+|---|---|---|
+| `athlete_id` | character | ESPN athlete id of the batter, read from the payload's athlete link. |
+| `opposing_athlete_id` | character | ESPN athlete id of the opposing pitcher, read from the payload's opposingAthlete link. |
+| `split_name` | character | Name of the head-to-head split ("bvpCareer": the batter's career against the pitcher). |
+| `category_name` | character | ESPN stat category of the row ("batting"). |
+| `stat_name` | character | ESPN stat key in camelCase. |
+| `stat_abbreviation` | character | Short label of the stat. |
+| `stat_value` | double | Numeric value of the stat; null where ESPN sends no number. |
+| `stat_display_value` | character | The value as ESPN displays it (a string). |
+| `stat_description` | character | ESPN's one-sentence definition of the stat. |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -483,7 +511,7 @@ await sdv.epl.espnEplCoachRecord({ coach_id: '…' });
 
 EPL — coach season (ESPN sports.core.api.espn.com (core v2)).
 
-**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/coaches/{coach_id}/seasons/{season}`
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/seasons/{season}/coaches/{coach_id}`
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -621,11 +649,27 @@ EPL — game team leaders (ESPN sports.core.api.espn.com (core v2)).
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
+**Returns** (with `{ parsed: true }`, via `parse_core_leaders`):
 
 | col_name | type | description |
 |---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+| `season` | integer | Season year (from the payload `$ref`) |
+| `season_type` | integer | Season type id (1 pre, 2 regular, 3 post) |
+| `event_id` | character | ESPN event id (from the payload `$ref`; null for season leaders) |
+| `category_name` | character | Leader category name |
+| `category_display_name` | character | Leader category display name |
+| `category_short_display_name` | character | Leader category short display name |
+| `category_abbreviation` | character | Leader category abbreviation |
+| `sort_order` | integer | Rank within the category (1 = leader) |
+| `athlete_id` | character | ESPN athlete id |
+| `team_id` | character | ESPN team id |
+| `value` | double | Stat value |
+| `display_value` | character | Stat value as ESPN displays it |
+| `short_display_value` | character | Short display value |
+| `active` | logical | Whether the athlete is active, where ESPN says so (null otherwise) |
+| `athlete_ref` | character | Core v2 `$ref` URL of the athlete |
+| `team_ref` | character | Core v2 `$ref` URL of the team |
+| `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -666,7 +710,7 @@ await sdv.epl.espnEplGameTeamLinescores({ event_id: '…', team_id: '…' });
 
 EPL — game team record (ESPN sports.core.api.espn.com (core v2)).
 
-**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/events/{event_id}/competitions/{cid}/competitors/{team_id}/record`
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/events/{event_id}/competitions/{cid}/competitors/{team_id}/records`
 
 **Deprecated aliases (pre-v4 names, still callable):** `espn_epl_event_competitor_record` / `espnEplEventCompetitorRecord`
 
@@ -677,7 +721,11 @@ EPL — game team record (ESPN sports.core.api.espn.com (core v2)).
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 40 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -793,11 +841,27 @@ EPL — game leaders (ESPN sports.core.api.espn.com (core v2)).
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
+**Returns** (with `{ parsed: true }`, via `parse_core_leaders`):
 
 | col_name | type | description |
 |---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+| `season` | integer | Season year (from the payload `$ref`) |
+| `season_type` | integer | Season type id (1 pre, 2 regular, 3 post) |
+| `event_id` | character | ESPN event id (from the payload `$ref`; null for season leaders) |
+| `category_name` | character | Leader category name |
+| `category_display_name` | character | Leader category display name |
+| `category_short_display_name` | character | Leader category short display name |
+| `category_abbreviation` | character | Leader category abbreviation |
+| `sort_order` | integer | Rank within the category (1 = leader) |
+| `athlete_id` | character | ESPN athlete id |
+| `team_id` | character | ESPN team id |
+| `value` | double | Stat value |
+| `display_value` | character | Stat value as ESPN displays it |
+| `short_display_value` | character | Short display value |
+| `active` | logical | Whether the athlete is active, where ESPN says so (null otherwise) |
+| `athlete_ref` | character | Core v2 `$ref` URL of the athlete |
+| `team_ref` | character | Core v2 `$ref` URL of the team |
+| `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -933,11 +997,21 @@ EPL — game play personnel (ESPN sports.core.api.espn.com (core v2)).
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
+**Returns** (with `{ parsed: true }`, via `parse_event_play_personnel`):
 
 | col_name | type | description |
 |---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+| `event_id` | character | ESPN event (game) id, read from the payload's $ref. |
+| `competition_id` | character | ESPN competition id, read from the payload's $ref (the event id for a single-competition game). |
+| `play_id` | character | ESPN play id, read from the payload's $ref. |
+| `team_id` | character | ESPN team id of the athlete's side, read from the competitor link. |
+| `athlete_id` | character | ESPN athlete id, read from the entry's athlete link. |
+| `position_id` | character | ESPN position id the athlete is listed at, read from the entry's position link. |
+| `whereabouts_id` | character | ESPN id of the athlete's whereabouts on the play (1 = in play). |
+| `whereabouts_name` | character | ESPN key of the athlete's whereabouts (e.g., "ROSTER_WHEREABOUTS_IN_PLAY"). |
+| `whereabouts_description` | character | The whereabouts as ESPN describes it (e.g., "In Play"). |
+| `athlete_ref` | character | Core v2 URL of the athlete for that season. |
+| `statistics_ref` | character | Core v2 URL of the athlete's statistics for the game. |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -1058,14 +1132,16 @@ await sdv.epl.espnEplGameProbabilities({ event_id: '…' });
 
 EPL — game propbets (ESPN sports.core.api.espn.com (core v2)).
 
-**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/events/{event_id}/competitions/{cid}/propbets`
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/events/{event_id}/competitions/{cid}/odds/{provider_id}/propBets`
 
 **Deprecated aliases (pre-v4 names, still callable):** `espn_epl_event_propbets` / `espnEplEventPropbets`
 
 | API param | JS | required | description |
 |---|---|---|---|
 | `{event_id}` | `event_id` | yes | `number \| string` — the ESPN event (game) id |
+| `{provider_id}` | `provider_id` | yes | `number \| string` — ESPN odds provider id (`100` is DraftKings); the `provider_id` column of the `event_odds` wrapper lists the books quoting the game |
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -1079,7 +1155,7 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 **Example:**
 
 ```js
-await sdv.epl.espnEplGamePropbets({ event_id: '…' });
+await sdv.epl.espnEplGamePropbets({ event_id: '…', provider_id: '…' });
 // snake_case alias (py/R parity): sdv.epl.espn_epl_game_propbets(...)
 ```
 
@@ -1088,6 +1164,12 @@ await sdv.epl.espnEplGamePropbets({ event_id: '…' });
 EPL — game scoringplays (ESPN sports.core.api.espn.com (core v2)).
 
 **Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/events/{event_id}/competitions/{cid}/scoringplays`
+
+:::warning Deprecated
+
+`espnEplGameScoringplays` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnEplSummary`](./site.md#espneplsummary) instead. ESPN answered HTTP 404 for a played game in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15), and the competition document links no scoringplays route. The game summary has them: football in its scoring_plays frame, other sports in its plays rows where scoring_play is true.
+
+:::
 
 **Deprecated aliases (pre-v4 names, still callable):** `espn_epl_event_scoringplays` / `espnEplEventScoringplays`
 
@@ -1111,6 +1193,10 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 await sdv.epl.espnEplGameScoringplays({ event_id: '…' });
 // snake_case alias (py/R parity): sdv.epl.espn_epl_game_scoringplays(...)
 ```
+
+**See also:**
+
+- [`espnEplSummary`](./site.md#espneplsummary) — its replacement; this wrapper is deprecated.
 
 ## `espnEplGameSituation`
 
@@ -1249,11 +1335,27 @@ EPL — leaders core (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|---|
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
+**Returns** (with `{ parsed: true }`, via `parse_core_leaders`):
 
 | col_name | type | description |
 |---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+| `season` | integer | Season year (from the payload `$ref`) |
+| `season_type` | integer | Season type id (1 pre, 2 regular, 3 post) |
+| `event_id` | character | ESPN event id (from the payload `$ref`; null for season leaders) |
+| `category_name` | character | Leader category name |
+| `category_display_name` | character | Leader category display name |
+| `category_short_display_name` | character | Leader category short display name |
+| `category_abbreviation` | character | Leader category abbreviation |
+| `sort_order` | integer | Rank within the category (1 = leader) |
+| `athlete_id` | character | ESPN athlete id |
+| `team_id` | character | ESPN team id |
+| `value` | double | Stat value |
+| `display_value` | character | Stat value as ESPN displays it |
+| `short_display_value` | character | Short display value |
+| `active` | logical | Whether the athlete is active, where ESPN says so (null otherwise) |
+| `athlete_ref` | character | Core v2 `$ref` URL of the athlete |
+| `team_ref` | character | Core v2 `$ref` URL of the team |
+| `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -1264,11 +1366,65 @@ await sdv.epl.espnEplLeadersCore({});
 // snake_case alias (py/R parity): sdv.epl.espn_epl_leaders_core(...)
 ```
 
+## `espnEplLeagueCalendar`
+
+EPL — league calendar (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/calendar/{calendar_type}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `{calendar_type}` | `calendar_type` | no | `number \| string` — `ondays` (days with games, the default), `offdays`, or ESPN's `whitelist` / `blacklist` date lists; optional; default `ondays` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_league_calendar`): an object of 2 tables.
+
+**`dates`**
+
+| col_name | type | description |
+|---|---|---|
+| `date` | character | One listed date, as ESPN's ISO timestamp (e.g., "2026-10-03T07:00Z"). |
+| `calendar_type` | character | The calendar the dates come from ("ondays", "offdays", "blacklist" or "whitelist"). |
+| `start_date` | character | First day of the calendar's window (the current season). |
+| `end_date` | character | Last day of the calendar's window. |
+
+**`sections`**
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season of the calendar, read from the payload's season link (/seasons/\<year\>). |
+| `season_type` | integer | ESPN season type of the section (1 preseason, 2 regular season, 3 postseason, 4 off season, 5 the NBA's play-in). |
+| `section_label` | character | Name of the season type (e.g., "Regular Season"). |
+| `section_detail` | character | Date range of the season type as ESPN displays it (e.g., "Oct 20-Apr 11"); null where ESPN gives none. |
+| `section_start_date` | character | First day of the season type, as ESPN's ISO timestamp. |
+| `section_end_date` | character | Last day of the season type, as ESPN's ISO timestamp. |
+| `week` | integer | Week number within the season type; null for a season type without weeks. |
+| `week_label` | character | Name of the week (e.g., "Week 1", "Preseason Week 1"); null for a season type without weeks. |
+| `week_alternate_label` | character | ESPN's alternate name of the week; null for a season type without weeks. |
+| `week_detail` | character | Date range of the week as ESPN displays it (e.g., "Sep 6-15"). |
+| `week_start_date` | character | First day of the week, as ESPN's ISO timestamp. |
+| `week_end_date` | character | Last day of the week, as ESPN's ISO timestamp. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.epl.espnEplLeagueCalendar({  });
+// snake_case alias (py/R parity): sdv.epl.espn_epl_league_calendar(...)
+```
+
 ## `espnEplLeagueNotes`
 
 EPL — league notes (ESPN sports.core.api.espn.com (core v2)).
 
 **Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/notes`
+
+:::warning Deprecated
+
+`espnEplLeagueNotes` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15; also zero in all eight on 2026-10-07).
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -1466,6 +1622,12 @@ EPL — season draft round picks (ESPN sports.core.api.espn.com (core v2)).
 
 **Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/seasons/{season}/draft/rounds/{round_num}/picks`
 
+:::warning Deprecated
+
+`espnEplSeasonDraftRoundPicks` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnEplSeasonDraftRounds`](./core.md#espneplseasondraftrounds) instead. ESPN answered HTTP 404 for round 1 of the latest draft in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The draft's rounds route lists every round with its picks; filter it by round_number.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
@@ -1487,11 +1649,56 @@ await sdv.epl.espnEplSeasonDraftRoundPicks({ season: '…', round_num: '…' });
 // snake_case alias (py/R parity): sdv.epl.espn_epl_season_draft_round_picks(...)
 ```
 
+**See also:**
+
+- [`espnEplSeasonDraftRounds`](./core.md#espneplseasondraftrounds) — its replacement; this wrapper is deprecated.
+
+## `espnEplSeasonDraftRounds`
+
+EPL — season draft rounds (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/seasons/{season}/draft/rounds`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_draft_rounds`):
+
+| col_name | type | description |
+|---|---|---|
+| `round_number` | integer | Round of the pick, read from the round it is listed under. |
+| `pick` | integer | Pick number within the round. |
+| `overall` | integer | Overall pick number in the draft. |
+| `traded` | logical | Whether the pick was traded. |
+| `trade_note` | character | ESPN's note on how the team got the pick (e.g., "via IND"); it can be set when traded is false. |
+| `status_id` | character | ESPN status id of the pick (3 is selection made). |
+| `status_name` | character | Status key of the pick (e.g., "SELECTION_MADE"). |
+| `status_description` | character | Status of the pick (e.g., "Selection Made"). |
+| `athlete_$ref` | character | Core v2 URL of the drafted player's draft profile (/draft/athletes/\<id\>); that id is not the athlete id. |
+| `team_$ref` | character | Core v2 URL of the team holding the pick. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.epl.espnEplSeasonDraftRounds({ season: '…' });
+// snake_case alias (py/R parity): sdv.epl.espn_epl_season_draft_rounds(...)
+```
+
 ## `espnEplSeasonFreeagents`
 
 EPL — season freeagents (ESPN sports.core.api.espn.com (core v2)).
 
 **Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/seasons/{season}/freeagents`
+
+:::warning Deprecated
+
+`espnEplSeasonFreeagents` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnEplTransactions`](./site.md#espnepltransactions) instead. ESPN answered zero items for nfl, cfb, mlb and nhl (seasons 2025 to 2027) and HTTP 400 ("FreeAgent not supported") for nba, wnba, mbb and wbb (2026-12-15); hoopR documents the route as dead since 2026-05. Signings appear in the league transactions feed.
+
+:::
 
 | API param | JS | required | description |
 |---|---|---|---|
@@ -1512,6 +1719,10 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 await sdv.epl.espnEplSeasonFreeagents({ season: '…' });
 // snake_case alias (py/R parity): sdv.epl.espn_epl_season_freeagents(...)
 ```
+
+**See also:**
+
+- [`espnEplTransactions`](./site.md#espnepltransactions) — its replacement; this wrapper is deprecated.
 
 ## `espnEplSeasonFutures`
 
@@ -1863,6 +2074,7 @@ EPL — season type leaders (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `season` | integer | Season year (from the payload `$ref`) |
 | `season_type` | integer | Season type id (1 pre, 2 regular, 3 post) |
+| `event_id` | character | ESPN event id (from the payload `$ref`; null for season leaders) |
 | `category_name` | character | Leader category name |
 | `category_display_name` | character | Leader category display name |
 | `category_short_display_name` | character | Leader category short display name |
@@ -1873,6 +2085,7 @@ EPL — season type leaders (ESPN sports.core.api.espn.com (core v2)).
 | `value` | double | Stat value |
 | `display_value` | character | Stat value as ESPN displays it |
 | `short_display_value` | character | Short display value |
+| `active` | logical | Whether the athlete is active, where ESPN says so (null otherwise) |
 | `athlete_ref` | character | Core v2 `$ref` URL of the athlete |
 | `team_ref` | character | Core v2 `$ref` URL of the team |
 | `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |

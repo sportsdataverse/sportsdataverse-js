@@ -1118,7 +1118,7 @@ export interface On3PlayerAllRankingsRow {
   five_star_plus?: boolean | null;
   /** On3 flag that the player narrowly missed the Five-Star Plus+ designation. Schema `logical`. */
   nearly_five_star_plus?: boolean | null;
-  /** Direction of the rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artefact. Schema `character`. */
+  /** Direction of the rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artifact. Schema `character`. */
   change_1?: string | null;
 }
 
@@ -1242,9 +1242,9 @@ export interface On3PlayerPersonRankingsRow {
   ranking_sport_name?: string | null;
   /** Ranking cycle year. Schema `integer`. */
   ranking_year?: number | null;
-  /** Direction of the On3 rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artefact. Schema `character`. */
+  /** Direction of the On3 rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artifact. Schema `character`. */
   change_38?: string | null;
-  /** Direction of the consensus rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artefact. Schema `character`. */
+  /** Direction of the consensus rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artifact. Schema `character`. */
   consensus_change_41?: string | null;
 }
 

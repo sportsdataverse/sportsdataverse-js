@@ -52,7 +52,7 @@ describe('cricket ESPN surface (IPL 8048; Core v2 deprecated)', () => {
 
   it('the deprecated set is exactly sdv-py\'s (cricket_espn_ext.py warn_deprecated with the Core v2 reason)', () => {
     const py = pyCoreV2Deprecated(CRICKET.deprecatedApis.core_v2);
-    py.size.should.equal(82); // sportsdataverse-py#1490: "all 82 Core v2 cricket wrappers"
+    py.size.should.equal(84); // sportsdataverse-py#1490's 82, plus league_calendar and season_draft_rounds (#1676)
     new Set(coreV2.map((w) => espnPublicName(CRICKET, w))).should.eql(py);
   });
 
@@ -79,7 +79,7 @@ describe('cricket ESPN surface (IPL 8048; Core v2 deprecated)', () => {
       const name = (w) => w.message.slice(0, w.message.indexOf('('));
       ours.map(name).sort().should.eql([...coreV2, ...endpointDeprecated].map((w) => espnPublicName(CRICKET, w)).sort());
       const core = new Set(coreV2.map((w) => espnPublicName(CRICKET, w)));
-      ours.filter((w) => core.has(name(w))).every((w) => w.message.includes('() is deprecated: ESPN Core v2 serves no cricket')).should.be.true();
+      ours.filter((w) => core.has(name(w))).every((w) => /\(\) is deprecated: (Use \w+\(\) instead\. )?ESPN Core v2 serves no cricket/.test(w.message)).should.be.true();
     } finally {
       resetConfig();
     }
@@ -106,7 +106,7 @@ describe('cricket ESPN surface (IPL 8048; Core v2 deprecated)', () => {
     src.should.not.match(/["'`]eng\.1["'`]/);
     const marked = new Set();
     for (const m of src.matchAll(/\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*export const (\w+)/g)) {
-      if (/@deprecated ESPN Core v2 serves no cricket/.test(m[1])) marked.add(m[2]);
+      if (/@deprecated (Use \{@link \w+\} instead\. )?ESPN Core v2 serves no cricket/.test(m[1])) marked.add(m[2]);
     }
     const want = coreV2.flatMap((w) => [toCamel(espnPublicName(CRICKET, w)), espnPublicName(CRICKET, w)]);
     [...marked].sort().should.eql(want.sort());

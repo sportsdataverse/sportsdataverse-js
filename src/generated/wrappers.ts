@@ -76,7 +76,11 @@ export const WRAPPERS: WrapperDef[] = [
     "scope": "universal",
     "path": "/{sport}/{league}/calendar",
     "pathParams": [],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "replacement": "league_calendar",
+      "note": "ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The Core v2 league calendar lists the season's game days, and its sections frame the season types and weeks."
+    }
   },
   {
     "short": "news",
@@ -140,7 +144,12 @@ export const WRAPPERS: WrapperDef[] = [
     "scope": "universal",
     "path": "/{sport}/{league}/draft",
     "pathParams": [],
-    "queryParams": []
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ]
   },
   {
     "short": "teams_site",
@@ -216,7 +225,7 @@ export const WRAPPERS: WrapperDef[] = [
     "queryParams": [],
     "deprecation": {
       "replacement": "team",
-      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its record.items)."
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The team document carries the record (its record.items)."
     }
   },
   {
@@ -260,7 +269,7 @@ export const WRAPPERS: WrapperDef[] = [
     "queryParams": [],
     "deprecation": {
       "replacement": "transactions",
-      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team."
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The league feed lists every team; filter it by team."
     }
   },
   {
@@ -275,7 +284,7 @@ export const WRAPPERS: WrapperDef[] = [
     ],
     "queryParams": [],
     "deprecation": {
-      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route."
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route."
     }
   },
   {
@@ -313,7 +322,7 @@ export const WRAPPERS: WrapperDef[] = [
     "queryParams": [],
     "deprecation": {
       "replacement": "season_type_leaders",
-      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders."
+      "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders."
     }
   },
   {
@@ -327,20 +336,11 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "athlete_id"
       }
     ],
-    "queryParams": []
-  },
-  {
-    "short": "athlete_bio",
-    "publicShort": "player_bio",
-    "family": "site_v2",
-    "scope": "universal",
-    "path": "/{sport}/{league}/athletes/{athlete_id}/bio",
-    "pathParams": [
-      {
-        "name": "athlete_id"
-      }
-    ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "replacement": "athlete_core",
+      "note": "ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes (2026-12-15). The Core v2 athlete document carries the same profile (name, team, position, status, draft, headshot)."
+    }
   },
   {
     "short": "athlete_news",
@@ -742,6 +742,18 @@ export const WRAPPERS: WrapperDef[] = [
     "queryParams": []
   },
   {
+    "short": "season_draft_rounds",
+    "family": "core_v2",
+    "scope": "universal",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/draft/rounds",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": []
+  },
+  {
     "short": "season_draft_round_picks",
     "family": "core_v2",
     "scope": "universal",
@@ -754,7 +766,11 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "round_num"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "replacement": "season_draft_rounds",
+      "note": "ESPN answered HTTP 404 for round 1 of the latest draft in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The draft's rounds route lists every round with its picks; filter it by round_number."
+    }
   },
   {
     "short": "season_futures",
@@ -778,7 +794,11 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "season"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "replacement": "transactions",
+      "note": "ESPN answered zero items for nfl, cfb, mlb and nhl (seasons 2025 to 2027) and HTTP 400 (\"FreeAgent not supported\") for nba, wnba, mbb and wbb (2026-12-15); hoopR documents the route as dead since 2026-05. Signings appear in the league transactions feed."
+    }
   },
   {
     "short": "season_powerindex",
@@ -1030,7 +1050,13 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "athlete_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": 500
+      }
+    ]
   },
   {
     "short": "athlete_seasons",
@@ -1056,7 +1082,10 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "athlete_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "note": "ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15)."
+    }
   },
   {
     "short": "athlete_injuries",
@@ -1108,7 +1137,10 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "athlete_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "note": "ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15), and the athlete document links no notes route."
+    }
   },
   {
     "short": "athlete_vs_athlete",
@@ -1283,7 +1315,7 @@ export const WRAPPERS: WrapperDef[] = [
     "publicShort": "game_team_record",
     "family": "core_v2",
     "scope": "universal",
-    "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/record",
+    "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/records",
     "pathParams": [
       {
         "name": "event_id"
@@ -1541,10 +1573,13 @@ export const WRAPPERS: WrapperDef[] = [
     "publicShort": "game_propbets",
     "family": "core_v2",
     "scope": "universal",
-    "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/propbets",
+    "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/odds/{provider_id}/propBets",
     "pathParams": [
       {
         "name": "event_id"
+      },
+      {
+        "name": "provider_id"
       },
       {
         "name": "cid",
@@ -1552,7 +1587,13 @@ export const WRAPPERS: WrapperDef[] = [
         "defaultFrom": "event_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": 500
+      }
+    ]
   },
   {
     "short": "event_leaders",
@@ -1588,7 +1629,11 @@ export const WRAPPERS: WrapperDef[] = [
         "defaultFrom": "event_id"
       }
     ],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "replacement": "summary",
+      "note": "ESPN answered HTTP 404 for a played game in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15), and the competition document links no scoringplays route. The game summary has them: football in its scoring_plays frame, other sports in its plays rows where scoring_play is true."
+    }
   },
   {
     "short": "event_official_detail",
@@ -1727,7 +1772,7 @@ export const WRAPPERS: WrapperDef[] = [
     "short": "coach_season",
     "family": "core_v2",
     "scope": "universal",
-    "path": "/{sport}/leagues/{league}/coaches/{coach_id}/seasons/{season}",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/coaches/{coach_id}",
     "pathParams": [
       {
         "name": "coach_id"
@@ -1821,12 +1866,29 @@ export const WRAPPERS: WrapperDef[] = [
     "queryParams": []
   },
   {
+    "short": "league_calendar",
+    "family": "core_v2",
+    "scope": "universal",
+    "path": "/{sport}/leagues/{league}/calendar/{calendar_type}",
+    "pathParams": [
+      {
+        "name": "calendar_type",
+        "required": false,
+        "default": "ondays"
+      }
+    ],
+    "queryParams": []
+  },
+  {
     "short": "league_notes",
     "family": "core_v2",
     "scope": "universal",
     "path": "/{sport}/leagues/{league}/notes",
     "pathParams": [],
-    "queryParams": []
+    "queryParams": [],
+    "deprecation": {
+      "note": "ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15; also zero in all eight on 2026-10-07)."
+    }
   },
   {
     "short": "talentpicks",
@@ -1937,7 +1999,8 @@ export const WRAPPERS: WrapperDef[] = [
       },
       {
         "name": "group_id",
-        "required": false
+        "required": false,
+        "nullOmits": true
       },
       {
         "name": "split",
@@ -1945,7 +2008,21 @@ export const WRAPPERS: WrapperDef[] = [
         "default": 0
       }
     ],
-    "queryParams": []
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": 500
+      }
+    ],
+    "leagueDefaults": {
+      "nfl": {
+        "group_id": 9
+      },
+      "cfb": {
+        "group_id": 80
+      }
+    }
   },
   {
     "short": "season_qbr_week",
@@ -1970,7 +2047,13 @@ export const WRAPPERS: WrapperDef[] = [
         "default": 0
       }
     ],
-    "queryParams": []
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": 500
+      }
+    ]
   },
   {
     "short": "athlete_hotzones",
@@ -1978,6 +2061,19 @@ export const WRAPPERS: WrapperDef[] = [
     "family": "core_v2",
     "scope": "mlb",
     "path": "/{sport}/leagues/{league}/athletes/{athlete_id}/hotzones",
+    "pathParams": [
+      {
+        "name": "athlete_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "athlete_bio",
+    "publicShort": "player_bio",
+    "family": "web_v3",
+    "scope": "universal",
+    "path": "/{sport}/{league}/athletes/{athlete_id}/bio",
     "pathParams": [
       {
         "name": "athlete_id"
@@ -3124,7 +3220,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_mlb_list",
-    "returnsSchema": "native/mlb/analytics_games"
+    "returnsSchema": "native/mlb/analytics_games",
+    "deprecated": "statsapi.mlb.com answers HTTP 404 for /api/v1/game/analytics/game direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path)."
   },
   {
     "short": "analytics_guids",
@@ -3165,7 +3262,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_mlb_list",
-    "returnsSchema": "native/mlb/analytics_guids"
+    "returnsSchema": "native/mlb/analytics_guids",
+    "deprecated": "statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/game/analytics/guids direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold."
   },
   {
     "short": "game_guids",
@@ -3214,7 +3312,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_mlb_list",
-    "returnsSchema": "native/mlb/game_guids"
+    "returnsSchema": "native/mlb/game_guids",
+    "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/guids` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data."
   },
   {
     "short": "play_analytics",
@@ -3242,7 +3341,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_mlb_list",
-    "returnsSchema": "native/mlb/play_analytics"
+    "returnsSchema": "native/mlb/play_analytics",
+    "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/analytics` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data."
   },
   {
     "short": "play_context_metrics_averages",
@@ -3266,7 +3366,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_mlb_list",
-    "returnsSchema": "native/mlb/play_context_metrics_averages"
+    "returnsSchema": "native/mlb/play_context_metrics_averages",
+    "deprecated": "use mlb_game_context_metrics() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/contextMetricsAverages` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The game-level contextMetrics route still answers."
   },
   {
     "short": "game_color",
@@ -3291,7 +3392,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_mlb_list",
-    "returnsSchema": "native/mlb/game_color"
+    "returnsSchema": "native/mlb/game_color",
+    "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed carries the game's plays."
   },
   {
     "short": "game_color_diff",
@@ -3316,7 +3418,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_mlb_list",
-    "returnsSchema": "native/mlb/game_color_diff"
+    "returnsSchema": "native/mlb/game_color_diff",
+    "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/diffPatch` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed's own diffPatch (`/api/v1.1/game/{gamePk}/feed/live/diffPatch`) still answers."
   },
   {
     "short": "game_color_timestamps",
@@ -3332,7 +3435,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "queryParams": [],
     "parser": "parse_mlb_timecodes",
-    "returnsSchema": "native/mlb/game_color_timestamps"
+    "returnsSchema": "native/mlb/game_color_timestamps",
+    "deprecated": "use mlb_game_timestamps() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/timestamps` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path)."
   },
   {
     "short": "game_pace",
@@ -3729,7 +3833,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_mlb_list",
-    "returnsSchema": "native/mlb/umpire_games"
+    "returnsSchema": "native/mlb/umpire_games",
+    "deprecated": "statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/jobs/umpires/games/{umpireId}` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold."
   },
   {
     "short": "schedule_tied",
@@ -3955,7 +4060,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_mlb_list",
-    "returnsSchema": "native/mlb/stats_metrics"
+    "returnsSchema": "native/mlb/stats_metrics",
+    "deprecated": "statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/stats/metrics direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. Statcast leaderboards come from the Baseball Savant wrappers."
   },
   {
     "short": "teams_history",
@@ -6514,7 +6620,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "pathParams": [],
     "queryParams": [],
     "parser": "parse_nhl_web_flat",
-    "returnsSchema": "native/nhl_api_web/where_to_watch"
+    "returnsSchema": "native/nhl_api_web/where_to_watch",
+    "deprecated": "use nhl_postal_lookup() instead. api-web.nhle.com answers HTTP 404 for /v1/where-to-watch with and without arguments (2026-11-30, again 2026-12-15, also /v1/where-to-watch/US and /now), and nhl.com no longer calls it. Broadcast rights by area come from the postal lookup; the NHL Network listings from the TV schedule."
   },
   {
     "short": "postal_lookup",
@@ -8188,7 +8295,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "api": "nhl_records",
     "host": "https://records.nhl.com/site/api",
     "scope": "universal",
-    "path": "/skater-career-statistics",
+    "path": "/skater-career-scoring-regular-season",
     "pathParams": [],
     "queryParams": [],
     "parser": "parse_nhl_records",
@@ -8204,7 +8311,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "pathParams": [],
     "queryParams": [],
     "parser": "parse_nhl_records",
-    "returnsSchema": "native/nhl_records/skater_career_leaders"
+    "returnsSchema": "native/nhl_records/skater_career_leaders",
+    "deprecated": "use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{\"property\":\"points\",\"direction\":\"DESC\"}]' }` (a bare `{ sort: 'points' }` is ignored)."
   },
   {
     "short": "consecutive_100pt_seasons",
@@ -21783,7 +21891,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "queryKey": "y"
       }
     ],
-    "parser": "parse_kenpom_page",
+    "parser": "parse_kenpom_win_probability",
     "auth": true
   },
   {
@@ -25666,7 +25774,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "game_ids",
         "queryKey": "GameIDs",
-        "default": 22201094
+        "default": "0022201094"
       },
       {
         "name": "league_id",
@@ -26405,11 +26513,40 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "game_id",
         "queryKey": "GameID",
-        "default": 22201086
+        "default": "0022201086"
       }
     ],
     "parser": "parse_nba_stats_result_sets",
     "returnsSchema": "native/nba_stats/infographicfanduelplayer"
+  },
+  {
+    "short": "iststandings",
+    "flat": true,
+    "api": "nba_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/iststandings",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "00"
+      },
+      {
+        "name": "season",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "section",
+        "queryKey": "Section",
+        "default": "group"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nba_stats/iststandings"
   },
   {
     "short": "leaderstiles",
@@ -30130,7 +30267,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "game_id",
         "queryKey": "GameID",
-        "default": 22201086
+        "default": "0022201086"
       },
       {
         "name": "start_period",
@@ -35696,7 +35833,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "game_id",
         "queryKey": "GameID",
-        "default": 21700807
+        "default": "0021700807"
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -35719,7 +35856,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "game_id",
         "queryKey": "GameID",
-        "default": 21700807
+        "default": "0021700807"
       }
     ],
     "parser": "parse_nba_stats_result_sets",

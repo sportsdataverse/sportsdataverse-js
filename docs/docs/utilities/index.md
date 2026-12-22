@@ -4,6 +4,12 @@ sidebar_label: Overview
 sidebar_position: 0
 ---
 
+:::danger Breaking in Unreleased
+
+- **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
+
+:::
+
 :::danger Breaking in 4.0.0
 
 - **Integer id columns are decimal strings** — Every id column of integers (`id`, `*_id`, `game_pk`, `playerId`, …) comes back as exact decimal strings on every surface — parsers, producers, loaders, HockeyTech analytics. Compare and join ids as strings; `Number(row.game_id)` for a safe number back. ([changelog](/CHANGELOG#integer-id-columns-are-decimal-strings-everywhere))
@@ -19,11 +25,11 @@ sidebar_position: 0
 These utilities never fetch a provider payload by themselves — they transform, classify, configure or look things up. The data surface (every `espn*` / native wrapper and `load*` loader) is under [ESPN Reference](/docs/reference/).
 :::
 
-**208** hand-written exports in **20** modules, in 10 categories (tools/codegen/utilities.yaml). Each category links to its page; every entry there shows the signature read from the TypeScript source.
+**209** hand-written exports in **20** modules, in 10 categories (tools/codegen/utilities.yaml). Each category links to its page; every entry there shows the signature read from the TypeScript source.
 
 | Category | exports | modules | what |
 |---|---:|---:|---|
-| [Parsers](./parsers) | 26 | 1 | Turn a raw provider payload (ESPN, MLB, NHL, stats.nba.com, …) into tidy rows — the same functions `\{ parsed: true \}` runs. |
+| [Parsers](./parsers) | 27 | 1 | Turn a raw provider payload (ESPN, MLB, NHL, stats.nba.com, …) into tidy rows — the same functions `\{ parsed: true \}` runs. |
 | [Analytics](./analytics) | 26 | 2 | Pure frame-to-frame hockey analytics (shifts, on-ice, strength state, Corsi/Fenwick) and their league-parameterised fetch-and-enrich wrappers. |
 | [Odds math](./odds) | 13 | 1 | Implied probabilities, vig removal and market blends — ports of sdv-py `wexp.market`. |
 | [Models](./models) | 13 | 1 | Offline models shipped with the package — cricket in-play win probability. |

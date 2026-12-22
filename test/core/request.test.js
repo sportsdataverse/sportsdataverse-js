@@ -50,7 +50,7 @@ function fakeTransport(...script) {
     const step = script[Math.min(calls.length - 1, script.length - 1)];
     const r = typeof step === 'function' ? step(req) : step;
     if (r instanceof Error) throw r;
-    return { headers: {}, data: null, url: req.url, ...r };
+    return { headers: {}, data: {}, url: req.url, ...r };
   };
   t.calls = calls;
   return t;
@@ -226,13 +226,52 @@ describe('core/request: retry + classification', () => {
     [...DEFAULT_RETRY_STATUSES].sort().should.eql([403, 408, 429, 500, 502, 503, 504]);
   });
 
-  it('ESPN families: a 200 body { code: 404 } -> NoDataError; other families pass it through', async () => {
+  it('ESPN families: a 200 body { code: 404 } -> NoDataError; an exact error body is classified by its code in every family', async () => {
     const body = { code: 404, message: 'Failed to get events endpoint.' };
     configure({ transport: fakeTransport({ status: 200, data: body }) });
     for (const family of ['site_v2', 'site_v2_alt', 'web_v3', 'core_v2', 'fitt_v3', 'cdn']) {
       await request(family, GET()).should.be.rejectedWith(NoDataError);
     }
-    (await request('mlb', GET())).should.eql(body);
+    const answer = (data) => {
+      configure({ transport: fakeTransport({ status: 200, data }) });
+      return request('mlb', GET());
+    };
+    await answer(body).should.be.rejectedWith(NoDataError);
+    for (const code of [400, 422]) await answer({ code, message: 'x' }).should.be.rejectedWith(InvalidParameterError);
+    await answer({ code: 503, message: 'x' }).should.be.rejectedWith(AssetFetchError);
+    // code 404 is "no data" beside other keys too (sdv-py `no_espn_data`), but not where py has its own transport
+    for (const data of [{ code: 404 }, { code: 404, message: 'x', rows: [] }]) {
+      await answer(data).should.be.rejectedWith(NoDataError);
+      configure({ transport: { sports247: fakeTransport({ status: 200, data }) } });
+      (await request('sports247', GET())).should.eql(data);
+    }
+    // another code beside data, a business code and a text code are data
+    for (const data of [{ code: 500, message: 'x', rows: [] }, { code: 1001, message: 'x' }, { code: '404', message: 'x' }]) {
+      (await answer(data)).should.eql(data);
+    }
+  });
+
+  it('a bare JSON scalar is a failed fetch in every family', async () => {
+    for (const data of [null, 5, true]) {
+      configure({ transport: fakeTransport({ status: 200, data }) });
+      for (const family of ['mlb', 'core_v2']) {
+        await request(family, GET()).should.be.rejectedWith(AssetFetchError, { message: /not an object or array/ });
+      }
+    }
+  });
+
+  it('an ESPN 400 "not supported" is an absent resource; one about a query param, or from another host, is a bad request', async () => {
+    const at = (url, message, status = 400) => {
+      configure({ transport: fakeTransport({ status, data: status === 200 ? { code: 400, message } : { error: { message } } }) });
+      return request('core_v2', { method: 'GET', url });
+    };
+    const ESPN = 'https://sports.core.api.espn.com/v2/x';
+    for (const status of [400, 200]) {
+      await at(ESPN, 'getLeadersAllTime not supported for x', status).should.be.rejectedWith(NoDataError);
+      await at(ESPN, "'active' query param not supported for sport/league", status).should.be.rejectedWith(InvalidParameterError);
+      await at(ESPN, { detail: 'x not supported' }, status).should.be.rejectedWith(NoDataError);
+      await at('https://notespn.com/v2/x', 'x not supported', status).should.be.rejectedWith(InvalidParameterError);
+    }
   });
 
   it('ESPN families: a 2xx non-JSON body (HTML challenge, empty) -> AssetFetchError, not retried; [] / {} are data', async () => {

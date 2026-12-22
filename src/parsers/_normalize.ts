@@ -147,3 +147,12 @@ export function normalize(rows: any[]): ParserRow[] {
   });
   return idColumnsToStrings(flat);
 }
+
+/**
+ * An ESPN error body (sdv-py `_error_envelope_code`): exactly the keys `code` and
+ * `message`, `code` an HTTP status (400-599). A payload that merely carries `code` is data.
+ */
+export function isErrorEnvelope(payload: Record<string, any>): boolean {
+  const keys = Object.keys(payload);
+  return keys.length === 2 && "code" in payload && "message" in payload && Number.isInteger(payload.code) && payload.code >= 400 && payload.code <= 599;
+}

@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@ab566ac7ee19a1865091a40ac5a840779e7ace3c
+# VENDORED from sportsdataverse/sportsdataverse-py@3fa88e8fe803ecd8bad145dc05a7e02247d70789
 # tools/codegen/endpoints/nba_stats.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/nba_stats.yaml; shared changes land in sdv-py first.
@@ -683,7 +683,7 @@ endpoints:
     league_id: '00'
     season: 2024-25
   extra_params:
-  - default: 22201094
+  - default: '0022201094'
     name: game_ids
     query_key: GameIDs
     type: str
@@ -1316,7 +1316,7 @@ endpoints:
   summary: GET /stats/hustlestatsboxscore
 - example_args: {}
   extra_params:
-  - default: 22201086
+  - default: '0022201086'
     name: game_id
     query_key: GameID
     type: str
@@ -1325,6 +1325,33 @@ endpoints:
   returns_schema: native/nba_stats/infographicfanduelplayer
   short: infographicfanduelplayer
   summary: GET /stats/infographicfanduelplayer
+- docstring:
+    notes:
+    - Rows come from the payload's ``teams`` list (result set ``Standings``, as in ``nba_api``). Each team's four group games are spread over numbered columns, ``game_id1`` to ``outcome4``.
+  example_args:
+    league_id: '00'
+    season: 2025-26
+  extra_params:
+  - default: '00'
+    name: league_id
+    query_key: LeagueID
+    type: str
+  - default: null
+    description: 'Season label, e.g. ``2024-25``. Defaults at call time by a calendar cutoff, the month after a season''s first games, so it can lag the newest rows by a few weeks. An NBA season tips off in late October and becomes the default in November (``2025-26`` through October 2026, ``2026-27`` from November 2026); a G League season (regular season from late December) in January; a Summer League (played in July, which stats.nba.com labels ``2026-27`` in 2026) in August; a draft combine (May) in June; a draft (``drafthistory``, a year; late June) in July. With season type ``Playoffs`` / ``PlayIn`` (or ``commonplayoffseries``) the NBA and the G League roll over in May, after their playoffs start; with ``All Star`` the NBA rolls over in March, after the February game (the G League has no All-Star rows and keeps its own rule). A month table cannot follow a lockout or pandemic calendar (1998-99, 2011-12, 2020-21): pass a season then. Without one stats.nba.com answers an empty HTTP 500 or every season summed.'
+    name: season
+    query_key: Season
+    transform: season_latest_with_data
+    type: str
+  - default: group
+    description: '``group`` (the default) for the group tables or ``wildcard`` for the wild-card race.'
+    name: section
+    query_key: Section
+    type: str
+  parser: parse_nba_stats_result_sets
+  path: /stats/iststandings
+  returns_schema: native/nba_stats/iststandings
+  short: iststandings
+  summary: NBA Cup group standings, one row per team with its group games side by side; 2023-24 onward.
 - docstring:
     parsed_doc: A dict of DataFrames keyed by result-set name (``LeadersTiles``, ``AllTimeSeasonHigh``, ``LastSeasonHigh``, ``LowSeasonHigh``)
   example_args:
@@ -4323,7 +4350,7 @@ endpoints:
     name: end_period
     query_key: EndPeriod
     type: str
-  - default: 22201086
+  - default: '0022201086'
     name: game_id
     query_key: GameID
     type: str
@@ -8878,7 +8905,7 @@ endpoints:
     name: game_event_id
     query_key: GameEventID
     type: str
-  - default: 21700807
+  - default: '0021700807'
     name: game_id
     query_key: GameID
     type: str
@@ -8895,7 +8922,7 @@ endpoints:
     name: game_event_id
     query_key: GameEventID
     type: str
-  - default: 21700807
+  - default: '0021700807'
     name: game_id
     query_key: GameID
     type: str

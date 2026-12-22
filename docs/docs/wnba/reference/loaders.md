@@ -4,6 +4,12 @@ sidebar_label: Dataset loaders
 sidebar_position: 50
 ---
 
+:::danger Breaking in Unreleased
+
+- **Four cfb usage loaders start later** — `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from 2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws. ([changelog](/CHANGELOG#four-cfb-usage-loaders-start-later))
+
+:::
+
 :::danger Breaking in 4.0.0
 
 - **Integer id columns are decimal strings** — Every id column of integers (`id`, `*_id`, `game_pk`, `playerId`, …) comes back as exact decimal strings on every surface — parsers, producers, loaders, HockeyTech analytics. Compare and join ids as strings; `Number(row.game_id)` for a safe number back. ([changelog](/CHANGELOG#integer-id-columns-are-decimal-strings-everywhere))
@@ -14,7 +20,7 @@ sidebar_position: 50
 
 # `sdv.wnba` — dataset loaders
 
-42 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+43 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -65,6 +71,7 @@ sidebar_position: 50
 | [`loadWnbaTeamGroupSeasons`](#loadwnbateamgroupseasons) | [wnba_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_groups) | 1997+ |
 | [`loadWnbaTeamAliases`](#loadwnbateamaliases) | [wnba_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_groups) | one asset |
 | [`loadWnbaPlayerAliases`](#loadwnbaplayeraliases) | [wnba_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_groups) | one asset |
+| [`loadWnbaStatsShotQuality`](#loadwnbastatsshotquality) | [wnba_stats_shot_quality](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_shot_quality) | 2025+ |
 
 ## `loadWnbaPbp`
 
@@ -126,8 +133,8 @@ const rows = await sdv.wnba.loadWnbaPbp({ seasons: 2024, columns: ['game_id', 's
 | `away_team_mascot` | `string` | Away team mascot. |
 | `away_team_abbrev` | `string` | Away team three-letter abbreviation. |
 | `away_team_name_alt` | `string` | Alternate versions of the away team abbreviation |
-| `game_spread` | `number` | The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. |
-| `home_favorite` | `boolean` | TRUE when the home team is favored by the line (home_team_spread \> 0; a pick'em keeps the stored flag). Null when the game has no line. |
+| `game_spread` | `number` | The home team's line as ESPN gives it (negative = home favored, e.g. -5.5), the negation of home_team_spread. Null when the game has no line. |
+| `home_favorite` | `boolean` | TRUE when the home team is favored by the line (game_spread \< 0, so home_team_spread \> 0; a pick'em keeps the stored flag). Null when the game has no line. |
 | `game_spread_available` | `boolean` | Logical (TRUE/FALSE) indicating whether the spread was available from ESPN. Basically, I would just not recommend using any of the spread information, I think I defaulted a lot of them to -2.5 for the home team. Most games probably do not have spread information. This column should really be listed first |
 | `home_team_spread` | `number` | The line as the expected home margin (positive = home favored, negative = away favored). Null when the game has no line. |
 | `qtr` | `number` | Quarter of the game |
@@ -274,11 +281,11 @@ const rows = await sdv.wnba.loadWnbaSchedule({ seasons: 2024 });
 | `time_valid` | `boolean` | Time valid. |
 | `neutral_site` | `boolean` | Neutral site. |
 | `conference_competition` | `boolean` | Conference competition. |
-| `play_by_play_available` | `boolean` |  |
+| `play_by_play_available` | `boolean` | ESPN's flag for whether play-by-play data is available for the game, passed through from the schedule feed. |
 | `recent` | `boolean` | Recent. |
 | `start_date` | `string` | Start date (YYYY-MM-DD). |
 | `broadcast` | `string` | Broadcast information string. |
-| `highlights` | `string` |  |
+| `highlights` | `string` | JSON-encoded list of the game's video highlight entries from the ESPN schedule feed; an empty list reads "[]". |
 | `notes_type` | `string` | Notes type. |
 | `notes_headline` | `string` | Notes headline. |
 | `broadcast_market` | `string` | Broadcast market label (e.g. 'national', 'home'). |
@@ -337,11 +344,11 @@ const rows = await sdv.wnba.loadWnbaSchedule({ seasons: 2024 });
 | `season` | `number` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
 | `season_type` | `number` | Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). |
 | `status_type_alt_detail` | `string` | Status type alt detail. |
-| `game_json` | `boolean` |  |
-| `game_json_url` | `string` |  |
+| `game_json` | `boolean` | True when the wehoop-wnba-raw repository holds the processed (final) game JSON file for this game, the file game_json_url points to. |
+| `game_json_url` | `string` | URL of the game's processed JSON file in the wehoop-wnba-raw GitHub repository (a raw.githubusercontent.com link); null for games without one. |
 | `game_date_time` | `Date` | Game start date/time (ISO 8601). |
 | `game_date` | `Date` | Game date (YYYY-MM-DD). |
-| `PBP` | `boolean` |  |
+| `PBP` | `boolean` | True when processed play-by-play data for the game is present in the sportsdataverse data release. |
 | `team_box` | `boolean` | Team box. |
 | `player_box` | `boolean` | Player box. |
 
@@ -465,19 +472,19 @@ const rows = await sdv.wnba.loadWnbaDraft({ seasons: 2026 });
 | `athlete_id` | `string` | Unique athlete identifier (ESPN). |
 | `athlete_uid` | `string` | ESPN athlete UID (universal identifier). |
 | `athlete_guid` | `string` | ESPN athlete GUID. |
-| `athlete_first_name` | `string` |  |
-| `athlete_last_name` | `string` |  |
-| `athlete_full_name` | `string` |  |
+| `athlete_first_name` | `string` | Given name of the drafted player. Null on every pick in the 2026 file. |
+| `athlete_last_name` | `string` | Family name of the drafted player. Null on every pick in the 2026 file. |
+| `athlete_full_name` | `string` | Full name of the drafted player as listed on the ESPN pick (e.g., "Azzi Fudd"). |
 | `athlete_display_name` | `string` | Athlete display name (full). |
 | `athlete_short_name` | `string` | Athlete short display name. |
-| `athlete_height` | `string` |  |
-| `athlete_weight` | `string` |  |
+| `athlete_height` | `string` | Listed height of the drafted player as a feet-and-inches string (e.g., "6'4\""). |
+| `athlete_weight` | `string` | Listed weight of the drafted player as a string. Null on every pick in the 2026 file. |
 | `athlete_position_abbreviation` | `string` | Athlete position abbreviation (G / F / C). |
 | `athlete_position_name` | `string` | Athlete position ('Guard', 'Forward', 'Center'). |
 | `athlete_headshot_href` | `string` | Athlete headshot image URL. |
 | `college_id` | `string` | Unique identifier for college. |
 | `college_name` | `string` | College name. |
-| `college_short_name` | `string` |  |
+| `college_short_name` | `string` | Shortened name of the drafted player's college. Null on every pick in the 2026 file. |
 | `college_abbreviation` | `string` | Short code for the drafted player's school, read from the athlete's ESPN college block; null throughout the published data because ESPN ships no college block on these picks. |
 | `team_id` | `string` | Unique team identifier. |
 | `team_uid` | `string` | ESPN universal team identifier (UID format 's:40~l:...~t:...'). |
@@ -526,8 +533,8 @@ const rows = await sdv.wnba.loadWnbaGameRosters({ seasons: 2024 });
 | `athlete_guid` | `string` | ESPN athlete GUID. |
 | `athlete_display_name` | `string` | Athlete display name (full). |
 | `athlete_short_name` | `string` | Athlete short display name. |
-| `athlete_first_name` | `string` |  |
-| `athlete_last_name` | `string` |  |
+| `athlete_first_name` | `string` | Player's first (given) name, as a separate field alongside the display and short names. It may be empty; it was null on every row in the 2024 file, so athlete_display_name is the reliable name column. |
+| `athlete_last_name` | `string` | Player's last (family) name, as a separate field alongside the display and short names. It may be empty; it was null on every row in the 2024 file, so athlete_display_name is the reliable name column. |
 | `athlete_jersey` | `string` | Athlete jersey number. |
 | `athlete_position` | `string` | Athlete position. |
 | `athlete_headshot` | `string` | Direct link to the player's ESPN headshot image, always of the form https://a.espncdn.com/i/headshots/wnba/players/full/\{athlete_id\}.png, and null for the few players ESPN has no photo for. |
@@ -598,14 +605,14 @@ const rows = await sdv.wnba.loadWnbaPlayerSeasonStats({ seasons: 2024 });
 | `season` | `number` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
 | `athlete_id` | `string` | Unique athlete identifier (ESPN). |
 | `athlete_display_name` | `string` | Athlete display name (full). |
-| `athlete_first_name` | `string` |  |
-| `athlete_last_name` | `string` |  |
+| `athlete_first_name` | `string` | Player's given name (e.g., "Nneka"); null on many rows where the source did not supply it. |
+| `athlete_last_name` | `string` | Player's family name (e.g., "Ogwumike"); null on many rows where the source did not supply it. |
 | `athlete_position_abbreviation` | `string` | Athlete position abbreviation (G / F / C). |
 | `athlete_jersey` | `string` | Athlete jersey number. |
 | `team_id` | `string` | Unique team identifier. |
 | `team_display_name` | `string` | Full team display name. |
 | `category` | `string` | Category label. |
-| `stat_label` | `string` |  |
+| `stat_label` | `string` | Short abbreviated label for the statistic on this row (e.g., "GP", "MIN", "PTS"). |
 | `stat_name` | `string` | Internal stat key. |
 | `stat_display_name` | `string` | Stat display name. |
 | `stat_description` | `string` | ESPN's prose definition of the statistic on this row, for example The average number of points scored per game for avgPoints; combined made-attempted stats carry both halves joined by a hyphen. |
@@ -745,8 +752,8 @@ const rows = await sdv.wnba.loadWnbaStandings({ seasons: 2024 });
 |---|---|---|
 | `season` | `number` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
 | `group_id` | `string` | ESPN group id. |
-| `group_name` | `string` |  |
-| `group_abbreviation` | `string` |  |
+| `group_name` | `string` | Full name of the standings group (conference) the team is listed under, e.g. "Eastern Conference". |
+| `group_abbreviation` | `string` | Abbreviation of the standings group (conference) the team is listed under, e.g. "E" or "W". |
 | `group_short_name` | `string` | Short label of the standings group node the team sits under, read from ESPN shortName; the WNBA conference nodes ship only name and abbreviation, so it is null on every published row. |
 | `team_id` | `string` | Unique team identifier. |
 | `team_uid` | `string` | ESPN universal team identifier (UID format 's:40~l:...~t:...'). |
@@ -761,7 +768,7 @@ const rows = await sdv.wnba.loadWnbaStandings({ seasons: 2024 });
 | `team_logo` | `string` | Team logo image URL. |
 | `stat_name` | `string` | Internal stat key. |
 | `stat_display_name` | `string` | Stat display name. |
-| `stat_short_display_name` | `string` |  |
+| `stat_short_display_name` | `string` | Short display label for the standings stat as used in column headers, e.g. "PPG", "OPP PPG", or "DIFF". |
 | `stat_description` | `string` | ESPN's long-form explanation of the standings stat, such as Clinched Best League Record for clincher or Record last 10 games for lasttengames. |
 | `stat_abbreviation` | `string` | ESPN's abbreviation for the standings stat, which can differ from stat_short_display_name (playoffSeed is SEED here but POS there) and is null on the record-split rows such as Home and vs. Conf. |
 | `stat_type` | `string` | Stat type code (e.g. "win", "loss"). |
@@ -801,7 +808,7 @@ const rows = await sdv.wnba.loadWnbaTeamSeasonStats({ seasons: 2024 });
 | `team_alternate_color` | `string` | Team alternate color (hex without leading '#'). |
 | `team_logo` | `string` | Team logo image URL. |
 | `category` | `string` | Category label. |
-| `stat_label` | `string` |  |
+| `stat_label` | `string` | Short abbreviated label for the statistic the row reports (e.g., "RPG", "AST/TO", "GP"). |
 | `stat_name` | `string` | Internal stat key. |
 | `stat_display_name` | `string` | Stat display name. |
 | `stat_description` | `string` | Human-readable description of the statistic the row reports. |
@@ -990,7 +997,7 @@ const rows = await sdv.wnba.loadWnbaPlayerCore({ seasons: 2025 });
 | `date_of_birth` | `string` | Date of birth (YYYY-MM-DD). |
 | `birth_city` | `string` | Birth city. |
 | `birth_state` | `string` | Birth state / region. |
-| `birth_country` | `string` |  |
+| `birth_country` | `string` | Country where the player was born, as listed on the player's ESPN profile (e.g., "USA", "England"); null when not listed. |
 | `jersey` | `string` | Jersey number worn by the player. |
 | `position_id` | `string` | Unique position identifier. |
 | `position_name` | `string` | Listed roster position ('Guard', 'Forward', 'Center'). |
@@ -1056,9 +1063,9 @@ const rows = await sdv.wnba.loadWnbaPlayerImpact({ seasons: 2024 });
 | `spm` | `number` | Statistical plus-minus: offensive plus defensive box-score estimate of the RAPM target, per 100 possessions. |
 | `min` | `number` | Minutes played. |
 | `gp` | `number \| bigint` | Games played. |
-| `obpm` | `number` | Offensive box plus-minus per 100 possessions for this season and season type only, team-adjusted on its own so a team's minute-weighted obpm is its offensive rating minus the league's, divided by 5 (a traded player counted with his first team; league minute-weighted mean near 0). Releases fit before sportsdataverse-py #1148 put the whole team adjustment here (regular-season league minute-weighted mean about -2.9). |
+| `obpm` | `number` | Offensive box plus-minus per 100 possessions for this season and season type only, team-adjusted on its own so a team's minute-weighted obpm is its offensive rating minus the league's, divided by 5 (a traded player counted with their first team; league minute-weighted mean near 0). Releases fit before sportsdataverse-py #1148 put the whole team adjustment here (regular-season league minute-weighted mean about -2.9). |
 | `dbpm` | `number` | Defensive box plus-minus per 100 possessions for this season and season type only: bpm minus obpm, so a team's minute-weighted dbpm is (the league's offensive rating minus its defensive rating) / 5, positive for a good defense (league minute-weighted mean near 0). Releases fit before sportsdataverse-py #1148 left it unadjusted (regular-season league minute-weighted mean about +2.9, mostly positive). |
-| `bpm` | `number` | Box plus-minus (BPM 2.0) per 100 possessions for this season and season type only, not a career value: the box-score estimate of total impact. The team adjustment makes a team's minute-weighted bpm its net rating per 100 divided by 5 (the five %Min slots sum to the net rating; a traded player's minutes count with the first team he appears for in the logs). Releases fit before sportsdataverse-py #1148 targeted the full net rating, five times BPM 2.0's team mean. |
+| `bpm` | `number` | Box plus-minus (BPM 2.0) per 100 possessions for this season and season type only, not a career value: the box-score estimate of total impact. The team adjustment makes a team's minute-weighted bpm its net rating per 100 divided by 5 (the five %Min slots sum to the net rating; a traded player's minutes count with the first team they appear for in the logs). Releases fit before sportsdataverse-py #1148 targeted the full net rating, five times BPM 2.0's team mean. |
 | `war` | `number` | Wins above replacement implied by the player's impact and playing time, calibrated from team points-per-win. |
 | `boban_filtered_skill` | `number` | BOBAN Kalman-filtered estimate of the player's current skill level. |
 | `boban_projected_rating` | `number` | BOBAN projected forward rating, including the empirical aging-curve drift. |
@@ -1066,18 +1073,18 @@ const rows = await sdv.wnba.loadWnbaPlayerImpact({ seasons: 2024 });
 | `darko_filtered_skill` | `number` | Deprecated alias of boban_filtered_skill, kept for one release; use that column. |
 | `darko_projected_rating` | `number` | Deprecated alias of boban_projected_rating, kept for one release; use that column. |
 | `darko_projected_sd` | `number` | Deprecated alias of boban_projected_sd, kept for one release; use that column. |
-| `o_rapm_n` | `number \| bigint` | Possessions o_rapm is measured over: off_poss, his offensive possessions. o_rapm_rank and o_rapm_pct are set only when it reaches 610, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `d_rapm_n` | `number \| bigint` | Possessions d_rapm is measured over: def_poss, his defensive possessions. d_rapm_rank and d_rapm_pct are set only when it reaches 1,200, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `rapm_n` | `number \| bigint` | Possessions rapm is measured over: off_poss + def_poss, his possessions at both ends. rapm_rank and rapm_pct are set only when it reaches 1,600, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `o_adj_rapm_n` | `number \| bigint` | Possessions o_adj_rapm is measured over: off_poss, his offensive possessions. o_adj_rapm_rank and o_adj_rapm_pct are set only when it reaches 610, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `d_adj_rapm_n` | `number \| bigint` | Possessions d_adj_rapm is measured over: def_poss, his defensive possessions. d_adj_rapm_rank and d_adj_rapm_pct are set only when it reaches 1,200, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `adj_rapm_n` | `number \| bigint` | Possessions adj_rapm is measured over: off_poss + def_poss, his possessions at both ends. adj_rapm_rank and adj_rapm_pct are set only when it reaches 1,600, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `ospm_n` | `number \| bigint` | Possessions ospm is measured over: off_poss, his offensive possessions. ospm_rank and ospm_pct are set only when it reaches 610, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `dspm_n` | `number \| bigint` | Possessions dspm is measured over: def_poss, his defensive possessions. dspm_rank and dspm_pct are set only when it reaches 1,200, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `spm_n` | `number \| bigint` | Possessions spm is measured over: off_poss + def_poss, his possessions at both ends. spm_rank and spm_pct are set only when it reaches 1,600, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `obpm_n` | `number \| bigint` | Possessions obpm is measured over: off_poss, his offensive possessions. obpm_rank and obpm_pct are set only when it reaches 610, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `dbpm_n` | `number \| bigint` | Possessions dbpm is measured over: def_poss, his defensive possessions. dbpm_rank and dbpm_pct are set only when it reaches 1,200, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
-| `bpm_n` | `number \| bigint` | Possessions bpm is measured over: off_poss + def_poss, his possessions at both ends. bpm_rank and bpm_pct are set only when it reaches 1,600, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `o_rapm_n` | `number \| bigint` | Possessions o_rapm is measured over: off_poss, their offensive possessions. o_rapm_rank and o_rapm_pct are set only when it reaches 610, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `d_rapm_n` | `number \| bigint` | Possessions d_rapm is measured over: def_poss, their defensive possessions. d_rapm_rank and d_rapm_pct are set only when it reaches 1,200, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `rapm_n` | `number \| bigint` | Possessions rapm is measured over: off_poss + def_poss, their possessions at both ends. rapm_rank and rapm_pct are set only when it reaches 1,600, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `o_adj_rapm_n` | `number \| bigint` | Possessions o_adj_rapm is measured over: off_poss, their offensive possessions. o_adj_rapm_rank and o_adj_rapm_pct are set only when it reaches 610, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `d_adj_rapm_n` | `number \| bigint` | Possessions d_adj_rapm is measured over: def_poss, their defensive possessions. d_adj_rapm_rank and d_adj_rapm_pct are set only when it reaches 1,200, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `adj_rapm_n` | `number \| bigint` | Possessions adj_rapm is measured over: off_poss + def_poss, their possessions at both ends. adj_rapm_rank and adj_rapm_pct are set only when it reaches 1,600, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `ospm_n` | `number \| bigint` | Possessions ospm is measured over: off_poss, their offensive possessions. ospm_rank and ospm_pct are set only when it reaches 610, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `dspm_n` | `number \| bigint` | Possessions dspm is measured over: def_poss, their defensive possessions. dspm_rank and dspm_pct are set only when it reaches 1,200, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `spm_n` | `number \| bigint` | Possessions spm is measured over: off_poss + def_poss, their possessions at both ends. spm_rank and spm_pct are set only when it reaches 1,600, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `obpm_n` | `number \| bigint` | Possessions obpm is measured over: off_poss, their offensive possessions. obpm_rank and obpm_pct are set only when it reaches 610, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `dbpm_n` | `number \| bigint` | Possessions dbpm is measured over: def_poss, their defensive possessions. dbpm_rank and dbpm_pct are set only when it reaches 1,200, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
+| `bpm_n` | `number \| bigint` | Possessions bpm is measured over: off_poss + def_poss, their possessions at both ends. bpm_rank and bpm_pct are set only when it reaches 1,600, the WNBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. |
 | `war_n` | `number \| bigint` | Possessions behind war: off_poss + def_poss. war is a count, not a rate, so its rank has no sample gate. |
 | `boban_filtered_skill_n` | `number \| bigint` | Possessions behind boban_filtered_skill: off_poss + def_poss, this season's possessions at both ends. The boban filtered skill is a multi-season Kalman estimate with no single-side sample, so it takes the net on-court gate, the closest existing one: boban_filtered_skill_rank and boban_filtered_skill_pct are set only when this reaches 1,600. Conservative, since the filter also carries earlier seasons. |
 | `boban_projected_rating_n` | `number \| bigint` | Possessions behind boban_projected_rating: off_poss + def_poss, this season's possessions at both ends. The boban next-season projection is a multi-season Kalman estimate with no single-side sample, so it takes the net on-court gate, the closest existing one: boban_projected_rating_rank and boban_projected_rating_pct are set only when this reaches 1,600. Conservative, since the filter also carries earlier seasons. |
@@ -1510,7 +1517,7 @@ const rows = await sdv.wnba.loadWnbaStatsPbp({ seasons: 2025, columns: ['game_id
 | `is_missed_shot` | `boolean` | True when the event is a missed field goal. |
 | `is_free_throw` | `boolean` | True when the event is a free throw attempt. |
 | `is_rebound` | `boolean` | True when the event is a rebound (player or team). |
-| `is_turnover` | `boolean` |  |
+| `is_turnover` | `boolean` | True when the event is a turnover. |
 | `is_foul` | `boolean` | True when the event is a foul. |
 | `is_substitution` | `boolean` | True when the event is a substitution. |
 | `is_jump_ball` | `boolean` | True when the event is a jump ball. |
@@ -1852,12 +1859,12 @@ const rows = await sdv.wnba.loadWnbaStatsSchedules({ seasons: 2025 });
 | `game_date` | `string` | Game date (YYYY-MM-DD). |
 | `matchup` | `string` | Matchup. |
 | `home_team_id` | `string` | Unique identifier for the home team. |
-| `home_team_abbreviation` | `string` |  |
+| `home_team_abbreviation` | `string` | Three-letter abbreviation of the home team (e.g., "WAS"). |
 | `home_team_name` | `string` | Home team name. |
 | `home_pts` | `number \| bigint` | Final points scored by the home team. |
 | `home_wl` | `string` | Result for the home team ('W' or 'L'); null before the game is final. |
 | `away_team_id` | `string` | Unique identifier for the away team. |
-| `away_team_abbreviation` | `string` |  |
+| `away_team_abbreviation` | `string` | Three-letter abbreviation of the away team (e.g., "ATL"). |
 | `away_team_name` | `string` | Away team name. |
 | `away_pts` | `number \| bigint` | Final points scored by the away team. |
 | `away_wl` | `string` | Result for the away team ('W' or 'L'); null before the game is final. |
@@ -2174,5 +2181,95 @@ const rows = await sdv.wnba.loadWnbaPlayerAliases();
 | `match_method` | `string` | The matching leg's own method (exact_name, fuzzy_jw, name_order, the NCAA tiers name_jersey / name / last_jersey / jaro_winkler, CFB rosters name); crosswalk for a leg that names none; propagated when a pair matched in another season was carried to this provider id; override for a hand-verified override. |
 | `match_confidence` | `number` | The leg's own match confidence where it gives one (the lowest in the window); the NCAA tiers score 1.0 / 0.95 / 0.9 / 0.85; null otherwise. |
 | `evidence` | `string` | The release asset or sportsdataverse/sdv-reference-data file the row came from. |
+
+## `loadWnbaStatsShotQuality`
+
+Release: [wnba_stats_shot_quality](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_shot_quality) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_stats_shot_quality/shot_quality_{season}.parquet`
+
+:::caution[Coverage]
+One row per qualified shooter per season type from stats.wnba.com's shotqualityleaders endpoint (LeagueID 10, the WNBA twin of nba.com's shot difficulty page), built by wehoop-wnba-stats-data; columns and slugs match load_nba_stats_shot_quality. Published for seasons 2025-2026 (calendar-year seasons; earlier seasons answer HTTP 500), regular season and playoffs; a season with no asset is skipped. Unlike the NBA table, avg_rotation_degrees is filled (regular season) and fg2m_rank is unreliable; the tracking averages have no published unit and may change scale between seasons. Ids are returned as published (no casts).
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2025) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.wnba.loadWnbaStatsShotQuality({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.wnba.load_wnba_stats_shot_quality(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadWnbaStatsShotQualityRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season as its calendar year (2026 = the 2026 WNBA season), equal to the loader's seasons argument and the asset filename (Int64). |
+| `season_type` | `string` | Season type of the capture as the raw store's slug: regular-season or playoffs. |
+| `player_id` | `string` | stats.wnba.com person id of the shooter (Int64); joins player_id / person_id in the other wnba_stats_* loaders. |
+| `first_name` | `string` | Player's first name, as the wnba.com feed spells it. |
+| `last_name` | `string` | Player's last name, as the wnba.com feed spells it. |
+| `player_name` | `string` | Player's display name; first_name + " " + last_name on every row. |
+| `jersey_num` | `string` | Player's jersey number as text. |
+| `position` | `string` | Player's listed position ("G", "F-C"). |
+| `team_id` | `string` | stats.wnba.com team id of the player's team (Int64, e.g. 1611661313 = New York Liberty). |
+| `team_city` | `string` | City or region of the player's team. |
+| `team_name` | `string` | Nickname of the player's team. |
+| `team_abbreviation` | `string` | Three-letter abbreviation of the player's team ("NYL"). |
+| `avg_shot_quality` | `number` | Mean shot quality (wnba.com's modeled make probability of each shot, 0-1) over the player's field-goal attempts: the expected FG%. |
+| `avg_made_shot_quality` | `number` | Mean shot quality (wnba.com's modeled make probability, 0-1) of the player's made field goals. |
+| `avg_missed_shot_quality` | `number` | Mean shot quality (wnba.com's modeled make probability, 0-1) of the player's missed field goals. |
+| `min_shot_quality_on_make` | `number` | Lowest shot quality (modeled make probability, 0-1) among the player's made field goals: the hardest make. |
+| `avg_shot_quality_2pt` | `number` | Mean shot quality (modeled make probability, 0-1) of the player's two-point attempts. |
+| `avg_made_shot_quality_2pt` | `number` | Mean shot quality (modeled make probability, 0-1) of the player's made two-point field goals. |
+| `avg_missed_shot_quality_2pt` | `number` | Mean shot quality (modeled make probability, 0-1) of the player's missed two-point field goals. |
+| `avg_shot_quality_3pt` | `number` | Mean shot quality (modeled make probability, 0-1) of the player's three-point attempts. 0 for a player with no three-point attempts. |
+| `avg_made_shot_quality_3pt` | `number` | Mean shot quality (modeled make probability, 0-1) of the player's made three-point field goals. |
+| `avg_missed_shot_quality_3pt` | `number` | Mean shot quality (modeled make probability, 0-1) of the player's missed three-point field goals. |
+| `fg2m` | `number \| bigint` | Two-point field goals made in the season type. |
+| `fg2m_rank` | `number \| bigint` | Meant as the rank of fg2m (1 = the most), but wnba.com fills it with the fg2a rank (equal to fg2a_rank) on every 2025 row (per the producer docs) and every 2026 regular-season row; only the 2026 playoff rows rank fg2m. Rank fg2m yourself. |
+| `fg2a` | `number \| bigint` | Two-point field goals attempted in the season type. |
+| `fg2a_rank` | `number \| bigint` | Rank of fg2a among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `fg3m` | `number \| bigint` | Three-point field goals made in the season type. |
+| `fg3m_rank` | `number \| bigint` | Rank of fg3m among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `fg3a` | `number \| bigint` | Three-point field goals attempted in the season type (0 for a few players). |
+| `fg3a_rank` | `number \| bigint` | Rank of fg3a among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `fgm` | `number \| bigint` | Field goals made in the season type (fg2m + fg3m). |
+| `fgm_rank` | `number \| bigint` | Rank of fgm among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `fga` | `number \| bigint` | Field goals attempted in the season type (fg2a + fg3a); the endpoint lists only players above a server-side volume bar (the 2026 playoff rows go as low as 7). |
+| `fga_rank` | `number \| bigint` | Rank of fga among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `fg_pct` | `number` | Field-goal percentage, fgm / fga, as a decimal (0-1). |
+| `fg_pct_above_expected` | `number` | fg_pct minus avg_shot_quality (to within 0.001): positive = the player made more than the shots' difficulty predicts. |
+| `fg3_pct` | `number` | Three-point percentage, fg3m / fg3a, as a decimal (0-1); 0 when fg3a is 0. |
+| `fg3_pct_above_expected` | `number` | fg3_pct minus avg_shot_quality_3pt (to within 0.001): three-point shooting above the threes' expected rate. |
+| `avg_defensive_hand_height` | `number` | wnba.com's AVGDEFENSIVEHANDHEIGHT, passed through: mean height of the closest defender's hand at the player's shots; unit not published (35.6-83.0 in 2026, well below the NBA table's range; sdv-py's endpoint docs saw WNBA values near 6.5 in an earlier capture, so check the scale per season). |
+| `avg_defender_ball_distance` | `number` | wnba.com's AVGDEFENDERBALLDISTANCE, passed through: mean distance from the closest defender to the ball at the player's shots; unit not published (22.6-59.1 in 2026; sdv-py's endpoint docs saw WNBA values near 3 in an earlier capture). |
+| `avg_shooter_speed` | `number` | wnba.com's AVGSHOOTERSPEED, passed through: the shooter's mean speed at the shot; unit not published (2.1-9.1 in 2026). |
+| `avg_rotation_degrees` | `number` | Mean shooter body rotation at the shot, in degrees (-7.5 to 57.7 on the 2026 regular-season rows); 0.0 on every 2026 playoff row, where avg_rotation_degrees_rank is 1 for everyone. |
+| `avg_defender_pressure_score` | `number` | Mean defender pressure score on the player's attempts, wnba.com's own composite (unpublished formula; 0.76-0.90 in 2026). |
+| `avg_shot_quality_rank` | `number \| bigint` | Rank of avg_shot_quality among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_made_shot_quality_rank` | `number \| bigint` | Rank of avg_made_shot_quality among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_missed_shot_quality_rank` | `number \| bigint` | Rank of avg_missed_shot_quality among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `min_shot_quality_on_make_rank` | `number \| bigint` | Rank of min_shot_quality_on_make among the season type's rows (1 = the lowest value; tied values share a rank), as nba.com ranks it. |
+| `avg_shot_quality_2pt_rank` | `number \| bigint` | Rank of avg_shot_quality_2pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_made_shot_quality_2pt_rank` | `number \| bigint` | Rank of avg_made_shot_quality_2pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_missed_shot_quality_2pt_rank` | `number \| bigint` | Rank of avg_missed_shot_quality_2pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_shot_quality_3pt_rank` | `number \| bigint` | Rank of avg_shot_quality_3pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_made_shot_quality_3pt_rank` | `number \| bigint` | Rank of avg_made_shot_quality_3pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_missed_shot_quality_3pt_rank` | `number \| bigint` | Rank of avg_missed_shot_quality_3pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `fg_pct_rank` | `number \| bigint` | Rank of fg_pct among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `fg_pct_above_expected_rank` | `number \| bigint` | Rank of fg_pct_above_expected among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `fg3_pct_rank` | `number \| bigint` | Rank of fg3_pct among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `fg3_pct_above_expected_rank` | `number \| bigint` | Rank of fg3_pct_above_expected among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_defensive_hand_height_rank` | `number \| bigint` | Rank of avg_defensive_hand_height among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_defender_ball_distance_rank` | `number \| bigint` | Rank of avg_defender_ball_distance among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_shooter_speed_rank` | `number \| bigint` | Rank of avg_shooter_speed among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
+| `avg_rotation_degrees_rank` | `number \| bigint` | Rank of avg_rotation_degrees among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. 1 on every 2026 playoff row (all 0.0 there). |
+| `avg_defender_pressure_score_rank` | `number \| bigint` | Rank of avg_defender_pressure_score among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

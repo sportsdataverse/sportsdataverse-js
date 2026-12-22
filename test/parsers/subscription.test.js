@@ -9,7 +9,7 @@ import {
   pyJsonDumps,
 } from '../../dist/parsers/pff_api.js';
 import { parse_nfl_pro_stats } from '../../dist/parsers/nfl_pro.js';
-import { parse_kenpom_page, cleanName, flattenHeader, dedupeHeaders } from '../../dist/parsers/kenpom.js';
+import { parse_kenpom_page, parse_kenpom_win_probability, cleanName, flattenHeader, dedupeHeaders } from '../../dist/parsers/kenpom.js';
 import { pyIdRows } from '../helpers/parity.mjs';
 
 // Golden-master parity for the subscription-family parsers: every committed
@@ -123,6 +123,66 @@ describe('kenpom parser — parity with sdv-py (pandas.read_html rules)', () => 
     for (const key of Object.keys(py)) sameAsPy(got[key], py[key]);
   });
 
+  for (const page of ['box', 'team']) {
+    it(`parse_kenpom_page(${page}.json) matches sdv-py`, () => {
+      const got = parse_kenpom_page(json('kenpom', `${page}.json`));
+      const py = json('kenpom', `${page}.py.json`);
+      Object.keys(got).should.eql(Object.keys(py));
+      for (const key of Object.keys(py)) sameAsPy(got[key], py[key]);
+    });
+  }
+
+  it('a jersey and a zero-padded column stay text; a non-breaking hyphen is a hyphen (sdv-py\'s own output)', () => {
+    const row = (cells, tag = 'td') => `<tr>${cells.map((c) => `<${tag}>${c}</${tag}>`).join('')}</tr>`;
+    const head = '<tr><th class="number">#</th><th>Code</th><th>FG</th><th>Pts</th></tr>';
+    const box = `<table id="box">${head}${row(['5', '07', '4\u20112', '10'])}${row(['00', '11', '3\u20111', '8'])}${row(['#', 'Code', 'FG', 'Pts'])}</table>`;
+    parse_kenpom_page(box).should.eql({
+      box: [
+        { jersey: '5', code: '07', fg: '4-2', pts: 10 },
+        { jersey: '00', code: '11', fg: '3-1', pts: 8 },
+      ],
+    });
+    // a roster table: blank jersey and player headers, told from player.php's season table by the player link
+    const roster = (link) => `<table id="r"><tr><th></th><th>&nbsp</th><th>Ht</th></tr>${row(['0', link('A'), '6-1'])}${row(['12', link('B'), '6-9'])}</table>`;
+    parse_kenpom_page(roster((n) => `<a href="player.php?p=1">${n}</a>`)).r.map((r) => r.jersey).should.eql(['0', '12']);
+    parse_kenpom_page(roster((n) => n)).r.map((r) => r.column_0).should.eql([0, 12]);
+    // an unquoted jersey in the depth chart is still text; a missing one is null
+    parse_kenpom_page('<script>const players = [{"playerID":"1","Number":5},{"playerID":"2","Number":null}];</script>')
+      .depth_chart.map((r) => r.number).should.eql(['5', null]);
+  });
+
+  it('parse_kenpom_win_probability(win_probability.json) matches sdv-py, whole and by section', () => {
+    const html = json('kenpom', 'win_probability.json');
+    const got = parse_kenpom_win_probability(html);
+    const py = json('kenpom', 'win_probability.py.json');
+    Object.keys(got).should.eql(Object.keys(py));
+    for (const key of Object.keys(py)) {
+      sameAsPy(got[key], py[key]);
+      parse_kenpom_win_probability(html, key).should.eql(got[key]);
+    }
+    parserFor('parse_kenpom_win_probability').should.equal(parse_kenpom_win_probability);
+  });
+
+  it('win probability: quotes, escapes, null and an unreadable number; no runs is an empty table', () => {
+    const html = `<script>var dataset = [{Pd:1,WP:0.5,TL:40,P:'A'},{"Pd":2,"WP":null,"P":"B"}];
+      var data = { gid:'12', year:2026, team1:'Saint Mary\\'s', venue:"The \\"Pit\\"", team2:undefined, score1:'x', dominance:NaN } makeWP();</script>`;
+    const { winprob_dataset: wp, game_data: [game], runs } = parse_kenpom_win_probability(html);
+    wp.map((r) => [r.game_id, r.year, r.period, r.wp, r.time_left, r.possession_team]).should.eql([
+      ['12', 2026, 1, 0.5, 40, 'A'],
+      ['12', 2026, 2, null, null, 'B'],
+    ]);
+    game.should.containEql({ game_id: '12', team1: "Saint Mary's", venue: 'The "Pit"', team2: null, team1score: null, dominance: null });
+    runs.should.eql([]);
+  });
+
+  it('win probability: a page without the script (a bad game id) has no tables; an unknown section throws', () => {
+    for (const bad of ['<html></html>', '', null, {}]) {
+      parse_kenpom_win_probability(bad).should.eql({});
+      parse_kenpom_win_probability(bad, 'runs').should.eql([]);
+    }
+    (() => parse_kenpom_win_probability('', 'nope')).should.throw(/unknown section 'nope'\. Choose one of \["winprob_dataset","game_data","runs"\]/);
+  });
+
   it('the repeated 2-row thead flattens to short, unique names with _rk twins', () => {
     const t = parse_kenpom_page(readFileSync(fixture('kenpom', 'ratings_2025.trim.html'), 'utf8')).ratings_table;
     const cols = Object.keys(t[0]);
@@ -180,7 +240,7 @@ describe('kenpom parser — parity with sdv-py (pandas.read_html rules)', () => 
       ],
       depth_chart: [
         {
-          player_id: 123, name: 'Cooper Flagg', year: 'Fr', height: '6-9', weight: 205, pct_pg: 0, pct_sg: 0,
+          player_id: '123', name: 'Cooper Flagg', year: 'Fr', height: '6-9', weight: 205, pct_pg: 0, pct_sg: 0,
           pct_sf: 40, pct_pf: 60, pct_c: 0, pct_poss: 100, fta: 120, fg2_a: 200, fg3_a: 80,
         },
       ],

@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@ab566ac7ee19a1865091a40ac5a840779e7ace3c
+# VENDORED from sportsdataverse/sportsdataverse-py@3fa88e8fe803ecd8bad145dc05a7e02247d70789
 # tools/codegen/endpoints/pff_api.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/pff_api.yaml; shared changes land in sdv-py first.
@@ -831,7 +831,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -851,7 +851,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -864,7 +864,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -884,7 +884,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -897,7 +897,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -917,7 +917,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -930,7 +930,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -950,7 +950,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -963,7 +963,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -983,7 +983,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -996,7 +996,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1016,7 +1016,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1029,7 +1029,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1049,7 +1049,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1062,7 +1062,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1082,7 +1082,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1095,7 +1095,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1115,7 +1115,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1128,7 +1128,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1148,7 +1148,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1161,7 +1161,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1181,7 +1181,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1194,7 +1194,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1214,7 +1214,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1227,7 +1227,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1247,7 +1247,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1260,7 +1260,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1280,7 +1280,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1293,7 +1293,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1313,7 +1313,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1326,7 +1326,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1346,7 +1346,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1359,7 +1359,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1379,7 +1379,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1392,7 +1392,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1412,7 +1412,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1425,7 +1425,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1445,7 +1445,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1458,7 +1458,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1478,7 +1478,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1491,7 +1491,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1511,7 +1511,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1524,7 +1524,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1544,7 +1544,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1557,7 +1557,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1577,7 +1577,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1590,7 +1590,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1610,7 +1610,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1623,7 +1623,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1643,7 +1643,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1656,7 +1656,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1676,7 +1676,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1689,7 +1689,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1709,7 +1709,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1722,7 +1722,7 @@ endpoints:
     league: nfl
     season: '2022'
   extra_params:
-  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognised; anything else is rejected.
+  - description: League slug for the leaderboard commands — exactly nfl, ncaa, hs, aaf and ufl are recognized; anything else is rejected.
     name: league
     query_key: league
     type: str
@@ -1742,7 +1742,7 @@ endpoints:
     name: game_id
     query_key: game_id
     type: int
-  - description: NCAA division fan-out, facet family only, and **only honoured when league=ncaa** — for any other league it is ignored entirely.
+  - description: NCAA division fan-out, facet family only, and **only honored when league=ncaa** — for any other league it is ignored entirely.
     name: division
     query_key: division
     type: str
@@ -1906,7 +1906,7 @@ endpoints:
     type: str
   returns_schema: native/pff_api/team_directory
   short: team_directory
-  summary: The league's teams for a season, with ids, slugs, colours and groups
+  summary: The league's teams for a season, with ids, slugs, colors and groups
 - example_args:
     league: nfl
     season: 2022

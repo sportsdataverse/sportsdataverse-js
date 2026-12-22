@@ -3,7 +3,8 @@
 Real API response bodies copied from sportsdataverse-py: the first batch at
 `719de79edb685b89c524f8b4c0c146fea0b53855`, the stats.nba.com / stats.wnba.com / On3
 batch (the captures sdv-py #683 derives those returns tables from, trimmed by its
-`tools/codegen/vendor_captures.py`) at `81eb7e7060de58ec79b6bdf8bbc1a797f9eb537f`.
+`tools/codegen/vendor_captures.py`) at `81eb7e7060de58ec79b6bdf8bbc1a797f9eb537f`, and
+ten later stats captures at `3fa88e8fe803ecd8bad145dc05a7e02247d70789`.
 No synthetic payloads: each file is the sdv-py capture byte for byte, and a
 `*.gz` file is that capture gzipped (`gzip -9 -n`; byte-identical after
 gunzip) to keep the repo small. Capture dates, request URLs and any trimming are
@@ -34,7 +35,7 @@ in the README of the sdv-py source directory named below.
   docs renderer.
 
 Not vendored: captures whose parse is empty in both languages (nothing to verify:
-`playbyplayv3` in both stats families; On3 `drafts`, `people_combine_measurements`,
+WNBA `playbyplayv3`; On3 `drafts`, `people_combine_measurements`,
 `people_person_connections`, `recruitment_recruitment_evaluations`, `recruitments_rpm_picks`),
 On3 `on3_player_rankings` / `on3_team_rankings` (they back sdv-py's deprecated shims, not
 a vendored endpoint),
@@ -485,3 +486,18 @@ At `@81eb7e7060` (one capture per endpoint; the file name is the endpoint short)
 | `on3/recruitments_rpm_summary.json` | `tests/fixtures/on3/recruitments_rpm_summary.json` |  |
 | `on3/transfers_best_available.json.gz` | `tests/fixtures/on3/transfers_best_available.json` | gzipped |
 | `on3/transfers_latest.json.gz` | `tests/fixtures/on3/transfers_latest.json` | gzipped |
+
+At `@3fa88e8fe8`:
+
+| file (under `py/`) | sdv-py source (`@3fa88e8fe8`) | |
+|---|---|---|
+| `nba_stats/endpoints/dunkscoreleaders.json` | `tests/nba/fixtures/cap_dunkscoreleaders_nba.json` |  |
+| `nba_stats/endpoints/gravityleaders.json` | `tests/nba/fixtures/cap_gravityleaders_nba.json` |  |
+| `nba_stats/endpoints/handlescore.json` | `tests/nba/fixtures/cap_handlescore_nba.json` |  |
+| `nba_stats/endpoints/iststandings.json` | `tests/fixtures/nba_stats/endpoints/iststandings.json` |  |
+| `nba_stats/endpoints/leverageleaders.json` | `tests/nba/fixtures/cap_leverageleaders_nba.json` |  |
+| `nba_stats/endpoints/playbyplayv3.json.gz` | `tests/fixtures/nba_engine/0021700520/playbyplayv3.json.gz` |  |
+| `nba_stats/endpoints/shotqualityleaders.json` | `tests/nba/fixtures/cap_shotqualityleaders_nba.json` |  |
+| `nba_stats/endpoints/zonedefenseteamleaders.json` | `tests/nba/fixtures/cap_zonedefenseteamleaders_nba.json` |  |
+| `wnba_stats/endpoints/gravityleaders.json` | `tests/nba/fixtures/cap_gravityleaders_wnba.json` |  |
+| `wnba_stats/endpoints/shotqualityleaders.json` | `tests/nba/fixtures/cap_shotqualityleaders_wnba.json` |  |

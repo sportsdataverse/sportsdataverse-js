@@ -1,0 +1,24 @@
+# Columns of sdv-py's `parse_athlete_vs_athlete` at the vendor pin (tools/codegen/vendor/upstream/schemas/athlete_vs_athlete.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# One row per stat of a Core v2 athlete-versus-athlete matchup.
+schema: athlete_vs_athlete
+kind: dataframe
+columns:
+- name: athlete_id
+  type: character
+- name: opposing_athlete_id
+  type: character
+- name: split_name
+  type: character
+- name: category_name
+  type: character
+- name: stat_name
+  type: character
+- name: stat_abbreviation
+  type: character
+- name: stat_value
+  type: double
+- name: stat_display_value
+  type: character
+- name: stat_description
+  type: character

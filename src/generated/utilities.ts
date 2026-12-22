@@ -222,6 +222,7 @@ export const UTILITY_CATEGORIES: Record<string, UtilityCategory> = {
   "parseScoreString": "models",
   "parse_asa_goals_added_tables": "parsers",
   "parse_kenpom_page": "parsers",
+  "parse_kenpom_win_probability": "parsers",
   "parse_mls_match_tables": "parsers",
   "parse_mls_standings_tables": "parsers",
   "parse_nfl_pro_stats": "parsers",

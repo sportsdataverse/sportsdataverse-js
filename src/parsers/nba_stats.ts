@@ -2,7 +2,8 @@
 // port of `sportsdataverse/nba/nba_stats_parsers.py` (`parse_nba_stats_result_sets`
 // and the helpers behind it): one generic parser handles every endpoint, including
 // the family's non-uniform shapes (shot-location 2-level headers, scoreboardv3,
-// scheduleleaguev2, the *v3 boxscore family and the video endpoints' dict envelope).
+// scheduleleaguev2, playbyplayv3, the *v3 boxscore family, the Inside the Game row lists,
+// the NBA Cup standings and the video endpoints' dict envelope).
 //
 // Contract: a single result set -> rows; several -> `{ [name]: rows }`; empty or
 // malformed input -> `[]` (never throws). Columns are snake_cased with sdv-py's
@@ -175,6 +176,71 @@ function leagueScheduleResultSet(ls: Row): ResultSet {
   return setFromRowsSorted("SeasonGames", rows);
 }
 
+/** `playbyplayv3` (`{ meta, game: { gameId, videoAvailable, actions } }`): one row per action. */
+function playByPlayV3ResultSet(game: Row): ResultSet {
+  const meta: Row = {};
+  for (const [k, v] of Object.entries(game)) if (!isNested(v)) meta[k] = v;
+  return setFromRows("PlayByPlay", (game.actions as unknown[]).filter(isObj).map((a) => ({ ...meta, ...stringifyNested(a) })));
+}
+
+const stringifyNested = (row: Row): Row =>
+  Object.fromEntries(Object.entries(row).map(([k, v]) => [k, isNested(v) ? pyJson(v) : v]));
+
+/** Inside the Game bodies are `{ params, <key>: [{row}, ...] }`: payload key -> result-set name. */
+const ROW_LIST_SETS: Record<string, string> = {
+  shots: "Shots", // shotqualityleaders
+  leaders: "Leaders", // gravityleaders, leverageleaders
+  teamZoneDefense: "TeamZoneDefense", // zonedefenseteamleaders
+  handleScores: "HandleScores", // handlescore
+  dunks: "Dunks", // dunkscoreleaders
+};
+/** Run-together upper-case keys of those rows, as every other endpoint spells them. */
+const ROW_LIST_ID_KEYS: Record<string, string> = {
+  PLAYERID: "PLAYER_ID",
+  PLAYERNAME: "PLAYER_NAME",
+  FIRSTNAME: "FIRST_NAME",
+  LASTNAME: "LAST_NAME",
+  JERSEYNUM: "JERSEY_NUM",
+  TEAMID: "TEAM_ID",
+  TEAMABBREVIATION: "TEAM_ABBREVIATION",
+  TEAMNAME: "TEAM_NAME",
+  TEAMCITY: "TEAM_CITY",
+};
+
+/** A result set from a flat list of row objects; never renames onto a key the rows already carry. */
+function rowListResultSet(name: string, records: Row[]): ResultSet {
+  const set = setFromRows(name, records.map(stringifyNested));
+  const headers = set.headers as string[];
+  const rename = (h: string): boolean => Object.hasOwn(ROW_LIST_ID_KEYS, h) && !headers.includes(ROW_LIST_ID_KEYS[h]);
+  return { ...set, headers: headers.map((h) => (rename(h) ? ROW_LIST_ID_KEYS[h] : h)) };
+}
+
+/** The row list of an Inside the Game body; `typeGrouping` (its echoed `type`) goes on every row that lacks it. */
+function insideTheGameResultSet(raw: Row, key: string): ResultSet {
+  const records = (raw[key] as unknown[]).filter(isObj);
+  const carried = records.some((r) => Object.keys(r).some((k) => k.replaceAll("_", "").toLowerCase() === "typegrouping"));
+  const grouping = typeof raw.typeGrouping === "string" && !carried ? { TYPE_GROUPING: raw.typeGrouping } : {};
+  return rowListResultSet(ROW_LIST_SETS[key], records.map((r) => ({ ...r, ...grouping })));
+}
+
+/**
+ * `iststandings` (the NBA Cup): one row per team, its group games spread over numbered
+ * columns (`gameId1` ... `outcome4`, `nba_api`'s `ISTStandings` names).
+ */
+function cupStandingsResultSet(raw: Row): ResultSet {
+  const rows = (raw.teams as unknown[]).filter(isObj).map((team) => {
+    const { games, ...rest } = team;
+    const row: Row = { leagueId: raw.leagueId ?? null, seasonYear: raw.seasonYear, ...rest };
+    (Array.isArray(games) ? games : []).forEach((game, i) => {
+      if (!isObj(game)) return;
+      const { gameNumber, ...cells } = game;
+      for (const [k, v] of Object.entries(cells)) row[`${k}${gameNumber || i + 1}`] = v;
+    });
+    return row;
+  });
+  return rowListResultSet("Standings", rows);
+}
+
 function resultSets(raw: Row): ResultSet[] {
   if (Array.isArray(raw.resultSets)) return raw.resultSets;
   if (isObj(raw.resultSets)) {
@@ -187,8 +253,15 @@ function resultSets(raw: Row): ResultSet[] {
   if (isObj(raw.leagueSchedule) && Array.isArray(raw.leagueSchedule.gameDates)) {
     return [leagueScheduleResultSet(raw.leagueSchedule)];
   }
+  if (isObj(raw.game) && Array.isArray(raw.game.actions)) return [playByPlayV3ResultSet(raw.game)];
   for (const [key, val] of Object.entries(raw)) {
     if (key.startsWith("boxScore") && isObj(val)) return boxscoreV3ResultSets(val);
+  }
+  // only when it is the payload's ONLY list: a multi-list body (an ESPN summary's `leaders`) is not one of these
+  const lists = Object.keys(raw).filter((k) => Array.isArray(raw[k]));
+  if (lists.length === 1) {
+    if (Object.hasOwn(ROW_LIST_SETS, lists[0])) return [insideTheGameResultSet(raw, lists[0])];
+    if (lists[0] === "teams" && "seasonYear" in raw) return [cupStandingsResultSet(raw)];
   }
   return [];
 }

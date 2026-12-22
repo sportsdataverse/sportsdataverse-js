@@ -8,14 +8,14 @@
       "rate": 1
     },
     "cbs": {
-      "filled": 178,
+      "filled": 185,
       "total": 186,
-      "rate": 0.957
+      "rate": 0.9946
     },
     "espn": {
-      "filled": 8725,
-      "total": 11067,
-      "rate": 0.7884
+      "filled": 14190,
+      "total": 16532,
+      "rate": 0.8583
     },
     "fox": {
       "filled": 193,
@@ -28,9 +28,9 @@
       "rate": 1
     },
     "loaders": {
-      "filled": 16987,
-      "total": 17272,
-      "rate": 0.9835
+      "filled": 19188,
+      "total": 19302,
+      "rate": 0.9941
     },
     "mlb": {
       "filled": 1605,
@@ -43,14 +43,14 @@
       "rate": 1
     },
     "mls_api": {
-      "filled": 384,
+      "filled": 386,
       "total": 392,
-      "rate": 0.9796
+      "rate": 0.9847
     },
     "nba_stats": {
-      "filled": 10867,
-      "total": 11177,
-      "rate": 0.9723
+      "filled": 11018,
+      "total": 11225,
+      "rate": 0.9816
     },
     "nfl_api": {
       "filled": 304,
@@ -68,24 +68,24 @@
       "rate": 0.9842
     },
     "nhl_edge": {
-      "filled": 1035,
-      "total": 1109,
-      "rate": 0.9333
+      "filled": 1108,
+      "total": 1182,
+      "rate": 0.9374
     },
     "nhl_records": {
-      "filled": 889,
-      "total": 908,
-      "rate": 0.9791
+      "filled": 916,
+      "total": 935,
+      "rate": 0.9797
     },
     "nhl_stats_rest": {
-      "filled": 228,
+      "filled": 229,
       "total": 230,
-      "rate": 0.9913
+      "rate": 0.9957
     },
     "nwsl_api": {
-      "filled": 264,
+      "filled": 267,
       "total": 272,
-      "rate": 0.9706
+      "rate": 0.9816
     },
     "odds_api": {
       "filled": 109,
@@ -113,9 +113,9 @@
       "rate": 1
     },
     "sports247_site_pages": {
-      "filled": 311,
+      "filled": 321,
       "total": 373,
-      "rate": 0.8338
+      "rate": 0.8606
     },
     "torvik": {
       "filled": 228,
@@ -123,14 +123,14 @@
       "rate": 1
     },
     "wnba_stats": {
-      "filled": 9940,
+      "filled": 10018,
       "total": 10209,
-      "rate": 0.9737
+      "rate": 0.9813
     },
     "yahoo": {
-      "filled": 546,
+      "filled": 574,
       "total": 906,
-      "rate": 0.6026
+      "rate": 0.6336
     },
     "yahoo_scores": {
       "filled": 112,
@@ -139,9 +139,9 @@
     }
   },
   "totals": {
-    "filled": 66805,
-    "total": 70634,
-    "rate": 0.9458
+    "filled": 74851,
+    "total": 78277,
+    "rate": 0.9562
   },
   "breaking_pages": 271
 }

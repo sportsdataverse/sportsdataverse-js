@@ -86,7 +86,7 @@ export async function callFlat(
   params: Record<string, any> = {}
 ): Promise<any> {
   if (def.deprecated) {
-    const name = `${def.api}_${def.short}`;
+    const name = def.publicName ?? `${def.api}_${def.short}`;
     warnOnce(`endpoint:${name}`, `${name}() is deprecated: ${def.deprecated}`, {
       type: "DeprecationWarning",
       code: DEPRECATED_ENDPOINT_CODE,

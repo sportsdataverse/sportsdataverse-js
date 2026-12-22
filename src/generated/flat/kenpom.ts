@@ -474,7 +474,7 @@ const GAME_ATTRIBUTES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://kenpom.com/game_attrs.php`
  *
  * @param params.year - `number | string` — Season as a 4-digit ENDING year.
- * @param params.attribute - `number | string` — Attribute slug, e.g. ThrillScore, Comeback, FanMatch, Upsets, Busts, MinutesPlayed, PossessionLength, LeadChanges.
+ * @param params.attribute - `number | string` — Attribute slug, one of Excitement, Tension, Dominance, Comeback, MinWP, FanMatch, Upsets, Busts or Window (the page's own links, 2026-12-15); KenPom answers any other slug with the current season's Excitement list.
  * @param params.email - `string` — KenPom account e-mail; falls back to `KENPOM_EMAIL` / `KP_USER` / `SDV_KENPOM_EMAIL`.
  * @param params.password - `string` — KenPom password; falls back to `KENPOM_PW` / `KENPOM_PASSWORD` / `KP_PW` / `SDV_KENPOM_PW`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
@@ -1149,7 +1149,7 @@ const WIN_PROBABILITY_DEF: WrapperDef = {
       "queryKey": "y"
     }
   ],
-  "parser": "parse_kenpom_page",
+  "parser": "parse_kenpom_win_probability",
   "auth": true
 };
 
@@ -1163,7 +1163,7 @@ const WIN_PROBABILITY_DEF: WrapperDef = {
  * @param params.email - `string` — KenPom account e-mail; falls back to `KENPOM_EMAIL` / `KP_USER` / `SDV_KENPOM_EMAIL`.
  * @param params.password - `string` — KenPom password; falls back to `KENPOM_PW` / `KENPOM_PASSWORD` / `KP_PW` / `SDV_KENPOM_PW`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @param params.section - `string` — (with `parsed: true`) the table to return: a table id on the page (e.g. `ratings_table`; team.php: `schedule_table`, `player_table`, `depth_chart`). Default: every table, as a dict; an unknown name throws, listing the valid ones.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: `winprob_dataset`, `game_data`, `runs`. Default: every table, as a dict; an unknown name throws, listing the valid ones.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mbb.kenpomWinProbability({});
  * @see https://js.sportsdataverse.org/docs/mbb/reference/native#native-api--kenpom

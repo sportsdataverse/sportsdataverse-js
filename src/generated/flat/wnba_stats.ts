@@ -123,6 +123,7 @@ import type {
   WnbaStatsGamerotationTables,
   WnbaStatsGamerotationAwayTeamRow,
   WnbaStatsGamerotationHomeTeamRow,
+  WnbaStatsGravityleadersRow,
   WnbaStatsHomepageleadersTables,
   WnbaStatsHomepageleadersHomePageLeadersRow,
   WnbaStatsHomepageleadersLeagueAverageRow,
@@ -308,6 +309,7 @@ import type {
   WnbaStatsShotchartlineupdetailTables,
   WnbaStatsShotchartlineupdetailShotChartLineupDetailRow,
   WnbaStatsShotchartlineupdetailShotChartLineupLeagueAverageRow,
+  WnbaStatsShotqualityleadersRow,
   WnbaStatsTeamdashboardbyclutchTables,
   WnbaStatsTeamdashboardbyclutchOverallTeamDashboardRow,
   WnbaStatsTeamdashboardbyclutchLast5Min5PointTeamDashboardRow,
@@ -2865,11 +2867,11 @@ const GRAVITYLEADERS_DEF: WrapperDef = {
  * @param params.team_id_nullable - `number | string` — Team filter; `0` (the default) for every team; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<WnbaStatsGravityleadersRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.wnba.wnbaStatsGravityleaders({});
  * @see https://js.sportsdataverse.org/docs/wnba/reference/native#native-api--wnba-stats-api-statswnbacom
  */
-export const wnbaStatsGravityleaders: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsGravityleadersParams> = (params: WrapperParams = {}) => callFlat(GRAVITYLEADERS_DEF, params);
+export const wnbaStatsGravityleaders: SectionedWrapper<WnbaStatsGravityleadersRow[] | ParsedTables, {}, WnbaStatsGravityleadersParams> = (params: WrapperParams = {}) => callFlat(GRAVITYLEADERS_DEF, params);
 /** snake_case alias of {@link wnbaStatsGravityleaders} (py/R parity). */
 export const wnba_stats_gravityleaders = wnbaStatsGravityleaders;
 
@@ -10230,11 +10232,11 @@ const SHOTQUALITYLEADERS_DEF: WrapperDef = {
  * @param params.team_id_nullable - `number | string` — Team filter; `0` (the default) for every team; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<WnbaStatsShotqualityleadersRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.wnba.wnbaStatsShotqualityleaders({});
  * @see https://js.sportsdataverse.org/docs/wnba/reference/native#native-api--wnba-stats-api-statswnbacom
  */
-export const wnbaStatsShotqualityleaders: SectionedWrapper<Row[] | ParsedTables, {}, WnbaStatsShotqualityleadersParams> = (params: WrapperParams = {}) => callFlat(SHOTQUALITYLEADERS_DEF, params);
+export const wnbaStatsShotqualityleaders: SectionedWrapper<WnbaStatsShotqualityleadersRow[] | ParsedTables, {}, WnbaStatsShotqualityleadersParams> = (params: WrapperParams = {}) => callFlat(SHOTQUALITYLEADERS_DEF, params);
 /** snake_case alias of {@link wnbaStatsShotqualityleaders} (py/R parity). */
 export const wnba_stats_shotqualityleaders = wnbaStatsShotqualityleaders;
 

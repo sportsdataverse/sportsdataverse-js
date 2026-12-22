@@ -135,11 +135,11 @@
   ],
   "utilities": {
     "modules": 20,
-    "exports": 208,
+    "exports": 209,
     "categories": {
       "parsers": {
         "modules": 1,
-        "exports": 26
+        "exports": 27
       },
       "analytics": {
         "modules": 2,

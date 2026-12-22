@@ -442,8 +442,8 @@ describe('core/hockeytech_runtime: body classification', () => {
     await get().should.be.rejectedWith(AssetFetchError, { message: /InvalidView error: streaks/ });
   });
 
-  it('an unparseable or empty 200 body -> AssetFetchError (never {})', async () => {
-    for (const body of ['<html><body>Service Unavailable</body></html>', 'Feed type access denied. Contact us', '', null]) {
+  it('an unparseable, empty or bare-scalar 200 body -> AssetFetchError (never {})', async () => {
+    for (const body of ['<html><body>Service Unavailable</body></html>', 'Feed type access denied. Contact us', '', null, 'null', '5', '"x"']) {
       useTransport(() => ({ data: body }));
       const err = await get().should.be.rejectedWith(AssetFetchError);
       err.status.should.equal(200);

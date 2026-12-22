@@ -4,6 +4,12 @@ sidebar_label: Dataset loaders
 sidebar_position: 50
 ---
 
+:::danger Breaking in Unreleased
+
+- **Four cfb usage loaders start later** — `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from 2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws. ([changelog](/CHANGELOG#four-cfb-usage-loaders-start-later))
+
+:::
+
 :::danger Breaking in 4.0.0
 
 - **Integer id columns are decimal strings** — Every id column of integers (`id`, `*_id`, `game_pk`, `playerId`, …) comes back as exact decimal strings on every surface — parsers, producers, loaders, HockeyTech analytics. Compare and join ids as strings; `Number(row.game_id)` for a safe number back. ([changelog](/CHANGELOG#integer-id-columns-are-decimal-strings-everywhere))
@@ -14,7 +20,7 @@ sidebar_position: 50
 
 # `sdv.nfl` — dataset loaders
 
-32 loaders reading the published nflverse data releases / sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+64 loaders reading the published nflverse data releases / sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -55,6 +61,38 @@ sidebar_position: 50
 | [`loadNflTeamGroupSeasons`](#loadnflteamgroupseasons) | [nfl_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_groups) | 1970+ |
 | [`loadNflTeamAliases`](#loadnflteamaliases) | [nfl_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_groups) | one asset |
 | [`loadNflPlayerAliases`](#loadnflplayeraliases) | [nfl_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_groups) | one asset |
+| [`loadNflAdvDefensive`](#loadnfladvdefensive) | [espn_nfl_adv_defensive](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_defensive) | 2002+ |
+| [`loadNflAdvDefensivePlayers`](#loadnfladvdefensiveplayers) | [espn_nfl_adv_defensive_players](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_defensive_players) | 2002+ |
+| [`loadNflAdvDriveScripting`](#loadnfladvdrivescripting) | [espn_nfl_adv_drive_scripting](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_drive_scripting) | 2002+ |
+| [`loadNflAdvDrives`](#loadnfladvdrives) | [espn_nfl_adv_drives](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_drives) | 2002+ |
+| [`loadNflAdvPassing`](#loadnfladvpassing) | [espn_nfl_adv_passing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_passing) | 2002+ |
+| [`loadNflAdvPlayerUsage`](#loadnfladvplayerusage) | [espn_nfl_adv_player_usage](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_player_usage) | 2002+ |
+| [`loadNflAdvPositionGroupTackles`](#loadnfladvpositiongrouptackles) | [espn_nfl_adv_position_group_tackles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_position_group_tackles) | 2014+ |
+| [`loadNflAdvPositionGroupUsage`](#loadnfladvpositiongroupusage) | [espn_nfl_adv_position_group_usage](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_position_group_usage) | 2014+ |
+| [`loadNflAdvReceiving`](#loadnfladvreceiving) | [espn_nfl_adv_receiving](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_receiving) | 2002+ |
+| [`loadNflAdvRushing`](#loadnfladvrushing) | [espn_nfl_adv_rushing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_rushing) | 2002+ |
+| [`loadNflAdvSituational`](#loadnfladvsituational) | [espn_nfl_adv_situational](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_situational) | 2002+ |
+| [`loadNflAdvSpecialists`](#loadnfladvspecialists) | [espn_nfl_adv_specialists](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_specialists) | 2002+ |
+| [`loadNflAdvStBlocks`](#loadnfladvstblocks) | [espn_nfl_adv_st_blocks](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_st_blocks) | 2005+ |
+| [`loadNflAdvStKickers`](#loadnfladvstkickers) | [espn_nfl_adv_st_kickers](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_st_kickers) | 2002+ |
+| [`loadNflAdvStPunters`](#loadnfladvstpunters) | [espn_nfl_adv_st_punters](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_st_punters) | 2002+ |
+| [`loadNflAdvStReturners`](#loadnfladvstreturners) | [espn_nfl_adv_st_returners](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_st_returners) | 2002+ |
+| [`loadNflAdvStTeam`](#loadnfladvstteam) | [espn_nfl_adv_st_team](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_st_team) | 2002+ |
+| [`loadNflAdvTackles`](#loadnfladvtackles) | [espn_nfl_adv_tackles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_tackles) | 2014+ |
+| [`loadNflAdvTeamUsage`](#loadnfladvteamusage) | [espn_nfl_adv_team_usage](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_team_usage) | 2002+ |
+| [`loadNflAdvTurnover`](#loadnfladvturnover) | [espn_nfl_adv_turnover](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_turnover) | 2002+ |
+| [`loadNflDrives`](#loadnfldrives) | [espn_nfl_drives](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_drives) | 2002+ |
+| [`loadNflPlayerBox`](#loadnflplayerbox) | [espn_nfl_player_box](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_player_box) | 2002+ |
+| [`loadNflEspnDepthCharts`](#loadnflespndepthcharts) | [espn_nfl_depthcharts](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_depthcharts) | 2026+ |
+| [`loadNflDefenseVsPosition`](#loadnfldefensevsposition) | [nfl_defense_vs_position](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_defense_vs_position) | 1999+ |
+| [`loadNflLeagueAverages`](#loadnflleagueaverages) | [nfl_league_averages](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_league_averages) | 1999+ |
+| [`loadNflMetricCurves`](#loadnflmetriccurves) | [nfl_metric_curves](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_metric_curves) | 1999+ |
+| [`loadNflPlayerPercentiles`](#loadnflplayerpercentiles) | [nfl_player_percentiles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_player_percentiles) | 1999+ |
+| [`loadNflReceiving`](#loadnflreceiving) | [nfl_receiving](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_receiving) | 1999+ |
+| [`loadNflRollingWindows`](#loadnflrollingwindows) | [nfl_rolling_windows](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_rolling_windows) | 2002+ |
+| [`loadNflRushing`](#loadnflrushing) | [nfl_rushing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_rushing) | 1999+ |
+| [`loadNflTeamAdjustmentLedger`](#loadnflteamadjustmentledger) | [nfl_team_adjustment_ledger](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_adjustment_ledger) | 1999+ |
+| [`loadNflTeamOpponentSplits`](#loadnflteamopponentsplits) | [nfl_team_opponent_splits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_opponent_splits) | 1999+ |
 
 ## `loadNflPbp`
 
@@ -967,7 +1005,7 @@ const rows = await sdv.nfl.loadNflRatingsWeekly({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `season` | `number \| bigint` | 4 digit number indicating to which season(s) the specified timeframe belongs to. |
-| `team_id` | `string` |  |
+| `team_id` | `string` | Team identifier for the club the rating row describes, shown as an abbreviation such as "ARI" or "BUF". Together with season and as_of_week it forms the row key. |
 | `adj_off_epa` | `number` | Opponent-adjusted offensive EPA per play for the team as of this week. |
 | `adj_def_epa` | `number` | Opponent-adjusted defensive EPA per play for the team as of this week (negative is better for the defense). |
 | `adj_st_epa` | `number` | Opponent-adjusted special-teams EPA per play for the team as of this week. |
@@ -1061,10 +1099,10 @@ const rows = await sdv.nfl.loadNflNgs({ seasons: 2024 });
 | `week` | `number \| bigint` | Season week. |
 | `scope` | `string` | Aggregation scope of the row -- "season" for the season-to-date aggregate (always week 0) or "week" for a single week's statboard (week 0 is preseason week 0). |
 | `threshold` | `number \| bigint` | Minimum-attempts qualifying threshold NGS applied to the statboard the row came from (differs between weekly and season scopes). |
-| `games_played` | `number \| bigint` |  |
+| `games_played` | `number \| bigint` | Number of games the player appeared in over the row's scope (e.g., 3). |
 | `player_name` | `string` | Full name of player |
 | `position` | `string` | Primary position as reported by NFL.com |
-| `team_id` | `string` |  |
+| `team_id` | `string` | NFL internal four-digit team id, as a string, of the team on this row (e.g., "0325"). |
 | `player_gsis_id` | `string` | Unique identifier of the player |
 | `player_display_name` | `string` | Full name of the player |
 | `player_short_name` | `string` | Short version of player's name |
@@ -1072,7 +1110,7 @@ const rows = await sdv.nfl.loadNflNgs({ seasons: 2024 });
 | `player_position_group` | `string` | Roster position group the player is listed under (e.g. "QB", "WR", "RB"). |
 | `player_position` | `string` | Position of the player accordinng to NGS |
 | `player_jersey_number` | `number \| bigint` | Player's jersey number |
-| `player_current_team_id` | `string` |  |
+| `player_current_team_id` | `string` | NFL internal four-digit team id, as a zero-padded string, of the player's current team (e.g., "1400"). |
 | `player_season` | `number \| bigint` | Season the embedded player record was resolved against; mirrors season. |
 | `player_gsis_it_id` | `string` | Integer NFL GSIS "IT" player id used by the league's internal tracking systems; a second id alongside the string player_gsis_id. |
 | `player_smart_id` | `string` | NFL "smart id", a UUID-style player identifier shared across NFL data products. |
@@ -1083,7 +1121,7 @@ const rows = await sdv.nfl.loadNflNgs({ seasons: 2024 });
 | `player_ngs_position_group` | `string` | Position group the Next Gen Stats tracking model assigns the player to (e.g. "QB", "WR"). |
 | `player_uniform_number` | `string` | Jersey number as the zero-padded string NGS lists it (e.g. "07"). |
 | `player_status` | `string` | Roster status code of the player at capture time (e.g. "ACT" active, "RES" reserve, "CUT", "DEV" practice squad). |
-| `player_headshot` | `string` |  |
+| `player_headshot` | `string` | URL template for the player's headshot image on the NFL static image host, with a literal "\{formatInstructions\}" placeholder to fill in with image transformation parameters before use. |
 | `attempts` | `number \| bigint` | The number of pass attempts as defined by the NFL. |
 | `completions` | `number \| bigint` | The number of completed passes. |
 | `interceptions` | `number \| bigint` | The number of interceptions thrown. |
@@ -1449,7 +1487,7 @@ const rows = await sdv.nfl.loadNflFtnCharting({ seasons: 2024 });
 Release: [espn_nfl_usage_players](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_players) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_usage_players/usage_players_{season}.parquet`
 
 :::caution[Coverage]
-2005 has no asset: ESPN's 2005 NFL feed carries no play text, so no usage rows exist for it. position_group is null before 2014, when the feed starts carrying participant positions. A season with no asset raises NoDataError.
+Published 2002-2026. position_group is null before 2014, when the feed starts carrying participant positions. A season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -1475,8 +1513,8 @@ const rows = await sdv.nfl.loadNflUsagePlayers({ seasons: 2024 });
 | `pos_team_id` | `string` | ESPN team id of the possession team (offense); joins to the ESPN teams and schedule datasets on team_id. |
 | `pos_team` | `string` | Display name of the possession team (offense), as carried on the released play-by-play (e.g. "Kansas City Chiefs", "Georgia Bulldogs"). |
 | `player_id` | `string` | ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). |
-| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
-| `position_group` | `string` | Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries his most frequent non-null group, so a game with no group does not split his season. |
+| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
+| `position_group` | `string` | Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries their most frequent non-null group, so a game with no group does not split their season. |
 | `rushes` | `number \| bigint` | Rushing attempts on which the player was the rusher, on standing scrimmage plays (plays nullified by penalty are excluded). |
 | `targets` | `number \| bigint` | Pass targets on which the player was the receiver, complete or not, on standing scrimmage plays. |
 | `receptions` | `number \| bigint` | Targets the player caught (completed passes). |
@@ -1484,12 +1522,14 @@ const rows = await sdv.nfl.loadNflUsagePlayers({ seasons: 2024 });
 | `opportunities` | `number \| bigint` | Rushes plus targets -- the denominator of the per-opportunity rates. |
 | `rush_yards` | `number` | Yards gained on the player's rushes (yds_rushed, falling back to the play's statYardage). |
 | `receiving_yards` | `number` | Yards gained on the player's receptions (yds_receiving, falling back to statYardage); an incomplete target adds 0. |
-| `first_downs` | `number \| bigint` | Rushes and targets of the player that created a first down (first_down_created). |
+| `first_downs` | `number \| bigint` | Rushes and targets of the player that created a first down (first_down_created); every touchdown run or catch is one. |
 | `touchdowns` | `number \| bigint` | Rushes and targets of the player that scored an offensive touchdown. |
 | `fd_or_td` | `number \| bigint` | Rushes and targets of the player that produced a first down or an offensive touchdown (a play counts once even when both flags are set). |
 | `explosive_plays` | `number \| bigint` | Rushes and targets of the player flagged EPA_explosive on the play-by-play. |
 | `successful_plays` | `number \| bigint` | Rushes and targets of the player flagged EPA_success (positive EPA) on the play-by-play. |
 | `epa` | `number` | Play EPA summed over the player's rushes and targets. |
+| `rush_epa` | `number` | Play EPA summed over the player's rushes, the rush part of epa (a rush with no EPA adds 0). |
+| `target_epa` | `number` | Play EPA summed over the player's targets, the target part of epa (a target with no EPA adds 0). |
 | `rz_rushes` | `number \| bigint` | Rushes by the player snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). |
 | `rz_targets` | `number \| bigint` | Targets of the player snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the player snapped in the red zone. |
@@ -1500,7 +1540,7 @@ const rows = await sdv.nfl.loadNflUsagePlayers({ seasons: 2024 });
 | `so_touchdowns` | `number \| bigint` | Scoring-opportunity rushes and targets of the player that scored an offensive touchdown. |
 | `third_down_opportunities` | `number \| bigint` | Rushes and targets of the player that came on third down. |
 | `third_down_conversions` | `number \| bigint` | Third-down rushes and targets of the player that converted (a first down or an offensive touchdown). |
-| `third_down_expected` | `number` | Expected third-down conversions for the player: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. |
+| `third_down_expected` | `number` | Expected third-down conversions for the player: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. One curve for seasons up to 2014, another from 2015. |
 | `team_targets` | `number \| bigint` | The team's targets over the same games, counting every standing scrimmage target whether or not a receiver was attributed -- the denominator of target_share. |
 | `team_first_downs` | `number \| bigint` | The team's first downs created on standing scrimmage plays over the same games -- the denominator of first_down_share. |
 | `team_touches` | `number \| bigint` | The team's rushes plus completions over the same games -- the denominator of touch_share. |
@@ -1513,6 +1553,8 @@ const rows = await sdv.nfl.loadNflUsagePlayers({ seasons: 2024 });
 | `so_touchdown_rate` | `number` | so_touchdowns / so_touches; null with no scoring-opportunity touches. |
 | `third_down_rate` | `number` | third_down_conversions / third_down_opportunities; null with no third downs. |
 | `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. |
+| `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes. |
+| `epa_per_target` | `number` | target_epa / targets; null with no targets. |
 | `target_share` | `number` | targets / team_targets: the player's share of the team's targets over the same games. |
 | `first_down_share` | `number` | first_downs / team_first_downs: the player's share of the team's first downs. |
 | `touch_share` | `number` | touches / team_touches: the player's share of the team's touches. |
@@ -1555,12 +1597,14 @@ const rows = await sdv.nfl.loadNflUsagePositionGroups({ seasons: 2024 });
 | `opportunities` | `number \| bigint` | Rushes plus targets -- the denominator of the per-opportunity rates. |
 | `rush_yards` | `number` | Yards gained on the position group's rushes (yds_rushed, falling back to the play's statYardage). |
 | `receiving_yards` | `number` | Yards gained on the position group's receptions (yds_receiving, falling back to statYardage); an incomplete target adds 0. |
-| `first_downs` | `number \| bigint` | Rushes and targets of the position group that created a first down (first_down_created). |
+| `first_downs` | `number \| bigint` | Rushes and targets of the position group that created a first down (first_down_created); every touchdown run or catch is one. |
 | `touchdowns` | `number \| bigint` | Rushes and targets of the position group that scored an offensive touchdown. |
 | `fd_or_td` | `number \| bigint` | Rushes and targets of the position group that produced a first down or an offensive touchdown (a play counts once even when both flags are set). |
 | `explosive_plays` | `number \| bigint` | Rushes and targets of the position group flagged EPA_explosive on the play-by-play. |
 | `successful_plays` | `number \| bigint` | Rushes and targets of the position group flagged EPA_success (positive EPA) on the play-by-play. |
 | `epa` | `number` | Play EPA summed over the position group's rushes and targets. |
+| `rush_epa` | `number` | Play EPA summed over the position group's rushes, the rush part of epa (a rush with no EPA adds 0). |
+| `target_epa` | `number` | Play EPA summed over the position group's targets, the target part of epa (a target with no EPA adds 0). |
 | `rz_rushes` | `number \| bigint` | Rushes by the position group snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). |
 | `rz_targets` | `number \| bigint` | Targets of the position group snapped in the red zone. |
 | `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the position group snapped in the red zone. |
@@ -1571,7 +1615,7 @@ const rows = await sdv.nfl.loadNflUsagePositionGroups({ seasons: 2024 });
 | `so_touchdowns` | `number \| bigint` | Scoring-opportunity rushes and targets of the position group that scored an offensive touchdown. |
 | `third_down_opportunities` | `number \| bigint` | Rushes and targets of the position group that came on third down. |
 | `third_down_conversions` | `number \| bigint` | Third-down rushes and targets of the position group that converted (a first down or an offensive touchdown). |
-| `third_down_expected` | `number` | Expected third-down conversions for the position group: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. |
+| `third_down_expected` | `number` | Expected third-down conversions for the position group: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. One curve for seasons up to 2014, another from 2015. |
 | `team_targets` | `number \| bigint` | The team's targets over the same games, counting every standing scrimmage target whether or not a receiver was attributed -- the denominator of target_share. |
 | `team_first_downs` | `number \| bigint` | The team's first downs created on standing scrimmage plays over the same games -- the denominator of first_down_share. |
 | `team_touches` | `number \| bigint` | The team's rushes plus completions over the same games -- the denominator of touch_share. |
@@ -1584,6 +1628,8 @@ const rows = await sdv.nfl.loadNflUsagePositionGroups({ seasons: 2024 });
 | `so_touchdown_rate` | `number` | so_touchdowns / so_touches; null with no scoring-opportunity touches. |
 | `third_down_rate` | `number` | third_down_conversions / third_down_opportunities; null with no third downs. |
 | `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. |
+| `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes. |
+| `epa_per_target` | `number` | target_epa / targets; null with no targets. |
 | `target_share` | `number` | targets / team_targets: the position group's share of the team's targets over the same games. |
 | `first_down_share` | `number` | first_downs / team_first_downs: the position group's share of the team's first downs. |
 | `touch_share` | `number` | touches / team_touches: the position group's share of the team's touches. |
@@ -1619,8 +1665,8 @@ const rows = await sdv.nfl.loadNflUsageTackles({ seasons: 2024 });
 | `def_pos_team_id` | `string` | ESPN team id of the play's defense (the NFL build passes no game roster, so a tackle is not moved to the tackler's own team); joins to the ESPN teams dataset on team_id. |
 | `def_pos_team` | `string` | Display name of the play's defense. The NFL build passes no game roster, so every tackle stays with the play's defense, including kickoff / punt coverage tackles and tackles after a turnover. |
 | `player_id` | `string` | ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). |
-| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
-| `position_group` | `string` | Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries his most frequent non-null group, so a game with no group does not split his season. |
+| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
+| `position_group` | `string` | Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries their most frequent non-null group, so a game with no group does not split their season. |
 | `tackles` | `number \| bigint` | Solo tackles credited to the player in the play participants (tackler_player_ids). |
 | `assists` | `number \| bigint` | Assisted tackles credited to the player in the play participants (assisted_by_player_ids). |
 | `scrimmage_tackle_points` | `number` | tackle_points (tackles plus 0.5 times assists) earned on the defense's own standing scrimmage snaps only -- kickoff, punt and field-goal coverage, plays a penalty wiped out and tackles after a turnover are excluded; tackle_share's numerator. |
@@ -1675,7 +1721,7 @@ const rows = await sdv.nfl.loadNflUsagePositionGroupTackles({ seasons: 2024 });
 Release: [espn_nfl_usage_teams](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_teams) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_usage_teams/usage_teams_{season}.parquet`
 
 :::caution[Coverage]
-Published 2002-2026 (2005 is built from ESPN's play-text-less 2005 feed, so it is thin). A season with no asset raises NoDataError.
+Published 2002-2026. A season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -1704,14 +1750,14 @@ const rows = await sdv.nfl.loadNflUsageTeams({ seasons: 2024 });
 | `rushes` | `number \| bigint` | Rushing plays among the standing scrimmage plays. |
 | `targets` | `number \| bigint` | Pass plays with a targeted receiver (the target flag). |
 | `completions` | `number \| bigint` | Completed passes among the standing scrimmage plays. |
-| `first_downs` | `number \| bigint` | Scrimmage plays that created a first down (first_down_created). |
+| `first_downs` | `number \| bigint` | Scrimmage plays that created a first down (first_down_created); every touchdown run or catch is one. |
 | `touchdowns` | `number \| bigint` | Scrimmage plays that scored an offensive touchdown. |
 | `explosive_plays` | `number \| bigint` | Scrimmage plays flagged EPA_explosive on the play-by-play. |
 | `successful_plays` | `number \| bigint` | Scrimmage plays flagged EPA_success (positive EPA) on the play-by-play. |
 | `epa` | `number` | Play EPA summed over the standing scrimmage plays. |
-| `third_down_opportunities` | `number \| bigint` | Third-down scrimmage plays with a known distance. |
+| `third_down_opportunities` | `number \| bigint` | Standing third-down scrimmage plays with a known distance plus third-down kneels. Kneels count only as attempts and are excluded from expected conversions. |
 | `third_down_conversions` | `number \| bigint` | Third-down plays that produced a first down or an offensive touchdown. |
-| `third_down_expected` | `number` | Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. |
+| `third_down_expected` | `number` | Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. One curve for seasons up to 2014, another from 2015. |
 | `rz_plays` | `number \| bigint` | Scrimmage plays snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). |
 | `rz_successes` | `number \| bigint` | Red-zone plays flagged EPA_success. |
 | `rz_epa` | `number` | Play EPA summed over the red-zone plays. |
@@ -1719,7 +1765,7 @@ const rows = await sdv.nfl.loadNflUsageTeams({ seasons: 2024 });
 | `rz_targets` | `number \| bigint` | Red-zone pass plays with a targeted receiver. |
 | `rz_rushes` | `number \| bigint` | Red-zone rushing plays. |
 | `rz_trips` | `number \| bigint` | Drives with at least one red-zone play. |
-| `rz_points` | `number` | Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives that reached the red zone. |
+| `rz_points` | `number` | Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives that reached the red zone. |
 | `so_plays` | `number \| bigint` | Scrimmage plays snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). |
 | `so_successes` | `number \| bigint` | Scoring-opportunity plays flagged EPA_success. |
 | `so_epa` | `number` | Play EPA summed over the scoring-opportunity plays. |
@@ -1727,7 +1773,7 @@ const rows = await sdv.nfl.loadNflUsageTeams({ seasons: 2024 });
 | `so_targets` | `number \| bigint` | Scoring-opportunity pass plays with a targeted receiver. |
 | `so_rushes` | `number \| bigint` | Scoring-opportunity rushing plays. |
 | `so_trips` | `number \| bigint` | Drives with at least one play snapped in scoring-opportunity territory (the opponent's 40). |
-| `so_points` | `number` | Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives that reached the opponent's 40. |
+| `so_points` | `number` | Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives that reached the opponent's 40. |
 | `games` | `number` | Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. |
 | `success_rate` | `number` | successful_plays / plays; null with no plays. |
 | `explosive_rate` | `number` | explosive_plays / plays; null with no plays. |
@@ -1748,7 +1794,7 @@ const rows = await sdv.nfl.loadNflUsageTeams({ seasons: 2024 });
 Release: [espn_nfl_usage_drive_scripting](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_drive_scripting) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_usage_drive_scripting/usage_drive_scripting_{season}.parquet`
 
 :::caution[Coverage]
-Published 2002-2026 (2005 is thin: ESPN's 2005 feed carries no play text). A season with no asset raises NoDataError.
+Published 2002-2026. A season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -1779,7 +1825,7 @@ const rows = await sdv.nfl.loadNflUsageDriveScripting({ seasons: 2024 });
 | `epa` | `number` | Play EPA summed over those drives. |
 | `successes` | `number \| bigint` | Plays flagged EPA_success on those drives. |
 | `yards` | `number` | statYardage summed over the plays on those drives. |
-| `points` | `number` | Drive points (touchdown 7, field goal 3, from drive.result) summed over those drives. |
+| `points` | `number` | Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over those drives. |
 | `touchdowns` | `number \| bigint` | Drives that included an offensive touchdown play. |
 | `scoring_opps` | `number \| bigint` | Drives that reached scoring-opportunity territory (a play snapped 40 or fewer yards from the end zone). |
 | `games` | `number` | Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. |
@@ -1795,7 +1841,7 @@ const rows = await sdv.nfl.loadNflUsageDriveScripting({ seasons: 2024 });
 Release: [espn_nfl_usage_st_kickers](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_st_kickers) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_usage_st_kickers/usage_st_kickers_{season}.parquet`
 
 :::caution[Coverage]
-No asset for 2005-2007 (2005 has no play text upstream); a season with no asset raises NoDataError.
+Published 2002-2026; a season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -1821,7 +1867,7 @@ const rows = await sdv.nfl.loadNflUsageStKickers({ seasons: 2024 });
 | `pos_team_id` | `string` | ESPN team id of the kicking team (the kicker's own team); joins to the ESPN teams and schedule datasets on team_id. |
 | `pos_team` | `string` | Display name of the kicking team (the kicker's own team), as carried on the released play-by-play (e.g. "Kansas City Chiefs", "Georgia Bulldogs"). |
 | `player_id` | `string` | ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). |
-| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
+| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
 | `kickoffs` | `number \| bigint` | Kickoffs by the kicker that stood (kicks nullified by penalty are excluded). |
 | `kickoff_yards` | `number` | Kickoff distance summed over the kickoffs (yds_kickoff). |
 | `kickoff_touchbacks` | `number \| bigint` | Kickoffs that resulted in a touchback. |
@@ -1856,7 +1902,7 @@ const rows = await sdv.nfl.loadNflUsageStKickers({ seasons: 2024 });
 Release: [espn_nfl_usage_st_punters](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_st_punters) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_usage_st_punters/usage_st_punters_{season}.parquet`
 
 :::caution[Coverage]
-No asset for 2005-2007 (2005 has no play text upstream); a season with no asset raises NoDataError.
+Published 2002-2026; a season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -1882,7 +1928,7 @@ const rows = await sdv.nfl.loadNflUsageStPunters({ seasons: 2024 });
 | `pos_team_id` | `string` | ESPN team id of the punting team (the punter's own team); joins to the ESPN teams and schedule datasets on team_id. |
 | `pos_team` | `string` | Display name of the punting team (the punter's own team), as carried on the released play-by-play (e.g. "Kansas City Chiefs", "Georgia Bulldogs"). |
 | `player_id` | `string` | ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). |
-| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
+| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
 | `punts` | `number \| bigint` | Punts by the punter that stood (punts nullified by penalty are excluded). |
 | `punt_yards` | `number` | Gross punt distance summed over the punts (yds_punted). |
 | `punt_touchbacks` | `number \| bigint` | Punts that resulted in a touchback. |
@@ -1908,7 +1954,7 @@ const rows = await sdv.nfl.loadNflUsageStPunters({ seasons: 2024 });
 Release: [espn_nfl_usage_st_returners](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_st_returners) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_usage_st_returners/usage_st_returners_{season}.parquet`
 
 :::caution[Coverage]
-No asset for 2005-2007 (2005 has no play text upstream); a season with no asset raises NoDataError.
+Published 2002-2026; a season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -1934,7 +1980,7 @@ const rows = await sdv.nfl.loadNflUsageStReturners({ seasons: 2024 });
 | `pos_team_id` | `string` | ESPN team id of the returning team (the returner's own team); joins to the ESPN teams and schedule datasets on team_id. |
 | `pos_team` | `string` | Display name of the returning team (the returner's own team), as carried on the released play-by-play (e.g. "Kansas City Chiefs", "Georgia Bulldogs"). |
 | `player_id` | `string` | ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). |
-| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
+| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
 | `kick_returns` | `number \| bigint` | Kickoff returns by the returner (kickoffs that were neither a touchback, onside, out of bounds nor fair caught). |
 | `kick_return_yards` | `number` | Kickoff return yards summed over the returns (yds_kickoff_return). |
 | `kick_return_tds` | `number \| bigint` | Kickoff returns that scored a touchdown. |
@@ -1954,7 +2000,7 @@ const rows = await sdv.nfl.loadNflUsageStReturners({ seasons: 2024 });
 Release: [espn_nfl_usage_st_blocks](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_st_blocks) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_usage_st_blocks/usage_st_blocks_{season}.parquet`
 
 :::caution[Coverage]
-Published from 2007 (no block participants earlier); a season with no asset raises NoDataError.
+Published from 2005 (no block participants earlier); a season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -1980,7 +2026,7 @@ const rows = await sdv.nfl.loadNflUsageStBlocks({ seasons: 2024 });
 | `def_pos_team_id` | `string` | ESPN team id of the team that made the block (the defense on the kick). |
 | `def_pos_team` | `string` | Display name of the team that made the block (the defense on the kick). |
 | `player_id` | `string` | ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). |
-| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
+| `player_name` | `string` | Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). |
 | `punt_blocks` | `number \| bigint` | Punts the player blocked (credited as the punt_block_player on the play). |
 | `fg_blocks` | `number \| bigint` | Field-goal attempts the player blocked (credited as the fg_block_player on the play). |
 | `blocks` | `number \| bigint` | punt_blocks plus fg_blocks. |
@@ -1991,7 +2037,7 @@ const rows = await sdv.nfl.loadNflUsageStBlocks({ seasons: 2024 });
 Release: [espn_nfl_usage_st_team](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_st_team) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_usage_st_team/usage_st_team_{season}.parquet`
 
 :::caution[Coverage]
-Published 2002-2026 (2005 is thin: ESPN's 2005 feed carries no play text). A season with no asset raises NoDataError.
+Published 2002-2026. A season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -2060,7 +2106,7 @@ const rows = await sdv.nfl.loadNflUsageStTeam({ seasons: 2024 });
 Release: [espn_nfl_team_tendencies](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_team_tendencies) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_team_tendencies/team_tendencies_{season}.parquet`
 
 :::caution[Coverage]
-Published 2002-2026 (2005 is thin: ESPN's 2005 feed carries no play text). A season with no asset raises NoDataError.
+Published 2002-2026. A season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -2103,7 +2149,7 @@ const rows = await sdv.nfl.loadNflTeamTendencies({ seasons: 2024 });
 | `explosives_pass` | `number` | Pass plays flagged EPA_explosive. |
 | `third_down_opportunities` | `number` | Third-down scrimmage plays. |
 | `third_down_conversions` | `number` | Third-down plays that produced a first down or an offensive touchdown. |
-| `third_down_expected` | `number` | Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. |
+| `third_down_expected` | `number` | Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. One curve for seasons up to 2014, another from 2015. |
 | `plays_neutral` | `number` | Plays in situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. |
 | `passes_neutral` | `number` | Pass plays in situation-neutral situations (see plays_neutral). |
 | `epa_neutral` | `number` | Play EPA summed over situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. |
@@ -2235,7 +2281,7 @@ const rows = await sdv.nfl.loadNflTeamTendencies({ seasons: 2024 });
 | `drive_plays` | `number` | ESPN drive.offensivePlays summed over the drives with a usable clock -- the pace denominator. |
 | `drive_seconds_neutral` | `number` | ESPN elapsed drive seconds summed over the clocked drives whose first play was situation-neutral. |
 | `drive_plays_neutral` | `number` | ESPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. |
-| `drive_points` | `number` | Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. |
+| `drive_points` | `number` | Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives. |
 | `rz_trips` | `number` | Drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). |
 | `rz_tds` | `number` | Red-zone drives that included an offensive touchdown play. |
 | `rz_scores` | `number` | Red-zone drives that scored (a touchdown or a field goal). |
@@ -2521,7 +2567,7 @@ const rows = await sdv.nfl.loadNflTeamTendencies({ seasons: 2024 });
 | `def_drive_plays` | `number` | Defense-allowed twin of drive_plays -- the same measure over the opposing offenses' plays while this team's defense was on the field: eSPN drive.offensivePlays summed over the drives with a usable clock -- the pace denominator. |
 | `def_drive_seconds_neutral` | `number` | Defense-allowed twin of drive_seconds_neutral -- the same measure over the opposing offenses' plays while this team's defense was on the field: eSPN elapsed drive seconds summed over the clocked drives whose first play was situation-neutral. |
 | `def_drive_plays_neutral` | `number` | Defense-allowed twin of drive_plays_neutral -- the same measure over the opposing offenses' plays while this team's defense was on the field: eSPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. |
-| `def_drive_points` | `number` | Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this team's defense was on the field: drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. |
+| `def_drive_points` | `number` | Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this team's defense was on the field: drive points (touchdown 7, field goal 3, the offense's own, scored from the drive's plays as football.drive_points does) summed over the drives. |
 | `def_rz_trips` | `number` | Defense-allowed twin of rz_trips -- the same measure over the opposing offenses' plays while this team's defense was on the field: drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). |
 | `def_rz_tds` | `number` | Defense-allowed twin of rz_tds -- the same measure over the opposing offenses' plays while this team's defense was on the field: red-zone drives that included an offensive touchdown play. |
 | `def_rz_scores` | `number` | Defense-allowed twin of rz_scores -- the same measure over the opposing offenses' plays while this team's defense was on the field: red-zone drives that scored (a touchdown or a field goal). |
@@ -2666,7 +2712,7 @@ const rows = await sdv.nfl.loadNflTeamTendencies({ seasons: 2024 });
 Release: [espn_nfl_coach_tendencies](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_coach_tendencies) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_coach_tendencies/coach_tendencies_{season}.parquet`
 
 :::caution[Coverage]
-One row per (season, team, head coach). The coach comes from the nflverse schedule (home_coach / away_coach) per game, so a midseason change splits the season between both coaches; role is always "HC". Published 2002-2026 (2005 is thin). A season with no asset raises NoDataError.
+One row per (season, team, head coach). The coach comes from the nflverse schedule (home_coach / away_coach) per game, so a midseason change splits the season between both coaches; role is always "HC". Published 2002-2026. A season with no asset raises NoDataError.
 :::
 
 | option | type | required | description |
@@ -2711,7 +2757,7 @@ const rows = await sdv.nfl.loadNflCoachTendencies({ seasons: 2024 });
 | `explosives_pass` | `number` | Pass plays flagged EPA_explosive. |
 | `third_down_opportunities` | `number` | Third-down scrimmage plays. |
 | `third_down_conversions` | `number` | Third-down plays that produced a first down or an offensive touchdown. |
-| `third_down_expected` | `number` | Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. |
+| `third_down_expected` | `number` | Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. One curve for seasons up to 2014, another from 2015. |
 | `plays_neutral` | `number` | Plays in situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. |
 | `passes_neutral` | `number` | Pass plays in situation-neutral situations (see plays_neutral). |
 | `epa_neutral` | `number` | Play EPA summed over situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. |
@@ -2843,7 +2889,7 @@ const rows = await sdv.nfl.loadNflCoachTendencies({ seasons: 2024 });
 | `drive_plays` | `number` | ESPN drive.offensivePlays summed over the drives with a usable clock -- the pace denominator. |
 | `drive_seconds_neutral` | `number` | ESPN elapsed drive seconds summed over the clocked drives whose first play was situation-neutral. |
 | `drive_plays_neutral` | `number` | ESPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. |
-| `drive_points` | `number` | Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. |
+| `drive_points` | `number` | Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives. |
 | `rz_trips` | `number` | Drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). |
 | `rz_tds` | `number` | Red-zone drives that included an offensive touchdown play. |
 | `rz_scores` | `number` | Red-zone drives that scored (a touchdown or a field goal). |
@@ -3129,7 +3175,7 @@ const rows = await sdv.nfl.loadNflCoachTendencies({ seasons: 2024 });
 | `def_drive_plays` | `number` | Defense-allowed twin of drive_plays -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN drive.offensivePlays summed over the drives with a usable clock -- the pace denominator. |
 | `def_drive_seconds_neutral` | `number` | Defense-allowed twin of drive_seconds_neutral -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN elapsed drive seconds summed over the clocked drives whose first play was situation-neutral. |
 | `def_drive_plays_neutral` | `number` | Defense-allowed twin of drive_plays_neutral -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. |
-| `def_drive_points` | `number` | Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. |
+| `def_drive_points` | `number` | Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, the offense's own, scored from the drive's plays as football.drive_points does) summed over the drives. |
 | `def_rz_trips` | `number` | Defense-allowed twin of rz_trips -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). |
 | `def_rz_tds` | `number` | Defense-allowed twin of rz_tds -- the same measure over the opposing offenses' plays while this coach's defense was on the field: red-zone drives that included an offensive touchdown play. |
 | `def_rz_scores` | `number` | Defense-allowed twin of rz_scores -- the same measure over the opposing offenses' plays while this coach's defense was on the field: red-zone drives that scored (a touchdown or a field goal). |
@@ -3319,7 +3365,7 @@ const rows = await sdv.nfl.loadNflCoachCareers();
 | `explosives_pass` | `number` | Pass plays flagged EPA_explosive. |
 | `third_down_opportunities` | `number` | Third-down scrimmage plays. |
 | `third_down_conversions` | `number` | Third-down plays that produced a first down or an offensive touchdown. |
-| `third_down_expected` | `number` | Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. |
+| `third_down_expected` | `number` | Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. One curve for seasons up to 2014, another from 2015. |
 | `plays_neutral` | `number` | Plays in situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. |
 | `passes_neutral` | `number` | Pass plays in situation-neutral situations (see plays_neutral). |
 | `epa_neutral` | `number` | Play EPA summed over situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. |
@@ -3451,7 +3497,7 @@ const rows = await sdv.nfl.loadNflCoachCareers();
 | `drive_plays` | `number` | ESPN drive.offensivePlays summed over the drives with a usable clock -- the pace denominator. |
 | `drive_seconds_neutral` | `number` | ESPN elapsed drive seconds summed over the clocked drives whose first play was situation-neutral. |
 | `drive_plays_neutral` | `number` | ESPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. |
-| `drive_points` | `number` | Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. |
+| `drive_points` | `number` | Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives. |
 | `rz_trips` | `number` | Drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). |
 | `rz_tds` | `number` | Red-zone drives that included an offensive touchdown play. |
 | `rz_scores` | `number` | Red-zone drives that scored (a touchdown or a field goal). |
@@ -3611,7 +3657,7 @@ const rows = await sdv.nfl.loadNflCoachCareers();
 | `def_drive_plays` | `number` | Defense-allowed twin of drive_plays -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN drive.offensivePlays summed over the drives with a usable clock -- the pace denominator. |
 | `def_drive_seconds_neutral` | `number` | Defense-allowed twin of drive_seconds_neutral -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN elapsed drive seconds summed over the clocked drives whose first play was situation-neutral. |
 | `def_drive_plays_neutral` | `number` | Defense-allowed twin of drive_plays_neutral -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. |
-| `def_drive_points` | `number` | Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. |
+| `def_drive_points` | `number` | Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, the offense's own, scored from the drive's plays as football.drive_points does) summed over the drives. |
 | `def_rz_trips` | `number` | Defense-allowed twin of rz_trips -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). |
 | `def_rz_tds` | `number` | Defense-allowed twin of rz_tds -- the same measure over the opposing offenses' plays while this coach's defense was on the field: red-zone drives that included an offensive touchdown play. |
 | `def_rz_scores` | `number` | Defense-allowed twin of rz_scores -- the same measure over the opposing offenses' plays while this coach's defense was on the field: red-zone drives that scored (a touchdown or a field goal). |
@@ -4097,5 +4143,1931 @@ const rows = await sdv.nfl.loadNflPlayerAliases();
 | `match_method` | `string` | The matching leg's own method (exact_name, fuzzy_jw, the NCAA tiers name_jersey / name / last_jersey / jaro_winkler, CFB rosters name); crosswalk for a leg that names none; propagated when a pair matched in another season was carried to this provider id; override for a hand-verified override. |
 | `match_confidence` | `number` | The leg's own match confidence where it gives one (the lowest in the window); the NCAA tiers score 1.0 / 0.95 / 0.9 / 0.85; null otherwise. |
 | `evidence` | `string` | The release asset or sportsdataverse/sdv-reference-data file the row came from. |
+
+## `loadNflAdvDefensive`
+
+Release: [espn_nfl_adv_defensive](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_defensive) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_defensive/adv_defensive_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, defense): the defensive section of sdv-py's NFLPlayProcess.create_box_score, which nfl-data runs per game over the processed plays; counts cover scrimmage plays only (no special teams, kneel-downs or plays typed Penalty). Published 2002-2026; 2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005), while 2002-2004 come from ESPN's terse early feed and carry no pass breakups. A season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvDefensive({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_defensive(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvDefensiveRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `def_pos_team_id` | `string` | ESPN team id of the defense the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `def_pos_team` | `string` | Display name of the team in def_pos_team_id (e.g. "Pittsburgh Steelers"), resolved by the producer from the game header's competitors. |
+| `scrimmage_plays` | `number \| bigint` | Scrimmage plays the defense faced in the game: special-teams plays, kneel-downs and plays ESPN types as Penalty are left out. |
+| `TFL` | `number \| bigint` | Tackles for loss: scrimmage plays the defense held to negative yardage (statYardage below 0 on a non-special-teams play not typed Penalty), plus every sack. |
+| `TFL_pass` | `number \| bigint` | TFL restricted to pass plays, so it counts sacks and passes stopped behind the line of scrimmage. |
+| `TFL_rush` | `number \| bigint` | TFL restricted to rush plays: rushes the defense stopped for negative yardage. |
+| `havoc_total` | `number \| bigint` | Scrimmage plays with a havoc event by this defense: a tackle for loss (sacks included), an interception, a forced fumble or a pass breakup. |
+| `havoc_total_rate` | `number` | havoc_total divided by scrimmage_plays, a 0-to-1 share of the snaps faced. |
+| `fumbles` | `number \| bigint` | Scrimmage plays whose text says a fumble was "forced by" a defender. The NFL play text rarely uses that phrase (31 nonzero rows of 13,490 across 2002-2026), so this undercounts forced fumbles; see load_nfl_adv_defensive_players.forced_fumbles. |
+| `def_int` | `number \| bigint` | Interceptions the defense made on scrimmage plays (ESPN play types Interception Return and Interception Return Touchdown). |
+| `drive_stopped_rate` | `number` | Percentage (0 to 100) of the opponent's drives, one vote per drive, whose ESPN drive result names a punt, fumble, interception (INT / INT TD) or turnover on downs. |
+| `num_pass_plays` | `number \| bigint` | Scrimmage pass plays the defense faced, sacks included (a sack is a pass play); the denominator of havoc_total_pass_rate and sacks_rate. |
+| `havoc_total_pass` | `number \| bigint` | Havoc events (tackle for loss, sack, interception, forced fumble or pass breakup) on the pass plays the defense faced. |
+| `havoc_total_pass_rate` | `number` | havoc_total_pass divided by num_pass_plays, a 0-to-1 share. |
+| `sacks` | `number \| bigint` | Sacks the defense recorded on scrimmage pass plays. |
+| `sacks_rate` | `number` | sacks divided by num_pass_plays, a 0-to-1 share of the pass plays faced. |
+| `pass_breakups` | `number \| bigint` | Pass plays the defense broke up: the text says "broken up by", or an incompletion names a defender (nflfastR's pass_defense_1 rule). 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `havoc_total_rush` | `number \| bigint` | Havoc events on the rush plays the defense faced; in practice the rushes stopped for loss, so it matches TFL_rush. |
+| `havoc_total_rush_rate` | `number` | havoc_total_rush divided by the scrimmage rush plays the defense faced (that count is not published), a 0-to-1 share. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvDefensivePlayers`
+
+Release: [espn_nfl_adv_defensive_players](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_defensive_players) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_defensive_players/adv_defensive_players_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, defending team, player name): per-player defensive events from sdv-py's football.box.build_defensive_players_box. Players are keyed by the name the play text or participants carry (no player id), so one player can appear under two spellings across games, and a stat column is null on every row of a game in which nobody recorded that stat. Published 2002-2026; 2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005), while the 2002-2004 assets lack the sacks, sacks_yards, pass_breakups and forced_fumbles columns. A season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvDefensivePlayers({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_defensive_players(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvDefensivePlayersRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `def_pos_team_id` | `string` | ESPN team id of the defender's team (Int64): the play's defense for sacks, breakups and interceptions, the team that forced or recovered the fumble for the fumble columns. |
+| `def_pos_team` | `string` | Display name of the team in def_pos_team_id (e.g. "Pittsburgh Steelers"), resolved by the producer from the game header's competitors. |
+| `player_name` | `string` | Defender's name as the play text or participants carry it (e.g. "B.Cisse" or "Trevis Gipson"); the row key, since the table has no player id. |
+| `sacks` | `number` | Sacks credited to the defender (Float64); a split sack with a second named sacker credits 0.5 to each. Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. Absent from the 2002-2004 assets. |
+| `sacks_yards` | `number` | Yards lost by the offense on the defender's sacks (negative), halved on a split sack. Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. Absent from the 2002-2004 assets. |
+| `pass_breakups` | `number \| bigint` | Passes the defender defensed: plays whose text says "broken up by" him, or incompletions that name him as the defender. Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. Absent from the 2002-2004 assets. |
+| `interceptions` | `number \| bigint` | Passes the defender intercepted. Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. |
+| `interceptions_yards` | `number \| bigint` | Return yards on the defender's interceptions (yds_int_return). Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+| `forced_fumbles` | `number \| bigint` | Fumbles the defender forced, credited to the team opposite the fumbling side (so a coverage player forcing a return fumble counts for the kicking team). Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. Absent from the 2002-2004 assets. |
+| `fumble_recoveries` | `number \| bigint` | Takeaway fumble recoveries: fumbles the defender recovered from the other team (own-team recoveries are left out). Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. |
+| `fumble_recoveries_yards` | `number \| bigint` | Return yards on the defender's fumble recoveries (yds_fumble_return). It is 0 on every non-null row of every season but 2008, so the NFL text effectively never yields this yardage. Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. |
+
+## `loadNflAdvDriveScripting`
+
+Release: [espn_nfl_adv_drive_scripting](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_drive_scripting) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_drive_scripting/adv_drive_scripting_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, offense, script): the drive_scripting section of sdv-py's football.usage_box.create_usage_box, splitting each offense's drives into its first two of each half ("scripted") and the rest, over standing scrimmage plays (penalty-nullified snaps dropped). Published 2002-2026; 2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005), while points and points_per_drive are 0 on every 2002-2004 row. A season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvDriveScripting({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_drive_scripting(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvDriveScriptingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. |
+| `script` | `string` | "scripted" for the offense's first two drives of each half (ordered by first play), "non_scripted" for every later drive. |
+| `drives` | `number \| bigint` | Drives of this script type in the game: distinct ESPN drive ids on which the offense ran at least one standing scrimmage play. |
+| `plays` | `number \| bigint` | Standing scrimmage plays the offense ran on those drives. |
+| `epa` | `number` | Play EPA summed over those plays. |
+| `successes` | `number \| bigint` | Plays on those drives with positive EPA (the EPA_success flag). |
+| `yards` | `number` | ESPN statYardage summed over those plays. |
+| `points` | `number` | Drive points summed over those drives, from ESPN's drive result (touchdown 7, field goal 3, anything else 0). 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `touchdowns` | `number \| bigint` | Drives that included an offensive touchdown play (defensive return scores excluded). |
+| `scoring_opps` | `number \| bigint` | Drives with a play snapped 40 or fewer yards from the end zone (scoring_opp). |
+| `epa_per_play` | `number` | epa / plays; null with no plays. |
+| `success_rate` | `number` | successes / plays, a 0-to-1 share; null with no plays. |
+| `yards_per_play` | `number` | yards / plays; null with no plays. |
+| `points_per_drive` | `number` | points / drives; null with no drives. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `touchdown_rate` | `number` | touchdowns / drives, the share of drives with an offensive touchdown; null with no drives. |
+| `scoring_opp_rate` | `number` | scoring_opps / drives, the share of drives that reached the opponent's 40; null with no drives. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvDrives`
+
+Release: [espn_nfl_adv_drives](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_drives) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_drives/adv_drives_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, offense): the drives section of sdv-py's NFLPlayProcess.create_box_score, one vote per ESPN drive; a drive counts under ESPN's drive team using that team's scrimmage snaps, and a drive start of 0 counts as missing. avg_start_ep is an NFL column the CFB twin lacks. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005)); a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvDrives({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_drives(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvDrivesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. |
+| `drive_total_available_yards` | `number` | Sum over the offense's drives of the distance to the opponent's end zone at the drive start (drive_start, from ESPN's drive start yard line). |
+| `drive_total_gained_yards` | `number \| bigint` | Sum of ESPN's per-drive yards over the offense's drives. |
+| `avg_field_position` | `number` | Mean distance to the opponent's end zone at drive start over the drives with a known start; larger is worse field position (54-84 yards in 2026). |
+| `plays_per_drive` | `number` | Mean of ESPN's per-drive offensivePlays over the offense's drives. |
+| `yards_per_drive` | `number` | Mean of ESPN's per-drive yards over the offense's drives (drive_total_gained_yards / drives). |
+| `drives` | `number \| bigint` | Distinct ESPN drive ids credited to the offense: drives ESPN labels with the team on which it ran at least one scrimmage snap. |
+| `drive_total_gained_yards_rate` | `number` | Available-yards conversion as a percentage (0 to 100): each drive's yards clipped to 0..its available yards, summed and divided by drive_total_available_yards. Null when no drive start is known. |
+| `avg_start_ep` | `number` | Mean expected points of the offense's drive starts on sdv-py's NFL field-position curve (load_nfl_fp_curve), each drive valued at its first scrimmage snap; a drive with no scrimmage snap is left out. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvPassing`
+
+Release: [espn_nfl_adv_passing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_passing) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_passing/adv_passing_{season}.parquet`
+
+:::caution[Coverage]
+Each row covers one passer for one offense in one game. Sacks count as plays. A passer with only sacks has zero attempts. ESPN provides air yards only on completions from 2025. Check the columns of each season file before combining seasons. Files without CPOE_att have incomplete completion probabilities. Ignore their CPOE values. In files with CPOE_att, nfl-data matches attempts to nfl_model_pbp at build time and counts those with a usable probability. Estimates require at least one scored attempt and 70% coverage. These model fields are null before 2006, in preseason games and in Pro Bowls. Published for 2002-2026. The producer fills missing 2005-2008 descriptions from GSIS. The pen_epa field is zero in 2002-2004. A missing season raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvPassing({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_passing(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvPassingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. |
+| `passer_player_name` | `string` | Passer's name; each passer id gets one spelling per game (his most common across his passer, rusher and receiver roles). |
+| `Comp` | `number \| bigint` | Completed passes on the passer's scrimmage pass plays. |
+| `Att` | `number \| bigint` | Pass attempts (the pass_attempt flag): sacks and plays a penalty nullified are not attempts. |
+| `Yds` | `number` | Passing yards: yds_receiving summed over the passer's scrimmage pass plays, so incompletions and sacks add 0 (sack yardage is not subtracted). |
+| `Pass_TD` | `number \| bigint` | Passing touchdowns thrown. |
+| `Int` | `number \| bigint` | Interceptions thrown (ESPN play types Interception Return and Interception Return Touchdown). |
+| `YPA` | `number` | Mean yds_receiving over every scrimmage pass play of the passer, sacks included at 0, so it is not Yds / Att. |
+| `EPA` | `number` | Play EPA summed over the passer's scrimmage pass plays, sacks included. |
+| `EPA_per_Play` | `number` | Mean play EPA over the passer's scrimmage pass plays, sacks included. |
+| `WPA` | `number` | Win probability added (0-to-1 scale) summed over the passer's scrimmage pass plays, rounded to 2 decimals. |
+| `SR` | `number` | Success rate: share of the passer's scrimmage pass plays with positive EPA. |
+| `Sck` | `number \| bigint` | Times the passer was sacked. |
+| `xComp` | `number` | Expected completions. In files with CPOE_att, nfl-data sums native probabilities over scored attempts. Null below 70% coverage. Older ESPN-only estimates lack reliable coverage of incompletions. |
+| `CompPct` | `number` | Completions divided by all attempts as a fraction. Zero for a passer with no attempts. |
+| `xCompPct` | `number` | In files with CPOE_att, xComp divided by that count. Older files used all attempts as the denominator. |
+| `CPOE` | `number` | In files with CPOE_att, the completion fraction on scored attempts minus xCompPct. A value of 0.05 means five percentage points above expected. Ignore values in files without CPOE_att. |
+| `AirYds` | `number \| bigint` | Air yards summed over the passer's passes that carry them; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). Equal to CompAirYds wherever both are present. |
+| `aDOT` | `number` | Mean air yards over the passer's passes that carry air yards, rounded to 2 decimals: air yards per charted completion, not per attempt; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
+| `CompAirYds` | `number \| bigint` | Air yards on completed passes only; identical to AirYds, since only completions carry air yards; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
+| `YAC` | `number \| bigint` | Yards after catch summed over the passer's charted completions; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
+| `AirYdsPct` | `number` | CompAirYds divided by the summed yds_receiving of the passer's pass plays, rounded to 2 decimals: a share, not a 0-100 percentage, that can be negative or above 1 on small yardage (-3 to 1.33 in 2026); null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
+| `qbr_epa` | `number` | Weighted mean of capped EPA over the QB's scrimmage plays as passer or rusher: EPA floored at -5, a fumble set to -3.5, plays weighted 0.6 or 0.9 when the home win probability is lopsided. An input to exp_qbr. |
+| `sack_epa` | `number` | The qbr_epa weighted mean over the QB's non-fumble sacks; 0 when he took none. |
+| `pass_epa` | `number` | The qbr_epa weighted mean over the QB's pass plays; 0 when he had none. |
+| `rush_epa` | `number` | The qbr_epa weighted mean over the QB's rush plays; 0 when he had none. |
+| `pen_epa` | `number` | The qbr_epa weighted mean over the QB's plays carrying a penalty flag; 0 when he had none. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `spread` | `number` | Pregame point spread from the passer's team's side, positive when it was favored (the game's line, from the nflverse schedule's closing line where the producer found one, else ESPN's). |
+| `exp_qbr` | `number` | Expected QBR: the score of sdv-py's bundled QBR XGBoost model (nfl/models/qbr_model.ubj) on qbr_epa, pass_epa, rush_epa, sack_epa, pen_epa and spread (about 5 to 95 in 2026). |
+| `CPOE_att` | `number \| bigint` | Pass attempts with a usable native completion probability. Null before 2006, in preseason games and in Pro Bowls, which have no native probabilities. The count remains available when coverage falls below 70% and the estimates are withheld. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvPlayerUsage`
+
+Release: [espn_nfl_adv_player_usage](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_player_usage) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_player_usage/adv_player_usage_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, offense, player): the player_usage section of sdv-py's football.usage_box.create_usage_box over standing scrimmage rushes and targets; the load_nfl_usage_players season table sums these rows, and the team_* denominators are the offense's totals in the same game. player_id is cast to Int64; position_group is null before 2014. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005)); a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvPlayerUsage({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_player_usage(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvPlayerUsageRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. |
+| `rushes` | `number \| bigint` | Rushing attempts on which the player was the rusher in the game, on standing scrimmage plays (plays a penalty nullified are excluded). |
+| `targets` | `number \| bigint` | Pass targets on which the player was the receiver, complete or not, on standing scrimmage plays. |
+| `receptions` | `number \| bigint` | Targets the player caught (completed passes). |
+| `touches` | `number \| bigint` | Rushes plus receptions. |
+| `opportunities` | `number \| bigint` | Rushes plus targets; the denominator of the per-opportunity rates. |
+| `rush_yards` | `number` | Yards gained on the player's rushes (yds_rushed, falling back to the play's statYardage). |
+| `receiving_yards` | `number` | Yards gained on the player's receptions (yds_receiving, falling back to statYardage); an incomplete target adds 0. |
+| `first_downs` | `number \| bigint` | Rushes and targets of the player that created a first down (first_down_created); every touchdown run or catch is one. |
+| `touchdowns` | `number \| bigint` | Rushes and targets of the player that scored an offensive touchdown (defensive return scores excluded). |
+| `fd_or_td` | `number \| bigint` | Rushes and targets of the player that produced a first down or an offensive touchdown, a play counting once when both apply. |
+| `explosive_plays` | `number \| bigint` | Rushes and targets of the player flagged EPA_explosive (a pass with EPA of 2.4 or more, a rush with 1.8 or more). |
+| `successful_plays` | `number \| bigint` | Rushes and targets of the player with positive EPA (EPA_success). |
+| `epa` | `number` | Play EPA summed over the player's rushes and targets (a play with no EPA adds 0). |
+| `rush_epa` | `number` | Play EPA summed over the player's rushes, the rush part of epa. |
+| `target_epa` | `number` | Play EPA summed over the player's targets, the target part of epa. |
+| `rz_rushes` | `number \| bigint` | Rushes by the player snapped in the red zone (20 or fewer yards to the end zone). |
+| `rz_targets` | `number \| bigint` | Targets of the player snapped in the red zone. |
+| `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the player snapped in the red zone. |
+| `rz_touchdowns` | `number \| bigint` | Red-zone rushes and targets of the player that scored an offensive touchdown. |
+| `air_yards` | `unknown` | Air yards summed over the player's targets, the numerator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
+| `air_yards_targets` | `unknown` | The player's targets that carry air yards, the denominator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
+| `so_rushes` | `number \| bigint` | Rushes by the player snapped in scoring-opportunity territory (40 or fewer yards to the end zone). |
+| `so_targets` | `number \| bigint` | Targets of the player snapped in scoring-opportunity territory. |
+| `so_touches` | `number \| bigint` | Touches by the player snapped in scoring-opportunity territory. |
+| `so_touchdowns` | `number \| bigint` | Scoring-opportunity rushes and targets of the player that scored an offensive touchdown. |
+| `third_down_opportunities` | `number \| bigint` | Rushes and targets of the player on third down. |
+| `third_down_conversions` | `number \| bigint` | Third-down rushes and targets of the player that converted (a first down or an offensive touchdown). |
+| `third_down_expected` | `number` | Expected third-down conversions: sdv-py's bundled NFL third-down conversion curve (rate by yards to go, 1 to 25+) summed over the third-down opportunities; null with no third-down opportunity. One curve for seasons up to 2014, another from 2015. |
+| `fd_td_rate` | `number` | fd_or_td / opportunities, the share of opportunities producing a first down or offensive touchdown; null with no opportunities. |
+| `explosive_rate` | `number` | explosive_plays / opportunities; null with no opportunities. |
+| `success_rate` | `number` | successful_plays / opportunities; null with no opportunities. |
+| `epa_per_opportunity` | `number` | epa / opportunities; null with no opportunities. |
+| `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes. |
+| `epa_per_target` | `number` | target_epa / targets; null with no targets. It counts only targets with a named receiver, so it can run above a rate over all of the team's targets. |
+| `adot` | `unknown` | Average depth of target: air_yards / air_yards_targets. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
+| `rz_touchdown_rate` | `number` | rz_touchdowns / rz_touches; null with no red-zone touches. |
+| `so_touchdown_rate` | `number` | so_touchdowns / so_touches; null with no scoring-opportunity touches. |
+| `third_down_rate` | `number` | third_down_conversions / third_down_opportunities; null with no third-down opportunity. |
+| `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected, conversions above the distance-adjusted expectation; null with no third-down opportunity. |
+| `team_targets` | `number \| bigint` | The offense's targets in the game, every standing scrimmage target whether or not a receiver was named; the denominator of target_share. |
+| `team_first_downs` | `number \| bigint` | The offense's first downs created on standing scrimmage plays in the game; the denominator of first_down_share. |
+| `team_touches` | `number \| bigint` | The offense's rushes plus completions in the game; the denominator of touch_share. |
+| `team_rz_touches` | `number \| bigint` | The offense's red-zone rushes plus completions in the game (standing scrimmage plays snapped 20 or fewer yards from the end zone), whether or not a player was named; the denominator of rz_touch_share. |
+| `team_rz_targets` | `number \| bigint` | The offense's red-zone targets in the game (standing scrimmage plays snapped 20 or fewer yards from the end zone), whether or not a receiver was named; the denominator of rz_target_share. |
+| `target_share` | `number` | targets / team_targets, the player's share of the team's targets in the game. |
+| `first_down_share` | `number` | first_downs / team_first_downs, the player's share of the team's first downs in the game. |
+| `touch_share` | `number` | touches / team_touches, the player's share of the team's touches in the game. |
+| `rz_touch_share` | `number` | rz_touches / team_rz_touches, the player's share of the team's red-zone touches in the game; null when the team had none. |
+| `rz_target_share` | `number` | rz_targets / team_rz_targets, the player's share of the team's red-zone targets in the game; null when the team had none. |
+| `player_id` | `string` | ESPN athlete id of the rusher or receiver, cast to Int64 by the loader (published as a numeric String); null when the play-by-play named the player without an id (most often in 2005-2013, up to 9% of rows), the row then keyed on the name. |
+| `player_name` | `string` | Player's name as the play-by-play carries it (the first non-null name seen for him in the game). |
+| `position_group` | `string` | Position group (QB, RB, WR, TE, OL, DL, LB, DB, ST) from the play participants' ESPN position ids; null for every row before 2014, when the feed starts carrying participant positions, and when no participant row carried one. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvPositionGroupTackles`
+
+Release: [espn_nfl_adv_position_group_tackles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_position_group_tackles) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_position_group_tackles/adv_position_group_tackles_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, defense, position group): the tackles section summed by position group (position_group_tackles in sdv-py's football.usage_box.create_usage_box), from ESPN play participants, which the NFL feed carries from 2014. Tacklers without a position group are left out, team totals included. Published 2014-2026; a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2014); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvPositionGroupTackles({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_position_group_tackles(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvPositionGroupTacklesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `def_pos_team_id` | `string` | ESPN team id of the play's defense (Int64). The NFL build passes no game roster, so every tackle stays with the play's defense: a punt-coverage tackle, or an offensive player's tackle after a turnover, is listed under the opponent's id. |
+| `def_pos_team` | `string` | Display name of the team in def_pos_team_id, resolved by the producer from the game header's competitors. |
+| `position_group` | `string` | Position group (QB, RB, WR, TE, OL, DL, LB, DB, ST) of the tacklers, from the participants' ESPN position ids; tacklers with no position are left out. |
+| `tackles` | `number \| bigint` | Solo tackles credited to the position group's players in the play participants, special-teams and penalty plays included. |
+| `assists` | `number \| bigint` | Assisted tackles credited to the position group's players in the play participants. |
+| `scrimmage_tackle_points` | `number` | The group's tackle points (1 per solo tackle, 0.5 per assist) on standing scrimmage snaps only (kickoff, punt and field-goal coverage and plays a penalty wiped out are left out); with no roster, a tackle after a turnover still counts here under the play's defense. tackle_share's numerator. |
+| `tackle_points` | `number` | tackles plus 0.5 times assists, every credit. |
+| `team_tackle_points` | `number` | tackle_points summed over every position group credited to the same defense in the game (tacklers without a group are not in it), special-teams tackles included. |
+| `team_scrimmage_tackle_points` | `number` | scrimmage_tackle_points summed over every position group credited to the same defense in the game; tackle_share's denominator. |
+| `tackle_share` | `number` | scrimmage_tackle_points / team_scrimmage_tackle_points, the group's share of its defense's scrimmage tackle points in the game; null when that total is 0. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvPositionGroupUsage`
+
+Release: [espn_nfl_adv_position_group_usage](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_position_group_usage) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_position_group_usage/adv_position_group_usage_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, offense, position group): the player_usage counts summed by position group, the position_group_usage section of sdv-py's football.usage_box.create_usage_box. Groups come from ESPN play participants' position ids, which the NFL feed carries from 2014, so the asset starts in 2014. Team denominators (team_*) count every standing scrimmage play of the offense. Published 2014-2026; a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2014); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvPositionGroupUsage({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_position_group_usage(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvPositionGroupUsageRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. |
+| `position_group` | `string` | Position group (QB, RB, WR, TE, OL, DL, LB, DB, ST) resolved from the play participants' ESPN position ids; plays whose player has no position are left out of every row. |
+| `rushes` | `number \| bigint` | Rushing attempts on which the position group was the rusher in the game, on standing scrimmage plays (plays a penalty nullified are excluded). |
+| `targets` | `number \| bigint` | Pass targets on which the position group was the receiver, complete or not, on standing scrimmage plays. |
+| `receptions` | `number \| bigint` | Targets the position group caught (completed passes). |
+| `touches` | `number \| bigint` | Rushes plus receptions. |
+| `opportunities` | `number \| bigint` | Rushes plus targets; the denominator of the per-opportunity rates. |
+| `rush_yards` | `number` | Yards gained on the position group's rushes (yds_rushed, falling back to the play's statYardage). |
+| `receiving_yards` | `number` | Yards gained on the position group's receptions (yds_receiving, falling back to statYardage); an incomplete target adds 0. |
+| `first_downs` | `number \| bigint` | Rushes and targets of the position group that created a first down (first_down_created); every touchdown run or catch is one. |
+| `touchdowns` | `number \| bigint` | Rushes and targets of the position group that scored an offensive touchdown (defensive return scores excluded). |
+| `fd_or_td` | `number \| bigint` | Rushes and targets of the position group that produced a first down or an offensive touchdown, a play counting once when both apply. |
+| `explosive_plays` | `number \| bigint` | Rushes and targets of the position group flagged EPA_explosive (a pass with EPA of 2.4 or more, a rush with 1.8 or more). |
+| `successful_plays` | `number \| bigint` | Rushes and targets of the position group with positive EPA (EPA_success). |
+| `epa` | `number` | Play EPA summed over the position group's rushes and targets (a play with no EPA adds 0). |
+| `rush_epa` | `number` | Play EPA summed over the position group's rushes, the rush part of epa. |
+| `target_epa` | `number` | Play EPA summed over the position group's targets, the target part of epa. |
+| `rz_rushes` | `number \| bigint` | Rushes by the position group snapped in the red zone (20 or fewer yards to the end zone). |
+| `rz_targets` | `number \| bigint` | Targets of the position group snapped in the red zone. |
+| `rz_touches` | `number \| bigint` | Touches (rushes plus receptions) by the position group snapped in the red zone. |
+| `rz_touchdowns` | `number \| bigint` | Red-zone rushes and targets of the position group that scored an offensive touchdown. |
+| `air_yards` | `unknown` | Air yards summed over the position group's targets, the numerator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
+| `air_yards_targets` | `unknown` | The position group's targets that carry air yards, the denominator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
+| `so_rushes` | `number \| bigint` | Rushes by the position group snapped in scoring-opportunity territory (40 or fewer yards to the end zone). |
+| `so_targets` | `number \| bigint` | Targets of the position group snapped in scoring-opportunity territory. |
+| `so_touches` | `number \| bigint` | Touches by the position group snapped in scoring-opportunity territory. |
+| `so_touchdowns` | `number \| bigint` | Scoring-opportunity rushes and targets of the position group that scored an offensive touchdown. |
+| `third_down_opportunities` | `number \| bigint` | Rushes and targets of the position group on third down. |
+| `third_down_conversions` | `number \| bigint` | Third-down rushes and targets of the position group that converted (a first down or an offensive touchdown). |
+| `third_down_expected` | `number` | Expected third-down conversions: sdv-py's bundled NFL third-down conversion curve (rate by yards to go, 1 to 25+) summed over the third-down opportunities; null with no third-down opportunity. One curve for seasons up to 2014, another from 2015. |
+| `fd_td_rate` | `number` | fd_or_td / opportunities, the share of opportunities producing a first down or offensive touchdown; null with no opportunities. |
+| `explosive_rate` | `number` | explosive_plays / opportunities; null with no opportunities. |
+| `success_rate` | `number` | successful_plays / opportunities; null with no opportunities. |
+| `epa_per_opportunity` | `number` | epa / opportunities; null with no opportunities. |
+| `epa_per_rush` | `number` | rush_epa / rushes; null with no rushes. |
+| `epa_per_target` | `number` | target_epa / targets; null with no targets. It counts only targets with a named receiver whose player has a position group, so it can run above a rate over all of the team's targets. |
+| `adot` | `unknown` | Average depth of target: air_yards / air_yards_targets. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. |
+| `rz_touchdown_rate` | `number` | rz_touchdowns / rz_touches; null with no red-zone touches. |
+| `so_touchdown_rate` | `number` | so_touchdowns / so_touches; null with no scoring-opportunity touches. |
+| `third_down_rate` | `number` | third_down_conversions / third_down_opportunities; null with no third-down opportunity. |
+| `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected, conversions above the distance-adjusted expectation; null with no third-down opportunity. |
+| `team_targets` | `number \| bigint` | The offense's targets in the game, every standing scrimmage target whether or not a receiver was named; the denominator of target_share. |
+| `team_first_downs` | `number \| bigint` | The offense's first downs created on standing scrimmage plays in the game; the denominator of first_down_share. |
+| `team_touches` | `number \| bigint` | The offense's rushes plus completions in the game; the denominator of touch_share. |
+| `team_rz_touches` | `number \| bigint` | The offense's red-zone rushes plus completions in the game (standing scrimmage plays snapped 20 or fewer yards from the end zone), whether or not a player was named; the denominator of rz_touch_share. |
+| `team_rz_targets` | `number \| bigint` | The offense's red-zone targets in the game (standing scrimmage plays snapped 20 or fewer yards from the end zone), whether or not a receiver was named; the denominator of rz_target_share. |
+| `target_share` | `number` | targets / team_targets, the position group's share of the team's targets in the game. |
+| `first_down_share` | `number` | first_downs / team_first_downs, the position group's share of the team's first downs in the game. |
+| `touch_share` | `number` | touches / team_touches, the position group's share of the team's touches in the game. |
+| `rz_touch_share` | `number` | rz_touches / team_rz_touches, the position group's share of the team's red-zone touches in the game; null when the team had none. |
+| `rz_target_share` | `number` | rz_targets / team_rz_targets, the position group's share of the team's red-zone targets in the game; null when the team had none. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvReceiving`
+
+Release: [espn_nfl_adv_receiving](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_receiving) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_receiving/adv_receiving_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, offense, receiver name): the receiver section of sdv-py's NFLPlayProcess.create_box_score over scrimmage pass plays, plus, when the team had such plays, one row per team with a null receiver_player_name that collects its pass plays naming no receiver (sacks, throwaways, unattributed targets). The air-yards columns are null before 2025. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005); Fum and Fum_Lost are 0 in 2002-2004); a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvReceiving({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_receiving(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvReceivingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. |
+| `receiver_player_name` | `string` | Name of the targeted receiver (an intercepted pass credits its intended receiver); null on the team's row of pass plays that name no receiver. |
+| `Rec` | `number \| bigint` | Receptions: completions on plays where this player was the receiver. |
+| `Tar` | `number \| bigint` | Targets: pass plays flagged as a target with this player as the receiver. |
+| `Yds` | `number` | Receiving yards (yds_receiving on his plays, less yardage he lateraled away, plus yards he gained after receiving a lateral). |
+| `Rec_TD` | `number \| bigint` | Passing touchdowns on plays where this player was the receiver. Null on a row created only by lateral yardage (Rec and Tar 0). |
+| `YPT` | `number` | Mean receiving yardage over the scrimmage pass plays on which he was the receiver (incompletions count 0); close to, but not exactly, Yds / Tar. |
+| `EPA` | `number` | Play EPA summed over the pass plays on which he was the receiver. |
+| `EPA_per_Play` | `number` | Mean play EPA over the pass plays on which he was the receiver. |
+| `WPA` | `number` | Win probability added (0-to-1 scale) summed over his pass plays, rounded to 2 decimals. |
+| `SR` | `number` | Success rate: share of his pass plays with positive EPA. |
+| `Fum` | `number \| bigint` | His pass plays whose standing text mentions a fumble, interceptions excluded; a play-level flag, not a fumble charged to him. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `Fum_Lost` | `number \| bigint` | His pass plays with a fumble and a change of possession, interceptions excluded. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `AirYds` | `number \| bigint` | Air yards summed over his targets that carry them; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). Equal to CompAirYds wherever both are present. |
+| `aDOT` | `number` | Mean air yards over his targets that carry air yards, rounded to 2 decimals: per charted reception, not per target; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
+| `CompAirYds` | `number \| bigint` | Air yards on his completed targets only; identical to AirYds, since only completions carry air yards; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
+| `YAC` | `number \| bigint` | Yards after catch summed over his charted receptions; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
+| `AirYdsPct` | `number` | CompAirYds divided by his summed yds_receiving, rounded to 2 decimals: a share, not a 0-100 percentage, that can be negative or far above 1 on small yardage (-24 to 19 in 2026); null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvRushing`
+
+Release: [espn_nfl_adv_rushing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_rushing) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_rushing/adv_rushing_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, offense, ball carrier name): the rusher section of sdv-py's NFLPlayProcess.create_box_score. Car, Yds, Rush_TD and YPC follow ESPN's box and nflverse, so a kneel-down is the kneeler's carry; the EPA, WPA, SR and fumble columns use designed scrimmage rushes only, and a sack stays a pass play. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005); Fum and Fum_Lost are 0 in 2002-2004); a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvRushing({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_rushing(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvRushingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. |
+| `rusher_player_name` | `string` | Ball carrier's name; each rusher id gets one spelling per game (his most common across his passer, rusher and receiver roles). |
+| `Car` | `number \| bigint` | Carries: scrimmage rushes plus kneel-downs credited to this ball carrier. |
+| `Yds` | `number` | Rushing yards (yds_rushed) on his Car carries, kneel-downs included. |
+| `Rush_TD` | `number \| bigint` | Rushing touchdowns scored by this ball carrier. |
+| `YPC` | `number` | Yards per carry, Yds / Car. |
+| `EPA` | `number` | Play EPA summed over his designed scrimmage rushes (kneel-downs excluded). |
+| `EPA_per_Play` | `number` | Mean play EPA over his designed scrimmage rushes; null for a kneel-only line. |
+| `WPA` | `number` | Win probability added (0-to-1 scale) summed over his designed rushes, rounded to 2 decimals. |
+| `SR` | `number` | Success rate: share of his designed rushes with positive EPA; null for a kneel-only line. |
+| `Fum` | `number \| bigint` | His designed rushes whose standing text mentions a fumble; a play-level flag, not a fumble charged to him. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `Fum_Lost` | `number \| bigint` | His designed rushes with a fumble and a change of possession. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvSituational`
+
+Release: [espn_nfl_adv_situational](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_situational) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_situational/adv_situational_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, offense): the situational section of sdv-py's NFLPlayProcess.create_box_score, splitting the offense's scrimmage plays (no special teams, kneel-downs or plays typed Penalty) by down, red zone, pass / rush and the middle eight. Success means EPA above 0, the EPA_success* columns are play counts, and a split column is null when the offense ran no play in that split. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005)); a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvSituational({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_situational(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvSituationalRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. |
+| `EPA_success` | `number \| bigint` | Successful scrimmage plays (EPA above 0) the offense ran. Despite the EPA_ prefix this is a play count, not an EPA total. |
+| `EPA_success_rate` | `number` | Success rate: share of the offense's scrimmage plays with positive EPA. |
+| `EPA_success_pass` | `number \| bigint` | Successful scrimmage pass plays (sacks included as pass plays); a play count. |
+| `EPA_success_pass_rate` | `number` | Success rate on scrimmage pass plays. |
+| `EPA_success_rush` | `number \| bigint` | Successful scrimmage rush plays; a play count. |
+| `EPA_success_rush_rate` | `number` | Success rate on scrimmage rush plays. |
+| `EPA_success_rz` | `number \| bigint` | Successful scrimmage plays snapped in the red zone (20 or fewer yards to the end zone); a play count. Null when the offense ran no red-zone play in the game. |
+| `EPA_success_rate_rz` | `number` | Success rate on red-zone scrimmage plays; null when the offense ran none. |
+| `EPA_success_third` | `number \| bigint` | Successful third-down scrimmage plays; a play count. |
+| `EPA_success_rate_third` | `number` | Success rate on third-down scrimmage plays. |
+| `EPA_success_early_down` | `number \| bigint` | Successful scrimmage plays on first and second down (early downs); a play count. |
+| `EPA_success_early_down_rate` | `number` | Success rate on early-down scrimmage plays. |
+| `early_downs` | `number \| bigint` | Scrimmage plays the offense ran on first and second down. |
+| `early_down_pass_rate` | `number` | Share of early-down scrimmage plays that were pass plays. |
+| `early_down_rush_rate` | `number` | Share of early-down scrimmage plays that were rush plays. |
+| `EPA_early_down` | `number` | Play EPA summed over early-down scrimmage plays. |
+| `EPA_early_down_per_play` | `number` | Mean play EPA on early-down scrimmage plays. |
+| `early_down_first_down` | `number \| bigint` | Early-down scrimmage plays that created a first down. |
+| `early_down_first_down_rate` | `number` | Share of early-down scrimmage plays that created a first down. |
+| `early_down_pass` | `number \| bigint` | Early-down scrimmage pass plays. Null when the offense threw none on early downs. |
+| `EPA_early_down_pass` | `number` | Play EPA summed over early-down pass plays. |
+| `EPA_early_down_pass_per_play` | `number` | Mean play EPA on early-down pass plays. |
+| `EPA_success_early_down_pass` | `number \| bigint` | Successful early-down pass plays; a play count. |
+| `EPA_success_early_down_pass_rate` | `number` | Success rate on early-down pass plays. |
+| `early_down_rush` | `number \| bigint` | Early-down scrimmage rush plays. Null when the offense ran none on early downs. |
+| `EPA_early_down_rush` | `number` | Play EPA summed over early-down rush plays. |
+| `EPA_early_down_rush_per_play` | `number` | Mean play EPA on early-down rush plays. |
+| `EPA_success_early_down_rush` | `number \| bigint` | Successful early-down rush plays; a play count. |
+| `EPA_success_early_down_rush_rate` | `number` | Success rate on early-down rush plays. |
+| `middle_8` | `number \| bigint` | Scrimmage plays the offense ran in the middle eight: the last four minutes of the first half and the first four of the second (2040 to 1560 game seconds remaining). Null when it ran none. |
+| `middle_8_pass_rate` | `number` | Share of middle-eight scrimmage plays that were pass plays. |
+| `middle_8_rush_rate` | `number` | Share of middle-eight scrimmage plays that were rush plays. |
+| `EPA_middle_8` | `number` | Play EPA summed over middle-eight scrimmage plays. |
+| `EPA_middle_8_per_play` | `number` | Mean play EPA on middle-eight scrimmage plays. |
+| `EPA_middle_8_success` | `number \| bigint` | Successful middle-eight scrimmage plays; a play count. |
+| `EPA_middle_8_success_rate` | `number` | Success rate on middle-eight scrimmage plays. |
+| `middle_8_pass` | `number \| bigint` | Middle-eight scrimmage pass plays. Null when the offense threw none in the middle eight. |
+| `EPA_middle_8_pass` | `number` | Play EPA summed over middle-eight pass plays. |
+| `EPA_middle_8_pass_per_play` | `number` | Mean play EPA on middle-eight pass plays. |
+| `EPA_middle_8_success_pass` | `number \| bigint` | Successful middle-eight pass plays; a play count. |
+| `EPA_middle_8_success_pass_rate` | `number` | Success rate on middle-eight pass plays. |
+| `middle_8_rush` | `number \| bigint` | Middle-eight scrimmage rush plays. Null when the offense ran none in the middle eight. |
+| `EPA_middle_8_rush` | `number` | Play EPA summed over middle-eight rush plays. |
+| `EPA_middle_8_rush_per_play` | `number` | Mean play EPA on middle-eight rush plays. |
+| `EPA_middle_8_success_rush` | `number \| bigint` | Successful middle-eight rush plays; a play count. |
+| `EPA_middle_8_success_rush_rate` | `number` | Success rate on middle-eight rush plays. |
+| `EPA_success_late_down` | `number \| bigint` | Successful scrimmage plays on third and fourth down (late downs); a play count. |
+| `EPA_success_late_down_pass` | `number \| bigint` | Successful late-down pass plays; a play count. |
+| `EPA_success_late_down_rush` | `number \| bigint` | Successful late-down rush plays; a play count. |
+| `late_downs` | `number \| bigint` | Scrimmage plays the offense ran on third and fourth down. |
+| `late_down_pass` | `number \| bigint` | Late-down scrimmage pass plays. |
+| `late_down_rush` | `number \| bigint` | Late-down scrimmage rush plays. |
+| `EPA_late_down` | `number` | Play EPA summed over late-down scrimmage plays. |
+| `EPA_late_down_per_play` | `number` | Mean play EPA on late-down scrimmage plays. |
+| `EPA_success_late_down_rate` | `number` | Success rate on late-down scrimmage plays. |
+| `EPA_success_late_down_pass_rate` | `number` | EPA_success_late_down_pass / late_down_pass, the success rate on late-down passes; null when the offense threw none. |
+| `EPA_success_late_down_rush_rate` | `number` | EPA_success_late_down_rush / late_down_rush, the success rate on late-down rushes; null when the offense ran none. |
+| `late_down_pass_rate` | `number` | Share of late-down scrimmage plays that were pass plays. |
+| `late_down_rush_rate` | `number` | Share of late-down scrimmage plays that were rush plays. |
+| `EPA_success_standard_down` | `number \| bigint` | Successful scrimmage plays on standard downs (first down; second and under 8; third or fourth and under 5); a play count. |
+| `EPA_success_standard_down_rate` | `number` | Success rate on standard-down scrimmage plays. |
+| `EPA_standard_down` | `number` | Play EPA summed over standard-down scrimmage plays. |
+| `EPA_standard_down_per_play` | `number` | Mean play EPA on standard-down scrimmage plays. |
+| `standard_downs` | `number \| bigint` | Standard-down scrimmage plays (first down; second and under 8; third or fourth and under 5). |
+| `EPA_success_passing_down` | `number \| bigint` | Successful scrimmage plays on passing downs (second and 8 or more; third or fourth and 5 or more); a play count. |
+| `EPA_success_passing_down_rate` | `number` | Success rate on passing-down scrimmage plays. |
+| `EPA_passing_down` | `number` | Play EPA summed over passing-down scrimmage plays. |
+| `EPA_passing_down_per_play` | `number` | Mean play EPA on passing-down scrimmage plays. |
+| `passing_downs` | `number \| bigint` | Passing-down scrimmage plays (second and 8 or more; third or fourth and 5 or more). |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvSpecialists`
+
+Release: [espn_nfl_adv_specialists](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_specialists) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_specialists/adv_specialists_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, team, player name): per-player kicking, punting and return counts from sdv-py's football.box.build_specialists_box, field goals and punts credited to the kicking team and returns to the returning team. Players are keyed by name (no player id); the load_nfl_adv_st_* tables carry id-keyed special-teams detail. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005); punts_yards is 0 in 2002-2004); a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvSpecialists({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_specialists(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvSpecialistsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the team credited (Int64): the kicking team for field goals and punts, the returning team for kickoff and punt returns. |
+| `pos_team` | `string` | Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. |
+| `player_name` | `string` | Kicker's, punter's or returner's name as the play text carries it; the row key, since the table has no player id. |
+| `field_goals` | `number \| bigint` | Plays naming the player as the field-goal kicker. Null on every row of a game in which no player had one; 0 for a player without one when someone else in that game did. |
+| `field_goals_yards` | `number \| bigint` | Field-goal distances (yds_fg) summed over those plays. Null on every row of a game in which no player had one; 0 for a player without one when someone else in that game did. |
+| `punts` | `number \| bigint` | Plays naming the player as the punter. |
+| `punts_yards` | `number \| bigint` | Gross punt distance (yds_punted) summed over those punts. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `kick_returns` | `number \| bigint` | Plays naming the player as the kickoff returner. |
+| `kick_returns_yards` | `number \| bigint` | Kickoff return yards (yds_kickoff_return) summed over those plays. |
+| `punt_returns` | `number \| bigint` | Plays naming the player as the punt returner. Null on every row of a game in which no player had one; 0 for a player without one when someone else in that game did. |
+| `punt_returns_yards` | `number \| bigint` | Punt return yards (yds_punt_return) summed over those plays. Null on every row of a game in which no player had one; 0 for a player without one when someone else in that game did. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvStBlocks`
+
+Release: [espn_nfl_adv_st_blocks](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_st_blocks) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_st_blocks/adv_st_blocks_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, blocking team, player) for every named punt or field-goal block: the st_blocks section of sdv-py's football.usage_box.create_usage_box. A game with no named block has no row, so a season holds a few dozen rows. player_id is cast to Int64. Published 2005-2026 (no 2002-2004 asset); a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2005); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvStBlocks({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_st_blocks(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvStBlocksRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `def_pos_team_id` | `string` | ESPN team id of the team that made the block (Int64): the punt's return team for a punt block, the play's defense for a field-goal block. |
+| `def_pos_team` | `string` | Display name of the team in def_pos_team_id, resolved by the producer from the game header's competitors. |
+| `player_id` | `string` | ESPN athlete id of the blocker, cast to Int64 by the loader (published as a numeric String); null when the play named him without an id, the row then keyed on the name. |
+| `player_name` | `string` | Blocker's name as the play carries it (abbreviated text names such as "G.Rousseau" are common). |
+| `punt_blocks` | `number \| bigint` | Punts the player blocked in the game (credited as the punt-block player). |
+| `fg_blocks` | `number \| bigint` | Field-goal attempts the player blocked in the game (credited as the field-goal-block player). |
+| `blocks` | `number \| bigint` | punt_blocks plus fg_blocks. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvStKickers`
+
+Release: [espn_nfl_adv_st_kickers](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_st_kickers) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_st_kickers/adv_st_kickers_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, kicking team, kicker): the st_kickers section of sdv-py's football.usage_box.create_usage_box over the kickoffs, field goals and extra points that stood; a kicker's plays merge into one row when his id or name matches across them. player_id is cast to Int64. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005)); 2002-2004 lack kickoff yardage, blocked kicks and extra points (kickoff touchbacks and returns allowed are filled), and about a quarter of their rows have no player_id; those carry a team abbreviation or city in player_name (e.g. "SF", "Chicago"). A season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvStKickers({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_st_kickers(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvStKickersRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the kicking team, the kicker's own team (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. |
+| `player_id` | `string` | ESPN athlete id of the kicker, cast to Int64 by the loader (published as a numeric String); null when every play named him without an id (abbreviated text names such as "C.Boswell"; about a quarter of 2002-2004 rows, 7-15% from 2014), the row then keyed on the name. |
+| `player_name` | `string` | Kicker's name as the plays carry it, full or abbreviated (e.g. "J.Karty"). |
+| `kickoffs` | `number \| bigint` | Kickoffs by the kicker that stood. |
+| `kickoff_yards` | `number` | Kickoff distance (yds_kickoff) summed over those kickoffs. 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `kickoff_touchbacks` | `number \| bigint` | Kickoffs that resulted in a touchback. |
+| `kickoff_onside` | `number \| bigint` | Onside kicks attempted by the kicker. 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `kickoff_out_of_bounds` | `number \| bigint` | Kickoffs that went out of bounds. 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `kickoff_returns_allowed` | `number \| bigint` | Kickoffs that were returned: not a touchback, onside kick, out of bounds or fair catch, and with a named returner. |
+| `kickoff_return_yards_allowed` | `number` | Return yards on the returned kickoffs. 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `kickoff_return_tds_allowed` | `number \| bigint` | Returned kickoffs taken back for a touchdown; 0 or null on every 2002-2004 row, and 0 on every row of 2016 and 2019-2022 although the NFL had kickoff-return touchdowns then, so those seasons undercount them. |
+| `kickoff_epa` | `number` | Play EPA summed over the kickoffs from the kicking side (the play EPA negated, since the receiving team is the possession team on a kickoff). |
+| `fg_attempts` | `number \| bigint` | Field-goal attempts by the kicker that stood. |
+| `fg_made` | `number \| bigint` | Field goals made by the kicker. |
+| `fg_long` | `number` | Longest field goal made in the game, in yards (yds_fg); null when he made none. |
+| `fg_blocked` | `number \| bigint` | Field-goal attempts that were blocked (a blocker is named or the result says blocked). Null on every kicker row of a game with no field-goal attempt. 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `fg_0_39_attempts` | `number \| bigint` | Field-goal attempts from under 40 yards. Null on every kicker row of a game with no field-goal attempt. |
+| `fg_0_39_made` | `number \| bigint` | Field goals made from under 40 yards. Null on every kicker row of a game with no field-goal attempt. |
+| `fg_40_49_attempts` | `number \| bigint` | Field-goal attempts from 40 to 49 yards. Null on every kicker row of a game with no field-goal attempt. |
+| `fg_40_49_made` | `number \| bigint` | Field goals made from 40 to 49 yards. Null on every kicker row of a game with no field-goal attempt. |
+| `fg_50_plus_attempts` | `number \| bigint` | Field-goal attempts from 50 yards or more. Null on every kicker row of a game with no field-goal attempt. |
+| `fg_50_plus_made` | `number \| bigint` | Field goals made from 50 yards or more. Null on every kicker row of a game with no field-goal attempt. |
+| `fg_epa` | `number` | Play EPA summed over the kicker's field-goal attempts (the kicking team has possession). Null on every kicker row of a game with no field-goal attempt. |
+| `xp_attempts` | `number \| bigint` | Extra-point kick attempts by the kicker that stood. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `xp_made` | `number \| bigint` | Extra-point kicks made by the kicker. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `kickoff_avg` | `number` | kickoff_yards / kickoffs; null with no kickoffs, and 0 in 2002-2004 where kickoff yardage is missing. |
+| `kickoff_touchback_rate` | `number` | kickoff_touchbacks / kickoffs; null with no kickoffs. |
+| `kickoff_return_avg_allowed` | `number` | kickoff_return_yards_allowed / kickoff_returns_allowed; null with no returns allowed, and 0 in 2002-2004 where return yardage is missing. |
+| `fg_pct` | `number` | fg_made / fg_attempts as a 0-to-1 fraction; null with no attempts. |
+| `xp_pct` | `number` | xp_made / xp_attempts as a 0-to-1 fraction; null with no attempts, so null on every 2002-2004 row. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvStPunters`
+
+Release: [espn_nfl_adv_st_punters](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_st_punters) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_st_punters/adv_st_punters_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, punting team, punter): the st_punters section of sdv-py's football.usage_box.create_usage_box over the punts that stood; net punting is gross yards minus return yards minus 20 per touchback. player_id is cast to Int64. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005)); 2002-2004 carry punt counts, returns and EPA but no punt yardage or outcomes, so their gross and net columns read 0 or below. A season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvStPunters({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_st_punters(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvStPuntersRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the punting team, the punter's own team (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. |
+| `player_id` | `string` | ESPN athlete id of the punter, cast to Int64 by the loader (published as a numeric String); null when the plays named him without an id, the row then keyed on the name. |
+| `player_name` | `string` | Punter's name as the plays carry it. |
+| `punts` | `number \| bigint` | Punts by the punter that stood. |
+| `punt_yards` | `number` | Gross punt distance (yds_punted) summed over the punts. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punt_long` | `number` | Longest punt in the game, in yards; 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punt_touchbacks` | `number \| bigint` | Punts that resulted in a touchback. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punt_inside_20` | `number \| bigint` | Punts that landed inside the receiving team's 20: yards to the end zone at the snap minus punt distance between 0 and 20, touchbacks excluded. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punt_fair_catches` | `number \| bigint` | Punts that were fair caught. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punt_downed` | `number \| bigint` | Punts downed by the coverage team. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punt_out_of_bounds` | `number \| bigint` | Punts that went out of bounds. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punt_blocked` | `number \| bigint` | Punts by the punter that were blocked. |
+| `punt_returns_allowed` | `number \| bigint` | Punts that were returned: not a touchback, fair catch, downed, out of bounds or blocked, and with a named returner. |
+| `punt_return_yards_allowed` | `number` | Return yards on the returned punts. |
+| `punt_return_tds_allowed` | `number \| bigint` | Returned punts taken back for a touchdown; 0 on every row of 2015-2017 and 2020-2021 although the NFL had punt-return touchdowns then, so those seasons undercount them. |
+| `punt_epa` | `number` | Play EPA summed over the punts (the punting team is the possession team on a punt, so this reads from the punter's side). |
+| `punt_avg` | `number` | punt_yards / punts, the gross punting average; null with no punts. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punt_net_yards` | `number` | punt_yards minus punt_return_yards_allowed minus 20 yards per touchback; 0 or negative in 2002-2004, where gross yardage is missing. |
+| `punt_net_avg` | `number` | punt_net_yards / punts, the net punting average; null with no punts, and 0 or negative in 2002-2004. |
+| `punt_inside_20_rate` | `number` | punt_inside_20 / punts; null with no punts. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punt_return_avg_allowed` | `number` | punt_return_yards_allowed / punt_returns_allowed; null with no returns allowed. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvStReturners`
+
+Release: [espn_nfl_adv_st_returners](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_st_returners) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_st_returners/adv_st_returners_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, returning team, returner): the st_returners section of sdv-py's football.usage_box.create_usage_box; a return counts when the kick stood, was not a touchback, fair catch, out of bounds, onside, downed or blocked, and names a returner. player_id is cast to Int64. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005)); kick_return_tds is 0 on every row of 2016 and 2019-2022 and punt_return_tds on every row of 2015-2017 and 2020-2021, so those seasons undercount return touchdowns. A season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvStReturners({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_st_returners(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvStReturnersRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the returning team, the returner's own team (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. |
+| `player_id` | `string` | ESPN athlete id of the returner, cast to Int64 by the loader (published as a numeric String); null when the plays named him without an id, the row then keyed on the name. |
+| `player_name` | `string` | Returner's name as the plays carry it. |
+| `kick_returns` | `number \| bigint` | Kickoff returns by the returner (kickoffs that were not a touchback, onside kick, out of bounds or fair catch). |
+| `kick_return_yards` | `number` | Kickoff return yards (yds_kickoff_return) summed over the returns. |
+| `kick_return_long` | `number` | Longest kickoff return in the game, in yards; null when he had no kickoff return. |
+| `kick_return_tds` | `number \| bigint` | Kickoff returns that scored a touchdown; 0 on every row of 2016 and 2019-2022 although the NFL had kickoff-return touchdowns then, so those seasons undercount them. |
+| `kick_return_epa` | `number` | Play EPA summed over the kickoff returns (the returning team is the possession team on a kickoff, so this reads from the returner's side). |
+| `punt_returns` | `number \| bigint` | Punt returns by the returner (punts that were not a touchback, fair catch, downed, out of bounds or blocked). |
+| `punt_return_yards` | `number` | Punt return yards (yds_punt_return) summed over the returns. |
+| `punt_return_long` | `number` | Longest punt return in the game, in yards; null when he had no punt return. |
+| `punt_return_tds` | `number \| bigint` | Punt returns that scored a touchdown. Null on every returner row of a game with no returned punt; 0 on every row of 2015-2017 and 2020-2021 although the NFL had punt-return touchdowns then, so those seasons undercount them. |
+| `punt_return_epa` | `number` | Play EPA summed over the punt returns, negated so it reads from the return team's side (the punting team is the possession team on a punt). Null on every returner row of a game with no returned punt. |
+| `kick_return_avg` | `number` | kick_return_yards / kick_returns; null with no kickoff returns. |
+| `punt_return_avg` | `number` | punt_return_yards / punt_returns; null with no punt returns. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvStTeam`
+
+Release: [espn_nfl_adv_st_team](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_st_team) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_st_team/adv_st_team_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, team): the st_team section of sdv-py's football.usage_box.create_usage_box, the team's own kicking, punting and returns plus the coverage and blocks against it, over special-teams plays that stood. The *_blocks_by pair is null on both rows of a game with no blocked punt or field goal. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005); punt yardage, punt touchbacks and field-goal blocks are 0 in 2002-2004); a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvStTeam({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_st_team(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvStTeamRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the team the row describes (its own kicking, punting and returns, plus what it allowed) (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. |
+| `kickoffs` | `number \| bigint` | Kickoffs by the team that stood. |
+| `kickoff_touchbacks` | `number \| bigint` | The team's kickoffs that resulted in a touchback. |
+| `kickoff_returns_allowed` | `number \| bigint` | The team's kickoffs that were returned: not a touchback, onside kick, out of bounds or fair catch, and with a named returner. |
+| `kickoff_return_yards_allowed` | `number` | Return yards allowed on the team's returned kickoffs. |
+| `kickoff_return_tds_allowed` | `number \| bigint` | The team's kickoffs returned for a touchdown; 0 on every row of 2016 and 2019-2022 although the NFL had kickoff-return touchdowns then, so those seasons undercount them. |
+| `kickoff_epa` | `number` | Play EPA summed over the team's kickoffs from the kicking side (the play EPA negated, since the receiving team is the possession team on a kickoff). |
+| `kick_returns` | `number \| bigint` | Kickoffs the team returned (the opponent's kickoff_returns_allowed). |
+| `kick_return_yards` | `number` | Kickoff return yards (yds_kickoff_return) summed over the team's returns. |
+| `kick_return_tds` | `number \| bigint` | The team's kickoff returns that scored a touchdown; 0 on every row of 2016 and 2019-2022 although the NFL had kickoff-return touchdowns then, so those seasons undercount them. |
+| `kick_return_epa` | `number` | Play EPA summed over the team's kickoff returns (the returning team is the possession team on a kickoff). |
+| `punts` | `number \| bigint` | Punts by the team that stood. |
+| `punt_yards` | `number` | Gross punt distance (yds_punted) summed over the team's punts. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punt_touchbacks` | `number \| bigint` | The team's punts that resulted in a touchback. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `punts_blocked` | `number \| bigint` | The team's punts that were blocked. |
+| `punt_returns_allowed` | `number \| bigint` | The team's punts that were returned: not a touchback, fair catch, downed, out of bounds or blocked, and with a named returner. |
+| `punt_return_yards_allowed` | `number` | Return yards allowed on the team's returned punts. |
+| `punt_return_tds_allowed` | `number \| bigint` | The team's punts returned for a touchdown; 0 on every row of 2015-2017 and 2020-2021 although the NFL had punt-return touchdowns then, so those seasons undercount them. |
+| `punt_epa` | `number` | Play EPA summed over the team's punts (the punting team is the possession team on a punt). |
+| `punt_returns` | `number \| bigint` | Punts the team returned. |
+| `punt_return_yards` | `number` | Punt return yards (yds_punt_return) summed over the team's returns. |
+| `punt_return_tds` | `number \| bigint` | The team's punt returns that scored a touchdown. Null on both rows of a game with no returned punt; 0 on every row of 2015-2017 and 2020-2021 although the NFL had punt-return touchdowns then, so those seasons undercount them. |
+| `punt_return_epa` | `number` | Play EPA summed over the team's punt returns, negated so it reads from the return team's side. Null on both rows of a game with no returned punt. |
+| `fg_attempts` | `number \| bigint` | The team's field-goal attempts that stood. |
+| `fg_made` | `number \| bigint` | The team's field goals made. |
+| `fgs_blocked` | `number \| bigint` | The team's field-goal attempts that were blocked. Null on both rows of a game with no field-goal attempt; 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `fg_epa` | `number` | Play EPA summed over the team's field-goal attempts. Null on both rows of a game with no field-goal attempt. |
+| `punt_net_yards` | `number` | punt_yards minus punt_return_yards_allowed minus 20 yards per touchback; 0 or negative in 2002-2004, where gross yardage is missing. |
+| `kickoff_touchback_rate` | `number` | kickoff_touchbacks / kickoffs; null with no kickoffs. |
+| `kickoff_return_avg_allowed` | `number` | kickoff_return_yards_allowed / kickoff_returns_allowed; null with no returns allowed. |
+| `punt_net_avg` | `number` | punt_net_yards / punts, the net punting average; null with no punts. |
+| `punt_return_avg_allowed` | `number` | punt_return_yards_allowed / punt_returns_allowed; null with no returns allowed. |
+| `kick_return_avg` | `number` | kick_return_yards / kick_returns; null with no kickoff returns. |
+| `punt_return_avg` | `number` | punt_return_yards / punt_returns; null with no punt returns. |
+| `fg_pct` | `number` | fg_made / fg_attempts as a 0-to-1 fraction; null with no attempts. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+| `punt_blocks_by` | `number \| bigint` | Opponent punts the team blocked. Null on both rows of a game with no blocked punt or field goal. |
+| `fg_blocks_by` | `number \| bigint` | Opponent field-goal attempts the team blocked. Null on both rows of a game with no blocked punt or field goal; 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+
+## `loadNflAdvTackles`
+
+Release: [espn_nfl_adv_tackles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_tackles) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_tackles/adv_tackles_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, defense, tackler): the tackles section of sdv-py's football.usage_box.create_usage_box, from ESPN play participants (tackler / assist ids), which the NFL feed carries from 2014. The build passes no game roster, so a tackle is credited to the play's defense even when the tackler played for the other side. player_id is cast to Int64. Published 2014-2026; a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2014); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvTackles({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_tackles(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvTacklesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `def_pos_team_id` | `string` | ESPN team id of the play's defense (Int64). The NFL build passes no game roster, so every tackle stays with the play's defense: a punt-coverage tackle, or an offensive player's tackle after a turnover, is listed under the opponent's id. |
+| `def_pos_team` | `string` | Display name of the team in def_pos_team_id, resolved by the producer from the game header's competitors. |
+| `player_id` | `string` | ESPN athlete id of the tackler from the play participants' tackler / assist lists, cast to Int64 by the loader (published as a numeric String). |
+| `tackles` | `number \| bigint` | Solo tackles credited to the player in the play participants (tackler_player_ids), special-teams and penalty plays included. |
+| `assists` | `number \| bigint` | Assisted tackles credited to the player in the play participants (assisted_by_player_ids). |
+| `scrimmage_tackle_points` | `number` | Tackle points (1 per solo tackle, 0.5 per assist) on standing scrimmage snaps only (kickoff, punt and field-goal coverage and plays a penalty wiped out are left out); with no roster, a tackle after a turnover still counts here under the play's defense. tackle_share's numerator. |
+| `tackle_points` | `number` | tackles plus 0.5 times assists, every credit. |
+| `team_tackle_points` | `number` | tackle_points summed over every player credited to the same defense in the game, special-teams tackles included. |
+| `team_scrimmage_tackle_points` | `number` | scrimmage_tackle_points summed over every player credited to the same defense in the game; tackle_share's denominator. |
+| `tackle_share` | `number` | scrimmage_tackle_points / team_scrimmage_tackle_points, the player's share of his defense's scrimmage tackle points in the game; null when that total is 0. |
+| `player_name` | `string` | Tackler's name from the participant rows of the game; null when the participants carried no name for him. |
+| `position_group` | `string` | Position group (QB, RB, WR, TE, OL, DL, LB, DB, ST) from the participants' ESPN position ids; null when no participant row in the game carried one. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvTeamUsage`
+
+Release: [espn_nfl_adv_team_usage](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_team_usage) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_team_usage/adv_team_usage_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, offense): the team_usage section of sdv-py's football.usage_box.create_usage_box over the offense's standing scrimmage plays, with red-zone (20 or fewer yards to go) and scoring-opportunity (40 or fewer) efficiency; the load_nfl_usage_teams season table sums these rows. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005); the rz / so points columns are 0 in 2002-2004); a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvTeamUsage({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_team_usage(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvTeamUsageRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. |
+| `plays` | `number \| bigint` | Standing scrimmage plays the offense ran in the game (plays a penalty nullified are excluded). |
+| `rushes` | `number \| bigint` | Rush plays among the standing scrimmage plays. |
+| `targets` | `number \| bigint` | Pass plays with a targeted receiver (the target flag), named or not. |
+| `completions` | `number \| bigint` | Completed passes among the standing scrimmage plays. |
+| `touches` | `number \| bigint` | Standing scrimmage plays that were a rush or a completed pass, a play flagged as both counting once; the team_touches of the game's player rows. |
+| `first_downs` | `number \| bigint` | Standing scrimmage plays that created a first down (first_down_created); every touchdown run or catch is one. |
+| `touchdowns` | `number \| bigint` | Standing scrimmage plays that scored an offensive touchdown (defensive return scores excluded). |
+| `explosive_plays` | `number \| bigint` | Plays flagged EPA_explosive: a pass with EPA of 2.4 or more, a rush with 1.8 or more. |
+| `successful_plays` | `number \| bigint` | Plays with positive EPA (EPA_success). |
+| `epa` | `number` | Play EPA summed over the standing scrimmage plays. |
+| `third_down_opportunities` | `number \| bigint` | Standing third-down scrimmage plays with a known distance plus third-down kneels. Kneels count only as attempts and are excluded from expected conversions. |
+| `third_down_conversions` | `number \| bigint` | Third-down plays that produced a first down or an offensive touchdown. |
+| `third_down_expected` | `number` | Expected third-down conversions: sdv-py's bundled NFL third-down conversion curve (rate by yards to go, 1 to 25+) summed over the third-down plays. One curve for seasons up to 2014, another from 2015. |
+| `rz_plays` | `number \| bigint` | Standing scrimmage plays snapped in the red zone (20 or fewer yards to the end zone). Null when the offense ran no red-zone play in the game. |
+| `rz_successes` | `number \| bigint` | Red-zone plays with positive EPA. Null when the offense ran no red-zone play in the game. |
+| `rz_epa` | `number` | Play EPA summed over the red-zone plays. Null when the offense ran no red-zone play in the game. |
+| `rz_touchdowns` | `number \| bigint` | Red-zone plays that scored an offensive touchdown. Null when the offense ran no red-zone play in the game. |
+| `rz_targets` | `number \| bigint` | Red-zone pass plays with a targeted receiver. Null when the offense ran no red-zone play in the game. |
+| `rz_rushes` | `number \| bigint` | Red-zone rush plays. Null when the offense ran no red-zone play in the game. |
+| `rz_touches` | `number \| bigint` | Red-zone rushes plus completions; the team_rz_touches of the game's player rows. 0, not null, when the offense ran no red-zone play in the game. |
+| `rz_trips` | `number \| bigint` | Drives with at least one standing red-zone scrimmage play. Null when the offense ran no red-zone play in the game. |
+| `rz_points` | `number` | Drive points (touchdown 7, field goal 3, from ESPN's drive result) summed over the drives that reached the red zone. Null when the offense ran no red-zone play in the game. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `rz_touchdown_rate` | `number` | rz_touchdowns / rz_trips, touchdowns per red-zone trip. Null when the offense ran no red-zone play in the game. |
+| `rz_points_per_trip` | `number` | rz_points / rz_trips. Null when the offense ran no red-zone play in the game. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `rz_success_rate` | `number` | rz_successes / rz_plays. Null when the offense ran no red-zone play in the game. |
+| `rz_epa_per_play` | `number` | rz_epa / rz_plays. Null when the offense ran no red-zone play in the game. |
+| `so_plays` | `number \| bigint` | Standing scrimmage plays snapped in scoring-opportunity territory (40 or fewer yards to the end zone). Null when the offense ran no play in scoring-opportunity territory in the game. |
+| `so_successes` | `number \| bigint` | Scoring-opportunity plays with positive EPA. Null when the offense ran no play in scoring-opportunity territory in the game. |
+| `so_epa` | `number` | Play EPA summed over the scoring-opportunity plays. Null when the offense ran no play in scoring-opportunity territory in the game. |
+| `so_touchdowns` | `number \| bigint` | Scoring-opportunity plays that scored an offensive touchdown. Null when the offense ran no play in scoring-opportunity territory in the game. |
+| `so_targets` | `number \| bigint` | Scoring-opportunity pass plays with a targeted receiver. Null when the offense ran no play in scoring-opportunity territory in the game. |
+| `so_rushes` | `number \| bigint` | Scoring-opportunity rush plays. Null when the offense ran no play in scoring-opportunity territory in the game. |
+| `so_touches` | `number \| bigint` | Scoring-opportunity rushes plus completions. 0, not null, when the offense ran no play in scoring-opportunity territory in the game. |
+| `so_trips` | `number \| bigint` | Drives with at least one standing scrimmage play snapped at the opponent's 40 or closer. Null when the offense ran no play in scoring-opportunity territory in the game. |
+| `so_points` | `number` | Drive points (touchdown 7, field goal 3, from ESPN's drive result) summed over the drives that reached the opponent's 40. Null when the offense ran no play in scoring-opportunity territory in the game. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `so_touchdown_rate` | `number` | so_touchdowns / so_trips, touchdowns per scoring-opportunity trip. Null when the offense ran no play in scoring-opportunity territory in the game. |
+| `so_points_per_trip` | `number` | so_points / so_trips. Null when the offense ran no play in scoring-opportunity territory in the game. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `so_success_rate` | `number` | so_successes / so_plays. Null when the offense ran no play in scoring-opportunity territory in the game. |
+| `so_epa_per_play` | `number` | so_epa / so_plays. Null when the offense ran no play in scoring-opportunity territory in the game. |
+| `success_rate` | `number` | successful_plays / plays, a 0-to-1 share; null with no plays. |
+| `explosive_rate` | `number` | explosive_plays / plays; null with no plays. |
+| `epa_per_play` | `number` | epa / plays; null with no plays. |
+| `third_down_rate` | `number` | third_down_conversions / third_down_opportunities; null with no third downs. |
+| `third_down_over_expected` | `number` | third_down_conversions minus third_down_expected, conversions above the distance-adjusted expectation. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflAdvTurnover`
+
+Release: [espn_nfl_adv_turnover](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_adv_turnover) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_adv_turnover/adv_turnover_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, team), both teams of every game: the turnover section of sdv-py's NFLPlayProcess.create_box_score. turnovers, Int and fumbles_lost take ESPN's official team box (present on every published row) over the play-by-play counts kept in the *_pbp columns, and the gained-side columns are the opponent's lost-side values. Published 2002-2026 (2005 included: the producer fills ESPN's text-less 2005-2008 plays from the NFL's GSIS feed (266 games in 2005); special-teams turnovers and pass breakups are 0 in 2002-2004); a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflAdvTurnover({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_adv_turnover(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflAdvTurnoverRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pos_team_id` | `string` | ESPN team id of the team the row describes, its giveaways and takeaways (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. |
+| `pos_team` | `string` | Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. |
+| `turnovers` | `number \| bigint` | Turnovers the team lost: ESPN's team box turnovers where the box has it, else turnovers_pbp. |
+| `st_turnovers_lost` | `number \| bigint` | Fumbles the team lost on special-teams plays, from the play-by-play. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `Int` | `number \| bigint` | Interceptions the team threw: ESPN's team box interceptions where present, else Int_pbp. |
+| `fumbles_lost` | `number \| bigint` | Fumbles the team lost, special teams included: ESPN's team box fumblesLost where present, else fumbles_lost_pbp. |
+| `pass_breakups` | `number \| bigint` | The team's scrimmage passes that the opposing defense broke up (the pass_breakup flag on its offensive plays). 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `total_fumbles` | `number \| bigint` | Fumbles and muffs by the team on every play, special teams included, charged to the team that put the ball on the ground. |
+| `fumbles_recovered` | `number \| bigint` | Of total_fumbles, the ones the team kept (not lost to the opponent). |
+| `team_id` | `string` | ESPN team id of the team (Int64), the same value as pos_team_id; the producer's name resolution does not touch it. |
+| `turnovers_pbp` | `number \| bigint` | Turnovers the team lost, counted from the play-by-play (interceptions plus lost fumbles), kept to reconcile with the ESPN-sourced turnovers. |
+| `Int_pbp` | `number \| bigint` | Interceptions thrown, counted from the play-by-play, kept alongside the ESPN-sourced Int. |
+| `fumbles_lost_pbp` | `number \| bigint` | Lost fumbles, counted from the play-by-play, kept alongside the ESPN-sourced fumbles_lost. |
+| `espn_sourced` | `boolean` | True when ESPN's official team box for the game had a row for this team, so its turnover totals replaced the play-by-play counts; True on every row of every published season. |
+| `passes_defended` | `number \| bigint` | Passes defended against this team's throws: the opponent's passesDefended from ESPN's player box, which in the NFL already counts interceptions. Null where the box has none (the 2007-2012 Pro Bowl rows). |
+| `expected_turnovers` | `number` | 0.5 times total_fumbles plus 0.22 times passes_defended (pass_breakups plus Int when passes_defended is null). |
+| `expected_turnover_margin` | `number` | The opponent's expected_turnovers minus this team's; positive means the team was expected to win the turnover battle. |
+| `turnover_margin` | `number \| bigint` | The opponent's turnovers minus this team's. |
+| `turnover_luck` | `number` | 5 times (turnover_margin minus expected_turnover_margin): points of scoring luck credited to turnovers. |
+| `takeaways` | `number \| bigint` | Turnovers the team gained, the opponent's turnovers. |
+| `st_turnovers_gained` | `number \| bigint` | Special-teams turnovers the team gained, the opponent's st_turnovers_lost. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). |
+| `fumble_recoveries_gained` | `number \| bigint` | Opponent fumbles the team gained, the opponent's fumbles_lost. |
+| `game_id` | `string` | ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. |
+| `season` | `number \| bigint` | Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. |
+| `week` | `number \| bigint` | ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. |
+| `season_type` | `number \| bigint` | ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. |
+| `nflverse_game_id` | `string` | nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. |
+
+## `loadNflDrives`
+
+Release: [espn_nfl_drives](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_drives) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_drives/drives_{season}.parquet`
+
+:::caution[Coverage]
+One row per ESPN drive, unrolled from each game summary's drives block by sportsdataverse/nfl-data and stamped with game_id, season, week, season_type and nflverse_game_id. Published 2002-2026 (season = START year); the 2026 asset also carries preseason games (season_type 1). start_yard_line and end_yard_line are measured from the home team's goal line, not the offense's; start_text has the offense-readable spot. A season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflDrives({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_drives(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflDrivesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `drive_id` | `string` | ESPN drive id as text: the ESPN game id followed by the drive's sequence number in the game (e.g. '4018726561' is drive 1 of game 401872656). |
+| `team_id` | `string` | ESPN NFL team id of the offense on the drive (Int64, e.g. 1 for the Atlanta Falcons). |
+| `result` | `string` | ESPN's upper-case drive result code, e.g. 'TD', 'FG', 'PUNT', 'INT', 'DOWNS', 'MISSED FG', 'END OF HALF', 'END OF GAME' (20 distinct values in 2026). |
+| `display_result` | `string` | ESPN's title-case display label for the drive result (e.g. 'Blocked Punt Touchdown', 'End of Half'). |
+| `short_display_result` | `string` | ESPN's short display label for the drive result; identical to result on every 2026 row. |
+| `description` | `string` | ESPN's one-line drive summary of plays, yards and time of possession, e.g. '6 plays, 19 yards, 0:50'. |
+| `yards` | `number \| bigint` | Net yards the offense gained on the drive, per ESPN; negative when it lost ground (-29 to 99 in 2026). |
+| `offensive_plays` | `number \| bigint` | ESPN's count of offensive plays on the drive (its offensivePlays field; 0-19 in 2026). |
+| `is_score` | `boolean` | True when ESPN flags the drive as a scoring drive (isScore): in 2026 the TD, FG and safety results, including scores by the other team such as 'INT TD', 'PUNT TD' and 'FUMBLE, SF'. |
+| `start_period` | `number \| bigint` | Quarter in which the drive began, 1-4, with 5 for overtime. |
+| `start_yard_line` | `number \| bigint` | ESPN's 0-100 field position where the drive began, measured from the HOME team's goal line, not the offense's: a home offense at its own 24 reads 24, an away offense at its own 8 reads 92. start_text gives the offense-readable spot. |
+| `start_clock` | `string` | Game clock when the drive began, ESPN display text in M:SS remaining in the quarter. |
+| `start_text` | `string` | ESPN's text spot where the drive began, team abbreviation plus yard line on that team's side (e.g. 'SEA 24'), or '50' at midfield. |
+| `end_period` | `number \| bigint` | Quarter in which the drive ended, 1-4, with 5 for overtime. |
+| `end_yard_line` | `number \| bigint` | ESPN's 0-100 field position where the drive ended, in the same home-goal-line frame as start_yard_line (home touchdown drives end at 100, away ones at 0). |
+| `end_clock` | `string` | Game clock when the drive ended, ESPN display text in M:SS remaining; null on 528 of 5,570 drives in 2026, 381 of them drives that ended the half or the game. |
+| `time_elapsed` | `string` | Time of possession of the drive as M:SS display text (e.g. '0:50'; up to '11:48' in 2026). |
+| `n_plays` | `number \| bigint` | Number of entries in ESPN's raw plays array for the drive (1-27 in 2026); always at least offensive_plays because the array also holds entries ESPN does not count as offensive plays. |
+| `game_id` | `string` | ESPN event id of the game (Int64, e.g. 401872656). |
+| `season` | `number \| bigint` | NFL season, the STARTING year (2026 = the 2026-27 season, playoffs included). |
+| `week` | `number \| bigint` | ESPN week number of the game; it restarts at 1 within each season_type (2026: preseason weeks 1-4, regular season 1-14 so far), so pair it with season_type. |
+| `season_type` | `number \| bigint` | ESPN season type of the game as an integer: 1 preseason, 2 regular season, 3 postseason (the 2026 asset holds 1 and 2 so far). |
+| `nflverse_game_id` | `string` | nflverse game id 'season_week_away_home' from the nfl-raw crosswalk (String, e.g. '2026_01_ARI_LAC'); preseason games use the PRE form, e.g. '2026_PRE1_TEN_SF' for ESPN preseason week 2. |
+
+## `loadNflPlayerBox`
+
+Release: [espn_nfl_player_box](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_player_box) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_player_box/player_box_{season}.parquet`
+
+:::caution[Coverage]
+One row per (game, team, athlete, ESPN stat category): sportsdataverse/nfl-data turns each boxscore.players category's keys into columns, so only that category's columns are filled and every stat is ESPN's display string (cast before arithmetic). A passing row ESPN served without a QBR value (all 249 2026 preseason passing rows, plus 4 regular-season ones) lands in stat_1-stat_7 with the named passing columns null; the 2020 and 2022-2025 assets have no stat_* columns, so a multi-season read null-fills them, while in 2002-2005 every passing row lands in stat_1-stat_7 and the named passing columns are absent. Published 2002-2026 (season = START year; 2026 includes preseason games). A season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflPlayerBox({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_player_box(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflPlayerBoxRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `completions/passingAttempts` | `string` | Passing category: completions and pass attempts as ESPN's combined 'C/ATT' text (e.g. '21/34'). Null on other categories and on passing rows that fell to stat_1-stat_7. |
+| `passingYards` | `string` | Passing category: passing yards for the passer, as text. |
+| `yardsPerPassAttempt` | `string` | Passing category: yards per pass attempt, one decimal, as text. |
+| `passingTouchdowns` | `string` | Passing category: touchdown passes thrown, as text. |
+| `interceptions` | `string` | Interceptions as text, filled in two categories: on passing rows the interceptions the passer threw, on interceptions-category rows the interceptions the defender made. |
+| `sacks-sackYardsLost` | `string` | Passing category: times sacked and yards lost to sacks as ESPN's combined 'sacks-yards' text (e.g. '1-10'). |
+| `adjQBR` | `string` | Passing category: ESPN's adjusted Total QBR for the passer (0-100), as text; '--' where ESPN shows no value. Null on passing rows ESPN served without a QBR value, which land in stat_1-stat_7. |
+| `QBRating` | `string` | Passing category: NFL passer rating for the passer (0-158.3 scale), as text. |
+| `category` | `string` | ESPN box-score stat category of the row: passing, rushing, receiving, fumbles, defensive, interceptions, kickReturns, puntReturns, kicking or punting. It decides which stat columns are filled; the rest are null. |
+| `athlete_id` | `string` | ESPN athlete id of the player (Int64). |
+| `athlete_name` | `string` | Player's full name as ESPN displays it in the box score. |
+| `jersey` | `string` | Player's jersey number as ESPN lists it, as text; 822 rows from 2026 preseason games carry a letter suffix ESPN appends (O, D or S, e.g. '12O'). |
+| `team_id` | `string` | ESPN NFL team id of the player's team (Int64, e.g. 1 for the Atlanta Falcons). |
+| `rushingAttempts` | `string` | Rushing category: rushing attempts, as text. |
+| `rushingYards` | `string` | Rushing category: rushing yards, as text; can be negative. |
+| `yardsPerRushAttempt` | `string` | Rushing category: yards per rushing attempt, one decimal, as text. |
+| `rushingTouchdowns` | `string` | Rushing category: rushing touchdowns, as text. |
+| `longRushing` | `string` | Rushing category: longest rush of the game in yards, as text. |
+| `receptions` | `string` | Receiving category: receptions, as text. |
+| `receivingYards` | `string` | Receiving category: receiving yards, as text; can be negative. |
+| `yardsPerReception` | `string` | Receiving category: yards per reception, one decimal, as text. |
+| `receivingTouchdowns` | `string` | Receiving category: receiving touchdowns, as text. |
+| `longReception` | `string` | Receiving category: longest reception of the game in yards, as text. |
+| `receivingTargets` | `string` | Receiving category: times the player was targeted, as text. |
+| `totalTackles` | `string` | Defensive category: total tackles, solo plus assisted, as text (never below soloTackles in 2026). |
+| `soloTackles` | `string` | Defensive category: solo (unassisted) tackles, as text. |
+| `sacks` | `string` | Defensive category: sacks credited to the player, as text; half sacks read '0.5'. |
+| `tacklesForLoss` | `string` | Defensive category: tackles for loss, as text. |
+| `passesDefended` | `string` | Defensive category: passes defended, as text. |
+| `QBHits` | `string` | Defensive category: quarterback hits, as text. |
+| `defensiveTouchdowns` | `string` | Defensive category: touchdowns the player scored on defense, as text. |
+| `kickReturns` | `string` | Kick-return category: kickoff returns, as text. |
+| `kickReturnYards` | `string` | Kick-return category: kickoff-return yards, as text. |
+| `yardsPerKickReturn` | `string` | Kick-return category: yards per kickoff return, one decimal, as text. |
+| `longKickReturn` | `string` | Kick-return category: longest kickoff return of the game in yards, as text. |
+| `kickReturnTouchdowns` | `string` | Kick-return category: kickoff returns taken for touchdowns, as text. |
+| `fieldGoalsMade/fieldGoalAttempts` | `string` | Kicking category: field goals made and attempted as ESPN's combined 'made/att' text (e.g. '2/3'). |
+| `fieldGoalPct` | `string` | Kicking category: field-goal percentage on a 0-100 scale, one decimal, as text. |
+| `longFieldGoalMade` | `string` | Kicking category: longest field goal made in yards, as text ('0' when none was made). |
+| `extraPointsMade/extraPointAttempts` | `string` | Kicking category: extra points made and attempted as ESPN's combined 'made/att' text. |
+| `totalKickingPoints` | `string` | Kicking category: points the kicker scored on field goals and extra points, as text. |
+| `punts` | `string` | Punting category: punts, as text. |
+| `puntYards` | `string` | Punting category: total punt yards, as text. |
+| `grossAvgPuntYards` | `string` | Punting category: gross average yards per punt (before returns), one decimal, as text. |
+| `touchbacks` | `string` | Punting category: punts that went for touchbacks, as text; filled only on punting rows. |
+| `puntsInside20` | `string` | Punting category: punts downed inside the opponent's 20-yard line, as text. |
+| `longPunt` | `string` | Punting category: longest punt of the game in yards, as text. |
+| `interceptionYards` | `string` | Interceptions category: interception return yards, as text; can be negative. |
+| `interceptionTouchdowns` | `string` | Interceptions category: interceptions returned for touchdowns, as text. |
+| `puntReturns` | `string` | Punt-return category: punt returns, as text. |
+| `puntReturnYards` | `string` | Punt-return category: punt-return yards, as text; can be negative. |
+| `yardsPerPuntReturn` | `string` | Punt-return category: yards per punt return, one decimal, as text. |
+| `longPuntReturn` | `string` | Punt-return category: longest punt return of the game in yards, as text. |
+| `puntReturnTouchdowns` | `string` | Punt-return category: punt returns taken for touchdowns, as text. |
+| `game_id` | `string` | ESPN event id of the game (Int64, e.g. 401872656). |
+| `season` | `number \| bigint` | NFL season, the STARTING year (2026 = the 2026-27 season, playoffs included). |
+| `week` | `number \| bigint` | ESPN week number of the game; it restarts at 1 within each season_type (2026: preseason weeks 1-4, regular season 1-14 so far), so pair it with season_type. |
+| `season_type` | `number \| bigint` | ESPN season type of the game as an integer: 1 preseason, 2 regular season, 3 postseason (the 2026 asset holds 1 and 2 so far). |
+| `nflverse_game_id` | `string` | nflverse game id 'season_week_away_home' from the nfl-raw crosswalk (String, e.g. '2026_01_ARI_LAC'); preseason games use the PRE form, e.g. '2026_PRE1_TEN_SF' for ESPN preseason week 2. |
+| `fumbles` | `string` | Fumbles category: fumbles by the player, as text. |
+| `fumblesLost` | `string` | Fumbles category: the player's fumbles lost to the opponent, as text. |
+| `fumblesRecovered` | `string` | Fumbles category: fumbles the player recovered, as text. |
+| `stat_1` | `string` | Value 1 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: completions/attempts as 'C/ATT' text. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. |
+| `stat_2` | `string` | Value 2 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passing yards. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. |
+| `stat_3` | `string` | Value 3 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: yards per pass attempt. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. |
+| `stat_4` | `string` | Value 4 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: touchdown passes. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. |
+| `stat_5` | `string` | Value 5 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: interceptions thrown. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. |
+| `stat_6` | `string` | Value 6 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: times sacked and yards lost as 'sacks-yards' text. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. |
+| `stat_7` | `string` | Value 7 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passer rating, the QBRating value. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. |
+
+## `loadNflEspnDepthCharts`
+
+Release: [espn_nfl_depthcharts](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_depthcharts) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_depthcharts/depthcharts_{season}.parquet`
+
+:::caution[Coverage]
+ESPN NFL team depth charts, snapshotted daily by cfbfastR-cfb-data's espn_depthcharts_daily_snapshot (parser: sportsdataverse.espn_snapshots.parse_depthchart_snapshot): one row per (as_of_date, team, position slot, depth rank), so filter to one as_of_date (the latest is the current chart) before counting players. Each team lists three groups (offense, a defensive front, special teams), so one player can hold several slots. Only season 2026 is published: first snapshot 2026-09-08, 94 snapshot dates through 2026-12-15 (2026-10-05, 11-23, 11-30, 12-07 and 12-09 have no snapshot). Named load_nfl_espn_depth_charts because load_nfl_depth_charts reads nflverse's depth charts.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflEspnDepthCharts({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_espn_depth_charts(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflEspnDepthChartsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Date of the daily snapshot the row belongs to; one ESPN depth chart per team per as_of_date, so filter to one date (the latest is the current chart). |
+| `league` | `string` | League slug of the source ESPN depth chart, always 'nfl'. |
+| `season` | `number \| bigint` | ESPN season, the STARTING year (2026 = the 2026-27 season). |
+| `season_type` | `number \| bigint` | ESPN season type in the team's payload at capture (1 preseason, 2 regular season, 3 postseason); every 2026 row so far reads 2. |
+| `team_id` | `string` | ESPN NFL team id of the depth chart (Int64, e.g. 1 for the Atlanta Falcons), the same id space as the ESPN NFL box and drives releases. |
+| `team_display_name` | `string` | Full team name as ESPN displays it (e.g. 'Atlanta Falcons'). |
+| `team_abbreviation` | `string` | ESPN team abbreviation (e.g. 'ATL'). |
+| `group_id` | `string` | ESPN depth-chart group id: 21 offense ('3WR 1TE'), 15 or 16 defense ('Base 3-4 D' / 'Base 4-3 D'), 18 special teams. |
+| `group_name` | `string` | Name of the ESPN depth-chart group: '3WR 1TE', 'Base 3-4 D', 'Base 4-3 D' or 'Special Teams'. Each team lists one offense, one defensive front and special teams per day. |
+| `position_slot` | `string` | Lower-case ESPN key of the slot on the chart (33 in 2026, e.g. qb, lt, wr1, lde, mlb, pk, kr); it tells apart slots that share a position, such as wr1, wr2 and wr3. |
+| `position_id` | `string` | ESPN position id of the slot (e.g. 8 QB, 2 LT, 22 PK); all three receiver slots carry 1 (WR). |
+| `position_abbreviation` | `string` | Upper-case position abbreviation of the slot (e.g. QB, WR, LDE, PK). |
+| `position_name` | `string` | Full position name of the slot (e.g. 'Quarterback', 'Left Defensive End'). |
+| `depth_rank` | `number \| bigint` | Order of the athlete within the slot, 1 = starter (up to 7 in 2026). |
+| `athlete_id` | `string` | ESPN athlete id of the listed player (Int64). |
+| `athlete_display_name` | `string` | Player's full name as ESPN displays it. |
+| `athlete_short_name` | `string` | Player's abbreviated name as ESPN displays it (e.g. 'A. Al-Shaair'). |
+| `espn_timestamp` | `string` | ESPN's payload timestamp at capture, ISO 8601 UTC text. In 2026 it always falls inside that day's capture run (e.g. '2026-09-08T17:07:49Z'), so it marks when ESPN served the chart rather than when the team last edited it. |
+
+## `loadNflDefenseVsPosition`
+
+Release: [nfl_defense_vs_position](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_defense_vs_position) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_defense_vs_position/defense_vs_position_{season}.parquet`
+
+:::caution[Coverage]
+One row per (season, defense team_id, position_group QB / RB / WR / TE): what each NFL defense allowed to that offensive group, sdv-py's defense_vs_position over one season of nfl_model_pbp, regular season + postseason, with groups from the nflverse season roster (nfl-data stage 08). Published 1999-2026 (31 teams before 2002); a season with no asset raises NoDataError. Every _pct reads higher = better defense. unattributed_target_share on the WR / TE rows is the share of passes naming no receiver (at most 0.11 in 1999, 0.044 in 2003, 0.057 in 2026).
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflDefenseVsPosition({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_defense_vs_position(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflDefenseVsPositionRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (START year, Int64) of the plays, regular season plus postseason. |
+| `team_id` | `string` | ESPN team id (Int64) of the DEFENSE, via nfl-data's vendored crosswalk (the key nfl-data stage 06's tables carry). |
+| `pos_team` | `string` | nflverse abbreviation of the defense from the vendored crosswalk (the current franchise, e.g. 'LV' in 1999). |
+| `team_name` | `string` | The defense's team name from the vendored crosswalk (captured 2026-09-09), today's name (e.g. 'Atlanta Falcons'). |
+| `division` | `string` | The defense's division (e.g. 'NFC South') from the vendored crosswalk: today's alignment, not re-dated for 1999-2001. |
+| `conference` | `string` | 'AFC' or 'NFC' from the vendored crosswalk (today's alignment). |
+| `position_group` | `string` | Offensive group the row's plays belong to: 'QB' (every dropback), 'RB' (RB and FB), 'WR' or 'TE'; carriers and receivers are grouped by nflverse roster position, matched on the gsis id. |
+| `plays` | `number \| bigint` | Plays counted for the group (play_type pass or run on downs 1-4 with an EPA): for QB every dropback plus QB carries; for RB, WR and TE the carries and named targets of the group's players. A completion to a TE counts for QB and TE. |
+| `games` | `number \| bigint` | Games in which the defense faced at least one of the group's plays. |
+| `epa_per_play_allowed` | `number` | Mean EPA of the group's plays against this defense; lower is the better defense. WR / TE rows are on targets naming a receiver. |
+| `success_rate_allowed` | `number` | Share (0-1) of the group's plays with EPA \> 0; lower is the better defense. |
+| `explosive_rate_allowed` | `number` | Share (0-1) of the group's plays that are explosive: a dropback with EPA \>= 2.4 or a carry with EPA \>= 1.8; lower is the better defense. |
+| `dropbacks` | `number \| bigint` | QB rows only (null otherwise): dropbacks faced, pass attempts plus sacks plus scrambles (nflfastR's pass flag). |
+| `sack_rate_allowed` | `number` | QB rows only: sacks per dropback, the rate at which the defense got sacks (0-1). Here HIGHER is the better defense. |
+| `carries` | `number \| bigint` | RB rows only (null otherwise): designed carries by the season's rostered RBs and FBs (nflfastR's rush flag; a scramble is a dropback). |
+| `rush_yards_per_carry_allowed` | `number` | RB rows only: rushing yards per RB / FB carry (rushing_yards, yards_gained where that is null); lower is the better defense. |
+| `targets` | `number \| bigint` | WR / TE rows only (null otherwise): non-sack dropbacks naming a receiver of the group. |
+| `yards_per_target_allowed` | `number` | WR / TE rows only: receiving yards per target naming a receiver, an incompletion or interception counting 0; lower is the better defense. |
+| `qualified` | `boolean` | True when games \>= 3; only qualifiers get a _pct. |
+| `unattributed_target_share` | `number` | WR / TE rows only, the same value on both: of the passes thrown against the defense (dropbacks that are neither sacks nor scrambles), the share naming no receiver; null on QB and RB rows. |
+| `epa_per_play_allowed_pct` | `number` | Percentile (0-100) of epa_per_play_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed less EPA per play. Null for a non-qualifier, a null metric or a group with under 5 qualifiers. |
+| `success_rate_allowed_pct` | `number` | Percentile (0-100) of success_rate_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed fewer successes. Null for a non-qualifier, a null metric or a group with under 5 qualifiers. |
+| `explosive_rate_allowed_pct` | `number` | Percentile (0-100) of explosive_rate_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed fewer explosives. Null for a non-qualifier, a null metric or a group with under 5 qualifiers. |
+| `sack_rate_allowed_pct` | `number` | QB rows only. Percentile (0-100) of sack_rate_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = sacked the quarterback MORE often (the one reversed column). Null for a non-qualifier, a null metric or a group with under 5 qualifiers. |
+| `rush_yards_per_carry_allowed_pct` | `number` | RB rows only. Percentile (0-100) of rush_yards_per_carry_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed fewer yards per carry. Null for a non-qualifier, a null metric or a group with under 5 qualifiers. |
+| `yards_per_target_allowed_pct` | `number` | WR / TE rows only. Percentile (0-100) of yards_per_target_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed fewer yards per named target. Null for a non-qualifier, a null metric or a group with under 5 qualifiers. |
+
+## `loadNflLeagueAverages`
+
+Release: [nfl_league_averages](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_league_averages) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_league_averages/league_averages_{season}.parquet`
+
+:::caution[Coverage]
+One row per (season, level, entity, category, metric): the mean / median / sd / n baseline of every published metric column of nfl-data's team_summaries, passing, rushing and receiving tables plus the team-game frame behind load_nfl_percentiles (nfl-data stage 06, a port of cfbfastR-cfb-data's league_averages.py). The statistics describe the distribution of team, qualified-player or team-game rows over the population the _rank / _pct columns use, not a pooled per-play rate; regular season only, and level is always 'nfl'. Published 1999-2026; a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflLeagueAverages({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_league_averages(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflLeagueAveragesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (START year, Int64) the baseline describes (regular season). |
+| `level` | `string` | Tier the row is scoped to; always 'nfl' (the college twin's fbs / p4 / g5 split has no NFL counterpart). |
+| `entity` | `string` | Population the statistics are taken over: 'team' (team_summaries, team_game) or 'player' (passing, rushing, receiving). |
+| `category` | `string` | Source table of the metric: 'team_summaries', 'passing', 'rushing', 'receiving', or 'team_game' (the per-game frame behind load_nfl_percentiles). |
+| `metric` | `string` | Name of the summarized column in that table (e.g. 'EPAplay', 'TEPA'). Ids, ranks, percentiles and sample-size (_n) columns are never metrics. |
+| `mean` | `number` | Unweighted mean of the metric across the qualifying rows with a finite value; averaging 32 teams' EPA/play is not EPA/play over every play league-wide. |
+| `median` | `number` | Median of the metric across the same qualifying, finite rows. |
+| `sd` | `number` | Sample standard deviation (ddof = 1) of the metric across the same rows; null when n == 1. |
+| `n` | `number \| bigint` | Count of qualifying rows with a finite value the statistics are computed over, the same denominator as the matching _pct column. |
+| `qualifier_min` | `number` | Per-team-game leaderboard gate applied before summarizing a player category: 14.0 dropbacks (passing), 6.25 carries (rushing), 1.875 targets (receiving); null on the team categories. |
+
+## `loadNflMetricCurves`
+
+Release: [nfl_metric_curves](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_metric_curves) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_metric_curves/metric_curves_{season}.parquet`
+
+:::caution[Coverage]
+One row per (season, entity, metric, down, x bucket): league, team and player rate curves from sdv-py's metric_curves over one season of nfl_model_pbp, regular season + postseason (nfl-data stage 07): FG% by kick distance, completion% and EPA success by air yards, fourth-down conversion by yards to go, success by down x distance. Published 1999-2026; a season with no asset raises NoDataError, and a bucket with no attempt has no row. team_id (an ESPN team id, published as String) is cast to Int64. entity_id stays String: player rows carry the ESPN athlete id re-keyed from the gsis id (kept in gsis_id), but a player with no ESPN match keeps his gsis id there (id_source 'gsis'; no such row in 2026).
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflMetricCurves({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_metric_curves(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflMetricCurvesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season the curve covers (START year, Int64), regular season plus postseason. |
+| `entity_type` | `string` | 'league' (every attempt), 'team' (the offense, or the kicking team) or 'player' (the passer on the air-yards curves, the kicker on fg_pct_by_distance; the other two curves have no player rows). |
+| `entity_id` | `string` | ESPN team id on team rows; on player rows the ESPN athlete id the producer re-keyed from the gsis id through sdv-py's players master; null on league rows. String; an unmatched player carries his gsis id here instead. |
+| `entity_name` | `string` | nflverse team abbreviation as the pbp carries it on team rows (e.g. 'ATL'; a relocated club's old seasons keep the old abbreviation, such as 'OAK'), the nflfastR player name on player rows (e.g. 'J.Flacco'); null on league rows. |
+| `team_id` | `string` | On player rows, the ESPN team id of the team of most of the player's attempts in that bucket (published as String, cast to Int64); null on league and team rows. |
+| `id_source` | `string` | Id system of entity_id: 'espn', or 'gsis' on a player row whose gsis id has no ESPN match in the players master (none in 2026). |
+| `metric` | `string` | Curve name: 'fg_pct_by_distance', 'cmp_pct_by_air_yards', 'epa_by_air_yards', 'fourth_conv_by_ytg' or 'success_by_down_distance'. |
+| `down` | `number \| bigint` | Down (1-4) on success_by_down_distance rows, that curve's second axis; null on every other metric. |
+| `x_lo` | `number` | Inclusive lower edge of the bucket, in yards: kick_distance for fg_pct_by_distance, air_yards for the air-yards curves, ydstogo for the fourth-down and down-distance curves. Edges are fixed in metric_curves.BUCKET_EDGES. |
+| `x_hi` | `number` | Exclusive upper edge of the bucket, in the same yards (100 is an open top); an attempt at exactly x_hi falls in the next bucket, and one outside every bucket (e.g. a field goal under 15 yards) is dropped. |
+| `attempts` | `number \| bigint` | Attempts in the bucket, always at least 1: field-goal attempts, thrown passes (not sacks) with air yards, fourth-down pass / run plays (a penalty-nullified play is excluded), or pass / run plays on downs 1-4. |
+| `successes` | `number \| bigint` | Attempts in the bucket that succeeded: a made field goal, a completion (cmp_pct_by_air_yards), EPA \> 0 (epa_by_air_yards, success_by_down_distance), or a fourth-down rushing / passing first down or offensive touchdown. |
+| `rate` | `number` | successes / attempts (0-1), computed exactly with no smoothing. |
+| `epa_per_att` | `number` | Mean nflfastR EPA of the bucket's attempts that have one; null when none does. |
+| `gsis_id` | `string` | On player rows, the nflfastR gsis id (e.g. '00-0026158') the row was re-keyed from; null on league and team rows. |
+
+## `loadNflPlayerPercentiles`
+
+Release: [nfl_player_percentiles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_player_percentiles) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_player_percentiles/player_percentiles_{season}.parquet`
+
+:::caution[Coverage]
+One row per (position_group, pctile): the value of every ranked player metric at the 1st-99th percentile of the season's qualifiers of nfl-data's passing, rushing or receiving table, the thresholds behind those tables' _pct columns (nfl-data stage 06, regular season). Not the same table as load_nfl_percentiles (the team-game ladder): position_group names the player table, not a roster position, and a metric that table does not rank is null on its rows. Qualifiers: 14 dropbacks, 6.25 carries or 1.875 targets per team game. Published 1999-2026; a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflPlayerPercentiles({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_player_percentiles(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflPlayerPercentilesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `position_group` | `string` | Player table the row's thresholds come from: 'passing', 'rushing' or 'receiving' (the table, not a roster position); 99 rows each. |
+| `pctile` | `number` | Percentile level of the row, 0.01 to 0.99 (1st to 99th). |
+| `TEPA` | `number` | Value of total EPA over the player's dropbacks, carries or targets at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. |
+| `EPAgame` | `number` | Value of EPA per game played at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. |
+| `EPAplay` | `number` | Value of EPA per play (per dropback, carry or target) at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. |
+| `success` | `number` | Value of success rate (share of the player's plays with EPA \> 0) at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. |
+| `comppct` | `number` | Value of completion rate (completions / pass attempts, 0-1) at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. |
+| `yards` | `number` | Value of total yards (passing, rushing or receiving) at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. |
+| `yardsplay` | `number` | Value of yards per play (per pass attempt, carry or target) at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. |
+| `yardsgame` | `number` | Value of yards per game played at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. |
+| `sack_adj_yards` | `number` | Value of passing yards minus yards lost on sacks at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. |
+| `yardsdropback` | `number` | Value of sack-adjusted passing yards per dropback at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. |
+| `detmer` | `number` | Value of the Detmer score, (yards / (400 * games)) * (TD + INT) / (1 + \|TD - INT\|) at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. |
+| `detmergame` | `number` | Value of the per-game Detmer score (the same formula on per-game yards, TDs and interceptions) at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. |
+| `passing_td` | `number` | Value of touchdowns (TD passes on passing rows, receiving TDs on receiving rows) at this pctile among the season's qualifiers of the table (linear interpolation); null on rushing rows. |
+| `pass_int` | `number` | Value of interceptions thrown at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. Low is good, so the row at pctile p holds the (1 - p) quantile, the value a player with _pct = 100p has. |
+| `sacked` | `number` | Value of sacks taken at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. Low is good, so the row at pctile p holds the (1 - p) quantile, the value a player with _pct = 100p has. |
+| `cpoe` | `number` | Value of mean nflfastR CPOE (completion percentage over expected, in percentage points) at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. |
+| `qb_epa_play` | `number` | Value of mean nflfastR qb_epa per dropback at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. |
+| `epa_cpoe_composite` | `number` | Value of the EPA + CPOE composite (mean of the EPAplay and cpoe z-scores among qualifying passers) at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. |
+| `boom_rate` | `number` | Value of boom rate (share of games more than one sd above the player's own per-game EPA/play mean) at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. |
+| `plays` | `number` | Value of carries (the plays column) at this pctile among the season's qualifiers of the table (linear interpolation); rushing rows only, null on the others. |
+| `rushing_td` | `number` | Value of rushing touchdowns at this pctile among the season's qualifiers of the table (linear interpolation); rushing rows only, null on the others. |
+| `fumbles` | `number` | Value of fumbles (carries or targets on which a fumble occurred) at this pctile among the season's qualifiers of the table (linear interpolation); rushing and receiving rows, null on passing. Low is good, so the row at pctile p holds the (1 - p) quantile, the value a player with _pct = 100p has. |
+| `stuff_rate` | `number` | Value of stuff rate (share of carries for 0 or fewer yards) at this pctile among the season's qualifiers of the table (linear interpolation); rushing rows only, null on the others. Low is good, so the row at pctile p holds the (1 - p) quantile, the value a player with _pct = 100p has. |
+| `comp` | `number` | Value of receptions at this pctile among the season's qualifiers of the table (linear interpolation); receiving rows only, null on the others. |
+| `targets` | `number` | Value of targets at this pctile among the season's qualifiers of the table (linear interpolation); receiving rows only, null on the others. |
+| `catchpct` | `number` | Value of catch rate (receptions / targets, 0-1) at this pctile among the season's qualifiers of the table (linear interpolation); receiving rows only, null on the others. |
+| `season` | `number \| bigint` | Season (START year, Int64) of the ladder, regular season. |
+
+## `loadNflReceiving`
+
+Release: [nfl_receiving](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_receiving) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_receiving/receiving_{season}.parquet`
+
+:::caution[Coverage]
+One row per receiver per team per regular season (a player traded mid-season has a row for each team): targets, EPA, yards, catch rate and the spread of his per-game EPA, with a rank, percentile and position-group percentile for each leaderboard metric (nfl-data stage 06 over nfl_model_pbp). Targets are thrown passes naming the receiver on pass / run scrimmage plays that stood; in 2003-2008, whose feed names no receiver on incompletions, the producer fills him from the play description as nflfastR does. Ranks and percentiles are among qualifiers, 1.875 targets per team game. Published 1999-2026; a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflReceiving({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_receiving(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflReceivingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `team_id` | `string` | ESPN team id (Int64) of the team the player's plays were for, via nfl-data's vendored crosswalk; a player traded mid-season has one row per team. |
+| `pos_team` | `string` | nflverse abbreviation of that team from the vendored 32-team crosswalk (the current franchise: a relocated club's old seasons read LV, LAC, LA). |
+| `team_name` | `string` | Team name from the vendored crosswalk (captured 2026-09-09), today's name rather than the season's (e.g. 'Houston Texans'). |
+| `division` | `string` | Division of the team (e.g. 'AFC South') from the vendored crosswalk: today's alignment, not re-dated for 1999-2001. |
+| `conference` | `string` | 'AFC' or 'NFC' from the vendored crosswalk (today's alignment). |
+| `season` | `number \| bigint` | Season (START year, Int64), regular season only. |
+| `player_id` | `string` | nflverse gsis id of the receiver (String, e.g. '00-0039849'). |
+| `receiver_player_name` | `string` | nflfastR's short name of the receiver (e.g. 'T.Johnson'), the first non-null on his targets for this team. |
+| `plays` | `number` | Targets: thrown passes (not sacks) naming this receiver on scrimmage plays that stood, for this team; same value as targets. |
+| `games` | `number` | Games in which the receiver was targeted for this team. |
+| `team_games` | `number` | Games in which the team had a target in this table, i.e. its regular-season games played; the qualifier gate's denominator. |
+| `TEPA` | `number` | Total EPA summed over the receiver's targets. |
+| `EPAplay` | `number` | EPA per target (TEPA / targets). |
+| `yards` | `number` | Receiving yards on the receiver's catches (nflfastR receiving_yards, yards_gained where that is null); incompletions add nothing. |
+| `success` | `number` | Share (0-1) of the receiver's targets with EPA \> 0. |
+| `comp` | `number` | Receptions: targets that were completed passes (Float64 count). |
+| `targets` | `number` | Targets: thrown passes (not sacks) naming this receiver for this team; 2003-2008 receivers on unnamed incompletions are filled from the play description as nflfastR's clean_pbp does. |
+| `passing_td` | `number` | Receiving touchdowns: targets that were passing touchdowns (nflfastR pass_touchdown; the column keeps the source flag's name). |
+| `fumbles` | `number` | Targets on which nflfastR's fumble flag is set (a fumble occurred on the play; the flag does not say who fumbled). |
+| `catchpct` | `number` | Catch rate, comp / targets (0-1). |
+| `playsgame` | `number` | Targets per game (plays / games). |
+| `EPAgame` | `number` | EPA per game (TEPA / games, the games he was targeted in). |
+| `yardsplay` | `number` | Receiving yards per target (yards / plays). |
+| `yardsgame` | `number` | Receiving yards per game (yards / games). |
+| `dispersion_games` | `number \| bigint` | Games with at least one target by the player for this team: the sample behind the five dispersion columns (equal to games in this league). |
+| `EPAplay_sd` | `number` | Population sd (ddof = 0) of the player's per-game EPA per target (a game's EPA sum over his targets that game, divided by them) across dispersion_games; null under 3 games. |
+| `EPAplay_p10` | `number` | Floor: 10th percentile of the player's per-game EPA per target across dispersion_games, linear interpolation (R type 7); null under 3 games. |
+| `EPAplay_p90` | `number` | Ceiling: 90th percentile of the player's per-game EPA per target across dispersion_games, linear interpolation (R type 7); null under 3 games. |
+| `boom_rate` | `number` | Share of dispersion_games in which his EPA per target was more than one EPAplay_sd ABOVE his own unweighted per-game mean (not EPAplay); strict, so equal games are neither. Null under 3 games. |
+| `bust_rate` | `number` | Share of dispersion_games in which his EPA per target was more than one EPAplay_sd BELOW his own unweighted per-game mean (not EPAplay); strict. Null under 3 games. |
+| `TEPA_rank` | `number` | Rank of total EPA among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `EPAgame_rank` | `number` | Rank of EPA per game among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `EPAplay_rank` | `number` | Rank of EPA per target among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `success_rank` | `number` | Rank of success rate among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `comp_rank` | `number` | Rank of receptions among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `targets_rank` | `number` | Rank of targets among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `catchpct_rank` | `number` | Rank of catch rate among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `yards_rank` | `number` | Rank of receiving yards among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `passing_td_rank` | `number` | Rank of receiving touchdowns among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `fumbles_rank` | `number` | Rank of fumbles (targets with a fumble) among this season's qualifiers (targets \>= 1.875 x team_games), 1 = lowest (low is good), ties averaged; null for a non-qualifier or a null metric. |
+| `yardsplay_rank` | `number` | Rank of yards per target among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `yardsgame_rank` | `number` | Rank of yards per game among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `boom_rate_rank` | `number` | Rank of boom rate among this season's qualifiers (targets \>= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `TEPA_pct` | `number` | Percentile (0-100) of total EPA among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `EPAgame_pct` | `number` | Percentile (0-100) of EPA per game among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `EPAplay_pct` | `number` | Percentile (0-100) of EPA per target among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `success_pct` | `number` | Percentile (0-100) of success rate among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `comp_pct` | `number` | Percentile (0-100) of receptions among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `targets_pct` | `number` | Percentile (0-100) of targets among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `catchpct_pct` | `number` | Percentile (0-100) of catch rate among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `yards_pct` | `number` | Percentile (0-100) of receiving yards among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `passing_td_pct` | `number` | Percentile (0-100) of receiving touchdowns among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `fumbles_pct` | `number` | Percentile (0-100) of fumbles (targets with a fumble) among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = a lower value (low is good). Null for a non-qualifier. |
+| `yardsplay_pct` | `number` | Percentile (0-100) of yards per target among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `yardsgame_pct` | `number` | Percentile (0-100) of yards per game among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `boom_rate_pct` | `number` | Percentile (0-100) of boom rate among the qualifiers (targets \>= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `EPAplay_n` | `number \| bigint` | Sample size behind EPAplay: the receiver's targets (0 where EPAplay is null). |
+| `success_n` | `number \| bigint` | Sample size behind success: the receiver's targets (0 where success is null). |
+| `yardsplay_n` | `number \| bigint` | Sample size behind yardsplay: the receiver's targets (0 where yardsplay is null). |
+| `catchpct_n` | `number \| bigint` | Sample size behind catchpct: the receiver's targets (0 where catchpct is null). |
+| `EPAgame_n` | `number \| bigint` | Sample size behind EPAgame: the games he was targeted in (0 where EPAgame is null). |
+| `yardsgame_n` | `number \| bigint` | Sample size behind yardsgame: the games he was targeted in (0 where yardsgame is null). |
+| `playsgame_n` | `number \| bigint` | Sample size behind playsgame: the games he was targeted in (0 where playsgame is null). |
+| `fbs_class` | `string` | Always 'NFL': the college tables' Power / Group classification column, kept so a filter shared with the college tables works. |
+| `position_group` | `string` | Position group from the season's nflverse roster (load_nfl_rosters position, joined on the gsis id): 'QB', 'RB' (RB and FB), 'WR', 'TE' or 'other'; null when the player has no roster row or is listed under two groups. |
+| `TEPA_pos_pct` | `number` | Percentile (0-100) of total EPA among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `EPAgame_pos_pct` | `number` | Percentile (0-100) of EPA per game among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `EPAplay_pos_pct` | `number` | Percentile (0-100) of EPA per target among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `success_pos_pct` | `number` | Percentile (0-100) of success rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `comp_pos_pct` | `number` | Percentile (0-100) of receptions among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `targets_pos_pct` | `number` | Percentile (0-100) of targets among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `catchpct_pos_pct` | `number` | Percentile (0-100) of catch rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `yards_pos_pct` | `number` | Percentile (0-100) of receiving yards among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `passing_td_pos_pct` | `number` | Percentile (0-100) of receiving touchdowns among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `fumbles_pos_pct` | `number` | Percentile (0-100) of fumbles (targets with a fumble) among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = a lower value (low is good). Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `yardsplay_pos_pct` | `number` | Percentile (0-100) of yards per target among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `yardsgame_pos_pct` | `number` | Percentile (0-100) of yards per game among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `boom_rate_pos_pct` | `number` | Percentile (0-100) of boom rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+
+## `loadNflRollingWindows`
+
+Release: [nfl_rolling_windows](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_rolling_windows) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_rolling_windows/rolling_windows_{season}.parquet`
+
+:::caution[Coverage]
+One row per (entity, window_unit, metric, window_n): a player's last-N dropbacks / targets / carries or a team's last-N plays, EPA per play and success rate against the previous N, the season start and the career baseline, from sdv-py's rolling_windows over every espn_nfl_pbp season 2002..season (nfl-data espn stage 64), scrimmage plays on downs 1-4 with an EPA, regular season + postseason, Pro Bowl excluded. Published 2002-2026, each computed through the season's last game in the pbp (as_of_date); a season with no asset raises NoDataError. team_id (an ESPN team id, published as String) is cast to Int64; entity_id (ESPN athlete or team id) stays String, as rolling_windows emits it.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2002); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflRollingWindows({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_rolling_windows(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflRollingWindowsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (START year, Int64) the rows run through; only entities with an event in this season appear. |
+| `entity_type` | `string` | 'player' (dropback, target and carry windows) or 'team' (play windows). |
+| `entity_id` | `string` | ESPN athlete id on player rows, ESPN team id on team rows; String, as published and as rolling_windows emits it. |
+| `entity_name` | `string` | Name on the entity's latest event: the player's name as the ESPN pbp carries it (e.g. 'Josh Allen') or the team's display name (e.g. 'Atlanta Falcons'). |
+| `team_id` | `string` | ESPN team id of the offense on the entity's latest event, so a traded player carries his current team (published as String, cast to Int64); equals entity_id on team rows. |
+| `metric` | `string` | Value the window averages: 'epa' (EPA per event) or 'success_rate' (share of events that are an EPA success, the pbp's EPA_success flag). |
+| `window_unit` | `string` | Event the window counts: 'dropback' (the pbp's pass flag, sacks included), 'target', 'carry' (the pbp's rush flag) or 'play' (every counted offensive play of a team). |
+| `window_n` | `number \| bigint` | Window size in window_unit events: dropback 50 / 100 / 300, target 30 / 60, carry 50 / 100, play 150 / 300 (sdv-py rolling_windows.WINDOWS). |
+| `cur` | `number` | Mean of the entity's last window_n events through the season (over fewer when the history is shorter; see n). |
+| `prev` | `number` | Mean of the window_n events immediately before cur's window; null unless a full window of earlier history (back to 2002) exists. |
+| `season_start` | `number` | Mean of the window_n events immediately before the season began, the entity's form entering it (no event of this season); null unless that full window exists. |
+| `career_baseline` | `number` | Mean of every event before cur's window back to 2002, this season's earlier events included; null unless at least window_n such events exist. |
+| `delta_prev` | `number` | cur minus prev, rounded to 12 decimals; null when prev is. |
+| `delta_season` | `number` | cur minus season_start, rounded to 12 decimals; null when season_start is. |
+| `delta_career` | `number` | cur minus career_baseline, rounded to 12 decimals; null when career_baseline is. |
+| `delta_prev_rank` | `number \| bigint` | Rank of delta_prev among qualified rows with a prev that share entity_type, window_unit, window_n and metric (1 = biggest riser, ties share the lowest rank); null otherwise. |
+| `n` | `number \| bigint` | Events in cur's window: window_n, or fewer when the entity's history is shorter. |
+| `qualified` | `boolean` | True when n equals window_n (the window is full); filter on it before building a hottest list. |
+| `last_event_date` | `Date` | Date of the entity's latest event: its game's kickoff day in US/Eastern (from nfl-raw's ESPN crosswalk). |
+| `as_of_date` | `Date` | Date of the season's latest event (US/Eastern kickoff day), the cutoff every row is computed through; one value per asset. |
+
+## `loadNflRushing`
+
+Release: [nfl_rushing](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_rushing) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_rushing/rushing_{season}.parquet`
+
+:::caution[Coverage]
+One row per rusher per team per regular season (a player traded mid-season has a row for each team): carries, EPA, yards, yardage tiers, stuff rate, a one-score split and the spread of his per-game EPA, with a rank, percentile and position-group percentile for each leaderboard metric (nfl-data stage 06 over nfl_model_pbp). Carries are designed rushes on pass / run scrimmage plays that stood; a QB scramble is a dropback and is not here. Ranks and percentiles are among qualifiers, 6.25 carries per team game. Published 1999-2026; a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflRushing({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_rushing(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflRushingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `team_id` | `string` | ESPN team id (Int64) of the team the player's plays were for, via nfl-data's vendored crosswalk; a player traded mid-season has one row per team. |
+| `pos_team` | `string` | nflverse abbreviation of that team from the vendored 32-team crosswalk (the current franchise: a relocated club's old seasons read LV, LAC, LA). |
+| `team_name` | `string` | Team name from the vendored crosswalk (captured 2026-09-09), today's name rather than the season's (e.g. 'Houston Texans'). |
+| `division` | `string` | Division of the team (e.g. 'AFC South') from the vendored crosswalk: today's alignment, not re-dated for 1999-2001. |
+| `conference` | `string` | 'AFC' or 'NFC' from the vendored crosswalk (today's alignment). |
+| `season` | `number \| bigint` | Season (START year, Int64), regular season only. |
+| `player_id` | `string` | nflverse gsis id of the rusher (String, e.g. '00-0039373'). |
+| `rusher_player_name` | `string` | nflfastR's short name of the rusher (e.g. 'A.Estime'), the first non-null on his carries for this team. |
+| `plays` | `number` | Carries: designed rushes (nflfastR rush_attempt, QB scrambles excluded since they count as dropbacks) on scrimmage plays that stood, for this team. |
+| `games` | `number` | Games in which the player had a carry for this team. |
+| `team_games` | `number` | Games in which the team had a carry in this table, i.e. its regular-season games played; the qualifier gate's denominator. |
+| `TEPA` | `number` | Total EPA summed over the player's carries. |
+| `EPAplay` | `number` | EPA per carry (TEPA / carries). |
+| `yards` | `number` | Rushing yards on the player's carries (nflfastR rushing_yards, yards_gained where that is null). |
+| `success` | `number` | Share (0-1) of the player's carries with EPA \> 0. |
+| `rushing_td` | `number` | Rushing touchdowns: carries that were rushing touchdowns (nflfastR rush_touchdown). |
+| `fumbles` | `number` | Carries on which nflfastR's fumble flag is set (a fumble occurred on the play; the flag does not say who fumbled). |
+| `playsgame` | `number` | Carries per game (plays / games). |
+| `EPAgame` | `number` | EPA per game (TEPA / games, the games he had a carry in). |
+| `yardsplay` | `number` | Rushing yards per carry (yards / plays). |
+| `yardsgame` | `number` | Rushing yards per game (yards / games). |
+| `dispersion_games` | `number \| bigint` | Games with at least one carry by the player for this team: the sample behind the five dispersion columns (equal to games in this league). |
+| `EPAplay_sd` | `number` | Population sd (ddof = 0) of the player's per-game EPA per carry (a game's EPA sum over his carries that game, divided by them) across dispersion_games; null under 3 games. |
+| `EPAplay_p10` | `number` | Floor: 10th percentile of the player's per-game EPA per carry across dispersion_games, linear interpolation (R type 7); null under 3 games. |
+| `EPAplay_p90` | `number` | Ceiling: 90th percentile of the player's per-game EPA per carry across dispersion_games, linear interpolation (R type 7); null under 3 games. |
+| `boom_rate` | `number` | Share of dispersion_games in which his EPA per carry was more than one EPAplay_sd ABOVE his own unweighted per-game mean (not EPAplay); strict, so equal games are neither. Null under 3 games. |
+| `bust_rate` | `number` | Share of dispersion_games in which his EPA per carry was more than one EPAplay_sd BELOW his own unweighted per-game mean (not EPAplay); strict. Null under 3 games. |
+| `line_yards_share` | `number` | Share (0-1) of his carries that gained 4 or fewer yards, losses included (Football Outsiders' line cut-point); the three tier shares sum to 1. |
+| `second_level_share` | `number` | Share (0-1) of his carries that gained 5-10 yards (Football Outsiders' second level). |
+| `open_field_share` | `number` | Share (0-1) of his carries that gained 11 or more yards (Football Outsiders' open field). |
+| `stuff_rate` | `number` | Share (0-1) of his carries for 0 or fewer yards; low is good. |
+| `EPAplay_one_score` | `number` | EPA per carry with the score within 8 points at the snap (nflfastR score_differential, the offense's margin before the play); null with no such carry. |
+| `EPAplay_one_score_n` | `number \| bigint` | Carries behind EPAplay_one_score (score within 8 at the snap). |
+| `EPAplay_not_one_score` | `number` | EPA per carry with the score margin over 8 points at the snap; null with no such carry. |
+| `EPAplay_not_one_score_n` | `number \| bigint` | Carries behind EPAplay_not_one_score; the two _n columns sum to plays. |
+| `TEPA_rank` | `number` | Rank of total EPA among this season's qualifiers (carries \>= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `EPAgame_rank` | `number` | Rank of EPA per game among this season's qualifiers (carries \>= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `EPAplay_rank` | `number` | Rank of EPA per carry among this season's qualifiers (carries \>= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `success_rank` | `number` | Rank of success rate among this season's qualifiers (carries \>= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `plays_rank` | `number` | Rank of carries among this season's qualifiers (carries \>= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `yards_rank` | `number` | Rank of rushing yards among this season's qualifiers (carries \>= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `rushing_td_rank` | `number` | Rank of rushing touchdowns among this season's qualifiers (carries \>= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `fumbles_rank` | `number` | Rank of fumbles (carries with a fumble) among this season's qualifiers (carries \>= 6.25 x team_games), 1 = lowest (low is good), ties averaged; null for a non-qualifier or a null metric. |
+| `yardsplay_rank` | `number` | Rank of yards per carry among this season's qualifiers (carries \>= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `yardsgame_rank` | `number` | Rank of yards per game among this season's qualifiers (carries \>= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `boom_rate_rank` | `number` | Rank of boom rate among this season's qualifiers (carries \>= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. |
+| `stuff_rate_rank` | `number` | Rank of stuff rate among this season's qualifiers (carries \>= 6.25 x team_games), 1 = lowest (low is good), ties averaged; null for a non-qualifier or a null metric. |
+| `TEPA_pct` | `number` | Percentile (0-100) of total EPA among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `EPAgame_pct` | `number` | Percentile (0-100) of EPA per game among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `EPAplay_pct` | `number` | Percentile (0-100) of EPA per carry among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `success_pct` | `number` | Percentile (0-100) of success rate among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `plays_pct` | `number` | Percentile (0-100) of carries among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `yards_pct` | `number` | Percentile (0-100) of rushing yards among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `rushing_td_pct` | `number` | Percentile (0-100) of rushing touchdowns among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `fumbles_pct` | `number` | Percentile (0-100) of fumbles (carries with a fumble) among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = a lower value (low is good). Null for a non-qualifier. |
+| `yardsplay_pct` | `number` | Percentile (0-100) of yards per carry among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `yardsgame_pct` | `number` | Percentile (0-100) of yards per game among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `boom_rate_pct` | `number` | Percentile (0-100) of boom rate among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. |
+| `stuff_rate_pct` | `number` | Percentile (0-100) of stuff rate among the qualifiers (carries \>= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = a lower value (low is good). Null for a non-qualifier. |
+| `EPAplay_n` | `number \| bigint` | Sample size behind EPAplay: the player's carries (0 where EPAplay is null). |
+| `success_n` | `number \| bigint` | Sample size behind success: the player's carries (0 where success is null). |
+| `yardsplay_n` | `number \| bigint` | Sample size behind yardsplay: the player's carries (0 where yardsplay is null). |
+| `EPAgame_n` | `number \| bigint` | Sample size behind EPAgame: the games he had a carry in (0 where EPAgame is null). |
+| `yardsgame_n` | `number \| bigint` | Sample size behind yardsgame: the games he had a carry in (0 where yardsgame is null). |
+| `playsgame_n` | `number \| bigint` | Sample size behind playsgame: the games he had a carry in (0 where playsgame is null). |
+| `fbs_class` | `string` | Always 'NFL': the college tables' Power / Group classification column, kept so a filter shared with the college tables works. |
+| `position_group` | `string` | Position group from the season's nflverse roster (load_nfl_rosters position, joined on the gsis id): 'QB', 'RB' (RB and FB), 'WR', 'TE' or 'other'; null when the player has no roster row or is listed under two groups. |
+| `TEPA_pos_pct` | `number` | Percentile (0-100) of total EPA among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `EPAgame_pos_pct` | `number` | Percentile (0-100) of EPA per game among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `EPAplay_pos_pct` | `number` | Percentile (0-100) of EPA per carry among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `success_pos_pct` | `number` | Percentile (0-100) of success rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `plays_pos_pct` | `number` | Percentile (0-100) of carries among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `yards_pos_pct` | `number` | Percentile (0-100) of rushing yards among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `rushing_td_pos_pct` | `number` | Percentile (0-100) of rushing touchdowns among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `fumbles_pos_pct` | `number` | Percentile (0-100) of fumbles (carries with a fumble) among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = a lower value (low is good). Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `yardsplay_pos_pct` | `number` | Percentile (0-100) of yards per carry among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `yardsgame_pos_pct` | `number` | Percentile (0-100) of yards per game among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `boom_rate_pos_pct` | `number` | Percentile (0-100) of boom rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+| `stuff_rate_pos_pct` | `number` | Percentile (0-100) of stuff rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = a lower value (low is good). Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. |
+
+## `loadNflTeamAdjustmentLedger`
+
+Release: [nfl_team_adjustment_ledger](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_adjustment_ledger) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_team_adjustment_ledger/team_adjustment_ledger_{season}.parquet`
+
+:::caution[Coverage]
+One row per team per regular-season game: nfl-data team_summaries' opponent-adjusted net EPA per play (net_adj_epa) laid out game by game, sdv-py's cfb_adjusted_epa_ledger on stage 06's own play frame (nfl-data stage 10). Each team's contribution sums to its net_adj_epa (gated within 1e-9 before publishing) and raw_contribution + schedule_contribution = contribution on every row; the fit uses the whole season, so the table is in-sample and descriptive. Published 1999-2026; a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflTeamAdjustmentLedger({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_team_adjustment_ledger(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflTeamAdjustmentLedgerRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (START year, Int64) of the game. |
+| `season_type` | `number \| bigint` | ESPN season-type code; always 2 (regular season), the summaries' span. |
+| `week` | `number \| bigint` | Week of the regular season. |
+| `game_id` | `string` | ESPN event id (Int64) from nfl-raw's crosswalk; null where the crosswalk has none (some 1999 games). From 2002 every game must have one or the season fails. |
+| `nflverse_game_id` | `string` | nflverse game id, e.g. '2026_01_ATL_PIT'. |
+| `team_id` | `string` | ESPN team id (Int64) of the team the row describes (stage 06's key). |
+| `pos_team` | `string` | The team's nflverse abbreviation (current franchise). |
+| `opponent_id` | `string` | ESPN team id (Int64) of the opponent. |
+| `site` | `string` | 'home', 'away' or 'neutral' for the team in this game (the fit has no home term, so the row records it). |
+| `off_plays` | `number \| bigint` | The team's offensive plays in the fit in this game (garbage time excluded). |
+| `def_plays` | `number \| bigint` | The team's defensive plays in the fit in this game, i.e. the opponent's off_plays. |
+| `raw_off_epa` | `number` | Offensive EPA per play on those plays, unadjusted; null when the team has no offensive fit play in the game. |
+| `raw_def_epa` | `number` | EPA per play allowed on those plays, unadjusted; null when the team has no defensive fit play in the game. |
+| `raw_net_epa` | `number` | raw_off_epa - raw_def_epa. |
+| `off_strength_faced` | `number` | The opponent's fitted offensive strength, EPA per play (what the defense is credited for facing). |
+| `def_strength_faced` | `number` | The opponent's fitted defensive strength, EPA per play allowed. |
+| `schedule_adj` | `number` | off_strength_faced - def_strength_faced: what the schedule term adds to this game's raw net; positive = a strong opponent. |
+| `adj_off_epa` | `number` | Adjusted offensive EPA per play for the game: raw_off_epa - def_strength_faced. |
+| `adj_def_epa` | `number` | Adjusted EPA per play allowed for the game: raw_def_epa - off_strength_faced. |
+| `adj_net_epa` | `number` | adj_off_epa - adj_def_epa (= raw_net_epa + schedule_adj). |
+| `off_weight` | `number` | The game's weight in the team's season offensive mean: 1 / games with offensive fit plays. |
+| `def_weight` | `number` | The game's weight in the season defensive mean; differs from off_weight when a game has fit plays on one side only. |
+| `raw_contribution` | `number` | The game's raw part of the season value: off_weight * raw_off_epa - def_weight * raw_def_epa. |
+| `schedule_contribution` | `number` | The game's schedule part of the season value: def_weight * off_strength_faced - off_weight * def_strength_faced. |
+| `contribution` | `number` | raw_contribution + schedule_contribution; sums to net_adj_epa over the team's games. |
+| `net_adj_epa` | `number` | The team's season value repeated on each of its rows: nfl_team_summaries' net_adj_epa (Adj EPA/Play). |
+| `loo_net_adj_epa` | `number` | The team's season value refit without this game (every team moves; this is the row's team); null when the team would keep fewer than two games. Not reconciled by the gate. |
+| `game_influence` | `number` | net_adj_epa - loo_net_adj_epa: how far this game moved the team's season value. |
+
+## `loadNflTeamOpponentSplits`
+
+Release: [nfl_team_opponent_splits](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nfl_team_opponent_splits) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nfl_team_opponent_splits/team_opponent_splits_{season}.parquet`
+
+:::caution[Coverage]
+One row per team per regular-season game (two per game): the team's offensive EPA per play, success rate, pass / rush splits and the final score, from the same scrimmage frame as nfl-data team_summaries' EPAplay_off (nfl-data stage 06), so weighting a team's rows by plays gives back its season value. A side with no scrimmage snap has no row (the 2022 BUF-CIN no-contest is absent); 1999's week-1 games have no ESPN event id. Published 1999-2026; a season with no asset raises NoDataError.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflTeamOpponentSplits({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_team_opponent_splits(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflTeamOpponentSplitsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season (START year, Int64) of the game. |
+| `team_id` | `string` | ESPN team id (Int64) of the team the row describes, via nfl-data's vendored crosswalk. |
+| `opponent_id` | `string` | ESPN team id (Int64) of its opponent. |
+| `game_id` | `string` | ESPN event id (Int64) from nfl-raw's crosswalk/games.json; null where the crosswalk has no event (the 14 week-1 games of 1999). |
+| `epa_per_play` | `number` | Mean EPA over the team's scrimmage plays in the game (pass / run plays that stood, with an EPA). |
+| `success_rate` | `number` | Share (0-1) of those plays with EPA \> 0. |
+| `points_for` | `number \| bigint` | The team's final score. |
+| `points_against` | `number \| bigint` | The opponent's final score. |
+| `plays` | `number \| bigint` | Scrimmage plays behind epa_per_play. |
+| `is_home` | `boolean` | True when the team is the designated home team (true at a neutral site too). |
+| `week` | `number \| bigint` | Week of the regular season. |
+| `season_type` | `number \| bigint` | ESPN season-type code; 2 (regular season) on every row. |
+| `nflverse_game_id` | `string` | nflverse game id, e.g. '2026_01_KC_LAC'. |
+| `pass_plays` | `number \| bigint` | Dropbacks (throws, sacks, scrambles) behind epa_per_pass: the season grid's pass flag. |
+| `rush_plays` | `number \| bigint` | Designed rushes behind epa_per_rush: the season grid's rush flag. |
+| `epa_per_pass` | `number` | Mean EPA per dropback in the game; null when the team had none. |
+| `epa_per_rush` | `number` | Mean EPA per designed rush in the game; null when the team had none. |
+| `success_rate_pass` | `number` | Share (0-1) of the team's dropbacks with EPA \> 0; null when it had none. |
+| `success_rate_rush` | `number` | Share (0-1) of the team's designed rushes with EPA \> 0; null when it had none. |
+| `is_conference_game` | `boolean` | True when both teams are in the same conference (AFC or NFC) per the vendored crosswalk, with Seattle in the AFC through 2001; ESPN's conferenceCompetition is false on every NFL game, so it is not used. |
+| `neutral_site` | `boolean` | ESPN's neutral-site flag (e.g. international games) from nfl-raw's crosswalk; null where the crosswalk has no event. |
+| `game_date` | `Date` | Kickoff's calendar day in US/Eastern, from the same crosswalk row; null where it has none. |
+| `win` | `boolean` | points_for \> points_against; null for a tie. |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

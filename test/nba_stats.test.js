@@ -27,8 +27,8 @@ const fix = (n) => JSON.parse(readFileSync(join(here, 'fixtures', 'nba_stats', n
 const def = (api, short) => FLAT_WRAPPERS.find((w) => w.api === api && w.short === short);
 
 describe('nba_stats / wnba_stats: surface', () => {
-  it('vendors 134 + 113 wrappers onto sdv.nba / sdv.wnba', () => {
-    FLAT_WRAPPERS.filter((w) => w.api === 'nba_stats').should.have.length(134);
+  it('vendors 135 + 113 wrappers onto sdv.nba / sdv.wnba', () => {
+    FLAT_WRAPPERS.filter((w) => w.api === 'nba_stats').should.have.length(135);
     FLAT_WRAPPERS.filter((w) => w.api === 'wnba_stats').should.have.length(113);
     sdv.nba.nba_stats_leaguedashplayerstats.should.be.a.Function();
     sdv.nba.nbaStatsPlayercareerstats.should.be.a.Function();
@@ -54,6 +54,13 @@ describe('nba_stats / wnba_stats: surface', () => {
     Object.keys(ep.flatHosts).should.not.containEql('nba_stats');
     Object.keys(ep.flatHosts).should.not.containEql('wnba_stats');
     ep.flatApis.some((w) => /^w?nba_stats$/.test(w.api)).should.be.false();
+  });
+});
+
+describe('nba_stats: a zero-padded default keeps its zeros', () => {
+  it('as sdv-py sends it (cumestatsteam GameIDs)', () => {
+    const def = FLAT_WRAPPERS.find((w) => w.api === 'nba_stats' && w.short === 'cumestatsteam');
+    resolveFlat(def, {}).query.GameIDs.should.equal('0022201094');
   });
 });
 
@@ -84,6 +91,18 @@ describe('parse_nba_stats_result_sets: real captures', () => {
       parse_nba_stats_result_sets(raw, 'Nope').should.eql([]);
     });
   }
+
+  it('iststandings numbers each game by its gameNumber, not its place in the list', () => {
+    const games = [{ gameId: 'b', gameNumber: 2 }, { gameId: 'a', gameNumber: 1 }, null, { gameId: 'd' }];
+    const [row] = parse_nba_stats_result_sets({ leagueId: '00', seasonYear: '2025-26', teams: [{ teamId: 1, games }] });
+    [row.game_id1, row.game_id2, row.game_id4].should.eql(['a', 'b', 'd']);
+  });
+
+  it('Inside the Game rows keep a type grouping of their own; the echoed one fills rows without', () => {
+    const grouping = (rows) => parse_nba_stats_result_sets({ typeGrouping: 'echo', leaders: rows }).map((r) => r.type_grouping);
+    grouping([{ PLAYERID: 1, TYPE_GROUPING: 'own' }]).should.eql(['own']);
+    grouping([{ PLAYERID: 1 }]).should.eql(['echo']);
+  });
 
   it('NBA 2023-24 leaguedashplayerstats has 572 rows', () => {
     parse_nba_stats_result_sets(fix('cap_leaguedashplayerstats_nba.json')).should.have.length(572);

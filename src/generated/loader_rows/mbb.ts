@@ -75,9 +75,9 @@ export interface LoadMbbPbpRow {
   away_team_abbrev?: string | null;
   /** Alternate away team name. `String` */
   away_team_name_alt?: string | null;
-  /** The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. `Float64` */
+  /** The home team's line as ESPN gives it (negative = home favored, e.g. -5.5), the negation of home_team_spread. Null when the game has no line. `Float64` */
   game_spread?: number | null;
-  /** TRUE when the home team is favored by the line (home_team_spread > 0; a pick'em keeps the stored flag). Null when the game has no line. `Boolean` */
+  /** TRUE when the home team is favored by the line (game_spread < 0, so home_team_spread > 0; a pick'em keeps the stored flag). Null when the game has no line. `Boolean` */
   home_favorite?: boolean | null;
   /** TRUE if a point spread was available. `Boolean` */
   game_spread_available?: boolean | null;
@@ -273,7 +273,7 @@ export interface LoadMbbScheduleRow {
   neutral_site?: boolean | null;
   /** Conference competition. `Boolean` */
   conference_competition?: boolean | null;
-  /** `Boolean` */
+  /** ESPN's flag for whether play-by-play data is available for the game, passed through from the schedule feed. `Boolean` */
   play_by_play_available?: boolean | null;
   /** Recent. `Boolean` */
   recent?: boolean | null;
@@ -419,15 +419,15 @@ export interface LoadMbbScheduleRow {
   groups_short_name?: string | null;
   /** Groups is conference. `Boolean` */
   groups_is_conference?: boolean | null;
-  /** `Boolean` */
+  /** True when the hoopR-mbb-raw repository holds the processed (final) game JSON file for this game, the file game_json_url points to. `Boolean` */
   game_json?: boolean | null;
-  /** `String` */
+  /** URL of the game's processed JSON file in the hoopR-mbb-raw GitHub repository (a raw.githubusercontent.com link); null for games without one. `String` */
   game_json_url?: string | null;
   /** Game start date/time (ISO 8601). `Datetime(time_unit='us', time_zone='America/New_York')` */
   game_date_time?: Date | null;
   /** Game date (YYYY-MM-DD). `Date` */
   game_date?: Date | null;
-  /** `Boolean` */
+  /** True when play-by-play data for the game was published in the hoopR-mbb-data release. `Boolean` */
   PBP?: boolean | null;
   /** Team box. `Boolean` */
   team_box?: boolean | null;
@@ -573,7 +573,7 @@ export interface LoadMbbRatingsRow {
   adj_d?: number | null;
   /** Adj em. `Float64` */
   adj_em?: number | null;
-  /** Opponent-adjusted possessions per 40 minutes, solved by the same fixed point as the efficiency ratings under the additive model that a game's pace is the two teams' tempos less the league baseline; it averages about 71 in 2025. `Float64` */
+  /** Opponent-adjusted possessions per 40 minutes, solved by the same fixed point as the efficiency ratings under the additive model that a game's pace is the two teams' tempos less the season's mean. A season asset built before December 2026 counts overtime in full and reads about 0.5 possessions high. `Float64` */
   adj_tempo?: number | null;
   /** Raw o. `Float64` */
   raw_o?: number | null;
@@ -675,9 +675,9 @@ export interface LoadMbbStandingsRow {
   season?: number | null;
   /** ESPN group id. `String` (an id) */
   group_id?: string | null;
-  /** `String` */
+  /** Full name of the conference the team's standings row belongs to (e.g., "Atlantic Coast Conference"). `String` */
   group_name?: string | null;
-  /** `String` */
+  /** ESPN's abbreviation code for the conference, inconsistently cased and formatted across conferences (e.g., "acc", "aeast", "American"). `String` */
   group_abbreviation?: string | null;
   /** Abbreviated conference label ESPN prints in standings tables, such as ACC, Big Ten or Am. East, one value per group_id. `String` */
   group_short_name?: string | null;
@@ -707,7 +707,7 @@ export interface LoadMbbStandingsRow {
   stat_name?: string | null;
   /** Stat display name. `String` */
   stat_display_name?: string | null;
-  /** `String` */
+  /** Compact label ESPN uses for the standings statistic in narrow displays (e.g., "PPG", "OPP PPG", "GB"); null for some statistics. `String` */
   stat_short_display_name?: string | null;
   /** ESPN's longer-form label for the standings statistic, which can differ from stat_display_name (streak is described as Current Streak and playoffSeed as Playoff Seed). `String` */
   stat_description?: string | null;
@@ -743,7 +743,7 @@ export interface LoadMbbPlayerSeasonStatsRow {
   team_display_name?: string | null;
   /** Category label. `String` */
   category?: string | null;
-  /** `String` */
+  /** Short abbreviated label ESPN shows for the statistic in stat-table headers (e.g., "GP", "MIN", "FG"). `String` */
   stat_label?: string | null;
   /** Stat key. `String` */
   stat_name?: string | null;
@@ -883,9 +883,9 @@ export interface LoadMbbGameRostersRow {
   athlete_display_name?: string | null;
   /** Athlete short display name. `String` */
   athlete_short_name?: string | null;
-  /** `String` */
+  /** Player's first (given) name. It is null on every row of the 2025 file; use athlete_display_name instead. `String` */
   athlete_first_name?: string | null;
-  /** `String` */
+  /** Player's last (family) name. It is null on every row of the 2025 file; use athlete_display_name instead. `String` */
   athlete_last_name?: string | null;
   /** Athlete jersey number. `String` */
   athlete_jersey?: string | null;
@@ -929,7 +929,7 @@ export interface LoadMbbTeamSeasonStatsRow {
   team_logo?: string | null;
   /** Category label. `String` */
   category?: string | null;
-  /** `String` */
+  /** Short abbreviated label ESPN uses as the column header for the statistic in stat_name (e.g., "RPG", "AST/TO", "GP"). `String` */
   stat_label?: string | null;
   /** Stat key. `String` */
   stat_name?: string | null;
@@ -1113,7 +1113,7 @@ export interface LoadMbbPlayerCoreRow {
   birth_city?: string | null;
   /** Birth state / region. `String` */
   birth_state?: string | null;
-  /** `String` */
+  /** Country where the player was born, as listed on the player's ESPN profile (e.g., "USA", "Ireland"); null when not provided. `String` */
   birth_country?: string | null;
   /** Jersey number worn by the player. `String` */
   jersey?: string | null;
@@ -1127,7 +1127,7 @@ export interface LoadMbbPlayerCoreRow {
   position_display_name?: string | null;
   /** Unique identifier for college. `Int32` (an id) */
   college_id?: string | null;
-  /** `Int32` (an id) */
+  /** ESPN team identifier of the player's current team (e.g., 2047); null for a small number of players with no team listed. `Int32` (an id) */
   current_team_id?: string | null;
   /** Headshot image URL. `String` */
   headshot_href?: string | null;
@@ -1333,7 +1333,7 @@ export interface LoadNcaaMbbPbpRow {
 
 /** One row of `sdv.mbb.loadNcaaMbbSchedule` (`ncaa_mbb_schedule`; sdv-py loader schema `load_ncaa_mbb_schedule`). */
 export interface LoadNcaaMbbScheduleRow {
-  /** `String` (an id) */
+  /** NCAA contest identifier for the men's basketball game, stored as a numeric string (e.g., "3727922"). `String` (an id) */
   contest_id?: string | null;
   /** Game date (YYYY-MM-DD). `String` */
   game_date?: string | null;
@@ -1431,15 +1431,15 @@ export interface LoadNcaaMbbPlayerBoxRow {
   blk_three?: number | null;
   /** Share of the player's field-goal attempts taken in transition. `Float64` */
   pct_fga_trans?: number | null;
-  /** Share of the player's three-point attempts taken in transition. `Float64` */
+  /** Share of all the player's field-goal attempts that were transition three-point attempts, as a 0-1 ratio (tpa_trans / fga). `Float64` */
   pct_tpa_trans?: number | null;
-  /** Share of the player's rim attempts taken in transition. `Float64` */
+  /** Share of all the player's field-goal attempts that were transition rim attempts, as a 0-1 ratio (rima_trans / fga). `Float64` */
   pct_rima_trans?: number | null;
   /** Share of the player's field-goal makes that came in transition. `Float64` */
   pct_fgm_trans?: number | null;
-  /** Share of the player's three-point makes that came in transition. `Float64` */
+  /** Share of all the player's made field goals that were transition three-pointers, as a 0-1 ratio (tpm_trans / fgm). `Float64` */
   pct_tpm_trans?: number | null;
-  /** Share of the player's rim makes that came in transition. `Float64` */
+  /** Share of all the player's made field goals that were transition rim makes, as a 0-1 ratio (rimm_trans / fgm). `Float64` */
   pct_rimm_trans?: number | null;
   /** Share of the player's made field goals that were assisted. `Float64` */
   pct_fgm_ast?: number | null;
@@ -1581,7 +1581,7 @@ export interface LoadNcaaMbbPlayerBoxRow {
   mida_unast?: number | null;
   /** Mid-range field-goal percentage in the unassisted split (makes for which no assist was credited). `Float64` */
   mid_pct_unast?: number | null;
-  /** `String` (an id) */
+  /** Identifier of the game (contest) in the NCAA data source, stored as a string of digits. `String` (an id) */
   contest_id?: string | null;
   /** stats.ncaa.org team identifier for the home team. `String` (an id) */
   home_ncaa_team_id?: string | null;
@@ -1753,7 +1753,7 @@ export interface LoadNcaaMbbTeamBoxRow {
   time_per_poss?: number | null;
   /** Average seconds per defensive possession. `Float64` */
   d_time_per_poss?: number | null;
-  /** `String` (an id) */
+  /** stats.ncaa.org contest (game) identifier for the game the row belongs to, stored as a numeric string (e.g., "3727922"). `String` (an id) */
   contest_id?: string | null;
   /** stats.ncaa.org team identifier for the home team. `String` (an id) */
   home_ncaa_team_id?: string | null;
@@ -1817,7 +1817,7 @@ export interface LoadNcaaMbbTeamRostersRow {
   ht_inches?: number | bigint | null;
   /** Player hometown. `String` */
   hometown?: string | null;
-  /** `String` */
+  /** High school (or prep school) the player attended, as given on the team roster listing (e.g., "Sam Houston HS", "Dream City Prep"). `String` */
   high_school?: string | null;
   /** Games played. `String` */
   gp?: string | null;
@@ -1897,7 +1897,7 @@ export interface LoadNcaaMbbPossessionsRow {
   last_event_time?: number | bigint | null;
   /** Event type that ended the possession (e.g., a made shot, turnover, or defensive rebound). `String` */
   last_event_type?: string | null;
-  /** `String` (an id) */
+  /** NCAA contest (game) identifier for the game the possession belongs to, stored as a string. `String` (an id) */
   contest_id?: string | null;
   /** stats.ncaa.org team identifier for the home team. `String` (an id) */
   home_ncaa_team_id?: string | null;
@@ -2111,7 +2111,7 @@ export interface LoadNcaaMbbLineupsRow {
   opp_foul?: number | bigint | null;
   /** Sequential on-floor stint number for the lineup within the game. `Int64` */
   stint_num?: number | bigint | null;
-  /** `String` (an id) */
+  /** Identifier of the game (contest) the lineup stint belongs to, stored as a numeric string (e.g., "3727922"). `String` (an id) */
   contest_id?: string | null;
   /** Season year. `Int64` */
   season?: number | bigint | null;
@@ -2121,7 +2121,7 @@ export interface LoadNcaaMbbLineupsRow {
 
 /** One row of `sdv.mbb.loadNcaaMbbMatchupStints` (`ncaa_mbb_matchup_stints`; sdv-py loader schema `load_ncaa_mbb_matchup_stints`). */
 export interface LoadNcaaMbbMatchupStintsRow {
-  /** `String` (an id) */
+  /** Identifier of the game (contest) the stint belongs to, stored as a numeric string (e.g., "3727922"). `String` (an id) */
   contest_id?: string | null;
   /** Season year. `Int64` */
   season?: number | bigint | null;
@@ -2217,9 +2217,9 @@ export interface LoadNcaaMbbShotsRow {
   period?: unknown;
   /** Seconds remaining in the period when the shot was taken (all-null in current captures). `Null` */
   sec_left?: unknown;
-  /** `String` */
+  /** Provider tag naming where the shot record came from (e.g., "ncaa"). `String` */
   source?: string | null;
-  /** `String` (an id) */
+  /** Identifier of the contest (game) the shot was taken in, stored as a numeric string (e.g., "3727922"). `String` (an id) */
   contest_id?: string | null;
   /** stats.ncaa.org team identifier of the shooting team. `String` (an id) */
   ncaa_team_id?: string | null;

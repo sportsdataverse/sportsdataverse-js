@@ -30,11 +30,11 @@ export interface NwslApiCompetitionsRow {
 export interface NwslApiMatchLineupsRow {
   /** Composite Match id (Utf8 join key). Schema `character` (an id). */
   match_id?: string | null;
-  /** Schema `character`. */
+  /** Whether the row belongs to the home or away block of the match lineup (e.g., "home"). Schema `character`. */
   side?: string | null;
   /** Composite Team id (Utf8 join key). Schema `character` (an id). */
   team_id?: string | null;
-  /** Schema `character`. */
+  /** Lineup group the player was listed in, from the payload's fielded (starting) or benched (substitute) list (e.g., "fielded"). Schema `character`. */
   selection?: string | null;
   /** Underlying StatsPerform/Opta provider id (e.g. `opta:...`). Schema `character` (an id). */
   provider_id?: string | null;
@@ -54,7 +54,7 @@ export interface NwslApiMatchLineupsRow {
   shirt_name?: string | null;
   /** Short team name. Schema `character`. */
   short_name?: string | null;
-  /** Schema `character`. */
+  /** Display-name string for the player as supplied by the provider; frequently an empty string, so fall back to short_name or the media first and last names. Schema `character`. */
   display_name?: string | null;
   /** Nationality name. Schema `character`. */
   nationality?: string | null;
@@ -166,11 +166,11 @@ export interface NwslApiPlayerStatsRow {
   team_editorial_shop_url?: string | null;
   /** Club editorial: ticketing URL. Schema `character`. */
   team_editorial_tickets_url?: string | null;
-  /** Club editorial: club primary colour (hex). Schema `character`. */
+  /** Club editorial: club primary color (hex). Schema `character`. */
   team_editorial_club_primary_colour?: string | null;
-  /** Club editorial: club secondary colour (hex). Schema `character`. */
+  /** Club editorial: club secondary color (hex). Schema `character`. */
   team_editorial_club_secondary_colour?: string | null;
-  /** Club editorial: club text colour (hex). Schema `character`. */
+  /** Club editorial: club text color (hex). Schema `character`. */
   team_editorial_club_text_colour?: string | null;
   /** Editorial metadata: editorial description of the player's role in the side. Schema `character`. */
   editorial_player_role_within_team?: string | null;
@@ -318,11 +318,11 @@ export interface NwslApiSeasonMatchesRow {
   home_editorial_shop_url?: string | null;
   /** Home club editorial: ticketing URL. Schema `character`. */
   home_editorial_tickets_url?: string | null;
-  /** Home club editorial: club primary colour (hex). Schema `character`. */
+  /** Home club editorial: club primary color (hex). Schema `character`. */
   home_editorial_club_primary_colour?: string | null;
-  /** Home club editorial: club secondary colour (hex). Schema `character`. */
+  /** Home club editorial: club secondary color (hex). Schema `character`. */
   home_editorial_club_secondary_colour?: string | null;
-  /** Home club editorial: club text colour (hex). Schema `character`. */
+  /** Home club editorial: club text color (hex). Schema `character`. */
   home_editorial_club_text_colour?: string | null;
   /** Away club: Composite Team id (Utf8 join key). Schema `character` (an id). */
   away_team_id?: string | null;
@@ -370,11 +370,11 @@ export interface NwslApiSeasonMatchesRow {
   away_editorial_shop_url?: string | null;
   /** Away club editorial: ticketing URL. Schema `character`. */
   away_editorial_tickets_url?: string | null;
-  /** Away club editorial: club primary colour (hex). Schema `character`. */
+  /** Away club editorial: club primary color (hex). Schema `character`. */
   away_editorial_club_primary_colour?: string | null;
-  /** Away club editorial: club secondary colour (hex). Schema `character`. */
+  /** Away club editorial: club secondary color (hex). Schema `character`. */
   away_editorial_club_secondary_colour?: string | null;
-  /** Away club editorial: club text colour (hex). Schema `character`. */
+  /** Away club editorial: club text color (hex). Schema `character`. */
   away_editorial_club_text_colour?: string | null;
   /** Match day (round): Composite match-day (match set) id. Schema `character` (an id). */
   match_set_match_set_id?: string | null;
@@ -470,11 +470,11 @@ export interface NwslApiTeamStatsRow {
   editorial_shop_url?: string | null;
   /** Editorial metadata: ticketing URL. Schema `character`. */
   editorial_tickets_url?: string | null;
-  /** Editorial metadata: club primary colour (hex). Schema `character`. */
+  /** Editorial metadata: club primary color (hex). Schema `character`. */
   editorial_club_primary_colour?: string | null;
-  /** Editorial metadata: club secondary colour (hex). Schema `character`. */
+  /** Editorial metadata: club secondary color (hex). Schema `character`. */
   editorial_club_secondary_colour?: string | null;
-  /** Editorial metadata: club text colour (hex). Schema `character`. */
+  /** Editorial metadata: club text color (hex). Schema `character`. */
   editorial_club_text_colour?: string | null;
 }
 
@@ -546,10 +546,10 @@ export interface NwslApiTeamsRow {
   editorial_shop_url?: string | null;
   /** Editorial metadata: ticketing URL. Schema `character`. */
   editorial_tickets_url?: string | null;
-  /** Editorial metadata: club primary colour (hex). Schema `character`. */
+  /** Editorial metadata: club primary color (hex). Schema `character`. */
   editorial_club_primary_colour?: string | null;
-  /** Editorial metadata: club secondary colour (hex). Schema `character`. */
+  /** Editorial metadata: club secondary color (hex). Schema `character`. */
   editorial_club_secondary_colour?: string | null;
-  /** Editorial metadata: club text colour (hex). Schema `character`. */
+  /** Editorial metadata: club text color (hex). Schema `character`. */
   editorial_club_text_colour?: string | null;
 }

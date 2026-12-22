@@ -4,6 +4,12 @@ sidebar_label: Dataset loaders
 sidebar_position: 50
 ---
 
+:::danger Breaking in Unreleased
+
+- **Four cfb usage loaders start later** — `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from 2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws. ([changelog](/CHANGELOG#four-cfb-usage-loaders-start-later))
+
+:::
+
 :::danger Breaking in 4.0.0
 
 - **Integer id columns are decimal strings** — Every id column of integers (`id`, `*_id`, `game_pk`, `playerId`, …) comes back as exact decimal strings on every surface — parsers, producers, loaders, HockeyTech analytics. Compare and join ids as strings; `Number(row.game_id)` for a safe number back. ([changelog](/CHANGELOG#integer-id-columns-are-decimal-strings-everywhere))
@@ -121,8 +127,8 @@ const rows = await sdv.mbb.loadMbbPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `away_team_mascot` | `string` | Away team mascot. |
 | `away_team_abbrev` | `string` | Away team three-letter abbreviation. |
 | `away_team_name_alt` | `string` | Alternate away team name. |
-| `game_spread` | `number` | The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. |
-| `home_favorite` | `boolean` | TRUE when the home team is favored by the line (home_team_spread \> 0; a pick'em keeps the stored flag). Null when the game has no line. |
+| `game_spread` | `number` | The home team's line as ESPN gives it (negative = home favored, e.g. -5.5), the negation of home_team_spread. Null when the game has no line. |
+| `home_favorite` | `boolean` | TRUE when the home team is favored by the line (game_spread \< 0, so home_team_spread \> 0; a pick'em keeps the stored flag). Null when the game has no line. |
 | `game_spread_available` | `boolean` | TRUE if a point spread was available. |
 | `home_team_spread` | `number` | The line as the expected home margin (positive = home favored, negative = away favored). Null when the game has no line. |
 | `half` | `number` | Half of the game (1 or 2). |
@@ -262,7 +268,7 @@ const rows = await sdv.mbb.loadMbbSchedule({ seasons: 2024 });
 | `time_valid` | `boolean` | Time valid. |
 | `neutral_site` | `boolean` | Neutral site. |
 | `conference_competition` | `boolean` | Conference competition. |
-| `play_by_play_available` | `boolean` |  |
+| `play_by_play_available` | `boolean` | ESPN's flag for whether play-by-play data is available for the game, passed through from the schedule feed. |
 | `recent` | `boolean` | Recent. |
 | `start_date` | `string` | Start date (YYYY-MM-DD). |
 | `broadcast` | `string` | Broadcast information string. |
@@ -335,11 +341,11 @@ const rows = await sdv.mbb.loadMbbSchedule({ seasons: 2024 });
 | `groups_name` | `string` | Groups name. |
 | `groups_short_name` | `string` | Groups short name. |
 | `groups_is_conference` | `boolean` | Groups is conference. |
-| `game_json` | `boolean` |  |
-| `game_json_url` | `string` |  |
+| `game_json` | `boolean` | True when the hoopR-mbb-raw repository holds the processed (final) game JSON file for this game, the file game_json_url points to. |
+| `game_json_url` | `string` | URL of the game's processed JSON file in the hoopR-mbb-raw GitHub repository (a raw.githubusercontent.com link); null for games without one. |
 | `game_date_time` | `Date` | Game start date/time (ISO 8601). |
 | `game_date` | `Date` | Game date (YYYY-MM-DD). |
-| `PBP` | `boolean` |  |
+| `PBP` | `boolean` | True when play-by-play data for the game was published in the hoopR-mbb-data release. |
 | `team_box` | `boolean` | Team box. |
 | `player_box` | `boolean` | Player box. |
 
@@ -454,7 +460,7 @@ const rows = await sdv.mbb.loadMbbRatings({ seasons: 2025 });
 | `adj_o` | `number` | Adj o. |
 | `adj_d` | `number` | Adj d. |
 | `adj_em` | `number` | Adj em. |
-| `adj_tempo` | `number` | Opponent-adjusted possessions per 40 minutes, solved by the same fixed point as the efficiency ratings under the additive model that a game's pace is the two teams' tempos less the league baseline; it averages about 71 in 2025. |
+| `adj_tempo` | `number` | Opponent-adjusted possessions per 40 minutes, solved by the same fixed point as the efficiency ratings under the additive model that a game's pace is the two teams' tempos less the season's mean. A season asset built before December 2026 counts overtime in full and reads about 0.5 possessions high. |
 | `raw_o` | `number` | Raw o. |
 | `raw_d` | `number` | Raw d. |
 | `games` | `number \| bigint` | Games played. |
@@ -572,8 +578,8 @@ const rows = await sdv.mbb.loadMbbStandings({ seasons: 2025 });
 |---|---|---|
 | `season` | `number` | Season year. |
 | `group_id` | `string` | ESPN group id. |
-| `group_name` | `string` |  |
-| `group_abbreviation` | `string` |  |
+| `group_name` | `string` | Full name of the conference the team's standings row belongs to (e.g., "Atlantic Coast Conference"). |
+| `group_abbreviation` | `string` | ESPN's abbreviation code for the conference, inconsistently cased and formatted across conferences (e.g., "acc", "aeast", "American"). |
 | `group_short_name` | `string` | Abbreviated conference label ESPN prints in standings tables, such as ACC, Big Ten or Am. East, one value per group_id. |
 | `team_id` | `string` | Unique team identifier. |
 | `team_uid` | `string` | ESPN universal team identifier (UID format 's:40~l:...~t:...'). |
@@ -588,7 +594,7 @@ const rows = await sdv.mbb.loadMbbStandings({ seasons: 2025 });
 | `team_logo` | `string` | Team logo image URL. |
 | `stat_name` | `string` | Stat key. |
 | `stat_display_name` | `string` | Stat display name. |
-| `stat_short_display_name` | `string` |  |
+| `stat_short_display_name` | `string` | Compact label ESPN uses for the standings statistic in narrow displays (e.g., "PPG", "OPP PPG", "GB"); null for some statistics. |
 | `stat_description` | `string` | ESPN's longer-form label for the standings statistic, which can differ from stat_display_name (streak is described as Current Streak and playoffSeed as Playoff Seed). |
 | `stat_abbreviation` | `string` | Short code ESPN prints for the standings statistic in a table header, such as W, L, PCT, GB or STRK; it diverges from stat_short_display_name for playoff seed and the home and conference record rows. |
 | `stat_type` | `string` | Stat type code (e.g. "win", "loss"). |
@@ -627,7 +633,7 @@ const rows = await sdv.mbb.loadMbbPlayerSeasonStats({ seasons: 2025 });
 | `team_slug` | `string` | URL-safe team identifier (e.g. 'lasvegas-aces' / 'aces'). |
 | `team_display_name` | `string` | Full team display name. |
 | `category` | `string` | Category label. |
-| `stat_label` | `string` |  |
+| `stat_label` | `string` | Short abbreviated label ESPN shows for the statistic in stat-table headers (e.g., "GP", "MIN", "FG"). |
 | `stat_name` | `string` | Stat key. |
 | `stat_display_name` | `string` | Stat display name. |
 | `stat_description` | `string` | ESPN's prose glossary definition of the statistic named in stat_name, for example defining assists as a pass to a teammate that leads directly to a field goal. |
@@ -764,8 +770,8 @@ const rows = await sdv.mbb.loadMbbGameRosters({ seasons: 2025 });
 | `athlete_guid` | `string` | ESPN athlete GUID. |
 | `athlete_display_name` | `string` | Athlete display name (full). |
 | `athlete_short_name` | `string` | Athlete short display name. |
-| `athlete_first_name` | `string` |  |
-| `athlete_last_name` | `string` |  |
+| `athlete_first_name` | `string` | Player's first (given) name. It is null on every row of the 2025 file; use athlete_display_name instead. |
+| `athlete_last_name` | `string` | Player's last (family) name. It is null on every row of the 2025 file; use athlete_display_name instead. |
 | `athlete_jersey` | `string` | Athlete jersey number. |
 | `athlete_position` | `string` | Athlete position. |
 | `athlete_headshot` | `string` | URL of the player's ESPN headshot image, whose filename is the athlete_id (verified equal for all 190,365 non-null rows in 2025); null when ESPN publishes no photo for that player. |
@@ -808,7 +814,7 @@ const rows = await sdv.mbb.loadMbbTeamSeasonStats({ seasons: 2025 });
 | `team_alternate_color` | `string` | Team alternate color (hex without leading '#'). |
 | `team_logo` | `string` | Team logo image URL. |
 | `category` | `string` | Category label. |
-| `stat_label` | `string` |  |
+| `stat_label` | `string` | Short abbreviated label ESPN uses as the column header for the statistic in stat_name (e.g., "RPG", "AST/TO", "GP"). |
 | `stat_name` | `string` | Stat key. |
 | `stat_display_name` | `string` | Stat display name. |
 | `stat_description` | `string` | ESPN's prose glossary definition of the statistic named in stat_name, for example defining field goal percentage as the ratio of field goals made to field goals attempted. |
@@ -984,14 +990,14 @@ const rows = await sdv.mbb.loadMbbPlayerCore({ seasons: 2025 });
 | `date_of_birth` | `string` | Date of birth (YYYY-MM-DD). |
 | `birth_city` | `string` | Birth city. |
 | `birth_state` | `string` | Birth state / region. |
-| `birth_country` | `string` |  |
+| `birth_country` | `string` | Country where the player was born, as listed on the player's ESPN profile (e.g., "USA", "Ireland"); null when not provided. |
 | `jersey` | `string` | Jersey number worn by the player. |
 | `position_id` | `string` | Unique position identifier. |
 | `position_name` | `string` | Listed roster position ('Guard', 'Forward', 'Center'). |
 | `position_abbreviation` | `string` | Position abbreviation ('G' / 'F' / 'C'). |
 | `position_display_name` | `string` | Position display name. |
 | `college_id` | `string` | Unique identifier for college. |
-| `current_team_id` | `string` |  |
+| `current_team_id` | `string` | ESPN team identifier of the player's current team (e.g., 2047); null for a small number of players with no team listed. |
 | `headshot_href` | `string` | Headshot image URL. |
 | `experience_years` | `number` | Experience years. |
 | `status_id` | `string` | Status identifier. |
@@ -1136,7 +1142,7 @@ const rows = await sdv.mbb.loadNcaaMbbSchedule({ seasons: 2024 });
 
 | col_name | type | description |
 |---|---|---|
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | NCAA contest identifier for the men's basketball game, stored as a numeric string (e.g., "3727922"). |
 | `game_date` | `string` | Game date (YYYY-MM-DD). |
 | `home` | `string` | Home. |
 | `away` | `string` | Away record. |
@@ -1206,11 +1212,11 @@ const rows = await sdv.mbb.loadNcaaMbbPlayerBox({ seasons: 2024 });
 | `blk_mid` | `number` | Blocks recorded against opponent mid-range attempts. |
 | `blk_three` | `number` | Blocks recorded against opponent three-point attempts. |
 | `pct_fga_trans` | `number` | Share of the player's field-goal attempts taken in transition. |
-| `pct_tpa_trans` | `number` | Share of the player's three-point attempts taken in transition. |
-| `pct_rima_trans` | `number` | Share of the player's rim attempts taken in transition. |
+| `pct_tpa_trans` | `number` | Share of all the player's field-goal attempts that were transition three-point attempts, as a 0-1 ratio (tpa_trans / fga). |
+| `pct_rima_trans` | `number` | Share of all the player's field-goal attempts that were transition rim attempts, as a 0-1 ratio (rima_trans / fga). |
 | `pct_fgm_trans` | `number` | Share of the player's field-goal makes that came in transition. |
-| `pct_tpm_trans` | `number` | Share of the player's three-point makes that came in transition. |
-| `pct_rimm_trans` | `number` | Share of the player's rim makes that came in transition. |
+| `pct_tpm_trans` | `number` | Share of all the player's made field goals that were transition three-pointers, as a 0-1 ratio (tpm_trans / fgm). |
+| `pct_rimm_trans` | `number` | Share of all the player's made field goals that were transition rim makes, as a 0-1 ratio (rimm_trans / fgm). |
 | `pct_fgm_ast` | `number` | Share of the player's made field goals that were assisted. |
 | `pct_tpm_ast` | `number` | Share of the player's made threes that were assisted. |
 | `pct_rimm_ast` | `number` | Share of the player's made rim shots that were assisted. |
@@ -1281,7 +1287,7 @@ const rows = await sdv.mbb.loadNcaaMbbPlayerBox({ seasons: 2024 });
 | `midm_unast` | `number` | Mid-range shots made in the unassisted split (makes for which no assist was credited). |
 | `mida_unast` | `number` | Mid-range shots attempted in the unassisted split (makes for which no assist was credited). |
 | `mid_pct_unast` | `number` | Mid-range field-goal percentage in the unassisted split (makes for which no assist was credited). |
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | Identifier of the game (contest) in the NCAA data source, stored as a string of digits. |
 | `home_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the home team. |
 | `home_espn_team_id` | `string` | ESPN home team id (NA for bart-only rows). |
 | `away_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the away team. |
@@ -1388,7 +1394,7 @@ const rows = await sdv.mbb.loadNcaaMbbTeamBox({ seasons: 2024 });
 | `drb_pct` | `number` | Defensive rebound percentage. |
 | `time_per_poss` | `number` | Average seconds per offensive possession. |
 | `d_time_per_poss` | `number` | Average seconds per defensive possession. |
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | stats.ncaa.org contest (game) identifier for the game the row belongs to, stored as a numeric string (e.g., "3727922"). |
 | `home_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the home team. |
 | `home_espn_team_id` | `string` | ESPN home team id (NA for bart-only rows). |
 | `away_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the away team. |
@@ -1462,7 +1468,7 @@ const rows = await sdv.mbb.loadNcaaMbbTeamRosters({ seasons: 2024 });
 | `height` | `string` | Player height (string e.g. '6-2' or inches). |
 | `ht_inches` | `number \| bigint` | Player height converted to total inches from the stats.ncaa.org roster listing. |
 | `hometown` | `string` | Player hometown. |
-| `high_school` | `string` |  |
+| `high_school` | `string` | High school (or prep school) the player attended, as given on the team roster listing (e.g., "Sam Houston HS", "Dream City Prep"). |
 | `gp` | `string` | Games played. |
 | `gs` | `string` | Games started. |
 
@@ -1544,7 +1550,7 @@ const rows = await sdv.mbb.loadNcaaMbbPossessions({ seasons: 2024, columns: ['ga
 | `first_shot_type` | `string` | stats.ncaa.org event name of the possession's first field-goal attempt ("Layup", "Three Point Jumper", "Two Point Jumper", "Hook", "Dunk", "Tip In"); null when the possession had no shot. |
 | `last_event_time` | `number \| bigint` | Seconds into the possession (poss_length) at its final event. |
 | `last_event_type` | `string` | Event type that ended the possession (e.g., a made shot, turnover, or defensive rebound). |
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | NCAA contest (game) identifier for the game the possession belongs to, stored as a string. |
 | `home_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the home team. |
 | `home_espn_team_id` | `string` | ESPN home team id (NA for bart-only rows). |
 | `away_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the away team. |
@@ -1672,7 +1678,7 @@ const rows = await sdv.mbb.loadNcaaMbbLineups({ seasons: 2024 });
 | `opp_ast` | `number \| bigint` | Opponent assists while the lineup was on the floor during the stint. |
 | `opp_foul` | `number \| bigint` | Opponent fouls committed while the lineup was on the floor during the stint. |
 | `stint_num` | `number \| bigint` | Sequential on-floor stint number for the lineup within the game. |
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | Identifier of the game (contest) the lineup stint belongs to, stored as a numeric string (e.g., "3727922"). |
 | `season` | `number \| bigint` | Season year. |
 
 ## `loadNcaaMbbMatchupStints`
@@ -1698,7 +1704,7 @@ const rows = await sdv.mbb.loadNcaaMbbMatchupStints({ seasons: 2024 });
 
 | col_name | type | description |
 |---|---|---|
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | Identifier of the game (contest) the stint belongs to, stored as a numeric string (e.g., "3727922"). |
 | `season` | `number \| bigint` | Season year. |
 | `game_date` | `string` | Game date (YYYY-MM-DD). |
 | `home` | `string` | Home. |
@@ -1767,8 +1773,8 @@ const rows = await sdv.mbb.loadNcaaMbbShots({ seasons: 2024 });
 | `point_value` | `number \| bigint` | Point value of the attempt (2 or 3). |
 | `period` | `unknown` | Period of the game (1-4 quarters; 5+ for OT). |
 | `sec_left` | `unknown` | Seconds remaining in the period when the shot was taken (all-null in current captures). |
-| `source` | `string` |  |
-| `contest_id` | `string` |  |
+| `source` | `string` | Provider tag naming where the shot record came from (e.g., "ncaa"). |
+| `contest_id` | `string` | Identifier of the contest (game) the shot was taken in, stored as a numeric string (e.g., "3727922"). |
 | `ncaa_team_id` | `string` | stats.ncaa.org team identifier of the shooting team. |
 | `espn_team_id` | `string` | ESPN team id (canonical key). |
 | `shooter_player_id` | `string` | stats.ncaa.org player identifier of the shooter. |

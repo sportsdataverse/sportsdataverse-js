@@ -1,0 +1,28 @@
+# Columns of sdv-py's `parse_transactions` at the vendor pin (tools/codegen/vendor/upstream/schemas/transactions.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# One row per transaction.
+schema: transactions
+kind: dataframe
+columns:
+- name: date
+  type: character
+- name: description
+  type: character
+- name: team_abbreviation
+  type: character
+- name: team_alternate_color
+  type: character
+- name: team_color
+  type: character
+- name: team_display_name
+  type: character
+- name: team_id
+  type: character
+- name: team_links
+  type: character
+- name: team_location
+  type: character
+- name: team_logos
+  type: character
+- name: team_name
+  type: character

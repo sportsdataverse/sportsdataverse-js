@@ -94,7 +94,7 @@ export interface NhlApiWebClubScheduleSeasonRow {
   club_current_season?: number | null;
   /** Indicator for whether the game belongs to the club's next upcoming season (1 = next season, 0 otherwise). Schema `integer`. */
   club_next_season?: number | null;
-  /** IANA timezone identifier for the home club's arena, used to localise game start times in the schedule. Schema `character`. */
+  /** IANA timezone identifier for the home club's arena, used to localize game start times in the schedule. Schema `character`. */
   club_timezone?: string | null;
   /** Unique player identifier. Schema `integer` (an id). */
   id?: string | null;
@@ -801,9 +801,9 @@ export interface NhlApiWebPbpRow {
   details_losing_player_id?: string | null;
   /** NHL api-web player identifier for the skater who won the faceoff on a faceoff event in the play-by-play feed. Schema `integer` (an id). */
   details_winning_player_id?: string | null;
-  /** Horizontal rink coordinate (feet from centre ice, positive toward right side) of the play event location in the NHL api-web play-by-play feed. Schema `double`. */
+  /** Horizontal rink coordinate (feet from center ice, positive toward right side) of the play event location in the NHL api-web play-by-play feed. Schema `double`. */
   details_x_coord?: number | null;
-  /** Vertical rink coordinate (feet from centre ice, positive toward one end) of the play event location in the NHL api-web play-by-play feed. Schema `double`. */
+  /** Vertical rink coordinate (feet from center ice, positive toward one end) of the play event location in the NHL api-web play-by-play feed. Schema `double`. */
   details_y_coord?: number | null;
   /** Ice zone where the play event occurred, coded as 'O' (offensive), 'D' (defensive), or 'N' (neutral) relative to the event owner team in the play-by-play feed. Schema `character`. */
   details_zone_code?: string | null;

@@ -1416,7 +1416,8 @@ const WHERE_TO_WATCH_DEF: WrapperDef = {
   "pathParams": [],
   "queryParams": [],
   "parser": "parse_nhl_web_flat",
-  "returnsSchema": "native/nhl_api_web/where_to_watch"
+  "returnsSchema": "native/nhl_api_web/where_to_watch",
+  "deprecated": "use nhl_postal_lookup() instead. api-web.nhle.com answers HTTP 404 for /v1/where-to-watch with and without arguments (2026-11-30, again 2026-12-15, also /v1/where-to-watch/US and /now), and nhl.com no longer calls it. Broadcast rights by area come from the postal lookup; the NHL Network listings from the TV schedule."
 };
 
 /**
@@ -1428,7 +1429,11 @@ const WHERE_TO_WATCH_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlWhereToWatch({});
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
+ * @deprecated use nhl_postal_lookup() instead. api-web.nhle.com answers HTTP 404 for /v1/where-to-watch with and without arguments (2026-11-30, again 2026-12-15, also /v1/where-to-watch/US and /now), and nhl.com no longer calls it. Broadcast rights by area come from the postal lookup; the NHL Network listings from the TV schedule.
  */
 export const nhlWhereToWatch: Wrapper<Row[], NhlWhereToWatchParams> = (params: WrapperParams = {}) => callFlat(WHERE_TO_WATCH_DEF, params);
-/** snake_case alias of {@link nhlWhereToWatch} (py/R parity). */
+/**
+ * snake_case alias of {@link nhlWhereToWatch} (py/R parity).
+ * @deprecated use nhl_postal_lookup() instead. api-web.nhle.com answers HTTP 404 for /v1/where-to-watch with and without arguments (2026-11-30, again 2026-12-15, also /v1/where-to-watch/US and /now), and nhl.com no longer calls it. Broadcast rights by area come from the postal lookup; the NHL Network listings from the TV schedule.
+ */
 export const nhl_where_to_watch = nhlWhereToWatch;

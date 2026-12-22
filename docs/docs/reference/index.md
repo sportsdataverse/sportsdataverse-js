@@ -4,6 +4,12 @@ sidebar_label: Overview
 sidebar_position: 0
 ---
 
+:::danger Breaking in Unreleased
+
+- **Four cfb usage loaders start later** — `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from 2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws. ([changelog](/CHANGELOG#four-cfb-usage-loaders-start-later))
+
+:::
+
 :::danger Breaking in 4.0.0
 
 - **Integer id columns are decimal strings** — Every id column of integers (`id`, `*_id`, `game_pk`, `playerId`, …) comes back as exact decimal strings on every surface — parsers, producers, loaders, HockeyTech analytics. Compare and join ids as strings; `Number(row.game_id)` for a safe number back. ([changelog](/CHANGELOG#integer-id-columns-are-decimal-strings-everywhere))
@@ -16,52 +22,52 @@ sidebar_position: 0
 
 Every league below exposes the same generated `espn<League><Endpoint>` surface (e.g. `espnNbaScoreboard`), bound from a single YAML source of truth. Each method is also available under its snake_case name (`espn_nba_scoreboard`) for parity with the Python / R packages. Pick a league for its full endpoint table, or try any call live in the [playground](/playground).
 
-Every endpoint also accepts `{ parsed: true }` to return tidy rows instead of raw JSON — see [**ESPN parsed returns**](./espn-parsed-returns) for the column reference (116 endpoints across 22 parsers).
+Every endpoint also accepts `{ parsed: true }` to return tidy rows instead of raw JSON — see [**ESPN parsed returns**](./espn-parsed-returns) for the column reference (129 endpoints across 42 parsers).
 
 Some leagues additionally ship **native (non-ESPN) API** wrappers — NBA Stats API (stats.nba.com) (`nba`), WNBA Stats API (stats.wnba.com) (`wnba`), KenPom (`mbb`), NFL.com Shield API + PFF Developer API + NFL Pro (Next Gen Stats) (`nfl`), MLB Stats API + Baseball Savant / Statcast (`mlb`), NHL api-web (game feed) + NHL EDGE (player tracking) + NHL Stats REST + NHL Records (`nhl`), MLS web API (`mls`), NWSL (StatsPerform SDP) (`nwsl`). They're listed in the **Native API** sections of each league page; the `native` column below counts them. The [Sources & coverage](/docs/sources) page lists every upstream source with its auth, ownership and parity.
 
 | League | sport | ESPN slug | scopes | wrappers | native |
 |---|---|---|---|---:|---:|
-| [nba](../nba/) | `basketball` | `nba` | universal | 116 | 134 |
-| [wnba](../wnba/) | `basketball` | `wnba` | universal | 116 | 113 |
-| [nbagl](../nbagl/) | `basketball` | `nba-development` | universal | 112 | — |
-| [nbl](../nbl/) | `basketball` | `nbl` | universal | 112 | — |
-| [fiba](../fiba/) | `basketball` | `fiba` | universal | 112 | — |
-| [olympics_mbk](../olympics_mbk/) | `basketball` | `mens-olympics-basketball` | universal | 112 | — |
-| [olympics_wbk](../olympics_wbk/) | `basketball` | `womens-olympics-basketball` | universal | 112 | — |
-| [nbasl_lv](../nbasl_lv/) | `basketball` | `nba-summer-las-vegas` | universal | 112 | — |
-| [nbasl_ut](../nbasl_ut/) | `basketball` | `nba-summer-utah` | universal | 112 | — |
-| [nbasl_ca](../nbasl_ca/) | `basketball` | `nba-summer-california` | universal | 112 | — |
-| [nbasl_sac](../nbasl_sac/) | `basketball` | `nba-summer-sacramento` | universal | 112 | — |
-| [nbasl_orl](../nbasl_orl/) | `basketball` | `nba-summer-orlando` | universal | 112 | — |
-| [nbasl_gs](../nbasl_gs/) | `basketball` | `nba-summer-golden-state` | universal | 112 | — |
-| [mbb](../mbb/) | `basketball` | `mens-college-basketball` | universal, ncaa | 122 | 30 |
-| [wbb](../wbb/) | `basketball` | `womens-college-basketball` | universal, ncaa | 122 | — |
-| [cfb](../cfb/) | `football` | `college-football` | universal, ncaa, football | 125 | — |
-| [nfl](../nfl/) | `football` | `nfl` | universal, football | 118 | 99 |
-| [mlb](../mlb/) | `baseball` | `mlb` | universal, mlb | 117 | 117 |
-| [nhl](../nhl/) | `hockey` | `nhl` | universal | 113 | 138 |
-| [mch](../mch/) | `hockey` | `mens-college-hockey` | universal, ncaa | 118 | — |
-| [wch](../wch/) | `hockey` | `womens-college-hockey` | universal, ncaa | 118 | — |
-| [college_baseball](../college_baseball/) | `baseball` | `college-baseball` | universal, ncaa | 121 | — |
-| [college_softball](../college_softball/) | `baseball` | `college-softball` | universal, ncaa | 120 | — |
-| [ufl](../ufl/) | `football` | `ufl` | universal | 113 | — |
-| [xfl](../xfl/) | `football` | `xfl` | universal | 112 | — |
-| [cfl](../cfl/) | `football` | `cfl` | universal | 111 | — |
-| [soccer](../soccer/) | `soccer` | `eng.1 *(param)*` | universal | 112 | — |
-| [epl](../epl/) | `soccer` | `eng.1` | universal | 113 | — |
-| [laliga](../laliga/) | `soccer` | `esp.1` | universal | 112 | — |
-| [bundesliga](../bundesliga/) | `soccer` | `ger.1` | universal | 112 | — |
-| [seriea](../seriea/) | `soccer` | `ita.1` | universal | 112 | — |
-| [ligue1](../ligue1/) | `soccer` | `fra.1` | universal | 112 | — |
-| [mls](../mls/) | `soccer` | `usa.1` | universal | 112 | 12 |
-| [ligamx](../ligamx/) | `soccer` | `mex.1` | universal | 111 | — |
-| [ucl](../ucl/) | `soccer` | `uefa.champions` | universal | 112 | — |
-| [uel](../uel/) | `soccer` | `uefa.europa` | universal | 111 | — |
-| [nwsl](../nwsl/) | `soccer` | `usa.nwsl` | universal | 111 | 9 |
-| [wwc](../wwc/) | `soccer` | `fifa.wwc` | universal | 111 | — |
-| [wc](../wc/) | `soccer` | `fifa.world` | universal | 111 | — |
-| [cricket](../cricket/) | `cricket` | `8048 *(param)*` | universal | 112 | — |
+| [nba](../nba/) | `basketball` | `nba` | universal | 118 | 135 |
+| [wnba](../wnba/) | `basketball` | `wnba` | universal | 118 | 113 |
+| [nbagl](../nbagl/) | `basketball` | `nba-development` | universal | 114 | — |
+| [nbl](../nbl/) | `basketball` | `nbl` | universal | 114 | — |
+| [fiba](../fiba/) | `basketball` | `fiba` | universal | 114 | — |
+| [olympics_mbk](../olympics_mbk/) | `basketball` | `mens-olympics-basketball` | universal | 114 | — |
+| [olympics_wbk](../olympics_wbk/) | `basketball` | `womens-olympics-basketball` | universal | 114 | — |
+| [nbasl_lv](../nbasl_lv/) | `basketball` | `nba-summer-las-vegas` | universal | 114 | — |
+| [nbasl_ut](../nbasl_ut/) | `basketball` | `nba-summer-utah` | universal | 114 | — |
+| [nbasl_ca](../nbasl_ca/) | `basketball` | `nba-summer-california` | universal | 114 | — |
+| [nbasl_sac](../nbasl_sac/) | `basketball` | `nba-summer-sacramento` | universal | 114 | — |
+| [nbasl_orl](../nbasl_orl/) | `basketball` | `nba-summer-orlando` | universal | 114 | — |
+| [nbasl_gs](../nbasl_gs/) | `basketball` | `nba-summer-golden-state` | universal | 114 | — |
+| [mbb](../mbb/) | `basketball` | `mens-college-basketball` | universal, ncaa | 124 | 30 |
+| [wbb](../wbb/) | `basketball` | `womens-college-basketball` | universal, ncaa | 124 | — |
+| [cfb](../cfb/) | `football` | `college-football` | universal, ncaa, football | 127 | — |
+| [nfl](../nfl/) | `football` | `nfl` | universal, football | 120 | 99 |
+| [mlb](../mlb/) | `baseball` | `mlb` | universal, mlb | 119 | 117 |
+| [nhl](../nhl/) | `hockey` | `nhl` | universal | 115 | 138 |
+| [mch](../mch/) | `hockey` | `mens-college-hockey` | universal, ncaa | 120 | — |
+| [wch](../wch/) | `hockey` | `womens-college-hockey` | universal, ncaa | 120 | — |
+| [college_baseball](../college_baseball/) | `baseball` | `college-baseball` | universal, ncaa | 123 | — |
+| [college_softball](../college_softball/) | `baseball` | `college-softball` | universal, ncaa | 122 | — |
+| [ufl](../ufl/) | `football` | `ufl` | universal | 115 | — |
+| [xfl](../xfl/) | `football` | `xfl` | universal | 114 | — |
+| [cfl](../cfl/) | `football` | `cfl` | universal | 113 | — |
+| [soccer](../soccer/) | `soccer` | `eng.1 *(param)*` | universal | 114 | — |
+| [epl](../epl/) | `soccer` | `eng.1` | universal | 115 | — |
+| [laliga](../laliga/) | `soccer` | `esp.1` | universal | 114 | — |
+| [bundesliga](../bundesliga/) | `soccer` | `ger.1` | universal | 114 | — |
+| [seriea](../seriea/) | `soccer` | `ita.1` | universal | 114 | — |
+| [ligue1](../ligue1/) | `soccer` | `fra.1` | universal | 114 | — |
+| [mls](../mls/) | `soccer` | `usa.1` | universal | 114 | 12 |
+| [ligamx](../ligamx/) | `soccer` | `mex.1` | universal | 113 | — |
+| [ucl](../ucl/) | `soccer` | `uefa.champions` | universal | 114 | — |
+| [uel](../uel/) | `soccer` | `uefa.europa` | universal | 113 | — |
+| [nwsl](../nwsl/) | `soccer` | `usa.nwsl` | universal | 113 | 9 |
+| [wwc](../wwc/) | `soccer` | `fifa.wwc` | universal | 113 | — |
+| [wc](../wc/) | `soccer` | `fifa.world` | universal | 113 | — |
+| [cricket](../cricket/) | `cricket` | `8048 *(param)*` | universal | 114 | — |
 | [lacrosse](../lacrosse/) | `lacrosse` | `pll *(param)*` | universal, ncaa | 35 | — |
 | [golf](../golf/) | `golf` | `pga *(param)*` | universal, golf | 46 | — |
 
@@ -108,14 +114,14 @@ Since v4 every wrapper carries sdv-py's name (`athlete` → `player`, `event` �
 
 | Namespace | loaders |
 |---|---:|
-| [cfb](../cfb/reference/loaders.md) | 79 |
+| [cfb](../cfb/reference/loaders.md) | 97 |
 | [mbb](../mbb/reference/loaders.md) | 36 |
-| [mlb](../mlb/reference/loaders.md) | 37 |
-| [nba](../nba/reference/loaders.md) | 58 |
-| [nfl](../nfl/reference/loaders.md) | 32 |
-| [nhl](../nhl/reference/loaders.md) | 29 |
+| [mlb](../mlb/reference/loaders.md) | 41 |
+| [nba](../nba/reference/loaders.md) | 65 |
+| [nfl](../nfl/reference/loaders.md) | 64 |
+| [nhl](../nhl/reference/loaders.md) | 38 |
 | [pwhl](../pwhl/reference/loaders.md) | 21 |
 | [wbb](../wbb/reference/loaders.md) | 36 |
-| [wnba](../wnba/reference/loaders.md) | 42 |
+| [wnba](../wnba/reference/loaders.md) | 43 |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

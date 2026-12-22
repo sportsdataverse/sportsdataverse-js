@@ -95,6 +95,12 @@ export function loginFormAction(html: string): string {
 /** A rejected login answers 200 with the login form (a password input) still on the page. */
 export const looksLoggedOut = (html: string): boolean => /<input[^>]*\bname=["']password["']/i.test(html);
 
+/**
+ * The renewal page (HTTP 200, no login form, no table) a LOGGED-IN account gets for every member
+ * page once its subscription has lapsed. Logging in again gets the same page.
+ */
+const looksLapsed = (html: string): boolean => /available to active subscribers only/.test(html);
+
 /** Fold a response's `Set-Cookie` lines into the jar (later values win). */
 function collectCookies(res: TransportResponse, jar: Record<string, string>): void {
   for (const line of (res.headers["set-cookie"] ?? "").split("\n")) {
@@ -321,7 +327,8 @@ export async function kenpomLogin(opts: { email?: string; password?: string } = 
  * A page that comes back as the logged-out login form is a failed fetch, never
  * data: the session that was used is refreshed once and the page re-fetched;
  * if it is still logged out (or the caller's own cookie was rejected) the call
- * throws AssetFetchError.
+ * throws AssetFetchError. So does the subscribers-only notice a logged-in account gets once its
+ * subscription has lapsed (the session is kept: a fresh login gets the same page).
  */
 export async function kenpomGet(
   url: string,
@@ -374,6 +381,13 @@ async function fetchLoggedIn(
   if (looksLoggedOut(html)) {
     throw new AssetFetchError(
       `${FAMILY}: ${url} came back as the logged-out login page — the session was not accepted`,
+      { url, status: 200 }
+    );
+  }
+  if (looksLapsed(html)) {
+    throw new AssetFetchError(
+      `${FAMILY}: ${url} answered with KenPom's subscribers-only notice: the account is logged in but its ` +
+        `subscription has lapsed. Renew it (${SIGNUP_URL}) or use another account; no data was parsed.`,
       { url, status: 200 }
     );
   }

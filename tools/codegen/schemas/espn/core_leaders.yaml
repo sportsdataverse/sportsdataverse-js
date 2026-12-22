@@ -1,6 +1,6 @@
 # Columns of sdv-py's `parse_core_leaders` at the vendor pin (tools/codegen/vendor/upstream/schemas/season_type_leaders.yaml), checked
 # against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
-# One row per (category, leader) on a Core v2 season-type leaders resource.
+# One row per (category, leader) on a Core v2 leaders resource (season type, league, event or competitor).
 schema: core_leaders
 kind: dataframe
 columns:
@@ -10,6 +10,9 @@ columns:
 - name: season_type
   type: integer
   description: 'Season type id (1 pre, 2 regular, 3 post)'
+- name: event_id
+  type: character
+  description: 'ESPN event id (from the payload `$ref`; null for season leaders)'
 - name: category_name
   type: character
   description: 'Leader category name'
@@ -40,6 +43,9 @@ columns:
 - name: short_display_value
   type: character
   description: 'Short display value'
+- name: active
+  type: logical
+  description: 'Whether the athlete is active, where ESPN says so (null otherwise)'
 - name: athlete_ref
   type: character
   description: 'Core v2 `$ref` URL of the athlete'

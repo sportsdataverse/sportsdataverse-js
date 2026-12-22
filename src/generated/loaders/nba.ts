@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 58 dataset loaders for `sdv.nba`: each reads a published
+// 65 dataset loaders for `sdv.nba`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -67,6 +67,13 @@ import type {
   LoadNbaTeamGroupSeasonsRow,
   LoadNbaTeamAliasesRow,
   LoadNbaPlayerAliasesRow,
+  LoadNbaStatsDunkScoresRow,
+  LoadNbaStatsGameReportMomentsRow,
+  LoadNbaStatsGameReportShotsRow,
+  LoadNbaStatsGameReportSpotlightsRow,
+  LoadNbaStatsHandleScoresRow,
+  LoadNbaStatsShotQualityRow,
+  LoadNbaStatsZoneDefenseRow,
 } from "../loader_rows/nba.js";
 
 const LOAD_NBA_PBP: ReleaseLoaderDef = {"fn":"load_nba_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_pbp/play_by_play_{season}.parquet","minSeason":2002};
@@ -705,22 +712,22 @@ export const loadNbaStatsPbpV3 = deprecatedLoader<typeof loadNbaStatsPbp>(
 /** snake_case alias of {@link loadNbaStatsPbpV3} (py/R parity). */
 export const load_nba_stats_pbp_v3 = loadNbaStatsPbpV3;
 
-const LOAD_NBA_STATS_PLAYER_BOXSCORES: ReleaseLoaderDef = {"fn":"load_nba_stats_player_boxscores","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_player_boxscores/player_boxscores_{season + 1}.parquet","minSeason":1996};
+const LOAD_NBA_STATS_PLAYER_BOXSCORES: ReleaseLoaderDef = {"fn":"load_nba_stats_player_boxscores","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_player_boxscores/player_boxscores_{season + 1}.parquet","minSeason":1993};
 
 /**
  * Load `nba_stats_player_boxscores` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_player_boxscores
  *
- * Pass the season's START year (e.g. `1996` for the 1996-97 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ * Pass the season's START year (e.g. `1993` for the 1993-94 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
  *
- * @param opts.seasons - a season or a list of seasons (>= 1996); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 1993); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 1996.
+ * @throws SeasonNotFoundError if a season is below 1993.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.nba.loadNbaStatsPlayerBoxscores({ seasons: 2025 });
@@ -926,22 +933,22 @@ export const loadNbaStatsStandings = seasonLoader<LoadNbaStatsStandingsRow>(LOAD
 /** snake_case alias of {@link loadNbaStatsStandings} (py/R parity). */
 export const load_nba_stats_standings = loadNbaStatsStandings;
 
-const LOAD_NBA_STATS_TEAM_BOXSCORES: ReleaseLoaderDef = {"fn":"load_nba_stats_team_boxscores","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_team_boxscores/team_boxscores_{season + 1}.parquet","minSeason":1996};
+const LOAD_NBA_STATS_TEAM_BOXSCORES: ReleaseLoaderDef = {"fn":"load_nba_stats_team_boxscores","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_team_boxscores/team_boxscores_{season + 1}.parquet","minSeason":1993};
 
 /**
  * Load `nba_stats_team_boxscores` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_team_boxscores
  *
- * Pass the season's START year (e.g. `1996` for the 1996-97 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ * Pass the season's START year (e.g. `1993` for the 1993-94 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
  *
- * @param opts.seasons - a season or a list of seasons (>= 1996); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 1993); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 1996.
+ * @throws SeasonNotFoundError if a season is below 1993.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.nba.loadNbaStatsTeamBoxscores({ seasons: 2025 });
@@ -1446,3 +1453,185 @@ const LOAD_NBA_PLAYER_ALIASES: ReleaseLoaderDef = {"fn":"load_nba_player_aliases
 export const loadNbaPlayerAliases = assetLoader<LoadNbaPlayerAliasesRow>(LOAD_NBA_PLAYER_ALIASES);
 /** snake_case alias of {@link loadNbaPlayerAliases} (py/R parity). */
 export const load_nba_player_aliases = loadNbaPlayerAliases;
+
+const LOAD_NBA_STATS_DUNK_SCORES: ReleaseLoaderDef = {"fn":"load_nba_stats_dunk_scores","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_dunk_scores/dunk_scores_{season + 1}.parquet","minSeason":2024};
+
+/**
+ * Load `nba_stats_dunk_scores` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_dunk_scores
+ *
+ * Note: One row per dunk that stats.nba.com's dunkscoreleaders endpoint (nba.com Inside the Game) lists, every dunk rather than a leaderboard, built by hoopR-nba-stats-data stage 26 with columns renamed to snake_case. Assets exist for END years 2025-2027, so seasons 2024-2026 (2024-25 through 2026-27); nba.com serves no earlier season, and a season with no asset is skipped. event_num is not a unique key: in 2026-27, 21 (game_id, event_num) pairs carry two different dunks by the same player, and one dunk appears twice as identical rows. Ids are returned as published (no casts).
+ *
+ * Pass the season's START year (e.g. `2024` for the 2024-25 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2024); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2024.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nba.loadNbaStatsDunkScores({ seasons: 2026 });
+ */
+export const loadNbaStatsDunkScores = seasonLoader<LoadNbaStatsDunkScoresRow>(LOAD_NBA_STATS_DUNK_SCORES);
+/** snake_case alias of {@link loadNbaStatsDunkScores} (py/R parity). */
+export const load_nba_stats_dunk_scores = loadNbaStatsDunkScores;
+
+const LOAD_NBA_STATS_GAME_REPORT_MOMENTS: ReleaseLoaderDef = {"fn":"load_nba_stats_game_report_moments","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_game_report_moments/game_report_moments_{season + 1}.parquet","minSeason":2026};
+
+/**
+ * Load `nba_stats_game_report_moments` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_report_moments
+ *
+ * Note: One row per defining moment (five per game, four on a few) in nba.com's Inside the Game postgame report (www.nba.com/inside-the-game/blueprint/{game_id}), parsed by sdv-py's parse_nba_game_report and published by hoopR-nba-stats-data stage 29. Reports exist from 2026-27 only, so the one asset is season 2027 (seasons=2026); every finished game is covered, preseason and the NBA Cup final included. Ids are returned as published (no casts).
+ *
+ * Pass the season's START year (e.g. `2026` for the 2026-27 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nba.loadNbaStatsGameReportMoments({ seasons: 2026 });
+ */
+export const loadNbaStatsGameReportMoments = seasonLoader<LoadNbaStatsGameReportMomentsRow>(LOAD_NBA_STATS_GAME_REPORT_MOMENTS);
+/** snake_case alias of {@link loadNbaStatsGameReportMoments} (py/R parity). */
+export const load_nba_stats_game_report_moments = loadNbaStatsGameReportMoments;
+
+const LOAD_NBA_STATS_GAME_REPORT_SHOTS: ReleaseLoaderDef = {"fn":"load_nba_stats_game_report_shots","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_game_report_shots/game_report_shots_{season + 1}.parquet","minSeason":2026};
+
+/**
+ * Load `nba_stats_game_report_shots` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_report_shots
+ *
+ * Note: One row per shot in nba.com's Inside the Game postgame report (its shot_difficulty module: every field-goal attempt, no qualifier), with the closest defender, tracking attributes and nba.com's expected FG%, parsed by sdv-py's parse_nba_game_report and published by hoopR-nba-stats-data stage 27. Reports exist from 2026-27 only (one asset, season 2027, seasons=2026), preseason and the NBA Cup final included; preseason games against non-NBA clubs carry non-NBA team and person ids (team 50015 = London Lions). Ten shots appear twice as identical rows in 2026-27. Ids are returned as published (no casts).
+ *
+ * Pass the season's START year (e.g. `2026` for the 2026-27 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nba.loadNbaStatsGameReportShots({ seasons: 2026 });
+ */
+export const loadNbaStatsGameReportShots = seasonLoader<LoadNbaStatsGameReportShotsRow>(LOAD_NBA_STATS_GAME_REPORT_SHOTS);
+/** snake_case alias of {@link loadNbaStatsGameReportShots} (py/R parity). */
+export const load_nba_stats_game_report_shots = loadNbaStatsGameReportShots;
+
+const LOAD_NBA_STATS_GAME_REPORT_SPOTLIGHTS: ReleaseLoaderDef = {"fn":"load_nba_stats_game_report_spotlights","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_game_report_spotlights/game_report_spotlights_{season + 1}.parquet","minSeason":2026};
+
+/**
+ * Load `nba_stats_game_report_spotlights` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_game_report_spotlights
+ *
+ * Note: One row per game x spotlight module (gravity, leverage, defensive) x side in nba.com's Inside the Game postgame report: one spotlighted player per team per module, with only that module's columns filled. Parsed by sdv-py's parse_nba_game_report and published by hoopR-nba-stats-data stage 28; reports exist from 2026-27 only (one asset, season 2027, seasons=2026), preseason and the NBA Cup final included. 38 of 416 2026-27 games (preseason and regular season, plus the NBA Cup final) have no gravity rows. leverage_overall is on two scales: most rows are a tenth of the figure the write-up quotes, but 39 rows from 20 early-preseason games already carry the quoted figure (up to 6.78), and 40 other early-preseason leverage rows have no write-up to compare. Ids are returned as published (no casts).
+ *
+ * Pass the season's START year (e.g. `2026` for the 2026-27 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nba.loadNbaStatsGameReportSpotlights({ seasons: 2026 });
+ */
+export const loadNbaStatsGameReportSpotlights = seasonLoader<LoadNbaStatsGameReportSpotlightsRow>(LOAD_NBA_STATS_GAME_REPORT_SPOTLIGHTS);
+/** snake_case alias of {@link loadNbaStatsGameReportSpotlights} (py/R parity). */
+export const load_nba_stats_game_report_spotlights = loadNbaStatsGameReportSpotlights;
+
+const LOAD_NBA_STATS_HANDLE_SCORES: ReleaseLoaderDef = {"fn":"load_nba_stats_handle_scores","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_handle_scores/handle_scores_{season + 1}.parquet","minSeason":2025};
+
+/**
+ * Load `nba_stats_handle_scores` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_handle_scores
+ *
+ * Note: One row per handle (a ball handler's possession segment) that stats.nba.com's handlescore endpoint serves, behind nba.com's Inside the Game handle score page; only handles scoring 60 or more are served. Built by hoopR-nba-stats-data stage 25, with the clip's VIDEO_DATA flattened into video_* columns. Assets exist for END years 2026-2027, so seasons 2025-2026 (2025-26 and 2026-27); nba.com serves no earlier season, and a season with no asset is skipped. Ids are returned as published (no casts).
+ *
+ * Pass the season's START year (e.g. `2025` for the 2025-26 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2025); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2025.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nba.loadNbaStatsHandleScores({ seasons: 2026 });
+ */
+export const loadNbaStatsHandleScores = seasonLoader<LoadNbaStatsHandleScoresRow>(LOAD_NBA_STATS_HANDLE_SCORES);
+/** snake_case alias of {@link loadNbaStatsHandleScores} (py/R parity). */
+export const load_nba_stats_handle_scores = loadNbaStatsHandleScores;
+
+const LOAD_NBA_STATS_SHOT_QUALITY: ReleaseLoaderDef = {"fn":"load_nba_stats_shot_quality","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_shot_quality/shot_quality_{season + 1}.parquet","minSeason":2025};
+
+/**
+ * Load `nba_stats_shot_quality` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_shot_quality
+ *
+ * Note: One row per qualified shooter per season type from stats.nba.com's shotqualityleaders endpoint (nba.com's Inside the Game shot difficulty page), built by hoopR-nba-stats-data stage 21. The endpoint filters to qualified players server-side (134 players in the 2026-27 asset), so a missing player was below the bar, not untracked. Assets exist for END years 2026-2027, so seasons 2025-2026 (2025-26 and 2026-27); nba.com serves no earlier season, and a season with no asset is skipped. Ids are returned as published (no casts).
+ *
+ * Pass the season's START year (e.g. `2025` for the 2025-26 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2025); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2025.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nba.loadNbaStatsShotQuality({ seasons: 2026 });
+ */
+export const loadNbaStatsShotQuality = seasonLoader<LoadNbaStatsShotQualityRow>(LOAD_NBA_STATS_SHOT_QUALITY);
+/** snake_case alias of {@link loadNbaStatsShotQuality} (py/R parity). */
+export const load_nba_stats_shot_quality = loadNbaStatsShotQuality;
+
+const LOAD_NBA_STATS_ZONE_DEFENSE: ReleaseLoaderDef = {"fn":"load_nba_stats_zone_defense","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_zone_defense/zone_defense_{season + 1}.parquet","minSeason":2025};
+
+/**
+ * Load `nba_stats_zone_defense` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nba_stats_zone_defense
+ *
+ * Note: One row per team per season type per type (defense = the team playing zone, offense = the team facing one) from stats.nba.com's zonedefenseteamleaders endpoint (nba.com's Inside the Game team zone defense page), built by hoopR-nba-stats-data stage 24; every participating team is listed (30 per type in the regular season). Ranks are within season type and type, 1 = the highest value even for turnover rates and points per possession. Assets exist for END years 2026-2027, so seasons 2025-2026; nba.com serves no earlier season, and a season with no asset is skipped. Ids are returned as published (no casts).
+ *
+ * Pass the season's START year (e.g. `2025` for the 2025-26 season); the asset is keyed by the END year and the loader translates internally, so a `season` column in the rows carries that END year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2025); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2025.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nba.loadNbaStatsZoneDefense({ seasons: 2026 });
+ */
+export const loadNbaStatsZoneDefense = seasonLoader<LoadNbaStatsZoneDefenseRow>(LOAD_NBA_STATS_ZONE_DEFENSE);
+/** snake_case alias of {@link loadNbaStatsZoneDefense} (py/R parity). */
+export const load_nba_stats_zone_defense = loadNbaStatsZoneDefense;

@@ -8,6 +8,7 @@ import { resolveFlat } from '../dist/core/flat.js';
 import { _timer } from '../dist/core/request.js';
 import { nflProClearTokenCache } from '../dist/core/nfl_pro_runtime.js';
 import { buildHockeytechUrl } from '../dist/core/hockeytech_runtime.js';
+import { SAVANT_QUERY_NAMES } from '../dist/core/statcast_runtime.js';
 import { _impitLoader } from '../dist/core/transport.js';
 import { captureWarnings } from './helpers/warnings.mjs';
 import { nowToggle } from '../tools/codegen/now-toggle.mjs';
@@ -49,7 +50,9 @@ const specOf = (def) => SPEC.get(def.api)?.endpoints.get(def.short);
 
 // Families whose getter rebuilds the request from resolveFlat's query. HockeyTech consumes `league` and injects
 // the league's key / client_code / site_id / lang (src/core/hockeytech_runtime.ts buildHockeytechUrl); the
-// stats.nba.com / stats.wnba.com getter zero-pads `GameID` to 10 (src/core/nba_stats_runtime.ts nbaStatsGet).
+// stats.nba.com / stats.wnba.com getter zero-pads `GameID` to 10 (src/core/nba_stats_runtime.ts nbaStatsGet);
+// Baseball Savant's sends `year` / `type` under the names each board reads (SAVANT_QUERY_NAMES, itself pinned in
+// test/parsers/mlb_statcast.test.js).
 // The HockeyTech expectation runs through the getter's own builder, so the PWHL wire request is also pinned to
 // HOCKEYTECH_PWHL below, independently of it; the builder's own output is covered by test/parsers/hockeytech.test.js.
 const nbaStatsWire = (want) => {
@@ -57,9 +60,14 @@ const nbaStatsWire = (want) => {
   if ('GameID' in query) query.GameID = query.GameID.padStart(10, '0');
   return { url: want.url, query };
 };
+const savantNames = (url, key) => SAVANT_QUERY_NAMES[new URL(url).pathname]?.[key] ?? [key];
 const WIRE = {
   nba_stats: nbaStatsWire,
   wnba_stats: nbaStatsWire,
+  mlb_statcast: (want) => ({
+    url: want.url,
+    query: Object.fromEntries(Object.entries(stringify(want.query)).flatMap(([k, v]) => savantNames(want.url, k).map((n) => [n, v]))),
+  }),
   hockeytech: (want) => {
     const u = new URL(buildHockeytechUrl(want.query));
     return { url: `${u.origin}${u.pathname}`, query: Object.fromEntries(u.searchParams) };
@@ -152,7 +160,7 @@ const POST_REQUEST_ERRORS = { hockeytech: 16, nfl_pro: 16 };
 // Untransformed extra_params are swept with a sentinel in the second call. These are not: HockeyTech's `league`
 // picks the host and key (FAMILY_ARGS), so a sentinel would aim the request at no league.
 const SWEEP_SKIPS = { hockeytech: ['league'] };
-const SWEEP_SKIPPED_TRANSFORMS = 179; // declared extra_params with a `transform`, checked against resolveFlat only
+const SWEEP_SKIPPED_TRANSFORMS = 180; // declared extra_params with a `transform`, checked against resolveFlat only
 
 const sentinel = (name) => `x_${name}`;
 /** `params` plus every untransformed extra_param (except a SWEEP_SKIPS one) set to its sentinel. */
@@ -278,7 +286,9 @@ describe('every generated flat-API wrapper, called through a stub transport', fu
         const key = p.query_key ?? p.name;
         const padded = (def.api === 'nba_stats' || def.api === 'wnba_stats') && key === 'GameID';
         const expected = padded ? sentinel(p.name).padStart(10, '0') : sentinel(p.name);
-        if (got[key] !== expected) failures.push(`${tag}: swept param ${p.name} should reach the wire as ${key}=${expected}, got ${got[key]}`);
+        for (const k of def.api === 'mlb_statcast' ? savantNames(want.url, key) : [key]) {
+          if (got[k] !== expected) failures.push(`${tag}: swept param ${p.name} should reach the wire as ${k}=${expected}, got ${got[k]}`);
+        }
       }
     }
   }

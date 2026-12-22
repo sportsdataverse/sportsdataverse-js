@@ -16,6 +16,8 @@ import { torvikGet } from '../../dist/core/torvik_runtime.js';
 import { statcastGet } from '../../dist/core/statcast_runtime.js';
 import { on3Get, mlsGet, nwslGet } from '../../dist/core/keyless_runtime.js';
 import { pffApiGet } from '../../dist/core/pff_api_runtime.js';
+import { axiosTransport } from '../../dist/core/transport.js';
+import { nflProGet } from '../../dist/core/nfl_pro_runtime.js';
 import { nbaStatsGet } from '../../dist/core/nba_stats_runtime.js';
 
 // The error vocabulary of a final HTTP answer, for every family, through the real
@@ -167,7 +169,7 @@ describe('error vocabulary: status x family matrix through request()', () => {
         ['200 JSON-labelled JSON', { status: 200, body: '[[1,2]]' }, { ok: '[[1,2]]' }],
         ['204', { status: 204, ct: 'text/csv' }, { ok: '' }],
         ['205', { status: 205, ct: 'text/csv' }, { ok: '' }],
-        ['HTML 200', { status: 200, ct: 'text/html', body: HTML }, { ok: HTML }],
+        ['HTML 200 (the outage page)', { status: 200, ct: 'text/html', body: HTML }, { error: 'AssetFetchError' }],
         ['empty 200 (the block page)', { status: 200, ct: 'text/html' }, { error: 'AssetFetchError' }],
         ['JSON-labelled HTML', { status: 200, body: HTML }, { error: 'AssetFetchError' }],
       ],
@@ -180,7 +182,7 @@ describe('error vocabulary: status x family matrix through request()', () => {
         ['204 JSON', { status: 204 }, { ok: {} }],
         ['205 JSON', { status: 205 }, { ok: {} }],
         ['204 CSV', { status: 204, ct: 'text/csv' }, { ok: '' }],
-        ['HTML 200', { status: 200, ct: 'text/html', body: HTML }, { ok: HTML }],
+        ['HTML 200 (Savant\'s error page)', { status: 200, ct: 'text/html', body: HTML }, { error: 'AssetFetchError' }],
         ['empty 200', { status: 200, ct: 'text/csv' }, { error: 'AssetFetchError' }],
         ['JSON-labelled HTML', { status: 200, body: HTML }, { error: 'AssetFetchError' }],
       ],
@@ -188,7 +190,7 @@ describe('error vocabulary: status x family matrix through request()', () => {
   };
 
   for (const [family, { call, cases }] of Object.entries(TEXT_CASES)) {
-    it(`${family}: CSV / HTML stay text, a JSON-labelled body must decode, an empty 200 raises, statuses as everywhere`, async () => {
+    it(`${family}: text stays text, an HTML page raises, a JSON-labeled body must decode, an empty 200 raises, statuses as everywhere`, async () => {
       const stem = family === 'statcast' ? 'mlb_statcast' : family;
       const got = {};
       const want = {};
@@ -242,7 +244,7 @@ describe('error vocabulary: status x family matrix through request()', () => {
   // pro.nfl.com's empty 200 -> InvalidParameterError through classifyError: subscription_runtime.test.js
 });
 
-describe('error vocabulary: py parity (sdv-py #700 _get on the same wire answer)', () => {
+describe('error vocabulary: py parity (the sdv-py _get on the same wire answer)', () => {
   isolate();
   const oracle = JSON.parse(raw('error_vocabulary/py_oracle.json'));
   let server;
@@ -264,11 +266,16 @@ describe('error vocabulary: py parity (sdv-py #700 _get on the same wire answer)
       default: (url) => get(url, { family: 'mlb' }),
       torvik: (url) => torvikGet(url),
       statcast: (url) => statcastGet(url),
+      nba_stats: (url) => nbaStatsGet(url, { family: 'nba_stats' }),
+      nfl_pro: (url) => nflProGet(url, { family: 'nfl_pro', headers: { Authorization: 'Bearer placeholder' } }),
     };
+    configure({ transport: { nba_stats: axiosTransport } }); // its default impersonates a browser
     const got = [];
     const want = [];
     for (const [i, c] of oracle.cases.entries()) {
       const o = await outcome(() => getters[c.getter](`${base}/case/${i}`));
+      // torvikGet hands its parsers the text of a JSON body, sdv-py's getter the decoded one
+      if (c.getter === 'torvik' && c.content_type === 'application/json' && 'ok' in o) o.ok = JSON.parse(o.ok);
       const label = `${c.getter} ${c.status} ${c.content_type} ${JSON.stringify(c.body.slice(0, 24))}`;
       got.push([label, o]);
       want.push([label, 'error' in c ? { error: c.error } : { ok: c.ok }]);

@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 42 dataset loaders for `sdv.wnba`: each reads a published
+// 43 dataset loaders for `sdv.wnba`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -53,6 +53,7 @@ import type {
   LoadWnbaTeamGroupSeasonsRow,
   LoadWnbaTeamAliasesRow,
   LoadWnbaPlayerAliasesRow,
+  LoadWnbaStatsShotQualityRow,
 } from "../loader_rows/wnba.js";
 
 const LOAD_WNBA_PBP: ReleaseLoaderDef = {"fn":"load_wnba_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_pbp/play_by_play_{season}.parquet","minSeason":2002};
@@ -1013,3 +1014,27 @@ const LOAD_WNBA_PLAYER_ALIASES: ReleaseLoaderDef = {"fn":"load_wnba_player_alias
 export const loadWnbaPlayerAliases = assetLoader<LoadWnbaPlayerAliasesRow>(LOAD_WNBA_PLAYER_ALIASES);
 /** snake_case alias of {@link loadWnbaPlayerAliases} (py/R parity). */
 export const load_wnba_player_aliases = loadWnbaPlayerAliases;
+
+const LOAD_WNBA_STATS_SHOT_QUALITY: ReleaseLoaderDef = {"fn":"load_wnba_stats_shot_quality","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_stats_shot_quality/shot_quality_{season}.parquet","minSeason":2025};
+
+/**
+ * Load `wnba_stats_shot_quality` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_shot_quality
+ *
+ * Note: One row per qualified shooter per season type from stats.wnba.com's shotqualityleaders endpoint (LeagueID 10, the WNBA twin of nba.com's shot difficulty page), built by wehoop-wnba-stats-data; columns and slugs match load_nba_stats_shot_quality. Published for seasons 2025-2026 (calendar-year seasons; earlier seasons answer HTTP 500), regular season and playoffs; a season with no asset is skipped. Unlike the NBA table, avg_rotation_degrees is filled (regular season) and fg2m_rank is unreliable; the tracking averages have no published unit and may change scale between seasons. Ids are returned as published (no casts).
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2025); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2025.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wnba.loadWnbaStatsShotQuality({ seasons: 2026 });
+ */
+export const loadWnbaStatsShotQuality = seasonLoader<LoadWnbaStatsShotQualityRow>(LOAD_WNBA_STATS_SHOT_QUALITY);
+/** snake_case alias of {@link loadWnbaStatsShotQuality} (py/R parity). */
+export const load_wnba_stats_shot_quality = loadWnbaStatsShotQuality;

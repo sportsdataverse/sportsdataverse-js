@@ -7,7 +7,7 @@
 
 /** One row of `sdv.pwhl.loadPhfPbp` (`phf_pbp`; sdv-py loader schema `load_phf_pbp`). */
 export interface LoadPhfPbpRow {
-  /** `String` */
+  /** Category of the play-by-play event (e.g., "Goalie", "Faceoff", "Shot", "Goal"). `String` */
   play_type?: string | null;
   /** Team name. `String` */
   team?: string | null;
@@ -47,7 +47,7 @@ export interface LoadPhfPbpRow {
   away_goalie_jersey?: string | null;
   /** True when the play records a goaltender change. `String` */
   goalie_change?: string | null;
-  /** `Int32` */
+  /** Indicator equal to 1 when the play is a penalty and 0 otherwise. `Int32` */
   penalty?: number | null;
   /** Strength situation on the ice for the play (e.g. even strength, power play). `String` */
   on_ice_situation?: string | null;
@@ -69,9 +69,9 @@ export interface LoadPhfPbpRow {
   sec_from_start?: number | null;
   /** Elapsed seconds of the power play at this play. `Int32` */
   power_play_seconds?: number | null;
-  /** `String` */
+  /** Game-clock time elapsed in the period at the play, as an "MM:SS" string (e.g., "00:27"). `String` */
   time_elapsed?: string | null;
-  /** `String` */
+  /** Game-clock time remaining in the period at the play, as an "MM:SS" string (e.g., "19:33"). `String` */
   time_remaining?: string | null;
   /** Name of the player in slot 1 of the play's participant list. `String` */
   player_name_1?: string | null;
@@ -89,11 +89,11 @@ export interface LoadPhfPbpRow {
   player_name_2?: string | null;
   /** Jersey number of the player in slot 2 of the play's participant list. `String` */
   player_jersey_2?: string | null;
-  /** `String` */
+  /** Shot outcome: "made" on goal plays, otherwise "saved", "blocked" or "failed attempt" when the play description contains that phrase; null when it contains none of them, which covers most non-shot plays. `String` */
   shot_result?: string | null;
   /** Name of the goaltender involved in the play. `String` */
   goalie_involved?: string | null;
-  /** `String` */
+  /** Infraction called on a penalty play (e.g., "Hooking", "Tripping"); null on plays that are not penalties. `String` */
   penalty_type?: string | null;
   /** Severity classification of the penalty (e.g. minor, major). `String` */
   penalty_level?: string | null;
@@ -189,7 +189,7 @@ export interface LoadPhfPlayerBoxscoresRow {
   plus_minus?: number | null;
   /** Shots on goal. `Int32` */
   shots_on_goal?: number | null;
-  /** `Int32` */
+  /** Blocks credited to the skater in the game (the box score's skater-table "Blk" column, separate from shots_blocked); null on goalie rows, which come from the goalie table. `Int32` */
   blocks?: number | null;
   /** Giveaways. `Int32` */
   giveaways?: number | null;
@@ -311,7 +311,7 @@ export interface LoadPhfSchedulesRow {
   home_division?: string | null;
   /** League identifier for the away team's division. `Int32` (an id) */
   away_division_id?: string | null;
-  /** `String` */
+  /** Name of the away team's division as the league's schedule feed labels it; in the 2023 release every game reads "PHF", the league name. `String` */
   away_division?: string | null;
   /** Home team final score. `Int32` */
   home_score?: number | null;
@@ -345,7 +345,7 @@ export interface LoadPhfSchedulesRow {
   notes?: string | null;
   /** Status string (e.g. captain markers). `String` */
   status?: string | null;
-  /** `Boolean` */
+  /** True when the game went to overtime. `Boolean` */
   overtime?: boolean | null;
   /** Whether shootout data is available. `Boolean` */
   shootout?: boolean | null;
@@ -359,7 +359,7 @@ export interface LoadPhfSchedulesRow {
   external_url?: boolean | null;
   /** True when a play-by-play feed exists for the game. `Boolean` */
   has_play_by_play?: boolean | null;
-  /** Display colour the league uses for the game in its schedule UI. `Boolean` */
+  /** Display color the league uses for the game in its schedule UI. `Boolean` */
   highlight_color?: boolean | null;
   /** Game attendance. `Int32` */
   attendance?: number | null;

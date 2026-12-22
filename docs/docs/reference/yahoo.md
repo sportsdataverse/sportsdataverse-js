@@ -5,6 +5,12 @@ sidebar_position: 49
 toc_max_heading_level: 2
 ---
 
+:::danger Breaking in Unreleased
+
+- **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
+
+:::
+
 :::danger Breaking in 4.0.0
 
 - **Public names are sportsdataverse-py's** — `athlete` → `player`, `event` → `game` on every ESPN league; sdv-py's `name_pattern` on the native families (`nhlApiWeb*` → `nhl*`, `nflApi*` → `nfl*`, CBS's 16 shorts, the 3.0.0 file-stem names). Every pre-v4 name still works as a deprecated alias that warns once. ([changelog](/CHANGELOG#public-names-are-sportsdataverse-pys-every-pre-v4-and-300-name-is-a-deprecated-alias))
@@ -998,9 +1004,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `position_id` | character |  |
-| `name` | character |  |
-| `abbreviation` | character |  |
+| `position_id` | character | Yahoo position key for a football position (e.g., "WIDE_RECEIVER"). |
+| `name` | character | Full name of the football position (e.g., "Wide Receiver"). |
+| `abbreviation` | character | Short abbreviation for the row's entity. It is the position abbreviation (e.g., "WR") in the positions frame, the stat's in-category abbreviation (e.g., "Yds") in the stat-types frame, and the team abbreviation in the games frame. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1437,58 +1443,58 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `game_id` | character |  |
-| `display_name` | character |  |
-| `league_name` | character |  |
+| `game_id` | character | Yahoo composite game id (e.g., "ncaaf.g.202509250099"). |
+| `display_name` | character | Matchup label in "Away @ Home" form (e.g., "Army @ East Carolina"). |
+| `league_name` | character | Display name of the league the game belongs to (e.g., "College Football"). |
 | `league_full_name` | character | Full league name (e.g., "NCAA Football"). |
 | `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
-| `league_short_name` | character |  |
+| `league_short_name` | character | Short league code (e.g., "NCAAF"). |
 | `league_sport` | character | Sport the league belongs to (e.g., "football"). |
 | `league_alias` | character | JSON-encoded Yahoo alias object for the league, carrying its site URL and path. |
 | `league_league_logo` | character | JSON-encoded image node for the league's logo. |
 | `partner_url` | list | Partner or affiliate deep link associated with the scoreboard game. |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
-| `away_team_id` | character |  |
-| `away_team_full_name` | character |  |
+| `away_team_id` | character | Yahoo composite team id of the away team as carried on the game node (e.g., "ncaaf.t.97"). |
+| `away_team_full_name` | character | Full name of the away team, school or city plus nickname (e.g., "Army Black Knights"). |
 | `away_team_team_id` | character | Yahoo composite team id of the away team (e.g., "ncaaf.t.29"). |
-| `away_team_display_name` | character |  |
-| `away_team_abbreviation` | character |  |
+| `away_team_display_name` | character | Short display name of the away team as shown on the scoreboard (e.g., "Army"). |
+| `away_team_abbreviation` | character | Uppercase abbreviation of the away team (e.g., "ARMY"). |
 | `away_team_alias` | character | JSON-encoded Yahoo alias object for the away team, carrying its site URL and path. |
-| `away_team_nickname` | character |  |
+| `away_team_nickname` | character | Nickname of the away team without its school or city (e.g., "Black Knights"). |
 | `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
 | `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
 | `away_team_team_standings` | character | JSON-encoded standings node for the away team, carrying its record, position and streak. |
 | `away_team_rank_polls` | character | JSON-encoded list of the poll rankings the away team currently holds. |
 | `away_team_playoff_seeds` | character | JSON-encoded list of the away team's playoff-seed entries for the season. |
-| `away_team_record` | character |  |
-| `home_team_id` | character |  |
-| `home_team_full_name` | character |  |
+| `away_team_record` | character | JSON-encoded record node for the away team, carrying a win-loss display string (e.g., "1-3") and separate win and loss counts. |
+| `home_team_id` | character | Yahoo composite team id of the home team as carried on the game node (e.g., "ncaaf.t.99"). |
+| `home_team_full_name` | character | Full name of the home team, school or city plus nickname (e.g., "East Carolina Pirates"). |
 | `home_team_team_id` | character | Yahoo composite team id of the home team (e.g., "ncaaf.t.29"). |
-| `home_team_display_name` | character |  |
-| `home_team_abbreviation` | character |  |
+| `home_team_display_name` | character | Short display name of the home team as shown on the scoreboard (e.g., "East Carolina"). |
+| `home_team_abbreviation` | character | Uppercase abbreviation of the home team (e.g., "ECU"). |
 | `home_team_alias` | character | JSON-encoded Yahoo alias object for the home team, carrying its site URL and path. |
-| `home_team_nickname` | character |  |
+| `home_team_nickname` | character | Nickname of the home team without its school or city (e.g., "Pirates"). |
 | `home_team_team_logo_white` | character | JSON-encoded image node for the home team's white knockout logo, used on dark backgrounds. |
 | `home_team_team_logo` | character | JSON-encoded image node for the home team's standard logo. |
 | `home_team_team_standings` | character | JSON-encoded standings node for the home team, carrying its record, position and streak. |
 | `home_team_rank_polls` | character | JSON-encoded list of the poll rankings the home team currently holds. |
 | `home_team_playoff_seeds` | character | JSON-encoded list of the home team's playoff-seed entries for the season. |
-| `home_team_record` | character |  |
+| `home_team_record` | character | JSON-encoded record node for the home team, carrying a win-loss display string (e.g., "3-2") and separate win and loss counts. |
 | `current_period_overtime` | character | Flag indicating that the period in progress is an overtime period. |
 | `current_period_short_display_name` | character | Abbreviated label for the period in progress (e.g., "4th"). |
-| `away_score` | numeric |  |
-| `home_score` | numeric |  |
-| `start_time` | character |  |
-| `start_date` | character |  |
+| `away_score` | numeric | Points scored by the away team in the game so far, or its final total once the game is over. |
+| `home_score` | numeric | Points scored by the home team in the game so far, or its final total once the game is over. |
+| `start_time` | character | Scheduled start as an ISO 8601 timestamp with UTC offset (e.g., "2025-09-25T18:30:00-05:00"). |
+| `start_date` | character | Calendar date of the scheduled start with its UTC offset appended (e.g., "2025-09-25-05:00"). |
 | `if_necessary` | character |  |
-| `status` | character |  |
+| `status` | character | Uppercase game status code (e.g., "FINAL"). |
 | `status_display_name` | character | Short game or event status as shown on the scoreboard (e.g., "Final", "12:00 pm ET"). |
 | `full_status_display_name` | character | Long-form game status label including overtime and date context (e.g., "Final/OT"). |
-| `season` | numeric |  |
+| `season` | numeric | Season year the game belongs to (e.g., 2025). |
 | `season_phase` | character | Phase of the season the game falls in (e.g., "season.phase.season"). |
 | `time_left` | character |  |
 | `tournament_id` | character |  |
-| `display_result` | character |  |
+| `display_result` | character | Score line written away score first, then home score (e.g., "6-28"). |
 | `playoff_series` | character | JSON-encoded playoff-series node the game belongs to. |
 | `winning_team_id` | character | Composite Yahoo team id of the side that won the game (e.g., "ncaaf.t.29"). |
 | `broadcast_channels` | list | JSON-encoded list of the channels broadcasting the event. |
@@ -1532,8 +1538,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `stats` | character |  |
-| `player_display_name` | character |  |
+| `stats` | character | JSON-encoded list of the entry's season passing stats, each keyed by a stat id (e.g., "PASSING_YARDS") with its value as a string. |
+| `player_display_name` | character | Full display name of the leader-board entry (e.g., "Drew Mestemaker"). |
 | `player_player_id` | character | Yahoo composite player id of the leader-board entry (e.g., "ncaaf.p.464024"); always carried as Utf8. |
 | `player_team_display_name` | character |  |
 | `player_team_abbreviation` | character |  |
