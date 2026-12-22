@@ -961,8 +961,8 @@ const CDN_SCHEDULE_DEF: WrapperDef = {
  *
  * @param params.date - `number | string` — Single date (YYYYMMDD). Ignored by cfb and nfl, which are week-oriented. Defaults to today.
  * @param params.week - `number | string` — Week number (cfb and nfl).
- * @param params.season - `number | string` — Season year that `week` belongs to (cfb and nfl).
- * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
+ * @param params.season - `number | string` — Season year that `week` belongs to (cfb and nfl); pass `week` too, or ESPN picks one.
+ * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl). For cfb and nfl, the wrapper sends 2 when `week` is given without it.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mlb.espnMlbCdnSchedule({ date: '20250415' });
@@ -1008,8 +1008,8 @@ const CDN_SCOREBOARD_DEF: WrapperDef = {
  *
  * @param params.date - `number | string` — Single date (YYYYMMDD). Ignored by cfb and nfl, which are week-oriented. Defaults to today.
  * @param params.week - `number | string` — Week number (cfb and nfl).
- * @param params.season - `number | string` — Season year that `week` belongs to (cfb and nfl).
- * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl).
+ * @param params.season - `number | string` — Season year that `week` belongs to (cfb and nfl); pass `week` too, or ESPN picks one.
+ * @param params.season_type - `number | string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl). For cfb and nfl, the wrapper sends 2 when `week` is given without it.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mlb.espnMlbCdnScoreboard({ date: '20250415' });

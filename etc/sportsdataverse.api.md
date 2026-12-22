@@ -79573,6 +79573,10 @@ export interface WrapperDef {
     host?: string;
     includePrefixes?: string[];
     leagueDefaults?: Record<string, Record<string, string | number | boolean | null>>;
+    leagueDefaultsWhen?: Record<string, Record<string, {
+        value: string | number;
+        when: string[];
+    }>>;
     leagueQuery?: string;
     legacyShort?: string;
     nowToggle?: string;

@@ -615,7 +615,9 @@ function loadWrappers() {
         excludeLeagues: ep.exclude_leagues ?? [],
         leagueExampleArgs,
         leagueDefaults,
-        queryParams,
+        leagueDefaultsWhen: ep.league_defaults_when,
+        scope: ep.scope ?? "universal",
+        queryParams: queryParams.map((p, i) => ({ ...p, type: ep.extra_params[i].type ?? "str" })),
         path: ep.path,
         pathParams,
       });
@@ -634,6 +636,8 @@ function loadWrappers() {
         pathParams,
         queryParams,
         ...(Object.keys(leagueDefaults).length ? { leagueDefaults } : {}),
+        // sdv-py league_defaults_when: { league prefix -> { query param -> { value, when } } } (checked by validateLeagueKeys).
+        ...(ep.league_defaults_when !== undefined ? { leagueDefaultsWhen: ep.league_defaults_when } : {}),
         ...(Object.keys(fixedParams).length ? { fixedParams } : {}),
         // sdv-py league_query: the league slug travels as this query param (no `{league}` in the path).
         ...(ep.league_query ? { leagueQuery: ep.league_query } : {}),
@@ -1131,6 +1135,7 @@ function renderWrittenEspnModule(league, wrappers) {
         ...(w.leagueQuery ? { leagueQuery: w.leagueQuery } : {}),
         // this module is one league's: carry only its own defaults (CFG.prefix keys the lookup)
         ...(w.leagueDefaults?.[league.prefix] ? { leagueDefaults: { [league.prefix]: w.leagueDefaults[league.prefix] } } : {}),
+        ...(w.leagueDefaultsWhen?.[league.prefix] ? { leagueDefaultsWhen: { [league.prefix]: w.leagueDefaultsWhen[league.prefix] } } : {}),
         ...(w.deprecation ? { deprecation: w.deprecation } : {}),
       },
       null,

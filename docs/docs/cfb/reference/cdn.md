@@ -84,9 +84,9 @@ CFB — cdn rankings (ESPN cdn.espn.com (espn.com page data)).
 
 | API param | JS | required | description |
 |---|---|---|---|
-| `week` | `week` | no | `number \| string` — Poll week. Defaults to the current week |
+| `week` | `week` | no | `number \| string` — Poll week. Without it ESPN picks one: the current poll for the current season, not necessarily the last one for a past `season`. The final poll is week 1 of season_type 3 |
 | `year` | `season` | no | `number \| string` — Season year. Defaults to the current season |
-| `seasontype` | `season_type` | no | `number \| string` — Season phase: 1=preseason, 2=regular season, 3=postseason |
+| `seasontype` | `season_type` | no | `number \| string` — Season phase: 1=preseason, 2=regular season, 3=postseason (needs `week`). The wrapper sends 2 when `week` or `season` is given without it |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_cdn_rankings`):
@@ -128,8 +128,8 @@ CFB — cdn schedule (ESPN cdn.espn.com (espn.com page data)).
 |---|---|---|---|
 | `date` | `date` | no | `number \| string` — Single date (YYYYMMDD). Ignored by cfb and nfl, which are week-oriented. Defaults to today |
 | `week` | `week` | no | `number \| string` — Week number (cfb and nfl) |
-| `year` | `season` | no | `number \| string` — Season year that `week` belongs to (cfb and nfl) |
-| `seasontype` | `season_type` | no | `number \| string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl) |
+| `year` | `season` | no | `number \| string` — Season year that `week` belongs to (cfb and nfl); pass `week` too, or ESPN picks one |
+| `seasontype` | `season_type` | no | `number \| string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl). For cfb and nfl, the wrapper sends 2 when `week` is given without it |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_cdn_schedule`):
@@ -206,8 +206,8 @@ CFB — cdn scoreboard (ESPN cdn.espn.com (espn.com page data)).
 |---|---|---|---|
 | `date` | `date` | no | `number \| string` — Single date (YYYYMMDD). Ignored by cfb and nfl, which are week-oriented. Defaults to today |
 | `week` | `week` | no | `number \| string` — Week number (cfb and nfl) |
-| `year` | `season` | no | `number \| string` — Season year that `week` belongs to (cfb and nfl) |
-| `seasontype` | `season_type` | no | `number \| string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl) |
+| `year` | `season` | no | `number \| string` — Season year that `week` belongs to (cfb and nfl); pass `week` too, or ESPN picks one |
+| `seasontype` | `season_type` | no | `number \| string` — Season phase for `week`: 1=preseason, 2=regular season, 3=postseason (cfb and nfl). For cfb and nfl, the wrapper sends 2 when `week` is given without it |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_cdn_scoreboard`):

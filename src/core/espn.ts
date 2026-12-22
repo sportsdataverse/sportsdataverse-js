@@ -49,6 +49,12 @@ function cleanQuery(
     const v = applyTransform(qp.transform, own ?? (optOut ? undefined : leagueDefault === undefined ? qp.default : leagueDefault), undefined, qp.name);
     if (v !== undefined && v !== null) out[qp.queryKey] = v;
   }
+  // sdv-py league_defaults_when: fill a param the caller left out only when one of its `when` params is sent.
+  const keyOf = (name: string) => def.queryParams.find((qp) => qp.name === name)?.queryKey ?? name;
+  const sent = (name: string) => (out[keyOf(name)] ?? "") !== "";
+  for (const [name, rule] of Object.entries(def.leagueDefaultsWhen?.[cfg.prefix] ?? {})) {
+    if (!sent(name) && rule.when.some(sent)) out[keyOf(name)] = rule.value;
+  }
   return Object.keys(out).length ? out : undefined;
 }
 
