@@ -1691,7 +1691,7 @@ export interface LoadNflModelPbpRow {
 export interface LoadNflRatingsWeeklyRow {
   /** 4 digit number indicating to which season(s) the specified timeframe belongs to. `Int64` */
   season?: number | bigint | null;
-  /** `String` (an id) */
+  /** Team identifier for the club the rating row describes, shown as an abbreviation such as "ARI" or "BUF". Together with season and as_of_week it forms the row key. `String` (an id) */
   team_id?: string | null;
   /** Opponent-adjusted offensive EPA per play for the team as of this week. `Float64` */
   adj_off_epa?: number | null;
@@ -1795,13 +1795,13 @@ export interface LoadNflNgsRow {
   scope?: string | null;
   /** Minimum-attempts qualifying threshold NGS applied to the statboard the row came from (differs between weekly and season scopes). `Int64` */
   threshold?: number | bigint | null;
-  /** `Int64` */
+  /** Number of games the player appeared in over the row's scope (e.g., 3). `Int64` */
   games_played?: number | bigint | null;
   /** Full name of player `String` */
   player_name?: string | null;
   /** Primary position as reported by NFL.com `String` */
   position?: string | null;
-  /** `String` (an id) */
+  /** NFL internal four-digit team id, as a string, of the team on this row (e.g., "0325"). `String` (an id) */
   team_id?: string | null;
   /** Unique identifier of the player `String` (an id) */
   player_gsis_id?: string | null;
@@ -1817,7 +1817,7 @@ export interface LoadNflNgsRow {
   player_position?: string | null;
   /** Player's jersey number `Int64` */
   player_jersey_number?: number | bigint | null;
-  /** `String` (an id) */
+  /** NFL internal four-digit team id, as a zero-padded string, of the player's current team (e.g., "1400"). `String` (an id) */
   player_current_team_id?: string | null;
   /** Season the embedded player record was resolved against; mirrors season. `Int64` */
   player_season?: number | bigint | null;
@@ -1839,7 +1839,7 @@ export interface LoadNflNgsRow {
   player_uniform_number?: string | null;
   /** Roster status code of the player at capture time (e.g. "ACT" active, "RES" reserve, "CUT", "DEV" practice squad). `String` */
   player_status?: string | null;
-  /** `String` */
+  /** URL template for the player's headshot image on the NFL static image host, with a literal "{formatInstructions}" placeholder to fill in with image transformation parameters before use. `String` */
   player_headshot?: string | null;
   /** The number of pass attempts as defined by the NFL. `Int64` */
   attempts?: number | bigint | null;
@@ -2279,9 +2279,9 @@ export interface LoadNflUsagePlayersRow {
   pos_team?: string | null;
   /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
-  /** Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries his most frequent non-null group, so a game with no group does not split his season. `String` */
+  /** Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries their most frequent non-null group, so a game with no group does not split their season. `String` */
   position_group?: string | null;
   /** Rushing attempts on which the player was the rusher, on standing scrimmage plays (plays nullified by penalty are excluded). `Int64` */
   rushes?: number | bigint | null;
@@ -2297,7 +2297,7 @@ export interface LoadNflUsagePlayersRow {
   rush_yards?: number | null;
   /** Yards gained on the player's receptions (yds_receiving, falling back to statYardage); an incomplete target adds 0. `Float64` */
   receiving_yards?: number | null;
-  /** Rushes and targets of the player that created a first down (first_down_created). `Int64` */
+  /** Rushes and targets of the player that created a first down (first_down_created); every touchdown run or catch is one. `Int64` */
   first_downs?: number | bigint | null;
   /** Rushes and targets of the player that scored an offensive touchdown. `Int64` */
   touchdowns?: number | bigint | null;
@@ -2309,6 +2309,10 @@ export interface LoadNflUsagePlayersRow {
   successful_plays?: number | bigint | null;
   /** Play EPA summed over the player's rushes and targets. `Float64` */
   epa?: number | null;
+  /** Play EPA summed over the player's rushes, the rush part of epa (a rush with no EPA adds 0). `Float64` */
+  rush_epa?: number | null;
+  /** Play EPA summed over the player's targets, the target part of epa (a target with no EPA adds 0). `Float64` */
+  target_epa?: number | null;
   /** Rushes by the player snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). `Int64` */
   rz_rushes?: number | bigint | null;
   /** Targets of the player snapped in the red zone. `Int64` */
@@ -2329,7 +2333,7 @@ export interface LoadNflUsagePlayersRow {
   third_down_opportunities?: number | bigint | null;
   /** Third-down rushes and targets of the player that converted (a first down or an offensive touchdown). `Int64` */
   third_down_conversions?: number | bigint | null;
-  /** Expected third-down conversions for the player: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. `Float64` */
+  /** Expected third-down conversions for the player: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. One curve for seasons up to 2014, another from 2015. `Float64` */
   third_down_expected?: number | null;
   /** The team's targets over the same games, counting every standing scrimmage target whether or not a receiver was attributed -- the denominator of target_share. `Int64` */
   team_targets?: number | bigint | null;
@@ -2355,6 +2359,10 @@ export interface LoadNflUsagePlayersRow {
   third_down_rate?: number | null;
   /** third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. `Float64` */
   third_down_over_expected?: number | null;
+  /** rush_epa / rushes; null with no rushes. `Float64` */
+  epa_per_rush?: number | null;
+  /** target_epa / targets; null with no targets. `Float64` */
+  epa_per_target?: number | null;
   /** targets / team_targets: the player's share of the team's targets over the same games. `Float64` */
   target_share?: number | null;
   /** first_downs / team_first_downs: the player's share of the team's first downs. `Float64` */
@@ -2389,7 +2397,7 @@ export interface LoadNflUsagePositionGroupsRow {
   rush_yards?: number | null;
   /** Yards gained on the position group's receptions (yds_receiving, falling back to statYardage); an incomplete target adds 0. `Float64` */
   receiving_yards?: number | null;
-  /** Rushes and targets of the position group that created a first down (first_down_created). `Int64` */
+  /** Rushes and targets of the position group that created a first down (first_down_created); every touchdown run or catch is one. `Int64` */
   first_downs?: number | bigint | null;
   /** Rushes and targets of the position group that scored an offensive touchdown. `Int64` */
   touchdowns?: number | bigint | null;
@@ -2401,6 +2409,10 @@ export interface LoadNflUsagePositionGroupsRow {
   successful_plays?: number | bigint | null;
   /** Play EPA summed over the position group's rushes and targets. `Float64` */
   epa?: number | null;
+  /** Play EPA summed over the position group's rushes, the rush part of epa (a rush with no EPA adds 0). `Float64` */
+  rush_epa?: number | null;
+  /** Play EPA summed over the position group's targets, the target part of epa (a target with no EPA adds 0). `Float64` */
+  target_epa?: number | null;
   /** Rushes by the position group snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). `Int64` */
   rz_rushes?: number | bigint | null;
   /** Targets of the position group snapped in the red zone. `Int64` */
@@ -2421,7 +2433,7 @@ export interface LoadNflUsagePositionGroupsRow {
   third_down_opportunities?: number | bigint | null;
   /** Third-down rushes and targets of the position group that converted (a first down or an offensive touchdown). `Int64` */
   third_down_conversions?: number | bigint | null;
-  /** Expected third-down conversions for the position group: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. `Float64` */
+  /** Expected third-down conversions for the position group: the league's bundled third-down yards-to-go conversion curve summed over the third-down opportunities; null when no curve was available. One curve for seasons up to 2014, another from 2015. `Float64` */
   third_down_expected?: number | null;
   /** The team's targets over the same games, counting every standing scrimmage target whether or not a receiver was attributed -- the denominator of target_share. `Int64` */
   team_targets?: number | bigint | null;
@@ -2447,6 +2459,10 @@ export interface LoadNflUsagePositionGroupsRow {
   third_down_rate?: number | null;
   /** third_down_conversions minus third_down_expected: conversions above the distance-adjusted expectation; null when no curve was available. `Float64` */
   third_down_over_expected?: number | null;
+  /** rush_epa / rushes; null with no rushes. `Float64` */
+  epa_per_rush?: number | null;
+  /** target_epa / targets; null with no targets. `Float64` */
+  epa_per_target?: number | null;
   /** targets / team_targets: the position group's share of the team's targets over the same games. `Float64` */
   target_share?: number | null;
   /** first_downs / team_first_downs: the position group's share of the team's first downs. `Float64` */
@@ -2467,9 +2483,9 @@ export interface LoadNflUsageTacklesRow {
   def_pos_team?: string | null;
   /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
-  /** Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries his most frequent non-null group, so a game with no group does not split his season. `String` */
+  /** Position group of the player (QB, RB, WR, TE, OL, DL, LB, DB, K, P, ...) resolved from the play participants' ESPN position ids; null when no participant row carried a position for the player; the season row carries their most frequent non-null group, so a game with no group does not split their season. `String` */
   position_group?: string | null;
   /** Solo tackles credited to the player in the play participants (tackler_player_ids). `Int64` */
   tackles?: number | bigint | null;
@@ -2537,7 +2553,7 @@ export interface LoadNflUsageTeamsRow {
   targets?: number | bigint | null;
   /** Completed passes among the standing scrimmage plays. `Int64` */
   completions?: number | bigint | null;
-  /** Scrimmage plays that created a first down (first_down_created). `Int64` */
+  /** Scrimmage plays that created a first down (first_down_created); every touchdown run or catch is one. `Int64` */
   first_downs?: number | bigint | null;
   /** Scrimmage plays that scored an offensive touchdown. `Int64` */
   touchdowns?: number | bigint | null;
@@ -2547,11 +2563,11 @@ export interface LoadNflUsageTeamsRow {
   successful_plays?: number | bigint | null;
   /** Play EPA summed over the standing scrimmage plays. `Float64` */
   epa?: number | null;
-  /** Third-down scrimmage plays with a known distance. `Int64` */
+  /** Standing third-down scrimmage plays with a known distance plus third-down kneels. Kneels count only as attempts and are excluded from expected conversions. `Int64` */
   third_down_opportunities?: number | bigint | null;
   /** Third-down plays that produced a first down or an offensive touchdown. `Int64` */
   third_down_conversions?: number | bigint | null;
-  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. `Float64` */
+  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. One curve for seasons up to 2014, another from 2015. `Float64` */
   third_down_expected?: number | null;
   /** Scrimmage plays snapped in the red zone (rz_play: 20 or fewer yards to the end zone at the snap). `Int64` */
   rz_plays?: number | bigint | null;
@@ -2567,7 +2583,7 @@ export interface LoadNflUsageTeamsRow {
   rz_rushes?: number | bigint | null;
   /** Drives with at least one red-zone play. `Int64` */
   rz_trips?: number | bigint | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives that reached the red zone. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives that reached the red zone. `Float64` */
   rz_points?: number | null;
   /** Scrimmage plays snapped in scoring-opportunity territory (scoring_opp: 40 or fewer yards to the end zone at the snap). `Int64` */
   so_plays?: number | bigint | null;
@@ -2583,7 +2599,7 @@ export interface LoadNflUsageTeamsRow {
   so_rushes?: number | bigint | null;
   /** Drives with at least one play snapped in scoring-opportunity territory (the opponent's 40). `Int64` */
   so_trips?: number | bigint | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives that reached the opponent's 40. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives that reached the opponent's 40. `Float64` */
   so_points?: number | null;
   /** Per-game rows summed into this season row -- the games in which this key appeared in the section -- so it counts games with activity, not games played. `UInt32` */
   games?: number | null;
@@ -2637,7 +2653,7 @@ export interface LoadNflUsageDriveScriptingRow {
   successes?: number | bigint | null;
   /** statYardage summed over the plays on those drives. `Float64` */
   yards?: number | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over those drives. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over those drives. `Float64` */
   points?: number | null;
   /** Drives that included an offensive touchdown play. `Int64` */
   touchdowns?: number | bigint | null;
@@ -2671,7 +2687,7 @@ export interface LoadNflUsageStKickersRow {
   pos_team?: string | null;
   /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
   /** Kickoffs by the kicker that stood (kicks nullified by penalty are excluded). `Int64` */
   kickoffs?: number | bigint | null;
@@ -2743,7 +2759,7 @@ export interface LoadNflUsageStPuntersRow {
   pos_team?: string | null;
   /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
   /** Punts by the punter that stood (punts nullified by penalty are excluded). `Int64` */
   punts?: number | bigint | null;
@@ -2797,7 +2813,7 @@ export interface LoadNflUsageStReturnersRow {
   pos_team?: string | null;
   /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
   /** Kickoff returns by the returner (kickoffs that were neither a touchback, onside, out of bounds nor fair caught). `Int64` */
   kick_returns?: number | bigint | null;
@@ -2839,7 +2855,7 @@ export interface LoadNflUsageStBlocksRow {
   def_pos_team?: string | null;
   /** ESPN athlete id of the player, as a string; null when the play-by-play named the player without an id (the row is then keyed on the name). `String` (an id) */
   player_id?: string | null;
-  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over his games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
+  /** Player display name, as carried on the play-by-play participants; the season row carries the most frequent non-null name over their games, so a renamed player with a player_id keeps one row per team (a row with no player_id is keyed on its name, so a rename there splits it). `String` */
   player_name?: string | null;
   /** Punts the player blocked (credited as the punt_block_player on the play). `Int64` */
   punt_blocks?: number | bigint | null;
@@ -2985,7 +3001,7 @@ export interface LoadNflTeamTendenciesRow {
   third_down_opportunities?: number | null;
   /** Third-down plays that produced a first down or an offensive touchdown. `UInt32` */
   third_down_conversions?: number | null;
-  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. `Float64` */
+  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. One curve for seasons up to 2014, another from 2015. `Float64` */
   third_down_expected?: number | null;
   /** Plays in situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. `UInt32` */
   plays_neutral?: number | null;
@@ -3249,7 +3265,7 @@ export interface LoadNflTeamTendenciesRow {
   drive_seconds_neutral?: number | null;
   /** ESPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   drive_plays_neutral?: number | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives. `Float64` */
   drive_points?: number | null;
   /** Drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   rz_trips?: number | null;
@@ -3821,7 +3837,7 @@ export interface LoadNflTeamTendenciesRow {
   def_drive_seconds_neutral?: number | null;
   /** Defense-allowed twin of drive_plays_neutral -- the same measure over the opposing offenses' plays while this team's defense was on the field: eSPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   def_drive_plays_neutral?: number | null;
-  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this team's defense was on the field: drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this team's defense was on the field: drive points (touchdown 7, field goal 3, the offense's own, scored from the drive's plays as football.drive_points does) summed over the drives. `Float64` */
   def_drive_points?: number | null;
   /** Defense-allowed twin of rz_trips -- the same measure over the opposing offenses' plays while this team's defense was on the field: drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   def_rz_trips?: number | null;
@@ -4151,7 +4167,7 @@ export interface LoadNflCoachTendenciesRow {
   third_down_opportunities?: number | null;
   /** Third-down plays that produced a first down or an offensive touchdown. `UInt32` */
   third_down_conversions?: number | null;
-  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. `Float64` */
+  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. One curve for seasons up to 2014, another from 2015. `Float64` */
   third_down_expected?: number | null;
   /** Plays in situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. `UInt32` */
   plays_neutral?: number | null;
@@ -4415,7 +4431,7 @@ export interface LoadNflCoachTendenciesRow {
   drive_seconds_neutral?: number | null;
   /** ESPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   drive_plays_neutral?: number | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives. `Float64` */
   drive_points?: number | null;
   /** Drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   rz_trips?: number | null;
@@ -4987,7 +5003,7 @@ export interface LoadNflCoachTendenciesRow {
   def_drive_seconds_neutral?: number | null;
   /** Defense-allowed twin of drive_plays_neutral -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   def_drive_plays_neutral?: number | null;
-  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, the offense's own, scored from the drive's plays as football.drive_points does) summed over the drives. `Float64` */
   def_drive_points?: number | null;
   /** Defense-allowed twin of rz_trips -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   def_rz_trips?: number | null;
@@ -5319,7 +5335,7 @@ export interface LoadNflCoachCareersRow {
   third_down_opportunities?: number | null;
   /** Third-down plays that produced a first down or an offensive touchdown. `UInt32` */
   third_down_conversions?: number | null;
-  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. `Float64` */
+  /** Expected third-down conversions: the league's bundled third-down yards-to-go conversion curve summed over the third-down plays; null when no curve was available. One curve for seasons up to 2014, another from 2015. `Float64` */
   third_down_expected?: number | null;
   /** Plays in situation-neutral plays: score-and-clock win probability (wp_before_naive, no pregame line) between 20% and 80%, in the first four quarters, outside the final two minutes of a half. `UInt32` */
   plays_neutral?: number | null;
@@ -5583,7 +5599,7 @@ export interface LoadNflCoachCareersRow {
   drive_seconds_neutral?: number | null;
   /** ESPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   drive_plays_neutral?: number | null;
-  /** Drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Drive points (touchdown 7, field goal 3, the offense''s own, scored from the drive''s plays as football.drive_points does) summed over the drives. `Float64` */
   drive_points?: number | null;
   /** Drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   rz_trips?: number | null;
@@ -5903,7 +5919,7 @@ export interface LoadNflCoachCareersRow {
   def_drive_seconds_neutral?: number | null;
   /** Defense-allowed twin of drive_plays_neutral -- the same measure over the opposing offenses' plays while this coach's defense was on the field: eSPN drive.offensivePlays summed over the clocked drives whose first play was situation-neutral. `Float64` */
   def_drive_plays_neutral?: number | null;
-  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, from drive.result) summed over the drives. `Float64` */
+  /** Defense-allowed twin of drive_points -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drive points (touchdown 7, field goal 3, the offense's own, scored from the drive's plays as football.drive_points does) summed over the drives. `Float64` */
   def_drive_points?: number | null;
   /** Defense-allowed twin of rz_trips -- the same measure over the opposing offenses' plays while this coach's defense was on the field: drives with at least one play snapped in the red zone (20 or fewer yards to the end zone). `UInt32` */
   def_rz_trips?: number | null;
@@ -6585,6 +6601,2258 @@ export interface LoadNflPlayerAliasesRow {
   match_confidence?: number | null;
   /** The release asset or sportsdataverse/sdv-reference-data file the row came from. `String` */
   evidence?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvDefensive` (`espn_nfl_adv_defensive`; sdv-py loader schema `load_nfl_adv_defensive`). */
+export interface LoadNflAdvDefensiveRow {
+  /** ESPN team id of the defense the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  def_pos_team_id?: string | null;
+  /** Display name of the team in def_pos_team_id (e.g. "Pittsburgh Steelers"), resolved by the producer from the game header's competitors. `String` */
+  def_pos_team?: string | null;
+  /** Scrimmage plays the defense faced in the game: special-teams plays, kneel-downs and plays ESPN types as Penalty are left out. `Int64` */
+  scrimmage_plays?: number | bigint | null;
+  /** Tackles for loss: scrimmage plays the defense held to negative yardage (statYardage below 0 on a non-special-teams play not typed Penalty), plus every sack. `Int64` */
+  TFL?: number | bigint | null;
+  /** TFL restricted to pass plays, so it counts sacks and passes stopped behind the line of scrimmage. `Int64` */
+  TFL_pass?: number | bigint | null;
+  /** TFL restricted to rush plays: rushes the defense stopped for negative yardage. `Int64` */
+  TFL_rush?: number | bigint | null;
+  /** Scrimmage plays with a havoc event by this defense: a tackle for loss (sacks included), an interception, a forced fumble or a pass breakup. `Int64` */
+  havoc_total?: number | bigint | null;
+  /** havoc_total divided by scrimmage_plays, a 0-to-1 share of the snaps faced. `Float64` */
+  havoc_total_rate?: number | null;
+  /** Scrimmage plays whose text says a fumble was "forced by" a defender. The NFL play text rarely uses that phrase (31 nonzero rows of 13,490 across 2002-2026), so this undercounts forced fumbles; see load_nfl_adv_defensive_players.forced_fumbles. `Int64` */
+  fumbles?: number | bigint | null;
+  /** Interceptions the defense made on scrimmage plays (ESPN play types Interception Return and Interception Return Touchdown). `Int64` */
+  def_int?: number | bigint | null;
+  /** Percentage (0 to 100) of the opponent's drives, one vote per drive, whose ESPN drive result names a punt, fumble, interception (INT / INT TD) or turnover on downs. `Float64` */
+  drive_stopped_rate?: number | null;
+  /** Scrimmage pass plays the defense faced, sacks included (a sack is a pass play); the denominator of havoc_total_pass_rate and sacks_rate. `Int64` */
+  num_pass_plays?: number | bigint | null;
+  /** Havoc events (tackle for loss, sack, interception, forced fumble or pass breakup) on the pass plays the defense faced. `Int64` */
+  havoc_total_pass?: number | bigint | null;
+  /** havoc_total_pass divided by num_pass_plays, a 0-to-1 share. `Float64` */
+  havoc_total_pass_rate?: number | null;
+  /** Sacks the defense recorded on scrimmage pass plays. `Int64` */
+  sacks?: number | bigint | null;
+  /** sacks divided by num_pass_plays, a 0-to-1 share of the pass plays faced. `Float64` */
+  sacks_rate?: number | null;
+  /** Pass plays the defense broke up: the text says "broken up by", or an incompletion names a defender (nflfastR's pass_defense_1 rule). 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  pass_breakups?: number | bigint | null;
+  /** Havoc events on the rush plays the defense faced; in practice the rushes stopped for loss, so it matches TFL_rush. `Int64` */
+  havoc_total_rush?: number | bigint | null;
+  /** havoc_total_rush divided by the scrimmage rush plays the defense faced (that count is not published), a 0-to-1 share. `Float64` */
+  havoc_total_rush_rate?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvDefensivePlayers` (`espn_nfl_adv_defensive_players`; sdv-py loader schema `load_nfl_adv_defensive_players`). */
+export interface LoadNflAdvDefensivePlayersRow {
+  /** ESPN team id of the defender's team (Int64): the play's defense for sacks, breakups and interceptions, the team that forced or recovered the fumble for the fumble columns. `Int64` (an id) */
+  def_pos_team_id?: string | null;
+  /** Display name of the team in def_pos_team_id (e.g. "Pittsburgh Steelers"), resolved by the producer from the game header's competitors. `String` */
+  def_pos_team?: string | null;
+  /** Defender's name as the play text or participants carry it (e.g. "B.Cisse" or "Trevis Gipson"); the row key, since the table has no player id. `String` */
+  player_name?: string | null;
+  /** Sacks credited to the defender (Float64); a split sack with a second named sacker credits 0.5 to each. Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. Absent from the 2002-2004 assets. `Float64` */
+  sacks?: number | null;
+  /** Yards lost by the offense on the defender's sacks (negative), halved on a split sack. Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. Absent from the 2002-2004 assets. `Float64` */
+  sacks_yards?: number | null;
+  /** Passes the defender defensed: plays whose text says "broken up by" him, or incompletions that name him as the defender. Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. Absent from the 2002-2004 assets. `Int64` */
+  pass_breakups?: number | bigint | null;
+  /** Passes the defender intercepted. Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. `Int64` */
+  interceptions?: number | bigint | null;
+  /** Return yards on the defender's interceptions (yds_int_return). Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. `Int64` */
+  interceptions_yards?: number | bigint | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** Fumbles the defender forced, credited to the team opposite the fumbling side (so a coverage player forcing a return fumble counts for the kicking team). Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. Absent from the 2002-2004 assets. `Int64` */
+  forced_fumbles?: number | bigint | null;
+  /** Takeaway fumble recoveries: fumbles the defender recovered from the other team (own-team recoveries are left out). Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. `Int64` */
+  fumble_recoveries?: number | bigint | null;
+  /** Return yards on the defender's fumble recoveries (yds_fumble_return). It is 0 on every non-null row of every season but 2008, so the NFL text effectively never yields this yardage. Null on every row of a game in which no defender recorded it, 0 when another defender in the game did. `Int64` */
+  fumble_recoveries_yards?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvDriveScripting` (`espn_nfl_adv_drive_scripting`; sdv-py loader schema `load_nfl_adv_drive_scripting`). */
+export interface LoadNflAdvDriveScriptingRow {
+  /** ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** "scripted" for the offense's first two drives of each half (ordered by first play), "non_scripted" for every later drive. `String` */
+  script?: string | null;
+  /** Drives of this script type in the game: distinct ESPN drive ids on which the offense ran at least one standing scrimmage play. `Int64` */
+  drives?: number | bigint | null;
+  /** Standing scrimmage plays the offense ran on those drives. `Int64` */
+  plays?: number | bigint | null;
+  /** Play EPA summed over those plays. `Float64` */
+  epa?: number | null;
+  /** Plays on those drives with positive EPA (the EPA_success flag). `Int64` */
+  successes?: number | bigint | null;
+  /** ESPN statYardage summed over those plays. `Float64` */
+  yards?: number | null;
+  /** Drive points summed over those drives, from ESPN's drive result (touchdown 7, field goal 3, anything else 0). 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  points?: number | null;
+  /** Drives that included an offensive touchdown play (defensive return scores excluded). `Int64` */
+  touchdowns?: number | bigint | null;
+  /** Drives with a play snapped 40 or fewer yards from the end zone (scoring_opp). `Int64` */
+  scoring_opps?: number | bigint | null;
+  /** epa / plays; null with no plays. `Float64` */
+  epa_per_play?: number | null;
+  /** successes / plays, a 0-to-1 share; null with no plays. `Float64` */
+  success_rate?: number | null;
+  /** yards / plays; null with no plays. `Float64` */
+  yards_per_play?: number | null;
+  /** points / drives; null with no drives. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  points_per_drive?: number | null;
+  /** touchdowns / drives, the share of drives with an offensive touchdown; null with no drives. `Float64` */
+  touchdown_rate?: number | null;
+  /** scoring_opps / drives, the share of drives that reached the opponent's 40; null with no drives. `Float64` */
+  scoring_opp_rate?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvDrives` (`espn_nfl_adv_drives`; sdv-py loader schema `load_nfl_adv_drives`). */
+export interface LoadNflAdvDrivesRow {
+  /** ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Sum over the offense's drives of the distance to the opponent's end zone at the drive start (drive_start, from ESPN's drive start yard line). `Float64` */
+  drive_total_available_yards?: number | null;
+  /** Sum of ESPN's per-drive yards over the offense's drives. `Int64` */
+  drive_total_gained_yards?: number | bigint | null;
+  /** Mean distance to the opponent's end zone at drive start over the drives with a known start; larger is worse field position (54-84 yards in 2026). `Float64` */
+  avg_field_position?: number | null;
+  /** Mean of ESPN's per-drive offensivePlays over the offense's drives. `Float64` */
+  plays_per_drive?: number | null;
+  /** Mean of ESPN's per-drive yards over the offense's drives (drive_total_gained_yards / drives). `Float64` */
+  yards_per_drive?: number | null;
+  /** Distinct ESPN drive ids credited to the offense: drives ESPN labels with the team on which it ran at least one scrimmage snap. `Int64` */
+  drives?: number | bigint | null;
+  /** Available-yards conversion as a percentage (0 to 100): each drive's yards clipped to 0..its available yards, summed and divided by drive_total_available_yards. Null when no drive start is known. `Float64` */
+  drive_total_gained_yards_rate?: number | null;
+  /** Mean expected points of the offense's drive starts on sdv-py's NFL field-position curve (load_nfl_fp_curve), each drive valued at its first scrimmage snap; a drive with no scrimmage snap is left out. `Float64` */
+  avg_start_ep?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvPassing` (`espn_nfl_adv_passing`; sdv-py loader schema `load_nfl_adv_passing`). */
+export interface LoadNflAdvPassingRow {
+  /** ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Passer's name; each passer id gets one spelling per game (his most common across his passer, rusher and receiver roles). `String` */
+  passer_player_name?: string | null;
+  /** Completed passes on the passer's scrimmage pass plays. `Int64` */
+  Comp?: number | bigint | null;
+  /** Pass attempts (the pass_attempt flag): sacks and plays a penalty nullified are not attempts. `Int64` */
+  Att?: number | bigint | null;
+  /** Passing yards: yds_receiving summed over the passer's scrimmage pass plays, so incompletions and sacks add 0 (sack yardage is not subtracted). `Float64` */
+  Yds?: number | null;
+  /** Passing touchdowns thrown. `Int64` */
+  Pass_TD?: number | bigint | null;
+  /** Interceptions thrown (ESPN play types Interception Return and Interception Return Touchdown). `Int64` */
+  Int?: number | bigint | null;
+  /** Mean yds_receiving over every scrimmage pass play of the passer, sacks included at 0, so it is not Yds / Att. `Float64` */
+  YPA?: number | null;
+  /** Play EPA summed over the passer's scrimmage pass plays, sacks included. `Float64` */
+  EPA?: number | null;
+  /** Mean play EPA over the passer's scrimmage pass plays, sacks included. `Float64` */
+  EPA_per_Play?: number | null;
+  /** Win probability added (0-to-1 scale) summed over the passer's scrimmage pass plays, rounded to 2 decimals. `Float64` */
+  WPA?: number | null;
+  /** Success rate: share of the passer's scrimmage pass plays with positive EPA. `Float64` */
+  SR?: number | null;
+  /** Times the passer was sacked. `Int64` */
+  Sck?: number | bigint | null;
+  /** Expected completions. In files with CPOE_att, nfl-data sums native probabilities over scored attempts. Null below 70% coverage. Older ESPN-only estimates lack reliable coverage of incompletions. `Float64` */
+  xComp?: number | null;
+  /** Completions divided by all attempts as a fraction. Zero for a passer with no attempts. `Float64` */
+  CompPct?: number | null;
+  /** In files with CPOE_att, xComp divided by that count. Older files used all attempts as the denominator. `Float64` */
+  xCompPct?: number | null;
+  /** In files with CPOE_att, the completion fraction on scored attempts minus xCompPct. A value of 0.05 means five percentage points above expected. Ignore values in files without CPOE_att. `Float64` */
+  CPOE?: number | null;
+  /** Air yards summed over the passer's passes that carry them; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). Equal to CompAirYds wherever both are present. `Int64` */
+  AirYds?: number | bigint | null;
+  /** Mean air yards over the passer's passes that carry air yards, rounded to 2 decimals: air yards per charted completion, not per attempt; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). `Float64` */
+  aDOT?: number | null;
+  /** Air yards on completed passes only; identical to AirYds, since only completions carry air yards; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). `Int64` */
+  CompAirYds?: number | bigint | null;
+  /** Yards after catch summed over the passer's charted completions; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). `Int64` */
+  YAC?: number | bigint | null;
+  /** CompAirYds divided by the summed yds_receiving of the passer's pass plays, rounded to 2 decimals: a share, not a 0-100 percentage, that can be negative or above 1 on small yardage (-3 to 1.33 in 2026); null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). `Float64` */
+  AirYdsPct?: number | null;
+  /** Weighted mean of capped EPA over the QB's scrimmage plays as passer or rusher: EPA floored at -5, a fumble set to -3.5, plays weighted 0.6 or 0.9 when the home win probability is lopsided. An input to exp_qbr. `Float64` */
+  qbr_epa?: number | null;
+  /** The qbr_epa weighted mean over the QB's non-fumble sacks; 0 when he took none. `Float64` */
+  sack_epa?: number | null;
+  /** The qbr_epa weighted mean over the QB's pass plays; 0 when he had none. `Float64` */
+  pass_epa?: number | null;
+  /** The qbr_epa weighted mean over the QB's rush plays; 0 when he had none. `Float64` */
+  rush_epa?: number | null;
+  /** The qbr_epa weighted mean over the QB's plays carrying a penalty flag; 0 when he had none. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  pen_epa?: number | null;
+  /** Pregame point spread from the passer's team's side, positive when it was favored (the game's line, from the nflverse schedule's closing line where the producer found one, else ESPN's). `Float64` */
+  spread?: number | null;
+  /** Expected QBR: the score of sdv-py's bundled QBR XGBoost model (nfl/models/qbr_model.ubj) on qbr_epa, pass_epa, rush_epa, sack_epa, pen_epa and spread (about 5 to 95 in 2026). `Float64` */
+  exp_qbr?: number | null;
+  /** Pass attempts with a usable native completion probability. Null before 2006, in preseason games and in Pro Bowls, which have no native probabilities. The count remains available when coverage falls below 70% and the estimates are withheld. `Int64` */
+  CPOE_att?: number | bigint | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvPlayerUsage` (`espn_nfl_adv_player_usage`; sdv-py loader schema `load_nfl_adv_player_usage`). */
+export interface LoadNflAdvPlayerUsageRow {
+  /** ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Rushing attempts on which the player was the rusher in the game, on standing scrimmage plays (plays a penalty nullified are excluded). `Int64` */
+  rushes?: number | bigint | null;
+  /** Pass targets on which the player was the receiver, complete or not, on standing scrimmage plays. `Int64` */
+  targets?: number | bigint | null;
+  /** Targets the player caught (completed passes). `Int64` */
+  receptions?: number | bigint | null;
+  /** Rushes plus receptions. `Int64` */
+  touches?: number | bigint | null;
+  /** Rushes plus targets; the denominator of the per-opportunity rates. `Int64` */
+  opportunities?: number | bigint | null;
+  /** Yards gained on the player's rushes (yds_rushed, falling back to the play's statYardage). `Float64` */
+  rush_yards?: number | null;
+  /** Yards gained on the player's receptions (yds_receiving, falling back to statYardage); an incomplete target adds 0. `Float64` */
+  receiving_yards?: number | null;
+  /** Rushes and targets of the player that created a first down (first_down_created); every touchdown run or catch is one. `Int64` */
+  first_downs?: number | bigint | null;
+  /** Rushes and targets of the player that scored an offensive touchdown (defensive return scores excluded). `Int64` */
+  touchdowns?: number | bigint | null;
+  /** Rushes and targets of the player that produced a first down or an offensive touchdown, a play counting once when both apply. `Int64` */
+  fd_or_td?: number | bigint | null;
+  /** Rushes and targets of the player flagged EPA_explosive (a pass with EPA of 2.4 or more, a rush with 1.8 or more). `Int64` */
+  explosive_plays?: number | bigint | null;
+  /** Rushes and targets of the player with positive EPA (EPA_success). `Int64` */
+  successful_plays?: number | bigint | null;
+  /** Play EPA summed over the player's rushes and targets (a play with no EPA adds 0). `Float64` */
+  epa?: number | null;
+  /** Play EPA summed over the player's rushes, the rush part of epa. `Float64` */
+  rush_epa?: number | null;
+  /** Play EPA summed over the player's targets, the target part of epa. `Float64` */
+  target_epa?: number | null;
+  /** Rushes by the player snapped in the red zone (20 or fewer yards to the end zone). `Int64` */
+  rz_rushes?: number | bigint | null;
+  /** Targets of the player snapped in the red zone. `Int64` */
+  rz_targets?: number | bigint | null;
+  /** Touches (rushes plus receptions) by the player snapped in the red zone. `Int64` */
+  rz_touches?: number | bigint | null;
+  /** Red-zone rushes and targets of the player that scored an offensive touchdown. `Int64` */
+  rz_touchdowns?: number | bigint | null;
+  /** Air yards summed over the player's targets, the numerator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. `Null` */
+  air_yards?: unknown;
+  /** The player's targets that carry air yards, the denominator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. `Null` */
+  air_yards_targets?: unknown;
+  /** Rushes by the player snapped in scoring-opportunity territory (40 or fewer yards to the end zone). `Int64` */
+  so_rushes?: number | bigint | null;
+  /** Targets of the player snapped in scoring-opportunity territory. `Int64` */
+  so_targets?: number | bigint | null;
+  /** Touches by the player snapped in scoring-opportunity territory. `Int64` */
+  so_touches?: number | bigint | null;
+  /** Scoring-opportunity rushes and targets of the player that scored an offensive touchdown. `Int64` */
+  so_touchdowns?: number | bigint | null;
+  /** Rushes and targets of the player on third down. `Int64` */
+  third_down_opportunities?: number | bigint | null;
+  /** Third-down rushes and targets of the player that converted (a first down or an offensive touchdown). `Int64` */
+  third_down_conversions?: number | bigint | null;
+  /** Expected third-down conversions: sdv-py's bundled NFL third-down conversion curve (rate by yards to go, 1 to 25+) summed over the third-down opportunities; null with no third-down opportunity. One curve for seasons up to 2014, another from 2015. `Float64` */
+  third_down_expected?: number | null;
+  /** fd_or_td / opportunities, the share of opportunities producing a first down or offensive touchdown; null with no opportunities. `Float64` */
+  fd_td_rate?: number | null;
+  /** explosive_plays / opportunities; null with no opportunities. `Float64` */
+  explosive_rate?: number | null;
+  /** successful_plays / opportunities; null with no opportunities. `Float64` */
+  success_rate?: number | null;
+  /** epa / opportunities; null with no opportunities. `Float64` */
+  epa_per_opportunity?: number | null;
+  /** rush_epa / rushes; null with no rushes. `Float64` */
+  epa_per_rush?: number | null;
+  /** target_epa / targets; null with no targets. It counts only targets with a named receiver, so it can run above a rate over all of the team's targets. `Float64` */
+  epa_per_target?: number | null;
+  /** Average depth of target: air_yards / air_yards_targets. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. `Null` */
+  adot?: unknown;
+  /** rz_touchdowns / rz_touches; null with no red-zone touches. `Float64` */
+  rz_touchdown_rate?: number | null;
+  /** so_touchdowns / so_touches; null with no scoring-opportunity touches. `Float64` */
+  so_touchdown_rate?: number | null;
+  /** third_down_conversions / third_down_opportunities; null with no third-down opportunity. `Float64` */
+  third_down_rate?: number | null;
+  /** third_down_conversions minus third_down_expected, conversions above the distance-adjusted expectation; null with no third-down opportunity. `Float64` */
+  third_down_over_expected?: number | null;
+  /** The offense's targets in the game, every standing scrimmage target whether or not a receiver was named; the denominator of target_share. `Int64` */
+  team_targets?: number | bigint | null;
+  /** The offense's first downs created on standing scrimmage plays in the game; the denominator of first_down_share. `Int64` */
+  team_first_downs?: number | bigint | null;
+  /** The offense's rushes plus completions in the game; the denominator of touch_share. `Int64` */
+  team_touches?: number | bigint | null;
+  /** The offense's red-zone rushes plus completions in the game (standing scrimmage plays snapped 20 or fewer yards from the end zone), whether or not a player was named; the denominator of rz_touch_share. `Int64` */
+  team_rz_touches?: number | bigint | null;
+  /** The offense's red-zone targets in the game (standing scrimmage plays snapped 20 or fewer yards from the end zone), whether or not a receiver was named; the denominator of rz_target_share. `Int64` */
+  team_rz_targets?: number | bigint | null;
+  /** targets / team_targets, the player's share of the team's targets in the game. `Float64` */
+  target_share?: number | null;
+  /** first_downs / team_first_downs, the player's share of the team's first downs in the game. `Float64` */
+  first_down_share?: number | null;
+  /** touches / team_touches, the player's share of the team's touches in the game. `Float64` */
+  touch_share?: number | null;
+  /** rz_touches / team_rz_touches, the player's share of the team's red-zone touches in the game; null when the team had none. `Float64` */
+  rz_touch_share?: number | null;
+  /** rz_targets / team_rz_targets, the player's share of the team's red-zone targets in the game; null when the team had none. `Float64` */
+  rz_target_share?: number | null;
+  /** ESPN athlete id of the rusher or receiver, cast to Int64 by the loader (published as a numeric String); null when the play-by-play named the player without an id (most often in 2005-2013, up to 9% of rows), the row then keyed on the name. `Int64` (an id) */
+  player_id?: string | null;
+  /** Player's name as the play-by-play carries it (the first non-null name seen for him in the game). `String` */
+  player_name?: string | null;
+  /** Position group (QB, RB, WR, TE, OL, DL, LB, DB, ST) from the play participants' ESPN position ids; null for every row before 2014, when the feed starts carrying participant positions, and when no participant row carried one. `String` */
+  position_group?: string | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvPositionGroupTackles` (`espn_nfl_adv_position_group_tackles`; sdv-py loader schema `load_nfl_adv_position_group_tackles`). */
+export interface LoadNflAdvPositionGroupTacklesRow {
+  /** ESPN team id of the play's defense (Int64). The NFL build passes no game roster, so every tackle stays with the play's defense: a punt-coverage tackle, or an offensive player's tackle after a turnover, is listed under the opponent's id. `Int64` (an id) */
+  def_pos_team_id?: string | null;
+  /** Display name of the team in def_pos_team_id, resolved by the producer from the game header's competitors. `String` */
+  def_pos_team?: string | null;
+  /** Position group (QB, RB, WR, TE, OL, DL, LB, DB, ST) of the tacklers, from the participants' ESPN position ids; tacklers with no position are left out. `String` */
+  position_group?: string | null;
+  /** Solo tackles credited to the position group's players in the play participants, special-teams and penalty plays included. `Int64` */
+  tackles?: number | bigint | null;
+  /** Assisted tackles credited to the position group's players in the play participants. `Int64` */
+  assists?: number | bigint | null;
+  /** The group's tackle points (1 per solo tackle, 0.5 per assist) on standing scrimmage snaps only (kickoff, punt and field-goal coverage and plays a penalty wiped out are left out); with no roster, a tackle after a turnover still counts here under the play's defense. tackle_share's numerator. `Float64` */
+  scrimmage_tackle_points?: number | null;
+  /** tackles plus 0.5 times assists, every credit. `Float64` */
+  tackle_points?: number | null;
+  /** tackle_points summed over every position group credited to the same defense in the game (tacklers without a group are not in it), special-teams tackles included. `Float64` */
+  team_tackle_points?: number | null;
+  /** scrimmage_tackle_points summed over every position group credited to the same defense in the game; tackle_share's denominator. `Float64` */
+  team_scrimmage_tackle_points?: number | null;
+  /** scrimmage_tackle_points / team_scrimmage_tackle_points, the group's share of its defense's scrimmage tackle points in the game; null when that total is 0. `Float64` */
+  tackle_share?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvPositionGroupUsage` (`espn_nfl_adv_position_group_usage`; sdv-py loader schema `load_nfl_adv_position_group_usage`). */
+export interface LoadNflAdvPositionGroupUsageRow {
+  /** ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Position group (QB, RB, WR, TE, OL, DL, LB, DB, ST) resolved from the play participants' ESPN position ids; plays whose player has no position are left out of every row. `String` */
+  position_group?: string | null;
+  /** Rushing attempts on which the position group was the rusher in the game, on standing scrimmage plays (plays a penalty nullified are excluded). `Int64` */
+  rushes?: number | bigint | null;
+  /** Pass targets on which the position group was the receiver, complete or not, on standing scrimmage plays. `Int64` */
+  targets?: number | bigint | null;
+  /** Targets the position group caught (completed passes). `Int64` */
+  receptions?: number | bigint | null;
+  /** Rushes plus receptions. `Int64` */
+  touches?: number | bigint | null;
+  /** Rushes plus targets; the denominator of the per-opportunity rates. `Int64` */
+  opportunities?: number | bigint | null;
+  /** Yards gained on the position group's rushes (yds_rushed, falling back to the play's statYardage). `Float64` */
+  rush_yards?: number | null;
+  /** Yards gained on the position group's receptions (yds_receiving, falling back to statYardage); an incomplete target adds 0. `Float64` */
+  receiving_yards?: number | null;
+  /** Rushes and targets of the position group that created a first down (first_down_created); every touchdown run or catch is one. `Int64` */
+  first_downs?: number | bigint | null;
+  /** Rushes and targets of the position group that scored an offensive touchdown (defensive return scores excluded). `Int64` */
+  touchdowns?: number | bigint | null;
+  /** Rushes and targets of the position group that produced a first down or an offensive touchdown, a play counting once when both apply. `Int64` */
+  fd_or_td?: number | bigint | null;
+  /** Rushes and targets of the position group flagged EPA_explosive (a pass with EPA of 2.4 or more, a rush with 1.8 or more). `Int64` */
+  explosive_plays?: number | bigint | null;
+  /** Rushes and targets of the position group with positive EPA (EPA_success). `Int64` */
+  successful_plays?: number | bigint | null;
+  /** Play EPA summed over the position group's rushes and targets (a play with no EPA adds 0). `Float64` */
+  epa?: number | null;
+  /** Play EPA summed over the position group's rushes, the rush part of epa. `Float64` */
+  rush_epa?: number | null;
+  /** Play EPA summed over the position group's targets, the target part of epa. `Float64` */
+  target_epa?: number | null;
+  /** Rushes by the position group snapped in the red zone (20 or fewer yards to the end zone). `Int64` */
+  rz_rushes?: number | bigint | null;
+  /** Targets of the position group snapped in the red zone. `Int64` */
+  rz_targets?: number | bigint | null;
+  /** Touches (rushes plus receptions) by the position group snapped in the red zone. `Int64` */
+  rz_touches?: number | bigint | null;
+  /** Red-zone rushes and targets of the position group that scored an offensive touchdown. `Int64` */
+  rz_touchdowns?: number | bigint | null;
+  /** Air yards summed over the position group's targets, the numerator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. `Null` */
+  air_yards?: unknown;
+  /** The position group's targets that carry air yards, the denominator of adot. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. `Null` */
+  air_yards_targets?: unknown;
+  /** Rushes by the position group snapped in scoring-opportunity territory (40 or fewer yards to the end zone). `Int64` */
+  so_rushes?: number | bigint | null;
+  /** Targets of the position group snapped in scoring-opportunity territory. `Int64` */
+  so_targets?: number | bigint | null;
+  /** Touches by the position group snapped in scoring-opportunity territory. `Int64` */
+  so_touches?: number | bigint | null;
+  /** Scoring-opportunity rushes and targets of the position group that scored an offensive touchdown. `Int64` */
+  so_touchdowns?: number | bigint | null;
+  /** Rushes and targets of the position group on third down. `Int64` */
+  third_down_opportunities?: number | bigint | null;
+  /** Third-down rushes and targets of the position group that converted (a first down or an offensive touchdown). `Int64` */
+  third_down_conversions?: number | bigint | null;
+  /** Expected third-down conversions: sdv-py's bundled NFL third-down conversion curve (rate by yards to go, 1 to 25+) summed over the third-down opportunities; null with no third-down opportunity. One curve for seasons up to 2014, another from 2015. `Float64` */
+  third_down_expected?: number | null;
+  /** fd_or_td / opportunities, the share of opportunities producing a first down or offensive touchdown; null with no opportunities. `Float64` */
+  fd_td_rate?: number | null;
+  /** explosive_plays / opportunities; null with no opportunities. `Float64` */
+  explosive_rate?: number | null;
+  /** successful_plays / opportunities; null with no opportunities. `Float64` */
+  success_rate?: number | null;
+  /** epa / opportunities; null with no opportunities. `Float64` */
+  epa_per_opportunity?: number | null;
+  /** rush_epa / rushes; null with no rushes. `Float64` */
+  epa_per_rush?: number | null;
+  /** target_epa / targets; null with no targets. It counts only targets with a named receiver whose player has a position group, so it can run above a rate over all of the team's targets. `Float64` */
+  epa_per_target?: number | null;
+  /** Average depth of target: air_yards / air_yards_targets. Null on every row: the NFL play-by-play charts air yards on completions only, so a per-target depth would really be air yards per reception and the producer leaves it empty. `Null` */
+  adot?: unknown;
+  /** rz_touchdowns / rz_touches; null with no red-zone touches. `Float64` */
+  rz_touchdown_rate?: number | null;
+  /** so_touchdowns / so_touches; null with no scoring-opportunity touches. `Float64` */
+  so_touchdown_rate?: number | null;
+  /** third_down_conversions / third_down_opportunities; null with no third-down opportunity. `Float64` */
+  third_down_rate?: number | null;
+  /** third_down_conversions minus third_down_expected, conversions above the distance-adjusted expectation; null with no third-down opportunity. `Float64` */
+  third_down_over_expected?: number | null;
+  /** The offense's targets in the game, every standing scrimmage target whether or not a receiver was named; the denominator of target_share. `Int64` */
+  team_targets?: number | bigint | null;
+  /** The offense's first downs created on standing scrimmage plays in the game; the denominator of first_down_share. `Int64` */
+  team_first_downs?: number | bigint | null;
+  /** The offense's rushes plus completions in the game; the denominator of touch_share. `Int64` */
+  team_touches?: number | bigint | null;
+  /** The offense's red-zone rushes plus completions in the game (standing scrimmage plays snapped 20 or fewer yards from the end zone), whether or not a player was named; the denominator of rz_touch_share. `Int64` */
+  team_rz_touches?: number | bigint | null;
+  /** The offense's red-zone targets in the game (standing scrimmage plays snapped 20 or fewer yards from the end zone), whether or not a receiver was named; the denominator of rz_target_share. `Int64` */
+  team_rz_targets?: number | bigint | null;
+  /** targets / team_targets, the position group's share of the team's targets in the game. `Float64` */
+  target_share?: number | null;
+  /** first_downs / team_first_downs, the position group's share of the team's first downs in the game. `Float64` */
+  first_down_share?: number | null;
+  /** touches / team_touches, the position group's share of the team's touches in the game. `Float64` */
+  touch_share?: number | null;
+  /** rz_touches / team_rz_touches, the position group's share of the team's red-zone touches in the game; null when the team had none. `Float64` */
+  rz_touch_share?: number | null;
+  /** rz_targets / team_rz_targets, the position group's share of the team's red-zone targets in the game; null when the team had none. `Float64` */
+  rz_target_share?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvReceiving` (`espn_nfl_adv_receiving`; sdv-py loader schema `load_nfl_adv_receiving`). */
+export interface LoadNflAdvReceivingRow {
+  /** ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Name of the targeted receiver (an intercepted pass credits its intended receiver); null on the team's row of pass plays that name no receiver. `String` */
+  receiver_player_name?: string | null;
+  /** Receptions: completions on plays where this player was the receiver. `Int64` */
+  Rec?: number | bigint | null;
+  /** Targets: pass plays flagged as a target with this player as the receiver. `Int64` */
+  Tar?: number | bigint | null;
+  /** Receiving yards (yds_receiving on his plays, less yardage he lateraled away, plus yards he gained after receiving a lateral). `Float64` */
+  Yds?: number | null;
+  /** Passing touchdowns on plays where this player was the receiver. Null on a row created only by lateral yardage (Rec and Tar 0). `Int64` */
+  Rec_TD?: number | bigint | null;
+  /** Mean receiving yardage over the scrimmage pass plays on which he was the receiver (incompletions count 0); close to, but not exactly, Yds / Tar. `Float64` */
+  YPT?: number | null;
+  /** Play EPA summed over the pass plays on which he was the receiver. `Float64` */
+  EPA?: number | null;
+  /** Mean play EPA over the pass plays on which he was the receiver. `Float64` */
+  EPA_per_Play?: number | null;
+  /** Win probability added (0-to-1 scale) summed over his pass plays, rounded to 2 decimals. `Float64` */
+  WPA?: number | null;
+  /** Success rate: share of his pass plays with positive EPA. `Float64` */
+  SR?: number | null;
+  /** His pass plays whose standing text mentions a fumble, interceptions excluded; a play-level flag, not a fumble charged to him. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  Fum?: number | bigint | null;
+  /** His pass plays with a fumble and a change of possession, interceptions excluded. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  Fum_Lost?: number | bigint | null;
+  /** Air yards summed over his targets that carry them; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). Equal to CompAirYds wherever both are present. `Int64` */
+  AirYds?: number | bigint | null;
+  /** Mean air yards over his targets that carry air yards, rounded to 2 decimals: per charted reception, not per target; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). `Float64` */
+  aDOT?: number | null;
+  /** Air yards on his completed targets only; identical to AirYds, since only completions carry air yards; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). `Int64` */
+  CompAirYds?: number | bigint | null;
+  /** Yards after catch summed over his charted receptions; null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). `Int64` */
+  YAC?: number | bigint | null;
+  /** CompAirYds divided by his summed yds_receiving, rounded to 2 decimals: a share, not a 0-100 percentage, that can be negative or far above 1 on small yardage (-24 to 19 in 2026); null on every row before 2025 (from ESPN's yardsAfterCatch field, published from 2025 and used here only on completions). `Float64` */
+  AirYdsPct?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvRushing` (`espn_nfl_adv_rushing`; sdv-py loader schema `load_nfl_adv_rushing`). */
+export interface LoadNflAdvRushingRow {
+  /** ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Ball carrier's name; each rusher id gets one spelling per game (his most common across his passer, rusher and receiver roles). `String` */
+  rusher_player_name?: string | null;
+  /** Carries: scrimmage rushes plus kneel-downs credited to this ball carrier. `Int64` */
+  Car?: number | bigint | null;
+  /** Rushing yards (yds_rushed) on his Car carries, kneel-downs included. `Float64` */
+  Yds?: number | null;
+  /** Rushing touchdowns scored by this ball carrier. `Int64` */
+  Rush_TD?: number | bigint | null;
+  /** Yards per carry, Yds / Car. `Float64` */
+  YPC?: number | null;
+  /** Play EPA summed over his designed scrimmage rushes (kneel-downs excluded). `Float64` */
+  EPA?: number | null;
+  /** Mean play EPA over his designed scrimmage rushes; null for a kneel-only line. `Float64` */
+  EPA_per_Play?: number | null;
+  /** Win probability added (0-to-1 scale) summed over his designed rushes, rounded to 2 decimals. `Float64` */
+  WPA?: number | null;
+  /** Success rate: share of his designed rushes with positive EPA; null for a kneel-only line. `Float64` */
+  SR?: number | null;
+  /** His designed rushes whose standing text mentions a fumble; a play-level flag, not a fumble charged to him. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  Fum?: number | bigint | null;
+  /** His designed rushes with a fumble and a change of possession. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  Fum_Lost?: number | bigint | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvSituational` (`espn_nfl_adv_situational`; sdv-py loader schema `load_nfl_adv_situational`). */
+export interface LoadNflAdvSituationalRow {
+  /** ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Successful scrimmage plays (EPA above 0) the offense ran. Despite the EPA_ prefix this is a play count, not an EPA total. `Int64` */
+  EPA_success?: number | bigint | null;
+  /** Success rate: share of the offense's scrimmage plays with positive EPA. `Float64` */
+  EPA_success_rate?: number | null;
+  /** Successful scrimmage pass plays (sacks included as pass plays); a play count. `Int64` */
+  EPA_success_pass?: number | bigint | null;
+  /** Success rate on scrimmage pass plays. `Float64` */
+  EPA_success_pass_rate?: number | null;
+  /** Successful scrimmage rush plays; a play count. `Int64` */
+  EPA_success_rush?: number | bigint | null;
+  /** Success rate on scrimmage rush plays. `Float64` */
+  EPA_success_rush_rate?: number | null;
+  /** Successful scrimmage plays snapped in the red zone (20 or fewer yards to the end zone); a play count. Null when the offense ran no red-zone play in the game. `Int64` */
+  EPA_success_rz?: number | bigint | null;
+  /** Success rate on red-zone scrimmage plays; null when the offense ran none. `Float64` */
+  EPA_success_rate_rz?: number | null;
+  /** Successful third-down scrimmage plays; a play count. `Int64` */
+  EPA_success_third?: number | bigint | null;
+  /** Success rate on third-down scrimmage plays. `Float64` */
+  EPA_success_rate_third?: number | null;
+  /** Successful scrimmage plays on first and second down (early downs); a play count. `Int64` */
+  EPA_success_early_down?: number | bigint | null;
+  /** Success rate on early-down scrimmage plays. `Float64` */
+  EPA_success_early_down_rate?: number | null;
+  /** Scrimmage plays the offense ran on first and second down. `Int64` */
+  early_downs?: number | bigint | null;
+  /** Share of early-down scrimmage plays that were pass plays. `Float64` */
+  early_down_pass_rate?: number | null;
+  /** Share of early-down scrimmage plays that were rush plays. `Float64` */
+  early_down_rush_rate?: number | null;
+  /** Play EPA summed over early-down scrimmage plays. `Float64` */
+  EPA_early_down?: number | null;
+  /** Mean play EPA on early-down scrimmage plays. `Float64` */
+  EPA_early_down_per_play?: number | null;
+  /** Early-down scrimmage plays that created a first down. `Int64` */
+  early_down_first_down?: number | bigint | null;
+  /** Share of early-down scrimmage plays that created a first down. `Float64` */
+  early_down_first_down_rate?: number | null;
+  /** Early-down scrimmage pass plays. Null when the offense threw none on early downs. `Int64` */
+  early_down_pass?: number | bigint | null;
+  /** Play EPA summed over early-down pass plays. `Float64` */
+  EPA_early_down_pass?: number | null;
+  /** Mean play EPA on early-down pass plays. `Float64` */
+  EPA_early_down_pass_per_play?: number | null;
+  /** Successful early-down pass plays; a play count. `Int64` */
+  EPA_success_early_down_pass?: number | bigint | null;
+  /** Success rate on early-down pass plays. `Float64` */
+  EPA_success_early_down_pass_rate?: number | null;
+  /** Early-down scrimmage rush plays. Null when the offense ran none on early downs. `Int64` */
+  early_down_rush?: number | bigint | null;
+  /** Play EPA summed over early-down rush plays. `Float64` */
+  EPA_early_down_rush?: number | null;
+  /** Mean play EPA on early-down rush plays. `Float64` */
+  EPA_early_down_rush_per_play?: number | null;
+  /** Successful early-down rush plays; a play count. `Int64` */
+  EPA_success_early_down_rush?: number | bigint | null;
+  /** Success rate on early-down rush plays. `Float64` */
+  EPA_success_early_down_rush_rate?: number | null;
+  /** Scrimmage plays the offense ran in the middle eight: the last four minutes of the first half and the first four of the second (2040 to 1560 game seconds remaining). Null when it ran none. `Int64` */
+  middle_8?: number | bigint | null;
+  /** Share of middle-eight scrimmage plays that were pass plays. `Float64` */
+  middle_8_pass_rate?: number | null;
+  /** Share of middle-eight scrimmage plays that were rush plays. `Float64` */
+  middle_8_rush_rate?: number | null;
+  /** Play EPA summed over middle-eight scrimmage plays. `Float64` */
+  EPA_middle_8?: number | null;
+  /** Mean play EPA on middle-eight scrimmage plays. `Float64` */
+  EPA_middle_8_per_play?: number | null;
+  /** Successful middle-eight scrimmage plays; a play count. `Int64` */
+  EPA_middle_8_success?: number | bigint | null;
+  /** Success rate on middle-eight scrimmage plays. `Float64` */
+  EPA_middle_8_success_rate?: number | null;
+  /** Middle-eight scrimmage pass plays. Null when the offense threw none in the middle eight. `Int64` */
+  middle_8_pass?: number | bigint | null;
+  /** Play EPA summed over middle-eight pass plays. `Float64` */
+  EPA_middle_8_pass?: number | null;
+  /** Mean play EPA on middle-eight pass plays. `Float64` */
+  EPA_middle_8_pass_per_play?: number | null;
+  /** Successful middle-eight pass plays; a play count. `Int64` */
+  EPA_middle_8_success_pass?: number | bigint | null;
+  /** Success rate on middle-eight pass plays. `Float64` */
+  EPA_middle_8_success_pass_rate?: number | null;
+  /** Middle-eight scrimmage rush plays. Null when the offense ran none in the middle eight. `Int64` */
+  middle_8_rush?: number | bigint | null;
+  /** Play EPA summed over middle-eight rush plays. `Float64` */
+  EPA_middle_8_rush?: number | null;
+  /** Mean play EPA on middle-eight rush plays. `Float64` */
+  EPA_middle_8_rush_per_play?: number | null;
+  /** Successful middle-eight rush plays; a play count. `Int64` */
+  EPA_middle_8_success_rush?: number | bigint | null;
+  /** Success rate on middle-eight rush plays. `Float64` */
+  EPA_middle_8_success_rush_rate?: number | null;
+  /** Successful scrimmage plays on third and fourth down (late downs); a play count. `Int64` */
+  EPA_success_late_down?: number | bigint | null;
+  /** Successful late-down pass plays; a play count. `Int64` */
+  EPA_success_late_down_pass?: number | bigint | null;
+  /** Successful late-down rush plays; a play count. `Int64` */
+  EPA_success_late_down_rush?: number | bigint | null;
+  /** Scrimmage plays the offense ran on third and fourth down. `Int64` */
+  late_downs?: number | bigint | null;
+  /** Late-down scrimmage pass plays. `Int64` */
+  late_down_pass?: number | bigint | null;
+  /** Late-down scrimmage rush plays. `Int64` */
+  late_down_rush?: number | bigint | null;
+  /** Play EPA summed over late-down scrimmage plays. `Float64` */
+  EPA_late_down?: number | null;
+  /** Mean play EPA on late-down scrimmage plays. `Float64` */
+  EPA_late_down_per_play?: number | null;
+  /** Success rate on late-down scrimmage plays. `Float64` */
+  EPA_success_late_down_rate?: number | null;
+  /** EPA_success_late_down_pass / late_down_pass, the success rate on late-down passes; null when the offense threw none. `Float64` */
+  EPA_success_late_down_pass_rate?: number | null;
+  /** EPA_success_late_down_rush / late_down_rush, the success rate on late-down rushes; null when the offense ran none. `Float64` */
+  EPA_success_late_down_rush_rate?: number | null;
+  /** Share of late-down scrimmage plays that were pass plays. `Float64` */
+  late_down_pass_rate?: number | null;
+  /** Share of late-down scrimmage plays that were rush plays. `Float64` */
+  late_down_rush_rate?: number | null;
+  /** Successful scrimmage plays on standard downs (first down; second and under 8; third or fourth and under 5); a play count. `Int64` */
+  EPA_success_standard_down?: number | bigint | null;
+  /** Success rate on standard-down scrimmage plays. `Float64` */
+  EPA_success_standard_down_rate?: number | null;
+  /** Play EPA summed over standard-down scrimmage plays. `Float64` */
+  EPA_standard_down?: number | null;
+  /** Mean play EPA on standard-down scrimmage plays. `Float64` */
+  EPA_standard_down_per_play?: number | null;
+  /** Standard-down scrimmage plays (first down; second and under 8; third or fourth and under 5). `Int64` */
+  standard_downs?: number | bigint | null;
+  /** Successful scrimmage plays on passing downs (second and 8 or more; third or fourth and 5 or more); a play count. `Int64` */
+  EPA_success_passing_down?: number | bigint | null;
+  /** Success rate on passing-down scrimmage plays. `Float64` */
+  EPA_success_passing_down_rate?: number | null;
+  /** Play EPA summed over passing-down scrimmage plays. `Float64` */
+  EPA_passing_down?: number | null;
+  /** Mean play EPA on passing-down scrimmage plays. `Float64` */
+  EPA_passing_down_per_play?: number | null;
+  /** Passing-down scrimmage plays (second and 8 or more; third or fourth and 5 or more). `Int64` */
+  passing_downs?: number | bigint | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvSpecialists` (`espn_nfl_adv_specialists`; sdv-py loader schema `load_nfl_adv_specialists`). */
+export interface LoadNflAdvSpecialistsRow {
+  /** ESPN team id of the team credited (Int64): the kicking team for field goals and punts, the returning team for kickoff and punt returns. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Kicker's, punter's or returner's name as the play text carries it; the row key, since the table has no player id. `String` */
+  player_name?: string | null;
+  /** Plays naming the player as the field-goal kicker. Null on every row of a game in which no player had one; 0 for a player without one when someone else in that game did. `Int64` */
+  field_goals?: number | bigint | null;
+  /** Field-goal distances (yds_fg) summed over those plays. Null on every row of a game in which no player had one; 0 for a player without one when someone else in that game did. `Int64` */
+  field_goals_yards?: number | bigint | null;
+  /** Plays naming the player as the punter. `Int64` */
+  punts?: number | bigint | null;
+  /** Gross punt distance (yds_punted) summed over those punts. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  punts_yards?: number | bigint | null;
+  /** Plays naming the player as the kickoff returner. `Int64` */
+  kick_returns?: number | bigint | null;
+  /** Kickoff return yards (yds_kickoff_return) summed over those plays. `Int64` */
+  kick_returns_yards?: number | bigint | null;
+  /** Plays naming the player as the punt returner. Null on every row of a game in which no player had one; 0 for a player without one when someone else in that game did. `Int64` */
+  punt_returns?: number | bigint | null;
+  /** Punt return yards (yds_punt_return) summed over those plays. Null on every row of a game in which no player had one; 0 for a player without one when someone else in that game did. `Int64` */
+  punt_returns_yards?: number | bigint | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvStBlocks` (`espn_nfl_adv_st_blocks`; sdv-py loader schema `load_nfl_adv_st_blocks`). */
+export interface LoadNflAdvStBlocksRow {
+  /** ESPN team id of the team that made the block (Int64): the punt's return team for a punt block, the play's defense for a field-goal block. `Int64` (an id) */
+  def_pos_team_id?: string | null;
+  /** Display name of the team in def_pos_team_id, resolved by the producer from the game header's competitors. `String` */
+  def_pos_team?: string | null;
+  /** ESPN athlete id of the blocker, cast to Int64 by the loader (published as a numeric String); null when the play named him without an id, the row then keyed on the name. `Int64` (an id) */
+  player_id?: string | null;
+  /** Blocker's name as the play carries it (abbreviated text names such as "G.Rousseau" are common). `String` */
+  player_name?: string | null;
+  /** Punts the player blocked in the game (credited as the punt-block player). `Int64` */
+  punt_blocks?: number | bigint | null;
+  /** Field-goal attempts the player blocked in the game (credited as the field-goal-block player). `Int64` */
+  fg_blocks?: number | bigint | null;
+  /** punt_blocks plus fg_blocks. `Int64` */
+  blocks?: number | bigint | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvStKickers` (`espn_nfl_adv_st_kickers`; sdv-py loader schema `load_nfl_adv_st_kickers`). */
+export interface LoadNflAdvStKickersRow {
+  /** ESPN team id of the kicking team, the kicker's own team (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** ESPN athlete id of the kicker, cast to Int64 by the loader (published as a numeric String); null when every play named him without an id (abbreviated text names such as "C.Boswell"; about a quarter of 2002-2004 rows, 7-15% from 2014), the row then keyed on the name. `Int64` (an id) */
+  player_id?: string | null;
+  /** Kicker's name as the plays carry it, full or abbreviated (e.g. "J.Karty"). `String` */
+  player_name?: string | null;
+  /** Kickoffs by the kicker that stood. `Int64` */
+  kickoffs?: number | bigint | null;
+  /** Kickoff distance (yds_kickoff) summed over those kickoffs. 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  kickoff_yards?: number | null;
+  /** Kickoffs that resulted in a touchback. `Int64` */
+  kickoff_touchbacks?: number | bigint | null;
+  /** Onside kicks attempted by the kicker. 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  kickoff_onside?: number | bigint | null;
+  /** Kickoffs that went out of bounds. 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  kickoff_out_of_bounds?: number | bigint | null;
+  /** Kickoffs that were returned: not a touchback, onside kick, out of bounds or fair catch, and with a named returner. `Int64` */
+  kickoff_returns_allowed?: number | bigint | null;
+  /** Return yards on the returned kickoffs. 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  kickoff_return_yards_allowed?: number | null;
+  /** Returned kickoffs taken back for a touchdown; 0 or null on every 2002-2004 row, and 0 on every row of 2016 and 2019-2022 although the NFL had kickoff-return touchdowns then, so those seasons undercount them. `Int64` */
+  kickoff_return_tds_allowed?: number | bigint | null;
+  /** Play EPA summed over the kickoffs from the kicking side (the play EPA negated, since the receiving team is the possession team on a kickoff). `Float64` */
+  kickoff_epa?: number | null;
+  /** Field-goal attempts by the kicker that stood. `Int64` */
+  fg_attempts?: number | bigint | null;
+  /** Field goals made by the kicker. `Int64` */
+  fg_made?: number | bigint | null;
+  /** Longest field goal made in the game, in yards (yds_fg); null when he made none. `Float64` */
+  fg_long?: number | null;
+  /** Field-goal attempts that were blocked (a blocker is named or the result says blocked). Null on every kicker row of a game with no field-goal attempt. 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  fg_blocked?: number | bigint | null;
+  /** Field-goal attempts from under 40 yards. Null on every kicker row of a game with no field-goal attempt. `Int64` */
+  fg_0_39_attempts?: number | bigint | null;
+  /** Field goals made from under 40 yards. Null on every kicker row of a game with no field-goal attempt. `Int64` */
+  fg_0_39_made?: number | bigint | null;
+  /** Field-goal attempts from 40 to 49 yards. Null on every kicker row of a game with no field-goal attempt. `Int64` */
+  fg_40_49_attempts?: number | bigint | null;
+  /** Field goals made from 40 to 49 yards. Null on every kicker row of a game with no field-goal attempt. `Int64` */
+  fg_40_49_made?: number | bigint | null;
+  /** Field-goal attempts from 50 yards or more. Null on every kicker row of a game with no field-goal attempt. `Int64` */
+  fg_50_plus_attempts?: number | bigint | null;
+  /** Field goals made from 50 yards or more. Null on every kicker row of a game with no field-goal attempt. `Int64` */
+  fg_50_plus_made?: number | bigint | null;
+  /** Play EPA summed over the kicker's field-goal attempts (the kicking team has possession). Null on every kicker row of a game with no field-goal attempt. `Float64` */
+  fg_epa?: number | null;
+  /** Extra-point kick attempts by the kicker that stood. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  xp_attempts?: number | bigint | null;
+  /** Extra-point kicks made by the kicker. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  xp_made?: number | bigint | null;
+  /** kickoff_yards / kickoffs; null with no kickoffs, and 0 in 2002-2004 where kickoff yardage is missing. `Float64` */
+  kickoff_avg?: number | null;
+  /** kickoff_touchbacks / kickoffs; null with no kickoffs. `Float64` */
+  kickoff_touchback_rate?: number | null;
+  /** kickoff_return_yards_allowed / kickoff_returns_allowed; null with no returns allowed, and 0 in 2002-2004 where return yardage is missing. `Float64` */
+  kickoff_return_avg_allowed?: number | null;
+  /** fg_made / fg_attempts as a 0-to-1 fraction; null with no attempts. `Float64` */
+  fg_pct?: number | null;
+  /** xp_made / xp_attempts as a 0-to-1 fraction; null with no attempts, so null on every 2002-2004 row. `Float64` */
+  xp_pct?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvStPunters` (`espn_nfl_adv_st_punters`; sdv-py loader schema `load_nfl_adv_st_punters`). */
+export interface LoadNflAdvStPuntersRow {
+  /** ESPN team id of the punting team, the punter's own team (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** ESPN athlete id of the punter, cast to Int64 by the loader (published as a numeric String); null when the plays named him without an id, the row then keyed on the name. `Int64` (an id) */
+  player_id?: string | null;
+  /** Punter's name as the plays carry it. `String` */
+  player_name?: string | null;
+  /** Punts by the punter that stood. `Int64` */
+  punts?: number | bigint | null;
+  /** Gross punt distance (yds_punted) summed over the punts. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  punt_yards?: number | null;
+  /** Longest punt in the game, in yards; 0 or null on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  punt_long?: number | null;
+  /** Punts that resulted in a touchback. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  punt_touchbacks?: number | bigint | null;
+  /** Punts that landed inside the receiving team's 20: yards to the end zone at the snap minus punt distance between 0 and 20, touchbacks excluded. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  punt_inside_20?: number | bigint | null;
+  /** Punts that were fair caught. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  punt_fair_catches?: number | bigint | null;
+  /** Punts downed by the coverage team. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  punt_downed?: number | bigint | null;
+  /** Punts that went out of bounds. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  punt_out_of_bounds?: number | bigint | null;
+  /** Punts by the punter that were blocked. `Int64` */
+  punt_blocked?: number | bigint | null;
+  /** Punts that were returned: not a touchback, fair catch, downed, out of bounds or blocked, and with a named returner. `Int64` */
+  punt_returns_allowed?: number | bigint | null;
+  /** Return yards on the returned punts. `Float64` */
+  punt_return_yards_allowed?: number | null;
+  /** Returned punts taken back for a touchdown; 0 on every row of 2015-2017 and 2020-2021 although the NFL had punt-return touchdowns then, so those seasons undercount them. `Int64` */
+  punt_return_tds_allowed?: number | bigint | null;
+  /** Play EPA summed over the punts (the punting team is the possession team on a punt, so this reads from the punter's side). `Float64` */
+  punt_epa?: number | null;
+  /** punt_yards / punts, the gross punting average; null with no punts. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  punt_avg?: number | null;
+  /** punt_yards minus punt_return_yards_allowed minus 20 yards per touchback; 0 or negative in 2002-2004, where gross yardage is missing. `Float64` */
+  punt_net_yards?: number | null;
+  /** punt_net_yards / punts, the net punting average; null with no punts, and 0 or negative in 2002-2004. `Float64` */
+  punt_net_avg?: number | null;
+  /** punt_inside_20 / punts; null with no punts. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  punt_inside_20_rate?: number | null;
+  /** punt_return_yards_allowed / punt_returns_allowed; null with no returns allowed. `Float64` */
+  punt_return_avg_allowed?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvStReturners` (`espn_nfl_adv_st_returners`; sdv-py loader schema `load_nfl_adv_st_returners`). */
+export interface LoadNflAdvStReturnersRow {
+  /** ESPN team id of the returning team, the returner's own team (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** ESPN athlete id of the returner, cast to Int64 by the loader (published as a numeric String); null when the plays named him without an id, the row then keyed on the name. `Int64` (an id) */
+  player_id?: string | null;
+  /** Returner's name as the plays carry it. `String` */
+  player_name?: string | null;
+  /** Kickoff returns by the returner (kickoffs that were not a touchback, onside kick, out of bounds or fair catch). `Int64` */
+  kick_returns?: number | bigint | null;
+  /** Kickoff return yards (yds_kickoff_return) summed over the returns. `Float64` */
+  kick_return_yards?: number | null;
+  /** Longest kickoff return in the game, in yards; null when he had no kickoff return. `Float64` */
+  kick_return_long?: number | null;
+  /** Kickoff returns that scored a touchdown; 0 on every row of 2016 and 2019-2022 although the NFL had kickoff-return touchdowns then, so those seasons undercount them. `Int64` */
+  kick_return_tds?: number | bigint | null;
+  /** Play EPA summed over the kickoff returns (the returning team is the possession team on a kickoff, so this reads from the returner's side). `Float64` */
+  kick_return_epa?: number | null;
+  /** Punt returns by the returner (punts that were not a touchback, fair catch, downed, out of bounds or blocked). `Int64` */
+  punt_returns?: number | bigint | null;
+  /** Punt return yards (yds_punt_return) summed over the returns. `Float64` */
+  punt_return_yards?: number | null;
+  /** Longest punt return in the game, in yards; null when he had no punt return. `Float64` */
+  punt_return_long?: number | null;
+  /** Punt returns that scored a touchdown. Null on every returner row of a game with no returned punt; 0 on every row of 2015-2017 and 2020-2021 although the NFL had punt-return touchdowns then, so those seasons undercount them. `Int64` */
+  punt_return_tds?: number | bigint | null;
+  /** Play EPA summed over the punt returns, negated so it reads from the return team's side (the punting team is the possession team on a punt). Null on every returner row of a game with no returned punt. `Float64` */
+  punt_return_epa?: number | null;
+  /** kick_return_yards / kick_returns; null with no kickoff returns. `Float64` */
+  kick_return_avg?: number | null;
+  /** punt_return_yards / punt_returns; null with no punt returns. `Float64` */
+  punt_return_avg?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvStTeam` (`espn_nfl_adv_st_team`; sdv-py loader schema `load_nfl_adv_st_team`). */
+export interface LoadNflAdvStTeamRow {
+  /** ESPN team id of the team the row describes (its own kicking, punting and returns, plus what it allowed) (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Kickoffs by the team that stood. `Int64` */
+  kickoffs?: number | bigint | null;
+  /** The team's kickoffs that resulted in a touchback. `Int64` */
+  kickoff_touchbacks?: number | bigint | null;
+  /** The team's kickoffs that were returned: not a touchback, onside kick, out of bounds or fair catch, and with a named returner. `Int64` */
+  kickoff_returns_allowed?: number | bigint | null;
+  /** Return yards allowed on the team's returned kickoffs. `Float64` */
+  kickoff_return_yards_allowed?: number | null;
+  /** The team's kickoffs returned for a touchdown; 0 on every row of 2016 and 2019-2022 although the NFL had kickoff-return touchdowns then, so those seasons undercount them. `Int64` */
+  kickoff_return_tds_allowed?: number | bigint | null;
+  /** Play EPA summed over the team's kickoffs from the kicking side (the play EPA negated, since the receiving team is the possession team on a kickoff). `Float64` */
+  kickoff_epa?: number | null;
+  /** Kickoffs the team returned (the opponent's kickoff_returns_allowed). `Int64` */
+  kick_returns?: number | bigint | null;
+  /** Kickoff return yards (yds_kickoff_return) summed over the team's returns. `Float64` */
+  kick_return_yards?: number | null;
+  /** The team's kickoff returns that scored a touchdown; 0 on every row of 2016 and 2019-2022 although the NFL had kickoff-return touchdowns then, so those seasons undercount them. `Int64` */
+  kick_return_tds?: number | bigint | null;
+  /** Play EPA summed over the team's kickoff returns (the returning team is the possession team on a kickoff). `Float64` */
+  kick_return_epa?: number | null;
+  /** Punts by the team that stood. `Int64` */
+  punts?: number | bigint | null;
+  /** Gross punt distance (yds_punted) summed over the team's punts. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  punt_yards?: number | null;
+  /** The team's punts that resulted in a touchback. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  punt_touchbacks?: number | bigint | null;
+  /** The team's punts that were blocked. `Int64` */
+  punts_blocked?: number | bigint | null;
+  /** The team's punts that were returned: not a touchback, fair catch, downed, out of bounds or blocked, and with a named returner. `Int64` */
+  punt_returns_allowed?: number | bigint | null;
+  /** Return yards allowed on the team's returned punts. `Float64` */
+  punt_return_yards_allowed?: number | null;
+  /** The team's punts returned for a touchdown; 0 on every row of 2015-2017 and 2020-2021 although the NFL had punt-return touchdowns then, so those seasons undercount them. `Int64` */
+  punt_return_tds_allowed?: number | bigint | null;
+  /** Play EPA summed over the team's punts (the punting team is the possession team on a punt). `Float64` */
+  punt_epa?: number | null;
+  /** Punts the team returned. `Int64` */
+  punt_returns?: number | bigint | null;
+  /** Punt return yards (yds_punt_return) summed over the team's returns. `Float64` */
+  punt_return_yards?: number | null;
+  /** The team's punt returns that scored a touchdown. Null on both rows of a game with no returned punt; 0 on every row of 2015-2017 and 2020-2021 although the NFL had punt-return touchdowns then, so those seasons undercount them. `Int64` */
+  punt_return_tds?: number | bigint | null;
+  /** Play EPA summed over the team's punt returns, negated so it reads from the return team's side. Null on both rows of a game with no returned punt. `Float64` */
+  punt_return_epa?: number | null;
+  /** The team's field-goal attempts that stood. `Int64` */
+  fg_attempts?: number | bigint | null;
+  /** The team's field goals made. `Int64` */
+  fg_made?: number | bigint | null;
+  /** The team's field-goal attempts that were blocked. Null on both rows of a game with no field-goal attempt; 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  fgs_blocked?: number | bigint | null;
+  /** Play EPA summed over the team's field-goal attempts. Null on both rows of a game with no field-goal attempt. `Float64` */
+  fg_epa?: number | null;
+  /** punt_yards minus punt_return_yards_allowed minus 20 yards per touchback; 0 or negative in 2002-2004, where gross yardage is missing. `Float64` */
+  punt_net_yards?: number | null;
+  /** kickoff_touchbacks / kickoffs; null with no kickoffs. `Float64` */
+  kickoff_touchback_rate?: number | null;
+  /** kickoff_return_yards_allowed / kickoff_returns_allowed; null with no returns allowed. `Float64` */
+  kickoff_return_avg_allowed?: number | null;
+  /** punt_net_yards / punts, the net punting average; null with no punts. `Float64` */
+  punt_net_avg?: number | null;
+  /** punt_return_yards_allowed / punt_returns_allowed; null with no returns allowed. `Float64` */
+  punt_return_avg_allowed?: number | null;
+  /** kick_return_yards / kick_returns; null with no kickoff returns. `Float64` */
+  kick_return_avg?: number | null;
+  /** punt_return_yards / punt_returns; null with no punt returns. `Float64` */
+  punt_return_avg?: number | null;
+  /** fg_made / fg_attempts as a 0-to-1 fraction; null with no attempts. `Float64` */
+  fg_pct?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** Opponent punts the team blocked. Null on both rows of a game with no blocked punt or field goal. `Int64` */
+  punt_blocks_by?: number | bigint | null;
+  /** Opponent field-goal attempts the team blocked. Null on both rows of a game with no blocked punt or field goal; 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  fg_blocks_by?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvTackles` (`espn_nfl_adv_tackles`; sdv-py loader schema `load_nfl_adv_tackles`). */
+export interface LoadNflAdvTacklesRow {
+  /** ESPN team id of the play's defense (Int64). The NFL build passes no game roster, so every tackle stays with the play's defense: a punt-coverage tackle, or an offensive player's tackle after a turnover, is listed under the opponent's id. `Int64` (an id) */
+  def_pos_team_id?: string | null;
+  /** Display name of the team in def_pos_team_id, resolved by the producer from the game header's competitors. `String` */
+  def_pos_team?: string | null;
+  /** ESPN athlete id of the tackler from the play participants' tackler / assist lists, cast to Int64 by the loader (published as a numeric String). `Int64` (an id) */
+  player_id?: string | null;
+  /** Solo tackles credited to the player in the play participants (tackler_player_ids), special-teams and penalty plays included. `Int64` */
+  tackles?: number | bigint | null;
+  /** Assisted tackles credited to the player in the play participants (assisted_by_player_ids). `Int64` */
+  assists?: number | bigint | null;
+  /** Tackle points (1 per solo tackle, 0.5 per assist) on standing scrimmage snaps only (kickoff, punt and field-goal coverage and plays a penalty wiped out are left out); with no roster, a tackle after a turnover still counts here under the play's defense. tackle_share's numerator. `Float64` */
+  scrimmage_tackle_points?: number | null;
+  /** tackles plus 0.5 times assists, every credit. `Float64` */
+  tackle_points?: number | null;
+  /** tackle_points summed over every player credited to the same defense in the game, special-teams tackles included. `Float64` */
+  team_tackle_points?: number | null;
+  /** scrimmage_tackle_points summed over every player credited to the same defense in the game; tackle_share's denominator. `Float64` */
+  team_scrimmage_tackle_points?: number | null;
+  /** scrimmage_tackle_points / team_scrimmage_tackle_points, the player's share of his defense's scrimmage tackle points in the game; null when that total is 0. `Float64` */
+  tackle_share?: number | null;
+  /** Tackler's name from the participant rows of the game; null when the participants carried no name for him. `String` */
+  player_name?: string | null;
+  /** Position group (QB, RB, WR, TE, OL, DL, LB, DB, ST) from the participants' ESPN position ids; null when no participant row in the game carried one. `String` */
+  position_group?: string | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvTeamUsage` (`espn_nfl_adv_team_usage`; sdv-py loader schema `load_nfl_adv_team_usage`). */
+export interface LoadNflAdvTeamUsageRow {
+  /** ESPN team id of the offense (possession team) the row describes (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id (e.g. "Kansas City Chiefs"), resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Standing scrimmage plays the offense ran in the game (plays a penalty nullified are excluded). `Int64` */
+  plays?: number | bigint | null;
+  /** Rush plays among the standing scrimmage plays. `Int64` */
+  rushes?: number | bigint | null;
+  /** Pass plays with a targeted receiver (the target flag), named or not. `Int64` */
+  targets?: number | bigint | null;
+  /** Completed passes among the standing scrimmage plays. `Int64` */
+  completions?: number | bigint | null;
+  /** Standing scrimmage plays that were a rush or a completed pass, a play flagged as both counting once; the team_touches of the game's player rows. `Int64` */
+  touches?: number | bigint | null;
+  /** Standing scrimmage plays that created a first down (first_down_created); every touchdown run or catch is one. `Int64` */
+  first_downs?: number | bigint | null;
+  /** Standing scrimmage plays that scored an offensive touchdown (defensive return scores excluded). `Int64` */
+  touchdowns?: number | bigint | null;
+  /** Plays flagged EPA_explosive: a pass with EPA of 2.4 or more, a rush with 1.8 or more. `Int64` */
+  explosive_plays?: number | bigint | null;
+  /** Plays with positive EPA (EPA_success). `Int64` */
+  successful_plays?: number | bigint | null;
+  /** Play EPA summed over the standing scrimmage plays. `Float64` */
+  epa?: number | null;
+  /** Standing third-down scrimmage plays with a known distance plus third-down kneels. Kneels count only as attempts and are excluded from expected conversions. `Int64` */
+  third_down_opportunities?: number | bigint | null;
+  /** Third-down plays that produced a first down or an offensive touchdown. `Int64` */
+  third_down_conversions?: number | bigint | null;
+  /** Expected third-down conversions: sdv-py's bundled NFL third-down conversion curve (rate by yards to go, 1 to 25+) summed over the third-down plays. One curve for seasons up to 2014, another from 2015. `Float64` */
+  third_down_expected?: number | null;
+  /** Standing scrimmage plays snapped in the red zone (20 or fewer yards to the end zone). Null when the offense ran no red-zone play in the game. `Int64` */
+  rz_plays?: number | bigint | null;
+  /** Red-zone plays with positive EPA. Null when the offense ran no red-zone play in the game. `Int64` */
+  rz_successes?: number | bigint | null;
+  /** Play EPA summed over the red-zone plays. Null when the offense ran no red-zone play in the game. `Float64` */
+  rz_epa?: number | null;
+  /** Red-zone plays that scored an offensive touchdown. Null when the offense ran no red-zone play in the game. `Int64` */
+  rz_touchdowns?: number | bigint | null;
+  /** Red-zone pass plays with a targeted receiver. Null when the offense ran no red-zone play in the game. `Int64` */
+  rz_targets?: number | bigint | null;
+  /** Red-zone rush plays. Null when the offense ran no red-zone play in the game. `Int64` */
+  rz_rushes?: number | bigint | null;
+  /** Red-zone rushes plus completions; the team_rz_touches of the game's player rows. 0, not null, when the offense ran no red-zone play in the game. `Int64` */
+  rz_touches?: number | bigint | null;
+  /** Drives with at least one standing red-zone scrimmage play. Null when the offense ran no red-zone play in the game. `Int64` */
+  rz_trips?: number | bigint | null;
+  /** Drive points (touchdown 7, field goal 3, from ESPN's drive result) summed over the drives that reached the red zone. Null when the offense ran no red-zone play in the game. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  rz_points?: number | null;
+  /** rz_touchdowns / rz_trips, touchdowns per red-zone trip. Null when the offense ran no red-zone play in the game. `Float64` */
+  rz_touchdown_rate?: number | null;
+  /** rz_points / rz_trips. Null when the offense ran no red-zone play in the game. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  rz_points_per_trip?: number | null;
+  /** rz_successes / rz_plays. Null when the offense ran no red-zone play in the game. `Float64` */
+  rz_success_rate?: number | null;
+  /** rz_epa / rz_plays. Null when the offense ran no red-zone play in the game. `Float64` */
+  rz_epa_per_play?: number | null;
+  /** Standing scrimmage plays snapped in scoring-opportunity territory (40 or fewer yards to the end zone). Null when the offense ran no play in scoring-opportunity territory in the game. `Int64` */
+  so_plays?: number | bigint | null;
+  /** Scoring-opportunity plays with positive EPA. Null when the offense ran no play in scoring-opportunity territory in the game. `Int64` */
+  so_successes?: number | bigint | null;
+  /** Play EPA summed over the scoring-opportunity plays. Null when the offense ran no play in scoring-opportunity territory in the game. `Float64` */
+  so_epa?: number | null;
+  /** Scoring-opportunity plays that scored an offensive touchdown. Null when the offense ran no play in scoring-opportunity territory in the game. `Int64` */
+  so_touchdowns?: number | bigint | null;
+  /** Scoring-opportunity pass plays with a targeted receiver. Null when the offense ran no play in scoring-opportunity territory in the game. `Int64` */
+  so_targets?: number | bigint | null;
+  /** Scoring-opportunity rush plays. Null when the offense ran no play in scoring-opportunity territory in the game. `Int64` */
+  so_rushes?: number | bigint | null;
+  /** Scoring-opportunity rushes plus completions. 0, not null, when the offense ran no play in scoring-opportunity territory in the game. `Int64` */
+  so_touches?: number | bigint | null;
+  /** Drives with at least one standing scrimmage play snapped at the opponent's 40 or closer. Null when the offense ran no play in scoring-opportunity territory in the game. `Int64` */
+  so_trips?: number | bigint | null;
+  /** Drive points (touchdown 7, field goal 3, from ESPN's drive result) summed over the drives that reached the opponent's 40. Null when the offense ran no play in scoring-opportunity territory in the game. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  so_points?: number | null;
+  /** so_touchdowns / so_trips, touchdowns per scoring-opportunity trip. Null when the offense ran no play in scoring-opportunity territory in the game. `Float64` */
+  so_touchdown_rate?: number | null;
+  /** so_points / so_trips. Null when the offense ran no play in scoring-opportunity territory in the game. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Float64` */
+  so_points_per_trip?: number | null;
+  /** so_successes / so_plays. Null when the offense ran no play in scoring-opportunity territory in the game. `Float64` */
+  so_success_rate?: number | null;
+  /** so_epa / so_plays. Null when the offense ran no play in scoring-opportunity territory in the game. `Float64` */
+  so_epa_per_play?: number | null;
+  /** successful_plays / plays, a 0-to-1 share; null with no plays. `Float64` */
+  success_rate?: number | null;
+  /** explosive_plays / plays; null with no plays. `Float64` */
+  explosive_rate?: number | null;
+  /** epa / plays; null with no plays. `Float64` */
+  epa_per_play?: number | null;
+  /** third_down_conversions / third_down_opportunities; null with no third downs. `Float64` */
+  third_down_rate?: number | null;
+  /** third_down_conversions minus third_down_expected, conversions above the distance-adjusted expectation. `Float64` */
+  third_down_over_expected?: number | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflAdvTurnover` (`espn_nfl_adv_turnover`; sdv-py loader schema `load_nfl_adv_turnover`). */
+export interface LoadNflAdvTurnoverRow {
+  /** ESPN team id of the team the row describes, its giveaways and takeaways (Int64); joins to the ESPN NFL teams and schedule datasets on team_id. `Int64` (an id) */
+  pos_team_id?: string | null;
+  /** Display name of the team in pos_team_id, resolved by the producer from the game header's competitors. `String` */
+  pos_team?: string | null;
+  /** Turnovers the team lost: ESPN's team box turnovers where the box has it, else turnovers_pbp. `Int64` */
+  turnovers?: number | bigint | null;
+  /** Fumbles the team lost on special-teams plays, from the play-by-play. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  st_turnovers_lost?: number | bigint | null;
+  /** Interceptions the team threw: ESPN's team box interceptions where present, else Int_pbp. `Int64` */
+  Int?: number | bigint | null;
+  /** Fumbles the team lost, special teams included: ESPN's team box fumblesLost where present, else fumbles_lost_pbp. `Int64` */
+  fumbles_lost?: number | bigint | null;
+  /** The team's scrimmage passes that the opposing defense broke up (the pass_breakup flag on its offensive plays). 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  pass_breakups?: number | bigint | null;
+  /** Fumbles and muffs by the team on every play, special teams included, charged to the team that put the ball on the ground. `Int64` */
+  total_fumbles?: number | bigint | null;
+  /** Of total_fumbles, the ones the team kept (not lost to the opponent). `Int64` */
+  fumbles_recovered?: number | bigint | null;
+  /** ESPN team id of the team (Int64), the same value as pos_team_id; the producer's name resolution does not touch it. `Int64` (an id) */
+  team_id?: string | null;
+  /** Turnovers the team lost, counted from the play-by-play (interceptions plus lost fumbles), kept to reconcile with the ESPN-sourced turnovers. `Int64` */
+  turnovers_pbp?: number | bigint | null;
+  /** Interceptions thrown, counted from the play-by-play, kept alongside the ESPN-sourced Int. `Int64` */
+  Int_pbp?: number | bigint | null;
+  /** Lost fumbles, counted from the play-by-play, kept alongside the ESPN-sourced fumbles_lost. `Int64` */
+  fumbles_lost_pbp?: number | bigint | null;
+  /** True when ESPN's official team box for the game had a row for this team, so its turnover totals replaced the play-by-play counts; True on every row of every published season. `Boolean` */
+  espn_sourced?: boolean | null;
+  /** Passes defended against this team's throws: the opponent's passesDefended from ESPN's player box, which in the NFL already counts interceptions. Null where the box has none (the 2007-2012 Pro Bowl rows). `Int64` */
+  passes_defended?: number | bigint | null;
+  /** 0.5 times total_fumbles plus 0.22 times passes_defended (pass_breakups plus Int when passes_defended is null). `Float64` */
+  expected_turnovers?: number | null;
+  /** The opponent's expected_turnovers minus this team's; positive means the team was expected to win the turnover battle. `Float64` */
+  expected_turnover_margin?: number | null;
+  /** The opponent's turnovers minus this team's. `Int64` */
+  turnover_margin?: number | bigint | null;
+  /** 5 times (turnover_margin minus expected_turnover_margin): points of scoring luck credited to turnovers. `Float64` */
+  turnover_luck?: number | null;
+  /** Turnovers the team gained, the opponent's turnovers. `Int64` */
+  takeaways?: number | bigint | null;
+  /** Special-teams turnovers the team gained, the opponent's st_turnovers_lost. 0 on every 2002-2004 row (ESPN's terse early feed lacks it). `Int64` */
+  st_turnovers_gained?: number | bigint | null;
+  /** Opponent fumbles the team gained, the opponent's fumbles_lost. `Int64` */
+  fumble_recoveries_gained?: number | bigint | null;
+  /** ESPN event id of the game (Int64); with the team (and player or split) columns it keys the row, and it joins to the ESPN NFL schedule and play-by-play. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), keyed by its starting calendar year (2026 for the 2026-27 season), from ESPN's game header. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game within its season type (Int64): 1-17 in the regular season (1-18 from 2021). ESPN restarts the count at 1 for the preseason and the postseason, so order by season_type before week. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code of the game (Int64): 1 preseason (only the 2026 asset carries preseason games), 2 regular season, 3 postseason, which in 2007-2019 and 2021 includes the Pro Bowl. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id of the game (String), season_week_away_home such as "2026_06_NO_NYG" (preseason games read like "2026_PRE2_NO_LA"), from the producer's ESPN-to-nflverse crosswalk; null on Pro Bowl rows. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflDrives` (`espn_nfl_drives`; sdv-py loader schema `load_nfl_drives`). */
+export interface LoadNflDrivesRow {
+  /** ESPN drive id as text: the ESPN game id followed by the drive's sequence number in the game (e.g. '4018726561' is drive 1 of game 401872656). `String` (an id) */
+  drive_id?: string | null;
+  /** ESPN NFL team id of the offense on the drive (Int64, e.g. 1 for the Atlanta Falcons). `Int64` (an id) */
+  team_id?: string | null;
+  /** ESPN's upper-case drive result code, e.g. 'TD', 'FG', 'PUNT', 'INT', 'DOWNS', 'MISSED FG', 'END OF HALF', 'END OF GAME' (20 distinct values in 2026). `String` */
+  result?: string | null;
+  /** ESPN's title-case display label for the drive result (e.g. 'Blocked Punt Touchdown', 'End of Half'). `String` */
+  display_result?: string | null;
+  /** ESPN's short display label for the drive result; identical to result on every 2026 row. `String` */
+  short_display_result?: string | null;
+  /** ESPN's one-line drive summary of plays, yards and time of possession, e.g. '6 plays, 19 yards, 0:50'. `String` */
+  description?: string | null;
+  /** Net yards the offense gained on the drive, per ESPN; negative when it lost ground (-29 to 99 in 2026). `Int64` */
+  yards?: number | bigint | null;
+  /** ESPN's count of offensive plays on the drive (its offensivePlays field; 0-19 in 2026). `Int64` */
+  offensive_plays?: number | bigint | null;
+  /** True when ESPN flags the drive as a scoring drive (isScore): in 2026 the TD, FG and safety results, including scores by the other team such as 'INT TD', 'PUNT TD' and 'FUMBLE, SF'. `Boolean` */
+  is_score?: boolean | null;
+  /** Quarter in which the drive began, 1-4, with 5 for overtime. `Int64` */
+  start_period?: number | bigint | null;
+  /** ESPN's 0-100 field position where the drive began, measured from the HOME team's goal line, not the offense's: a home offense at its own 24 reads 24, an away offense at its own 8 reads 92. start_text gives the offense-readable spot. `Int64` */
+  start_yard_line?: number | bigint | null;
+  /** Game clock when the drive began, ESPN display text in M:SS remaining in the quarter. `String` */
+  start_clock?: string | null;
+  /** ESPN's text spot where the drive began, team abbreviation plus yard line on that team's side (e.g. 'SEA 24'), or '50' at midfield. `String` */
+  start_text?: string | null;
+  /** Quarter in which the drive ended, 1-4, with 5 for overtime. `Int64` */
+  end_period?: number | bigint | null;
+  /** ESPN's 0-100 field position where the drive ended, in the same home-goal-line frame as start_yard_line (home touchdown drives end at 100, away ones at 0). `Int64` */
+  end_yard_line?: number | bigint | null;
+  /** Game clock when the drive ended, ESPN display text in M:SS remaining; null on 528 of 5,570 drives in 2026, 381 of them drives that ended the half or the game. `String` */
+  end_clock?: string | null;
+  /** Time of possession of the drive as M:SS display text (e.g. '0:50'; up to '11:48' in 2026). `String` */
+  time_elapsed?: string | null;
+  /** Number of entries in ESPN's raw plays array for the drive (1-27 in 2026); always at least offensive_plays because the array also holds entries ESPN does not count as offensive plays. `Int64` */
+  n_plays?: number | bigint | null;
+  /** ESPN event id of the game (Int64, e.g. 401872656). `Int64` (an id) */
+  game_id?: string | null;
+  /** NFL season, the STARTING year (2026 = the 2026-27 season, playoffs included). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game; it restarts at 1 within each season_type (2026: preseason weeks 1-4, regular season 1-14 so far), so pair it with season_type. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season type of the game as an integer: 1 preseason, 2 regular season, 3 postseason (the 2026 asset holds 1 and 2 so far). `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id 'season_week_away_home' from the nfl-raw crosswalk (String, e.g. '2026_01_ARI_LAC'); preseason games use the PRE form, e.g. '2026_PRE1_TEN_SF' for ESPN preseason week 2. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflPlayerBox` (`espn_nfl_player_box`; sdv-py loader schema `load_nfl_player_box`). */
+export interface LoadNflPlayerBoxRow {
+  /** Passing category: completions and pass attempts as ESPN's combined 'C/ATT' text (e.g. '21/34'). Null on other categories and on passing rows that fell to stat_1-stat_7. `String` */
+  "completions/passingAttempts"?: string | null;
+  /** Passing category: passing yards for the passer, as text. `String` */
+  passingYards?: string | null;
+  /** Passing category: yards per pass attempt, one decimal, as text. `String` */
+  yardsPerPassAttempt?: string | null;
+  /** Passing category: touchdown passes thrown, as text. `String` */
+  passingTouchdowns?: string | null;
+  /** Interceptions as text, filled in two categories: on passing rows the interceptions the passer threw, on interceptions-category rows the interceptions the defender made. `String` */
+  interceptions?: string | null;
+  /** Passing category: times sacked and yards lost to sacks as ESPN's combined 'sacks-yards' text (e.g. '1-10'). `String` */
+  "sacks-sackYardsLost"?: string | null;
+  /** Passing category: ESPN's adjusted Total QBR for the passer (0-100), as text; '--' where ESPN shows no value. Null on passing rows ESPN served without a QBR value, which land in stat_1-stat_7. `String` */
+  adjQBR?: string | null;
+  /** Passing category: NFL passer rating for the passer (0-158.3 scale), as text. `String` */
+  QBRating?: string | null;
+  /** ESPN box-score stat category of the row: passing, rushing, receiving, fumbles, defensive, interceptions, kickReturns, puntReturns, kicking or punting. It decides which stat columns are filled; the rest are null. `String` */
+  category?: string | null;
+  /** ESPN athlete id of the player (Int64). `Int64` (an id) */
+  athlete_id?: string | null;
+  /** Player's full name as ESPN displays it in the box score. `String` */
+  athlete_name?: string | null;
+  /** Player's jersey number as ESPN lists it, as text; 822 rows from 2026 preseason games carry a letter suffix ESPN appends (O, D or S, e.g. '12O'). `String` */
+  jersey?: string | null;
+  /** ESPN NFL team id of the player's team (Int64, e.g. 1 for the Atlanta Falcons). `Int64` (an id) */
+  team_id?: string | null;
+  /** Rushing category: rushing attempts, as text. `String` */
+  rushingAttempts?: string | null;
+  /** Rushing category: rushing yards, as text; can be negative. `String` */
+  rushingYards?: string | null;
+  /** Rushing category: yards per rushing attempt, one decimal, as text. `String` */
+  yardsPerRushAttempt?: string | null;
+  /** Rushing category: rushing touchdowns, as text. `String` */
+  rushingTouchdowns?: string | null;
+  /** Rushing category: longest rush of the game in yards, as text. `String` */
+  longRushing?: string | null;
+  /** Receiving category: receptions, as text. `String` */
+  receptions?: string | null;
+  /** Receiving category: receiving yards, as text; can be negative. `String` */
+  receivingYards?: string | null;
+  /** Receiving category: yards per reception, one decimal, as text. `String` */
+  yardsPerReception?: string | null;
+  /** Receiving category: receiving touchdowns, as text. `String` */
+  receivingTouchdowns?: string | null;
+  /** Receiving category: longest reception of the game in yards, as text. `String` */
+  longReception?: string | null;
+  /** Receiving category: times the player was targeted, as text. `String` */
+  receivingTargets?: string | null;
+  /** Defensive category: total tackles, solo plus assisted, as text (never below soloTackles in 2026). `String` */
+  totalTackles?: string | null;
+  /** Defensive category: solo (unassisted) tackles, as text. `String` */
+  soloTackles?: string | null;
+  /** Defensive category: sacks credited to the player, as text; half sacks read '0.5'. `String` */
+  sacks?: string | null;
+  /** Defensive category: tackles for loss, as text. `String` */
+  tacklesForLoss?: string | null;
+  /** Defensive category: passes defended, as text. `String` */
+  passesDefended?: string | null;
+  /** Defensive category: quarterback hits, as text. `String` */
+  QBHits?: string | null;
+  /** Defensive category: touchdowns the player scored on defense, as text. `String` */
+  defensiveTouchdowns?: string | null;
+  /** Kick-return category: kickoff returns, as text. `String` */
+  kickReturns?: string | null;
+  /** Kick-return category: kickoff-return yards, as text. `String` */
+  kickReturnYards?: string | null;
+  /** Kick-return category: yards per kickoff return, one decimal, as text. `String` */
+  yardsPerKickReturn?: string | null;
+  /** Kick-return category: longest kickoff return of the game in yards, as text. `String` */
+  longKickReturn?: string | null;
+  /** Kick-return category: kickoff returns taken for touchdowns, as text. `String` */
+  kickReturnTouchdowns?: string | null;
+  /** Kicking category: field goals made and attempted as ESPN's combined 'made/att' text (e.g. '2/3'). `String` */
+  "fieldGoalsMade/fieldGoalAttempts"?: string | null;
+  /** Kicking category: field-goal percentage on a 0-100 scale, one decimal, as text. `String` */
+  fieldGoalPct?: string | null;
+  /** Kicking category: longest field goal made in yards, as text ('0' when none was made). `String` */
+  longFieldGoalMade?: string | null;
+  /** Kicking category: extra points made and attempted as ESPN's combined 'made/att' text. `String` */
+  "extraPointsMade/extraPointAttempts"?: string | null;
+  /** Kicking category: points the kicker scored on field goals and extra points, as text. `String` */
+  totalKickingPoints?: string | null;
+  /** Punting category: punts, as text. `String` */
+  punts?: string | null;
+  /** Punting category: total punt yards, as text. `String` */
+  puntYards?: string | null;
+  /** Punting category: gross average yards per punt (before returns), one decimal, as text. `String` */
+  grossAvgPuntYards?: string | null;
+  /** Punting category: punts that went for touchbacks, as text; filled only on punting rows. `String` */
+  touchbacks?: string | null;
+  /** Punting category: punts downed inside the opponent's 20-yard line, as text. `String` */
+  puntsInside20?: string | null;
+  /** Punting category: longest punt of the game in yards, as text. `String` */
+  longPunt?: string | null;
+  /** Interceptions category: interception return yards, as text; can be negative. `String` */
+  interceptionYards?: string | null;
+  /** Interceptions category: interceptions returned for touchdowns, as text. `String` */
+  interceptionTouchdowns?: string | null;
+  /** Punt-return category: punt returns, as text. `String` */
+  puntReturns?: string | null;
+  /** Punt-return category: punt-return yards, as text; can be negative. `String` */
+  puntReturnYards?: string | null;
+  /** Punt-return category: yards per punt return, one decimal, as text. `String` */
+  yardsPerPuntReturn?: string | null;
+  /** Punt-return category: longest punt return of the game in yards, as text. `String` */
+  longPuntReturn?: string | null;
+  /** Punt-return category: punt returns taken for touchdowns, as text. `String` */
+  puntReturnTouchdowns?: string | null;
+  /** ESPN event id of the game (Int64, e.g. 401872656). `Int64` (an id) */
+  game_id?: string | null;
+  /** NFL season, the STARTING year (2026 = the 2026-27 season, playoffs included). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN week number of the game; it restarts at 1 within each season_type (2026: preseason weeks 1-4, regular season 1-14 so far), so pair it with season_type. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season type of the game as an integer: 1 preseason, 2 regular season, 3 postseason (the 2026 asset holds 1 and 2 so far). `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id 'season_week_away_home' from the nfl-raw crosswalk (String, e.g. '2026_01_ARI_LAC'); preseason games use the PRE form, e.g. '2026_PRE1_TEN_SF' for ESPN preseason week 2. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** Fumbles category: fumbles by the player, as text. `String` */
+  fumbles?: string | null;
+  /** Fumbles category: the player's fumbles lost to the opponent, as text. `String` */
+  fumblesLost?: string | null;
+  /** Fumbles category: fumbles the player recovered, as text. `String` */
+  fumblesRecovered?: string | null;
+  /** Value 1 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: completions/attempts as 'C/ATT' text. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  stat_1?: string | null;
+  /** Value 2 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passing yards. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  stat_2?: string | null;
+  /** Value 3 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: yards per pass attempt. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  stat_3?: string | null;
+  /** Value 4 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: touchdown passes. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  stat_4?: string | null;
+  /** Value 5 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: interceptions thrown. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  stat_5?: string | null;
+  /** Value 6 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: times sacked and yards lost as 'sacks-yards' text. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  stat_6?: string | null;
+  /** Value 7 of a passing row ESPN served one value short of its keys (no QBR value), kept by position: passer rating, the QBRating value. Filled only on those rows, where the named passing columns are null; absent from the 2020 and 2022-2025 assets (a multi-season read null-fills it); in 2002-2005 every passing row lands here. `String` */
+  stat_7?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflEspnDepthCharts` (`espn_nfl_depthcharts`; sdv-py loader schema `load_nfl_espn_depth_charts`). */
+export interface LoadNflEspnDepthChartsRow {
+  /** Date of the daily snapshot the row belongs to; one ESPN depth chart per team per as_of_date, so filter to one date (the latest is the current chart). `Date` */
+  as_of_date?: Date | null;
+  /** League slug of the source ESPN depth chart, always 'nfl'. `String` */
+  league?: string | null;
+  /** ESPN season, the STARTING year (2026 = the 2026-27 season). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN season type in the team's payload at capture (1 preseason, 2 regular season, 3 postseason); every 2026 row so far reads 2. `Int64` */
+  season_type?: number | bigint | null;
+  /** ESPN NFL team id of the depth chart (Int64, e.g. 1 for the Atlanta Falcons), the same id space as the ESPN NFL box and drives releases. `Int64` (an id) */
+  team_id?: string | null;
+  /** Full team name as ESPN displays it (e.g. 'Atlanta Falcons'). `String` */
+  team_display_name?: string | null;
+  /** ESPN team abbreviation (e.g. 'ATL'). `String` */
+  team_abbreviation?: string | null;
+  /** ESPN depth-chart group id: 21 offense ('3WR 1TE'), 15 or 16 defense ('Base 3-4 D' / 'Base 4-3 D'), 18 special teams. `Int64` (an id) */
+  group_id?: string | null;
+  /** Name of the ESPN depth-chart group: '3WR 1TE', 'Base 3-4 D', 'Base 4-3 D' or 'Special Teams'. Each team lists one offense, one defensive front and special teams per day. `String` */
+  group_name?: string | null;
+  /** Lower-case ESPN key of the slot on the chart (33 in 2026, e.g. qb, lt, wr1, lde, mlb, pk, kr); it tells apart slots that share a position, such as wr1, wr2 and wr3. `String` */
+  position_slot?: string | null;
+  /** ESPN position id of the slot (e.g. 8 QB, 2 LT, 22 PK); all three receiver slots carry 1 (WR). `Int64` (an id) */
+  position_id?: string | null;
+  /** Upper-case position abbreviation of the slot (e.g. QB, WR, LDE, PK). `String` */
+  position_abbreviation?: string | null;
+  /** Full position name of the slot (e.g. 'Quarterback', 'Left Defensive End'). `String` */
+  position_name?: string | null;
+  /** Order of the athlete within the slot, 1 = starter (up to 7 in 2026). `Int64` */
+  depth_rank?: number | bigint | null;
+  /** ESPN athlete id of the listed player (Int64). `Int64` (an id) */
+  athlete_id?: string | null;
+  /** Player's full name as ESPN displays it. `String` */
+  athlete_display_name?: string | null;
+  /** Player's abbreviated name as ESPN displays it (e.g. 'A. Al-Shaair'). `String` */
+  athlete_short_name?: string | null;
+  /** ESPN's payload timestamp at capture, ISO 8601 UTC text. In 2026 it always falls inside that day's capture run (e.g. '2026-09-08T17:07:49Z'), so it marks when ESPN served the chart rather than when the team last edited it. `String` */
+  espn_timestamp?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflDefenseVsPosition` (`nfl_defense_vs_position`; sdv-py loader schema `load_nfl_defense_vs_position`). */
+export interface LoadNflDefenseVsPositionRow {
+  /** Season (START year, Int64) of the plays, regular season plus postseason. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN team id (Int64) of the DEFENSE, via nfl-data's vendored crosswalk (the key nfl-data stage 06's tables carry). `Int64` (an id) */
+  team_id?: string | null;
+  /** nflverse abbreviation of the defense from the vendored crosswalk (the current franchise, e.g. 'LV' in 1999). `String` */
+  pos_team?: string | null;
+  /** The defense's team name from the vendored crosswalk (captured 2026-09-09), today's name (e.g. 'Atlanta Falcons'). `String` */
+  team_name?: string | null;
+  /** The defense's division (e.g. 'NFC South') from the vendored crosswalk: today's alignment, not re-dated for 1999-2001. `String` */
+  division?: string | null;
+  /** 'AFC' or 'NFC' from the vendored crosswalk (today's alignment). `String` */
+  conference?: string | null;
+  /** Offensive group the row's plays belong to: 'QB' (every dropback), 'RB' (RB and FB), 'WR' or 'TE'; carriers and receivers are grouped by nflverse roster position, matched on the gsis id. `String` */
+  position_group?: string | null;
+  /** Plays counted for the group (play_type pass or run on downs 1-4 with an EPA): for QB every dropback plus QB carries; for RB, WR and TE the carries and named targets of the group's players. A completion to a TE counts for QB and TE. `Int64` */
+  plays?: number | bigint | null;
+  /** Games in which the defense faced at least one of the group's plays. `Int64` */
+  games?: number | bigint | null;
+  /** Mean EPA of the group's plays against this defense; lower is the better defense. WR / TE rows are on targets naming a receiver. `Float64` */
+  epa_per_play_allowed?: number | null;
+  /** Share (0-1) of the group's plays with EPA > 0; lower is the better defense. `Float64` */
+  success_rate_allowed?: number | null;
+  /** Share (0-1) of the group's plays that are explosive: a dropback with EPA >= 2.4 or a carry with EPA >= 1.8; lower is the better defense. `Float64` */
+  explosive_rate_allowed?: number | null;
+  /** QB rows only (null otherwise): dropbacks faced, pass attempts plus sacks plus scrambles (nflfastR's pass flag). `Int64` */
+  dropbacks?: number | bigint | null;
+  /** QB rows only: sacks per dropback, the rate at which the defense got sacks (0-1). Here HIGHER is the better defense. `Float64` */
+  sack_rate_allowed?: number | null;
+  /** RB rows only (null otherwise): designed carries by the season's rostered RBs and FBs (nflfastR's rush flag; a scramble is a dropback). `Int64` */
+  carries?: number | bigint | null;
+  /** RB rows only: rushing yards per RB / FB carry (rushing_yards, yards_gained where that is null); lower is the better defense. `Float64` */
+  rush_yards_per_carry_allowed?: number | null;
+  /** WR / TE rows only (null otherwise): non-sack dropbacks naming a receiver of the group. `Int64` */
+  targets?: number | bigint | null;
+  /** WR / TE rows only: receiving yards per target naming a receiver, an incompletion or interception counting 0; lower is the better defense. `Float64` */
+  yards_per_target_allowed?: number | null;
+  /** True when games >= 3; only qualifiers get a _pct. `Boolean` */
+  qualified?: boolean | null;
+  /** WR / TE rows only, the same value on both: of the passes thrown against the defense (dropbacks that are neither sacks nor scrambles), the share naming no receiver; null on QB and RB rows. `Float64` */
+  unattributed_target_share?: number | null;
+  /** Percentile (0-100) of epa_per_play_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed less EPA per play. Null for a non-qualifier, a null metric or a group with under 5 qualifiers. `Float64` */
+  epa_per_play_allowed_pct?: number | null;
+  /** Percentile (0-100) of success_rate_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed fewer successes. Null for a non-qualifier, a null metric or a group with under 5 qualifiers. `Float64` */
+  success_rate_allowed_pct?: number | null;
+  /** Percentile (0-100) of explosive_rate_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed fewer explosives. Null for a non-qualifier, a null metric or a group with under 5 qualifiers. `Float64` */
+  explosive_rate_allowed_pct?: number | null;
+  /** QB rows only. Percentile (0-100) of sack_rate_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = sacked the quarterback MORE often (the one reversed column). Null for a non-qualifier, a null metric or a group with under 5 qualifiers. `Float64` */
+  sack_rate_allowed_pct?: number | null;
+  /** RB rows only. Percentile (0-100) of rush_yards_per_carry_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed fewer yards per carry. Null for a non-qualifier, a null metric or a group with under 5 qualifiers. `Float64` */
+  rush_yards_per_carry_allowed_pct?: number | null;
+  /** WR / TE rows only. Percentile (0-100) of yards_per_target_allowed among defenses with qualified true in the season's position group, league-wide, Weibull 100 * (n + 1 - rank) / (n + 1); higher = allowed fewer yards per named target. Null for a non-qualifier, a null metric or a group with under 5 qualifiers. `Float64` */
+  yards_per_target_allowed_pct?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflLeagueAverages` (`nfl_league_averages`; sdv-py loader schema `load_nfl_league_averages`). */
+export interface LoadNflLeagueAveragesRow {
+  /** Season (START year, Int64) the baseline describes (regular season). `Int64` */
+  season?: number | bigint | null;
+  /** Tier the row is scoped to; always 'nfl' (the college twin's fbs / p4 / g5 split has no NFL counterpart). `String` */
+  level?: string | null;
+  /** Population the statistics are taken over: 'team' (team_summaries, team_game) or 'player' (passing, rushing, receiving). `String` */
+  entity?: string | null;
+  /** Source table of the metric: 'team_summaries', 'passing', 'rushing', 'receiving', or 'team_game' (the per-game frame behind load_nfl_percentiles). `String` */
+  category?: string | null;
+  /** Name of the summarized column in that table (e.g. 'EPAplay', 'TEPA'). Ids, ranks, percentiles and sample-size (_n) columns are never metrics. `String` */
+  metric?: string | null;
+  /** Unweighted mean of the metric across the qualifying rows with a finite value; averaging 32 teams' EPA/play is not EPA/play over every play league-wide. `Float64` */
+  mean?: number | null;
+  /** Median of the metric across the same qualifying, finite rows. `Float64` */
+  median?: number | null;
+  /** Sample standard deviation (ddof = 1) of the metric across the same rows; null when n == 1. `Float64` */
+  sd?: number | null;
+  /** Count of qualifying rows with a finite value the statistics are computed over, the same denominator as the matching _pct column. `Int64` */
+  n?: number | bigint | null;
+  /** Per-team-game leaderboard gate applied before summarizing a player category: 14.0 dropbacks (passing), 6.25 carries (rushing), 1.875 targets (receiving); null on the team categories. `Float64` */
+  qualifier_min?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflMetricCurves` (`nfl_metric_curves`; sdv-py loader schema `load_nfl_metric_curves`). */
+export interface LoadNflMetricCurvesRow {
+  /** Season the curve covers (START year, Int64), regular season plus postseason. `Int64` */
+  season?: number | bigint | null;
+  /** 'league' (every attempt), 'team' (the offense, or the kicking team) or 'player' (the passer on the air-yards curves, the kicker on fg_pct_by_distance; the other two curves have no player rows). `String` */
+  entity_type?: string | null;
+  /** ESPN team id on team rows; on player rows the ESPN athlete id the producer re-keyed from the gsis id through sdv-py's players master; null on league rows. String; an unmatched player carries his gsis id here instead. `String` (an id) */
+  entity_id?: string | null;
+  /** nflverse team abbreviation as the pbp carries it on team rows (e.g. 'ATL'; a relocated club's old seasons keep the old abbreviation, such as 'OAK'), the nflfastR player name on player rows (e.g. 'J.Flacco'); null on league rows. `String` */
+  entity_name?: string | null;
+  /** On player rows, the ESPN team id of the team of most of the player's attempts in that bucket (published as String, cast to Int64); null on league and team rows. `Int64` (an id) */
+  team_id?: string | null;
+  /** Id system of entity_id: 'espn', or 'gsis' on a player row whose gsis id has no ESPN match in the players master (none in 2026). `String` */
+  id_source?: string | null;
+  /** Curve name: 'fg_pct_by_distance', 'cmp_pct_by_air_yards', 'epa_by_air_yards', 'fourth_conv_by_ytg' or 'success_by_down_distance'. `String` */
+  metric?: string | null;
+  /** Down (1-4) on success_by_down_distance rows, that curve's second axis; null on every other metric. `Int64` */
+  down?: number | bigint | null;
+  /** Inclusive lower edge of the bucket, in yards: kick_distance for fg_pct_by_distance, air_yards for the air-yards curves, ydstogo for the fourth-down and down-distance curves. Edges are fixed in metric_curves.BUCKET_EDGES. `Float64` */
+  x_lo?: number | null;
+  /** Exclusive upper edge of the bucket, in the same yards (100 is an open top); an attempt at exactly x_hi falls in the next bucket, and one outside every bucket (e.g. a field goal under 15 yards) is dropped. `Float64` */
+  x_hi?: number | null;
+  /** Attempts in the bucket, always at least 1: field-goal attempts, thrown passes (not sacks) with air yards, fourth-down pass / run plays (a penalty-nullified play is excluded), or pass / run plays on downs 1-4. `Int64` */
+  attempts?: number | bigint | null;
+  /** Attempts in the bucket that succeeded: a made field goal, a completion (cmp_pct_by_air_yards), EPA > 0 (epa_by_air_yards, success_by_down_distance), or a fourth-down rushing / passing first down or offensive touchdown. `Int64` */
+  successes?: number | bigint | null;
+  /** successes / attempts (0-1), computed exactly with no smoothing. `Float64` */
+  rate?: number | null;
+  /** Mean nflfastR EPA of the bucket's attempts that have one; null when none does. `Float64` */
+  epa_per_att?: number | null;
+  /** On player rows, the nflfastR gsis id (e.g. '00-0026158') the row was re-keyed from; null on league and team rows. `String` (an id) */
+  gsis_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflPlayerPercentiles` (`nfl_player_percentiles`; sdv-py loader schema `load_nfl_player_percentiles`). */
+export interface LoadNflPlayerPercentilesRow {
+  /** Player table the row's thresholds come from: 'passing', 'rushing' or 'receiving' (the table, not a roster position); 99 rows each. `String` */
+  position_group?: string | null;
+  /** Percentile level of the row, 0.01 to 0.99 (1st to 99th). `Float64` */
+  pctile?: number | null;
+  /** Value of total EPA over the player's dropbacks, carries or targets at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. `Float64` */
+  TEPA?: number | null;
+  /** Value of EPA per game played at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. `Float64` */
+  EPAgame?: number | null;
+  /** Value of EPA per play (per dropback, carry or target) at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. `Float64` */
+  EPAplay?: number | null;
+  /** Value of success rate (share of the player's plays with EPA > 0) at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. `Float64` */
+  success?: number | null;
+  /** Value of completion rate (completions / pass attempts, 0-1) at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. `Float64` */
+  comppct?: number | null;
+  /** Value of total yards (passing, rushing or receiving) at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. `Float64` */
+  yards?: number | null;
+  /** Value of yards per play (per pass attempt, carry or target) at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. `Float64` */
+  yardsplay?: number | null;
+  /** Value of yards per game played at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. `Float64` */
+  yardsgame?: number | null;
+  /** Value of passing yards minus yards lost on sacks at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. `Float64` */
+  sack_adj_yards?: number | null;
+  /** Value of sack-adjusted passing yards per dropback at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. `Float64` */
+  yardsdropback?: number | null;
+  /** Value of the Detmer score, (yards / (400 * games)) * (TD + INT) / (1 + |TD - INT|) at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. `Float64` */
+  detmer?: number | null;
+  /** Value of the per-game Detmer score (the same formula on per-game yards, TDs and interceptions) at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. `Float64` */
+  detmergame?: number | null;
+  /** Value of touchdowns (TD passes on passing rows, receiving TDs on receiving rows) at this pctile among the season's qualifiers of the table (linear interpolation); null on rushing rows. `Float64` */
+  passing_td?: number | null;
+  /** Value of interceptions thrown at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. Low is good, so the row at pctile p holds the (1 - p) quantile, the value a player with _pct = 100p has. `Float64` */
+  pass_int?: number | null;
+  /** Value of sacks taken at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. Low is good, so the row at pctile p holds the (1 - p) quantile, the value a player with _pct = 100p has. `Float64` */
+  sacked?: number | null;
+  /** Value of mean nflfastR CPOE (completion percentage over expected, in percentage points) at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. `Float64` */
+  cpoe?: number | null;
+  /** Value of mean nflfastR qb_epa per dropback at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. `Float64` */
+  qb_epa_play?: number | null;
+  /** Value of the EPA + CPOE composite (mean of the EPAplay and cpoe z-scores among qualifying passers) at this pctile among the season's qualifiers of the table (linear interpolation); passing rows only, null on the others. `Float64` */
+  epa_cpoe_composite?: number | null;
+  /** Value of boom rate (share of games more than one sd above the player's own per-game EPA/play mean) at this pctile among the season's qualifiers of the table (linear interpolation); set on passing, rushing and receiving rows. `Float64` */
+  boom_rate?: number | null;
+  /** Value of carries (the plays column) at this pctile among the season's qualifiers of the table (linear interpolation); rushing rows only, null on the others. `Float64` */
+  plays?: number | null;
+  /** Value of rushing touchdowns at this pctile among the season's qualifiers of the table (linear interpolation); rushing rows only, null on the others. `Float64` */
+  rushing_td?: number | null;
+  /** Value of fumbles (carries or targets on which a fumble occurred) at this pctile among the season's qualifiers of the table (linear interpolation); rushing and receiving rows, null on passing. Low is good, so the row at pctile p holds the (1 - p) quantile, the value a player with _pct = 100p has. `Float64` */
+  fumbles?: number | null;
+  /** Value of stuff rate (share of carries for 0 or fewer yards) at this pctile among the season's qualifiers of the table (linear interpolation); rushing rows only, null on the others. Low is good, so the row at pctile p holds the (1 - p) quantile, the value a player with _pct = 100p has. `Float64` */
+  stuff_rate?: number | null;
+  /** Value of receptions at this pctile among the season's qualifiers of the table (linear interpolation); receiving rows only, null on the others. `Float64` */
+  comp?: number | null;
+  /** Value of targets at this pctile among the season's qualifiers of the table (linear interpolation); receiving rows only, null on the others. `Float64` */
+  targets?: number | null;
+  /** Value of catch rate (receptions / targets, 0-1) at this pctile among the season's qualifiers of the table (linear interpolation); receiving rows only, null on the others. `Float64` */
+  catchpct?: number | null;
+  /** Season (START year, Int64) of the ladder, regular season. `Int64` */
+  season?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflReceiving` (`nfl_receiving`; sdv-py loader schema `load_nfl_receiving`). */
+export interface LoadNflReceivingRow {
+  /** ESPN team id (Int64) of the team the player's plays were for, via nfl-data's vendored crosswalk; a player traded mid-season has one row per team. `Int64` (an id) */
+  team_id?: string | null;
+  /** nflverse abbreviation of that team from the vendored 32-team crosswalk (the current franchise: a relocated club's old seasons read LV, LAC, LA). `String` */
+  pos_team?: string | null;
+  /** Team name from the vendored crosswalk (captured 2026-09-09), today's name rather than the season's (e.g. 'Houston Texans'). `String` */
+  team_name?: string | null;
+  /** Division of the team (e.g. 'AFC South') from the vendored crosswalk: today's alignment, not re-dated for 1999-2001. `String` */
+  division?: string | null;
+  /** 'AFC' or 'NFC' from the vendored crosswalk (today's alignment). `String` */
+  conference?: string | null;
+  /** Season (START year, Int64), regular season only. `Int64` */
+  season?: number | bigint | null;
+  /** nflverse gsis id of the receiver (String, e.g. '00-0039849'). `String` (an id) */
+  player_id?: string | null;
+  /** nflfastR's short name of the receiver (e.g. 'T.Johnson'), the first non-null on his targets for this team. `String` */
+  receiver_player_name?: string | null;
+  /** Targets: thrown passes (not sacks) naming this receiver on scrimmage plays that stood, for this team; same value as targets. `UInt32` */
+  plays?: number | null;
+  /** Games in which the receiver was targeted for this team. `UInt32` */
+  games?: number | null;
+  /** Games in which the team had a target in this table, i.e. its regular-season games played; the qualifier gate's denominator. `UInt32` */
+  team_games?: number | null;
+  /** Total EPA summed over the receiver's targets. `Float64` */
+  TEPA?: number | null;
+  /** EPA per target (TEPA / targets). `Float64` */
+  EPAplay?: number | null;
+  /** Receiving yards on the receiver's catches (nflfastR receiving_yards, yards_gained where that is null); incompletions add nothing. `Float64` */
+  yards?: number | null;
+  /** Share (0-1) of the receiver's targets with EPA > 0. `Float64` */
+  success?: number | null;
+  /** Receptions: targets that were completed passes (Float64 count). `Float64` */
+  comp?: number | null;
+  /** Targets: thrown passes (not sacks) naming this receiver for this team; 2003-2008 receivers on unnamed incompletions are filled from the play description as nflfastR's clean_pbp does. `UInt32` */
+  targets?: number | null;
+  /** Receiving touchdowns: targets that were passing touchdowns (nflfastR pass_touchdown; the column keeps the source flag's name). `Float64` */
+  passing_td?: number | null;
+  /** Targets on which nflfastR's fumble flag is set (a fumble occurred on the play; the flag does not say who fumbled). `Float64` */
+  fumbles?: number | null;
+  /** Catch rate, comp / targets (0-1). `Float64` */
+  catchpct?: number | null;
+  /** Targets per game (plays / games). `Float64` */
+  playsgame?: number | null;
+  /** EPA per game (TEPA / games, the games he was targeted in). `Float64` */
+  EPAgame?: number | null;
+  /** Receiving yards per target (yards / plays). `Float64` */
+  yardsplay?: number | null;
+  /** Receiving yards per game (yards / games). `Float64` */
+  yardsgame?: number | null;
+  /** Games with at least one target by the player for this team: the sample behind the five dispersion columns (equal to games in this league). `Int64` */
+  dispersion_games?: number | bigint | null;
+  /** Population sd (ddof = 0) of the player's per-game EPA per target (a game's EPA sum over his targets that game, divided by them) across dispersion_games; null under 3 games. `Float64` */
+  EPAplay_sd?: number | null;
+  /** Floor: 10th percentile of the player's per-game EPA per target across dispersion_games, linear interpolation (R type 7); null under 3 games. `Float64` */
+  EPAplay_p10?: number | null;
+  /** Ceiling: 90th percentile of the player's per-game EPA per target across dispersion_games, linear interpolation (R type 7); null under 3 games. `Float64` */
+  EPAplay_p90?: number | null;
+  /** Share of dispersion_games in which his EPA per target was more than one EPAplay_sd ABOVE his own unweighted per-game mean (not EPAplay); strict, so equal games are neither. Null under 3 games. `Float64` */
+  boom_rate?: number | null;
+  /** Share of dispersion_games in which his EPA per target was more than one EPAplay_sd BELOW his own unweighted per-game mean (not EPAplay); strict. Null under 3 games. `Float64` */
+  bust_rate?: number | null;
+  /** Rank of total EPA among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  TEPA_rank?: number | null;
+  /** Rank of EPA per game among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  EPAgame_rank?: number | null;
+  /** Rank of EPA per target among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  EPAplay_rank?: number | null;
+  /** Rank of success rate among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  success_rank?: number | null;
+  /** Rank of receptions among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  comp_rank?: number | null;
+  /** Rank of targets among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  targets_rank?: number | null;
+  /** Rank of catch rate among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  catchpct_rank?: number | null;
+  /** Rank of receiving yards among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  yards_rank?: number | null;
+  /** Rank of receiving touchdowns among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  passing_td_rank?: number | null;
+  /** Rank of fumbles (targets with a fumble) among this season's qualifiers (targets >= 1.875 x team_games), 1 = lowest (low is good), ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  fumbles_rank?: number | null;
+  /** Rank of yards per target among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  yardsplay_rank?: number | null;
+  /** Rank of yards per game among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  yardsgame_rank?: number | null;
+  /** Rank of boom rate among this season's qualifiers (targets >= 1.875 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  boom_rate_rank?: number | null;
+  /** Percentile (0-100) of total EPA among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  TEPA_pct?: number | null;
+  /** Percentile (0-100) of EPA per game among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  EPAgame_pct?: number | null;
+  /** Percentile (0-100) of EPA per target among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  EPAplay_pct?: number | null;
+  /** Percentile (0-100) of success rate among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  success_pct?: number | null;
+  /** Percentile (0-100) of receptions among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  comp_pct?: number | null;
+  /** Percentile (0-100) of targets among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  targets_pct?: number | null;
+  /** Percentile (0-100) of catch rate among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  catchpct_pct?: number | null;
+  /** Percentile (0-100) of receiving yards among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  yards_pct?: number | null;
+  /** Percentile (0-100) of receiving touchdowns among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  passing_td_pct?: number | null;
+  /** Percentile (0-100) of fumbles (targets with a fumble) among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = a lower value (low is good). Null for a non-qualifier. `Float64` */
+  fumbles_pct?: number | null;
+  /** Percentile (0-100) of yards per target among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  yardsplay_pct?: number | null;
+  /** Percentile (0-100) of yards per game among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  yardsgame_pct?: number | null;
+  /** Percentile (0-100) of boom rate among the qualifiers (targets >= 1.875 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  boom_rate_pct?: number | null;
+  /** Sample size behind EPAplay: the receiver's targets (0 where EPAplay is null). `Int64` */
+  EPAplay_n?: number | bigint | null;
+  /** Sample size behind success: the receiver's targets (0 where success is null). `Int64` */
+  success_n?: number | bigint | null;
+  /** Sample size behind yardsplay: the receiver's targets (0 where yardsplay is null). `Int64` */
+  yardsplay_n?: number | bigint | null;
+  /** Sample size behind catchpct: the receiver's targets (0 where catchpct is null). `Int64` */
+  catchpct_n?: number | bigint | null;
+  /** Sample size behind EPAgame: the games he was targeted in (0 where EPAgame is null). `Int64` */
+  EPAgame_n?: number | bigint | null;
+  /** Sample size behind yardsgame: the games he was targeted in (0 where yardsgame is null). `Int64` */
+  yardsgame_n?: number | bigint | null;
+  /** Sample size behind playsgame: the games he was targeted in (0 where playsgame is null). `Int64` */
+  playsgame_n?: number | bigint | null;
+  /** Always 'NFL': the college tables' Power / Group classification column, kept so a filter shared with the college tables works. `String` */
+  fbs_class?: string | null;
+  /** Position group from the season's nflverse roster (load_nfl_rosters position, joined on the gsis id): 'QB', 'RB' (RB and FB), 'WR', 'TE' or 'other'; null when the player has no roster row or is listed under two groups. `String` */
+  position_group?: string | null;
+  /** Percentile (0-100) of total EPA among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  TEPA_pos_pct?: number | null;
+  /** Percentile (0-100) of EPA per game among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  EPAgame_pos_pct?: number | null;
+  /** Percentile (0-100) of EPA per target among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  EPAplay_pos_pct?: number | null;
+  /** Percentile (0-100) of success rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  success_pos_pct?: number | null;
+  /** Percentile (0-100) of receptions among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  comp_pos_pct?: number | null;
+  /** Percentile (0-100) of targets among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  targets_pos_pct?: number | null;
+  /** Percentile (0-100) of catch rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  catchpct_pos_pct?: number | null;
+  /** Percentile (0-100) of receiving yards among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  yards_pos_pct?: number | null;
+  /** Percentile (0-100) of receiving touchdowns among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  passing_td_pos_pct?: number | null;
+  /** Percentile (0-100) of fumbles (targets with a fumble) among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = a lower value (low is good). Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  fumbles_pos_pct?: number | null;
+  /** Percentile (0-100) of yards per target among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  yardsplay_pos_pct?: number | null;
+  /** Percentile (0-100) of yards per game among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  yardsgame_pos_pct?: number | null;
+  /** Percentile (0-100) of boom rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  boom_rate_pos_pct?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflRollingWindows` (`nfl_rolling_windows`; sdv-py loader schema `load_nfl_rolling_windows`). */
+export interface LoadNflRollingWindowsRow {
+  /** Season (START year, Int64) the rows run through; only entities with an event in this season appear. `Int64` */
+  season?: number | bigint | null;
+  /** 'player' (dropback, target and carry windows) or 'team' (play windows). `String` */
+  entity_type?: string | null;
+  /** ESPN athlete id on player rows, ESPN team id on team rows; String, as published and as rolling_windows emits it. `String` (an id) */
+  entity_id?: string | null;
+  /** Name on the entity's latest event: the player's name as the ESPN pbp carries it (e.g. 'Josh Allen') or the team's display name (e.g. 'Atlanta Falcons'). `String` */
+  entity_name?: string | null;
+  /** ESPN team id of the offense on the entity's latest event, so a traded player carries his current team (published as String, cast to Int64); equals entity_id on team rows. `Int64` (an id) */
+  team_id?: string | null;
+  /** Value the window averages: 'epa' (EPA per event) or 'success_rate' (share of events that are an EPA success, the pbp's EPA_success flag). `String` */
+  metric?: string | null;
+  /** Event the window counts: 'dropback' (the pbp's pass flag, sacks included), 'target', 'carry' (the pbp's rush flag) or 'play' (every counted offensive play of a team). `String` */
+  window_unit?: string | null;
+  /** Window size in window_unit events: dropback 50 / 100 / 300, target 30 / 60, carry 50 / 100, play 150 / 300 (sdv-py rolling_windows.WINDOWS). `Int64` */
+  window_n?: number | bigint | null;
+  /** Mean of the entity's last window_n events through the season (over fewer when the history is shorter; see n). `Float64` */
+  cur?: number | null;
+  /** Mean of the window_n events immediately before cur's window; null unless a full window of earlier history (back to 2002) exists. `Float64` */
+  prev?: number | null;
+  /** Mean of the window_n events immediately before the season began, the entity's form entering it (no event of this season); null unless that full window exists. `Float64` */
+  season_start?: number | null;
+  /** Mean of every event before cur's window back to 2002, this season's earlier events included; null unless at least window_n such events exist. `Float64` */
+  career_baseline?: number | null;
+  /** cur minus prev, rounded to 12 decimals; null when prev is. `Float64` */
+  delta_prev?: number | null;
+  /** cur minus season_start, rounded to 12 decimals; null when season_start is. `Float64` */
+  delta_season?: number | null;
+  /** cur minus career_baseline, rounded to 12 decimals; null when career_baseline is. `Float64` */
+  delta_career?: number | null;
+  /** Rank of delta_prev among qualified rows with a prev that share entity_type, window_unit, window_n and metric (1 = biggest riser, ties share the lowest rank); null otherwise. `Int64` */
+  delta_prev_rank?: number | bigint | null;
+  /** Events in cur's window: window_n, or fewer when the entity's history is shorter. `Int64` */
+  n?: number | bigint | null;
+  /** True when n equals window_n (the window is full); filter on it before building a hottest list. `Boolean` */
+  qualified?: boolean | null;
+  /** Date of the entity's latest event: its game's kickoff day in US/Eastern (from nfl-raw's ESPN crosswalk). `Date` */
+  last_event_date?: Date | null;
+  /** Date of the season's latest event (US/Eastern kickoff day), the cutoff every row is computed through; one value per asset. `Date` */
+  as_of_date?: Date | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflRushing` (`nfl_rushing`; sdv-py loader schema `load_nfl_rushing`). */
+export interface LoadNflRushingRow {
+  /** ESPN team id (Int64) of the team the player's plays were for, via nfl-data's vendored crosswalk; a player traded mid-season has one row per team. `Int64` (an id) */
+  team_id?: string | null;
+  /** nflverse abbreviation of that team from the vendored 32-team crosswalk (the current franchise: a relocated club's old seasons read LV, LAC, LA). `String` */
+  pos_team?: string | null;
+  /** Team name from the vendored crosswalk (captured 2026-09-09), today's name rather than the season's (e.g. 'Houston Texans'). `String` */
+  team_name?: string | null;
+  /** Division of the team (e.g. 'AFC South') from the vendored crosswalk: today's alignment, not re-dated for 1999-2001. `String` */
+  division?: string | null;
+  /** 'AFC' or 'NFC' from the vendored crosswalk (today's alignment). `String` */
+  conference?: string | null;
+  /** Season (START year, Int64), regular season only. `Int64` */
+  season?: number | bigint | null;
+  /** nflverse gsis id of the rusher (String, e.g. '00-0039373'). `String` (an id) */
+  player_id?: string | null;
+  /** nflfastR's short name of the rusher (e.g. 'A.Estime'), the first non-null on his carries for this team. `String` */
+  rusher_player_name?: string | null;
+  /** Carries: designed rushes (nflfastR rush_attempt, QB scrambles excluded since they count as dropbacks) on scrimmage plays that stood, for this team. `UInt32` */
+  plays?: number | null;
+  /** Games in which the player had a carry for this team. `UInt32` */
+  games?: number | null;
+  /** Games in which the team had a carry in this table, i.e. its regular-season games played; the qualifier gate's denominator. `UInt32` */
+  team_games?: number | null;
+  /** Total EPA summed over the player's carries. `Float64` */
+  TEPA?: number | null;
+  /** EPA per carry (TEPA / carries). `Float64` */
+  EPAplay?: number | null;
+  /** Rushing yards on the player's carries (nflfastR rushing_yards, yards_gained where that is null). `Float64` */
+  yards?: number | null;
+  /** Share (0-1) of the player's carries with EPA > 0. `Float64` */
+  success?: number | null;
+  /** Rushing touchdowns: carries that were rushing touchdowns (nflfastR rush_touchdown). `Float64` */
+  rushing_td?: number | null;
+  /** Carries on which nflfastR's fumble flag is set (a fumble occurred on the play; the flag does not say who fumbled). `Float64` */
+  fumbles?: number | null;
+  /** Carries per game (plays / games). `Float64` */
+  playsgame?: number | null;
+  /** EPA per game (TEPA / games, the games he had a carry in). `Float64` */
+  EPAgame?: number | null;
+  /** Rushing yards per carry (yards / plays). `Float64` */
+  yardsplay?: number | null;
+  /** Rushing yards per game (yards / games). `Float64` */
+  yardsgame?: number | null;
+  /** Games with at least one carry by the player for this team: the sample behind the five dispersion columns (equal to games in this league). `Int64` */
+  dispersion_games?: number | bigint | null;
+  /** Population sd (ddof = 0) of the player's per-game EPA per carry (a game's EPA sum over his carries that game, divided by them) across dispersion_games; null under 3 games. `Float64` */
+  EPAplay_sd?: number | null;
+  /** Floor: 10th percentile of the player's per-game EPA per carry across dispersion_games, linear interpolation (R type 7); null under 3 games. `Float64` */
+  EPAplay_p10?: number | null;
+  /** Ceiling: 90th percentile of the player's per-game EPA per carry across dispersion_games, linear interpolation (R type 7); null under 3 games. `Float64` */
+  EPAplay_p90?: number | null;
+  /** Share of dispersion_games in which his EPA per carry was more than one EPAplay_sd ABOVE his own unweighted per-game mean (not EPAplay); strict, so equal games are neither. Null under 3 games. `Float64` */
+  boom_rate?: number | null;
+  /** Share of dispersion_games in which his EPA per carry was more than one EPAplay_sd BELOW his own unweighted per-game mean (not EPAplay); strict. Null under 3 games. `Float64` */
+  bust_rate?: number | null;
+  /** Share (0-1) of his carries that gained 4 or fewer yards, losses included (Football Outsiders' line cut-point); the three tier shares sum to 1. `Float64` */
+  line_yards_share?: number | null;
+  /** Share (0-1) of his carries that gained 5-10 yards (Football Outsiders' second level). `Float64` */
+  second_level_share?: number | null;
+  /** Share (0-1) of his carries that gained 11 or more yards (Football Outsiders' open field). `Float64` */
+  open_field_share?: number | null;
+  /** Share (0-1) of his carries for 0 or fewer yards; low is good. `Float64` */
+  stuff_rate?: number | null;
+  /** EPA per carry with the score within 8 points at the snap (nflfastR score_differential, the offense's margin before the play); null with no such carry. `Float64` */
+  EPAplay_one_score?: number | null;
+  /** Carries behind EPAplay_one_score (score within 8 at the snap). `Int64` */
+  EPAplay_one_score_n?: number | bigint | null;
+  /** EPA per carry with the score margin over 8 points at the snap; null with no such carry. `Float64` */
+  EPAplay_not_one_score?: number | null;
+  /** Carries behind EPAplay_not_one_score; the two _n columns sum to plays. `Int64` */
+  EPAplay_not_one_score_n?: number | bigint | null;
+  /** Rank of total EPA among this season's qualifiers (carries >= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  TEPA_rank?: number | null;
+  /** Rank of EPA per game among this season's qualifiers (carries >= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  EPAgame_rank?: number | null;
+  /** Rank of EPA per carry among this season's qualifiers (carries >= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  EPAplay_rank?: number | null;
+  /** Rank of success rate among this season's qualifiers (carries >= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  success_rank?: number | null;
+  /** Rank of carries among this season's qualifiers (carries >= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  plays_rank?: number | null;
+  /** Rank of rushing yards among this season's qualifiers (carries >= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  yards_rank?: number | null;
+  /** Rank of rushing touchdowns among this season's qualifiers (carries >= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  rushing_td_rank?: number | null;
+  /** Rank of fumbles (carries with a fumble) among this season's qualifiers (carries >= 6.25 x team_games), 1 = lowest (low is good), ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  fumbles_rank?: number | null;
+  /** Rank of yards per carry among this season's qualifiers (carries >= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  yardsplay_rank?: number | null;
+  /** Rank of yards per game among this season's qualifiers (carries >= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  yardsgame_rank?: number | null;
+  /** Rank of boom rate among this season's qualifiers (carries >= 6.25 x team_games), 1 = highest, ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  boom_rate_rank?: number | null;
+  /** Rank of stuff rate among this season's qualifiers (carries >= 6.25 x team_games), 1 = lowest (low is good), ties averaged; null for a non-qualifier or a null metric. `Float64` */
+  stuff_rate_rank?: number | null;
+  /** Percentile (0-100) of total EPA among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  TEPA_pct?: number | null;
+  /** Percentile (0-100) of EPA per game among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  EPAgame_pct?: number | null;
+  /** Percentile (0-100) of EPA per carry among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  EPAplay_pct?: number | null;
+  /** Percentile (0-100) of success rate among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  success_pct?: number | null;
+  /** Percentile (0-100) of carries among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  plays_pct?: number | null;
+  /** Percentile (0-100) of rushing yards among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  yards_pct?: number | null;
+  /** Percentile (0-100) of rushing touchdowns among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  rushing_td_pct?: number | null;
+  /** Percentile (0-100) of fumbles (carries with a fumble) among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = a lower value (low is good). Null for a non-qualifier. `Float64` */
+  fumbles_pct?: number | null;
+  /** Percentile (0-100) of yards per carry among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  yardsplay_pct?: number | null;
+  /** Percentile (0-100) of yards per game among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  yardsgame_pct?: number | null;
+  /** Percentile (0-100) of boom rate among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = better. Null for a non-qualifier. `Float64` */
+  boom_rate_pct?: number | null;
+  /** Percentile (0-100) of stuff rate among the qualifiers (carries >= 6.25 x team_games) that have it, Weibull 100 * (n + 1 - rank) / (n + 1); higher = a lower value (low is good). Null for a non-qualifier. `Float64` */
+  stuff_rate_pct?: number | null;
+  /** Sample size behind EPAplay: the player's carries (0 where EPAplay is null). `Int64` */
+  EPAplay_n?: number | bigint | null;
+  /** Sample size behind success: the player's carries (0 where success is null). `Int64` */
+  success_n?: number | bigint | null;
+  /** Sample size behind yardsplay: the player's carries (0 where yardsplay is null). `Int64` */
+  yardsplay_n?: number | bigint | null;
+  /** Sample size behind EPAgame: the games he had a carry in (0 where EPAgame is null). `Int64` */
+  EPAgame_n?: number | bigint | null;
+  /** Sample size behind yardsgame: the games he had a carry in (0 where yardsgame is null). `Int64` */
+  yardsgame_n?: number | bigint | null;
+  /** Sample size behind playsgame: the games he had a carry in (0 where playsgame is null). `Int64` */
+  playsgame_n?: number | bigint | null;
+  /** Always 'NFL': the college tables' Power / Group classification column, kept so a filter shared with the college tables works. `String` */
+  fbs_class?: string | null;
+  /** Position group from the season's nflverse roster (load_nfl_rosters position, joined on the gsis id): 'QB', 'RB' (RB and FB), 'WR', 'TE' or 'other'; null when the player has no roster row or is listed under two groups. `String` */
+  position_group?: string | null;
+  /** Percentile (0-100) of total EPA among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  TEPA_pos_pct?: number | null;
+  /** Percentile (0-100) of EPA per game among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  EPAgame_pos_pct?: number | null;
+  /** Percentile (0-100) of EPA per carry among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  EPAplay_pos_pct?: number | null;
+  /** Percentile (0-100) of success rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  success_pos_pct?: number | null;
+  /** Percentile (0-100) of carries among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  plays_pos_pct?: number | null;
+  /** Percentile (0-100) of rushing yards among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  yards_pos_pct?: number | null;
+  /** Percentile (0-100) of rushing touchdowns among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  rushing_td_pos_pct?: number | null;
+  /** Percentile (0-100) of fumbles (carries with a fumble) among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = a lower value (low is good). Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  fumbles_pos_pct?: number | null;
+  /** Percentile (0-100) of yards per carry among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  yardsplay_pos_pct?: number | null;
+  /** Percentile (0-100) of yards per game among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  yardsgame_pos_pct?: number | null;
+  /** Percentile (0-100) of boom rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = better. Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  boom_rate_pos_pct?: number | null;
+  /** Percentile (0-100) of stuff rate among the qualifiers in the same position_group, from their _rank on the same Weibull formula; higher = a lower value (low is good). Null for a non-qualifier, a null position_group or a group with under 10 qualifiers. `Float64` */
+  stuff_rate_pos_pct?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflTeamAdjustmentLedger` (`nfl_team_adjustment_ledger`; sdv-py loader schema `load_nfl_team_adjustment_ledger`). */
+export interface LoadNflTeamAdjustmentLedgerRow {
+  /** Season (START year, Int64) of the game. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN season-type code; always 2 (regular season), the summaries' span. `Int64` */
+  season_type?: number | bigint | null;
+  /** Week of the regular season. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN event id (Int64) from nfl-raw's crosswalk; null where the crosswalk has none (some 1999 games). From 2002 every game must have one or the season fails. `Int64` (an id) */
+  game_id?: string | null;
+  /** nflverse game id, e.g. '2026_01_ATL_PIT'. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** ESPN team id (Int64) of the team the row describes (stage 06's key). `Int64` (an id) */
+  team_id?: string | null;
+  /** The team's nflverse abbreviation (current franchise). `String` */
+  pos_team?: string | null;
+  /** ESPN team id (Int64) of the opponent. `Int64` (an id) */
+  opponent_id?: string | null;
+  /** 'home', 'away' or 'neutral' for the team in this game (the fit has no home term, so the row records it). `String` */
+  site?: string | null;
+  /** The team's offensive plays in the fit in this game (garbage time excluded). `Int64` */
+  off_plays?: number | bigint | null;
+  /** The team's defensive plays in the fit in this game, i.e. the opponent's off_plays. `Int64` */
+  def_plays?: number | bigint | null;
+  /** Offensive EPA per play on those plays, unadjusted; null when the team has no offensive fit play in the game. `Float64` */
+  raw_off_epa?: number | null;
+  /** EPA per play allowed on those plays, unadjusted; null when the team has no defensive fit play in the game. `Float64` */
+  raw_def_epa?: number | null;
+  /** raw_off_epa - raw_def_epa. `Float64` */
+  raw_net_epa?: number | null;
+  /** The opponent's fitted offensive strength, EPA per play (what the defense is credited for facing). `Float64` */
+  off_strength_faced?: number | null;
+  /** The opponent's fitted defensive strength, EPA per play allowed. `Float64` */
+  def_strength_faced?: number | null;
+  /** off_strength_faced - def_strength_faced: what the schedule term adds to this game's raw net; positive = a strong opponent. `Float64` */
+  schedule_adj?: number | null;
+  /** Adjusted offensive EPA per play for the game: raw_off_epa - def_strength_faced. `Float64` */
+  adj_off_epa?: number | null;
+  /** Adjusted EPA per play allowed for the game: raw_def_epa - off_strength_faced. `Float64` */
+  adj_def_epa?: number | null;
+  /** adj_off_epa - adj_def_epa (= raw_net_epa + schedule_adj). `Float64` */
+  adj_net_epa?: number | null;
+  /** The game's weight in the team's season offensive mean: 1 / games with offensive fit plays. `Float64` */
+  off_weight?: number | null;
+  /** The game's weight in the season defensive mean; differs from off_weight when a game has fit plays on one side only. `Float64` */
+  def_weight?: number | null;
+  /** The game's raw part of the season value: off_weight * raw_off_epa - def_weight * raw_def_epa. `Float64` */
+  raw_contribution?: number | null;
+  /** The game's schedule part of the season value: def_weight * off_strength_faced - off_weight * def_strength_faced. `Float64` */
+  schedule_contribution?: number | null;
+  /** raw_contribution + schedule_contribution; sums to net_adj_epa over the team's games. `Float64` */
+  contribution?: number | null;
+  /** The team's season value repeated on each of its rows: nfl_team_summaries' net_adj_epa (Adj EPA/Play). `Float64` */
+  net_adj_epa?: number | null;
+  /** The team's season value refit without this game (every team moves; this is the row's team); null when the team would keep fewer than two games. Not reconciled by the gate. `Float64` */
+  loo_net_adj_epa?: number | null;
+  /** net_adj_epa - loo_net_adj_epa: how far this game moved the team's season value. `Float64` */
+  game_influence?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nfl.loadNflTeamOpponentSplits` (`nfl_team_opponent_splits`; sdv-py loader schema `load_nfl_team_opponent_splits`). */
+export interface LoadNflTeamOpponentSplitsRow {
+  /** Season (START year, Int64) of the game. `Int64` */
+  season?: number | bigint | null;
+  /** ESPN team id (Int64) of the team the row describes, via nfl-data's vendored crosswalk. `Int64` (an id) */
+  team_id?: string | null;
+  /** ESPN team id (Int64) of its opponent. `Int64` (an id) */
+  opponent_id?: string | null;
+  /** ESPN event id (Int64) from nfl-raw's crosswalk/games.json; null where the crosswalk has no event (the 14 week-1 games of 1999). `Int64` (an id) */
+  game_id?: string | null;
+  /** Mean EPA over the team's scrimmage plays in the game (pass / run plays that stood, with an EPA). `Float64` */
+  epa_per_play?: number | null;
+  /** Share (0-1) of those plays with EPA > 0. `Float64` */
+  success_rate?: number | null;
+  /** The team's final score. `Int64` */
+  points_for?: number | bigint | null;
+  /** The opponent's final score. `Int64` */
+  points_against?: number | bigint | null;
+  /** Scrimmage plays behind epa_per_play. `Int64` */
+  plays?: number | bigint | null;
+  /** True when the team is the designated home team (true at a neutral site too). `Boolean` */
+  is_home?: boolean | null;
+  /** Week of the regular season. `Int64` */
+  week?: number | bigint | null;
+  /** ESPN season-type code; 2 (regular season) on every row. `Int64` */
+  season_type?: number | bigint | null;
+  /** nflverse game id, e.g. '2026_01_KC_LAC'. `String` (an id) */
+  nflverse_game_id?: string | null;
+  /** Dropbacks (throws, sacks, scrambles) behind epa_per_pass: the season grid's pass flag. `Int64` */
+  pass_plays?: number | bigint | null;
+  /** Designed rushes behind epa_per_rush: the season grid's rush flag. `Int64` */
+  rush_plays?: number | bigint | null;
+  /** Mean EPA per dropback in the game; null when the team had none. `Float64` */
+  epa_per_pass?: number | null;
+  /** Mean EPA per designed rush in the game; null when the team had none. `Float64` */
+  epa_per_rush?: number | null;
+  /** Share (0-1) of the team's dropbacks with EPA > 0; null when it had none. `Float64` */
+  success_rate_pass?: number | null;
+  /** Share (0-1) of the team's designed rushes with EPA > 0; null when it had none. `Float64` */
+  success_rate_rush?: number | null;
+  /** True when both teams are in the same conference (AFC or NFC) per the vendored crosswalk, with Seattle in the AFC through 2001; ESPN's conferenceCompetition is false on every NFL game, so it is not used. `Boolean` */
+  is_conference_game?: boolean | null;
+  /** ESPN's neutral-site flag (e.g. international games) from nfl-raw's crosswalk; null where the crosswalk has no event. `Boolean` */
+  neutral_site?: boolean | null;
+  /** Kickoff's calendar day in US/Eastern, from the same crosswalk row; null where it has none. `Date` */
+  game_date?: Date | null;
+  /** points_for > points_against; null for a tie. `Boolean` */
+  win?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

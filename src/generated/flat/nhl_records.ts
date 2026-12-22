@@ -1310,7 +1310,8 @@ const SKATER_CAREER_LEADERS_DEF: WrapperDef = {
   "pathParams": [],
   "queryParams": [],
   "parser": "parse_nhl_records",
-  "returnsSchema": "native/nhl_records/skater_career_leaders"
+  "returnsSchema": "native/nhl_records/skater_career_leaders",
+  "deprecated": "[object Object]"
 };
 
 /**
@@ -1322,9 +1323,13 @@ const SKATER_CAREER_LEADERS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlRecordsSkaterCareerLeaders({});
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-records
+ * @deprecated [object Object]
  */
 export const nhlRecordsSkaterCareerLeaders: Wrapper<Row[], NhlRecordsSkaterCareerLeadersParams> = (params: WrapperParams = {}) => callFlat(SKATER_CAREER_LEADERS_DEF, params);
-/** snake_case alias of {@link nhlRecordsSkaterCareerLeaders} (py/R parity). */
+/**
+ * snake_case alias of {@link nhlRecordsSkaterCareerLeaders} (py/R parity).
+ * @deprecated [object Object]
+ */
 export const nhl_records_skater_career_leaders = nhlRecordsSkaterCareerLeaders;
 
 const SKATER_CAREER_STATS_DEF: WrapperDef = {
@@ -1333,7 +1338,7 @@ const SKATER_CAREER_STATS_DEF: WrapperDef = {
   "api": "nhl_records",
   "host": "https://records.nhl.com/site/api",
   "scope": "universal",
-  "path": "/skater-career-statistics",
+  "path": "/skater-career-scoring-regular-season",
   "pathParams": [],
   "queryParams": [],
   "parser": "parse_nhl_records",
@@ -1343,7 +1348,7 @@ const SKATER_CAREER_STATS_DEF: WrapperDef = {
 /**
  * NHL Records — skater career stats.
  *
- * **Endpoint:** `GET https://records.nhl.com/site/api/skater-career-statistics`
+ * **Endpoint:** `GET https://records.nhl.com/site/api/skater-career-scoring-regular-season`
  *
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.

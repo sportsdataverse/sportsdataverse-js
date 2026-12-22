@@ -1416,7 +1416,8 @@ const WHERE_TO_WATCH_DEF: WrapperDef = {
   "pathParams": [],
   "queryParams": [],
   "parser": "parse_nhl_web_flat",
-  "returnsSchema": "native/nhl_api_web/where_to_watch"
+  "returnsSchema": "native/nhl_api_web/where_to_watch",
+  "deprecated": "[object Object]"
 };
 
 /**
@@ -1428,7 +1429,11 @@ const WHERE_TO_WATCH_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.nhl.nhlWhereToWatch({});
  * @see https://js.sportsdataverse.org/docs/nhl/reference/native#native-api--nhl-api-web-game-feed
+ * @deprecated [object Object]
  */
 export const nhlWhereToWatch: Wrapper<Row[], NhlWhereToWatchParams> = (params: WrapperParams = {}) => callFlat(WHERE_TO_WATCH_DEF, params);
-/** snake_case alias of {@link nhlWhereToWatch} (py/R parity). */
+/**
+ * snake_case alias of {@link nhlWhereToWatch} (py/R parity).
+ * @deprecated [object Object]
+ */
 export const nhl_where_to_watch = nhlWhereToWatch;

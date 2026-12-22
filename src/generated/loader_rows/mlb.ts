@@ -25,7 +25,7 @@ export interface LoadMlbRe24MatrixRow {
 export interface LoadMlbWeTableRow {
   /** Inning number with the ninth and every extra inning collapsed into 9, so extras share the ninth-inning win-expectancy cells. `Int64` */
   inning_capped?: number | bigint | null;
-  /** `String` */
+  /** Half of the inning in which the plate appearance occurred, either "top" (away team batting) or "bottom" (home team batting). `String` */
   half?: string | null;
   /** Three-character pre-play base occupancy where each slot carries its base number when occupied and an underscore when empty, so ___ is bases empty and 123 is bases loaded. `String` */
   base_state?: string | null;
@@ -51,7 +51,7 @@ export interface LoadMlbWpaRow {
   game_id?: string | null;
   /** Zero-based index of the at-bat within the game. `Int64` */
   at_bat_index?: number | bigint | null;
-  /** `Float64` */
+  /** Change in the home team's win expectancy on the play, read from that season's win-expectancy table (e.g., 0.0216). One row per plate appearance plus one terminal row per game, with no nulls. `Float64` */
   wpa?: number | null;
   /** Season year. `Int64` */
   season?: number | bigint | null;
@@ -161,7 +161,7 @@ export interface LoadMlbPitchesRow {
   spin_rate?: number | null;
   /** Release extension toward the plate in feet. Later than the rest of `pitchData`: measured 0% through 2016 and ~100% from 2017, so it is null for the 2007-2016 PITCHf/x seasons that do carry speed and spin. `Float64` */
   extension?: number | null;
-  /** Horizontal location crossing the plate in feet from the plate's centre, catcher's view. statsapi `pitchData`, measured fill: ~0% before 2007, 45.7% in 2007 (mid-season PITCHf/x rollout across ballparks), 96.6% in 2008, ~100% from 2015. Null for pitches the system never tracked. `Float64` */
+  /** Horizontal location crossing the plate in feet from the plate's center, catcher's view. statsapi `pitchData`, measured fill: ~0% before 2007, 45.7% in 2007 (mid-season PITCHf/x rollout across ballparks), 96.6% in 2008, ~100% from 2015. Null for pitches the system never tracked. `Float64` */
   px?: number | null;
   /** Height crossing the plate in feet above the ground. statsapi `pitchData`, measured fill: ~0% before 2007, 45.7% in 2007 (mid-season PITCHf/x rollout across ballparks), 96.6% in 2008, ~100% from 2015. Null for pitches the system never tracked. `Float64` */
   pz?: number | null;
@@ -173,12 +173,32 @@ export interface LoadMlbPitchesRow {
   launch_speed?: number | null;
   /** Vertical launch angle in degrees. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. `Float64` */
   launch_angle?: number | null;
-  /** Batted-ball distance travelled in feet. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. `Float64` */
+  /** Batted-ball distance traveled in feet. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. `Float64` */
   total_distance?: number | null;
   /** Batted-ball trajectory (`ground_ball`, `line_drive`, `fly_ball`, `popup`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. `String` */
   trajectory?: string | null;
   /** Scorer's contact-quality grade (`soft`, `medium`, `hard`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. `String` */
   hardness?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbOfficials` (`mlb_officials`; sdv-py loader schema `load_mlb_officials`). */
+export interface LoadMlbOfficialsRow {
+  /** MLB season year the game belongs to. `Int64` */
+  season?: number | bigint | null;
+  /** Official game date (YYYY-MM-DD, local to the venue). `String` */
+  game_date?: string | null;
+  /** statsapi game-type code (`R` regular season, `F` wild card, `D` division series, `L` league championship series, `W` World Series). `String` */
+  game_type?: string | null;
+  /** statsapi game identifier; the join key to every other MLB release. `Int64` (an id) */
+  game_pk?: string | null;
+  /** statsapi person id of the umpire. `Int64` (an id) */
+  official_id?: string | null;
+  /** Umpire's full name. `String` */
+  official_name?: string | null;
+  /** Position worked (`Home Plate`, `First Base`, `Second Base`, `Third Base`, and `Left Field` / `Right Field` in six-umpire crews). `String` */
+  official_position?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -813,7 +833,7 @@ export interface LoadNcaaBaseballRostersRow {
   weight?: number | bigint | null;
   /** `String` */
   hometown?: string | null;
-  /** `String` */
+  /** High school the player attended, as listed on the roster (e.g., "East Ridge"); sometimes includes the city and state, and null when not reported. `String` */
   high_school?: string | null;
   /** Games played. `Int64` */
   games_played?: number | bigint | null;
@@ -1351,11 +1371,11 @@ export interface LoadMlbParkDimensionsRow {
   left_line_ft?: number | null;
   /** Distance in feet from home plate to the fence at MLB's left-field marker. `Int32` */
   left_ft?: number | null;
-  /** Distance in feet from home plate to the fence at MLB's left-centre marker; a park may re-label which point this is (Oracle Park's reads 364 through 2019, then the 399 ft deep left-centre). `Int32` */
+  /** Distance in feet from home plate to the fence at MLB's left-center marker; a park may re-label which point this is (Oracle Park's reads 364 through 2019, then the 399 ft deep left-center). `Int32` */
   left_center_ft?: number | null;
-  /** Distance in feet from home plate to the fence in straightaway centre field. `Int32` */
+  /** Distance in feet from home plate to the fence in straightaway center field. `Int32` */
   center_ft?: number | null;
-  /** Distance in feet from home plate to the fence at MLB's right-centre marker. `Int32` */
+  /** Distance in feet from home plate to the fence at MLB's right-center marker. `Int32` */
   right_center_ft?: number | null;
   /** Distance in feet from home plate to the fence at MLB's right-field marker. `Int32` */
   right_ft?: number | null;
@@ -1367,7 +1387,7 @@ export interface LoadMlbParkDimensionsRow {
   turf_type?: string | null;
   /** Roof: "Open", "Retractable" or "Dome". `String` */
   roof_type?: string | null;
-  /** MLB's azimuthAngle: degrees clockwise from north of the line from home plate to centre field (Fenway Park 45, Progressive Field 0). `Float64` */
+  /** MLB's azimuthAngle: degrees clockwise from north of the line from home plate to center field (Fenway Park 45, Progressive Field 0). `Float64` */
   azimuth_deg?: number | null;
   /** Elevation of the venue in feet above sea level. `Int32` */
   elevation_ft?: number | null;
@@ -1377,6 +1397,96 @@ export interface LoadMlbParkDimensionsRow {
   longitude?: number | null;
   /** Null unless a curated correction applies to the row; then which columns changed, from what to what, why, and the citation. `String` */
   notes?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbDepthCharts` (`espn_mlb_depthcharts`; sdv-py loader schema `load_mlb_depth_charts`). */
+export interface LoadMlbDepthChartsRow {
+  /** Date of the daily snapshot the row belongs to; one ESPN depth chart per team per as_of_date, so filter to one date (the latest is the current chart). `Date` */
+  as_of_date?: Date | null;
+  /** League slug of the source ESPN depth chart, always 'mlb'. `String` */
+  league?: string | null;
+  /** ESPN season, the calendar year of the MLB season (2026). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN season type in the team's payload at capture: 2 regular season (rows through 2026-11-11), 3 postseason (2026-09-29 to 11-12), 4 offseason (from 2026-11-13); teams can differ on the same date. `Int64` */
+  season_type?: number | bigint | null;
+  /** ESPN MLB team id of the depth chart (Int64, e.g. 1 for the Baltimore Orioles). `Int64` (an id) */
+  team_id?: string | null;
+  /** Full team name as ESPN displays it (e.g. 'Baltimore Orioles', 'Athletics'). `String` */
+  team_display_name?: string | null;
+  /** ESPN team abbreviation (e.g. 'BAL', 'ATH'). `String` */
+  team_abbreviation?: string | null;
+  /** ESPN depth-chart group id; MLB teams publish a single group, 1. `Int64` (an id) */
+  group_id?: string | null;
+  /** Name of the ESPN depth-chart group, 'Depth Chart' for every MLB row. `String` */
+  group_name?: string | null;
+  /** Lower-case position key of the slot on the chart (p, rp, cl, c, 1b, 2b, 3b, ss, lf, cf, rf, dh). `String` */
+  position_slot?: string | null;
+  /** ESPN position id of the slot (1 P, 0 RP, 17 CL, 2 C, 3 1B, 4 2B, 5 3B, 6 SS, 7 LF, 8 CF, 9 RF, 10 DH). `Int64` (an id) */
+  position_id?: string | null;
+  /** Upper-case position abbreviation of the slot (P, RP, CL, C, 1B, 2B, 3B, SS, LF, CF, RF, DH). `String` */
+  position_abbreviation?: string | null;
+  /** Full position name of the slot (e.g. 'Relief Pitcher', 'First Baseman'). On 2026-09-22 ESPN served the field spots as 'First Base', 'Center Field' and so on, so group on position_slot. `String` */
+  position_name?: string | null;
+  /** Order of the athlete within the slot, 1 = first listed (up to 17, in the rp slot, in 2026); a player can hold several slots on one day. `Int64` */
+  depth_rank?: number | bigint | null;
+  /** ESPN athlete id of the listed player (Int64). `Int64` (an id) */
+  athlete_id?: string | null;
+  /** Player's full name as ESPN displays it. `String` */
+  athlete_display_name?: string | null;
+  /** Player's abbreviated name as ESPN displays it (e.g. 'A. Ashby'). `String` */
+  athlete_short_name?: string | null;
+  /** ESPN's payload timestamp at capture, ISO 8601 UTC text. In 2026 it falls inside that day's capture run (e.g. '2026-09-08T17:05:42Z'; the 2026-12-08 run ended past midnight UTC), so it marks when ESPN served the chart, not a last-edited time. `String` */
+  espn_timestamp?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadNcaaSoftballEspnTeamCrosswalk` (`ncaa_softball_crosswalk`; sdv-py loader schema `load_ncaa_softball_espn_team_crosswalk`). */
+export interface LoadNcaaSoftballEspnTeamCrosswalkRow {
+  /** Season of the team-season (the spring year, Int64), 1982-2025. `Int64` */
+  season?: number | bigint | null;
+  /** stats.ncaa.org org id of the school (Int64): stable across seasons (not a per-season team id), the same id space as the ncaa_org team_id in sdv-reference-data's ncaa_softball groups tables. `Int64` (an id) */
+  ncaa_team_id?: string | null;
+  /** stats.ncaa.org per-season team id; always null for softball, since the softball source has none (the column keeps the baseball crosswalk's layout). `Int64` (an id) */
+  ncaa_season_team_id?: string | null;
+  /** stats.ncaa.org's name for the school as given in the source scrape; one name per school across all its seasons here (e.g. 'Ball St.', 'App State'). `String` */
+  ncaa_team?: string | null;
+  /** stats.ncaa.org's conference label for the team-season. The scrape writes today's conference names into past seasons (Arizona reads 'Pac-12' from 1997); '-' means none listed, and a few independents carry the school's own name or 'DI Independent'. `String` */
+  ncaa_conference?: string | null;
+  /** SDV group id of the team's conference that season (e.g. 'ncaa_softball:sec'), mapped from ncaa_conference; null for an independent or a '-' label. `String` (an id) */
+  conference_id?: string | null;
+  /** ESPN college-softball team id (Int64, cast from the published numeric string), e.g. 560 for Alabama; one ESPN id per school across seasons. Null for the 41 unmatched team-seasons. `Int64` (an id) */
+  espn_team_id?: string | null;
+  /** ESPN's display name for the team (e.g. 'Alabama Crimson Tide'), from sdv-reference-data's snapshot of ESPN's college-softball team list (446 teams, 2026-11-02): today's name, not the season's; null when unmatched. `String` */
+  espn_display_name?: string | null;
+  /** ESPN's location name for the team (e.g. 'Alabama'), from sdv-reference-data's snapshot of ESPN's college-softball team list (446 teams, 2026-11-02): today's name, not the season's; null when unmatched. `String` */
+  espn_location?: string | null;
+  /** ESPN's team name field, the mascot (e.g. 'Crimson Tide'), from sdv-reference-data's snapshot of ESPN's college-softball team list (446 teams, 2026-11-02): today's name, not the season's; null when unmatched. `String` */
+  espn_mascot?: string | null;
+  /** ESPN's abbreviation for the team (e.g. 'ALA'), from sdv-reference-data's snapshot of ESPN's college-softball team list (446 teams, 2026-11-02): today's name, not the season's; null when unmatched. `String` */
+  espn_abbreviation?: string | null;
+  /** How espn_team_id was found: 'exact' (the normalized stats.ncaa.org name matches one ESPN softball team), 'school_hint' (the school's ESPN basketball name, from the mbb/wbb crosswalks, matches one), 'alias' (curated/ncaa_softball_espn_aliases.csv, checked by hand) or 'unmatched' (espn_team_id null). The build can also emit 'org' and 'ambiguous'; neither occurs in the published asset. `String` */
+  match_method?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadNcaaSoftballEspnSchools` (`ncaa_softball_crosswalk`; sdv-py loader schema `load_ncaa_softball_espn_schools`). */
+export interface LoadNcaaSoftballEspnSchoolsRow {
+  /** stats.ncaa.org org id of the school (Int64), stable across seasons; one row per id. `Int64` (an id) */
+  ncaa_team_id?: string | null;
+  /** stats.ncaa.org's name for the school in its latest D-I season (e.g. 'Abilene Christian'). `String` */
+  ncaa_team?: string | null;
+  /** First D-I softball season of the school in the crosswalk (spring year, Int64); a school can have gaps between first_season and last_season. `Int64` */
+  first_season?: number | bigint | null;
+  /** Last D-I softball season of the school in the crosswalk (spring year, Int64); 2025 for a current D-I program, as the crosswalk ends at 2025. `Int64` */
+  last_season?: number | bigint | null;
+  /** The school's ESPN college-softball team id (Int64, cast from the published numeric string), e.g. 560 for Alabama; null for the 9 schools with no ESPN match. `Int64` (an id) */
+  espn_team_id?: string | null;
+  /** ESPN's display name for that team (e.g. 'Abilene Christian Wildcats'), from ESPN's college-softball team list snapshot (2026-11-02); null when unmatched. `String` */
+  espn_display_name?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

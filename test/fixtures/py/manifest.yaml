@@ -378,6 +378,14 @@ nba_stats:
   py/nba_stats/endpoints/teamvsplayer.json: teamvsplayer
   py/nba_stats/endpoints/teamyearbyyearstats.json: teamyearbyyearstats
   py/nba_stats/endpoints/videostatus.json: videostatus
+  py/nba_stats/endpoints/dunkscoreleaders.json: dunkscoreleaders
+  py/nba_stats/endpoints/gravityleaders.json: gravityleaders
+  py/nba_stats/endpoints/handlescore.json: handlescore
+  py/nba_stats/endpoints/iststandings.json: iststandings
+  py/nba_stats/endpoints/leverageleaders.json: leverageleaders
+  py/nba_stats/endpoints/shotqualityleaders.json: shotqualityleaders
+  py/nba_stats/endpoints/zonedefenseteamleaders.json: zonedefenseteamleaders
+  py/nba_stats/endpoints/playbyplayv3.json.gz: playbyplayv3
 wnba_stats:
   nba_stats/cap_leaguedashplayerstats_wnba.json: leaguedashplayerstats
   nba_stats/cap_boxscoretraditionalv3_wnba.json: boxscoretraditionalv3
@@ -496,6 +504,8 @@ wnba_stats:
   py/wnba_stats/endpoints/teamvsplayer.json: teamvsplayer
   py/wnba_stats/endpoints/teamyearbyyearstats.json: teamyearbyyearstats
   py/wnba_stats/endpoints/videostatus.json: videostatus
+  py/wnba_stats/endpoints/gravityleaders.json: gravityleaders
+  py/wnba_stats/endpoints/shotqualityleaders.json: shotqualityleaders
 sports247:
   sports247/sports247_teams_football.json: teams
   sports247/sports247_institution_rankings_fb_2026.json: institution_rankings

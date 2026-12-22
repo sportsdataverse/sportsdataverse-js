@@ -17,9 +17,12 @@ import {
 import { parserFor, PARSERS } from '../../dist/parsers/_registry.js';
 import sdv from '../../dist/index.js';
 import { configure, resetConfig } from '../../dist/core/config.js';
+import { SAVANT_QUERY_NAMES, statcastGet } from '../../dist/core/statcast_runtime.js';
+import { InvalidParameterError } from '../../dist/core/errors.js';
 import { _int64Warned } from '../../dist/core/int64.js';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
+import { parse as parseYaml } from 'yaml';
 
 // Unit tests for the Baseball Savant / Statcast parsers + the hand-written
 // search/player helpers. Inline raw payloads (no network) -> tidy rows: row
@@ -331,5 +334,55 @@ describe('parsers/_registry: mlb_statcast parsers registered', () => {
       Object.keys(PARSERS).should.containEql(name);
       (typeof parserFor(name)).should.equal('function');
     }
+  });
+});
+
+// Savant ignores a query name it does not know and answers the CURRENT season with a 200, so each
+// board must be sent the names it reads (sdv-py tests/codegen/test_runtime_errors.py).
+describe('statcast leaderboards: `year` / `type` go out under the names each board reads', () => {
+  let sent;
+  beforeEach(() => {
+    sent = [];
+    configure({ transport: { mlb_statcast: async (req) => (sent.push(req), { status: 200, headers: { 'content-type': 'text/csv' }, data: 'player_id,pa\n1,2\n', url: req.url }) } });
+  });
+  afterEach(() => resetConfig());
+
+  const cases = [
+    ['expected_stats', { type: 'batter', year: 2024 }, { type: 'batter', year: 2024 }],
+    ['catcher_blocking', { year: 2024 }, { season_start: 2024, season_end: 2024 }],
+    ['catcher_framing', { type: 'catcher', year: 2024 }, { type: 'catcher', seasonStart: 2024, seasonEnd: 2024 }],
+    ['arm_angles', { year: 2024 }, { season: 2024 }],
+    ['swing_timing', { year: 2024 }, { 'season[]': 2024 }],
+    ['swing_take', { type: 'Pitcher', year: 2024 }, { group: 'Pitcher', year: 2024 }],
+    ['home_runs', { type: 'Pitcher', year: 2024 }, { player_type: 'Pitcher', year: 2024 }],
+  ];
+  for (const [board, args, query] of cases) {
+    it(`${board} ${JSON.stringify(args)}`, async () => {
+      await sdv.mlb[`mlb_statcast_leaderboard_${board}`](args);
+      sent.length.should.equal(1);
+      const { csv, ...got } = Object.fromEntries(Object.entries(sent[0].query).filter(([, v]) => v !== undefined && v !== null));
+      String(csv).should.equal('true');
+      got.should.eql(query);
+    });
+  }
+
+  it('a name the caller sends itself wins over `year`; a blank `year` is left alone', async () => {
+    const url = 'https://baseballsavant.mlb.com/leaderboard/catcher-blocking';
+    await statcastGet(url, { params: { year: 2024, season_start: 2022 } });
+    await statcastGet(`${url}/`, { params: { year: null } });
+    sent.map((r) => r.query).should.eql([{ season_start: 2022, season_end: 2024 }, { year: null }]);
+  });
+
+  it('a list of years for a one-season board throws before any request', async () => {
+    await sdv.mlb.mlb_statcast_leaderboard_catcher_blocking({ year: [2022, 2024] })
+      .should.be.rejectedWith(InvalidParameterError, { message: /takes one year per call, got \[2022,2024\]/ });
+    sent.should.eql([]);
+  });
+
+  it('the names are sdv-py\'s, on paths the vendored YAML has (a renamed path would drop out silently)', () => {
+    const spec = parseYaml(readFileSync(new URL('../../tools/codegen/endpoints/mlb_statcast.yaml', import.meta.url), 'utf8'));
+    const paths = new Set(spec.endpoints.map((e) => e.path));
+    Object.keys(SAVANT_QUERY_NAMES).filter((p) => !paths.has(p)).should.eql([]);
+    Object.keys(SAVANT_QUERY_NAMES).length.should.equal(18);
   });
 });

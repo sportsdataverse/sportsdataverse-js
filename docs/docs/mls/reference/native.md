@@ -55,30 +55,30 @@ Flat (non-ESPN) wrappers for the official mlssoccer.com data APIs. Host: `https:
 | `founded` | character | Year founded |
 | `stadium_id` | character | Stadium id |
 | `stadium_name` | character | Stadium name |
-| `club_color_one_club_color` | character | Primary club colour: club colour name. |
-| `club_color_one_club_color_rgb` | character | Primary club colour: club colour as an RGB hex string. |
-| `club_color_two_club_color` | character | Secondary club colour: club colour name. |
-| `club_color_two_club_color_rgb` | character | Secondary club colour: club colour as an RGB hex string. |
-| `club_color_three_club_color` | character | Tertiary club colour: club colour name. |
-| `club_color_three_club_color_rgb` | character | Tertiary club colour: club colour as an RGB hex string. |
-| `shirt_one_shirt_main_color` | character | First-choice kit: main shirt colour name. |
-| `shirt_one_shirt_main_color_rgb` | character | First-choice kit: main shirt colour as an RGB hex string. |
-| `shirt_one_shirt_secondary_color` | character | First-choice kit: secondary shirt colour name. |
-| `shirt_one_shirt_secondary_color_rgb` | character | First-choice kit: secondary shirt colour as an RGB hex string. |
-| `shirt_one_shirt_number_color` | character | First-choice kit: shirt-number colour name. |
-| `shirt_one_shirt_number_color_rgb` | character | First-choice kit: shirt-number colour as an RGB hex string. |
-| `shirt_two_shirt_main_color` | character | Second-choice kit: main shirt colour name. |
-| `shirt_two_shirt_main_color_rgb` | character | Second-choice kit: main shirt colour as an RGB hex string. |
-| `shirt_two_shirt_secondary_color` | character | Second-choice kit: secondary shirt colour name. |
-| `shirt_two_shirt_secondary_color_rgb` | character | Second-choice kit: secondary shirt colour as an RGB hex string. |
-| `shirt_two_shirt_number_color` | character | Second-choice kit: shirt-number colour name. |
-| `shirt_two_shirt_number_color_rgb` | character | Second-choice kit: shirt-number colour as an RGB hex string. |
-| `shirt_three_shirt_main_color` | character | Third-choice kit: main shirt colour name. |
-| `shirt_three_shirt_main_color_rgb` | character | Third-choice kit: main shirt colour as an RGB hex string. |
-| `shirt_three_shirt_secondary_color` | character | Third-choice kit: secondary shirt colour name. |
-| `shirt_three_shirt_secondary_color_rgb` | character | Third-choice kit: secondary shirt colour as an RGB hex string. |
-| `shirt_three_shirt_number_color` | character | Third-choice kit: shirt-number colour name. |
-| `shirt_three_shirt_number_color_rgb` | character | Third-choice kit: shirt-number colour as an RGB hex string. |
+| `club_color_one_club_color` | character | Primary club color: club color name. |
+| `club_color_one_club_color_rgb` | character | Primary club color: club color as an RGB hex string. |
+| `club_color_two_club_color` | character | Secondary club color: club color name. |
+| `club_color_two_club_color_rgb` | character | Secondary club color: club color as an RGB hex string. |
+| `club_color_three_club_color` | character | Tertiary club color: club color name. |
+| `club_color_three_club_color_rgb` | character | Tertiary club color: club color as an RGB hex string. |
+| `shirt_one_shirt_main_color` | character | First-choice kit: main shirt color name. |
+| `shirt_one_shirt_main_color_rgb` | character | First-choice kit: main shirt color as an RGB hex string. |
+| `shirt_one_shirt_secondary_color` | character | First-choice kit: secondary shirt color name. |
+| `shirt_one_shirt_secondary_color_rgb` | character | First-choice kit: secondary shirt color as an RGB hex string. |
+| `shirt_one_shirt_number_color` | character | First-choice kit: shirt-number color name. |
+| `shirt_one_shirt_number_color_rgb` | character | First-choice kit: shirt-number color as an RGB hex string. |
+| `shirt_two_shirt_main_color` | character | Second-choice kit: main shirt color name. |
+| `shirt_two_shirt_main_color_rgb` | character | Second-choice kit: main shirt color as an RGB hex string. |
+| `shirt_two_shirt_secondary_color` | character | Second-choice kit: secondary shirt color name. |
+| `shirt_two_shirt_secondary_color_rgb` | character | Second-choice kit: secondary shirt color as an RGB hex string. |
+| `shirt_two_shirt_number_color` | character | Second-choice kit: shirt-number color name. |
+| `shirt_two_shirt_number_color_rgb` | character | Second-choice kit: shirt-number color as an RGB hex string. |
+| `shirt_three_shirt_main_color` | character | Third-choice kit: main shirt color name. |
+| `shirt_three_shirt_main_color_rgb` | character | Third-choice kit: main shirt color as an RGB hex string. |
+| `shirt_three_shirt_secondary_color` | character | Third-choice kit: secondary shirt color name. |
+| `shirt_three_shirt_secondary_color_rgb` | character | Third-choice kit: secondary shirt color as an RGB hex string. |
+| `shirt_three_shirt_number_color` | character | Third-choice kit: shirt-number color name. |
+| `shirt_three_shirt_number_color_rgb` | character | Third-choice kit: shirt-number color as an RGB hex string. |
 
 **Row type:** `MlsApiClubRow` (exported from the package root).
 
@@ -305,11 +305,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `slug` | character | URL slug. |
 | `short_name` | character | Short name |
 | `abbreviation` | character |  |
-| `background_color` | character | Brand background colour (hex). |
+| `background_color` | character | Brand background color (hex). |
 | `logo_bw_slug` | character | Asset slug for the black-and-white logo. |
-| `logo_color_slug` | character | Asset slug for the full-colour logo. |
-| `logo_color_url` | character | URL of the full-colour logo asset. |
-| `crest_color_slug` | character | Asset slug for the full-colour club crest. |
+| `logo_color_slug` | character | Asset slug for the full-color logo. |
+| `logo_color_url` | character | URL of the full-color logo asset. |
+| `crest_color_slug` | character | Asset slug for the full-color club crest. |
 | `ecal_widget_id` | character | Identifier of the eCal calendar-subscription widget. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -349,24 +349,24 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_full_name` | character | Home club: full name |
 | `home_slug` | character | Home club: URL slug. |
 | `home_short_name` | character | Home club: short name |
-| `home_abbreviation` | character |  |
-| `home_background_color` | character | Home club: brand background colour (hex). |
+| `home_abbreviation` | character | Home club: short team abbreviation (e.g., "MTL"). |
+| `home_background_color` | character | Home club: brand background color (hex). |
 | `home_logo_bw_slug` | character | Home club: asset slug for the black-and-white logo. |
-| `home_logo_color_slug` | character | Home club: asset slug for the full-colour logo. |
-| `home_logo_color_url` | character | Home club: URL of the full-colour logo asset. |
-| `home_crest_color_slug` | character | Home club: asset slug for the full-colour club crest. |
+| `home_logo_color_slug` | character | Home club: asset slug for the full-color logo. |
+| `home_logo_color_url` | character | Home club: URL of the full-color logo asset. |
+| `home_crest_color_slug` | character | Home club: asset slug for the full-color club crest. |
 | `home_ecal_widget_id` | character | Home club: identifier of the eCal calendar-subscription widget. |
 | `away_opta_id` | character | Away club: parallel Opta integer id for the entity. |
 | `away_sportec_id` | character | Away club: Sportec opaque id for the entity (Utf8 join key, never numeric). |
 | `away_full_name` | character | Away club: full name |
 | `away_slug` | character | Away club: URL slug. |
 | `away_short_name` | character | Away club: short name |
-| `away_abbreviation` | character |  |
-| `away_background_color` | character | Away club: brand background colour (hex). |
+| `away_abbreviation` | character | Away club: short team abbreviation (e.g., "TOR"). |
+| `away_background_color` | character | Away club: brand background color (hex). |
 | `away_logo_bw_slug` | character | Away club: asset slug for the black-and-white logo. |
-| `away_logo_color_slug` | character | Away club: asset slug for the full-colour logo. |
-| `away_logo_color_url` | character | Away club: URL of the full-colour logo asset. |
-| `away_crest_color_slug` | character | Away club: asset slug for the full-colour club crest. |
+| `away_logo_color_slug` | character | Away club: asset slug for the full-color logo. |
+| `away_logo_color_url` | character | Away club: URL of the full-color logo asset. |
+| `away_crest_color_slug` | character | Away club: asset slug for the full-color club crest. |
 | `away_ecal_widget_id` | character | Away club: identifier of the eCal calendar-subscription widget. |
 | `venue_venue_sportec_id` | character | Venue: Sportec opaque id of the venue (Utf8 join key). |
 | `venue_background_image_slug` | character | Venue: asset slug for the background image. |
@@ -435,22 +435,22 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_slug` | character | Home club: URL slug. |
 | `home_short_name` | character | Home club: short name |
 | `home_abbreviation` | character |  |
-| `home_background_color` | character | Home club: brand background colour (hex). |
+| `home_background_color` | character | Home club: brand background color (hex). |
 | `home_logo_bw_slug` | character | Home club: asset slug for the black-and-white logo. |
-| `home_logo_color_slug` | character | Home club: asset slug for the full-colour logo. |
-| `home_logo_color_url` | character | Home club: URL of the full-colour logo asset. |
-| `home_crest_color_slug` | character | Home club: asset slug for the full-colour club crest. |
+| `home_logo_color_slug` | character | Home club: asset slug for the full-color logo. |
+| `home_logo_color_url` | character | Home club: URL of the full-color logo asset. |
+| `home_crest_color_slug` | character | Home club: asset slug for the full-color club crest. |
 | `away_opta_id` | character | Away club: parallel Opta integer id for the entity. |
 | `away_sportec_id` | character | Away club: Sportec opaque id for the entity (Utf8 join key, never numeric). |
 | `away_full_name` | character | Away club: full name |
 | `away_slug` | character | Away club: URL slug. |
 | `away_short_name` | character | Away club: short name |
 | `away_abbreviation` | character |  |
-| `away_background_color` | character | Away club: brand background colour (hex). |
+| `away_background_color` | character | Away club: brand background color (hex). |
 | `away_logo_bw_slug` | character | Away club: asset slug for the black-and-white logo. |
-| `away_logo_color_slug` | character | Away club: asset slug for the full-colour logo. |
-| `away_logo_color_url` | character | Away club: URL of the full-colour logo asset. |
-| `away_crest_color_slug` | character | Away club: asset slug for the full-colour club crest. |
+| `away_logo_color_slug` | character | Away club: asset slug for the full-color logo. |
+| `away_logo_color_url` | character | Away club: URL of the full-color logo asset. |
+| `away_crest_color_slug` | character | Away club: asset slug for the full-color club crest. |
 | `venue_venue_sportec_id` | character | Venue: Sportec opaque id of the venue (Utf8 join key). |
 | `venue_name` | character | Venue: display name. |
 | `venue_city` | character | Venue: home city |

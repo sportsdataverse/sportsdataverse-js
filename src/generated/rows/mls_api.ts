@@ -34,53 +34,53 @@ export interface MlsApiClubRow {
   stadium_id?: string | null;
   /** Stadium name Schema `character`. */
   stadium_name?: string | null;
-  /** Primary club colour: club colour name. Schema `character`. */
+  /** Primary club color: club color name. Schema `character`. */
   club_color_one_club_color?: string | null;
-  /** Primary club colour: club colour as an RGB hex string. Schema `character`. */
+  /** Primary club color: club color as an RGB hex string. Schema `character`. */
   club_color_one_club_color_rgb?: string | null;
-  /** Secondary club colour: club colour name. Schema `character`. */
+  /** Secondary club color: club color name. Schema `character`. */
   club_color_two_club_color?: string | null;
-  /** Secondary club colour: club colour as an RGB hex string. Schema `character`. */
+  /** Secondary club color: club color as an RGB hex string. Schema `character`. */
   club_color_two_club_color_rgb?: string | null;
-  /** Tertiary club colour: club colour name. Schema `character`. */
+  /** Tertiary club color: club color name. Schema `character`. */
   club_color_three_club_color?: string | null;
-  /** Tertiary club colour: club colour as an RGB hex string. Schema `character`. */
+  /** Tertiary club color: club color as an RGB hex string. Schema `character`. */
   club_color_three_club_color_rgb?: string | null;
-  /** First-choice kit: main shirt colour name. Schema `character`. */
+  /** First-choice kit: main shirt color name. Schema `character`. */
   shirt_one_shirt_main_color?: string | null;
-  /** First-choice kit: main shirt colour as an RGB hex string. Schema `character`. */
+  /** First-choice kit: main shirt color as an RGB hex string. Schema `character`. */
   shirt_one_shirt_main_color_rgb?: string | null;
-  /** First-choice kit: secondary shirt colour name. Schema `character`. */
+  /** First-choice kit: secondary shirt color name. Schema `character`. */
   shirt_one_shirt_secondary_color?: string | null;
-  /** First-choice kit: secondary shirt colour as an RGB hex string. Schema `character`. */
+  /** First-choice kit: secondary shirt color as an RGB hex string. Schema `character`. */
   shirt_one_shirt_secondary_color_rgb?: string | null;
-  /** First-choice kit: shirt-number colour name. Schema `character`. */
+  /** First-choice kit: shirt-number color name. Schema `character`. */
   shirt_one_shirt_number_color?: string | null;
-  /** First-choice kit: shirt-number colour as an RGB hex string. Schema `character`. */
+  /** First-choice kit: shirt-number color as an RGB hex string. Schema `character`. */
   shirt_one_shirt_number_color_rgb?: string | null;
-  /** Second-choice kit: main shirt colour name. Schema `character`. */
+  /** Second-choice kit: main shirt color name. Schema `character`. */
   shirt_two_shirt_main_color?: string | null;
-  /** Second-choice kit: main shirt colour as an RGB hex string. Schema `character`. */
+  /** Second-choice kit: main shirt color as an RGB hex string. Schema `character`. */
   shirt_two_shirt_main_color_rgb?: string | null;
-  /** Second-choice kit: secondary shirt colour name. Schema `character`. */
+  /** Second-choice kit: secondary shirt color name. Schema `character`. */
   shirt_two_shirt_secondary_color?: string | null;
-  /** Second-choice kit: secondary shirt colour as an RGB hex string. Schema `character`. */
+  /** Second-choice kit: secondary shirt color as an RGB hex string. Schema `character`. */
   shirt_two_shirt_secondary_color_rgb?: string | null;
-  /** Second-choice kit: shirt-number colour name. Schema `character`. */
+  /** Second-choice kit: shirt-number color name. Schema `character`. */
   shirt_two_shirt_number_color?: string | null;
-  /** Second-choice kit: shirt-number colour as an RGB hex string. Schema `character`. */
+  /** Second-choice kit: shirt-number color as an RGB hex string. Schema `character`. */
   shirt_two_shirt_number_color_rgb?: string | null;
-  /** Third-choice kit: main shirt colour name. Schema `character`. */
+  /** Third-choice kit: main shirt color name. Schema `character`. */
   shirt_three_shirt_main_color?: string | null;
-  /** Third-choice kit: main shirt colour as an RGB hex string. Schema `character`. */
+  /** Third-choice kit: main shirt color as an RGB hex string. Schema `character`. */
   shirt_three_shirt_main_color_rgb?: string | null;
-  /** Third-choice kit: secondary shirt colour name. Schema `character`. */
+  /** Third-choice kit: secondary shirt color name. Schema `character`. */
   shirt_three_shirt_secondary_color?: string | null;
-  /** Third-choice kit: secondary shirt colour as an RGB hex string. Schema `character`. */
+  /** Third-choice kit: secondary shirt color as an RGB hex string. Schema `character`. */
   shirt_three_shirt_secondary_color_rgb?: string | null;
-  /** Third-choice kit: shirt-number colour name. Schema `character`. */
+  /** Third-choice kit: shirt-number color name. Schema `character`. */
   shirt_three_shirt_number_color?: string | null;
-  /** Third-choice kit: shirt-number colour as an RGB hex string. Schema `character`. */
+  /** Third-choice kit: shirt-number color as an RGB hex string. Schema `character`. */
   shirt_three_shirt_number_color_rgb?: string | null;
 }
 
@@ -450,17 +450,17 @@ export interface MlsApiSportapiMatchRow {
   home_slug?: string | null;
   /** Home club: short name Schema `character`. */
   home_short_name?: string | null;
-  /** Schema `character`. */
+  /** Home club: short team abbreviation (e.g., "MTL"). Schema `character`. */
   home_abbreviation?: string | null;
-  /** Home club: brand background colour (hex). Schema `character`. */
+  /** Home club: brand background color (hex). Schema `character`. */
   home_background_color?: string | null;
   /** Home club: asset slug for the black-and-white logo. Schema `character`. */
   home_logo_bw_slug?: string | null;
-  /** Home club: asset slug for the full-colour logo. Schema `character`. */
+  /** Home club: asset slug for the full-color logo. Schema `character`. */
   home_logo_color_slug?: string | null;
-  /** Home club: URL of the full-colour logo asset. Schema `character`. */
+  /** Home club: URL of the full-color logo asset. Schema `character`. */
   home_logo_color_url?: string | null;
-  /** Home club: asset slug for the full-colour club crest. Schema `character`. */
+  /** Home club: asset slug for the full-color club crest. Schema `character`. */
   home_crest_color_slug?: string | null;
   /** Home club: identifier of the eCal calendar-subscription widget. Schema `character` (an id). */
   home_ecal_widget_id?: string | null;
@@ -474,17 +474,17 @@ export interface MlsApiSportapiMatchRow {
   away_slug?: string | null;
   /** Away club: short name Schema `character`. */
   away_short_name?: string | null;
-  /** Schema `character`. */
+  /** Away club: short team abbreviation (e.g., "TOR"). Schema `character`. */
   away_abbreviation?: string | null;
-  /** Away club: brand background colour (hex). Schema `character`. */
+  /** Away club: brand background color (hex). Schema `character`. */
   away_background_color?: string | null;
   /** Away club: asset slug for the black-and-white logo. Schema `character`. */
   away_logo_bw_slug?: string | null;
-  /** Away club: asset slug for the full-colour logo. Schema `character`. */
+  /** Away club: asset slug for the full-color logo. Schema `character`. */
   away_logo_color_slug?: string | null;
-  /** Away club: URL of the full-colour logo asset. Schema `character`. */
+  /** Away club: URL of the full-color logo asset. Schema `character`. */
   away_logo_color_url?: string | null;
-  /** Away club: asset slug for the full-colour club crest. Schema `character`. */
+  /** Away club: asset slug for the full-color club crest. Schema `character`. */
   away_crest_color_slug?: string | null;
   /** Away club: identifier of the eCal calendar-subscription widget. Schema `character` (an id). */
   away_ecal_widget_id?: string | null;

@@ -978,7 +978,7 @@ describe('kenpom runtime: credential cache, logged-out pages, refresh routing', 
   isolate();
 
   /** A kenpom.com double: GOOD password logs in; pages are logged out until `loggedInAfter` logins. */
-  function site({ good = 'right', pageStatus = () => 200, loggedOutPages = 0 } = {}) {
+  function site({ good = 'right', pageStatus = () => 200, loggedOutPages = 0, page = RATINGS } = {}) {
     let served = 0;
     return fakeTransport((req) => {
       if (req.method === 'GET' && req.url === 'https://kenpom.com/index.php' && !header(req, 'cookie')) {
@@ -993,7 +993,7 @@ describe('kenpom runtime: credential cache, logged-out pages, refresh routing', 
       const status = pageStatus(served);
       served++;
       if (status !== 200) return { status, data: '' };
-      return { status: 200, data: served <= loggedOutPages ? `<html>${LOGIN_FORM}<table id="t"></table></html>` : RATINGS };
+      return { status: 200, data: served <= loggedOutPages ? `<html>${LOGIN_FORM}<table id="t"></table></html>` : page };
     });
   }
   const posts = (t) => t.calls.filter((c) => c.method === 'POST').map((c) => Object.fromEntries(new URLSearchParams(c.body)));
@@ -1029,6 +1029,18 @@ describe('kenpom runtime: credential cache, logged-out pages, refresh routing', 
     configure({ transport: { kenpom: t } });
     (await sdv.mbb.kenpomRatings({ year: 2025 })).should.equal(RATINGS);
     posts(t).length.should.equal(2); // the first login + the refresh
+  });
+
+  it('the subscribers-only notice of a lapsed account -> AssetFetchError saying so, and no second login', async () => {
+    process.env.KENPOM_EMAIL = 'env@example.com';
+    process.env.KENPOM_PW = 'right';
+    const notice = readFileSync(new URL('../fixtures/kenpom/subscription_lapsed_notice.html', import.meta.url), 'utf8');
+    const t = site({ page: notice });
+    configure({ transport: { kenpom: t } });
+    const err = await sdv.mbb.kenpomRatings({ year: 2025 }).then(() => null, (e) => e);
+    err.should.be.instanceOf(AssetFetchError);
+    err.message.should.match(/subscribers-only notice: the account is logged in but its subscription has lapsed/);
+    posts(t).length.should.equal(1);
   });
 
   it('still logged out after the refresh -> AssetFetchError; the caller\'s own cookie is never refreshed', async () => {

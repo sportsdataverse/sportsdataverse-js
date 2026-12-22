@@ -68,6 +68,7 @@ import type {
   EspnInjuriesParams,
   EspnLeadersCoreParams,
   EspnLeadersParams,
+  EspnLeagueCalendarParams,
   EspnLeagueNotesParams,
   EspnLeagueRootParams,
   EspnNewsParams,
@@ -79,6 +80,7 @@ import type {
   EspnSeasonCoachesParams,
   EspnSeasonDraftParams,
   EspnSeasonDraftRoundPicksParams,
+  EspnSeasonDraftRoundsParams,
   EspnSeasonFreeagentsParams,
   EspnSeasonFuturesParams,
   EspnSeasonGroupChildrenParams,
@@ -148,7 +150,13 @@ const ATHLETE_AWARDS_DEF: WrapperDef = {
       "name": "athlete_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [
+    {
+      "name": "limit",
+      "queryKey": "limit",
+      "default": 500
+    }
+  ]
 };
 /**
  * CRICKET — player awards (ESPN sports.core.api.espn.com (core v2)).
@@ -159,6 +167,7 @@ const ATHLETE_AWARDS_DEF: WrapperDef = {
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
+ * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketPlayerAwards({ athlete_id: '…' });
@@ -172,7 +181,7 @@ export const espn_cricket_player_awards = espnCricketPlayerAwards;
 
 const ATHLETE_BIO_DEF: WrapperDef = {
   "short": "athlete_bio",
-  "family": "site_v2",
+  "family": "web_v3",
   "scope": "universal",
   "path": "/{sport}/{league}/athletes/{athlete_id}/bio",
   "pathParams": [
@@ -183,18 +192,18 @@ const ATHLETE_BIO_DEF: WrapperDef = {
   "queryParams": []
 };
 /**
- * CRICKET — player bio (ESPN site.api.espn.com).
+ * CRICKET — player bio (ESPN site.web.api.espn.com (web v3)).
  *
- * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}/bio`
+ * **Endpoint:** `GET https://site.web.api.espn.com/apis/common/v3/sports/cricket/{league}/athletes/{athlete_id}/bio`
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
+ * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (`team_history`, `awards`); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketPlayerBio({ athlete_id: '…' });
- * @see https://js.sportsdataverse.org/docs/cricket/reference/site#espncricketplayerbio
+ * @see https://js.sportsdataverse.org/docs/cricket/reference/web#espncricketplayerbio
  */
-export const espnCricketPlayerBio: Wrapper<Row[], EspnAthleteBioParams & LeagueParam> = (params: WrapperParams = {}) =>
+export const espnCricketPlayerBio: Wrapper<ParsedTables, EspnAthleteBioParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_BIO_DEF, CFG, params);
 /** snake_case alias of {@link espnCricketPlayerBio} (py/R parity). */
 export const espn_cricket_player_bio = espnCricketPlayerBio;
@@ -383,12 +392,18 @@ const ATHLETE_INFO_DEF: WrapperDef = {
       "name": "athlete_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "athlete_core",
+    "note": "ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes (2026-12-15). The Core v2 athlete document carries the same profile (name, team, position, status, draft, headshot)."
+  }
 };
 /**
  * CRICKET — player info (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/athletes/{athlete_id}`
+ *
+ * Deprecated: warns once per process when called. Its replacement espn_cricket_player_core() is deprecated for this league too, so there is none here. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes (2026-12-15). The Core v2 athlete document carries the same profile (name, team, position, status, draft, headshot).
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
@@ -396,10 +411,11 @@ const ATHLETE_INFO_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketPlayerInfo({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/site#espncricketplayerinfo
+ * @deprecated Its replacement espn_cricket_player_core() is deprecated for this league too, so there is none here. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes (2026-12-15). The Core v2 athlete document carries the same profile (name, team, position, status, draft, headshot).
  */
 export const espnCricketPlayerInfo: Wrapper<Row[], EspnAthleteInfoParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_INFO_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketPlayerInfo} (py/R parity). */
+/** snake_case alias of {@link espnCricketPlayerInfo} (py/R parity). @deprecated Its replacement espn_cricket_player_core() is deprecated for this league too, so there is none here. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes (2026-12-15). The Core v2 athlete document carries the same profile (name, team, position, status, draft, headshot). */
 export const espn_cricket_player_info = espnCricketPlayerInfo;
 
 const ATHLETE_INJURIES_DEF: WrapperDef = {
@@ -498,14 +514,17 @@ const ATHLETE_NOTES_DEF: WrapperDef = {
       "name": "athlete_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "note": "ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15), and the athlete document links no notes route."
+  }
 };
 /**
  * CRICKET — player notes (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/notes`
  *
- * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15), and the athlete document links no notes route.
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
@@ -513,11 +532,11 @@ const ATHLETE_NOTES_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketPlayerNotes({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/core#espncricketplayernotes
- * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15), and the athlete document links no notes route.
  */
 export const espnCricketPlayerNotes: Wrapper<Row[], EspnAthleteNotesParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_NOTES_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketPlayerNotes} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
+/** snake_case alias of {@link espnCricketPlayerNotes} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15), and the athlete document links no notes route. */
 export const espn_cricket_player_notes = espnCricketPlayerNotes;
 
 const ATHLETE_OVERVIEW_DEF: WrapperDef = {
@@ -559,14 +578,17 @@ const ATHLETE_RECORDS_DEF: WrapperDef = {
       "name": "athlete_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "note": "ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15)."
+  }
 };
 /**
  * CRICKET — player records (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/athletes/{athlete_id}/records`
  *
- * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15).
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.athlete_id - `number | string` — the ESPN athlete id.
@@ -574,11 +596,11 @@ const ATHLETE_RECORDS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketPlayerRecords({ athlete_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/core#espncricketplayerrecords
- * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15).
  */
 export const espnCricketPlayerRecords: Wrapper<Row[], EspnAthleteRecordsParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(ATHLETE_RECORDS_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketPlayerRecords} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
+/** snake_case alias of {@link espnCricketPlayerRecords} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl, LeBron James (1966), Patrick Mahomes (3139477), Shohei Ohtani (39832) and Connor McDavid (3895074) included (2026-12-15). */
 export const espn_cricket_player_records = espnCricketPlayerRecords;
 
 const ATHLETE_SEASONS_DEF: WrapperDef = {
@@ -871,22 +893,29 @@ const CALENDAR_DEF: WrapperDef = {
   "scope": "universal",
   "path": "/{sport}/{league}/calendar",
   "pathParams": [],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "league_calendar",
+    "note": "ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The Core v2 league calendar lists the season's game days, and its sections frame the season types and weeks."
+  }
 };
 /**
  * CRICKET — calendar (ESPN site.api.espn.com).
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/calendar`
  *
+ * Deprecated: warns once per process when called. Its replacement espn_cricket_league_calendar() is deprecated for this league too, so there is none here. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The Core v2 league calendar lists the season's game days, and its sections frame the season types and weeks.
+ *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketCalendar({});
  * @see https://js.sportsdataverse.org/docs/cricket/reference/site#espncricketcalendar
+ * @deprecated Its replacement espn_cricket_league_calendar() is deprecated for this league too, so there is none here. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The Core v2 league calendar lists the season's game days, and its sections frame the season types and weeks.
  */
 export const espnCricketCalendar: Wrapper<Row[], EspnCalendarParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(CALENDAR_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketCalendar} (py/R parity). */
+/** snake_case alias of {@link espnCricketCalendar} (py/R parity). @deprecated Its replacement espn_cricket_league_calendar() is deprecated for this league too, so there is none here. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The Core v2 league calendar lists the season's game days, and its sections frame the season types and weeks. */
 export const espn_cricket_calendar = espnCricketCalendar;
 
 const COACH_DEF: WrapperDef = {
@@ -963,7 +992,7 @@ const COACH_SEASON_DEF: WrapperDef = {
   "short": "coach_season",
   "family": "core_v2",
   "scope": "universal",
-  "path": "/{sport}/leagues/{league}/coaches/{coach_id}/seasons/{season}",
+  "path": "/{sport}/leagues/{league}/seasons/{season}/coaches/{coach_id}",
   "pathParams": [
     {
       "name": "coach_id"
@@ -977,7 +1006,7 @@ const COACH_SEASON_DEF: WrapperDef = {
 /**
  * CRICKET — coach season (ESPN sports.core.api.espn.com (core v2)).
  *
- * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/coaches/{coach_id}/seasons/{season}`
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/coaches/{coach_id}`
  *
  * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
  *
@@ -1025,7 +1054,12 @@ const DRAFT_DEF: WrapperDef = {
   "scope": "universal",
   "path": "/{sport}/{league}/draft",
   "pathParams": [],
-  "queryParams": []
+  "queryParams": [
+    {
+      "name": "season",
+      "queryKey": "season"
+    }
+  ]
 };
 /**
  * CRICKET — draft (ESPN site.api.espn.com).
@@ -1033,6 +1067,7 @@ const DRAFT_DEF: WrapperDef = {
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/draft`
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
+ * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketDraft({});
@@ -1281,7 +1316,7 @@ const EVENT_COMPETITOR_RECORD_DEF: WrapperDef = {
   "short": "event_competitor_record",
   "family": "core_v2",
   "scope": "universal",
-  "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/record",
+  "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/records",
   "pathParams": [
     {
       "name": "event_id"
@@ -1300,7 +1335,7 @@ const EVENT_COMPETITOR_RECORD_DEF: WrapperDef = {
 /**
  * CRICKET — game team record (ESPN sports.core.api.espn.com (core v2)).
  *
- * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/record`
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/records`
  *
  * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
  *
@@ -1851,10 +1886,13 @@ const EVENT_PROPBETS_DEF: WrapperDef = {
   "short": "event_propbets",
   "family": "core_v2",
   "scope": "universal",
-  "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/propbets",
+  "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/odds/{provider_id}/propBets",
   "pathParams": [
     {
       "name": "event_id"
+    },
+    {
+      "name": "provider_id"
     },
     {
       "name": "cid",
@@ -1862,21 +1900,29 @@ const EVENT_PROPBETS_DEF: WrapperDef = {
       "defaultFrom": "event_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [
+    {
+      "name": "limit",
+      "queryKey": "limit",
+      "default": 500
+    }
+  ]
 };
 /**
  * CRICKET — game propbets (ESPN sports.core.api.espn.com (core v2)).
  *
- * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/propbets`
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/odds/{provider_id}/propBets`
  *
  * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.event_id - `number | string` — the ESPN event (game) id.
+ * @param params.provider_id - `number | string` — ESPN odds provider id (`100` is DraftKings); the `provider_id` column of the `event_odds` wrapper lists the books quoting the game.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
+ * @param params.limit - `number | string` — the maximum number of items to return; default `500`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
- * @example await sdv.cricket.espnCricketGamePropbets({ event_id: '…' });
+ * @example await sdv.cricket.espnCricketGamePropbets({ event_id: '…', provider_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/core#espncricketgamepropbets
  * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
  */
@@ -1900,14 +1946,18 @@ const EVENT_SCORINGPLAYS_DEF: WrapperDef = {
       "defaultFrom": "event_id"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "summary",
+    "note": "ESPN answered HTTP 404 for a played game in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15), and the competition document links no scoringplays route. The game summary has them: football in its scoring_plays frame, other sports in its plays rows where scoring_play is true."
+  }
 };
 /**
  * CRICKET — game scoringplays (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/events/{event_id}/competitions/{cid}/scoringplays`
  *
- * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * Deprecated: warns once per process when called. Use {@link espnCricketSummary} instead. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered HTTP 404 for a played game in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15), and the competition document links no scoringplays route. The game summary has them: football in its scoring_plays frame, other sports in its plays rows where scoring_play is true.
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.event_id - `number | string` — the ESPN event (game) id.
@@ -1916,11 +1966,12 @@ const EVENT_SCORINGPLAYS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketGameScoringplays({ event_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/core#espncricketgamescoringplays
- * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * @see {@link espnCricketSummary} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnCricketSummary} instead. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered HTTP 404 for a played game in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15), and the competition document links no scoringplays route. The game summary has them: football in its scoring_plays frame, other sports in its plays rows where scoring_play is true.
  */
 export const espnCricketGameScoringplays: Wrapper<Row[], EspnEventScoringplaysParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(EVENT_SCORINGPLAYS_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketGameScoringplays} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
+/** snake_case alias of {@link espnCricketGameScoringplays} (py/R parity). @deprecated Use {@link espnCricketSummary} instead. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered HTTP 404 for a played game in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15), and the competition document links no scoringplays route. The game summary has them: football in its scoring_plays frame, other sports in its plays rows where scoring_play is true. */
 export const espn_cricket_game_scoringplays = espnCricketGameScoringplays;
 
 const EVENT_SITUATION_DEF: WrapperDef = {
@@ -2252,31 +2303,68 @@ export const espnCricketLeadersCore: Wrapper<Row[], EspnLeadersCoreParams & Leag
 /** snake_case alias of {@link espnCricketLeadersCore} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
 export const espn_cricket_leaders_core = espnCricketLeadersCore;
 
+const LEAGUE_CALENDAR_DEF: WrapperDef = {
+  "short": "league_calendar",
+  "family": "core_v2",
+  "scope": "universal",
+  "path": "/{sport}/leagues/{league}/calendar/{calendar_type}",
+  "pathParams": [
+    {
+      "name": "calendar_type",
+      "required": false,
+      "default": "ondays"
+    }
+  ],
+  "queryParams": []
+};
+/**
+ * CRICKET — league calendar (ESPN sports.core.api.espn.com (core v2)).
+ *
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/calendar/{calendar_type}`
+ *
+ * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ *
+ * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
+ * @param params.calendar_type - `number | string` — `ondays` (days with games, the default), `offdays`, or ESPN's `whitelist` / `blacklist` date lists; optional; default `ondays`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
+ * @returns `Promise<ParsedTables>` with `{ parsed: true }`: an object of tables (`dates`, `sections`); the raw ESPN payload (`unknown`) otherwise.
+ * @example await sdv.cricket.espnCricketLeagueCalendar({  });
+ * @see https://js.sportsdataverse.org/docs/cricket/reference/core#espncricketleaguecalendar
+ * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ */
+export const espnCricketLeagueCalendar: Wrapper<ParsedTables, EspnLeagueCalendarParams & LeagueParam> = (params: WrapperParams = {}) =>
+  callWrapper(LEAGUE_CALENDAR_DEF, CFG, params);
+/** snake_case alias of {@link espnCricketLeagueCalendar} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
+export const espn_cricket_league_calendar = espnCricketLeagueCalendar;
+
 const LEAGUE_NOTES_DEF: WrapperDef = {
   "short": "league_notes",
   "family": "core_v2",
   "scope": "universal",
   "path": "/{sport}/leagues/{league}/notes",
   "pathParams": [],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "note": "ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15; also zero in all eight on 2026-10-07)."
+  }
 };
 /**
  * CRICKET — league notes (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/notes`
  *
- * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15; also zero in all eight on 2026-10-07).
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketLeagueNotes({});
  * @see https://js.sportsdataverse.org/docs/cricket/reference/core#espncricketleaguenotes
- * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15; also zero in all eight on 2026-10-07).
  */
 export const espnCricketLeagueNotes: Wrapper<Row[], EspnLeagueNotesParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(LEAGUE_NOTES_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketLeagueNotes} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
+/** snake_case alias of {@link espnCricketLeagueNotes} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered zero items in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15; also zero in all eight on 2026-10-07). */
 export const espn_cricket_league_notes = espnCricketLeagueNotes;
 
 const LEAGUE_ROOT_DEF: WrapperDef = {
@@ -2628,14 +2716,18 @@ const SEASON_DRAFT_ROUND_PICKS_DEF: WrapperDef = {
       "name": "round_num"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "season_draft_rounds",
+    "note": "ESPN answered HTTP 404 for round 1 of the latest draft in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The draft's rounds route lists every round with its picks; filter it by round_number."
+  }
 };
 /**
  * CRICKET — season draft round picks (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/draft/rounds/{round_num}/picks`
  *
- * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered HTTP 404 for round 1 of the latest draft in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The draft's rounds route lists every round with its picks; filter it by round_number.
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
@@ -2644,12 +2736,44 @@ const SEASON_DRAFT_ROUND_PICKS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketSeasonDraftRoundPicks({ season: '…', round_num: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/core#espncricketseasondraftroundpicks
- * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered HTTP 404 for round 1 of the latest draft in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The draft's rounds route lists every round with its picks; filter it by round_number.
  */
 export const espnCricketSeasonDraftRoundPicks: Wrapper<Row[], EspnSeasonDraftRoundPicksParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(SEASON_DRAFT_ROUND_PICKS_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketSeasonDraftRoundPicks} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
+/** snake_case alias of {@link espnCricketSeasonDraftRoundPicks} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered HTTP 404 for round 1 of the latest draft in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The draft's rounds route lists every round with its picks; filter it by round_number. */
 export const espn_cricket_season_draft_round_picks = espnCricketSeasonDraftRoundPicks;
+
+const SEASON_DRAFT_ROUNDS_DEF: WrapperDef = {
+  "short": "season_draft_rounds",
+  "family": "core_v2",
+  "scope": "universal",
+  "path": "/{sport}/leagues/{league}/seasons/{season}/draft/rounds",
+  "pathParams": [
+    {
+      "name": "season"
+    }
+  ],
+  "queryParams": []
+};
+/**
+ * CRICKET — season draft rounds (ESPN sports.core.api.espn.com (core v2)).
+ *
+ * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/draft/rounds`
+ *
+ * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ *
+ * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
+ * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
+ * @example await sdv.cricket.espnCricketSeasonDraftRounds({ season: '…' });
+ * @see https://js.sportsdataverse.org/docs/cricket/reference/core#espncricketseasondraftrounds
+ * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ */
+export const espnCricketSeasonDraftRounds: Wrapper<Row[], EspnSeasonDraftRoundsParams & LeagueParam> = (params: WrapperParams = {}) =>
+  callWrapper(SEASON_DRAFT_ROUNDS_DEF, CFG, params);
+/** snake_case alias of {@link espnCricketSeasonDraftRounds} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
+export const espn_cricket_season_draft_rounds = espnCricketSeasonDraftRounds;
 
 const SEASON_FREEAGENTS_DEF: WrapperDef = {
   "short": "season_freeagents",
@@ -2661,14 +2785,18 @@ const SEASON_FREEAGENTS_DEF: WrapperDef = {
       "name": "season"
     }
   ],
-  "queryParams": []
+  "queryParams": [],
+  "deprecation": {
+    "replacement": "transactions",
+    "note": "ESPN answered zero items for nfl, cfb, mlb and nhl (seasons 2025 to 2027) and HTTP 400 (\"FreeAgent not supported\") for nba, wnba, mbb and wbb (2026-12-15); hoopR documents the route as dead since 2026-05. Signings appear in the league transactions feed."
+  }
 };
 /**
  * CRICKET — season freeagents (ESPN sports.core.api.espn.com (core v2)).
  *
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/cricket/leagues/{league}/seasons/{season}/freeagents`
  *
- * Deprecated: warns once per process when called. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * Deprecated: warns once per process when called. Use {@link espnCricketTransactions} instead. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered zero items for nfl, cfb, mlb and nhl (seasons 2025 to 2027) and HTTP 400 ("FreeAgent not supported") for nba, wnba, mbb and wbb (2026-12-15); hoopR documents the route as dead since 2026-05. Signings appear in the league transactions feed.
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
@@ -2676,11 +2804,12 @@ const SEASON_FREEAGENTS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketSeasonFreeagents({ season: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/core#espncricketseasonfreeagents
- * @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news).
+ * @see {@link espnCricketTransactions} — its replacement; this wrapper is deprecated.
+ * @deprecated Use {@link espnCricketTransactions} instead. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered zero items for nfl, cfb, mlb and nhl (seasons 2025 to 2027) and HTTP 400 ("FreeAgent not supported") for nba, wnba, mbb and wbb (2026-12-15); hoopR documents the route as dead since 2026-05. Signings appear in the league transactions feed.
  */
 export const espnCricketSeasonFreeagents: Wrapper<Row[], EspnSeasonFreeagentsParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(SEASON_FREEAGENTS_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketSeasonFreeagents} (py/R parity). @deprecated ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). */
+/** snake_case alias of {@link espnCricketSeasonFreeagents} (py/R parity). @deprecated Use {@link espnCricketTransactions} instead. ESPN Core v2 serves no cricket: /v2/sports/cricket/leagues lists no leagues, and /v2/sports/cricket/leagues/8048 answers HTTP 400 "Invalid sport/league combination" for every route (checked 2026-12-03). Use the Site v2 cricket wrappers instead (espn_cricket_scoreboard, espn_cricket_summary, espn_cricket_standings, espn_cricket_news). ESPN answered zero items for nfl, cfb, mlb and nhl (seasons 2025 to 2027) and HTTP 400 ("FreeAgent not supported") for nba, wnba, mbb and wbb (2026-12-15); hoopR documents the route as dead since 2026-05. Signings appear in the league transactions feed. */
 export const espn_cricket_season_freeagents = espnCricketSeasonFreeagents;
 
 const SEASON_FUTURES_DEF: WrapperDef = {
@@ -3688,7 +3817,7 @@ const TEAM_HISTORY_DEF: WrapperDef = {
   ],
   "queryParams": [],
   "deprecation": {
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route."
   }
 };
 /**
@@ -3696,7 +3825,7 @@ const TEAM_HISTORY_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/history`
  *
- * Deprecated: warns once per process when called. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+ * Deprecated: warns once per process when called. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route.
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
@@ -3704,11 +3833,11 @@ const TEAM_HISTORY_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketTeamHistory({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/site#espncricketteamhistory
- * @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+ * @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route.
  */
 export const espnCricketTeamHistory: Wrapper<Row[], EspnTeamHistoryParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_HISTORY_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketTeamHistory} (py/R parity). @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route. */
+/** snake_case alias of {@link espnCricketTeamHistory} (py/R parity). @deprecated ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route. */
 export const espn_cricket_team_history = espnCricketTeamHistory;
 
 const TEAM_INJURIES_DEF: WrapperDef = {
@@ -3761,7 +3890,7 @@ const TEAM_LEADERS_DEF: WrapperDef = {
   "queryParams": [],
   "deprecation": {
     "replacement": "season_type_leaders",
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders."
   }
 };
 /**
@@ -3769,7 +3898,7 @@ const TEAM_LEADERS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/leaders`
  *
- * Deprecated: warns once per process when called. Its replacement espn_cricket_season_type_leaders() is deprecated for this league too, so there is none here. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
+ * Deprecated: warns once per process when called. Its replacement espn_cricket_season_type_leaders() is deprecated for this league too, so there is none here. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
@@ -3777,11 +3906,11 @@ const TEAM_LEADERS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cricket.espnCricketTeamLeaders({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/site#espncricketteamleaders
- * @deprecated Its replacement espn_cricket_season_type_leaders() is deprecated for this league too, so there is none here. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
+ * @deprecated Its replacement espn_cricket_season_type_leaders() is deprecated for this league too, so there is none here. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders.
  */
 export const espnCricketTeamLeaders: Wrapper<Row[], EspnTeamLeadersParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_LEADERS_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketTeamLeaders} (py/R parity). @deprecated Its replacement espn_cricket_season_type_leaders() is deprecated for this league too, so there is none here. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
+/** snake_case alias of {@link espnCricketTeamLeaders} (py/R parity). @deprecated Its replacement espn_cricket_season_type_leaders() is deprecated for this league too, so there is none here. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/{season}/types/{type}/teams/{team_id}/leaders. */
 export const espn_cricket_team_leaders = espnCricketTeamLeaders;
 
 const TEAM_NEWS_DEF: WrapperDef = {
@@ -3841,7 +3970,7 @@ const TEAM_RECORD_DEF: WrapperDef = {
   "queryParams": [],
   "deprecation": {
     "replacement": "team",
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its record.items)."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The team document carries the record (its record.items)."
   }
 };
 /**
@@ -3849,7 +3978,7 @@ const TEAM_RECORD_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/record`
  *
- * Deprecated: warns once per process when called. Use {@link espnCricketTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+ * Deprecated: warns once per process when called. Use {@link espnCricketTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The team document carries the record (its `record.items`).
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
@@ -3858,11 +3987,11 @@ const TEAM_RECORD_DEF: WrapperDef = {
  * @example await sdv.cricket.espnCricketTeamRecord({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/site#espncricketteamrecord
  * @see {@link espnCricketTeam} — its replacement; this wrapper is deprecated.
- * @deprecated Use {@link espnCricketTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+ * @deprecated Use {@link espnCricketTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The team document carries the record (its `record.items`).
  */
 export const espnCricketTeamRecord: Wrapper<Row[], EspnTeamRecordParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_RECORD_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketTeamRecord} (py/R parity). @deprecated Use {@link espnCricketTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`). */
+/** snake_case alias of {@link espnCricketTeamRecord} (py/R parity). @deprecated Use {@link espnCricketTeam} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The team document carries the record (its `record.items`). */
 export const espn_cricket_team_record = espnCricketTeamRecord;
 
 const TEAM_ROSTER_DEF: WrapperDef = {
@@ -3949,7 +4078,7 @@ const TEAM_TRANSACTIONS_DEF: WrapperDef = {
   "queryParams": [],
   "deprecation": {
     "replacement": "transactions",
-    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team."
+    "note": "ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The league feed lists every team; filter it by team."
   }
 };
 /**
@@ -3957,7 +4086,7 @@ const TEAM_TRANSACTIONS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/cricket/{league}/teams/{team_id}/transactions`
  *
- * Deprecated: warns once per process when called. Use {@link espnCricketTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+ * Deprecated: warns once per process when called. Use {@link espnCricketTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The league feed lists every team; filter it by team.
  *
  * @param params.league - ESPN league slug override (default `8048`). ESPN names cricket leagues by number (`'8048'`, the IPL, is the one this family's Site v2 routes are verified on). No ESPN route lists them all; https://site.api.espn.com/apis/site/v2/sports/cricket/scorepanel lists those in play, each with its numeric `slug` (when that is empty, its `id`, which works the same).
  * @param params.team_id - `number | string` — the ESPN team id (see `espn_<league>_teams`).
@@ -3966,11 +4095,11 @@ const TEAM_TRANSACTIONS_DEF: WrapperDef = {
  * @example await sdv.cricket.espnCricketTeamTransactions({ team_id: '…' });
  * @see https://js.sportsdataverse.org/docs/cricket/reference/site#espncricketteamtransactions
  * @see {@link espnCricketTransactions} — its replacement; this wrapper is deprecated.
- * @deprecated Use {@link espnCricketTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+ * @deprecated Use {@link espnCricketTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The league feed lists every team; filter it by team.
  */
 export const espnCricketTeamTransactions: Wrapper<Row[], EspnTeamTransactionsParams & LeagueParam> = (params: WrapperParams = {}) =>
   callWrapper(TEAM_TRANSACTIONS_DEF, CFG, params);
-/** snake_case alias of {@link espnCricketTeamTransactions} (py/R parity). @deprecated Use {@link espnCricketTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team. */
+/** snake_case alias of {@link espnCricketTeamTransactions} (py/R parity). @deprecated Use {@link espnCricketTransactions} instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The league feed lists every team; filter it by team. */
 export const espn_cricket_team_transactions = espnCricketTeamTransactions;
 
 const TEAMS_CORE_DEF: WrapperDef = {

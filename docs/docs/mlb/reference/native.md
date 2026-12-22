@@ -33,8 +33,8 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `mlb_all_star_ballot` / `mlbAllStarBallot` *(was `mlb_api_all_star_ballot`)* | `https://statsapi.mlb.com/api/v1/league/{league_id}/allStarBallot` | `league_id`\* | `season`, `fields` | `parse_mlb_list` | — |
 | `mlb_all_star_final_vote` / `mlbAllStarFinalVote` *(was `mlb_api_all_star_final_vote`)* | `https://statsapi.mlb.com/api/v1/league/{league_id}/allStarFinalVote` | `league_id`\* | `season`, `fields` | `parse_mlb_list` | — |
 | `mlb_all_star_write_ins` / `mlbAllStarWriteIns` *(was `mlb_api_all_star_write_ins`)* | `https://statsapi.mlb.com/api/v1/league/{league_id}/allStarWriteIns` | `league_id`\* | `season`, `fields` | `parse_mlb_list` | — |
-| `mlb_analytics_games` / `mlbAnalyticsGames` *(was `mlb_api_analytics_games`)* | `https://statsapi.mlb.com/api/v1/game/analytics/game` | — | `game_mode_id` → `gameModeId`, `timecode`, `limit`, `sort_by` → `sortBy`, `is_non_statcast` → `isNonStatcast`, `offset`, `fields` | `parse_mlb_list` | — |
-| `mlb_analytics_guids` / `mlbAnalyticsGuids` *(was `mlb_api_analytics_guids`)* | `https://statsapi.mlb.com/api/v1/game/analytics/guids` | — | `game_mode_id` → `gameModeId`, `timecode`, `limit`, `sort_by` → `sortBy`, `is_non_statcast` → `isNonStatcast`, `offset`, `fields` | `parse_mlb_list` | — |
+| `mlb_analytics_games` / `mlbAnalyticsGames` *(was `mlb_api_analytics_games`)* — **deprecated:** [object Object] | `https://statsapi.mlb.com/api/v1/game/analytics/game` | — | `game_mode_id` → `gameModeId`, `timecode`, `limit`, `sort_by` → `sortBy`, `is_non_statcast` → `isNonStatcast`, `offset`, `fields` | `parse_mlb_list` | — |
+| `mlb_analytics_guids` / `mlbAnalyticsGuids` *(was `mlb_api_analytics_guids`)* — **deprecated:** [object Object] | `https://statsapi.mlb.com/api/v1/game/analytics/guids` | — | `game_mode_id` → `gameModeId`, `timecode`, `limit`, `sort_by` → `sortBy`, `is_non_statcast` → `isNonStatcast`, `offset`, `fields` | `parse_mlb_list` | — |
 | `mlb_attendance` / `mlbAttendance` *(was `mlb_api_attendance`)* | `https://statsapi.mlb.com/api/v1/attendance` | — | `team_id` → `teamId`, `league_id` → `leagueId`, `season`, `league_list_id` → `leagueListId`, `game_type` → `gameType` | `parse_mlb_list` | — |
 | `mlb_award_recipients` / `mlbAwardRecipients` *(was `mlb_api_award_recipients`)* | `https://statsapi.mlb.com/api/v1/awards/{award_id}/recipients` | `award_id`\* | `season`, `sport_id` → `sportId`, `hydrate` | `parse_mlb_list` | — |
 | `mlb_awards` / `mlbAwards` *(was `mlb_api_awards`)* | `https://statsapi.mlb.com/api/v1/awards` | — | `sport_id` → `sportId` | `parse_mlb_list` | — |
@@ -48,12 +48,12 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `mlb_draft_prospects` / `mlbDraftProspects` *(was `mlb_api_draft_prospects`)* | `https://statsapi.mlb.com/api/v1/draft/prospects/{year}` | `year`\* | `scouting_report` → `scoutingReport`, `limit` | `parse_mlb_list` | — |
 | `mlb_free_agents` / `mlbFreeAgents` *(was `mlb_api_free_agents`)* | `https://statsapi.mlb.com/api/v1/people/freeAgents` | — | `season`, `order`, `hydrate`, `fields` | `parse_mlb_list` | — |
 | `mlb_game_changes` / `mlbGameChanges` *(was `mlb_api_game_changes`)* | `https://statsapi.mlb.com/api/v1/game/changes` | — | `updated_since` → `updatedSince`, `sport_id` → `sportId`, `fields` | `parse_mlb_schedule` | — |
-| `mlb_game_color` / `mlbGameColor` *(was `mlb_api_game_color`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color` | `game_pk`\* | `timecode`, `fields` | `parse_mlb_list` | — |
-| `mlb_game_color_diff` / `mlbGameColorDiff` *(was `mlb_api_game_color_diff`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/diffPatch` | `game_pk`\* | `start_timecode` → `startTimecode`, `end_timecode` → `endTimecode` | `parse_mlb_list` | — |
-| `mlb_game_color_timestamps` / `mlbGameColorTimestamps` *(was `mlb_api_game_color_timestamps`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/timestamps` | `game_pk`\* | — | `parse_mlb_timecodes` | — |
+| `mlb_game_color` / `mlbGameColor` *(was `mlb_api_game_color`)* — **deprecated:** [object Object] | `https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color` | `game_pk`\* | `timecode`, `fields` | `parse_mlb_list` | — |
+| `mlb_game_color_diff` / `mlbGameColorDiff` *(was `mlb_api_game_color_diff`)* — **deprecated:** [object Object] | `https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/diffPatch` | `game_pk`\* | `start_timecode` → `startTimecode`, `end_timecode` → `endTimecode` | `parse_mlb_list` | — |
+| `mlb_game_color_timestamps` / `mlbGameColorTimestamps` *(was `mlb_api_game_color_timestamps`)* — **deprecated:** [object Object] | `https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/timestamps` | `game_pk`\* | — | `parse_mlb_timecodes` | — |
 | `mlb_game_content` / `mlbGameContent` *(was `mlb_api_game_content`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/content` | `game_pk`\* | — | `parse_mlb_list` | — |
 | `mlb_game_context_metrics` / `mlbGameContextMetrics` *(was `mlb_api_game_context_metrics`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/contextMetrics` | `game_pk`\* | `fields` | `parse_mlb_list` | — |
-| `mlb_game_guids` / `mlbGameGuids` *(was `mlb_api_game_guids`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/guids` | `game_pk`\* | `game_mode_id` → `gameModeId`, `updated_since` → `updatedSince`, `is_pitch` → `isPitch`, `is_hit` → `isHit`, `is_pickoff` → `isPickoff`, `hydrate`, `parsed_raw` → `parsed/raw`, `fields` | `parse_mlb_list` | — |
+| `mlb_game_guids` / `mlbGameGuids` *(was `mlb_api_game_guids`)* — **deprecated:** [object Object] | `https://statsapi.mlb.com/api/v1/game/{game_pk}/guids` | `game_pk`\* | `game_mode_id` → `gameModeId`, `updated_since` → `updatedSince`, `is_pitch` → `isPitch`, `is_hit` → `isHit`, `is_pickoff` → `isPickoff`, `hydrate`, `parsed_raw` → `parsed/raw`, `fields` | `parse_mlb_list` | — |
 | `mlb_game_pace` / `mlbGamePace` *(was `mlb_api_game_pace`)* | `https://statsapi.mlb.com/api/v1/gamePace` | — | `season`, `team_ids` → `teamIds`, `league_ids` → `leagueIds`, `league_list_id` → `leagueListId`, `sport_id` → `sportId`, `game_type` → `gameType`, `start_date` → `startDate`, `end_date` → `endDate`, `venue_ids` → `venueIds`, `org_type` → `orgType`, `include_children` → `includeChildren`, `fields` | `parse_mlb_list` | — |
 | `mlb_game_timestamps` / `mlbGameTimestamps` *(was `mlb_api_game_timestamps`)* | `https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live/timestamps` | `game_pk`\* | — | `parse_mlb_timecodes` | — |
 | `mlb_high_low` / `mlbHighLow` *(was `mlb_api_high_low`)* | `https://statsapi.mlb.com/api/v1/highLow/{org_type}` | `org_type`\* | `stat_group` → `statGroup`, `sort_stat` → `sortStat`, `season`, `game_type` → `gameType`, `team_id` → `teamId`, `league_id` → `leagueId`, `sport_ids` → `sportIds`, `limit`, `fields` | `parse_mlb_list` | — |
@@ -71,9 +71,9 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `mlb_person` / `mlbPerson` *(was `mlb_api_person`)* | `https://statsapi.mlb.com/api/v1/people/{person_id}` | `person_id`\* | `season`, `hydrate`, `fields` | `parse_mlb_list` | — |
 | `mlb_person_game_stats` / `mlbPersonGameStats` *(was `mlb_api_person_game_stats`)* | `https://statsapi.mlb.com/api/v1/people/{person_id}/stats/game/{game_pk}` | `person_id`\*, `game_pk`\* | `fields` | `parse_mlb_list` | — |
 | `mlb_person_stats` / `mlbPersonStats` *(was `mlb_api_person_stats`)* | `https://statsapi.mlb.com/api/v1/people/{person_id}/stats` | `person_id`\* | `stats`, `group`, `season`, `sport_id` → `sportId`, `hydrate`, `fields` | `parse_mlb_person_stats` | — |
-| `mlb_play_analytics` / `mlbPlayAnalytics` *(was `mlb_api_play_analytics`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/analytics` | `game_pk`\*, `guid`\* | `hydrate`, `fields` | `parse_mlb_list` | — |
+| `mlb_play_analytics` / `mlbPlayAnalytics` *(was `mlb_api_play_analytics`)* — **deprecated:** [object Object] | `https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/analytics` | `game_pk`\*, `guid`\* | `hydrate`, `fields` | `parse_mlb_list` | — |
 | `mlb_play_by_play` / `mlbPlayByPlay` *(was `mlb_api_play_by_play`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/playByPlay` | `game_pk`\* | `timecode`, `fields` | `parse_mlb_play_by_play` | — |
-| `mlb_play_context_metrics_averages` / `mlbPlayContextMetricsAverages` *(was `mlb_api_play_context_metrics_averages`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/contextMetricsAverages` | `game_pk`\*, `guid`\* | `fields` | `parse_mlb_list` | — |
+| `mlb_play_context_metrics_averages` / `mlbPlayContextMetricsAverages` *(was `mlb_api_play_context_metrics_averages`)* — **deprecated:** [object Object] | `https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/contextMetricsAverages` | `game_pk`\*, `guid`\* | `fields` | `parse_mlb_list` | — |
 | `mlb_schedule` / `mlbSchedule` *(was `mlb_api_schedule`)* | `https://statsapi.mlb.com/api/v1/schedule` | — | `sport_id` → `sportId`, `date`, `season`, `team_id` → `teamId`, `start_date` → `startDate`, `end_date` → `endDate`, `game_type` → `gameType`, `hydrate`, `fields` | `parse_mlb_schedule` | — |
 | `mlb_schedule_postseason` / `mlbSchedulePostseason` *(was `mlb_api_schedule_postseason`)* | `https://statsapi.mlb.com/api/v1/schedule/postseason` | — | `season`, `sport_id` → `sportId`, `hydrate` | `parse_mlb_schedule` | — |
 | `mlb_schedule_postseason_series` / `mlbSchedulePostseasonSeries` *(was `mlb_api_schedule_postseason_series`)* | `https://statsapi.mlb.com/api/v1/schedule/postseason/series` | — | `game_types` → `gameTypes`, `series_number` → `seriesNumber`, `team_id` → `teamId`, `sport_id` → `sportId`, `season`, `fields` | `parse_mlb_list` | — |
@@ -88,7 +88,7 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `mlb_standings` / `mlbStandings` *(was `mlb_api_standings`)* | `https://statsapi.mlb.com/api/v1/standings` | — | `league_id` → `leagueId`, `season`, `standings_types` → `standingsTypes`, `hydrate`, `fields` | `parse_mlb_standings` | — |
 | `mlb_stats` / `mlbStats` *(was `mlb_api_stats`)* | `https://statsapi.mlb.com/api/v1/stats` | — | `stats`, `group`, `season`, `sport_id` → `sportId`, `league_id` → `leagueId`, `team_id` → `teamId`, `player_pool` → `playerPool`, `game_type` → `gameType`, `limit`, `offset`, `fields` | `parse_mlb_list` | — |
 | `mlb_stats_leaders` / `mlbStatsLeaders` *(was `mlb_api_stats_leaders`)* | `https://statsapi.mlb.com/api/v1/stats/leaders` | — | `leader_categories` → `leaderCategories`, `season`, `leader_game_types` → `leaderGameTypes`, `stat_group` → `statGroup`, `league_id` → `leagueId`, `sport_id` → `sportId`, `limit` | `parse_mlb_list` | — |
-| `mlb_stats_metrics` / `mlbStatsMetrics` *(was `mlb_api_stats_metrics`)* | `https://statsapi.mlb.com/api/v1/stats/metrics` | — | `stats`, `group`, `game_type` → `gameType`, `season`, `start_date` → `startDate`, `end_date` → `endDate`, `venue_id` → `venueId`, `min_occurrences` → `minOccurrences`, `percentile`, `person_id` → `personId`, `team_id` → `teamId`, `limit`, `offset`, `hydrate`, `fields` | `parse_mlb_list` | — |
+| `mlb_stats_metrics` / `mlbStatsMetrics` *(was `mlb_api_stats_metrics`)* — **deprecated:** [object Object] | `https://statsapi.mlb.com/api/v1/stats/metrics` | — | `stats`, `group`, `game_type` → `gameType`, `season`, `start_date` → `startDate`, `end_date` → `endDate`, `venue_id` → `venueId`, `min_occurrences` → `minOccurrences`, `percentile`, `person_id` → `personId`, `team_id` → `teamId`, `limit`, `offset`, `hydrate`, `fields` | `parse_mlb_list` | — |
 | `mlb_stats_streaks` / `mlbStatsStreaks` *(was `mlb_api_stats_streaks`)* | `https://statsapi.mlb.com/api/v1/stats/streaks` | — | `streak_type` → `streakType`, `streak_threshold` → `streakThreshold`, `season`, `stat_group` → `statGroup`, `active_streak` → `activeStreak`, `sport_id` → `sportId` | `parse_mlb_list` | — |
 | `mlb_team` / `mlbTeam` *(was `mlb_api_team`)* | `https://statsapi.mlb.com/api/v1/teams/{team_id}` | `team_id`\* | `season`, `sport_id` → `sportId`, `hydrate`, `fields` | `parse_mlb_list` | — |
 | `mlb_team_affiliates` / `mlbTeamAffiliates` *(was `mlb_api_team_affiliates`)* | `https://statsapi.mlb.com/api/v1/teams/affiliates` | — | `team_ids` → `teamIds`, `sport_id` → `sportId`, `season`, `hydrate` | `parse_mlb_list` | — |
@@ -103,7 +103,7 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `mlb_teams_history` / `mlbTeamsHistory` *(was `mlb_api_teams_history`)* | `https://statsapi.mlb.com/api/v1/teams/history` | — | `team_ids` → `teamIds`, `start_season` → `startSeason`, `end_season` → `endSeason`, `fields` | `parse_mlb_list` | — |
 | `mlb_teams_stats` / `mlbTeamsStats` *(was `mlb_api_teams_stats`)* | `https://statsapi.mlb.com/api/v1/teams/stats` | — | `season`, `sport_ids` → `sportIds`, `stat_group` → `group`, `game_type` → `gameType`, `stats`, `order`, `sort_stat` → `sortStat`, `fields` | `parse_mlb_person_stats` | — |
 | `mlb_teams_stats_leaders` / `mlbTeamsStatsLeaders` *(was `mlb_api_teams_stats_leaders`)* | `https://statsapi.mlb.com/api/v1/teams/stats/leaders` | — | `leader_categories` → `leaderCategories`, `sit_codes` → `sitCodes`, `game_types` → `gameTypes`, `stat_group` → `statGroup`, `season`, `league_ids` → `leagueIds`, `start_date` → `startDate`, `end_date` → `endDate`, `sport_id` → `sportId`, `hydrate`, `limit`, `fields` | `parse_mlb_list` | — |
-| `mlb_umpire_games` / `mlbUmpireGames` *(was `mlb_api_umpire_games`)* | `https://statsapi.mlb.com/api/v1/jobs/umpires/games/{umpire_id}` | `umpire_id`\* | `season`, `hydrate`, `fields` | `parse_mlb_list` | — |
+| `mlb_umpire_games` / `mlbUmpireGames` *(was `mlb_api_umpire_games`)* — **deprecated:** [object Object] | `https://statsapi.mlb.com/api/v1/jobs/umpires/games/{umpire_id}` | `umpire_id`\* | `season`, `hydrate`, `fields` | `parse_mlb_list` | — |
 | `mlb_umpires` / `mlbUmpires` *(was `mlb_api_umpires`)* | `https://statsapi.mlb.com/api/v1/jobs/umpires` | — | — | `parse_mlb_list` | — |
 | `mlb_venue` / `mlbVenue` *(was `mlb_api_venue`)* | `https://statsapi.mlb.com/api/v1/venues/{venue_id}` | `venue_id`\* | `season`, `hydrate` | `parse_mlb_list` | — |
 | `mlb_venues` / `mlbVenues` *(was `mlb_api_venues`)* | `https://statsapi.mlb.com/api/v1/venues` | — | `season`, `sport_ids` → `sportIds`, `hydrate` | `parse_mlb_list` | — |
@@ -269,13 +269,13 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 
 ### Returns — `mlb_analytics_games` / `mlbAnalyticsGames`
 
-No returns table is published for this endpoint: no capture: statsapi.mlb.com answers 406 to the datacenter IP and 404 through the residential proxy with the documented example arguments (2026-10-07)
+No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 404 direct from a residential IP (2026-12-15); the wrapper warns (no replacement route)
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mlb_analytics_guids` / `mlbAnalyticsGuids`
 
-No returns table is published for this endpoint: no capture: statsapi.mlb.com answers 406 to the datacenter IP and 401 'Please Login' through the residential proxy; the route needs an MLB login session the package does not hold
+No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 401 'Please Login' direct from a residential IP (2026-12-15); the wrapper warns (no replacement route)
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -801,25 +801,25 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mlb_game_color` / `mlbGameColor`
 
-No returns table is published for this endpoint: no capture: statsapi.mlb.com answers 406 to the datacenter IP and 404 through the residential proxy with the documented example arguments (2026-10-07)
+No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 404 direct from a residential IP (2026-12-15); the wrapper warns and names mlb_pbp
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mlb_game_color_diff` / `mlbGameColorDiff`
 
-No returns table is published for this endpoint: no capture: statsapi.mlb.com answers 406 to the datacenter IP and 404 through the residential proxy with the documented example arguments (2026-10-07)
+No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 404 direct from a residential IP (2026-12-15); the wrapper warns and names mlb_pbp
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mlb_game_color_timestamps` / `mlbGameColorTimestamps`
 
-No returns table is published for this endpoint: no capture: statsapi.mlb.com answers 406 to the datacenter IP and 404 through the residential proxy with the documented example arguments (2026-10-07)
+No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 404 direct from a residential IP (2026-12-15); the wrapper warns and names mlb_game_timestamps
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mlb_game_guids` / `mlbGameGuids`
 
-No returns table is published for this endpoint: no capture: statsapi.mlb.com answers 406 to the datacenter IP and 401 'Please Login' through the residential proxy; the route needs an MLB login session the package does not hold
+No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 401 'Please Login' direct from a residential IP (2026-12-15); the wrapper warns and names mlb_pbp
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1379,7 +1379,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mlb_play_analytics` / `mlbPlayAnalytics`
 
-No returns table is published for this endpoint: no capture: statsapi.mlb.com answers 406 to the datacenter IP and 401 'Please Login' through the residential proxy; the route needs an MLB login session the package does not hold
+No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 401 'Please Login' direct from a residential IP (2026-12-15); the wrapper warns and names mlb_pbp
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1449,7 +1449,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mlb_play_context_metrics_averages` / `mlbPlayContextMetricsAverages`
 
-No returns table is published for this endpoint: no capture: statsapi.mlb.com answers 406 to the datacenter IP and 401 'Please Login' through the residential proxy; the route needs an MLB login session the package does not hold
+No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 401 'Please Login' direct from a residential IP (2026-12-15); the wrapper warns and names mlb_game_context_metrics
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1743,7 +1743,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mlb_stats_metrics` / `mlbStatsMetrics`
 
-No returns table is published for this endpoint: no capture: statsapi.mlb.com answers 406 to the datacenter IP and 401 'Please Login' through the residential proxy; the route needs an MLB login session the package does not hold
+No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 401 'Please Login' direct from a residential IP (2026-12-15); the wrapper warns (no replacement route)
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2007,7 +2007,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mlb_umpire_games` / `mlbUmpireGames`
 
-No returns table is published for this endpoint: no capture: statsapi.mlb.com answers 406 to the datacenter IP and 401 'Please Login' through the residential proxy; the route needs an MLB login session the package does not hold
+No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 401 'Please Login' direct from a residential IP (2026-12-15); the wrapper warns (no replacement route)
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 

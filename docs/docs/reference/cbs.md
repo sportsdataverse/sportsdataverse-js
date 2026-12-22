@@ -127,13 +127,13 @@ Flat (non-ESPN) wrappers for the CBS Sports API. Host: `https://api.cbssports.co
 | col_name | type | description |
 |---|---|---|
 | `key` | character | Registry key for the endpoint, which is CBS's internal resource class name such as BoxscoreResource or PlayerResource; the parser lifts it out of the payload's top-level key into a column. |
-| `location` | character |  |
-| `route` | character |  |
+| `location` | character | Resource class CBS records as the endpoint's handler, the same as the registry key (e.g., "BoxscoreResource"). |
+| `route` | character | Colon-style route pattern the endpoint is mounted at, with :name placeholders for path parameters (e.g., "/resource/player/:playerId"). |
 | `path` | character | OpenAPI-style request path for the endpoint with brace placeholders, e.g. /resource/game/boxscore/\{gameId\}. |
-| `summary` | character |  |
-| `notes` | character |  |
+| `summary` | character | Short human-readable summary of what the endpoint returns, as written in CBS's registry (e.g., "Get boxscore resource"). |
+| `notes` | character | Free-text notes CBS attaches to the endpoint; often identical to the summary, sometimes a longer explanation of the resource's contents. |
 | `methods` | character | JSON-encoded list of HTTP verbs the endpoint accepts; every entry in the captured registry allows GET only. |
-| `formats` | character | JSON-encoded list of response serialisations the endpoint can emit, json throughout the captured registry. |
+| `formats` | character | JSON-encoded list of response serializations the endpoint can emit, json throughout the captured registry. |
 | `parameters` | character | JSON-encoded list of parameter descriptors, each carrying name, required, dataType, paramType (path or query), an optional allowedValues enumeration and CBS's own prose description. |
 | `versions_allowed` | character | JSON-encoded list of API versions the endpoint will serve, e.g. ["v1"]. |
 | `versions_current` | character | API version the endpoint serves when the caller does not pin one, e.g. v1. |
@@ -293,10 +293,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `season_year` | integer |  |
-| `season_type` | character |  |
+| `season_year` | integer | Year of the season the standings row belongs to, e.g. 2024. |
+| `season_type` | character | Type of season the standings row belongs to, such as pre for preseason or regular for the regular season. |
 | `win_loss_record` | character | JSON-encoded array of the team's split records, one object per split carrying wins, losses, ties (plus shootout and overtime splits in the NHL) with a name and a type such as home, away, division, conference or last5. |
-| `season_id` | character |  |
+| `season_id` | character | CBS numeric identifier for the season, which is specific to a season year and season type (e.g., regular or pre). |
 | `wins_number` | integer | Wins the team recorded over the season and season type of this row. |
 | `team_code_id` | character | League-scoped team code on the US-league standings shape, a small per-league sequence (3 for the Angels, 34 for the Texans) rather than the global id. |
 | `team_code_global_id` | character | CBS global team identifier on the US-league standings shape, e.g. 227 for the Angels and 325 for the Texans. |

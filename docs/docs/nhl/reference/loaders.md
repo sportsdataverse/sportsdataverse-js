@@ -14,7 +14,7 @@ sidebar_position: 50
 
 # `sdv.nhl` — dataset loaders
 
-29 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+38 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -27,6 +27,7 @@ sidebar_position: 50
 | [`loadNhlPlayerBoxscore`](#loadnhlplayerboxscore) | [nhl_player_boxscores](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_boxscores) | 2010+ |
 | [`loadNhlSchedule`](#loadnhlschedule) | [nhl_schedules](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_schedules) | 2010+ |
 | [`loadNhlTeamBoxscore`](#loadnhlteamboxscore) | [nhl_team_boxscores](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_team_boxscores) | 2010+ |
+| [`loadNhlDepthCharts`](#loadnhldepthcharts) | [espn_nhl_depthcharts](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_depthcharts) | 2027+ |
 | [`loadNhlGameInfo`](#loadnhlgameinfo) | [nhl_game_info](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_game_info) | 2010+ |
 | [`loadNhlGameRosters`](#loadnhlgamerosters) | [nhl_game_rosters](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_game_rosters) | 2010+ |
 | [`loadNhlGoalieBoxscores`](#loadnhlgoalieboxscores) | [nhl_goalie_boxscores](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_goalie_boxscores) | 2010+ |
@@ -52,6 +53,14 @@ sidebar_position: 50
 | [`loadNhlGroupAliases`](#loadnhlgroupaliases) | [nhl_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_groups) | one asset |
 | [`loadNhlTeamGroupSeasons`](#loadnhlteamgroupseasons) | [nhl_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_groups) | 1918+ |
 | [`loadNhlTeamAliases`](#loadnhlteamaliases) | [nhl_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_groups) | one asset |
+| [`loadNcaaMhockeyGroups`](#loadncaamhockeygroups) | [ncaa_mhockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups) | one asset |
+| [`loadNcaaMhockeyGroupSeasons`](#loadncaamhockeygroupseasons) | [ncaa_mhockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups) | one asset |
+| [`loadNcaaMhockeyGroupAliases`](#loadncaamhockeygroupaliases) | [ncaa_mhockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups) | one asset |
+| [`loadNcaaMhockeyTeamGroupSeasons`](#loadncaamhockeyteamgroupseasons) | [ncaa_mhockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups) | 1999+ |
+| [`loadNcaaWhockeyGroups`](#loadncaawhockeygroups) | [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) | one asset |
+| [`loadNcaaWhockeyGroupSeasons`](#loadncaawhockeygroupseasons) | [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) | one asset |
+| [`loadNcaaWhockeyGroupAliases`](#loadncaawhockeygroupaliases) | [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) | one asset |
+| [`loadNcaaWhockeyTeamGroupSeasons`](#loadncaawhockeyteamgroupseasons) | [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) | 1999+ |
 
 ## `loadNhlPbp`
 
@@ -274,7 +283,7 @@ const rows = await sdv.nhl.loadNhlSchedule({ seasons: 2024 });
 | `venue` | `string` | Venue where the game was played. |
 | `series_letter` | `string` | Playoff series identifier letter, populated only for postseason games (88 of 1,400 rows in 2024) and null for the regular season. |
 | `playoff_round` | `number` | Playoff round identifier. |
-| `series_game_number` | `number` |  |
+| `series_game_number` | `number` | Game number within the playoff series (e.g., 7 for a Game 7), populated only for postseason games and null for all other games. |
 | `season` | `number` | Season year (echoed from arg). |
 | `game_json` | `boolean` | Whether processed game JSON is available. |
 | `game_json_url` | `string` | URL to the processed game JSON. |
@@ -337,6 +346,52 @@ const rows = await sdv.nhl.loadNhlTeamBoxscore({ seasons: 2024 });
 | `game_id` | `string` | Unique game identifier. |
 | `season` | `number \| bigint` | Season year (echoed from arg). |
 | `game_date` | `string` | Game date. |
+
+## `loadNhlDepthCharts`
+
+Release: [espn_nhl_depthcharts](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_depthcharts) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_depthcharts/depthcharts_{season}.parquet`
+
+:::caution[Coverage]
+Daily ESPN NHL depth charts start on December 16, 2026, in the 2026-27 season (season 2027). Each row identifies a date, team, group, position slot and depth rank. For the current chart, filter as_of_date to its latest value and select one group_name (Default, Power Play or Penalty Kill). Default includes C, LW, RW, LD, RD and G. The team_id and athlete_id columns use ESPN IDs. To find NHL team IDs in load_nhl_team_aliases, cast team_id to a string and look up source_id for source 'nhl' on the snapshot date.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2027) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNhlDepthCharts({ seasons: 2027 });
+// snake_case alias (py/R parity): sdv.nhl.load_nhl_depth_charts(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNhlDepthChartsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Date of the daily snapshot the row belongs to; one ESPN depth chart per team per as_of_date, so filter to one date (the latest is the current chart). |
+| `league` | `string` | League slug of the source ESPN depth chart, always 'nhl'. |
+| `season` | `number \| bigint` | ESPN season, the ENDING year (2027 = 2026-27). |
+| `season_type` | `number \| bigint` | ESPN season type at the snapshot (1 preseason, 2 regular season, 3 postseason, 4 offseason). |
+| `team_id` | `string` | ESPN team id (Int64, e.g. 1 for the Boston Bruins), not the NHL's own team id, which the load_nhl_* box score and roster loaders carry (there 1 is the New Jersey Devils). To map them, cast team_id to String and join load_nhl_team_aliases rows with source 'nhl' whose valid_from / valid_to cover the season; source_id is the NHL id. |
+| `team_display_name` | `string` | Full team name as ESPN displays it (e.g. 'Boston Bruins'). |
+| `team_abbreviation` | `string` | ESPN team abbreviation (e.g. 'BOS'). |
+| `group_id` | `string` | ESPN depth-chart group id; NHL teams publish three, 1 Default (the lineup), 91 Power Play and 92 Penalty Kill. |
+| `group_name` | `string` | Name of the ESPN depth-chart group, 'Default', 'Power Play' or 'Penalty Kill'. |
+| `position_slot` | `string` | Lower-case position key of the slot within its group (c, lw, rw, ld, rd, g in Default; c, lw, rw, ld, rd on the Power Play; c, lw, rw, d on the Penalty Kill). |
+| `position_id` | `string` | ESPN position id of the slot (1 C, 2 LW, 3 RW, 4 D, 5 G, 13 LD, 14 RD). |
+| `position_abbreviation` | `string` | Upper-case position abbreviation of the slot (C, LW, RW, LD, RD, D, G). |
+| `position_name` | `string` | Full position name of the slot (e.g. 'Center', 'Left Defense', 'Goaltender'). |
+| `depth_rank` | `number \| bigint` | Order of the athlete within the slot, 1 = first on ESPN's chart. In the g slot that is ESPN's first-listed goalie, not a confirmed starter for a game. |
+| `athlete_id` | `string` | ESPN athlete id of the listed player (e.g. 3899949 for Pavel Zacha), not the NHL player_id of the load_nhl_* box score and roster loaders (8478401 for Pavel Zacha). |
+| `athlete_display_name` | `string` | Player's full name as ESPN displays it. |
+| `athlete_short_name` | `string` | Player's abbreviated name as ESPN displays it (e.g. 'P. Zacha'). |
+| `espn_timestamp` | `string` | ESPN's payload timestamp at capture, ISO 8601 UTC text; the time ESPN served the chart, not when the chart was last edited. |
 
 ## `loadNhlGameInfo`
 
@@ -1011,7 +1066,7 @@ const rows = await sdv.nhl.loadNhlSchedules({ seasons: 2010 });
 | `venue` | `string` | Venue where the game was played. |
 | `series_letter` | `string` | NHL API letter code identifying the playoff series the game belongs to (null for regular-season games). |
 | `playoff_round` | `number` | Playoff round identifier. |
-| `series_game_number` | `number` |  |
+| `series_game_number` | `number` | Game number within the playoff series (e.g., 4 for Game 4); null for non-playoff games. |
 | `season` | `number` | Season year (echoed from arg). |
 | `game_json` | `boolean` | Whether processed game JSON is available. |
 | `game_json_url` | `string` | URL to the processed game JSON. |
@@ -1585,5 +1640,291 @@ const rows = await sdv.nhl.loadNhlTeamAliases();
 | `valid_to` | `number` | Last season the source shows this id or name on the team, inclusive (ENDING year: 2025 = the 2024-25 season); null, with valid_from, for an undated curated map. A gap in the source splits the window into two rows. |
 | `match_method` | `string` | How the row was tied to the ESPN team: "deterministic" (a formula or shared key, e.g. Yahoo \{league\}.t.\{espn id\}; CFBD ids are ESPN ids), "crosswalk" (carried from a published crosswalk leg), "curated" (a cited map), or for a hand-captured team directory row "alias", "exact_name" (normalized name) or "dict" (curated name dictionary). |
 | `evidence` | `string` | The release asset or sportsdataverse/sdv-reference-data file the row came from. |
+
+## `loadNcaaMhockeyGroups`
+
+Release: [ncaa_mhockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mhockey_groups/ncaa_mhockey_groups.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per group lineage (the D-I root subdivision ncaa_mhockey:d1 and the conferences) with the first and last season it had members. group_id is SDV's own id (e.g. ncaa_mhockey:hockey-east) and names a lineage: a rename that keeps continuity keeps the id (the MAAC's hockey league, Atlantic Hockey and Atlantic Hockey America are one id), a new body gets a new one (the CCHA revived in 2021-22 is ncaa_mhockey:ccha, the original ncaa_mhockey:ccha-1971), and notes records each call. Seasons are the ENDING year (2026 = the 2025-26 season); coverage is men's D-I from 1999 (1998-99, USCHO's first archived season).
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNcaaMhockeyGroups();
+// snake_case alias (py/R parity): sdv.nhl.load_ncaa_mhockey_groups(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaMhockeyGroupsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `league` | `string` | League code of the table ("ncaa_mhockey"); the prefix of every group_id in it. |
+| `group_id` | `string` | SDV group id, \{league\}:\{slug\} (e.g. ncaa_mhockey:hockey-east). It names a lineage: renames that keep continuity keep the id, and a new body (a new conference, or a merger the sources treat as new) gets a new one. |
+| `level` | `string` | Hierarchy level of the group: "subdivision" (the D-I root, ncaa_mhockey:d1) or "conference"; college hockey has no league or division level here. |
+| `first_season` | `number` | First season in which the group had at least one member (ENDING year (2026 = the 2025-26 season)). |
+| `last_season` | `number` | Last season in which the group had at least one member (ENDING year (2026 = the 2025-26 season)); 2027 for a group still active in the current season. |
+| `notes` | `string` | Builder notes on the group: the lineage decisions behind its group_id and any source caveats (e.g. a past member ESPN still lists); null when there are none. |
+
+## `loadNcaaMhockeyGroupSeasons`
+
+Release: [ncaa_mhockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mhockey_groups/ncaa_mhockey_group_seasons.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per group per season it existed, with its name, short name, abbreviation and parent group AS OF that season (never today's label applied to the past) and its member count. USCHO shows today's conference names, so the per-season labels come from sdv-reference-data's cited curated/ncaa_mhockey_groups.csv windows. season is the ENDING year (2026 = the 2025-26 season); 1999-2027.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNcaaMhockeyGroupSeasons();
+// snake_case alias (py/R parity): sdv.nhl.load_ncaa_mhockey_group_seasons(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaMhockeyGroupSeasonsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `league` | `string` | League code of the table ("ncaa_mhockey"); the prefix of every group_id in it. |
+| `group_id` | `string` | SDV group id, \{league\}:\{slug\} (e.g. ncaa_mhockey:hockey-east). It names a lineage: renames that keep continuity keep the id, and a new body (a new conference, or a merger the sources treat as new) gets a new one. |
+| `season` | `number` | Season the row describes (ENDING year (2026 = the 2025-26 season)). |
+| `level` | `string` | Hierarchy level of the group: "subdivision" (the D-I root, ncaa_mhockey:d1) or "conference"; college hockey has no league or division level here. |
+| `name` | `string` | Full name of the group as of that season, not today's name (e.g. 'ECAC Hockey League' through 2007, 'ECAC Hockey' from 2008). |
+| `short_name` | `string` | Short display name of the group as of that season (e.g. 'Hockey East'). |
+| `abbreviation` | `string` | Abbreviation of the group as of that season (e.g. 'HEA', 'D-I'). |
+| `parent_group_id` | `string` | group_id one level up as of that season: ncaa_mhockey:d1 for every conference; null for the ncaa_mhockey:d1 root itself. |
+| `n_teams` | `number` | Number of member teams in the group that season (for the d1 root, every D-I team in USCHO's standings that season). |
+
+## `loadNcaaMhockeyGroupAliases`
+
+Release: [ncaa_mhockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mhockey_groups/ncaa_mhockey_group_aliases.parquet`
+
+:::caution[Coverage]
+One season-less file: every name, abbreviation, slug, code and source id that a source (espn, uscho, sdv) uses for a group, each with the seasons it is valid for (valid_from / valid_to, inclusive; null valid_to = still in use). ESPN rows start in 2025 (2024-25), the first season ESPN's core groups track membership. Match a source's conference label here to reach group_id.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNcaaMhockeyGroupAliases();
+// snake_case alias (py/R parity): sdv.nhl.load_ncaa_mhockey_group_aliases(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaMhockeyGroupAliasesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `league` | `string` | League code of the table ("ncaa_mhockey"); the prefix of every group_id in it. |
+| `group_id` | `string` | SDV group id, \{league\}:\{slug\} (e.g. ncaa_mhockey:hockey-east). It names a lineage: renames that keep continuity keep the id, and a new body (a new conference, or a merger the sources treat as new) gets a new one. |
+| `source` | `string` | Source that uses this label or id (in this table: espn, uscho, sdv); 'uscho' is USCHO's standings, 'espn' ESPN's core college-hockey groups, and 'sdv' marks SDV's own labels. |
+| `source_id` | `string` | The source's own id for the group as a string: USCHO's conference id or ESPN's group id (e.g. '52' for Hockey East); null for sdv rows. |
+| `name_kind` | `string` | Kind of label in value: 'name', 'short_name', 'abbreviation' (sdv, espn), 'slug' (espn) or 'code' (USCHO's conference code, e.g. 'he'). |
+| `value` | `string` | The label exactly as the source writes it; match a source's conference label against it to reach group_id. |
+| `valid_from` | `number` | First season the alias is valid for, inclusive (ENDING year (2026 = the 2025-26 season)); never null in the published table. |
+| `valid_to` | `number` | Last season the alias is valid for, inclusive (ENDING year (2026 = the 2025-26 season)); null = unbounded (still in use). |
+
+## `loadNcaaMhockeyTeamGroupSeasons`
+
+Release: [ncaa_mhockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mhockey_groups/ncaa_mhockey_team_group_seasons_{season}.parquet`
+
+:::caution[Coverage]
+One row per team per season: the SDV subdivision (always ncaa_mhockey:d1) and conference group ids the team belonged to that season (conference_id null for an independent; division_id always null), the team name as USCHO listed it that season, the source (uscho: USCHO's D-I standings, on every row), and whether ESPN's core groups agreed (set from 2025 = 2024-25 on, null before, as ESPN's older trees are frozen, and null for a team ESPN's group lists do not carry, such as Maryville in 2027). team_id is a string ESPN team id (team_id_source espn on every row), mapped from USCHO's team slug by sdv-reference-data's curated/ncaa_hockey_espn_teams.csv; usually the school id, but some newer programs have one id per gender (LIU: men 110133, women 2341). season is the ENDING year (2026 = the 2025-26 season); seasons 1999-2027, and 2021 (2020-21) holds only the 51 teams USCHO's standings list that season.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNcaaMhockeyTeamGroupSeasons({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_ncaa_mhockey_team_group_seasons(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaMhockeyTeamGroupSeasonsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `league` | `string` | League code of the table ("ncaa_mhockey"); the prefix of every group_id in it. |
+| `season` | `number` | Season of the membership (ENDING year (2026 = the 2025-26 season)). |
+| `team_id` | `string` | ESPN men's college-hockey team id as a string (Utf8, as published), e.g. '103' for Boston College; usually the school's ESPN id, but a few newer programs have a separate id per gender. |
+| `team_id_source` | `string` | Id space of team_id; always 'espn' in this table. |
+| `team_name` | `string` | Team name as USCHO listed it that season, not today's (e.g. 'MSU-Mankato' in 1999, 'Minnesota State' from 2000). |
+| `subdivision_id` | `string` | SDV group_id of the team's subdivision that season; always 'ncaa_mhockey:d1'. |
+| `conference_id` | `string` | SDV group_id of the team's conference that season (e.g. 'ncaa_mhockey:hockey-east'); null for a D-I independent. |
+| `division_id` | `string` | SDV group_id of the team's division; always null, as college hockey has no division level. |
+| `source` | `string` | Source the membership was taken from; always 'uscho' (USCHO's per-season D-I standings). |
+| `sources_agree` | `boolean` | Whether ESPN's core college-hockey groups put the team in the same conference that season (an independent agrees when ESPN files it under its Independent group); null before 2025 and for a team missing from ESPN's group lists. |
+| `notes` | `string` | Builder notes: 'uscho=\<USCHO team slug\>', then '; independent' for a team with no conference, and an ESPN disagreement or gap ('; ESPN: \<group_id\>', '; not in ESPN's group lists') where there is one. |
+
+## `loadNcaaWhockeyGroups`
+
+Release: [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_whockey_groups/ncaa_whockey_groups.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per group lineage (the D-I root subdivision ncaa_whockey:d1 and the conferences) with the first and last season it had members. group_id is SDV's own id (e.g. ncaa_whockey:hockey-east) and names a lineage: a rename that keeps continuity keeps the id (the CHA's women's division and Atlantic Hockey America are one id), a new body gets a new one, and notes records each call. Seasons are the ENDING year (2026 = the 2025-26 season); coverage is women's D-I from 1999 (1998-99, USCHO's first archived season).
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNcaaWhockeyGroups();
+// snake_case alias (py/R parity): sdv.nhl.load_ncaa_whockey_groups(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaWhockeyGroupsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `league` | `string` | League code of the table ("ncaa_whockey"); the prefix of every group_id in it. |
+| `group_id` | `string` | SDV group id, \{league\}:\{slug\} (e.g. ncaa_whockey:hockey-east). It names a lineage: renames that keep continuity keep the id, and a new body (a new conference, or a merger the sources treat as new) gets a new one. |
+| `level` | `string` | Hierarchy level of the group: "subdivision" (the D-I root, ncaa_whockey:d1) or "conference"; college hockey has no league or division level here. |
+| `first_season` | `number` | First season in which the group had at least one member (ENDING year (2026 = the 2025-26 season)). |
+| `last_season` | `number` | Last season in which the group had at least one member (ENDING year (2026 = the 2025-26 season)); 2027 for a group still active in the current season. |
+| `notes` | `string` | Builder notes on the group: the lineage decisions behind its group_id and any source caveats (e.g. a past member ESPN still lists); null when there are none. |
+
+## `loadNcaaWhockeyGroupSeasons`
+
+Release: [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_whockey_groups/ncaa_whockey_group_seasons.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per group per season it existed, with its name, short name, abbreviation and parent group AS OF that season (never today's label applied to the past) and its member count. USCHO shows today's conference names, so the per-season labels come from sdv-reference-data's cited curated/ncaa_whockey_groups.csv windows. season is the ENDING year (2026 = the 2025-26 season); 1999-2027.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNcaaWhockeyGroupSeasons();
+// snake_case alias (py/R parity): sdv.nhl.load_ncaa_whockey_group_seasons(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaWhockeyGroupSeasonsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `league` | `string` | League code of the table ("ncaa_whockey"); the prefix of every group_id in it. |
+| `group_id` | `string` | SDV group id, \{league\}:\{slug\} (e.g. ncaa_whockey:hockey-east). It names a lineage: renames that keep continuity keep the id, and a new body (a new conference, or a merger the sources treat as new) gets a new one. |
+| `season` | `number` | Season the row describes (ENDING year (2026 = the 2025-26 season)). |
+| `level` | `string` | Hierarchy level of the group: "subdivision" (the D-I root, ncaa_whockey:d1) or "conference"; college hockey has no league or division level here. |
+| `name` | `string` | Full name of the group as of that season, not today's name (e.g. 'College Hockey America' through 2024, 'Atlantic Hockey America' from 2025). |
+| `short_name` | `string` | Short display name of the group as of that season (e.g. 'Hockey East'). |
+| `abbreviation` | `string` | Abbreviation of the group as of that season (e.g. 'HEA', 'D-I'). |
+| `parent_group_id` | `string` | group_id one level up as of that season: ncaa_whockey:d1 for every conference; null for the ncaa_whockey:d1 root itself. |
+| `n_teams` | `number` | Number of member teams in the group that season (for the d1 root, every D-I team in USCHO's standings that season). |
+
+## `loadNcaaWhockeyGroupAliases`
+
+Release: [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_whockey_groups/ncaa_whockey_group_aliases.parquet`
+
+:::caution[Coverage]
+One season-less file: every name, abbreviation, code and source id that a source (uscho, sdv) uses for a group, each with the seasons it is valid for (valid_from / valid_to, inclusive; null valid_to = still in use). ESPN lists no women's college-hockey groups, so there are no espn rows. Match a source's conference label here to reach group_id.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNcaaWhockeyGroupAliases();
+// snake_case alias (py/R parity): sdv.nhl.load_ncaa_whockey_group_aliases(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaWhockeyGroupAliasesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `league` | `string` | League code of the table ("ncaa_whockey"); the prefix of every group_id in it. |
+| `group_id` | `string` | SDV group id, \{league\}:\{slug\} (e.g. ncaa_whockey:hockey-east). It names a lineage: renames that keep continuity keep the id, and a new body (a new conference, or a merger the sources treat as new) gets a new one. |
+| `source` | `string` | Source that uses this label or id (in this table: uscho, sdv); 'uscho' is USCHO's standings and 'sdv' marks SDV's own labels. |
+| `source_id` | `string` | The source's own id for the group as a string: USCHO's conference id (e.g. '5' for women's Hockey East); null for sdv rows. |
+| `name_kind` | `string` | Kind of label in value: 'name', 'short_name', 'abbreviation' (sdv) or 'code' (USCHO's conference code, e.g. 'he'). |
+| `value` | `string` | The label exactly as the source writes it; match a source's conference label against it to reach group_id. |
+| `valid_from` | `number` | First season the alias is valid for, inclusive (ENDING year (2026 = the 2025-26 season)); never null in the published table. |
+| `valid_to` | `number` | Last season the alias is valid for, inclusive (ENDING year (2026 = the 2025-26 season)); null = unbounded (still in use). |
+
+## `loadNcaaWhockeyTeamGroupSeasons`
+
+Release: [ncaa_whockey_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_whockey_groups/ncaa_whockey_team_group_seasons_{season}.parquet`
+
+:::caution[Coverage]
+One row per team per season: the SDV subdivision (always ncaa_whockey:d1) and conference group ids the team belonged to that season (conference_id null for an independent; division_id always null), the team name as USCHO listed it that season and the source (uscho: USCHO's D-I standings, on every row); ESPN lists no women's groups, so sources_agree is null on every row. team_id is a string ESPN team id (team_id_source espn on every row), mapped from USCHO's team slug by sdv-reference-data's curated/ncaa_hockey_espn_teams.csv; usually the school id, but some newer programs have one id per gender (LIU: women 2341, men 110133). season is the ENDING year (2026 = the 2025-26 season); seasons 1999-2027 (1999 and 2000, before the 2001 start of the NCAA women's championship, are the top level the builder treats as D-I), and 2021 (2020-21) holds only the 30 teams USCHO's standings list that season.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1999) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nhl.loadNcaaWhockeyTeamGroupSeasons({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.nhl.load_ncaa_whockey_team_group_seasons(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaWhockeyTeamGroupSeasonsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `league` | `string` | League code of the table ("ncaa_whockey"); the prefix of every group_id in it. |
+| `season` | `number` | Season of the membership (ENDING year (2026 = the 2025-26 season)). |
+| `team_id` | `string` | ESPN women's college-hockey team id as a string (Utf8, as published), e.g. '103' for Boston College; usually the school's ESPN id, but a few newer programs have a separate id per gender. |
+| `team_id_source` | `string` | Id space of team_id; always 'espn' in this table. |
+| `team_name` | `string` | Team name as USCHO listed it that season, not today's (e.g. 'MSU-Mankato' through 2003, 'Minnesota State' from 2004). |
+| `subdivision_id` | `string` | SDV group_id of the team's subdivision that season; always 'ncaa_whockey:d1'. |
+| `conference_id` | `string` | SDV group_id of the team's conference that season (e.g. 'ncaa_whockey:hockey-east'); null for a D-I independent. |
+| `division_id` | `string` | SDV group_id of the team's division; always null, as college hockey has no division level. |
+| `source` | `string` | Source the membership was taken from; always 'uscho' (USCHO's per-season D-I standings). |
+| `sources_agree` | `boolean` | Whether a second source agreed on the membership; always null here, because ESPN lists no women's college-hockey groups and USCHO is the only source. |
+| `notes` | `string` | Builder notes: 'uscho=\<USCHO team slug\>', then '; independent' for a team with no conference. |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

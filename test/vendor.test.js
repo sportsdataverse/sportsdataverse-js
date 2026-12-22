@@ -94,7 +94,7 @@ describe('vendor: transforms (offline, committed upstream copies)', () => {
     family('bart_wbb').schemaRefs.should.eql([]);
     // nba_stats: py's parser-derived tables (sdv-py #683) are attached, but one
     // the harness disproves on real captures is dropped.
-    family('nba_stats').schemaRefs.length.should.equal(133);
+    family('nba_stats').schemaRefs.length.should.equal(134);
     should(family('nba_stats').ep('leaguedashptstats').returns_schema).be.undefined();
     // pySchemas says why each py returns_schema is (not) attached.
     const why = (key, short) => family(key).pySchemas.find((e) => e.short === short).status;
@@ -132,7 +132,7 @@ describe('vendor: transforms (offline, committed upstream copies)', () => {
       checkSchemaShape(readFileSync(join(CODEGEN_DIR, 'schemas', 'native', 'nba_stats', f), 'utf8'), f);
       checked++;
     }
-    checked.should.equal(133);
+    checked.should.equal(134);
   });
 
   // sdv-py `frames_by: <request param>` on a `kind: frames` schema: ONE table, the

@@ -1,0 +1,42 @@
+# Columns of sdv-py's `parse_league_calendar` at the vendor pin (tools/codegen/vendor/upstream/schemas/league_calendar.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# A Core v2 league calendar: its game dates, and its season types and weeks.
+schema: league_calendar
+kind: frames
+frames:
+- section: dates
+  columns:
+  - name: date
+    type: character
+  - name: calendar_type
+    type: character
+  - name: start_date
+    type: character
+  - name: end_date
+    type: character
+- section: sections
+  columns:
+  - name: season
+    type: integer
+  - name: season_type
+    type: integer
+  - name: section_label
+    type: character
+  - name: section_detail
+    type: character
+  - name: section_start_date
+    type: character
+  - name: section_end_date
+    type: character
+  - name: week
+    type: integer
+  - name: week_label
+    type: character
+  - name: week_alternate_label
+    type: character
+  - name: week_detail
+    type: character
+  - name: week_start_date
+    type: character
+  - name: week_end_date
+    type: character

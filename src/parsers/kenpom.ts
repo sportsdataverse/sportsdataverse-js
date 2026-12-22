@@ -17,6 +17,7 @@ import { load } from "cheerio/slim";
 import { isPlainObject, underscore } from "./_normalize.js";
 import { MULTI_TABLE_SECTIONS, sectionError } from "./_frames.js";
 import { registerParser } from "./_registry.js";
+import { idColumnsToStrings } from "../core/int64.js";
 
 import type { ParserRow as Row } from "../core/types.js";
 type Cell = string | number | null;
@@ -214,6 +215,23 @@ const hidden = (style: string | undefined): boolean =>
   (style ?? "").replace(/ /g, "").includes("display:none");
 
 /**
+ * Positions of KenPom's jersey column (py `_jersey_column`): a box score heads it
+ * `<th class="number">`; a roster table leaves the jersey and player headers blank before `Ht`
+ * and links the player in the second cell (`player.php` shares that header, but its first cell
+ * is the season). A jersey is a label, so it stays text: `"00"` is not `"0"`.
+ */
+function jerseyColumns($: any, $t: any): number[] {
+  const cells = $t.find("tr").first().find("th, td").toArray();
+  const numbered = cells.flatMap((c: any, i: number) => ($(c).hasClass("number") ? [i] : []));
+  if (numbered.length) return numbered;
+  const heads = cells.slice(0, 3).map((c: any) => $(c).text().trim());
+  if (heads.join("|") !== "||Ht") return [];
+  const linksPlayer = (tr: any): boolean =>
+    $(tr).children("td").eq(1).find("a").toArray().some((a: any) => /(^|\/)player\.php/.test($(a).attr("href") ?? ""));
+  return $t.find("tr").toArray().slice(1).some(linksPlayer) ? [0] : [];
+}
+
+/**
  * One `<table>` as pandas.read_html (lxml) + `_html_tables` would read it:
  * flattened, deduped column names and type-inferred cells. `null` when pandas
  * would find no table (hidden, no text, no rows).
@@ -221,6 +239,7 @@ const hidden = (style: string | undefined): boolean =>
 function readTable($: any, table: any): Frame | null {
   const $t = $(table);
   if (hidden($t.attr("style"))) return null;
+  const jersey = jerseyColumns($, $t);
   $t.find("[style]").each((_i: number, el: any) => {
     if (hidden($(el).attr("style"))) $(el).remove();
   });
@@ -261,13 +280,13 @@ function readTable($: any, table: any): Frame | null {
   // skip_blank_lines: a line with no cells, or one blank cell
   data = data.filter((l) => l.length > 1 || (l.length === 1 && l[0].trim() !== ""));
 
-  const columns = dedupeHeaders(labels.map(flattenHeader));
+  const columns = dedupeHeaders(labels.map(flattenHeader)).map((name, i) => (jersey.includes(i) ? "jersey" : name));
   // thousands separators, NA strings, then all-or-nothing numeric inference per column
   const cells: Cell[][] = data.map((l) =>
     l.map((x) => (x.includes(",") && THOUSANDS_NUM.test(x.trim()) ? x.replace(/,/g, "") : x))
   );
   for (let c = 0; c < width; c++) {
-    let numeric = true;
+    let numeric = !jersey.includes(c);
     for (const row of cells) {
       const v = row[c] as string;
       if (NA_VALUES.has(v)) row[c] = null;
@@ -309,9 +328,7 @@ function tableKey($: any, table: any, index: number, used: Set<string>): string 
  * dropped (KenPom renders small nav / legend tables next to the real one).
  */
 function htmlTables(html: string, minRows = 1): Record<string, Frame> {
-  // libxml2 never decodes a named entity missing its `;` (`&nbsp` stays text);
-  // htmlparser2 would — escape those first.
-  const $ = load((html || "").replace(/&([A-Za-z_:][\w.:-]*)(?![\w.:;-])/g, "&amp;$1"));
+  const $ = load(html || "");
   // BeautifulSoup collapses an all-ASCII-whitespace text node to "\n" (if it
   // holds one) or " " — outside <pre> / <textarea>.
   const collapse = (node: any, keep: boolean): void => {
@@ -357,10 +374,13 @@ function polarsFloat(v: unknown): number | null {
 /** A polars Utf8 column: one holding at least one string. */
 const isText = (f: Frame, c: string): boolean => f.rows.some((r) => typeof r[c] === "string");
 
+/** Columns that hold a jersey: a label, never a number (an HTML table's, and the depth chart's). */
+const JERSEY_COLUMNS = new Set(["jersey", "number"]);
+
 /** Drop KenPom's in-table header repeats + blank separator rows (anchor: first ≥50%-numeric text column). */
 function dropRepeatedHeaders(f: Frame): Frame {
   for (const c of f.columns) {
-    if (!isText(f, c)) continue;
+    if (!isText(f, c) || c === "jersey") continue; // a jersey is text, never the anchor
     const parsed = f.rows.map((r) => polarsFloat(r[c]));
     const ok = parsed.filter((p) => p !== null).length;
     if (f.rows.length && ok / f.rows.length >= 0.5) {
@@ -383,13 +403,20 @@ function splitNcaaSeed(f: Frame): Frame {
   return { columns, rows: rows.map((r) => Object.fromEntries(columns.map((c) => [c, r[c] ?? null]))) };
 }
 
-/** Cast every fully-numeric text column to a number (KenPom serves text; signs carry a leading `+`). */
+/**
+ * Cast every fully-numeric text column to a number (KenPom serves text; signs carry a leading
+ * `+`), except a jersey and a column with a zero-padded value (`"00"` is not `"0"`). Box pages
+ * write a pair with a non-breaking hyphen (`"4\u20112"`); every other page, and this, with `-`.
+ */
 function castNumerics(f: Frame): Frame {
-  const rows = f.rows.map((r) => ({ ...r }));
+  const rows = f.rows.map((r) =>
+    Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === "string" ? v.replaceAll("\u2011", "-") : v]))
+  );
   for (const c of f.columns) {
-    if (!isText(f, c)) continue;
-    const parsed = f.rows.map((r) => polarsFloat(r[c]));
-    const nullsBefore = f.rows.filter((r) => r[c] === null || r[c] === undefined).length;
+    if (!isText(f, c) || JERSEY_COLUMNS.has(c)) continue;
+    if (rows.some((r) => typeof r[c] === "string" && /^\s*[+-]?0\d/.test(r[c]))) continue;
+    const parsed = rows.map((r) => polarsFloat(r[c]));
+    const nullsBefore = rows.filter((r) => r[c] === null || r[c] === undefined).length;
     const nullsAfter = parsed.filter((p) => p === null).length;
     if (nullsAfter !== nullsBefore || parsed.length - nullsAfter === 0) continue;
     rows.forEach((r, i) => {
@@ -424,7 +451,10 @@ function depthChartTable(raw: string): Frame | null {
   const columns = keys.map(underscore);
   return {
     columns,
-    rows: flat.map((r) => Object.fromEntries(keys.map((k, i) => [columns[i], r[k] ?? null]))),
+    rows: flat.map((r) =>
+      // the jersey is text ("00" is not 0), also if KenPom ever serves it unquoted
+      Object.fromEntries(keys.map((k, i) => [columns[i], columns[i] === "number" && r[k] != null ? String(r[k]) : r[k] ?? null]))
+    ),
   };
 }
 
@@ -457,13 +487,132 @@ function kenpomTables(raw: any): Record<string, Row[]> {
   const html = typeof raw === "string" ? raw : "";
   const out: Record<string, Row[]> = {};
   for (const [key, frame] of Object.entries(htmlTables(html, 2))) {
-    out[key] = castNumerics(splitNcaaSeed(dropRepeatedHeaders(frame))).rows;
+    out[key] = idColumnsToStrings(castNumerics(splitNcaaSeed(dropRepeatedHeaders(frame))).rows);
   }
   const depth = depthChartTable(html);
-  if (depth) out.depth_chart = castNumerics(depth).rows;
+  if (depth) out.depth_chart = idColumnsToStrings(castNumerics(depth).rows); // player_id: text (the v4 id rule)
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// winprob.php (py parse_kenpom_win_probability): the page draws its chart from a script
+// ---------------------------------------------------------------------------
+
+const WP_DATASET = /var dataset\s*=\s*(\[[\s\S]*?\])\s*;/;
+const WP_RUNS = /var runs\s*=\s*(\[[\s\S]*?\])\s*;/;
+const WP_DATA = /var data\s*=\s*\{([\s\S]*?)\}\s*makeWP/;
+// one `key:value` pair of a JS object literal: a bare or quoted key, then a single- or
+// double-quoted string (its own quote `\\`-escaped) or a bare token (number / identifier)
+const JS_PAIR = /['"]?(\w+)['"]?\s*:\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|[^,}\s]+)/g;
+const JS_MISSING = new Set(["null", "undefined", "NaN"]);
+
+type WpType = "text" | "float" | "int";
+/** Page key -> [column, type]; the names are hoopR `kp_winprob()`'s, as in sdv-py. */
+type WpColumns = Record<string, [string, WpType]>;
+const WP_DATASET_COLUMNS: WpColumns = {
+  Pd: ["period", "int"],
+  WP: ["wp", "float"],
+  TL: ["time_left", "float"],
+  VS: ["visitor_score", "int"],
+  HS: ["home_score", "int"],
+  VSc: ["visitor_scoring", "int"],
+  HSc: ["home_scoring", "int"],
+  P: ["possession_team", "text"],
+  PN: ["possession_number", "int"],
+};
+const WP_RUNS_COLUMNS: WpColumns = {
+  Start: ["start", "float"],
+  End: ["end", "float"],
+  V: ["visitor", "int"],
+  H: ["home", "int"],
+};
+const WP_KEY_COLUMNS: WpColumns = { gid: ["game_id", "int"], year: ["year", "int"] };
+const WP_GAME_COLUMNS: WpColumns = {
+  ...WP_KEY_COLUMNS,
+  dateOfGame: ["full_date", "text"],
+  ymd: ["date", "text"],
+  gameTime: ["game_time", "text"],
+  venue: ["venue", "text"],
+  city: ["city", "text"],
+  team1: ["team1", "text"],
+  score1: ["team1score", "int"],
+  rank1: ["team1_rk", "int"],
+  team2: ["team2", "text"],
+  score2: ["team2score", "int"],
+  rank2: ["team2_rk", "int"],
+  srank_dominance: ["dominance_season_rk", "int"],
+  srank_tension: ["tension_season_rk", "int"],
+  srank_excitement: ["excitement_season_rk", "int"],
+  srank_favchg: ["lead_changes_season_rk", "int"],
+  srank_minWP: ["minimum_wp_season_rk", "int"],
+  rank_dominance: ["dominance_rk", "int"],
+  rank_tension: ["tension_rk", "int"],
+  rank_excitement: ["excitement_rk", "int"],
+  rank_favchg: ["lead_changes_rk", "int"],
+  rank_minWP: ["minimum_wp_rk", "int"],
+  dominance: ["dominance", "float"],
+  tension: ["tension", "float"],
+  excitement: ["excitement", "float"],
+  favchg: ["favchg", "int"],
+  minWP: ["min_wp", "float"],
+};
+
+/** The `key -> value` text of one JS object literal body (quotes stripped, `\\'` unescaped, null -> null). */
+function jsObject(body: string): Map<string, string | null> {
+  const out = new Map<string, string | null>();
+  for (const [, key, value] of body.matchAll(JS_PAIR)) {
+    const quoted = value[0] === "'" || value[0] === '"';
+    out.set(key, quoted ? value.slice(1, -1).replace(/\\(.)/g, "$1") : JS_MISSING.has(value) ? null : value);
+  }
+  return out;
+}
+
+/** One typed row; a number cell that does not parse is null. */
+function wpRow(source: Map<string, string | null>, columns: WpColumns): Row {
+  return Object.fromEntries(
+    Object.entries(columns).map(([key, [name, type]]) => {
+      const cell = source.get(key) ?? null;
+      if (type === "text") return [name, cell];
+      const n = polarsFloat(cell);
+      return [name, type === "float" || n === null ? n : Math.trunc(n)];
+    })
+  );
+}
+
+/** The rows of a JS array of flat object literals. */
+const wpRows = (literal: string, columns: WpColumns, keys: Row): Row[] =>
+  idColumnsToStrings([...literal.matchAll(/\{([\s\S]*?)\}/g)].map(([, body]) => ({ ...wpRow(jsObject(body), columns), ...keys })));
+
+/**
+ * Parse KenPom's `winprob.php` page, which has no table: it draws its chart from an embedded
+ * script. Returns `{ winprob_dataset, game_data, runs }`: one row per possession change or
+ * score, one row for the game (teams, score, venue, KenPom's game attributes and their ranks)
+ * and one row per scoring run. All three carry `game_id` and `year`, so they join. `{}` when
+ * the page has no win-probability script (a bad game id).
+ *
+ * @param section One of the three tables instead of the dict (`[]` when the page has no script);
+ *   any other name throws.
+ */
+export function parse_kenpom_win_probability(raw: any, section?: string): Record<string, Row[]> | Row[] {
+  const html = typeof raw === "string" ? raw : "";
+  const data = WP_DATA.exec(html);
+  const dataset = WP_DATASET.exec(html);
+  const spec = MULTI_TABLE_SECTIONS.parse_kenpom_win_probability;
+  if (section !== undefined && !spec.sections!.includes(section)) {
+    throw sectionError("parse_kenpom_win_probability", section, spec.sections!, spec.default);
+  }
+  if (!data || !dataset) return section === undefined ? {} : [];
+  const game = jsObject(data[1]);
+  const keys = wpRow(game, WP_KEY_COLUMNS);
+  const tables: Record<string, Row[]> = {
+    winprob_dataset: wpRows(dataset[1], WP_DATASET_COLUMNS, keys),
+    game_data: idColumnsToStrings([wpRow(game, WP_GAME_COLUMNS)]),
+    runs: wpRows(WP_RUNS.exec(html)?.[1] ?? "", WP_RUNS_COLUMNS, keys),
+  };
+  return section === undefined ? tables : tables[section];
 }
 
 // Node-only (cheerio): registered on import instead of listed in the browser-safe
 // registry, so the playground's parser bundle never carries an HTML parser.
 registerParser("parse_kenpom_page", parse_kenpom_page);
+registerParser("parse_kenpom_win_probability", parse_kenpom_win_probability);

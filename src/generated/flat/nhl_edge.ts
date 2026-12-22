@@ -378,7 +378,7 @@ const GOALIE_EDGE_SAVE_PCTG_TOP_10_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api-web.nhle.com/v1/edge/goalie-edge-save-pctg-top-10/{sort_by}/{season}/{game_type}`
  *
- * @param params.sort_by - `number | string` — the `{sort_by}` path segment.
+ * @param params.sort_by - `number | string` — Ranking: `games` (games with a save percentage over .900) or `pctg` (share of games over .900).
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
@@ -561,8 +561,8 @@ const GOALIE_SHOT_LOCATION_TOP_10_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api-web.nhle.com/v1/edge/goalie-shot-location-top-10/{category}/{sort_by}/{season}/{game_type}`
  *
- * @param params.category - `number | string` — the `{category}` path segment.
- * @param params.sort_by - `number | string` — the `{sort_by}` path segment.
+ * @param params.category - `number | string` — Stat to rank by: `saves`, `save-pctg` or `goals-against`.
+ * @param params.sort_by - `number | string` — Shot location: `all`, `high` (high-danger), `mid` (mid-range) or `long` (long-range).
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
@@ -848,9 +848,9 @@ const SKATER_SHOT_LOCATION_TOP_10_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api-web.nhle.com/v1/edge/skater-shot-location-top-10/{position}/{category}/{sort_by}/{season}/{game_type}`
  *
- * @param params.position - `number | string` — the `{position}` path segment.
- * @param params.category - `number | string` — the `{category}` path segment.
- * @param params.sort_by - `number | string` — the `{sort_by}` path segment.
+ * @param params.position - `number | string` — Skater group: `all`, `forwards` or `defense`.
+ * @param params.category - `number | string` — Stat to rank by: `sog` (shots on goal), `goals` or `shooting-pctg`.
+ * @param params.sort_by - `number | string` — Shot location: `all`, `high` (high-danger), `mid` (mid-range) or `long` (long-range).
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
@@ -1374,9 +1374,9 @@ const TEAM_SHOT_LOCATION_TOP_10_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://api-web.nhle.com/v1/edge/team-shot-location-top-10/{position}/{category}/{sort_by}/{season}/{game_type}`
  *
- * @param params.position - `number | string` — the `{position}` path segment.
- * @param params.category - `number | string` — the `{category}` path segment.
- * @param params.sort_by - `number | string` — the `{sort_by}` path segment.
+ * @param params.position - `number | string` — Skater group: `all`, `forwards` or `defense`.
+ * @param params.category - `number | string` — Stat to rank by: `sog` (shots on goal), `goals` or `shooting-pctg`.
+ * @param params.sort_by - `number | string` — Shot location: `all`, `high` (high-danger), `mid` (mid-range) or `long` (long-range).
  * @param params.season - `number | string` — the `{season}` path segment; optional.
  * @param params.game_type - `number | string` — the `{game_type}` path segment; optional; default `2`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.

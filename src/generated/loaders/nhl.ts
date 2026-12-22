@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 29 dataset loaders for `sdv.nhl`: each reads a published
+// 38 dataset loaders for `sdv.nhl`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -15,6 +15,7 @@ import type {
   LoadNhlPlayerBoxscoreRow,
   LoadNhlScheduleRow,
   LoadNhlTeamBoxscoreRow,
+  LoadNhlDepthChartsRow,
   LoadNhlGameInfoRow,
   LoadNhlGameRostersRow,
   LoadNhlGoalieBoxscoresRow,
@@ -40,6 +41,14 @@ import type {
   LoadNhlGroupAliasesRow,
   LoadNhlTeamGroupSeasonsRow,
   LoadNhlTeamAliasesRow,
+  LoadNcaaMhockeyGroupsRow,
+  LoadNcaaMhockeyGroupSeasonsRow,
+  LoadNcaaMhockeyGroupAliasesRow,
+  LoadNcaaMhockeyTeamGroupSeasonsRow,
+  LoadNcaaWhockeyGroupsRow,
+  LoadNcaaWhockeyGroupSeasonsRow,
+  LoadNcaaWhockeyGroupAliasesRow,
+  LoadNcaaWhockeyTeamGroupSeasonsRow,
 } from "../loader_rows/nhl.js";
 
 const LOAD_NHL_PBP: ReleaseLoaderDef = {"fn":"load_nhl_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_pbp_full/play_by_play_{season}.parquet","minSeason":2010};
@@ -131,6 +140,30 @@ const LOAD_NHL_TEAM_BOXSCORE: ReleaseLoaderDef = {"fn":"load_nhl_team_boxscore",
 export const loadNhlTeamBoxscore = seasonLoader<LoadNhlTeamBoxscoreRow>(LOAD_NHL_TEAM_BOXSCORE);
 /** snake_case alias of {@link loadNhlTeamBoxscore} (py/R parity). */
 export const load_nhl_team_boxscore = loadNhlTeamBoxscore;
+
+const LOAD_NHL_DEPTH_CHARTS: ReleaseLoaderDef = {"fn":"load_nhl_depth_charts","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_depthcharts/depthcharts_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `espn_nhl_depthcharts` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_depthcharts
+ *
+ * Note: Daily ESPN NHL depth charts start on December 16, 2026, in the 2026-27 season (season 2027). Each row identifies a date, team, group, position slot and depth rank. For the current chart, filter as_of_date to its latest value and select one group_name (Default, Power Play or Penalty Kill). Default includes C, LW, RW, LD, RD and G. The team_id and athlete_id columns use ESPN IDs. To find NHL team IDs in load_nhl_team_aliases, cast team_id to a string and look up source_id for source 'nhl' on the snapshot date.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlDepthCharts({ seasons: 2027 });
+ */
+export const loadNhlDepthCharts = seasonLoader<LoadNhlDepthChartsRow>(LOAD_NHL_DEPTH_CHARTS);
+/** snake_case alias of {@link loadNhlDepthCharts} (py/R parity). */
+export const load_nhl_depth_charts = loadNhlDepthCharts;
 
 const LOAD_NHL_GAME_INFO: ReleaseLoaderDef = {"fn":"load_nhl_game_info","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_game_info/game_info_{season}.parquet","minSeason":2010};
 
@@ -693,3 +726,189 @@ const LOAD_NHL_TEAM_ALIASES: ReleaseLoaderDef = {"fn":"load_nhl_team_aliases","u
 export const loadNhlTeamAliases = assetLoader<LoadNhlTeamAliasesRow>(LOAD_NHL_TEAM_ALIASES);
 /** snake_case alias of {@link loadNhlTeamAliases} (py/R parity). */
 export const load_nhl_team_aliases = loadNhlTeamAliases;
+
+const LOAD_NCAA_MHOCKEY_GROUPS: ReleaseLoaderDef = {"fn":"load_ncaa_mhockey_groups","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mhockey_groups/ncaa_mhockey_groups.parquet"};
+
+/**
+ * Load `ncaa_mhockey_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups
+ *
+ * Note: One season-less file: one row per group lineage (the D-I root subdivision ncaa_mhockey:d1 and the conferences) with the first and last season it had members. group_id is SDV's own id (e.g. ncaa_mhockey:hockey-east) and names a lineage: a rename that keeps continuity keeps the id (the MAAC's hockey league, Atlantic Hockey and Atlantic Hockey America are one id), a new body gets a new one (the CCHA revived in 2021-22 is ncaa_mhockey:ccha, the original ncaa_mhockey:ccha-1971), and notes records each call. Seasons are the ENDING year (2026 = the 2025-26 season); coverage is men's D-I from 1999 (1998-99, USCHO's first archived season).
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNcaaMhockeyGroups();
+ */
+export const loadNcaaMhockeyGroups = assetLoader<LoadNcaaMhockeyGroupsRow>(LOAD_NCAA_MHOCKEY_GROUPS);
+/** snake_case alias of {@link loadNcaaMhockeyGroups} (py/R parity). */
+export const load_ncaa_mhockey_groups = loadNcaaMhockeyGroups;
+
+const LOAD_NCAA_MHOCKEY_GROUP_SEASONS: ReleaseLoaderDef = {"fn":"load_ncaa_mhockey_group_seasons","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mhockey_groups/ncaa_mhockey_group_seasons.parquet"};
+
+/**
+ * Load `ncaa_mhockey_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups
+ *
+ * Note: One season-less file: one row per group per season it existed, with its name, short name, abbreviation and parent group AS OF that season (never today's label applied to the past) and its member count. USCHO shows today's conference names, so the per-season labels come from sdv-reference-data's cited curated/ncaa_mhockey_groups.csv windows. season is the ENDING year (2026 = the 2025-26 season); 1999-2027.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNcaaMhockeyGroupSeasons();
+ */
+export const loadNcaaMhockeyGroupSeasons = assetLoader<LoadNcaaMhockeyGroupSeasonsRow>(LOAD_NCAA_MHOCKEY_GROUP_SEASONS);
+/** snake_case alias of {@link loadNcaaMhockeyGroupSeasons} (py/R parity). */
+export const load_ncaa_mhockey_group_seasons = loadNcaaMhockeyGroupSeasons;
+
+const LOAD_NCAA_MHOCKEY_GROUP_ALIASES: ReleaseLoaderDef = {"fn":"load_ncaa_mhockey_group_aliases","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mhockey_groups/ncaa_mhockey_group_aliases.parquet"};
+
+/**
+ * Load `ncaa_mhockey_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups
+ *
+ * Note: One season-less file: every name, abbreviation, slug, code and source id that a source (espn, uscho, sdv) uses for a group, each with the seasons it is valid for (valid_from / valid_to, inclusive; null valid_to = still in use). ESPN rows start in 2025 (2024-25), the first season ESPN's core groups track membership. Match a source's conference label here to reach group_id.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNcaaMhockeyGroupAliases();
+ */
+export const loadNcaaMhockeyGroupAliases = assetLoader<LoadNcaaMhockeyGroupAliasesRow>(LOAD_NCAA_MHOCKEY_GROUP_ALIASES);
+/** snake_case alias of {@link loadNcaaMhockeyGroupAliases} (py/R parity). */
+export const load_ncaa_mhockey_group_aliases = loadNcaaMhockeyGroupAliases;
+
+const LOAD_NCAA_MHOCKEY_TEAM_GROUP_SEASONS: ReleaseLoaderDef = {"fn":"load_ncaa_mhockey_team_group_seasons","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mhockey_groups/ncaa_mhockey_team_group_seasons_{season}.parquet","minSeason":1999};
+
+/**
+ * Load `ncaa_mhockey_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mhockey_groups
+ *
+ * Note: One row per team per season: the SDV subdivision (always ncaa_mhockey:d1) and conference group ids the team belonged to that season (conference_id null for an independent; division_id always null), the team name as USCHO listed it that season, the source (uscho: USCHO's D-I standings, on every row), and whether ESPN's core groups agreed (set from 2025 = 2024-25 on, null before, as ESPN's older trees are frozen, and null for a team ESPN's group lists do not carry, such as Maryville in 2027). team_id is a string ESPN team id (team_id_source espn on every row), mapped from USCHO's team slug by sdv-reference-data's curated/ncaa_hockey_espn_teams.csv; usually the school id, but some newer programs have one id per gender (LIU: men 110133, women 2341). season is the ENDING year (2026 = the 2025-26 season); seasons 1999-2027, and 2021 (2020-21) holds only the 51 teams USCHO's standings list that season.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1999); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1999.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNcaaMhockeyTeamGroupSeasons({ seasons: 2026 });
+ */
+export const loadNcaaMhockeyTeamGroupSeasons = seasonLoader<LoadNcaaMhockeyTeamGroupSeasonsRow>(LOAD_NCAA_MHOCKEY_TEAM_GROUP_SEASONS);
+/** snake_case alias of {@link loadNcaaMhockeyTeamGroupSeasons} (py/R parity). */
+export const load_ncaa_mhockey_team_group_seasons = loadNcaaMhockeyTeamGroupSeasons;
+
+const LOAD_NCAA_WHOCKEY_GROUPS: ReleaseLoaderDef = {"fn":"load_ncaa_whockey_groups","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_whockey_groups/ncaa_whockey_groups.parquet"};
+
+/**
+ * Load `ncaa_whockey_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups
+ *
+ * Note: One season-less file: one row per group lineage (the D-I root subdivision ncaa_whockey:d1 and the conferences) with the first and last season it had members. group_id is SDV's own id (e.g. ncaa_whockey:hockey-east) and names a lineage: a rename that keeps continuity keeps the id (the CHA's women's division and Atlantic Hockey America are one id), a new body gets a new one, and notes records each call. Seasons are the ENDING year (2026 = the 2025-26 season); coverage is women's D-I from 1999 (1998-99, USCHO's first archived season).
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNcaaWhockeyGroups();
+ */
+export const loadNcaaWhockeyGroups = assetLoader<LoadNcaaWhockeyGroupsRow>(LOAD_NCAA_WHOCKEY_GROUPS);
+/** snake_case alias of {@link loadNcaaWhockeyGroups} (py/R parity). */
+export const load_ncaa_whockey_groups = loadNcaaWhockeyGroups;
+
+const LOAD_NCAA_WHOCKEY_GROUP_SEASONS: ReleaseLoaderDef = {"fn":"load_ncaa_whockey_group_seasons","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_whockey_groups/ncaa_whockey_group_seasons.parquet"};
+
+/**
+ * Load `ncaa_whockey_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups
+ *
+ * Note: One season-less file: one row per group per season it existed, with its name, short name, abbreviation and parent group AS OF that season (never today's label applied to the past) and its member count. USCHO shows today's conference names, so the per-season labels come from sdv-reference-data's cited curated/ncaa_whockey_groups.csv windows. season is the ENDING year (2026 = the 2025-26 season); 1999-2027.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNcaaWhockeyGroupSeasons();
+ */
+export const loadNcaaWhockeyGroupSeasons = assetLoader<LoadNcaaWhockeyGroupSeasonsRow>(LOAD_NCAA_WHOCKEY_GROUP_SEASONS);
+/** snake_case alias of {@link loadNcaaWhockeyGroupSeasons} (py/R parity). */
+export const load_ncaa_whockey_group_seasons = loadNcaaWhockeyGroupSeasons;
+
+const LOAD_NCAA_WHOCKEY_GROUP_ALIASES: ReleaseLoaderDef = {"fn":"load_ncaa_whockey_group_aliases","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_whockey_groups/ncaa_whockey_group_aliases.parquet"};
+
+/**
+ * Load `ncaa_whockey_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups
+ *
+ * Note: One season-less file: every name, abbreviation, code and source id that a source (uscho, sdv) uses for a group, each with the seasons it is valid for (valid_from / valid_to, inclusive; null valid_to = still in use). ESPN lists no women's college-hockey groups, so there are no espn rows. Match a source's conference label here to reach group_id.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNcaaWhockeyGroupAliases();
+ */
+export const loadNcaaWhockeyGroupAliases = assetLoader<LoadNcaaWhockeyGroupAliasesRow>(LOAD_NCAA_WHOCKEY_GROUP_ALIASES);
+/** snake_case alias of {@link loadNcaaWhockeyGroupAliases} (py/R parity). */
+export const load_ncaa_whockey_group_aliases = loadNcaaWhockeyGroupAliases;
+
+const LOAD_NCAA_WHOCKEY_TEAM_GROUP_SEASONS: ReleaseLoaderDef = {"fn":"load_ncaa_whockey_team_group_seasons","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_whockey_groups/ncaa_whockey_team_group_seasons_{season}.parquet","minSeason":1999};
+
+/**
+ * Load `ncaa_whockey_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_whockey_groups
+ *
+ * Note: One row per team per season: the SDV subdivision (always ncaa_whockey:d1) and conference group ids the team belonged to that season (conference_id null for an independent; division_id always null), the team name as USCHO listed it that season and the source (uscho: USCHO's D-I standings, on every row); ESPN lists no women's groups, so sources_agree is null on every row. team_id is a string ESPN team id (team_id_source espn on every row), mapped from USCHO's team slug by sdv-reference-data's curated/ncaa_hockey_espn_teams.csv; usually the school id, but some newer programs have one id per gender (LIU: women 2341, men 110133). season is the ENDING year (2026 = the 2025-26 season); seasons 1999-2027 (1999 and 2000, before the 2001 start of the NCAA women's championship, are the top level the builder treats as D-I), and 2021 (2020-21) holds only the 30 teams USCHO's standings list that season.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1999); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1999.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNcaaWhockeyTeamGroupSeasons({ seasons: 2026 });
+ */
+export const loadNcaaWhockeyTeamGroupSeasons = seasonLoader<LoadNcaaWhockeyTeamGroupSeasonsRow>(LOAD_NCAA_WHOCKEY_TEAM_GROUP_SEASONS);
+/** snake_case alias of {@link loadNcaaWhockeyTeamGroupSeasons} (py/R parity). */
+export const load_ncaa_whockey_team_group_seasons = loadNcaaWhockeyTeamGroupSeasons;

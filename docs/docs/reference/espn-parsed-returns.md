@@ -11,6 +11,8 @@ sidebar_position: 1
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
 - **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
+- **`espn_<league>_game_propbets` requires `provider_id`** — It requests one sportsbook's prop bets, `.../odds/{provider_id}/propBets` (sdv-py #1676; 100 is DraftKings). A call without `provider_id` is a TypeScript type error; the old route always answered 404. ([changelog](/CHANGELOG#espn_league_game_propbets-requires-provider_id))
+- **`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat** — They gave one row per passer (or one row in all) with the stats in JSON-text `splits_*` columns (sdv-py #1676). Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat))
 
 :::
 
@@ -35,7 +37,7 @@ const raw  = await sdv.nba.espnNbaScoreboard({});               // raw Dict
 const rows = await sdv.nba.espnNbaScoreboard({ parsed: true }); // tidy row[]
 ```
 
-The **127** ESPN endpoints route through just **32** parsers, so the returned columns are determined by the endpoint's *parser*, not the league — the same parser yields the same shape across every league. Each parser's column set is documented once below; the **Endpoints** line under each lists the short names that use it. Columns are snake_cased and nested objects flattened with `_` (e.g. `team.abbreviation` -> `team_abbreviation`). Generic / league-variable passthroughs show no fixed table.
+The **129** ESPN endpoints route through just **41** parsers, so the returned columns are determined by the endpoint's *parser*, not the league — the same parser yields the same shape across every league. Each parser's column set is documented once below; the **Endpoints** line under each lists the short names that use it. Columns are snake_cased and nested objects flattened with `_` (e.g. `team.abbreviation` -> `team_abbreviation`). Generic / league-variable passthroughs show no fixed table.
 
 ## `parse_scoreboard`
 
@@ -240,14 +242,15 @@ League statistical leaders (one row per leader entry).
 
 ## `parse_core_leaders`
 
-Core v2 season-type leaders: one row per (category, leader), with the athlete and team ids and `$ref` links.
+Core v2 leaders (season type, league, event or competitor): one row per (category, leader), with the athlete and team ids and `$ref` links.
 
-**Endpoints (1):** `season_type_leaders`
+**Endpoints (4):** `event_competitor_leaders`, `event_leaders`, `leaders_core`, `season_type_leaders`
 
 | col_name | type | description |
 |---|---|---|
 | `season` | integer | Season year (from the payload `$ref`) |
 | `season_type` | integer | Season type id (1 pre, 2 regular, 3 post) |
+| `event_id` | character | ESPN event id (from the payload `$ref`; null for season leaders) |
 | `category_name` | character | Leader category name |
 | `category_display_name` | character | Leader category display name |
 | `category_short_display_name` | character | Leader category short display name |
@@ -258,6 +261,7 @@ Core v2 season-type leaders: one row per (category, leader), with the athlete an
 | `value` | double | Stat value |
 | `display_value` | character | Stat value as ESPN displays it |
 | `short_display_value` | character | Short display value |
+| `active` | logical | Whether the athlete is active, where ESPN says so (null otherwise) |
 | `athlete_ref` | character | Core v2 `$ref` URL of the athlete |
 | `team_ref` | character | Core v2 `$ref` URL of the team |
 | `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |
@@ -306,6 +310,100 @@ Power index (cfb FPI, BPI elsewhere): one row per team, its stat columns named f
 
 _Generic / dynamic passthrough — the column set varies by league and payload (e.g. Core v2 `$ref` items or a league-specific catalog). Call with `{ parsed: true }` to inspect the columns for a given league._
 
+## `parse_athlete_vs_athlete`
+
+Core v2 athlete-versus-athlete matchup: one row per stat, with both athletes' ids.
+
+**Endpoints (1):** `athlete_vs_athlete`
+
+| col_name | type | description |
+|---|---|---|
+| `athlete_id` | character | ESPN athlete id of the batter, read from the payload's athlete link. |
+| `opposing_athlete_id` | character | ESPN athlete id of the opposing pitcher, read from the payload's opposingAthlete link. |
+| `split_name` | character | Name of the head-to-head split ("bvpCareer": the batter's career against the pitcher). |
+| `category_name` | character | ESPN stat category of the row ("batting"). |
+| `stat_name` | character | ESPN stat key in camelCase. |
+| `stat_abbreviation` | character | Short label of the stat. |
+| `stat_value` | double | Numeric value of the stat; null where ESPN sends no number. |
+| `stat_display_value` | character | The value as ESPN displays it (a string). |
+| `stat_description` | character | ESPN's one-sentence definition of the stat. |
+
+## `parse_season_qbr`
+
+Core v2 season or week QBR: one row per (passer, stat). A page that is not the whole list warns and names the `limit` param.
+
+**Endpoints (2):** `season_qbr`, `season_qbr_week`
+
+| col_name | type | description |
+|---|---|---|
+| `athlete_id` | character | ESPN athlete id of the passer, read from the item's athlete link. |
+| `team_id` | character | ESPN team id of the passer's team, read from the item's team link. |
+| `split_name` | character | Name of the QBR split ("TOTAL" for the season). |
+| `category_name` | character | ESPN stat category of the row ("general"). |
+| `stat_name` | character | ESPN QBR stat key (e.g., "qbr", "schedAdjQBR", "qbpaa", "cwepaPassesCondensed"). |
+| `stat_abbreviation` | character | Short label of the stat. |
+| `stat_value` | double | Numeric value of the stat; null where ESPN sends no number. |
+| `stat_display_value` | character | The value as ESPN displays it (a string). |
+| `stat_description` | character | ESPN's one-sentence definition of the stat. |
+
+## `parse_statistics_league`
+
+Site v2 league statistics: one row per (category, leader), with the athlete and team.
+
+**Endpoints (1):** `statistics_league`
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season of the leaderboard (payload season.year; the NBA 2026-27 season is 2027). |
+| `season_type` | integer | Season type of the leaderboard (payload season.type; 2 regular season, 3 postseason, 4 off season; soccer gives its competition-season id instead, e.g., 14308 for the 2026-27 Premier League). |
+| `split_name` | character | Name of the stats split the leaderboard covers (e.g., "TOTAL", "Season"); null for soccer, which sends no split. |
+| `category_name` | character | ESPN stat key of the leaderboard (e.g., "passingYards", "goals"). |
+| `category_display_name` | character | Full name of the leaderboard (e.g., "Passing Yards"). |
+| `category_short_display_name` | character | Short name of the leaderboard (e.g., "PYDS"). |
+| `category_abbreviation` | character | Abbreviation of the leaderboard's stat (e.g., "YDS"). |
+| `sort_order` | integer | Place of the leader in the category's list, from 1 (up to 50 a category); a position, not a rank, so tied values still count up. |
+| `athlete_id` | character | ESPN athlete id of the leader. |
+| `athlete_display_name` | character | Full name of the leader (e.g., "Lamar Jackson"). |
+| `athlete_short_name` | character | Short name of the leader (e.g., "L. Jackson"). |
+| `athlete_jersey` | character | Jersey number of the leader as text; null where ESPN gives none. |
+| `team_id` | character | ESPN team id of the leader's team; null where ESPN lists no team on the leader or the athlete (WNBA free agents in the off season). |
+| `team_abbreviation` | character | Abbreviation of the leader's team (e.g., "BAL"). |
+| `team_display_name` | character | Full name of the leader's team (e.g., "Baltimore Ravens"). |
+| `value` | double | The leader's value of the category's stat. |
+| `display_value` | character | The value as ESPN displays it (e.g., "509"; MLB batting lines read like "2-2, HR, 3 RBI, R"). |
+| `short_display_value` | character | Short form of the soccer summary (e.g., "M: 15, G: 13: A: 0"); soccer only, null elsewhere. |
+
+## `parse_athlete_bio`
+
+Web v3 athlete bio: `{ team_history, awards }`, one row per team played for and one per award.
+
+**Endpoints (1):** `athlete_bio`
+
+**`team_history`**
+
+| col_name | type | description |
+|---|---|---|
+| `display_name` | character | Team's full name (team_history). |
+| `id` | character | ESPN id of the team (team_history) or of the award (awards). |
+| `is_active` | logical | Whether the athlete is on this team now (team_history). |
+| `links` | character | JSON-encoded list of the team's espn.com links (team_history). |
+| `logo` | character | URL of the team's logo (team_history). |
+| `logo_dark` | character | URL of the team's logo for dark backgrounds (team_history). |
+| `season_count` | character | Number of seasons the athlete spent with the team (team_history). |
+| `seasons` | character | Every stint with the team as season spans (team_history, e.g., "2003-2010, 2014-2018"), or the list of seasons the award was won (awards). |
+| `slug` | character | ESPN slug of the team (team_history). |
+| `uid` | character | ESPN universal id of the team (team_history). |
+
+**`awards`**
+
+| col_name | type | description |
+|---|---|---|
+| `display_count` | character | How many times the athlete won the award, as displayed (awards, e.g., "4x"). |
+| `id` | character | ESPN id of the team (team_history) or of the award (awards). |
+| `league` | character | League of the award (awards). |
+| `name` | character | Name of the award (awards, e.g., "All-NBA 2nd Team"). |
+| `seasons` | character | Every stint with the team as season spans (team_history, e.g., "2003-2010, 2014-2018"), or the list of seasons the award was won (awards). |
+
 ## `parse_coaches`
 
 Coaches catalog.
@@ -321,6 +419,115 @@ Draft rounds / picks.
 **Endpoints (1):** `season_draft`
 
 _Generic / dynamic passthrough — the column set varies by league and payload (e.g. Core v2 `$ref` items or a league-specific catalog). Call with `{ parsed: true }` to inspect the columns for a given league._
+
+## `parse_site_draft`
+
+Site v2 draft: one row per pick, with the team, athlete, position and prospect grades.
+
+**Endpoints (1):** `draft`
+
+| col_name | type | description |
+|---|---|---|
+| `year` | integer | Year of the draft (e.g., 2024). |
+| `round` | integer | Round of the pick. |
+| `pick` | integer | Pick number within the round. |
+| `overall` | integer | Overall pick number across every round. |
+| `team_id` | character | ESPN team id of the team holding the pick. |
+| `team_abbreviation` | character | Abbreviation of the team holding the pick (e.g., "ATL"), looked up from the payload's teams list. |
+| `team_display_name` | character | Full name of the team holding the pick (e.g., "Atlanta Hawks"). |
+| `traded` | logical | Whether the pick changed hands before it was made. |
+| `trade_note` | character | ESPN's note on a traded pick (e.g., "From CAR"); null when the pick was not traded. |
+| `pick_status` | character | State of the pick (e.g., "SELECTION_MADE", "ON_THE_CLOCK"). |
+| `athlete_id` | character | ESPN athlete id of the drafted player (the athlete's alternativeId, else read from its uid), the id every other ESPN route takes; null before the pick is made, and on every NHL pick (ESPN lists NHL picks without the athlete). |
+| `prospect_id` | character | ESPN's id for the draft-prospect record, which differs from athlete_id. |
+| `athlete_display_name` | character | Full name of the drafted player. |
+| `position_id` | character | ESPN position id of the drafted player. |
+| `position_abbreviation` | character | Abbreviation of the drafted player's position (e.g., "PG", "QB"), looked up from the payload's positions list. |
+| `athlete_height` | character | Height of the drafted player as ESPN displays it (e.g., 6'9"). |
+| `athlete_weight` | character | Weight of the drafted player as ESPN displays it (e.g., "195 lbs"); null where ESPN gives none. |
+| `prior_team_abbreviation` | character | Abbreviation of the player's team before the draft (a college, club or country, e.g., "USC"). |
+| `prior_team_location` | character | Location name of the player's pre-draft team (e.g., "Iowa"). |
+| `prior_team_name` | character | Name of the player's pre-draft team (e.g., "Hawkeyes"). |
+| `league_affiliation` | character | League or country the player came from when not a US college (e.g., "France", "G League Ignite"). |
+| `position_rank` | integer | ESPN's pre-draft rank of the player among prospects at the position. |
+| `overall_rank` | integer | ESPN's pre-draft overall rank of the player among prospects. |
+| `grade` | integer | ESPN's pre-draft scouting grade of the player (NFL; rare elsewhere). |
+
+## `parse_draft_rounds`
+
+Core v2 draft, every round: one row per pick, with the athlete and team `$ref` links.
+
+**Endpoints (1):** `season_draft_rounds`
+
+| col_name | type | description |
+|---|---|---|
+| `round_number` | integer | Round of the pick, read from the round it is listed under. |
+| `pick` | integer | Pick number within the round. |
+| `overall` | integer | Overall pick number in the draft. |
+| `traded` | logical | Whether the pick was traded. |
+| `trade_note` | character | ESPN's note on how the team got the pick (e.g., "via IND"); it can be set when traded is false. |
+| `status_id` | character | ESPN status id of the pick (3 is selection made). |
+| `status_name` | character | Status key of the pick (e.g., "SELECTION_MADE"). |
+| `status_description` | character | Status of the pick (e.g., "Selection Made"). |
+| `athlete_ref` | character |  |
+| `team_ref` | character |  |
+
+## `parse_team_depthcharts`
+
+Site v2 team depth chart: one row per athlete slot (group, position slot, depth rank).
+
+**Endpoints (1):** `team_depthcharts`
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season the depth chart belongs to (payload season.year). |
+| `season_type` | integer | Season type of the depth chart (payload season.type; 2 regular season, 4 off season). |
+| `team_id` | character | ESPN team id (Int64), read from the payload's inline team object (team.id, sent as a string such as "4"); the same on every row. |
+| `team_display_name` | character | Full name of the team (e.g., "Cincinnati Bengals"). |
+| `team_abbreviation` | character | Abbreviation of the team (e.g., "CIN"). |
+| `group_id` | character | ESPN id of the depth-chart group (e.g., 16 for the NFL's "Base 4-3 D"). |
+| `group_name` | character | Name of the depth-chart group (e.g., "3WR 1TE", "Special Teams", "Power Play"; "Depth Chart" where a league has one group). |
+| `position_slot` | character | ESPN's key for the slot (e.g., "wr1", "lde", "c"); it tells apart slots that share a position, such as NFL's three wide-receiver spots. |
+| `position_id` | character | ESPN position id of the slot. |
+| `position_abbreviation` | character | Abbreviation of the slot's position (e.g., "WR", "LDE"). |
+| `position_name` | character | Full name of the slot's position (e.g., "Wide Receiver"). |
+| `depth_rank` | integer | The athlete's place in the slot's list, from 1 (1 = the starter). |
+| `athlete_id` | character | ESPN athlete id (Int64), read from the athlete entry's own id in the slot's athletes list (inline, sent as a string, no $ref). |
+| `athlete_display_name` | character | Full name of the athlete. |
+| `athlete_short_name` | character | Short name of the athlete (e.g., "B. Cook"). |
+| `espn_timestamp` | character | Time ESPN stamped on the payload (ISO-8601 UTC, e.g., "2026-12-15T16:55:43Z"). |
+
+## `parse_league_calendar`
+
+Core v2 league calendar: `{ dates, sections }`, one row per date with games, and one per season type and week.
+
+**Endpoints (1):** `league_calendar`
+
+**`dates`**
+
+| col_name | type | description |
+|---|---|---|
+| `date` | character | One listed date, as ESPN's ISO timestamp (e.g., "2026-10-03T07:00Z"). |
+| `calendar_type` | character | The calendar the dates come from ("ondays", "offdays", "blacklist" or "whitelist"). |
+| `start_date` | character | First day of the calendar's window (the current season). |
+| `end_date` | character | Last day of the calendar's window. |
+
+**`sections`**
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season of the calendar, read from the payload's season link (/seasons/\<year\>). |
+| `season_type` | integer | ESPN season type of the section (1 preseason, 2 regular season, 3 postseason, 4 off season, 5 the NBA's play-in). |
+| `section_label` | character | Name of the season type (e.g., "Regular Season"). |
+| `section_detail` | character | Date range of the season type as ESPN displays it (e.g., "Oct 20-Apr 11"); null where ESPN gives none. |
+| `section_start_date` | character | First day of the season type, as ESPN's ISO timestamp. |
+| `section_end_date` | character | Last day of the season type, as ESPN's ISO timestamp. |
+| `week` | integer | Week number within the season type; null for a season type without weeks. |
+| `week_label` | character | Name of the week (e.g., "Week 1", "Preseason Week 1"); null for a season type without weeks. |
+| `week_alternate_label` | character | ESPN's alternate name of the week; null for a season type without weeks. |
+| `week_detail` | character | Date range of the week as ESPN displays it (e.g., "Sep 6-15"). |
+| `week_start_date` | character | First day of the week, as ESPN's ISO timestamp. |
+| `week_end_date` | character | Last day of the week, as ESPN's ISO timestamp. |
 
 ## `parse_event_competitor_roster`
 
@@ -361,6 +568,26 @@ Core v2 event plays.
 **Endpoints (1):** `event_plays`
 
 _Generic / dynamic passthrough — the column set varies by league and payload (e.g. Core v2 `$ref` items or a league-specific catalog). Call with `{ parsed: true }` to inspect the columns for a given league._
+
+## `parse_event_play_personnel`
+
+Core v2 play personnel: one row per athlete on the ice or field for one play.
+
+**Endpoints (1):** `event_play_personnel`
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | ESPN event (game) id, read from the payload's $ref. |
+| `competition_id` | character | ESPN competition id, read from the payload's $ref (the event id for a single-competition game). |
+| `play_id` | character | ESPN play id, read from the payload's $ref. |
+| `team_id` | character | ESPN team id of the athlete's side, read from the competitor link. |
+| `athlete_id` | character | ESPN athlete id, read from the entry's athlete link. |
+| `position_id` | character | ESPN position id the athlete is listed at, read from the entry's position link. |
+| `whereabouts_id` | character | ESPN id of the athlete's whereabouts on the play (1 = in play). |
+| `whereabouts_name` | character | ESPN key of the athlete's whereabouts (e.g., "ROSTER_WHEREABOUTS_IN_PLAY"). |
+| `whereabouts_description` | character | The whereabouts as ESPN describes it (e.g., "In Play"). |
+| `athlete_ref` | character | Core v2 URL of the athlete for that season. |
+| `statistics_ref` | character | Core v2 URL of the athlete's statistics for the game. |
 
 ## `parse_team_schedule`
 
@@ -569,7 +796,7 @@ Site v2 game summary dispatcher — returns 21 sub-frames.
 
 Generic Core v2 paginated list — one row per item (often a `$ref` pointer).
 
-**Endpoints (61):** `athlete_awards`, `athlete_contracts`, `athlete_injuries`, `athlete_notes`, `athlete_records`, `athlete_seasons`, `athlete_statisticslog`, `athletes_index`, `awards`, `calendar`, `draft`, `event_broadcasts`, `event_competitor_leaders`, `event_competitors`, `event_leaders`, `event_odds`, `event_officials`, `event_play_personnel`, `event_probabilities`, `event_propbets`, `event_scoringplays`, `events`, `franchises`, `leaders_core`, `league_notes`, `positions`, `recruiting_athletes`, `recruiting_rankings`, `recruiting_years`, `season_athletes`, `season_awards`, `season_draft_round_picks`, `season_freeagents`, `season_futures`, `season_group_children`, `season_group_teams`, `season_groups`, `season_powerindex`, `season_powerindex_leaders`, `season_qbr`, `season_qbr_week`, `season_recruits`, `season_teams`, `season_type_corrections`, `season_types`, `season_week_events`, `season_week_powerindex`, `season_week_rankings`, `season_weeks`, `seasons`, `statistics_league`, `talentpicks`, `team_depthcharts`, `team_history`, `team_leaders`, `team_record`, `team_transactions`, `teams_core`, `tournaments`, `transactions`, `venues`
+**Endpoints (53):** `athlete_awards`, `athlete_contracts`, `athlete_injuries`, `athlete_notes`, `athlete_records`, `athlete_seasons`, `athlete_statisticslog`, `athletes_index`, `awards`, `calendar`, `event_broadcasts`, `event_competitor_record`, `event_competitors`, `event_odds`, `event_officials`, `event_probabilities`, `event_propbets`, `event_scoringplays`, `events`, `franchises`, `league_notes`, `positions`, `recruiting_athletes`, `recruiting_rankings`, `recruiting_years`, `season_athletes`, `season_awards`, `season_draft_round_picks`, `season_freeagents`, `season_futures`, `season_group_children`, `season_group_teams`, `season_groups`, `season_powerindex`, `season_powerindex_leaders`, `season_recruits`, `season_teams`, `season_type_corrections`, `season_types`, `season_week_events`, `season_week_powerindex`, `season_week_rankings`, `season_weeks`, `seasons`, `talentpicks`, `team_history`, `team_leaders`, `team_record`, `team_transactions`, `teams_core`, `tournaments`, `transactions`, `venues`
 
 | col_name | type | description |
 |---|---|---|
@@ -579,7 +806,7 @@ Generic Core v2 paginated list — one row per item (often a `$ref` pointer).
 
 Generic Core v2 single resource — one row for the entity.
 
-**Endpoints (32):** `athlete_bio`, `athlete_core`, `athlete_hotzones`, `athlete_info`, `athlete_vs_athlete`, `award`, `coach`, `coach_record`, `coach_season`, `event`, `event_competition`, `event_competitor`, `event_competitor_record`, `event_official_detail`, `event_play`, `event_powerindex`, `event_predictor`, `event_situation`, `event_status`, `franchise`, `league_root`, `position`, `season_group`, `season_info`, `season_pointer`, `season_team`, `season_type`, `season_week`, `standings_core`, `team`, `team_core`, `venue`
+**Endpoints (29):** `athlete_core`, `athlete_hotzones`, `athlete_info`, `award`, `coach`, `coach_record`, `coach_season`, `event`, `event_competition`, `event_competitor`, `event_official_detail`, `event_play`, `event_powerindex`, `event_predictor`, `event_situation`, `event_status`, `franchise`, `league_root`, `position`, `season_group`, `season_info`, `season_pointer`, `season_team`, `season_type`, `season_week`, `standings_core`, `team`, `team_core`, `venue`
 
 _Generic / dynamic passthrough — the column set varies by league and payload (e.g. Core v2 `$ref` items or a league-specific catalog). Call with `{ parsed: true }` to inspect the columns for a given league._
 

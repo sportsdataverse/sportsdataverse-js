@@ -697,6 +697,19 @@ const num = (v: any): number | null => (typeof v === "number" && Number.isFinite
 // `type(x) is int` rejects it; ESPN sends these envelope fields as integers.
 const int = (v: any): number | null => (Number.isInteger(v) ? v : null);
 
+/** `v` when it is a JSON boolean, else null. */
+const bool = (v: any): boolean | null => (typeof v === "boolean" ? v : null);
+
+/** A JSON integer or a string of digits as exact decimal text (an id cell), else null (sdv-py `_int_or_none`). */
+const intText = (v: any): string | null =>
+  typeof v === "string" ? (/^\d+$/.test(v.trim()) ? digits(v.trim()) : null) : Number.isInteger(v) ? String(v) : null;
+
+/** {@link intText} as a number, for a count, rank or season cell. */
+const intCell = (v: any): number | null => {
+  const text = intText(v);
+  return text === null ? null : Number(text);
+};
+
 /** Warning code of a parsed page that is not the whole collection (filter on it with `process.on("warning")`). */
 const ESPN_PAGE_TRUNCATED_CODE = "SDV_ESPN_PAGE_TRUNCATED";
 
@@ -750,7 +763,7 @@ export function parse_athlete_eventlog(payload: any): ParserRow[] {
       event_id: refId(it.event, "events"),
       competition_id: refId(it.competition, "competitions"),
       team_id: (typeof it.teamId === "number" || typeof it.teamId === "string") && /^\d+$/.test(String(it.teamId)) ? digits(String(it.teamId)) : null,
-      played: typeof it.played === "boolean" ? it.played : null,
+      played: bool(it.played),
       event_ref: refUrl(it.event),
       competition_ref: refUrl(it.competition),
       statistics_ref: refUrl(it.statistics),
@@ -761,21 +774,25 @@ export function parse_athlete_eventlog(payload: any): ParserRow[] {
 }
 
 /**
- * Parse a Core v2 `leaders` response (`espn_{league}_season_type_leaders`) into one row
- * per category and leader: `season` / `season_type` (from the payload's `$ref`), the
- * category's names, `sort_order` (the leader's place in the list from 1: a position, not
+ * Parse a Core v2 `leaders` response (`espn_{league}_season_type_leaders`, `_leaders_core`,
+ * `_event_leaders`, `_event_competitor_leaders`) into one row per category and leader:
+ * `season` / `season_type` / `event_id` (from the payload's `$ref`; null where it names none),
+ * the category's names, `sort_order` (the leader's place in the list from 1: a position, not
  * a rank), `athlete_id` / `team_id` from the links (`team_id` is null where ESPN gives no
- * team link), `value`, `display_value`, `short_display_value` and the three links.
+ * team link), `value`, `display_value`, `short_display_value`, `active` (null unless ESPN
+ * sends a boolean) and the three links.
  */
 export function parse_core_leaders(payload: any): ParserRow[] {
   if (noData(payload)) return [];
   const [season, seasonType] = refSeason(payload);
+  const eventId = refId(payload, "events");
   const rows: Record<string, any>[] = [];
   for (const cat of objects(payload.categories)) {
     objects(cat.leaders).forEach((leader, i) =>
       rows.push({
         season,
         season_type: seasonType,
+        event_id: eventId,
         category_name: cat.name ?? null,
         category_display_name: cat.displayName ?? null,
         category_short_display_name: cat.shortDisplayName ?? null,
@@ -786,6 +803,7 @@ export function parse_core_leaders(payload: any): ParserRow[] {
         value: num(leader.value),
         display_value: leader.displayValue ?? null,
         short_display_value: leader.shortDisplayValue ?? null,
+        active: bool(leader.active),
         athlete_ref: refUrl(leader.athlete),
         team_ref: refUrl(leader.team),
         statistics_ref: refUrl(leader.statistics),
@@ -793,6 +811,316 @@ export function parse_core_leaders(payload: any): ParserRow[] {
     );
   }
   return normalize(rows);
+}
+
+/**
+ * Parse a Core v2 `athletes/{id}/vsathlete/{id}` response (`espn_{league}_player_vs_player`)
+ * into one row per stat of the matchup: `athlete_id`, `opposing_athlete_id`, then the
+ * {@link parse_athlete_career_stats} stat columns.
+ */
+export function parse_athlete_vs_athlete(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  const ids = {
+    athlete_id: refId(payload.athlete, "athletes"),
+    opposing_athlete_id: refId(payload.opposingAthlete, "athletes"),
+  };
+  return normalize(splitStatRows(payload).map((r) => ({ ...ids, ...r, stat_value: num(r.stat_value) })));
+}
+
+/**
+ * Parse a Core v2 QBR response (`espn_{league}_season_qbr`, `_season_qbr_week`) into one row
+ * per passer and stat: `athlete_id`, `team_id`, then the {@link parse_athlete_career_stats}
+ * stat columns. A page that is not the whole list warns and names the wrapper's `limit`.
+ */
+export function parse_season_qbr(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  const pages = int(payload.pageCount);
+  if (pages !== null && pages > 1) {
+    const got = Array.isArray(payload.items) ? payload.items.length : 0;
+    warn(
+      `ESPN returned page ${payload.pageIndex ?? "?"} of ${pages} (${got} of ${payload.count ?? "?"} passers); pass { limit: n } to fetch the rest`,
+      ESPN_PAGE_TRUNCATED_CODE,
+    );
+  }
+  return normalize(
+    objects(payload.items).flatMap((item) => {
+      const ids = { athlete_id: refId(item.athlete, "athletes"), team_id: refId(item.team, "teams") };
+      return splitStatRows(item).map((r) => ({ ...ids, ...r, stat_value: num(r.stat_value) }));
+    }),
+  );
+}
+
+/**
+ * Parse a Core v2 play `personnel` response (`espn_{league}_event_play_personnel`) into one
+ * row per athlete on the ice or field: the play's ids (from the payload's `$ref`), `team_id`,
+ * `athlete_id`, `position_id`, where the athlete was (`whereabouts_*`) and the links.
+ */
+export function parse_event_play_personnel(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  const play = {
+    event_id: refId(payload, "events"),
+    competition_id: refId(payload, "competitions"),
+    play_id: refId(payload, "plays"),
+  };
+  return normalize(
+    objects(payload.playPersonnel).flatMap((side) => {
+      const teamId = refId(side.competitor, "competitors");
+      return objects(side.entries).map((entry) => {
+        const where = rec(entry.whereabouts);
+        return {
+          ...play,
+          team_id: teamId,
+          athlete_id: refId(entry.athlete, "athletes"),
+          position_id: refId(entry.position, "positions"),
+          whereabouts_id: intText(where.id),
+          whereabouts_name: where.name ?? null,
+          whereabouts_description: where.description ?? null,
+          athlete_ref: refUrl(entry.athlete),
+          statistics_ref: refUrl(entry.statistics),
+        };
+      });
+    }),
+  );
+}
+
+/**
+ * Parse a Core v2 `calendar/{calendar_type}` response (`espn_{league}_league_calendar`) into
+ * `{ dates, sections }`. `dates`: one row per date with games, and the calendar's window.
+ * `sections`: one row per season type and week (football), or per season type where the
+ * league has no weeks (the `week*` cells are null there).
+ */
+export function parse_league_calendar(payload: any): Record<string, ParserRow[]> {
+  if (noData(payload)) return { dates: [], sections: [] };
+  const eventDate = rec(payload.eventDate);
+  const window = {
+    calendar_type: eventDate.type ?? null,
+    start_date: payload.startDate ?? null,
+    end_date: payload.endDate ?? null,
+  };
+  const dates = (Array.isArray(eventDate.dates) ? eventDate.dates : []).filter((d) => d !== null);
+  const season = intCell(refId(payload.season, "seasons"));
+  return {
+    dates: normalize(dates.map((d) => ({ date: String(d), ...window }))),
+    sections: normalize(
+      objects(payload.sections).flatMap((sec) => {
+        const type = refId(sec.seasonType, "types");
+        const weeks = objects(sec.entries);
+        // a season type without weeks keeps one row
+        return (weeks.length ? weeks : [{}]).map((w) => ({
+          season,
+          season_type: Number(type) || intCell(sec.value),
+          section_label: sec.label ?? null,
+          section_detail: sec.detail ?? null,
+          section_start_date: sec.startDate ?? null,
+          section_end_date: sec.endDate ?? null,
+          week: intCell(w.value),
+          week_label: w.label ?? null,
+          week_alternate_label: w.alternateLabel ?? null,
+          week_detail: w.detail ?? null,
+          week_start_date: w.startDate ?? null,
+          week_end_date: w.endDate ?? null,
+        }));
+      }),
+    ),
+  };
+}
+
+/**
+ * Parse a Core v2 `seasons/{season}/draft/rounds` response (`espn_{league}_season_draft_rounds`)
+ * into one row per pick: `round_number`, `pick`, `overall`, trade and status columns, and the
+ * `athlete_ref` / `team_ref` links (sdv-py names them `athlete_$ref` / `team_$ref`).
+ */
+export function parse_draft_rounds(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  return normalize(
+    objects(payload.items).flatMap((rnd) =>
+      objects(rnd.picks).map((pick) => {
+        const status = rec(pick.status);
+        return {
+          round_number: intCell(rnd.number),
+          pick: intCell(pick.pick),
+          overall: intCell(pick.overall),
+          traded: bool(pick.traded),
+          trade_note: pick.tradeNote ?? null,
+          status_id: intText(status.id),
+          status_name: status.name ?? null,
+          status_description: status.description ?? null,
+          athlete_ref: refUrl(pick.athlete),
+          team_ref: refUrl(pick.team),
+        };
+      }),
+    ),
+  );
+}
+
+// ===========================================================================
+// 13c. Site v2 league statistics, draft and depth charts; Web v3 athlete bio
+// ===========================================================================
+
+/**
+ * Parse a Site v2 `statistics` response (`espn_{league}_statistics_league`) into one row per
+ * category and leader: the season, the split and category names, `sort_order` (the leader's
+ * place in the list, from 1), the athlete and team, and the value. Soccer sends the category
+ * list itself as `stats`; the other sports send one split that holds it.
+ */
+export function parse_statistics_league(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  const season = rec(payload.season);
+  const stats = payload.stats;
+  const split = rec(stats);
+  return normalize(
+    objects(Array.isArray(stats) ? stats : split.categories).flatMap((cat) =>
+      objects(cat.leaders).map((leader, i) => {
+        const athlete = rec(leader.athlete);
+        const ownTeam = rec(leader.team);
+        const team = Object.keys(ownTeam).length ? ownTeam : rec(athlete.team);
+        return {
+          season: intCell(season.year),
+          season_type: intCell(season.type),
+          split_name: split.name ?? null,
+          category_name: cat.name ?? null,
+          category_display_name: cat.displayName ?? null,
+          category_short_display_name: cat.shortDisplayName ?? null,
+          category_abbreviation: cat.abbreviation ?? null,
+          sort_order: i + 1,
+          athlete_id: intText(athlete.id),
+          athlete_display_name: athlete.displayName ?? null,
+          athlete_short_name: athlete.shortName ?? null,
+          athlete_jersey: athlete.jersey ?? null,
+          team_id: intText(team.id),
+          team_abbreviation: team.abbreviation ?? null,
+          team_display_name: team.displayName ?? null,
+          value: num(leader.value),
+          display_value: leader.displayValue ?? null,
+          short_display_value: leader.shortDisplayValue ?? null,
+        };
+      }),
+    ),
+  );
+}
+
+/**
+ * Parse a Site v2 `draft` response (`espn_{league}_draft`) into one row per pick, with the
+ * drafting team and position names looked up from the payload's own `teams` / `positions`.
+ * `athlete_id` is the athlete's ESPN id; `prospect_id` is the draft site's own id.
+ */
+export function parse_site_draft(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  const byId = (list: any): Map<string, any> => new Map(objects(list).map((o) => [String(o.id), o]));
+  const teams = byId(payload.teams);
+  const positions = byId(payload.positions);
+  return normalize(
+    objects(payload.picks).map((pick) => {
+      const athlete = rec(pick.athlete) as Record<string, any>;
+      const prior = rec(athlete.team);
+      const positionId = rec(athlete.position).id;
+      const team = rec(teams.get(String(pick.teamId)));
+      const alternativeId = intText(athlete.alternativeId);
+      const uid = typeof athlete.uid === "string" ? athlete.uid.match(/~a:(\d+)/) : null;
+      const attrs = new Map(objects(athlete.attributes).map((a) => [a.name, intCell(a.displayValue)]));
+      return {
+        year: intCell(payload.year),
+        round: intCell(pick.round),
+        pick: intCell(pick.pick),
+        overall: intCell(pick.overall),
+        team_id: intText(pick.teamId),
+        team_abbreviation: team.abbreviation ?? null,
+        team_display_name: team.displayName ?? null,
+        traded: bool(pick.traded),
+        trade_note: pick.tradeNote ?? null,
+        pick_status: pick.status ?? null,
+        athlete_id: alternativeId && alternativeId !== "0" ? alternativeId : uid ? digits(uid[1]) : null,
+        prospect_id: intText(athlete.id),
+        athlete_display_name: athlete.displayName ?? null,
+        position_id: intText(positionId),
+        position_abbreviation: rec(positions.get(String(positionId))).abbreviation ?? null,
+        athlete_height: athlete.displayHeight ?? null,
+        athlete_weight: athlete.displayWeight ?? null,
+        prior_team_abbreviation: prior.abbreviation ?? null,
+        prior_team_location: prior.location ?? null,
+        prior_team_name: prior.name ?? null,
+        league_affiliation: athlete.leagueAffiliation ?? null,
+        position_rank: attrs.get("rank") ?? null,
+        overall_rank: attrs.get("overall") ?? null,
+        grade: attrs.get("grade") ?? null,
+      };
+    }),
+  );
+}
+
+/** An id as ESPN writes one (optional minus, no leading zero) as text, else null (sdv-py `_as_id`). */
+function espnId(v: any): string | null {
+  if (typeof v === "string") return /^-?(?:0|[1-9]\d*)$/.test(v.trim()) ? v.trim() : null;
+  return Number.isInteger(v) ? String(v) : null;
+}
+
+/** `v` as text, null when missing (sdv-py `_text`). */
+const text = (v: any): string | null => (v === null || v === undefined ? null : String(v));
+
+/** The athlete's id, else the one in their player-card link, else in their headshot URL (sdv-py `_athlete_id`). */
+function depthChartAthleteId(athlete: Record<string, any>): string | null {
+  const direct = espnId(athlete.id);
+  if (direct !== null) return direct;
+  for (const link of objects(athlete.links)) {
+    const m = /\/id\/(\d+)/.exec(String(link.href ?? ""));
+    if (m) return digits(m[1]);
+  }
+  const shot = /\/(\d+)\.png/.exec(String(rec(athlete.headshot).href ?? ""));
+  return shot ? digits(shot[1]) : null;
+}
+
+/**
+ * Parse a Site v2 team `depthcharts` response (`espn_{league}_team_depthcharts`) into one row
+ * per athlete slot. A chart is a list of groups (NFL: an offense, a defense and special
+ * teams) of positions; `position_slot` is ESPN's own slot key, which is what tells the NFL's
+ * `wr1` / `wr2` / `wr3` apart, and `depth_rank` is the athlete's place in the slot, from 1.
+ */
+export function parse_team_depthcharts(payload: any): ParserRow[] {
+  if (noData(payload)) return [];
+  const season = rec(payload.season);
+  const team = rec(payload.team);
+  const head = {
+    season: intCell(season.year),
+    season_type: intCell(season.type),
+    team_id: espnId(team.id),
+    team_display_name: text(team.displayName),
+    team_abbreviation: text(team.abbreviation),
+  };
+  const rows: Record<string, any>[] = [];
+  for (const group of objects(payload.depthchart)) {
+    for (const [slot, value] of Object.entries(rec(group.positions))) {
+      const position = rec(rec(value).position);
+      const athletes = rec(value).athletes;
+      (Array.isArray(athletes) ? athletes : []).forEach((athlete, i) => {
+        if (!isPlainObject(athlete)) return; // the gap in depth_rank shows the skipped entry
+        rows.push({
+          ...head,
+          group_id: espnId(group.id),
+          group_name: text(group.name),
+          position_slot: slot,
+          position_id: espnId(position.id),
+          position_abbreviation: text(position.abbreviation),
+          position_name: text(position.displayName),
+          depth_rank: i + 1,
+          athlete_id: depthChartAthleteId(athlete),
+          athlete_display_name: text(athlete.displayName),
+          athlete_short_name: text(athlete.shortName),
+          espn_timestamp: text(payload.timestamp),
+        });
+      });
+    }
+  }
+  return normalize(rows);
+}
+
+/**
+ * Parse a Web v3 athlete `bio` response (`espn_{league}_player_bio`) into
+ * `{ team_history, awards }`: one row per team the athlete played for and one per award
+ * (`[]` for the section ESPN omits; most athletes have no awards).
+ */
+export function parse_athlete_bio(payload: any): Record<string, ParserRow[]> {
+  const body = noData(payload) ? {} : payload;
+  return { team_history: rowPerItem(objects(body.teamHistory)), awards: rowPerItem(objects(body.awards)) };
 }
 
 // ===========================================================================
@@ -1685,6 +2013,8 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
   coaches: parse_coaches,
   season_coaches: parse_coaches,
   season_draft: parse_draft,
+  season_draft_rounds: parse_draft_rounds,
+  league_calendar: parse_league_calendar, // { dates, sections }
   // Event-competitor surface
   event_competitor_roster: parse_event_competitor_roster,
   event_competitor_statistics: parse_event_competitor_statistics,
@@ -1739,18 +2069,18 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
   calendar_regular_season: parse_items,
   calendar_postseason: parse_items,
   calendar_ondays: parse_items,
-  draft: parse_items,
-  statistics_league: parse_items,
-  team_depthcharts: parse_items,
+  draft: parse_site_draft,
+  statistics_league: parse_statistics_league,
+  team_depthcharts: parse_team_depthcharts,
   team_leaders: parse_items,
   rankings: parse_rankings,
-  season_qbr: parse_items,
-  season_qbr_week: parse_items,
+  season_qbr: parse_season_qbr,
+  season_qbr_week: parse_season_qbr,
   athlete_notes: parse_items,
   league_notes: parse_items,
   talentpicks: parse_items,
   // ---- Core v2 list payloads (more) ----
-  leaders_core: parse_items,
+  leaders_core: parse_core_leaders,
   // ESPN fitt-v3 (FPI) team-season table.
   fpi: parse_fpi,
   season_powerindex: parse_items,
@@ -1769,11 +2099,11 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
   // ---- Event-scoped list payloads ----
   event_broadcasts: parse_items,
   event_competitors: parse_items,
-  event_competitor_leaders: parse_items,
-  event_leaders: parse_items,
+  event_competitor_leaders: parse_core_leaders,
+  event_leaders: parse_core_leaders,
   event_odds: parse_items,
   event_officials: parse_items,
-  event_play_personnel: parse_items,
+  event_play_personnel: parse_event_play_personnel,
   event_probabilities: parse_items,
   event_propbets: parse_items,
   event_scoringplays: parse_items,
@@ -1790,8 +2120,8 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
   league_root: parse_single_entity,
   athlete_core: parse_single_entity,
   athlete_info: parse_single_entity,
-  athlete_bio: parse_single_entity,
-  athlete_vs_athlete: parse_single_entity,
+  athlete_bio: parse_athlete_bio, // { team_history, awards }
+  athlete_vs_athlete: parse_athlete_vs_athlete,
   athlete_hotzones: parse_single_entity,
   season_pointer: parse_single_entity,
   season_info: parse_single_entity,
@@ -1803,7 +2133,7 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
   event: parse_single_entity,
   event_competition: parse_single_entity,
   event_competitor: parse_single_entity,
-  event_competitor_record: parse_single_entity,
+  event_competitor_record: parse_items,
   event_play: parse_single_entity,
   event_situation: parse_single_entity,
   event_status: parse_single_entity,

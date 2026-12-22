@@ -253,6 +253,7 @@ export const MULTI_TABLE_SECTIONS: Record<string, SectionSpec> = {
     sections: null,
     dynamic: "a table id on the page (e.g. `ratings_table`; team.php: `schedule_table`, `player_table`, `depth_chart`)",
   },
+  parse_kenpom_win_probability: { default: null, sections: ["winprob_dataset", "game_data", "runs"] },
   // stats.nba.com / stats.wnba.com: the parser selects itself (sdv-py `result_set`).
   parse_nba_stats_result_sets: {
     default: null,

@@ -130,8 +130,8 @@ describe('ESPN league_param slug_doc', () => {
 describe('ESPN endpoint deprecated: (the Site v2 team_* routes)', () => {
   const site = yaml('espn_site_v2').endpoints.filter((e) => e.deprecated);
 
-  it('the vendored YAML deprecates the six Site v2 team_* routes and athlete_news', () => {
-    site.map((e) => e.short).sort().should.eql(['athlete_news', 'team_history', 'team_injuries', 'team_leaders', 'team_news', 'team_record', 'team_transactions']);
+  it('the vendored YAML deprecates the six Site v2 team_* routes, athlete_info, athlete_news and calendar', () => {
+    site.map((e) => e.short).sort().should.eql(['athlete_info', 'athlete_news', 'calendar', 'team_history', 'team_injuries', 'team_leaders', 'team_news', 'team_record', 'team_transactions']);
     BY_SHORT.get('athlete_news').deprecation.replacement.should.equal('athlete_overview');
     for (const e of site) BY_SHORT.get(e.short).deprecation.should.be.an.Object();
   });
@@ -188,7 +188,7 @@ describe('ESPN endpoint deprecated: (the Site v2 team_* routes)', () => {
     it('a deprecated route with no replacement says only why', async () => {
       const seen = await captureWarnings(() => WRITTEN_ESPN.nfl.espnNflTeamHistory({ team_id: 1 }));
       seen.map((w) => w.message).should.eql([
-        'espn_nfl_team_history() is deprecated: ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.',
+        'espn_nfl_team_history() is deprecated: ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route.',
       ]);
     });
 

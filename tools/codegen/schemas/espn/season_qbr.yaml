@@ -1,0 +1,24 @@
+# Columns of sdv-py's `parse_season_qbr` at the vendor pin (tools/codegen/vendor/upstream/schemas/season_qbr.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# One row per (passer, stat) on a Core v2 season or week QBR page.
+schema: season_qbr
+kind: dataframe
+columns:
+- name: athlete_id
+  type: character
+- name: team_id
+  type: character
+- name: split_name
+  type: character
+- name: category_name
+  type: character
+- name: stat_name
+  type: character
+- name: stat_abbreviation
+  type: character
+- name: stat_value
+  type: double
+- name: stat_display_value
+  type: character
+- name: stat_description
+  type: character

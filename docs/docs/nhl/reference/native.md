@@ -65,7 +65,7 @@ Flat (non-ESPN) wrappers for the modern NHL game-feed API. Host: `https://api-we
 | `nhl_standings_season` / `nhlStandingsSeason` *(was `nhl_api_web_standings_season`)* | `https://api-web.nhle.com/v1/standings-season` | — | — | `parse_nhl_web_standings_season` | — |
 | `nhl_team_prospects` / `nhlTeamProspects` | `https://api-web.nhle.com/v1/prospects/{team}` | `team`\* | — | `parse_nhl_web_team_prospects` | — |
 | `nhl_tv_schedule` / `nhlTvSchedule` | `https://api-web.nhle.com/v1/network/tv-schedule/{date}` | `date` | — | `parse_nhl_web_tv_schedule` | — |
-| `nhl_where_to_watch` / `nhlWhereToWatch` | `https://api-web.nhle.com/v1/where-to-watch` | — | — | `parse_nhl_web_flat` | — |
+| `nhl_where_to_watch` / `nhlWhereToWatch` — **deprecated:** [object Object] | `https://api-web.nhle.com/v1/where-to-watch` | — | — | `parse_nhl_web_flat` | — |
 
 ### Returns — `nhl_boxscore` / `nhlBoxscore`
 
@@ -117,7 +117,7 @@ Flat (non-ESPN) wrappers for the modern NHL game-feed API. Host: `https://api-we
 | `club_previous_season` | integer | Indicator for whether the game belongs to the club's prior completed season (1 = previous season, 0 otherwise). |
 | `club_current_season` | integer | Indicator for whether the game falls within the current season for the requesting club (1 = current season, 0 otherwise). |
 | `club_next_season` | integer | Indicator for whether the game belongs to the club's next upcoming season (1 = next season, 0 otherwise). |
-| `club_timezone` | character | IANA timezone identifier for the home club's arena, used to localise game start times in the schedule. |
+| `club_timezone` | character | IANA timezone identifier for the home club's arena, used to localize game start times in the schedule. |
 | `id` | integer | Unique player identifier. |
 | `season` | integer | Season year (echoed from arg). |
 | `game_type` | integer | Game type the row belongs to. |
@@ -515,8 +515,8 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `details_event_owner_team_id` | integer | NHL api-web team identifier for the team credited with or responsible for the play event in the play-by-play feed. |
 | `details_losing_player_id` | integer | NHL api-web player identifier for the skater who lost the faceoff on a faceoff event in the play-by-play feed. |
 | `details_winning_player_id` | integer | NHL api-web player identifier for the skater who won the faceoff on a faceoff event in the play-by-play feed. |
-| `details_x_coord` | double | Horizontal rink coordinate (feet from centre ice, positive toward right side) of the play event location in the NHL api-web play-by-play feed. |
-| `details_y_coord` | double | Vertical rink coordinate (feet from centre ice, positive toward one end) of the play event location in the NHL api-web play-by-play feed. |
+| `details_x_coord` | double | Horizontal rink coordinate (feet from center ice, positive toward right side) of the play event location in the NHL api-web play-by-play feed. |
+| `details_y_coord` | double | Vertical rink coordinate (feet from center ice, positive toward one end) of the play event location in the NHL api-web play-by-play feed. |
 | `details_zone_code` | character | Ice zone where the play event occurred, coded as 'O' (offensive), 'D' (defensive), or 'N' (neutral) relative to the event owner team in the play-by-play feed. |
 | `details_shot_type` | character | Classification of the shot attempt (e.g., wrist shot, slap shot, backhand, deflection) as provided in the NHL api-web play-by-play details. |
 | `details_shooting_player_id` | integer | NHL api-web player identifier for the skater who took the shot on a shot-on-goal, missed-shot, or blocked-shot event in the play-by-play feed. |
@@ -1246,7 +1246,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 
 ### Returns — `nhl_smartlinks` / `nhlSmartlinks`
 
-No returns table is published for this endpoint: no capture: api-web.nhle.com answers an empty array for /v1/smartlinks, with or without a handle (2026-11-30)
+No returns table is published for this endpoint: no capture: api-web.nhle.com answers 200 with an empty array for /v1/smartlinks, with or without a handle (2026-11-30, 2026-12-15); nhl.com's /smartlinks route sends no API call either, so there are no rows to tabulate
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1404,7 +1404,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `nhl_where_to_watch` / `nhlWhereToWatch`
 
-No returns table is published for this endpoint: no capture: api-web.nhle.com answers 404 for /v1/where-to-watch with and without query arguments (2026-11-30)
+No returns table is published for this endpoint: deprecated: api-web.nhle.com answers 404 for /v1/where-to-watch with and without arguments (2026-11-30, 2026-12-15); the wrapper warns and names nhl_postal_lookup
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1691,7 +1691,30 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `nhl_edge_goalie_edge_save_pctg_top_10` / `nhlEdgeGoalieEdgeSavePctgTop10`
 
-No returns table is published for this endpoint: no capture: every value tried 404s for season 20242025 (sort_by points/total/savePctg/save-pctg, position F/forwards/all, category shots/high/all/high-danger, fastRhockey's examples included), so the valid path values are unconfirmed
+| col_name | type | description |
+|---|---|---|
+| `games_over900` | integer | Games in which the goalie posted a save percentage above .900. |
+| `pctg_games_over900` | double | Share of the goalie's games with a save percentage above .900, as a fraction (e.g., 0.6429). |
+| `player_first_name_default` | character | Player's first name (default locale). |
+| `player_headshot` | character | URL of the player's headshot image for the season. |
+| `player_last_name_default` | character | Player's last name (default locale). |
+| `player_position` | character | Position code: C, L, R, D or G. |
+| `player_slug` | character | URL slug of the player's NHL.com page (name plus player id, e.g. 'kyle-connor-8478398'). |
+| `player_sweater_number` | integer | Player's sweater (jersey) number. |
+| `player_team_abbrev` | character | Three-letter abbreviation of the player's team (e.g., 'WPG'). |
+| `player_team_common_name_default` | character | Team nickname (default locale), e.g. 'Jets'. |
+| `player_team_place_name_with_preposition_default` | character | Team's place name (default locale), e.g. 'Winnipeg'. |
+| `player_team_place_name_with_preposition_fr` | character | Team's place name with its French preposition (e.g., 'de Winnipeg'). |
+| `player_team_slug` | character | URL slug of the team's NHL.com page (e.g., 'winnipeg-jets-52'). |
+| `player_team_team_logo_dark` | character | URL of the team's logo for dark backgrounds. |
+| `player_team_team_logo_light` | character | URL of the team's logo for light backgrounds. |
+| `player_team_common_name_fr` | character | Team nickname in French, when it differs from the default. |
+| `player_first_name_cs` | character | Player's first name in Czech, when it differs from the default. |
+| `player_first_name_sk` | character | Player's first name in Slovak, when it differs from the default. |
+| `player_last_name_cs` | character | Player's last name in Czech, when it differs from the default. |
+| `player_last_name_fi` | character | Player's last name in Finnish, when it differs from the default. |
+| `player_last_name_sk` | character | Player's last name in Slovak, when it differs from the default. |
+| `player_first_name_fi` | character | Player's first name in Finnish, when it differs from the default. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1812,7 +1835,30 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `nhl_edge_goalie_shot_location_top_10` / `nhlEdgeGoalieShotLocationTop10`
 
-No returns table is published for this endpoint: no capture: every value tried 404s for season 20242025 (sort_by points/total/savePctg/save-pctg, position F/forwards/all, category shots/high/all/high-danger, fastRhockey's examples included), so the valid path values are unconfirmed
+| col_name | type | description |
+|---|---|---|
+| `all` | double | The ranked stat over every shot location; the list is sorted by it. The stat is the call's ``category``: saves, save percentage (a fraction) or goals against. |
+| `high_danger` | double | The ranked stat on high-danger shots only. The stat is the call's ``category``: saves, save percentage (a fraction) or goals against. |
+| `long_range` | double | The ranked stat on long-range shots only. The stat is the call's ``category``: saves, save percentage (a fraction) or goals against. |
+| `mid_range` | double | The ranked stat on mid-range shots only. The stat is the call's ``category``: saves, save percentage (a fraction) or goals against. |
+| `player_first_name_default` | character | Player's first name (default locale). |
+| `player_headshot` | character | URL of the player's headshot image for the season. |
+| `player_id` | integer | NHL player id of the goalie (e.g., 8476999 for Linus Ullmark). |
+| `player_last_name_default` | character | Player's last name (default locale). |
+| `player_position` | character | Position code: C, L, R, D or G. |
+| `player_slug` | character | URL slug of the player's NHL.com page (name plus player id, e.g. 'kyle-connor-8478398'). |
+| `player_sweater_number` | integer | Player's sweater (jersey) number. |
+| `player_team_abbrev` | character | Three-letter abbreviation of the player's team (e.g., 'WPG'). |
+| `player_team_common_name_default` | character | Team nickname (default locale), e.g. 'Jets'. |
+| `player_team_common_name_fr` | character | Team nickname in French, when it differs from the default. |
+| `player_team_place_name_with_preposition_default` | character | Team's place name (default locale), e.g. 'Winnipeg'. |
+| `player_team_place_name_with_preposition_fr` | character | Team's place name with its French preposition (e.g., 'de Winnipeg'). |
+| `player_team_team_logo_dark` | character | URL of the team's logo for dark backgrounds. |
+| `player_team_team_logo_light` | character | URL of the team's logo for light backgrounds. |
+| `player_first_name_cs` | character | Player's first name in Czech, when it differs from the default. |
+| `player_first_name_fi` | character | Player's first name in Finnish, when it differs from the default. |
+| `player_first_name_sk` | character | Player's first name in Slovak, when it differs from the default. |
+| `player_last_name_fi` | character | Player's last name in Finnish, when it differs from the default. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1845,7 +1891,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_team_team_logo_dark` | character | Player team dark-mode logo URL. |
 | `player_team_slug` | character | Player team URL-friendly slug. |
 | `shot_speed_details_top_shot_speed_imperial` | double | Skater's single highest recorded shot speed in miles per hour for the season. |
-| `shot_speed_details_top_shot_speed_metric` | double | Skater's single highest recorded shot speed in kilometres per hour for the season. |
+| `shot_speed_details_top_shot_speed_metric` | double | Skater's single highest recorded shot speed in kilometers per hour for the season. |
 | `shot_speed_details_top_shot_speed_overlay_player_first_name_default` | character | Skater's first name as displayed in the top-shot-speed overlay. |
 | `shot_speed_details_top_shot_speed_overlay_player_last_name_default` | character | Skater's last name as displayed in the top-shot-speed overlay. |
 | `shot_speed_details_top_shot_speed_overlay_game_date` | character | Calendar date of the game in which the skater recorded their top shot speed. |
@@ -1860,13 +1906,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `shot_speed_details_top_shot_speed_overlay_time_in_period` | character | Elapsed time within the period (mm:ss) when the skater's top shot speed was recorded. |
 | `shot_speed_details_top_shot_speed_overlay_game_type` | integer | Numeric game-type code (e.g. 2 for regular season, 3 for playoffs) for the top-shot-speed game. |
 | `shot_speed_details_avg_shot_speed_imperial` | double | Skater's average shot speed in miles per hour, measured by NHL EDGE puck-tracking. |
-| `shot_speed_details_avg_shot_speed_metric` | double | Skater's average shot speed in kilometres per hour, measured by NHL EDGE puck-tracking. |
+| `shot_speed_details_avg_shot_speed_metric` | double | Skater's average shot speed in kilometers per hour, measured by NHL EDGE puck-tracking. |
 | `shot_speed_details_shot_attempts_over100` | integer | Number of shot attempts the skater recorded at speeds exceeding 100 mph. |
 | `shot_speed_details_shot_attempts90_to100` | integer | Number of shot attempts the skater recorded at speeds between 90 and 100 mph. |
 | `shot_speed_details_shot_attempts80_to90` | integer | Number of shot attempts the skater recorded at speeds between 80 and 90 mph. |
 | `shot_speed_details_shot_attempts70_to80` | integer | Number of shot attempts the skater recorded at speeds between 70 and 80 mph. |
 | `skating_speed_details_max_skating_speed_imperial` | double | Skater's single highest skating speed recorded during the season, in miles per hour. |
-| `skating_speed_details_max_skating_speed_metric` | double | Skater's single highest skating speed recorded during the season, in kilometres per hour. |
+| `skating_speed_details_max_skating_speed_metric` | double | Skater's single highest skating speed recorded during the season, in kilometers per hour. |
 | `skating_speed_details_max_skating_speed_overlay_player_first_name_default` | character | Skater's first name as displayed in the top-skating-speed overlay. |
 | `skating_speed_details_max_skating_speed_overlay_player_last_name_default` | character | Skater's last name as displayed in the top-skating-speed overlay. |
 | `skating_speed_details_max_skating_speed_overlay_game_date` | character | Calendar date of the game in which the skater reached their maximum skating speed. |
@@ -1884,11 +1930,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `skating_speed_details_bursts20_to22` | integer | Number of skating speed bursts the skater recorded between 20 and 22 mph during the season. |
 | `skating_speed_details_bursts18_to20` | integer | Number of skating speed bursts the skater recorded between 18 and 20 mph during the season. |
 | `skating_distance_details_distance_total_imperial` | double | Total cumulative skating distance the skater covered across all games in the season, in miles. |
-| `skating_distance_details_distance_total_metric` | double | Total cumulative skating distance the skater covered across all games in the season, in kilometres. |
+| `skating_distance_details_distance_total_metric` | double | Total cumulative skating distance the skater covered across all games in the season, in kilometers. |
 | `skating_distance_details_distance_per60_imperial` | double | Skater's average skating distance per 60 minutes of ice time during the season, in miles. |
-| `skating_distance_details_distance_per60_metric` | double | Skater's average skating distance per 60 minutes of ice time during the season, in kilometres. |
+| `skating_distance_details_distance_per60_metric` | double | Skater's average skating distance per 60 minutes of ice time during the season, in kilometers. |
 | `skating_distance_details_distance_max_game_imperial` | double | Greatest total distance the skater covered in any single game during the season, in miles. |
-| `skating_distance_details_distance_max_game_metric` | double | Greatest total distance the skater covered in any single game during the season, in kilometres. |
+| `skating_distance_details_distance_max_game_metric` | double | Greatest total distance the skater covered in any single game during the season, in kilometers. |
 | `skating_distance_details_distance_max_game_overlay_player_first_name_default` | character | Skater's first name as displayed in the single-game maximum distance overlay. |
 | `skating_distance_details_distance_max_game_overlay_player_last_name_default` | character | Skater's last name as displayed in the single-game maximum distance overlay. |
 | `skating_distance_details_distance_max_game_overlay_game_date` | character | Calendar date of the game in which the skater covered their maximum single-game distance. |
@@ -1903,7 +1949,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `skating_distance_details_distance_max_game_overlay_period_descriptor_period_type` | character | Period type label for the period referenced in the skater's maximum single-game distance overlay. |
 | `skating_distance_details_distance_max_game_overlay_game_type` | integer | Numeric game-type code for the game in which the skater covered their maximum single-game distance. |
 | `skating_distance_details_distance_max_period_imperial` | double | Greatest distance the skater covered in any single period during the season, in miles. |
-| `skating_distance_details_distance_max_period_metric` | double | Greatest distance the skater covered in any single period during the season, in kilometres. |
+| `skating_distance_details_distance_max_period_metric` | double | Greatest distance the skater covered in any single period during the season, in kilometers. |
 | `skating_distance_details_distance_max_period_overlay_player_first_name_default` | character | Skater's first name as displayed in the single-period maximum distance overlay. |
 | `skating_distance_details_distance_max_period_overlay_player_last_name_default` | character | Skater's last name as displayed in the single-period maximum distance overlay. |
 | `skating_distance_details_distance_max_period_overlay_game_date` | character | Calendar date of the game in which the skater covered their maximum single-period distance. |
@@ -2161,7 +2207,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `leaders_total_distance_skated_player_team_team_logo_light` | character | URL of the light-background version of the team logo for the total distance skated leaderboard leader's club. |
 | `leaders_total_distance_skated_player_team_team_logo_dark` | character | URL of the dark-background version of the team logo for the total distance skated leaderboard leader's club. |
 | `leaders_total_distance_skated_distance_skated_imperial` | double | Cumulative skating distance (in miles) recorded by the total distance skated leaderboard leader, per NHL EDGE tracking. |
-| `leaders_total_distance_skated_distance_skated_metric` | double | Cumulative skating distance (in kilometres) recorded by the total distance skated leaderboard leader, per NHL EDGE tracking. |
+| `leaders_total_distance_skated_distance_skated_metric` | double | Cumulative skating distance (in kilometers) recorded by the total distance skated leaderboard leader, per NHL EDGE tracking. |
 | `leaders_distance_max_game_player_id` | integer | Unique NHL identifier for the skater who recorded the highest single-game skating distance. |
 | `leaders_distance_max_game_player_first_name_default` | character | First name of the skater who skated the farthest distance in a single game, in the default display language. |
 | `leaders_distance_max_game_player_last_name_default` | character | Last name of the skater who skated the farthest distance in a single game, in the default display language. |
@@ -2176,7 +2222,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `leaders_distance_max_game_player_team_team_logo_light` | character | URL of the light-background version of the team logo for the single-game distance skating leader's club. |
 | `leaders_distance_max_game_player_team_team_logo_dark` | character | URL of the dark-background version of the team logo for the single-game distance skating leader's club. |
 | `leaders_distance_max_game_distance_skated_imperial` | double | Farthest single-game skating distance (in miles) recorded by the distance-max-game leaderboard leader, per NHL EDGE tracking. |
-| `leaders_distance_max_game_distance_skated_metric` | double | Farthest single-game skating distance (in kilometres) recorded by the distance-max-game leaderboard leader, per NHL EDGE tracking. |
+| `leaders_distance_max_game_distance_skated_metric` | double | Farthest single-game skating distance (in kilometers) recorded by the distance-max-game leaderboard leader, per NHL EDGE tracking. |
 | `leaders_distance_max_game_overlay_player_first_name_default` | character | First name of the skater displayed in the distance-max-game game overlay, in the default language. |
 | `leaders_distance_max_game_overlay_player_last_name_default` | character | Last name of the skater displayed in the distance-max-game game overlay, in the default language. |
 | `leaders_distance_max_game_overlay_game_date` | character | Calendar date of the game in which the distance-max-game leader skated their record single-game distance. |
@@ -2252,7 +2298,25 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `nhl_edge_skater_shot_location_top_10` / `nhlEdgeSkaterShotLocationTop10`
 
-No returns table is published for this endpoint: no capture: every value tried 404s for season 20242025 (sort_by points/total/savePctg/save-pctg, position F/forwards/all, category shots/high/all/high-danger, fastRhockey's examples included), so the valid path values are unconfirmed
+| col_name | type | description |
+|---|---|---|
+| `all` | integer | The ranked stat over every shot location; the list is sorted by it. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). |
+| `high_danger` | integer | The ranked stat on high-danger shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). |
+| `long_range` | integer | The ranked stat on long-range shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). |
+| `mid_range` | integer | The ranked stat on mid-range shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). |
+| `player_first_name_default` | character | Player's first name (default locale). |
+| `player_headshot` | character | URL of the player's headshot image for the season. |
+| `player_last_name_default` | character | Player's last name (default locale). |
+| `player_position` | character | Position code: C, L, R, D or G. |
+| `player_slug` | character | URL slug of the player's NHL.com page (name plus player id, e.g. 'kyle-connor-8478398'). |
+| `player_sweater_number` | integer | Player's sweater (jersey) number. |
+| `player_team_abbrev` | character | Three-letter abbreviation of the player's team (e.g., 'WPG'). |
+| `player_team_common_name_default` | character | Team nickname (default locale), e.g. 'Jets'. |
+| `player_team_place_name_with_preposition_default` | character | Team's place name (default locale), e.g. 'Winnipeg'. |
+| `player_team_place_name_with_preposition_fr` | character | Team's place name with its French preposition (e.g., 'de Winnipeg'). |
+| `player_team_slug` | character | URL slug of the team's NHL.com page (e.g., 'winnipeg-jets-52'). |
+| `player_team_team_logo_dark` | character | URL of the team's logo for dark backgrounds. |
+| `player_team_team_logo_light` | character | URL of the team's logo for light backgrounds. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2660,7 +2724,20 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `nhl_edge_team_shot_location_top_10` / `nhlEdgeTeamShotLocationTop10`
 
-No returns table is published for this endpoint: no capture: every value tried 404s for season 20242025 (sort_by points/total/savePctg/save-pctg, position F/forwards/all, category shots/high/all/high-danger, fastRhockey's examples included), so the valid path values are unconfirmed
+| col_name | type | description |
+|---|---|---|
+| `all` | integer | The ranked stat over every shot location; the list is sorted by it. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). |
+| `high_danger` | integer | The ranked stat on high-danger shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). |
+| `long_range` | integer | The ranked stat on long-range shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). |
+| `mid_range` | integer | The ranked stat on mid-range shots only. The stat is the call's ``category``: shots on goal, goals, or shooting percentage (a fraction). |
+| `team_abbrev` | character | Three-letter team abbreviation (e.g., 'CAR'). |
+| `team_common_name_default` | character | Team nickname (default locale), e.g. 'Jets'. |
+| `team_id` | integer | NHL team id (e.g., 12 for the Carolina Hurricanes). |
+| `team_place_name_with_preposition_default` | character | Team's place name (default locale), e.g. 'Winnipeg'. |
+| `team_place_name_with_preposition_fr` | character | Team's place name with its French preposition (e.g., 'de Winnipeg'). |
+| `team_slug` | character | URL slug of the team's NHL.com page (e.g., 'winnipeg-jets-52'). |
+| `team_team_logo_dark` | character | URL of the team's logo for dark backgrounds. |
+| `team_team_logo_light` | character | URL of the team's logo for light backgrounds. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -3047,7 +3124,7 @@ Flat (non-ESPN) wrappers for the NHL Stats REST API. Host: `https://api.nhle.com
 | `detail_code` | integer | Numeric code identifying the specific detail type or sub-category within the shift or event record. |
 | `duration` | character | Penalty duration in minutes. |
 | `end_time` | character | Shift end time (MM:SS countdown clock). |
-| `event_description` | character |  |
+| `event_description` | character | Text description of an event tied to the shift record, such as a goal. Null when no event is associated with the shift. |
 | `event_details` | character | Serialized details describing the on-ice event associated with the shift, such as play type and participants. |
 | `event_number` | integer |  |
 | `first_name` | character | Player first name. |
@@ -3204,8 +3281,8 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `nhl_records_hof_players` / `nhlRecordsHofPlayers` | `https://records.nhl.com/site/api/hof/players` | — | — | `parse_nhl_records` | — |
 | `nhl_records_hof_players_by_office` / `nhlRecordsHofPlayersByOffice` | `https://records.nhl.com/site/api/hof/players/{office_id}` | `office_id`\* | — | `parse_nhl_records` | — |
 | `nhl_records_home_team_record` / `nhlRecordsHomeTeamRecord` | `https://records.nhl.com/site/api/home-team-record` | — | — | `parse_nhl_records` | — |
-| `nhl_records_skater_career_leaders` / `nhlRecordsSkaterCareerLeaders` | `https://records.nhl.com/site/api/skater-career-leaders` | — | — | `parse_nhl_records` | — |
-| `nhl_records_skater_career_stats` / `nhlRecordsSkaterCareerStats` | `https://records.nhl.com/site/api/skater-career-statistics` | — | — | `parse_nhl_records` | — |
+| `nhl_records_skater_career_leaders` / `nhlRecordsSkaterCareerLeaders` — **deprecated:** [object Object] | `https://records.nhl.com/site/api/skater-career-leaders` | — | — | `parse_nhl_records` | — |
+| `nhl_records_skater_career_stats` / `nhlRecordsSkaterCareerStats` | `https://records.nhl.com/site/api/skater-career-scoring-regular-season` | — | — | `parse_nhl_records` | — |
 
 ### Returns — `nhl_records_all_time_record_vs_franchise` / `nhlRecordsAllTimeRecordVsFranchise`
 
@@ -4404,13 +4481,41 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 
 ### Returns — `nhl_records_skater_career_leaders` / `nhlRecordsSkaterCareerLeaders`
 
-No returns table is published for this endpoint: no capture: records.nhl.com answers 404 for this route with the documented example arguments (2026-10-07)
+No returns table is published for this endpoint: deprecated: records.nhl.com answers 404 for /site/api/skater-career-leaders (2026-10-07, 2026-12-15); the wrapper warns and names nhl_records_skater_career_stats
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `nhl_records_skater_career_stats` / `nhlRecordsSkaterCareerStats`
 
-No returns table is published for this endpoint: no capture: records.nhl.com answers 404 for this route with the documented example arguments (2026-10-07)
+| col_name | type | description |
+|---|---|---|
+| `id` | integer | Row id in the records site's career table (not a player id). |
+| `active_player` | logical | Whether the skater is still active. |
+| `assists` | integer | Career regular-season assists. |
+| `assists_per_game` | double | Career assists per game played (null for the early players the records site leaves blank). |
+| `first_name` | character | Skater's first name. |
+| `first_season_for_game_type` | integer | First regular season played, as an 8-digit season id (e.g., 19791980). |
+| `franchise_id` | integer | NHL franchise id; null on the all-franchise career rows this route serves. |
+| `game_winning_goals` | integer | Career regular-season game-winning goals. |
+| `games_played` | integer | Career regular-season games played. |
+| `goals` | integer | Career regular-season goals. |
+| `goals_per_game` | double | Career goals per game played. |
+| `last_name` | character | Skater's last name. |
+| `last_season_for_game_type` | integer | Last regular season played, as an 8-digit season id (e.g., 19981999). |
+| `overtime_assists` | integer | Career regular-season overtime assists. |
+| `overtime_goals` | integer | Career regular-season overtime goals. |
+| `overtime_points` | integer | Career regular-season overtime points. |
+| `penalties` | integer | Career regular-season penalties taken. |
+| `penalty_minutes` | integer | Career regular-season penalty minutes. |
+| `player_id` | integer | NHL player id (e.g., 8447400 for Wayne Gretzky). |
+| `points` | integer | Career regular-season points (goals plus assists). |
+| `points_per_game` | double | Career points per game played. |
+| `position_code` | character | Position code (C, L, R or D). |
+| `power_play_goals` | integer | Career regular-season power-play goals. |
+| `seasons_played` | integer | Number of regular seasons played. |
+| `shorthanded_goals` | integer | Career regular-season shorthanded goals. |
+| `team_abbrevs` | character | Comma-separated abbreviations of every team played for, in order (e.g., 'EDM,LAK,STL,NYR'). |
+| `team_names` | character | Comma-separated full names of every team played for, in the same order as team_abbrevs. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 

@@ -11,6 +11,8 @@ sidebar_position: 2
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
 - **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
+- **`espn_<league>_game_propbets` requires `provider_id`** — It requests one sportsbook's prop bets, `.../odds/{provider_id}/propBets` (sdv-py #1676; 100 is DraftKings). A call without `provider_id` is a TypeScript type error; the old route always answered 404. ([changelog](/CHANGELOG#espn_league_game_propbets-requires-provider_id))
+- **`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat** — They gave one row per passer (or one row in all) with the stats in JSON-text `splits_*` columns (sdv-py #1676). Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat))
 
 :::
 
@@ -337,11 +339,27 @@ GOLF — game leaders (ESPN sports.core.api.espn.com (core v2)).
 | `{cid}` | `cid` | no | `number \| string` — the `{cid}` path segment; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
+**Returns** (with `{ parsed: true }`, via `parse_core_leaders`):
 
 | col_name | type | description |
 |---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+| `season` | integer | Season year (from the payload `$ref`) |
+| `season_type` | integer | Season type id (1 pre, 2 regular, 3 post) |
+| `event_id` | character | ESPN event id (from the payload `$ref`; null for season leaders) |
+| `category_name` | character | Leader category name |
+| `category_display_name` | character | Leader category display name |
+| `category_short_display_name` | character | Leader category short display name |
+| `category_abbreviation` | character | Leader category abbreviation |
+| `sort_order` | integer | Rank within the category (1 = leader) |
+| `athlete_id` | character | ESPN athlete id |
+| `team_id` | character | ESPN team id |
+| `value` | double | Stat value |
+| `display_value` | character | Stat value as ESPN displays it |
+| `short_display_value` | character | Short display value |
+| `active` | logical | Whether the athlete is active, where ESPN says so (null otherwise) |
+| `athlete_ref` | character | Core v2 `$ref` URL of the athlete |
+| `team_ref` | character | Core v2 `$ref` URL of the team |
+| `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -679,6 +697,7 @@ GOLF — season type leaders (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|
 | `season` | integer | Season year (from the payload `$ref`) |
 | `season_type` | integer | Season type id (1 pre, 2 regular, 3 post) |
+| `event_id` | character | ESPN event id (from the payload `$ref`; null for season leaders) |
 | `category_name` | character | Leader category name |
 | `category_display_name` | character | Leader category display name |
 | `category_short_display_name` | character | Leader category short display name |
@@ -689,6 +708,7 @@ GOLF — season type leaders (ESPN sports.core.api.espn.com (core v2)).
 | `value` | double | Stat value |
 | `display_value` | character | Stat value as ESPN displays it |
 | `short_display_value` | character | Short display value |
+| `active` | logical | Whether the athlete is active, where ESPN says so (null otherwise) |
 | `athlete_ref` | character | Core v2 `$ref` URL of the athlete |
 | `team_ref` | character | Core v2 `$ref` URL of the team |
 | `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |

@@ -16,7 +16,7 @@ export interface NbaStatsAlltimeleadersgridsGPLeadersRow {
   player_name?: string | null;
   /** Games played. Schema `integer`. */
   gp?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career games-played total on the leaders grid (1 = most games). Schema `integer`. */
   gp_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -32,7 +32,7 @@ export interface NbaStatsAlltimeleadersgridsPTSLeadersRow {
   player_name?: string | null;
   /** Points scored. Schema `numeric`. */
   pts?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career points figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   pts_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -48,7 +48,7 @@ export interface NbaStatsAlltimeleadersgridsASTLeadersRow {
   player_name?: string | null;
   /** Assists. Schema `numeric`. */
   ast?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career assists figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   ast_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -64,7 +64,7 @@ export interface NbaStatsAlltimeleadersgridsSTLLeadersRow {
   player_name?: string | null;
   /** Steals. Schema `numeric`. */
   stl?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career steals figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   stl_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -80,7 +80,7 @@ export interface NbaStatsAlltimeleadersgridsOREBLeadersRow {
   player_name?: string | null;
   /** Offensive rebounds. Schema `numeric`. */
   oreb?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career offensive rebounds figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   oreb_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -96,7 +96,7 @@ export interface NbaStatsAlltimeleadersgridsDREBLeadersRow {
   player_name?: string | null;
   /** Defensive rebounds. Schema `numeric`. */
   dreb?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career defensive rebounds figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   dreb_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -112,7 +112,7 @@ export interface NbaStatsAlltimeleadersgridsREBLeadersRow {
   player_name?: string | null;
   /** Rebounds per game. Schema `numeric`. */
   reb?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career total rebounds figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   reb_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -128,7 +128,7 @@ export interface NbaStatsAlltimeleadersgridsBLKLeadersRow {
   player_name?: string | null;
   /** Blocks. Schema `numeric`. */
   blk?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career blocks figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   blk_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -144,7 +144,7 @@ export interface NbaStatsAlltimeleadersgridsFGMLeadersRow {
   player_name?: string | null;
   /** Field goals made. Schema `numeric`. */
   fgm?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career field goals made figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   fgm_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -160,7 +160,7 @@ export interface NbaStatsAlltimeleadersgridsFGALeadersRow {
   player_name?: string | null;
   /** Field goal attempts. Schema `numeric`. */
   fga?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career field goal attempts figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   fga_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -176,7 +176,7 @@ export interface NbaStatsAlltimeleadersgridsFGPCTLeadersRow {
   player_name?: string | null;
   /** Field goal percentage (0-1). Schema `numeric`. */
   fg_pct?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career field goal percentage on the leaders grid (1 = highest). Schema `integer`. */
   fg_pct_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -208,7 +208,7 @@ export interface NbaStatsAlltimeleadersgridsFG3MLeadersRow {
   player_name?: string | null;
   /** Three-point field goals made. Schema `numeric`. */
   fg3_m?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career three-point field goals made figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   fg3_m_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -224,7 +224,7 @@ export interface NbaStatsAlltimeleadersgridsFG3ALeadersRow {
   player_name?: string | null;
   /** Three-point field goal attempts. Schema `numeric`. */
   fg3_a?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career three-point field goal attempts figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   fg3_a_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -240,7 +240,7 @@ export interface NbaStatsAlltimeleadersgridsFG3PCTLeadersRow {
   player_name?: string | null;
   /** Three-point field goal percentage (0-1). Schema `numeric`. */
   fg3_pct?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career three-point field goal percentage on the leaders grid (1 = highest). Schema `integer`. */
   fg3_pct_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -256,7 +256,7 @@ export interface NbaStatsAlltimeleadersgridsPFLeadersRow {
   player_name?: string | null;
   /** Personal fouls. Schema `numeric`. */
   pf?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career personal fouls figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   pf_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -272,7 +272,7 @@ export interface NbaStatsAlltimeleadersgridsFTMLeadersRow {
   player_name?: string | null;
   /** Free throws made. Schema `numeric`. */
   ftm?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career free throws made figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   ftm_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -288,7 +288,7 @@ export interface NbaStatsAlltimeleadersgridsFTALeadersRow {
   player_name?: string | null;
   /** Free throw attempts. Schema `numeric`. */
   fta?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career free throw attempts figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. Schema `integer`. */
   fta_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -304,7 +304,7 @@ export interface NbaStatsAlltimeleadersgridsFTPCTLeadersRow {
   player_name?: string | null;
   /** Free throw percentage (0-1). Schema `numeric`. */
   ft_pct?: number | null;
-  /** Schema `integer`. */
+  /** All-time league rank of the player's career free throw percentage on the leaders grid (1 = highest). Schema `integer`. */
   ft_pct_rank?: number | null;
   /** Flag indicating whether the player is currently active in the league. Schema `character`. */
   is_active_flag?: string | null;
@@ -1433,9 +1433,9 @@ export interface NbaStatsBoxscoresummaryv2OtherStatsRow {
   team_city?: string | null;
   /** Points scored in the paint. Schema `integer`. */
   pts_paint?: number | null;
-  /** Schema `integer`. */
+  /** Second-chance points the team scored, i.e., points on possessions extended by an offensive rebound. Schema `integer`. */
   pts_2_nd_chance?: number | null;
-  /** Schema `integer`. */
+  /** Fast-break points the team scored. Schema `integer`. */
   pts_fb?: number | null;
   /** Largest lead during the game. Schema `integer`. */
   largest_lead?: number | null;
@@ -1449,7 +1449,7 @@ export interface NbaStatsBoxscoresummaryv2OtherStatsRow {
   total_turnovers?: number | null;
   /** Team rebounds (rebounds credited to the team rather than a player). Schema `integer`. */
   team_rebounds?: number | null;
-  /** Schema `integer`. */
+  /** Points the team scored off the opponent's turnovers. Schema `integer`. */
   pts_off_to?: number | null;
 }
 
@@ -1682,7 +1682,7 @@ export interface NbaStatsBoxscoresummaryv3PlayerStatsRow {
   sellout?: number | null;
   /** Series game number. Schema `character`. */
   series_game_number?: string | null;
-  /** Schema `character`. */
+  /** Label the stats API gives the game, such as a playoff round or special-event name; an empty string when the game has no label. Schema `character`. */
   game_label?: string | null;
   /** Schema `character`. */
   game_sub_label?: string | null;
@@ -1690,7 +1690,7 @@ export interface NbaStatsBoxscoresummaryv3PlayerStatsRow {
   series_text?: string | null;
   /** If necessary. Schema `logical`. */
   if_necessary?: boolean | null;
-  /** Schema `logical`. */
+  /** True when the game is played at a neutral site rather than the home team's arena, otherwise false. Schema `logical`. */
   is_neutral?: boolean | null;
   /** Video available flag. Schema `integer`. */
   video_available_flag?: number | null;
@@ -1774,7 +1774,7 @@ export interface NbaStatsBoxscoresummaryv3TeamStatsRow {
   sellout?: number | null;
   /** Series game number. Schema `character`. */
   series_game_number?: string | null;
-  /** Schema `character`. */
+  /** Label the stats API gives the game, such as a playoff round or special-event name; an empty string when the game has no label. Schema `character`. */
   game_label?: string | null;
   /** Schema `character`. */
   game_sub_label?: string | null;
@@ -1782,7 +1782,7 @@ export interface NbaStatsBoxscoresummaryv3TeamStatsRow {
   series_text?: string | null;
   /** If necessary. Schema `logical`. */
   if_necessary?: boolean | null;
-  /** Schema `logical`. */
+  /** True when the game is played at a neutral site rather than the home team's arena, otherwise false. Schema `logical`. */
   is_neutral?: boolean | null;
   /** Video available flag. Schema `integer`. */
   video_available_flag?: number | null;
@@ -1991,7 +1991,7 @@ export interface NbaStatsBoxscoretraditionalv2TeamStarterBenchStatsRow {
   team_abbreviation?: string | null;
   /** Team city or region (e.g. 'Las Vegas'). Schema `character`. */
   team_city?: string | null;
-  /** Schema `character`. */
+  /** Which group of the team's players the row totals: "Starters" for those who started the game, otherwise the bench reserves. Schema `character`. */
   starters_bench?: string | null;
   /** Minutes played. Schema `character`. */
   min?: string | null;
@@ -2462,7 +2462,7 @@ export interface NbaStatsCommonplayerinfoPlayerHeadlineStatsRow {
   player_id?: string | null;
   /** Player name. Schema `character`. */
   player_name?: string | null;
-  /** Schema `character`. */
+  /** Season label the headline averages cover: YYYY-YY for the NBA and G League (e.g., "2025-26"), a single year for the WNBA (e.g., "2026"). Schema `character`. */
   time_frame?: string | null;
   /** Points scored. Schema `numeric`. */
   pts?: number | null;
@@ -2563,15 +2563,15 @@ export interface NbaStatsCommonteamrosterCoachesRow {
   first_name?: string | null;
   /** Player's last name. Schema `character`. */
   last_name?: string | null;
-  /** Schema `character`. */
+  /** Full name of a coach or staff member listed for the team, for example a head coach, assistant coach, or trainer. Schema `character`. */
   coach_name?: string | null;
-  /** Schema `integer`. */
+  /** Integer staff-role code that accompanies coach_type. It is not a simple yes/no flag; for example, 3 appears alongside a "Trainer" entry. Schema `integer`. */
   is_assistant?: number | null;
-  /** Schema `character`. */
+  /** Text label for the staff member's role on the team's staff (e.g., "Head Coach" or "Trainer"). Schema `character`. */
   coach_type?: string | null;
   /** Schema `integer`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   sort_sequence?: unknown;
-  /** Schema `integer`. */
+  /** Secondary sort position of the staff member within the team's coaching-staff list. Schema `integer`. */
   sub_sort_sequence?: number | null;
 }
 
@@ -2606,9 +2606,9 @@ export interface NbaStatsCommonteamyearsRow {
  * One row of the `GameByGameStats` table of `sdv.nba.nba_stats_cumestatsplayer({ parsed: true })` (returns schema `native/nba_stats/cumestatsplayer`, verified on a real sdv-py capture).
  */
 export interface NbaStatsCumestatsplayerGameByGameStatsRow {
-  /** Schema `character`. */
+  /** Game date in US Eastern time, formatted MM/DD/YYYY (e.g., "06/24/2026"). Schema `character`. */
   date_est?: string | null;
-  /** Schema `character`. */
+  /** Nickname of the visiting (away) team in the game, e.g. "Mercury". Schema `character`. */
   visitor_team?: string | null;
   /** Home team name. Schema `character`. */
   home_team?: string | null;
@@ -2905,13 +2905,13 @@ export interface NbaStatsCumestatsteamTotalTeamStatsRow {
   w?: number | null;
   /** Losses. Schema `integer`. */
   l?: number | null;
-  /** Schema `integer`. */
+  /** Wins in home games over the aggregated games. Schema `integer`. */
   w_home?: number | null;
-  /** Schema `integer`. */
+  /** Losses in home games over the aggregated games. Schema `integer`. */
   l_home?: number | null;
-  /** Schema `integer`. */
+  /** Wins in road (away) games over the aggregated games. Schema `integer`. */
   w_road?: number | null;
-  /** Schema `integer`. */
+  /** Losses in road (away) games over the aggregated games. Schema `integer`. */
   l_road?: number | null;
   /** Team turnovers (turnovers credited to the team rather than a player). Schema `integer`. */
   team_turnovers?: number | null;
@@ -3371,6 +3371,122 @@ export interface NbaStatsDrafthistoryRow {
 }
 
 /**
+ * One row of `sdv.nba.nba_stats_dunkscoreleaders({ parsed: true })` (returns schema `native/nba_stats/dunkscoreleaders`, verified on a real sdv-py capture).
+ */
+export interface NbaStatsDunkscoreleadersRow {
+  /** Unique game identifier. Schema `character` (an id). */
+  game_id?: string | null;
+  /** Game date as nba.com sends it, ``M/D/YYYY 12:00:00 AM`` (a string; the time is always midnight). Schema `character`. */
+  game_date?: string | null;
+  /** Away team @ home team (e.g. ``TOR @ BOS``). Schema `character`. */
+  matchup?: string | null;
+  /** Period of the game (1-4 quarters; 5+ for OT). Schema `integer`. */
+  period?: number | null;
+  /** Game clock (M:SS) at the dunk. Schema `character`. */
+  game_clock_time?: string | null;
+  /** Play-by-play event number of the dunk within the game. Schema `integer`. */
+  event_num?: number | null;
+  /** Unique player identifier. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Dunker's full name. Schema `character`. */
+  player_name?: string | null;
+  /** Player's first name. Schema `character`. */
+  first_name?: string | null;
+  /** Player's last name. Schema `character`. */
+  last_name?: string | null;
+  /** Unique team identifier. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Dunker's team nickname (e.g. ``Raptors``). Schema `character`. */
+  team_name?: string | null;
+  /** Dunker's team city or region (e.g. ``Toronto``). Schema `character`. */
+  team_city?: string | null;
+  /** Dunker's team abbreviation (e.g. ``TOR``). Schema `character`. */
+  team_abbreviation?: string | null;
+  /** nba.com's dunk score (unpublished formula); 2025-26 regular-season dunks run about 12 to 128. Schema `numeric`. */
+  dunk_score?: number | null;
+  /** Jump part of the dunk score, 0-100. Schema `numeric`. */
+  jump_subscore?: number | null;
+  /** Power part of the dunk score, 0-100. Schema `numeric`. */
+  power_subscore?: number | null;
+  /** Style part of the dunk score, 0-100. Schema `numeric`. */
+  style_subscore?: number | null;
+  /** Defensive-contest part of the dunk score, 0-100. Schema `numeric`. */
+  defensive_contest_subscore?: number | null;
+  /** Highest point the ball reached on the dunk, in feet (about 10.3 to 12.0). Schema `numeric`. */
+  max_ball_height?: number | null;
+  /** Speed of the ball through the rim (nba.com does not publish the unit). Schema `numeric`. */
+  ball_speed_through_rim?: number | null;
+  /** Dunker's vertical leap, in inches by the size (about 9.5 to 42). Schema `numeric`. */
+  player_vertical?: number | null;
+  /** Seconds the dunker was in the air (about 0.2 to 0.8). Schema `numeric`. */
+  hang_time?: number | null;
+  /** Dunker's distance from the basket at takeoff, in feet by the size (about 0.3 to 11). Schema `numeric`. */
+  takeoff_distance?: number | null;
+  /** Whether the dunk was a reverse. Schema `logical`. */
+  reverse_dunk?: boolean | null;
+  /** Whether the dunker spun 360 degrees. Schema `logical`. */
+  dunk360?: boolean | null;
+  /** Whether the ball went between the dunker's legs. Schema `logical`. */
+  through_the_legs?: boolean | null;
+  /** Whether the dunk finished an alley-oop pass (``passer_id`` is set exactly on these and self-oops). Schema `logical`. */
+  alley_oop?: boolean | null;
+  /** Whether the dunk tipped in a missed shot (``shooter_id`` is set exactly on these). Schema `logical`. */
+  tip_in?: boolean | null;
+  /** Whether the dunker threw the lob to themself (``passer_id`` is the dunker). Schema `logical`. */
+  self_oop?: boolean | null;
+  /** Dunker's body rotation in the air, in degrees. Schema `numeric`. */
+  player_rotation?: number | null;
+  /** Dunker's sideways speed at takeoff (nba.com does not publish the unit). Schema `numeric`. */
+  player_lateral_speed?: number | null;
+  /** Distance the ball moved during the dunk motion (nba.com does not publish the unit). Schema `numeric`. */
+  ball_distance_traveled?: number | null;
+  /** How far the dunker drew the ball back before the dunk (nba.com does not publish the unit); 0 for most dunks. Schema `numeric`. */
+  ball_reach_back?: number | null;
+  /** Ball's acceleration through the dunk (nba.com does not publish the unit). Schema `numeric`. */
+  total_ball_acceleration?: number | null;
+  /** Hand that dunked: ``left``, ``right`` or ``both``. Schema `character`. */
+  dunking_hand?: string | null;
+  /** Takeoff foot: ``left``, ``right`` or ``both``. Schema `character`. */
+  jumping_foot?: string | null;
+  /** Length of the alley-oop pass, in feet by the size; 0 when ``passer_id`` is 0. Schema `numeric`. */
+  pass_length?: number | null;
+  /** Hand that caught the ball (the pass, or the tip): ``left``, ``right`` or ``both``; empty unless ``alley_oop``, ``self_oop`` or ``tip_in``. Schema `character`. */
+  catching_hand?: string | null;
+  /** Dunker's distance from the basket at the catch (pass or tip), in feet by the size; 0 unless ``alley_oop``, ``self_oop`` or ``tip_in``. Schema `numeric`. */
+  catch_distance?: number | null;
+  /** Sideways part of ``catch_distance``; 0 when it is. Schema `numeric`. */
+  lateral_catch_distance?: number | null;
+  /** Player id of the alley-oop passer; 0 when the dunk was not an alley-oop (82% of 2025-26 dunks). Schema `integer` (an id). */
+  passer_id?: string | null;
+  /** Alley-oop passer's full name; empty when ``passer_id`` is 0. Schema `character`. */
+  passer_name?: string | null;
+  /** Alley-oop passer's first name; empty when ``passer_id`` is 0. Schema `character`. */
+  passer_first_name?: string | null;
+  /** Alley-oop passer's last name; empty when ``passer_id`` is 0. Schema `character`. */
+  passer_last_name?: string | null;
+  /** Where the pass left the passer's hand, ``x,y,z`` as one string (nba.com does not publish the unit); empty when ``passer_id`` is 0. Schema `character`. */
+  pass_release_point?: string | null;
+  /** Player id of the player whose miss was tipped in; 0 unless ``tip_in`` (95% of 2025-26 dunks). Schema `integer` (an id). */
+  shooter_id?: string | null;
+  /** Tipped shot's shooter, full name; empty when ``shooter_id`` is 0. Schema `character`. */
+  shooter_name?: string | null;
+  /** Tipped shot's shooter, first name; empty when ``shooter_id`` is 0. Schema `character`. */
+  shooter_first_name?: string | null;
+  /** Tipped shot's shooter, last name; empty when ``shooter_id`` is 0. Schema `character`. */
+  shooter_last_name?: string | null;
+  /** Where the tipped shot left the shooter's hand, ``x,y,z`` as one string (nba.com does not publish the unit); empty unless ``tip_in``. Schema `character`. */
+  shot_release_point?: string | null;
+  /** Distance of the tipped shot, in feet by the size; 0 unless ``tip_in``. Schema `numeric`. */
+  shot_length?: number | null;
+  /** How hard the dunk was contested, 0-100 as nba.com reports it. Schema `numeric`. */
+  defensive_contest_level?: number | null;
+  /** Whether a defender may have tried to draw a charge on the dunk. Schema `logical`. */
+  possible_attempted_charge?: boolean | null;
+  /** Whether nba.com has a video clip of the dunk. Schema `logical`. */
+  video_available?: boolean | null;
+}
+
+/**
  * One row of `sdv.nba.nba_stats_fantasywidget({ parsed: true })` (returns schema `native/nba_stats/fantasywidget`, verified on a real sdv-py capture).
  */
 export interface NbaStatsFantasywidgetRow {
@@ -3764,6 +3880,144 @@ export interface NbaStatsGamerotationTables {
   AwayTeam: NbaStatsGamerotationAwayTeamRow[];
   /** The `HomeTeam` result set. */
   HomeTeam: NbaStatsGamerotationHomeTeamRow[];
+}
+
+/**
+ * One row of `sdv.nba.nba_stats_gravityleaders({ parsed: true })` (returns schema `native/nba_stats/gravityleaders`, verified on a real sdv-py capture).
+ */
+export interface NbaStatsGravityleadersRow {
+  /** Unique player identifier (nba.com / wnba.com ``PERSON_ID``). Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Player's first name. Schema `character`. */
+  first_name?: string | null;
+  /** Player's last name. Schema `character`. */
+  last_name?: string | null;
+  /** Player's jersey number. Schema `character`. */
+  jersey_num?: string | null;
+  /** Unique team identifier of the player's team. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Short team abbreviation (e.g. ``OKC``; ``LVA`` in the WNBA). Schema `character`. */
+  team_abbreviation?: string | null;
+  /** Team nickname (e.g. ``Thunder``; ``Aces`` in the WNBA); the city is ``team_city``. Schema `character`. */
+  team_name?: string | null;
+  /** Team city or region (e.g. ``Oklahoma City``; ``Las Vegas`` in the WNBA). Schema `character`. */
+  team_city?: string | null;
+  /** Tracking frames counted for the player; the four ``*frames`` columns below sum to it. Schema `integer`. */
+  frames?: number | null;
+  /** Gravity score: nba.com's model of how much defensive attention the player draws (higher = pulls defenders toward them; can be negative). Unpublished formula. Schema `numeric`. */
+  gravityscore?: number | null;
+  /** nba.com's averaged gravity score, a second aggregation of the same measure (its weighting is unpublished; in the NBA 2025-26 it differs from ``gravityscore`` by up to about 3). Schema `numeric`. */
+  avggravityscore?: number | null;
+  /** Tracking frames with the player with the ball on the perimeter. Schema `integer`. */
+  onballperimeterframes?: number | null;
+  /** Gravity score on the frames with the player with the ball on the perimeter. Schema `numeric`. */
+  onballperimetergravityscore?: number | null;
+  /** Averaged gravity score on the frames with the player with the ball on the perimeter (as ``avggravityscore``). Schema `numeric`. */
+  avgonballperimetergravityscore?: number | null;
+  /** Tracking frames with the player off the ball on the perimeter. Schema `integer`. */
+  offballperimeterframes?: number | null;
+  /** Gravity score on the frames with the player off the ball on the perimeter. Schema `numeric`. */
+  offballperimetergravityscore?: number | null;
+  /** Averaged gravity score on the frames with the player off the ball on the perimeter (as ``avggravityscore``). Schema `numeric`. */
+  avgoffballperimetergravityscore?: number | null;
+  /** Tracking frames with the player with the ball in the interior. Schema `integer`. */
+  onballinteriorframes?: number | null;
+  /** Gravity score on the frames with the player with the ball in the interior. Schema `numeric`. */
+  onballinteriorgravityscore?: number | null;
+  /** Averaged gravity score on the frames with the player with the ball in the interior (as ``avggravityscore``). Schema `numeric`. */
+  avgonballinteriorgravityscore?: number | null;
+  /** Tracking frames with the player off the ball in the interior. Schema `integer`. */
+  offballinteriorframes?: number | null;
+  /** Gravity score on the frames with the player off the ball in the interior. Schema `numeric`. */
+  offballinteriorgravityscore?: number | null;
+  /** Averaged gravity score on the frames with the player off the ball in the interior (as ``avggravityscore``). Schema `numeric`. */
+  avgoffballinteriorgravityscore?: number | null;
+  /** Games played in the season and season type asked for. Schema `integer`. */
+  gamesplayed?: number | null;
+  /** Minutes per game, as decimal minutes (e.g. ``33.3``), not MM:SS. Schema `numeric`. */
+  minutes?: number | null;
+  /** Points per game. Schema `numeric`. */
+  pts?: number | null;
+  /** Rebounds per game. Schema `numeric`. */
+  reb?: number | null;
+  /** Assists per game. Schema `numeric`. */
+  ast?: number | null;
+}
+
+/**
+ * One row of `sdv.nba.nba_stats_handlescore({ parsed: true })` (returns schema `native/nba_stats/handlescore`, verified on a real sdv-py capture).
+ */
+export interface NbaStatsHandlescoreRow {
+  /** Unique game identifier. Schema `character` (an id). */
+  game_id?: string | null;
+  /** Game date as nba.com sends it, ``M/D/YYYY`` (a string, e.g. ``10/21/2025``). Schema `character`. */
+  game_date?: string | null;
+  /** Unique identifier for the home team. Schema `integer` (an id). */
+  home_team_id?: string | null;
+  /** Home team's city or region. Schema `character`. */
+  home_team_city?: string | null;
+  /** Home team's nickname (e.g. ``Thunder``). Schema `character`. */
+  home_team_name?: string | null;
+  /** Home team's abbreviation. Schema `character`. */
+  home_team_abbreviation?: string | null;
+  /** Unique identifier for the away team. Schema `integer` (an id). */
+  away_team_id?: string | null;
+  /** Away team's city or region. Schema `character`. */
+  away_team_city?: string | null;
+  /** Away team's nickname (e.g. ``Rockets``). Schema `character`. */
+  away_team_name?: string | null;
+  /** Away team's abbreviation. Schema `character`. */
+  away_team_abbreviation?: string | null;
+  /** Period of the game (1-4 quarters; 5+ for OT). Schema `integer`. */
+  period?: number | null;
+  /** nba.com's possession identifier within the game (an id, not a count: it runs into the hundreds and past 1,000). Schema `integer`. */
+  possession?: number | null;
+  /** Game clock (M:SS) when the handle began. Schema `character`. */
+  start_game_clock?: string | null;
+  /** Game clock (M:SS) when the handle ended. Schema `character`. */
+  end_game_clock?: string | null;
+  /** Unique player identifier. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Ball handler's name. Schema `character`. */
+  player_name?: string | null;
+  /** Unique team identifier. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Ball handler's team city or region (e.g. ``Oklahoma City``). Schema `character`. */
+  team_city?: string | null;
+  /** Ball handler's team nickname (e.g. ``Thunder``). Schema `character`. */
+  team_name?: string | null;
+  /** Ball handler's team abbreviation (e.g. ``OKC``). Schema `character`. */
+  team_abbreviation?: string | null;
+  /** nba.com's handle score for the handle, its rating of the ball handling (unpublished formula); only handles scoring 60 or more are returned. Schema `numeric`. */
+  handle_score?: number | null;
+  /** Dribbles in the handle. Schema `integer`. */
+  dribbles?: number | null;
+  /** Between-the-legs dribbles in the handle. Schema `integer`. */
+  through_legs_count?: number | null;
+  /** Behind-the-back dribbles in the handle. Schema `integer`. */
+  behind_back_count?: number | null;
+  /** Times the ball switched hands. Schema `integer`. */
+  hand_switch_count?: number | null;
+  /** Dribble moves nba.com counts as maneuvers in the handle (its own count; not always the sum of the through-the-legs, behind-the-back and spin counts). Schema `integer`. */
+  total_maneuvers?: number | null;
+  /** Spin moves in the handle. Schema `integer`. */
+  spin_count?: number | null;
+  /** Distance the ball handler traveled during the handle, in feet. Schema `numeric`. */
+  total_distance?: number | null;
+  /** Ball handler's top speed during the handle (nba.com does not publish the unit; 2025-26 rows run about 8 to 25). Schema `numeric`. */
+  max_speed?: number | null;
+  /** Ball handler's distance from the basket when the handle began, in feet. Schema `numeric`. */
+  start_distance_to_basket?: number | null;
+  /** Ball handler's distance from the basket when the handle ended, in feet. Schema `numeric`. */
+  end_distance_to_basket?: number | null;
+  /** End minus start distance to the basket, in feet (negative = moved toward the basket). Schema `numeric`. */
+  net_distance_change?: number | null;
+  /** Average distance to the primary defender during the handle, in feet. Schema `numeric`. */
+  avg_primary_defender_distance?: number | null;
+  /** Whether a defender ended up on the floor during the handle (61 of 2,456 in the 2025-26 regular season). Schema `logical`. */
+  defender_on_ground?: boolean | null;
+  /** Clip metadata for the handle (GUID, video URLs, duration, thumbnails, captions) as a JSON string. Schema `character`. */
+  video_data?: string | null;
 }
 
 /**
@@ -4261,6 +4515,108 @@ export interface NbaStatsInfographicfanduelplayerRow {
   pts?: number | null;
   /** Plus/minus point differential while on court. Schema `integer`. */
   plus_minus?: number | null;
+}
+
+/**
+ * One row of `sdv.nba.nba_stats_iststandings({ parsed: true })` (returns schema `native/nba_stats/iststandings`, verified on a real sdv-py capture).
+ */
+export interface NbaStatsIststandingsRow {
+  /** League the standings belong to; ``00`` is the NBA. Schema `character` (an id). */
+  league_id?: string | null;
+  /** Season label, e.g. ``2023-24``. Schema `character`. */
+  season_year?: string | null;
+  /** Unique team identifier (nba.com ``TEAM_ID``). Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Team city or region (e.g. ``Boston``). Schema `character`. */
+  team_city?: string | null;
+  /** Team nickname (e.g. ``Celtics``). Schema `character`. */
+  team_name?: string | null;
+  /** Three-letter team abbreviation (e.g. ``BOS``). Schema `character`. */
+  team_abbreviation?: string | null;
+  /** Team nickname as nba.com spells it in a URL (e.g. ``celtics``). Schema `character`. */
+  team_slug?: string | null;
+  /** Conference, ``East`` or ``West``. Schema `character`. */
+  conference?: string | null;
+  /** NBA Cup group, e.g. ``East Group A``. Schema `character`. */
+  ist_group?: string | null;
+  /** Clinch code as nba.com prints it, with its leading space: `` -x`` won the group, `` -wc`` took the wild card, `` -o`` out. Schema `character`. */
+  clinch_indicator?: string | null;
+  /** 1 when the team reached the knockout round, else 0. Schema `integer`. */
+  clinched_ist_knockout?: number | null;
+  /** 1 when the team won its group, else 0. Schema `integer`. */
+  clinched_ist_group?: number | null;
+  /** 1 when the team took its conference's wild card, else 0. Schema `integer`. */
+  clinched_ist_wildcard?: number | null;
+  /** Rank across the team's whole conference, 1 to 15; group winners are ranked too. Schema `integer`. */
+  ist_wildcard_rank?: number | null;
+  /** Rank within the group, 1 to 5. Schema `integer`. */
+  ist_group_rank?: number | null;
+  /** Knockout seed within the conference, 1 to 4 (4 is the wild card); null for a team that did not advance. Schema `integer`. */
+  ist_knockout_rank?: number | null;
+  /** Group-play wins. Schema `integer`. */
+  wins?: number | null;
+  /** Group-play losses. Schema `integer`. */
+  losses?: number | null;
+  /** Group-play winning percentage, 0 to 1. Schema `numeric`. */
+  pct?: number | null;
+  /** Games behind the group leader. Schema `numeric`. */
+  ist_group_gb?: number | null;
+  /** Games behind the conference's wild card; null for a group winner. Schema `numeric`. */
+  ist_wildcard_gb?: number | null;
+  /** Point differential over the group games, ``pts`` minus ``opp_pts``. Schema `integer`. */
+  diff?: number | null;
+  /** Total points scored in the group games. Schema `integer`. */
+  pts?: number | null;
+  /** Total points allowed in the group games. Schema `integer`. */
+  opp_pts?: number | null;
+  /** NBA game id of the team's first group game. Schema `character` (an id). */
+  game_id1?: string | null;
+  /** Opponent's abbreviation in the first group game. Schema `character`. */
+  opponent_team_abbreviation1?: string | null;
+  /** ``H`` for home or ``A`` for away in the first group game. Schema `character`. */
+  location1?: string | null;
+  /** Status code of the first group game; 3 is final. Schema `integer`. */
+  game_status1?: number | null;
+  /** Status of the first group game as printed, e.g. ``Final``. Schema `character`. */
+  game_status_text1?: string | null;
+  /** ``W`` or ``L`` in the first group game. Schema `character`. */
+  outcome1?: string | null;
+  /** NBA game id of the team's second group game. Schema `character` (an id). */
+  game_id2?: string | null;
+  /** Opponent's abbreviation in the second group game. Schema `character`. */
+  opponent_team_abbreviation2?: string | null;
+  /** ``H`` for home or ``A`` for away in the second group game. Schema `character`. */
+  location2?: string | null;
+  /** Status code of the second group game; 3 is final. Schema `integer`. */
+  game_status2?: number | null;
+  /** Status of the second group game as printed, e.g. ``Final``. Schema `character`. */
+  game_status_text2?: string | null;
+  /** ``W`` or ``L`` in the second group game. Schema `character`. */
+  outcome2?: string | null;
+  /** NBA game id of the team's third group game. Schema `character` (an id). */
+  game_id3?: string | null;
+  /** Opponent's abbreviation in the third group game. Schema `character`. */
+  opponent_team_abbreviation3?: string | null;
+  /** ``H`` for home or ``A`` for away in the third group game. Schema `character`. */
+  location3?: string | null;
+  /** Status code of the third group game; 3 is final. Schema `integer`. */
+  game_status3?: number | null;
+  /** Status of the third group game as printed, e.g. ``Final``. Schema `character`. */
+  game_status_text3?: string | null;
+  /** ``W`` or ``L`` in the third group game. Schema `character`. */
+  outcome3?: string | null;
+  /** NBA game id of the team's fourth group game. Schema `character` (an id). */
+  game_id4?: string | null;
+  /** Opponent's abbreviation in the fourth group game. Schema `character`. */
+  opponent_team_abbreviation4?: string | null;
+  /** ``H`` for home or ``A`` for away in the fourth group game. Schema `character`. */
+  location4?: string | null;
+  /** Status code of the fourth group game; 3 is final. Schema `integer`. */
+  game_status4?: number | null;
+  /** Status of the fourth group game as printed, e.g. ``Final``. Schema `character`. */
+  game_status_text4?: string | null;
+  /** ``W`` or ``L`` in the fourth group game. Schema `character`. */
+  outcome4?: string | null;
 }
 
 /**
@@ -6144,7 +6500,7 @@ export interface NbaStatsLeaguestandingsv3Row {
   str_current_road_streak?: string | null;
   /** NBA or WNBA Stats value for currentstreak in the leaguestandingsv3 result set. Schema `integer`. */
   current_streak?: number | null;
-  /** Schema `character`. */
+  /** Display text for the team's current overall streak: a W or L for wins or losses, a space, then the streak length (e.g., "W 2"). The numeric count is in current_streak. Schema `character`. */
   str_current_streak?: string | null;
   /** NBA or WNBA Stats value for conferencegamesback in the leaguestandingsv3 result set. Schema `numeric`. */
   conference_games_back?: number | null;
@@ -6257,6 +6613,52 @@ export interface NbaStatsLeaguestandingsv3Row {
 }
 
 /**
+ * One row of `sdv.nba.nba_stats_leverageleaders({ parsed: true })` (returns schema `native/nba_stats/leverageleaders`, verified on a real sdv-py capture).
+ */
+export interface NbaStatsLeverageleadersRow {
+  /** Unique player identifier (nba.com / wnba.com ``PERSON_ID``). Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Player's first name. Schema `character`. */
+  first_name?: string | null;
+  /** Player's last name. Schema `character`. */
+  last_name?: string | null;
+  /** Unique team identifier of the player's team. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Short team abbreviation (e.g. ``OKC``; ``LVA`` in the WNBA). Schema `character`. */
+  team_abbreviation?: string | null;
+  /** Team nickname (e.g. ``Thunder``; ``Aces`` in the WNBA); the city is ``team_city``. Schema `character`. */
+  team_name?: string | null;
+  /** Team city or region (e.g. ``Oklahoma City``; ``Las Vegas`` in the WNBA). Schema `character`. */
+  team_city?: string | null;
+  /** Offensive leverage: nba.com's modeled offensive impact (unpublished formula). Not the sum of the four offensive components. Schema `numeric`. */
+  offense?: number | null;
+  /** Defensive leverage: nba.com's modeled defensive impact (unpublished formula). Schema `numeric`. */
+  defense?: number | null;
+  /** Full leverage: ``offense`` + ``defense`` (to rounding, within 0.0001). Schema `numeric`. */
+  full?: number | null;
+  /** Shooting component of offensive leverage. Schema `numeric`. */
+  shooting?: number | null;
+  /** Turnover component of offensive leverage; negative (turnovers cost value), about -0.21 to -0.01 in 2025-26. Schema `numeric`. */
+  turnovers?: number | null;
+  /** Rebounding component of leverage; positive. Schema `numeric`. */
+  rebounds?: number | null;
+  /** Shot-creation component of offensive leverage. Schema `numeric`. */
+  creation?: number | null;
+  /** On-ball defense component of defensive leverage. Schema `numeric`. */
+  onballdef?: number | null;
+  /** Games played in the season and season type asked for. Schema `integer`. */
+  gamesplayed?: number | null;
+  /** Minutes per game, as decimal minutes (e.g. ``33.3``), not MM:SS. Schema `numeric`. */
+  minutes?: number | null;
+  /** Points per game. Schema `numeric`. */
+  pts?: number | null;
+  /** Rebounds per game. Schema `numeric`. */
+  reb?: number | null;
+  /** Assists per game. Schema `numeric`. */
+  ast?: number | null;
+}
+
+/**
  * One row of `sdv.nba.nba_stats_matchupsrollup({ parsed: true })` (returns schema `native/nba_stats/matchupsrollup`, verified on a real sdv-py capture).
  */
 export interface NbaStatsMatchupsrollupRow {
@@ -6304,6 +6706,60 @@ export interface NbaStatsMatchupsrollupRow {
   matchup_fta?: number | null;
   /** NBA or WNBA Stats value for sfl in the matchupsrollup result set. Schema `numeric`. */
   sfl?: number | null;
+}
+
+/**
+ * One row of `sdv.nba.nba_stats_playbyplayv3({ parsed: true })` (returns schema `native/nba_stats/playbyplayv3`, verified on a real sdv-py capture).
+ */
+export interface NbaStatsPlaybyplayv3Row {
+  /** Ten-character stats API game id (e.g. "0022500100"), shared by every action in the game. Schema `character` (an id). */
+  game_id?: string | null;
+  /** 1 when the stats site has video of the action, else 0. Schema `integer`. */
+  video_available?: number | null;
+  /** Stats API action number of the event within the game; gaps mark actions the feed removed. Schema `integer`. */
+  action_number?: number | null;
+  /** Game clock remaining in the period as an ISO-8601 duration (e.g. PT11M42.00S). Schema `character`. */
+  clock?: string | null;
+  /** Period of the action (1-4 regulation, 5+ overtime). Schema `integer`. */
+  period?: number | null;
+  /** Stats API team id of the action's team; 0 for neutral actions. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Three-letter code of the action's team (e.g. GSW); empty for neutral actions. Schema `character`. */
+  team_tricode?: string | null;
+  /** Stats API person id of the action's primary player; 0 for team and neutral actions. Schema `integer` (an id). */
+  person_id?: string | null;
+  /** Last name of the action's primary player; empty for team and neutral actions. Schema `character`. */
+  player_name?: string | null;
+  /** Initial-and-last-name form of the primary player (e.g. "S. Curry"). Schema `character`. */
+  player_name_i?: string | null;
+  /** Shot x coordinate on the legacy stats court grid (tenths of a foot from the basket); 0 off shots. Schema `integer`. */
+  x_legacy?: number | null;
+  /** Shot y coordinate on the legacy stats court grid (tenths of a foot from the basket); 0 off shots. Schema `integer`. */
+  y_legacy?: number | null;
+  /** Shot distance in feet; 0 on non-shot actions. Schema `integer`. */
+  shot_distance?: number | null;
+  /** Made or Missed on a shot; empty otherwise. Schema `character`. */
+  shot_result?: string | null;
+  /** 1 when the action is a field-goal attempt, else 0. Schema `integer`. */
+  is_field_goal?: number | null;
+  /** Home score after the action, as text; empty on non-scoring actions. Schema `character`. */
+  score_home?: string | null;
+  /** Visitor score after the action, as text; empty on non-scoring actions. Schema `character`. */
+  score_away?: string | null;
+  /** Combined home + visitor score after the action (running game total). Schema `integer`. */
+  points_total?: number | null;
+  /** Side of the action, h (home) or v (visitor); empty for neutral actions. Schema `character`. */
+  location?: string | null;
+  /** Text description of the action (e.g. "Curry 26' 3PT Jump Shot (3 PTS)"). Schema `character`. */
+  description?: string | null;
+  /** Action family (e.g. Made Shot, Missed Shot, Free Throw, Rebound, Turnover, Foul, Substitution, period). Schema `character`. */
+  action_type?: string | null;
+  /** Action subtype (e.g. Jump Shot, Driving Layup, Personal, Bad Pass, start, end). Schema `character`. */
+  sub_type?: string | null;
+  /** Points a field-goal attempt was worth (2 or 3); 0 on free throws and non-shot actions. Schema `integer`. */
+  shot_value?: number | null;
+  /** Sequential id of the action in the feed's order (1-based); unlike action_number it has no gaps. Schema `integer` (an id). */
+  action_id?: string | null;
 }
 
 /**
@@ -11930,7 +12386,7 @@ export interface NbaStatsPlayerdashboardbyopponentTables {
 export interface NbaStatsPlayerdashboardbyshootingsplitsOverallPlayerDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -11996,7 +12452,7 @@ export interface NbaStatsPlayerdashboardbyshootingsplitsOverallPlayerDashboardRo
 export interface NbaStatsPlayerdashboardbyshootingsplitsShot5FTPlayerDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -12062,7 +12518,7 @@ export interface NbaStatsPlayerdashboardbyshootingsplitsShot5FTPlayerDashboardRo
 export interface NbaStatsPlayerdashboardbyshootingsplitsShot8FTPlayerDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -12128,7 +12584,7 @@ export interface NbaStatsPlayerdashboardbyshootingsplitsShot8FTPlayerDashboardRo
 export interface NbaStatsPlayerdashboardbyshootingsplitsShotAreaPlayerDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -12194,7 +12650,7 @@ export interface NbaStatsPlayerdashboardbyshootingsplitsShotAreaPlayerDashboardR
 export interface NbaStatsPlayerdashboardbyshootingsplitsAssitedShotPlayerDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -12260,7 +12716,7 @@ export interface NbaStatsPlayerdashboardbyshootingsplitsAssitedShotPlayerDashboa
 export interface NbaStatsPlayerdashboardbyshootingsplitsShotTypeSummaryPlayerDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -12298,7 +12754,7 @@ export interface NbaStatsPlayerdashboardbyshootingsplitsShotTypeSummaryPlayerDas
 export interface NbaStatsPlayerdashboardbyshootingsplitsShotTypePlayerDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -13305,7 +13761,7 @@ export interface NbaStatsPlayerdashptpassPassesMadeRow {
   pass_type?: string | null;
   /** Games played. Schema `integer`. */
   g?: number | null;
-  /** Schema `character`. */
+  /** Name of the teammate who received the player's passes, formatted as Last, First. Schema `character`. */
   pass_to?: string | null;
   /** Stats API identifier for pass teammate player identifier associated with this NBA or WNBA Stats row. Schema `integer` (an id). */
   pass_teammate_player_id?: string | null;
@@ -13484,7 +13940,7 @@ export interface NbaStatsPlayerdashptrebNumContestedReboundingRow {
   sort_order?: number | null;
   /** Games played. Schema `integer`. */
   g?: number | null;
-  /** Schema `character`. */
+  /** Split label for the number of contesting rebounders on the rebound, as a text bucket (e.g., "0 Contesting Rebounders"); the row's rebound metrics cover only rebounds in that bucket. Schema `character`. */
   reb_num_contesting_range?: string | null;
   /** Rebounding metric for rebounds frequency in the requested NBA or WNBA Stats split. Schema `numeric`. */
   reb_frequency?: number | null;
@@ -13737,7 +14193,7 @@ export interface NbaStatsPlayerdashptshotsShotClockShootingRow {
   gp?: number | null;
   /** Games played. Schema `integer`. */
   g?: number | null;
-  /** Schema `character`. */
+  /** Shot-clock bucket, in seconds remaining when the shot was taken, that defines the split row (e.g., "24-22"). Schema `character`. */
   shot_clock_range?: string | null;
   /** Shooting metric for fga frequency in the requested NBA or WNBA Stats split. Schema `numeric`. */
   fga_frequency?: number | null;
@@ -15956,27 +16412,27 @@ export interface NbaStatsPlayervsplayerTables {
 export interface NbaStatsPlayoffpictureEastConfPlayoffPictureRow {
   /** Conference name. Schema `character`. */
   conference?: string | null;
-  /** Schema `integer`. */
+  /** Conference seed of the higher-seeded team in the playoff matchup (e.g., 1). Schema `integer`. */
   high_seed_rank?: number | null;
-  /** Schema `character`. */
+  /** City or location name of the higher-seeded team in the matchup (e.g., "Boston"). Schema `character`. */
   high_seed_team?: string | null;
-  /** Schema `integer` (an id). */
+  /** NBA Stats team id of the higher-seeded team in the matchup (e.g., 1610612738). Schema `integer` (an id). */
   high_seed_team_id?: string | null;
-  /** Schema `integer`. */
+  /** Conference seed of the lower-seeded team in the playoff matchup (e.g., 8). Schema `integer`. */
   low_seed_rank?: number | null;
-  /** Schema `character`. */
+  /** City or location name of the lower-seeded team in the matchup (e.g., "Miami"). Schema `character`. */
   low_seed_team?: string | null;
-  /** Schema `integer` (an id). */
+  /** NBA Stats team id of the lower-seeded team in the matchup (e.g., 1610612748). Schema `integer` (an id). */
   low_seed_team_id?: string | null;
-  /** Schema `integer`. */
+  /** Games the higher-seeded team has won in the series against the lower seed. Schema `integer`. */
   high_seed_series_w?: number | null;
-  /** Schema `integer`. */
+  /** Games the higher-seeded team has lost in the series against the lower seed. Schema `integer`. */
   high_seed_series_l?: number | null;
-  /** Schema `integer`. */
+  /** Number of games still to be played between the two teams in the matchup. Schema `integer`. */
   high_seed_series_remaining_g?: number | null;
-  /** Schema `integer`. */
+  /** Remaining games in the matchup that the higher-seeded team plays at home. Schema `integer`. */
   high_seed_series_remaining_home_g?: number | null;
-  /** Schema `integer`. */
+  /** Remaining games in the matchup that the higher-seeded team plays on the road. Schema `integer`. */
   high_seed_series_remaining_away_g?: number | null;
 }
 
@@ -15986,27 +16442,27 @@ export interface NbaStatsPlayoffpictureEastConfPlayoffPictureRow {
 export interface NbaStatsPlayoffpictureWestConfPlayoffPictureRow {
   /** Conference name. Schema `character`. */
   conference?: string | null;
-  /** Schema `integer`. */
+  /** Conference seed of the higher-seeded team in the playoff matchup (e.g., 1). Schema `integer`. */
   high_seed_rank?: number | null;
-  /** Schema `character`. */
+  /** City or location name of the higher-seeded team in the matchup (e.g., "Boston"). Schema `character`. */
   high_seed_team?: string | null;
-  /** Schema `integer` (an id). */
+  /** NBA Stats team id of the higher-seeded team in the matchup (e.g., 1610612738). Schema `integer` (an id). */
   high_seed_team_id?: string | null;
-  /** Schema `integer`. */
+  /** Conference seed of the lower-seeded team in the playoff matchup (e.g., 8). Schema `integer`. */
   low_seed_rank?: number | null;
-  /** Schema `character`. */
+  /** City or location name of the lower-seeded team in the matchup (e.g., "Miami"). Schema `character`. */
   low_seed_team?: string | null;
-  /** Schema `integer` (an id). */
+  /** NBA Stats team id of the lower-seeded team in the matchup (e.g., 1610612748). Schema `integer` (an id). */
   low_seed_team_id?: string | null;
-  /** Schema `integer`. */
+  /** Games the higher-seeded team has won in the series against the lower seed. Schema `integer`. */
   high_seed_series_w?: number | null;
-  /** Schema `integer`. */
+  /** Games the higher-seeded team has lost in the series against the lower seed. Schema `integer`. */
   high_seed_series_l?: number | null;
-  /** Schema `integer`. */
+  /** Number of games still to be played between the two teams in the matchup. Schema `integer`. */
   high_seed_series_remaining_g?: number | null;
-  /** Schema `integer`. */
+  /** Remaining games in the matchup that the higher-seeded team plays at home. Schema `integer`. */
   high_seed_series_remaining_home_g?: number | null;
-  /** Schema `integer`. */
+  /** Remaining games in the matchup that the higher-seeded team plays on the road. Schema `integer`. */
   high_seed_series_remaining_away_g?: number | null;
 }
 
@@ -16515,7 +16971,7 @@ export interface NbaStatsScoreboardv2SeriesStandingsRow {
   home_team_wins?: number | null;
   /** Home team's team losses. Schema `integer`. */
   home_team_losses?: number | null;
-  /** Schema `character`. */
+  /** Name of the team leading the series between the two teams, given as a team city (e.g., "Phoenix"). Schema `character`. */
   series_leader?: string | null;
 }
 
@@ -16635,21 +17091,21 @@ export interface NbaStatsScoreboardv2TeamLeadersRow {
   team_nickname?: string | null;
   /** Short team abbreviation (e.g. 'LAS'). Schema `character`. */
   team_abbreviation?: string | null;
-  /** Schema `integer` (an id). */
+  /** Player ID of the team's leading scorer in the game. Schema `integer` (an id). */
   pts_player_id?: string | null;
-  /** Schema `character`. */
+  /** Name of the team's leading scorer in the game. Schema `character`. */
   pts_player_name?: string | null;
   /** Points scored. Schema `integer`. */
   pts?: number | null;
-  /** Schema `integer` (an id). */
+  /** Player ID of the team's leading rebounder in the game. Schema `integer` (an id). */
   reb_player_id?: string | null;
-  /** Schema `character`. */
+  /** Name of the team's leading rebounder in the game. Schema `character`. */
   reb_player_name?: string | null;
   /** Rebounds per game. Schema `integer`. */
   reb?: number | null;
-  /** Schema `integer` (an id). */
+  /** Player ID of the team's assists leader in the game. Schema `integer` (an id). */
   ast_player_id?: string | null;
-  /** Schema `character`. */
+  /** Name of the team's assists leader in the game. Schema `character`. */
   ast_player_name?: string | null;
   /** Assists. Schema `integer`. */
   ast?: number | null;
@@ -17048,6 +17504,132 @@ export interface NbaStatsShotchartlineupdetailTables {
   ShotChartLineupDetail: NbaStatsShotchartlineupdetailShotChartLineupDetailRow[];
   /** The `ShotChartLineupLeagueAverage` result set. */
   ShotChartLineupLeagueAverage: NbaStatsShotchartlineupdetailShotChartLineupLeagueAverageRow[];
+}
+
+/**
+ * One row of `sdv.nba.nba_stats_shotqualityleaders({ parsed: true })` (returns schema `native/nba_stats/shotqualityleaders`, verified on a real sdv-py capture).
+ */
+export interface NbaStatsShotqualityleadersRow {
+  /** Unique player identifier (nba.com / wnba.com ``PERSON_ID``). Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Player's first name. Schema `character`. */
+  first_name?: string | null;
+  /** Player's last name. Schema `character`. */
+  last_name?: string | null;
+  /** Player's full name. Schema `character`. */
+  player_name?: string | null;
+  /** Player's jersey number. Schema `character`. */
+  jersey_num?: string | null;
+  /** Listed position (e.g. ``G-F``). Schema `character`. */
+  position?: string | null;
+  /** Unique team identifier of the player's team. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Team city or region (e.g. ``Oklahoma City``; ``Las Vegas`` in the WNBA). Schema `character`. */
+  team_city?: string | null;
+  /** Team nickname (e.g. ``Thunder``; ``Aces`` in the WNBA); the city is ``team_city``. Schema `character`. */
+  team_name?: string | null;
+  /** Short team abbreviation (e.g. ``OKC``; ``LVA`` in the WNBA). Schema `character`. */
+  team_abbreviation?: string | null;
+  /** Average shot quality of the player's field-goal attempts: nba.com's modeled make probability of each shot, 0-1. Schema `numeric`. */
+  avgshotquality?: number | null;
+  /** Average shot quality (modeled make probability, 0-1) of the player's made field goals. Schema `numeric`. */
+  avgmadeshotquality?: number | null;
+  /** Average shot quality (modeled make probability, 0-1) of the player's missed field goals. Schema `numeric`. */
+  avgmissedshotquality?: number | null;
+  /** Lowest shot quality (modeled make probability, 0-1) of any field goal the player made: their hardest make. Schema `numeric`. */
+  minshotqualityonmake?: number | null;
+  /** Average shot quality (modeled make probability, 0-1) of the player's two-point attempts. Schema `numeric`. */
+  avgshotquality2_pt?: number | null;
+  /** Average shot quality (modeled make probability, 0-1) of the player's made two-pointers. Schema `numeric`. */
+  avgmadeshotquality2_pt?: number | null;
+  /** Average shot quality (modeled make probability, 0-1) of the player's missed two-pointers. Schema `numeric`. */
+  avgmissedshotquality2_pt?: number | null;
+  /** Average shot quality (modeled make probability, 0-1) of the player's three-point attempts. Schema `numeric`. */
+  avgshotquality3_pt?: number | null;
+  /** Average shot quality (modeled make probability, 0-1) of the player's made three-pointers. Schema `numeric`. */
+  avgmadeshotquality3_pt?: number | null;
+  /** Average shot quality (modeled make probability, 0-1) of the player's missed three-pointers. Schema `numeric`. */
+  avgmissedshotquality3_pt?: number | null;
+  /** Two-point field goals made. Schema `integer`. */
+  fg2_m?: number | null;
+  /** Player's rank among the returned players on ``fg2_m`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fg2_m_rank?: number | null;
+  /** Two-point field goals attempted. Schema `integer`. */
+  fg2_a?: number | null;
+  /** Player's rank among the returned players on ``fg2_a`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fg2_a_rank?: number | null;
+  /** Three-point field goals made. Schema `integer`. */
+  fg3_m?: number | null;
+  /** Player's rank among the returned players on ``fg3_m`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fg3_m_rank?: number | null;
+  /** Three-point field goals attempted. Schema `integer`. */
+  fg3_a?: number | null;
+  /** Player's rank among the returned players on ``fg3_a`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fg3_a_rank?: number | null;
+  /** Field goals made. Schema `integer`. */
+  fgm?: number | null;
+  /** Player's rank among the returned players on ``fgm`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fgm_rank?: number | null;
+  /** Field goals attempted. Schema `integer`. */
+  fga?: number | null;
+  /** Player's rank among the returned players on ``fga`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fga_rank?: number | null;
+  /** Field-goal percentage (FGM / FGA), as a decimal. Schema `numeric`. */
+  fgpct?: number | null;
+  /** Field-goal percentage minus the percentage the player's shot quality predicts, as a decimal (positive = made more than expected). Schema `numeric`. */
+  fgpctaboveexpected?: number | null;
+  /** Three-point percentage (FG3M / FG3A), as a decimal. Schema `numeric`. */
+  fg3_pct?: number | null;
+  /** Three-point percentage minus the percentage the shot quality of those threes predicts, as a decimal. Schema `numeric`. */
+  fg3_pctaboveexpected?: number | null;
+  /** Average height of the closest defender's hand at the shot; nba.com does not publish the unit and it differs by league: NBA rows run about 75 to 95 (inches, by the size), WNBA rows about 6.5 (feet). Schema `numeric`. */
+  avgdefensivehandheight?: number | null;
+  /** Average distance from the closest defender to the ball at the shot; nba.com does not publish the unit and it differs by league: NBA rows run about 27 to 50, WNBA rows about 3. Schema `numeric`. */
+  avgdefenderballdistance?: number | null;
+  /** Average speed of the shooter at the shot (nba.com does not publish the unit); 2025-26 NBA rows run about 3 to 9. Schema `numeric`. */
+  avgshooterspeed?: number | null;
+  /** Average body rotation of the shooter at the shot, in degrees. Every 2025-26 NBA row reads 0.0; WNBA rows carry values. Schema `numeric`. */
+  avgrotationdegrees?: number | null;
+  /** Average defender pressure score on the player's shots, nba.com's own composite (unpublished formula); 2025-26 NBA rows run about 0.77 to 0.88. Schema `numeric`. */
+  avgdefenderpressurescore?: number | null;
+  /** Player's rank among the returned players on ``avgshotquality`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgshotquality_rank?: number | null;
+  /** Player's rank among the returned players on ``avgmadeshotquality`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgmadeshotquality_rank?: number | null;
+  /** Player's rank among the returned players on ``avgmissedshotquality`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgmissedshotquality_rank?: number | null;
+  /** Player's rank among the returned players on ``minshotqualityonmake`` (1 = the lowest value), as nba.com ranks it. Schema `integer`. */
+  minshotqualityonmake_rank?: number | null;
+  /** Player's rank among the returned players on ``avgshotquality2_pt`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgshotquality2_pt_rank?: number | null;
+  /** Player's rank among the returned players on ``avgmadeshotquality2_pt`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgmadeshotquality2_pt_rank?: number | null;
+  /** Player's rank among the returned players on ``avgmissedshotquality2_pt`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgmissedshotquality2_pt_rank?: number | null;
+  /** Player's rank among the returned players on ``avgshotquality3_pt`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgshotquality3_pt_rank?: number | null;
+  /** Player's rank among the returned players on ``avgmadeshotquality3_pt`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgmadeshotquality3_pt_rank?: number | null;
+  /** Player's rank among the returned players on ``avgmissedshotquality3_pt`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgmissedshotquality3_pt_rank?: number | null;
+  /** Player's rank among the returned players on ``fgpct`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fgpct_rank?: number | null;
+  /** Player's rank among the returned players on ``fgpctaboveexpected`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fgpctaboveexpected_rank?: number | null;
+  /** Player's rank among the returned players on ``fg3_pct`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fg3_pct_rank?: number | null;
+  /** Player's rank among the returned players on ``fg3_pctaboveexpected`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fg3_pctaboveexpected_rank?: number | null;
+  /** Player's rank among the returned players on ``avgdefensivehandheight`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgdefensivehandheight_rank?: number | null;
+  /** Player's rank among the returned players on ``avgdefenderballdistance`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgdefenderballdistance_rank?: number | null;
+  /** Player's rank among the returned players on ``avgshooterspeed`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgshooterspeed_rank?: number | null;
+  /** Player's rank among the returned players on ``avgrotationdegrees`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgrotationdegrees_rank?: number | null;
+  /** Player's rank among the returned players on ``avgdefenderpressurescore`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  avgdefenderpressurescore_rank?: number | null;
 }
 
 /**
@@ -19098,7 +19680,7 @@ export interface NbaStatsTeamdashboardbygeneralsplitsLocationTeamDashboardRow {
   group_set?: string | null;
   /** Specific grouping value for this dashboard or split row. Schema `character`. */
   group_value?: string | null;
-  /** Schema `character`. */
+  /** Split label of the location rows, naming the game site the stats cover (e.g., "Home"). Schema `character`. */
   team_game_location?: string | null;
   /** Games played. Schema `integer`. */
   gp?: number | null;
@@ -19330,7 +19912,7 @@ export interface NbaStatsTeamdashboardbygeneralsplitsMonthTeamDashboardRow {
   group_set?: string | null;
   /** Specific grouping value for this dashboard or split row. Schema `character`. */
   group_value?: string | null;
-  /** Schema `character`. */
+  /** Split label of the month rows, naming the calendar month of the season whose games the stats cover. Schema `character`. */
   season_month_name?: string | null;
   /** Games played. Schema `integer`. */
   gp?: number | null;
@@ -19562,7 +20144,7 @@ export interface NbaStatsTeamdashboardbygeneralsplitsDaysRestTeamDashboardRow {
   group_set?: string | null;
   /** Specific grouping value for this dashboard or split row. Schema `character`. */
   group_value?: string | null;
-  /** Schema `character`. */
+  /** Split label of the days-rest rows, naming the range of days of rest the team had before the games the stats cover. Schema `character`. */
   team_days_rest_range?: string | null;
   /** Games played. Schema `integer`. */
   gp?: number | null;
@@ -20869,7 +21451,7 @@ export interface NbaStatsTeamdashboardbyopponentTables {
 export interface NbaStatsTeamdashboardbyshootingsplitsOverallTeamDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -20935,7 +21517,7 @@ export interface NbaStatsTeamdashboardbyshootingsplitsOverallTeamDashboardRow {
 export interface NbaStatsTeamdashboardbyshootingsplitsShot5FTTeamDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -21001,7 +21583,7 @@ export interface NbaStatsTeamdashboardbyshootingsplitsShot5FTTeamDashboardRow {
 export interface NbaStatsTeamdashboardbyshootingsplitsShot8FTTeamDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -21067,7 +21649,7 @@ export interface NbaStatsTeamdashboardbyshootingsplitsShot8FTTeamDashboardRow {
 export interface NbaStatsTeamdashboardbyshootingsplitsShotAreaTeamDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -21133,7 +21715,7 @@ export interface NbaStatsTeamdashboardbyshootingsplitsShotAreaTeamDashboardRow {
 export interface NbaStatsTeamdashboardbyshootingsplitsAssitedShotTeamDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -21199,7 +21781,7 @@ export interface NbaStatsTeamdashboardbyshootingsplitsAssitedShotTeamDashboardRo
 export interface NbaStatsTeamdashboardbyshootingsplitsShotTypeTeamDashboardRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Field goals made. Schema `integer`. */
   fgm?: number | null;
@@ -22331,7 +22913,7 @@ export interface NbaStatsTeamdashptpassPassesMadeRow {
   pass_type?: string | null;
   /** Games played. Schema `integer`. */
   g?: number | null;
-  /** Schema `character`. */
+  /** Name of the player who made the passes, in "Last, First" form (e.g., "Jokić, Nikola"). Schema `character`. */
   pass_from?: string | null;
   /** Stats API identifier for pass teammate player identifier associated with this NBA or WNBA Stats row. Schema `integer` (an id). */
   pass_teammate_player_id?: string | null;
@@ -22504,7 +23086,7 @@ export interface NbaStatsTeamdashptrebNumContestedReboundingRow {
   sort_order?: number | null;
   /** Games played. Schema `integer`. */
   g?: number | null;
-  /** Schema `character`. */
+  /** Label of the split bucket by the number of contesting rebounders, e.g. "0 Contesting Rebounders". Schema `character`. */
   reb_num_contesting_range?: string | null;
   /** Rebounding metric for rebounds frequency in the requested NBA or WNBA Stats split. Schema `numeric`. */
   reb_frequency?: number | null;
@@ -22683,7 +23265,7 @@ export interface NbaStatsTeamdashptshotsShotClockShootingRow {
   sort_order?: number | null;
   /** Games played. Schema `integer`. */
   g?: number | null;
-  /** Schema `character`. */
+  /** Shot-clock bucket that defines the split row: the seconds left on the shot clock when the shot was taken, as a label (e.g., "24-22"). Schema `character`. */
   shot_clock_range?: string | null;
   /** Shooting metric for fga frequency in the requested NBA or WNBA Stats split. Schema `numeric`. */
   fga_frequency?: number | null;
@@ -22725,7 +23307,7 @@ export interface NbaStatsTeamdashptshotsDribbleShootingRow {
   sort_order?: number | null;
   /** Games played. Schema `integer`. */
   g?: number | null;
-  /** Schema `character`. */
+  /** Dribble-count bucket that defines the split row: how many dribbles the shooter took before the shot, as a label (e.g., "0 Dribbles"). Schema `character`. */
   dribble_range?: string | null;
   /** Shooting metric for fga frequency in the requested NBA or WNBA Stats split. Schema `numeric`. */
   fga_frequency?: number | null;
@@ -22940,7 +23522,7 @@ export interface NbaStatsTeamdetailsTeamHistoryRow {
   nickname?: string | null;
   /** Year the franchise was founded. Schema `integer`. */
   yearfounded?: number | null;
-  /** Schema `integer`. */
+  /** Last year the franchise played under this city and nickname. For the current name it is the latest season on record (e.g., 2023), not an end date. Schema `integer`. */
   yearactivetill?: number | null;
 }
 
@@ -22948,9 +23530,9 @@ export interface NbaStatsTeamdetailsTeamHistoryRow {
  * One row of the `TeamSocialSites` table of `sdv.nba.nba_stats_teamdetails({ parsed: true })` (returns schema `native/nba_stats/teamdetails`, verified on a real sdv-py capture).
  */
 export interface NbaStatsTeamdetailsTeamSocialSitesRow {
-  /** Schema `character`. */
+  /** Platform of the team's official social media or web account (e.g., "Facebook"). Schema `character`. */
   accounttype?: string | null;
-  /** Schema `character`. */
+  /** URL of the team's account on that platform (e.g., "https://www.facebook.com/losangeleslakers"). Schema `character`. */
   website_link?: string | null;
 }
 
@@ -23349,21 +23931,21 @@ export interface NbaStatsTeaminfocommonTeamSeasonRanksRow {
   season_id?: string | null;
   /** Unique team identifier. Schema `integer` (an id). */
   team_id?: string | null;
-  /** Schema `integer`. */
+  /** Team's league rank in points scored per game for the season. Schema `integer`. */
   pts_rank?: number | null;
-  /** Schema `numeric`. */
+  /** Points the team scored per game over the season (e.g., 115.4). Schema `numeric`. */
   pts_pg?: number | null;
-  /** Schema `integer`. */
+  /** Team's league rank in rebounds per game for the season. Schema `integer`. */
   reb_rank?: number | null;
-  /** Schema `numeric`. */
+  /** Rebounds the team averaged per game over the season (e.g., 43.8). Schema `numeric`. */
   reb_pg?: number | null;
-  /** Schema `integer`. */
+  /** Team's league rank in assists per game for the season. Schema `integer`. */
   ast_rank?: number | null;
-  /** Schema `numeric`. */
+  /** Assists the team averaged per game over the season (e.g., 26.4). Schema `numeric`. */
   ast_pg?: number | null;
-  /** Schema `integer`. */
+  /** Team's league rank in opponent points allowed per game for the season. Schema `integer`. */
   opp_pts_rank?: number | null;
-  /** Schema `numeric`. */
+  /** Points the team's opponents scored per game against it over the season (e.g., 112.3). Schema `numeric`. */
   opp_pts_pg?: number | null;
 }
 
@@ -23398,7 +23980,7 @@ export interface NbaStatsTeamplayerdashboardTeamOverallRow {
   team_id?: string | null;
   /** Full team display name (e.g. 'Las Vegas Aces'). Schema `character`. */
   team_name?: string | null;
-  /** Schema `character`. */
+  /** Value of the grouping that defines this row within its group set, such as the season label on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Games played. Schema `integer`. */
   gp?: number | null;
@@ -23659,7 +24241,7 @@ export interface NbaStatsTeamplayerdashboardTables {
 export interface NbaStatsTeamplayeronoffdetailsOverallTeamPlayerOnOffDetailsRow {
   /** Name of the grouping family used for this dashboard or split row. Schema `character`. */
   group_set?: string | null;
-  /** Schema `character`. */
+  /** Value of the grouping named in group_set that this row covers. In the Overall result set it is the season label (e.g., "2023-24", or a single year such as "2023" for the WNBA). Schema `character`. */
   group_value?: string | null;
   /** Unique team identifier. Schema `integer` (an id). */
   team_id?: string | null;
@@ -25141,4 +25723,102 @@ export interface NbaStatsVideostatusRow {
   is_available?: number | null;
   /** Pt xyz available. Schema `integer`. */
   pt_xyz_available?: number | null;
+}
+
+/**
+ * One row of `sdv.nba.nba_stats_zonedefenseteamleaders({ parsed: true })` (returns schema `native/nba_stats/zonedefenseteamleaders`, verified on a real sdv-py capture).
+ */
+export interface NbaStatsZonedefenseteamleadersRow {
+  /** Unique team identifier. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Team city or region (e.g. ``Atlanta``). Schema `character`. */
+  team_city?: string | null;
+  /** Team nickname (e.g. ``Hawks``); the city is ``team_city``. Schema `character`. */
+  team_name?: string | null;
+  /** Short team abbreviation (e.g. ``ATL``). Schema `character`. */
+  team_abbreviation?: string | null;
+  /** Games played. Schema `integer`. */
+  gp?: number | null;
+  /** Total possessions in the sample (the team's on defense with ``type_grouping='defense'``, on offense with ``'offense'``). Schema `integer`. */
+  poss?: number | null;
+  /** Possessions with a zone defense on the floor (the team's own defense with ``type_grouping='defense'``, its opponents' with ``'offense'``). Schema `integer`. */
+  poss_zone?: number | null;
+  /** Share of the team's possessions against or in a zone, as a decimal. Schema `numeric`. */
+  pct_poss_zone?: number | null;
+  /** Points scored on the zone possessions. Schema `integer`. */
+  poss_zone_pts?: number | null;
+  /** Points per zone possession. Schema `numeric`. */
+  pts_per_poss_zone?: number | null;
+  /** Two-point field-goal attempts as a share of zone possessions, as a decimal (with the three-point share it sums to less than 1: possessions without a field-goal attempt). Schema `numeric`. */
+  pct_fga_2_pt_zone?: number | null;
+  /** Three-point field-goal attempts as a share of zone possessions, as a decimal. Schema `numeric`. */
+  pct_fga_3_pt_zone?: number | null;
+  /** Turnovers per zone possession, as a decimal. Schema `numeric`. */
+  pct_tov_zone?: number | null;
+  /** Defensive rebound percentage on zone possessions, as a decimal (``1 - oreb_pct_zone``, to rounding). Schema `numeric`. */
+  dreb_pct_zone?: number | null;
+  /** Offensive rebound percentage on zone possessions, as a decimal. Schema `numeric`. */
+  oreb_pct_zone?: number | null;
+  /** Field-goal percentage on zone possessions, as a decimal. Schema `numeric`. */
+  fg_pct_zone?: number | null;
+  /** Three-point percentage on zone possessions, as a decimal. Schema `numeric`. */
+  fg3_pct_zone?: number | null;
+  /** Share of the team's possessions with no zone (man-to-man or other), as a decimal. Schema `numeric`. */
+  pct_poss_no_zone?: number | null;
+  /** Points per no-zone possession. Schema `numeric`. */
+  pts_per_poss_no_zone?: number | null;
+  /** Two-point field-goal attempts as a share of no-zone possessions, as a decimal. Schema `numeric`. */
+  pct_fga_2_pt_no_zone?: number | null;
+  /** Three-point field-goal attempts as a share of no-zone possessions, as a decimal. Schema `numeric`. */
+  pct_fga_3_pt_no_zone?: number | null;
+  /** Turnovers per no-zone possession, as a decimal. Schema `numeric`. */
+  pct_tov_no_zone?: number | null;
+  /** Defensive rebound percentage on no-zone possessions, as a decimal. Schema `numeric`. */
+  dreb_pct_no_zone?: number | null;
+  /** Offensive rebound percentage on no-zone possessions, as a decimal. Schema `numeric`. */
+  oreb_pct_no_zone?: number | null;
+  /** Field-goal percentage on no-zone possessions, as a decimal. Schema `numeric`. */
+  fg_pct_no_zone?: number | null;
+  /** Three-point percentage on no-zone possessions, as a decimal. Schema `numeric`. */
+  fg3_pct_no_zone?: number | null;
+  /** Team's rank among the returned teams on ``gp`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  gp_rank?: number | null;
+  /** Team's rank among the returned teams on ``pct_poss_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  pct_poss_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``pts_per_poss_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  pts_per_poss_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``pct_fga_2_pt_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  pct_fga_2_pt_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``pct_fga_3_pt_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  pct_fga_3_pt_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``pct_tov_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  pct_tov_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``dreb_pct_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  dreb_pct_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``oreb_pct_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  oreb_pct_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``fg_pct_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fg_pct_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``fg3_pct_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fg3_pct_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``pct_poss_no_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  pct_poss_no_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``pts_per_poss_no_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  pts_per_poss_no_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``pct_fga_2_pt_no_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  pct_fga_2_pt_no_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``pct_fga_3_pt_no_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  pct_fga_3_pt_no_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``pct_tov_no_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  pct_tov_no_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``dreb_pct_no_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  dreb_pct_no_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``oreb_pct_no_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  oreb_pct_no_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``fg_pct_no_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fg_pct_no_zone_rank?: number | null;
+  /** Team's rank among the returned teams on ``fg3_pct_no_zone`` (1 = the highest value), as nba.com ranks it. Schema `integer`. */
+  fg3_pct_no_zone_rank?: number | null;
+  /** Which side of the ball the row describes, ``defense`` or ``offense``, the payload's ``typeGrouping`` echo of the ``type_grouping`` argument. Schema `character`. */
+  type_grouping?: string | null;
 }

@@ -14,7 +14,7 @@ sidebar_position: 50
 
 # `sdv.mlb` — dataset loaders
 
-37 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+41 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -26,9 +26,10 @@ sidebar_position: 50
 | [`loadMlbRe24Matrix`](#loadmlbre24matrix) | [mlb_game_state](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state) | 2015+ |
 | [`loadMlbWeTable`](#loadmlbwetable) | [mlb_game_state](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state) | 2015+ |
 | [`loadMlbWpa`](#loadmlbwpa) | [mlb_game_state](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state) | 2015+ |
-| [`loadMlbLeverageIndex`](#loadmlbleverageindex) | [mlb_game_state](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state) | 2020+ |
+| [`loadMlbLeverageIndex`](#loadmlbleverageindex) | [mlb_game_state](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state) | 2015+ |
 | [`loadMlbPbp`](#loadmlbpbp) | [mlb_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pbp) | 1988+ |
 | [`loadMlbPitches`](#loadmlbpitches) | [mlb_pitches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pitches) | 1988+ |
+| [`loadMlbOfficials`](#loadmlbofficials) | [mlb_officials](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_officials) | 1988+ |
 | [`loadMlbRunners`](#loadmlbrunners) | [mlb_runners](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_runners) | 1988+ |
 | [`loadMlbStatcast`](#loadmlbstatcast) | [mlb_statcast](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_statcast) | 2015+ |
 | [`loadMlbSchedule`](#loadmlbschedule) | [mlb_schedules](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_schedules) | 1988+ |
@@ -60,6 +61,9 @@ sidebar_position: 50
 | [`loadNcaaBaseballTeamGroupSeasons`](#loadncaabaseballteamgroupseasons) | [ncaa_baseball_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_groups) | 2010+ |
 | [`loadMlbTeamAliases`](#loadmlbteamaliases) | [mlb_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_groups) | one asset |
 | [`loadMlbParkDimensions`](#loadmlbparkdimensions) | [mlb_parks](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_parks) | one asset |
+| [`loadMlbDepthCharts`](#loadmlbdepthcharts) | [espn_mlb_depthcharts](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mlb_depthcharts) | 2026+ |
+| [`loadNcaaSoftballEspnTeamCrosswalk`](#loadncaasoftballespnteamcrosswalk) | [ncaa_softball_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_softball_crosswalk) | one asset |
+| [`loadNcaaSoftballEspnSchools`](#loadncaasoftballespnschools) | [ncaa_softball_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_softball_crosswalk) | one asset |
 
 ## `loadMlbRe24Matrix`
 
@@ -122,7 +126,7 @@ const rows = await sdv.mlb.loadMlbWeTable({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `inning_capped` | `number \| bigint` | Inning number with the ninth and every extra inning collapsed into 9, so extras share the ninth-inning win-expectancy cells. |
-| `half` | `string` |  |
+| `half` | `string` | Half of the inning in which the plate appearance occurred, either "top" (away team batting) or "bottom" (home team batting). |
 | `base_state` | `string` | Three-character pre-play base occupancy where each slot carries its base number when occupied and an underscore when empty, so ___ is bases empty and 123 is bases loaded. |
 | `outs_start` | `number \| bigint` | Outs already recorded when the plate appearance began, normally 0 through 2, though a handful of published rows carry a stale 3 that the RE24 matrix filters out but this table does not. |
 | `score_diff_bucket` | `number \| bigint` | Home score minus away score before the play, clipped to the range -6 through +6 so blowouts collapse into the end buckets. |
@@ -160,7 +164,7 @@ const rows = await sdv.mlb.loadMlbWpa({ seasons: 2024 });
 |---|---|---|
 | `game_id` | `string` | Unique ESPN game/event identifier. |
 | `at_bat_index` | `number \| bigint` | Zero-based index of the at-bat within the game. |
-| `wpa` | `number` |  |
+| `wpa` | `number` | Change in the home team's win expectancy on the play, read from that season's win-expectancy table (e.g., 0.0216). One row per plate appearance plus one terminal row per game, with no nulls. |
 | `season` | `number \| bigint` | Season year. |
 
 ## `loadMlbLeverageIndex`
@@ -168,12 +172,12 @@ const rows = await sdv.mlb.loadMlbWpa({ seasons: 2024 });
 Release: [mlb_game_state](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_game_state/mlb_leverage_index_{season}.parquet`
 
 :::caution[Coverage]
-Published 2020-2026, one row per load_mlb_we_table state bucket; extra half-innings open with the automatic runner on 2nd. Each PA's swing is the WE change it causes, with WE read from one table pooled over the 2015-2026 regular seasons and averaged over the season's own PAs (rebuilt 2026-11-27).
+Published 2015-2026, one row per load_mlb_we_table state bucket; extra half-innings open with the automatic runner on 2nd. Each PA's swing is the WE change it causes, with WE read from one table pooled over the 2015-2026 regular seasons and averaged over the season's own PAs (rebuilt 2026-11-27).
 :::
 
 | option | type | required | description |
 |---|---|---|---|
-| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2020) |
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2015) |
 | `columns` | `string[]` | no | read only these columns |
 | `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
 | `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
@@ -282,15 +286,50 @@ const rows = await sdv.mlb.loadMlbPitches({ seasons: 2024 });
 | `end_speed` | `number` | Speed crossing the plate in mph. statsapi `pitchData`, measured fill: ~0% before 2007, 45.7% in 2007 (mid-season PITCHf/x rollout across ballparks), 96.6% in 2008, ~100% from 2015. Null for pitches the system never tracked. |
 | `spin_rate` | `number` | Spin rate in rpm. statsapi `pitchData`, measured fill: ~0% before 2007, 45.7% in 2007 (mid-season PITCHf/x rollout across ballparks), 96.6% in 2008, ~100% from 2015. Null for pitches the system never tracked. |
 | `extension` | `number` | Release extension toward the plate in feet. Later than the rest of `pitchData`: measured 0% through 2016 and ~100% from 2017, so it is null for the 2007-2016 PITCHf/x seasons that do carry speed and spin. |
-| `px` | `number` | Horizontal location crossing the plate in feet from the plate's centre, catcher's view. statsapi `pitchData`, measured fill: ~0% before 2007, 45.7% in 2007 (mid-season PITCHf/x rollout across ballparks), 96.6% in 2008, ~100% from 2015. Null for pitches the system never tracked. |
+| `px` | `number` | Horizontal location crossing the plate in feet from the plate's center, catcher's view. statsapi `pitchData`, measured fill: ~0% before 2007, 45.7% in 2007 (mid-season PITCHf/x rollout across ballparks), 96.6% in 2008, ~100% from 2015. Null for pitches the system never tracked. |
 | `pz` | `number` | Height crossing the plate in feet above the ground. statsapi `pitchData`, measured fill: ~0% before 2007, 45.7% in 2007 (mid-season PITCHf/x rollout across ballparks), 96.6% in 2008, ~100% from 2015. Null for pitches the system never tracked. |
 | `sz_top` | `number` | Top of the batter's strike zone in feet. Derived from the batter, not `pitchData`, so it is populated back to 1988. |
 | `sz_bot` | `number` | Bottom of the batter's strike zone in feet. Derived from the batter, not `pitchData`, so it is populated back to 1988. |
 | `launch_speed` | `number` | Exit velocity off the bat in mph. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. |
 | `launch_angle` | `number` | Vertical launch angle in degrees. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. |
-| `total_distance` | `number` | Batted-ball distance travelled in feet. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. |
+| `total_distance` | `number` | Batted-ball distance traveled in feet. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. |
 | `trajectory` | `string` | Batted-ball trajectory (`ground_ball`, `line_drive`, `fly_ball`, `popup`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
 | `hardness` | `string` | Scorer's contact-quality grade (`soft`, `medium`, `hard`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
+
+## `loadMlbOfficials`
+
+Release: [mlb_officials](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_officials) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_officials/mlb_officials_{season}.parquet`
+
+:::caution[Coverage]
+One row per umpire per game, with the position worked; regular season and postseason. From 2000 on all but 35 of 65,077 games name umpires (the 35 are in 2000). The 1988 to 1999 feeds often name only part of a crew, and some of those games name nobody and have no row, so don't count an umpire's games across those seasons.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 1988) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbOfficials({ seasons: 2024 });
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_officials(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbOfficialsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | MLB season year the game belongs to. |
+| `game_date` | `string` | Official game date (YYYY-MM-DD, local to the venue). |
+| `game_type` | `string` | statsapi game-type code (`R` regular season, `F` wild card, `D` division series, `L` league championship series, `W` World Series). |
+| `game_pk` | `string` | statsapi game identifier; the join key to every other MLB release. |
+| `official_id` | `string` | statsapi person id of the umpire. |
+| `official_name` | `string` | Umpire's full name. |
+| `official_position` | `string` | Position worked (`Home Plate`, `First Base`, `Second Base`, `Third Base`, and `Left Field` / `Right Field` in six-umpire crews). |
 
 ## `loadMlbRunners`
 
@@ -524,7 +563,7 @@ const rows = await sdv.mlb.loadMlbSchedule({ seasons: 2024 });
 Release: [mlb_hitting_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_hitting_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_stats_{season}.parquet`
 
 :::caution[Coverage]
-Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
 :::
 
 | option | type | required | description |
@@ -562,7 +601,7 @@ const rows = await sdv.mlb.loadMlbExpectedStats({ seasons: 2024 });
 Release: [mlb_hitting_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_hitting_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_hitting_models/mlb_expected_hr_{season}.parquet`
 
 :::caution[Coverage]
-Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
 :::
 
 | option | type | required | description |
@@ -625,7 +664,7 @@ const rows = await sdv.mlb.loadMlbBatterProjection({ seasons: 2024 });
 Release: [mlb_fielding_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_{season}.parquet`
 
 :::caution[Coverage]
-Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
 :::
 
 | option | type | required | description |
@@ -659,7 +698,7 @@ const rows = await sdv.mlb.loadMlbOaa({ seasons: 2024 });
 Release: [mlb_fielding_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_direction_{season}.parquet`
 
 :::caution[Coverage]
-Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
 :::
 
 | option | type | required | description |
@@ -694,7 +733,7 @@ const rows = await sdv.mlb.loadMlbOaaDirection({ seasons: 2026 });
 Release: [mlb_fielding_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_{season}.parquet`
 
 :::caution[Coverage]
-Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
 :::
 
 | option | type | required | description |
@@ -728,7 +767,7 @@ const rows = await sdv.mlb.loadMlbCatcherFraming({ seasons: 2024 });
 Release: [mlb_pitching_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pitching_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_xera_{season}.parquet`
 
 :::caution[Coverage]
-Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
 :::
 
 | option | type | required | description |
@@ -761,7 +800,7 @@ const rows = await sdv.mlb.loadMlbXera({ seasons: 2024 });
 Release: [mlb_pitching_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pitching_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_stuff_plus_{season}.parquet`
 
 :::caution[Coverage]
-Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
 :::
 
 | option | type | required | description |
@@ -795,7 +834,7 @@ const rows = await sdv.mlb.loadMlbStuffPlus({ seasons: 2024 });
 Release: [mlb_pitching_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pitching_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitching_models/mlb_command_plus_{season}.parquet`
 
 :::caution[Coverage]
-Season-type split: until the sportsdataverse-data mlb_*_models releases are rebuilt with the season-type split, a season's default (regular) asset may still hold the whole year, spring training and the postseason included, and its postseason asset may be missing (that season is skipped with a warning). Rows published before the rebuild do not carry the season-type filter.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
 :::
 
 | option | type | required | description |
@@ -984,7 +1023,7 @@ const rows = await sdv.mlb.loadNcaaBaseballRosters({ seasons: 2025 });
 | `height` | `string` | Height (feet and inches). |
 | `weight` | `number \| bigint` | Weight in pounds. |
 | `hometown` | `string` |  |
-| `high_school` | `string` |  |
+| `high_school` | `string` | High school the player attended, as listed on the roster (e.g., "East Ridge"); sometimes includes the city and state, and null when not reported. |
 | `games_played` | `number \| bigint` | Games played. |
 | `games_started` | `number \| bigint` | Games started. |
 | `season` | `number \| bigint` | Season year. |
@@ -1600,18 +1639,136 @@ const rows = await sdv.mlb.loadMlbParkDimensions();
 | `retro_park_id` | `string` | Retrosheet park id (e.g. "BOS07") from the MLB Stats API's cross-reference; null for most spring-training and minor-league parks. |
 | `left_line_ft` | `number` | Distance in feet from home plate to the fence at the left-field foul pole. |
 | `left_ft` | `number` | Distance in feet from home plate to the fence at MLB's left-field marker. |
-| `left_center_ft` | `number` | Distance in feet from home plate to the fence at MLB's left-centre marker; a park may re-label which point this is (Oracle Park's reads 364 through 2019, then the 399 ft deep left-centre). |
-| `center_ft` | `number` | Distance in feet from home plate to the fence in straightaway centre field. |
-| `right_center_ft` | `number` | Distance in feet from home plate to the fence at MLB's right-centre marker. |
+| `left_center_ft` | `number` | Distance in feet from home plate to the fence at MLB's left-center marker; a park may re-label which point this is (Oracle Park's reads 364 through 2019, then the 399 ft deep left-center). |
+| `center_ft` | `number` | Distance in feet from home plate to the fence in straightaway center field. |
+| `right_center_ft` | `number` | Distance in feet from home plate to the fence at MLB's right-center marker. |
 | `right_ft` | `number` | Distance in feet from home plate to the fence at MLB's right-field marker. |
 | `right_line_ft` | `number` | Distance in feet from home plate to the fence at the right-field foul pole. |
 | `capacity` | `number` | Seating capacity that season. |
 | `turf_type` | `string` | Playing surface: "Grass" or "Artificial Turf". |
 | `roof_type` | `string` | Roof: "Open", "Retractable" or "Dome". |
-| `azimuth_deg` | `number` | MLB's azimuthAngle: degrees clockwise from north of the line from home plate to centre field (Fenway Park 45, Progressive Field 0). |
+| `azimuth_deg` | `number` | MLB's azimuthAngle: degrees clockwise from north of the line from home plate to center field (Fenway Park 45, Progressive Field 0). |
 | `elevation_ft` | `number` | Elevation of the venue in feet above sea level. |
 | `latitude` | `number` | Latitude of the venue in decimal degrees. |
 | `longitude` | `number` | Longitude of the venue in decimal degrees. |
 | `notes` | `string` | Null unless a curated correction applies to the row; then which columns changed, from what to what, why, and the citation. |
+
+## `loadMlbDepthCharts`
+
+Release: [espn_mlb_depthcharts](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mlb_depthcharts) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mlb_depthcharts/depthcharts_{season}.parquet`
+
+:::caution[Coverage]
+ESPN MLB team depth charts, snapshotted daily by cfbfastR-cfb-data's espn_depthcharts_daily_snapshot (parser: sportsdataverse.espn_snapshots.parse_depthchart_snapshot): one row per (as_of_date, team, position slot, depth rank), so filter to one as_of_date (the latest is the current chart) before counting players; one player can hold several slots. Only season 2026 is published: first snapshot 2026-09-08, 94 snapshot dates through 2026-12-15 (2026-10-05, 11-23, 11-30, 12-07 and 12-09 have no snapshot), so it covers the end of the regular season, the postseason and the offseason. A season with no asset is skipped.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2026) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbDepthCharts({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_depth_charts(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbDepthChartsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | Date of the daily snapshot the row belongs to; one ESPN depth chart per team per as_of_date, so filter to one date (the latest is the current chart). |
+| `league` | `string` | League slug of the source ESPN depth chart, always 'mlb'. |
+| `season` | `number \| bigint` | ESPN season, the calendar year of the MLB season (2026). |
+| `season_type` | `number \| bigint` | ESPN season type in the team's payload at capture: 2 regular season (rows through 2026-11-11), 3 postseason (2026-09-29 to 11-12), 4 offseason (from 2026-11-13); teams can differ on the same date. |
+| `team_id` | `string` | ESPN MLB team id of the depth chart (Int64, e.g. 1 for the Baltimore Orioles). |
+| `team_display_name` | `string` | Full team name as ESPN displays it (e.g. 'Baltimore Orioles', 'Athletics'). |
+| `team_abbreviation` | `string` | ESPN team abbreviation (e.g. 'BAL', 'ATH'). |
+| `group_id` | `string` | ESPN depth-chart group id; MLB teams publish a single group, 1. |
+| `group_name` | `string` | Name of the ESPN depth-chart group, 'Depth Chart' for every MLB row. |
+| `position_slot` | `string` | Lower-case position key of the slot on the chart (p, rp, cl, c, 1b, 2b, 3b, ss, lf, cf, rf, dh). |
+| `position_id` | `string` | ESPN position id of the slot (1 P, 0 RP, 17 CL, 2 C, 3 1B, 4 2B, 5 3B, 6 SS, 7 LF, 8 CF, 9 RF, 10 DH). |
+| `position_abbreviation` | `string` | Upper-case position abbreviation of the slot (P, RP, CL, C, 1B, 2B, 3B, SS, LF, CF, RF, DH). |
+| `position_name` | `string` | Full position name of the slot (e.g. 'Relief Pitcher', 'First Baseman'). On 2026-09-22 ESPN served the field spots as 'First Base', 'Center Field' and so on, so group on position_slot. |
+| `depth_rank` | `number \| bigint` | Order of the athlete within the slot, 1 = first listed (up to 17, in the rp slot, in 2026); a player can hold several slots on one day. |
+| `athlete_id` | `string` | ESPN athlete id of the listed player (Int64). |
+| `athlete_display_name` | `string` | Player's full name as ESPN displays it. |
+| `athlete_short_name` | `string` | Player's abbreviated name as ESPN displays it (e.g. 'A. Ashby'). |
+| `espn_timestamp` | `string` | ESPN's payload timestamp at capture, ISO 8601 UTC text. In 2026 it falls inside that day's capture run (e.g. '2026-09-08T17:05:42Z'; the 2026-12-08 run ended past midnight UTC), so it marks when ESPN served the chart, not a last-edited time. |
+
+## `loadNcaaSoftballEspnTeamCrosswalk`
+
+Release: [ncaa_softball_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_softball_crosswalk) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_softball_crosswalk/ncaa_softball_espn_team_crosswalk.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per stats.ncaa.org D-I softball team-season (unique season, ncaa_team_id), 1982-2025 (the source, a Feb 2025 stats.ncaa.org scrape, ends at 2025), each mapped to ESPN's college-softball team id, a third ESPN id system (Alabama: 560 in softball, 148 in baseball, 333 in football and basketball). espn_team_id is published as a numeric string and cast to Int64; it is null for the 41 unmatched team-seasons, whose 9 schools are listed in the release's csv-only ncaa_softball_espn_unmatched table (no loader). Conference labels are sparse: '-' on nearly every row before 1997 and on 232 of 233 rows in 1998, so conference_id is null there.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadNcaaSoftballEspnTeamCrosswalk();
+// snake_case alias (py/R parity): sdv.mlb.load_ncaa_softball_espn_team_crosswalk(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaSoftballEspnTeamCrosswalkRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season of the team-season (the spring year, Int64), 1982-2025. |
+| `ncaa_team_id` | `string` | stats.ncaa.org org id of the school (Int64): stable across seasons (not a per-season team id), the same id space as the ncaa_org team_id in sdv-reference-data's ncaa_softball groups tables. |
+| `ncaa_season_team_id` | `string` | stats.ncaa.org per-season team id; always null for softball, since the softball source has none (the column keeps the baseball crosswalk's layout). |
+| `ncaa_team` | `string` | stats.ncaa.org's name for the school as given in the source scrape; one name per school across all its seasons here (e.g. 'Ball St.', 'App State'). |
+| `ncaa_conference` | `string` | stats.ncaa.org's conference label for the team-season. The scrape writes today's conference names into past seasons (Arizona reads 'Pac-12' from 1997); '-' means none listed, and a few independents carry the school's own name or 'DI Independent'. |
+| `conference_id` | `string` | SDV group id of the team's conference that season (e.g. 'ncaa_softball:sec'), mapped from ncaa_conference; null for an independent or a '-' label. |
+| `espn_team_id` | `string` | ESPN college-softball team id (Int64, cast from the published numeric string), e.g. 560 for Alabama; one ESPN id per school across seasons. Null for the 41 unmatched team-seasons. |
+| `espn_display_name` | `string` | ESPN's display name for the team (e.g. 'Alabama Crimson Tide'), from sdv-reference-data's snapshot of ESPN's college-softball team list (446 teams, 2026-11-02): today's name, not the season's; null when unmatched. |
+| `espn_location` | `string` | ESPN's location name for the team (e.g. 'Alabama'), from sdv-reference-data's snapshot of ESPN's college-softball team list (446 teams, 2026-11-02): today's name, not the season's; null when unmatched. |
+| `espn_mascot` | `string` | ESPN's team name field, the mascot (e.g. 'Crimson Tide'), from sdv-reference-data's snapshot of ESPN's college-softball team list (446 teams, 2026-11-02): today's name, not the season's; null when unmatched. |
+| `espn_abbreviation` | `string` | ESPN's abbreviation for the team (e.g. 'ALA'), from sdv-reference-data's snapshot of ESPN's college-softball team list (446 teams, 2026-11-02): today's name, not the season's; null when unmatched. |
+| `match_method` | `string` | How espn_team_id was found: 'exact' (the normalized stats.ncaa.org name matches one ESPN softball team), 'school_hint' (the school's ESPN basketball name, from the mbb/wbb crosswalks, matches one), 'alias' (curated/ncaa_softball_espn_aliases.csv, checked by hand) or 'unmatched' (espn_team_id null). The build can also emit 'org' and 'ambiguous'; neither occurs in the published asset. |
+
+## `loadNcaaSoftballEspnSchools`
+
+Release: [ncaa_softball_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_softball_crosswalk) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_softball_crosswalk/ncaa_softball_espn_schools.parquet`
+
+:::caution[Coverage]
+One row per NCAA school (ncaa_team_id) that played D-I softball in 1982-2025 (343 schools): its latest stats.ncaa.org name, first and last D-I season, and its one ESPN college-softball team id, the school-level roll-up of load_ncaa_softball_espn_team_crosswalk. espn_team_id is published as a numeric string and cast to Int64; it is null for the 9 unmatched schools (the rows of the release's csv-only ncaa_softball_espn_unmatched table; none played D-I softball after 2014).
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadNcaaSoftballEspnSchools();
+// snake_case alias (py/R parity): sdv.mlb.load_ncaa_softball_espn_schools(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaSoftballEspnSchoolsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `ncaa_team_id` | `string` | stats.ncaa.org org id of the school (Int64), stable across seasons; one row per id. |
+| `ncaa_team` | `string` | stats.ncaa.org's name for the school in its latest D-I season (e.g. 'Abilene Christian'). |
+| `first_season` | `number \| bigint` | First D-I softball season of the school in the crosswalk (spring year, Int64); a school can have gaps between first_season and last_season. |
+| `last_season` | `number \| bigint` | Last D-I softball season of the school in the crosswalk (spring year, Int64); 2025 for a current D-I program, as the crosswalk ends at 2025. |
+| `espn_team_id` | `string` | The school's ESPN college-softball team id (Int64, cast from the published numeric string), e.g. 560 for Alabama; null for the 9 schools with no ESPN match. |
+| `espn_display_name` | `string` | ESPN's display name for that team (e.g. 'Abilene Christian Wildcats'), from ESPN's college-softball team list snapshot (2026-11-02); null when unmatched. |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

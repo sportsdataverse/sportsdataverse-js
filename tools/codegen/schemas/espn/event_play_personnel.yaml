@@ -1,0 +1,28 @@
+# Columns of sdv-py's `parse_event_play_personnel` at the vendor pin (tools/codegen/vendor/upstream/schemas/event_play_personnel.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# One row per athlete on the ice or field for one Core v2 play.
+schema: event_play_personnel
+kind: dataframe
+columns:
+- name: event_id
+  type: character
+- name: competition_id
+  type: character
+- name: play_id
+  type: character
+- name: team_id
+  type: character
+- name: athlete_id
+  type: character
+- name: position_id
+  type: character
+- name: whereabouts_id
+  type: character
+- name: whereabouts_name
+  type: character
+- name: whereabouts_description
+  type: character
+- name: athlete_ref
+  type: character
+- name: statistics_ref
+  type: character

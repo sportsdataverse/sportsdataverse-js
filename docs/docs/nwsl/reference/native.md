@@ -54,9 +54,9 @@ Flat (non-ESPN) wrappers for the official NWSL StatsPerform SDP API. Host: `http
 | col_name | type | description |
 |---|---|---|
 | `match_id` | character | Composite Match id (Utf8 join key). |
-| `side` | character |  |
+| `side` | character | Whether the row belongs to the home or away block of the match lineup (e.g., "home"). |
 | `team_id` | character | Composite Team id (Utf8 join key). |
-| `selection` | character |  |
+| `selection` | character | Lineup group the player was listed in, from the payload's fielded (starting) or benched (substitute) list (e.g., "fielded"). |
 | `provider_id` | character | Underlying StatsPerform/Opta provider id (e.g. `opta:...`). |
 | `player_id` | character | Composite Player id (Utf8 join key). |
 | `bib_number` | character | Shirt/bib number. |
@@ -66,7 +66,7 @@ Flat (non-ESPN) wrappers for the official NWSL StatsPerform SDP API. Host: `http
 | `media_last_name` | character | Media-style last name. |
 | `shirt_name` | character | Name printed on the shirt. |
 | `short_name` | character | Short team name. |
-| `display_name` | character |  |
+| `display_name` | character | Display-name string for the player as supplied by the provider; frequently an empty string, so fall back to short_name or the media first and last names. |
 | `nationality` | character | Nationality name. |
 | `nationality_iso_code` | character | ISO country code. |
 | `is_captain` | logical | Whether the player wears the captain's armband. |
@@ -147,9 +147,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_editorial_website_url` | character | Club editorial: official website URL. |
 | `team_editorial_shop_url` | character | Club editorial: club shop URL. |
 | `team_editorial_tickets_url` | character | Club editorial: ticketing URL. |
-| `team_editorial_club_primary_colour` | character | Club editorial: club primary colour (hex). |
-| `team_editorial_club_secondary_colour` | character | Club editorial: club secondary colour (hex). |
-| `team_editorial_club_text_colour` | character | Club editorial: club text colour (hex). |
+| `team_editorial_club_primary_colour` | character | Club editorial: club primary color (hex). |
+| `team_editorial_club_secondary_colour` | character | Club editorial: club secondary color (hex). |
+| `team_editorial_club_text_colour` | character | Club editorial: club text color (hex). |
 | `editorial_player_role_within_team` | character | Editorial metadata: editorial description of the player's role in the side. |
 
 **Row type:** `NwslApiPlayerStatsRow` (exported from the package root).
@@ -227,9 +227,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_editorial_website_url` | character | Home club editorial: official website URL. |
 | `home_editorial_shop_url` | character | Home club editorial: club shop URL. |
 | `home_editorial_tickets_url` | character | Home club editorial: ticketing URL. |
-| `home_editorial_club_primary_colour` | character | Home club editorial: club primary colour (hex). |
-| `home_editorial_club_secondary_colour` | character | Home club editorial: club secondary colour (hex). |
-| `home_editorial_club_text_colour` | character | Home club editorial: club text colour (hex). |
+| `home_editorial_club_primary_colour` | character | Home club editorial: club primary color (hex). |
+| `home_editorial_club_secondary_colour` | character | Home club editorial: club secondary color (hex). |
+| `home_editorial_club_text_colour` | character | Home club editorial: club text color (hex). |
 | `away_team_id` | character | Away club: Composite Team id (Utf8 join key). |
 | `away_provider_id` | character | Away club: underlying StatsPerform/Opta provider id (e.g. `opta:...`). |
 | `away_short_name` | character | Away club: short team name. |
@@ -253,9 +253,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_editorial_website_url` | character | Away club editorial: official website URL. |
 | `away_editorial_shop_url` | character | Away club editorial: club shop URL. |
 | `away_editorial_tickets_url` | character | Away club editorial: ticketing URL. |
-| `away_editorial_club_primary_colour` | character | Away club editorial: club primary colour (hex). |
-| `away_editorial_club_secondary_colour` | character | Away club editorial: club secondary colour (hex). |
-| `away_editorial_club_text_colour` | character | Away club editorial: club text colour (hex). |
+| `away_editorial_club_primary_colour` | character | Away club editorial: club primary color (hex). |
+| `away_editorial_club_secondary_colour` | character | Away club editorial: club secondary color (hex). |
+| `away_editorial_club_text_colour` | character | Away club editorial: club text color (hex). |
 | `match_set_match_set_id` | character | Match day (round): Composite match-day (match set) id. |
 | `match_set_provider_id` | character | Match day (round): underlying StatsPerform/Opta provider id (e.g. `opta:...`). |
 | `match_set_name` | character | Match day (round): stage display name. |
@@ -316,9 +316,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `editorial_website_url` | character | Editorial metadata: official website URL. |
 | `editorial_shop_url` | character | Editorial metadata: club shop URL. |
 | `editorial_tickets_url` | character | Editorial metadata: ticketing URL. |
-| `editorial_club_primary_colour` | character | Editorial metadata: club primary colour (hex). |
-| `editorial_club_secondary_colour` | character | Editorial metadata: club secondary colour (hex). |
-| `editorial_club_text_colour` | character | Editorial metadata: club text colour (hex). |
+| `editorial_club_primary_colour` | character | Editorial metadata: club primary color (hex). |
+| `editorial_club_secondary_colour` | character | Editorial metadata: club secondary color (hex). |
+| `editorial_club_text_colour` | character | Editorial metadata: club text color (hex). |
 
 **Row type:** `NwslApiTeamStatsRow` (exported from the package root).
 
@@ -358,9 +358,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `editorial_website_url` | character | Editorial metadata: official website URL. |
 | `editorial_shop_url` | character | Editorial metadata: club shop URL. |
 | `editorial_tickets_url` | character | Editorial metadata: ticketing URL. |
-| `editorial_club_primary_colour` | character | Editorial metadata: club primary colour (hex). |
-| `editorial_club_secondary_colour` | character | Editorial metadata: club secondary colour (hex). |
-| `editorial_club_text_colour` | character | Editorial metadata: club text colour (hex). |
+| `editorial_club_primary_colour` | character | Editorial metadata: club primary color (hex). |
+| `editorial_club_secondary_colour` | character | Editorial metadata: club secondary color (hex). |
+| `editorial_club_text_colour` | character | Editorial metadata: club text color (hex). |
 
 **Row type:** `NwslApiTeamsRow` (exported from the package root).
 

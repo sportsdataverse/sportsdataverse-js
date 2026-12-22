@@ -71,6 +71,7 @@ Flat (non-ESPN) wrappers for stats.nba.com (needs a TLS-impersonating transport 
 | `nba_stats_homepagev2` / `nbaStatsHomepagev2` | `https://stats.nba.com/stats/homepagev2` | — | `game_scope_detailed` → `GameScope`, `league_id` → `LeagueID`, `player_or_team` → `PlayerOrTeam`, `player_scope` → `PlayerScope`, `season` → `Season`, `season_type_playoffs` → `SeasonType`, `stat_type` → `StatType` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_hustlestatsboxscore` / `nbaStatsHustlestatsboxscore` | `https://stats.nba.com/stats/hustlestatsboxscore` | — | `game_id` → `GameID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_infographicfanduelplayer` / `nbaStatsInfographicfanduelplayer` | `https://stats.nba.com/stats/infographicfanduelplayer` | — | `game_id` → `GameID` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
+| `nba_stats_iststandings` / `nbaStatsIststandings` | `https://stats.nba.com/stats/iststandings` | — | `league_id` → `LeagueID`, `season` → `Season`, `section` → `Section` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_leaderstiles` / `nbaStatsLeaderstiles` | `https://stats.nba.com/stats/leaderstiles` | — | `game_scope_detailed` → `GameScope`, `league_id` → `LeagueID`, `player_or_team` → `PlayerOrTeam`, `player_scope` → `PlayerScope`, `season` → `Season`, `season_type_playoffs` → `SeasonType`, `stat` → `Stat` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_leaguedashlineups` / `nbaStatsLeaguedashlineups` | `https://stats.nba.com/stats/leaguedashlineups` | — | `conference_nullable` → `Conference`, `date_from_nullable` → `DateFrom`, `date_to_nullable` → `DateTo`, `division_simple_nullable` → `Division`, `game_segment_nullable` → `GameSegment`, `group_quantity` → `GroupQuantity`, `last_n_games` → `LastNGames`, `league_id` → `LeagueID`, `location_nullable` → `Location`, `measure_type_detailed_defense` → `MeasureType`, `month` → `Month`, `opponent_team_id` → `OpponentTeamID`, `outcome_nullable` → `Outcome`, `po_round_nullable` → `PORound`, `pace_adjust` → `PaceAdjust`, `per_mode_detailed` → `PerMode`, `period` → `Period`, `plus_minus` → `PlusMinus`, `rank` → `Rank`, `season` → `Season`, `season_segment_nullable` → `SeasonSegment`, `season_type_all_star` → `SeasonType`, `shot_clock_range_nullable` → `ShotClockRange`, `team_id_nullable` → `TeamID`, `vs_conference_nullable` → `VsConference`, `vs_division_nullable` → `VsDivision` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
 | `nba_stats_leaguedashoppptshot` / `nbaStatsLeaguedashoppptshot` | `https://stats.nba.com/stats/leaguedashoppptshot` | — | `close_def_dist_range_nullable` → `CloseDefDistRange`, `conference_nullable` → `Conference`, `date_from_nullable` → `DateFrom`, `date_to_nullable` → `DateTo`, `division_nullable` → `Division`, `dribble_range_nullable` → `DribbleRange`, `game_segment_nullable` → `GameSegment`, `general_range_nullable` → `GeneralRange`, `last_n_games_nullable` → `LastNGames`, `league_id` → `LeagueID`, `location_nullable` → `Location`, `month_nullable` → `Month`, `opponent_team_id_nullable` → `OpponentTeamID`, `outcome_nullable` → `Outcome`, `po_round_nullable` → `PORound`, `per_mode_simple` → `PerMode`, `period_nullable` → `Period`, `season` → `Season`, `season_segment_nullable` → `SeasonSegment`, `season_type_all_star` → `SeasonType`, `shot_clock_range_nullable` → `ShotClockRange`, `shot_dist_range_nullable` → `ShotDistRange`, `team_id_nullable` → `TeamID`, `touch_time_range_nullable` → `TouchTimeRange`, `vs_conference_nullable` → `VsConference`, `vs_division_nullable` → `VsDivision` | `parse_nba_stats_result_sets` — multi-table (default: every table, as a dict, or a one-table payload's table itself): `section` = a result-set name the payload ships (sdv-py's `result_set`) | — |
@@ -173,7 +174,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `gp` | integer | Games played. |
-| `gp_rank` | integer |  |
+| `gp_rank` | integer | All-time league rank of the player's career games-played total on the leaders grid (1 = most games). |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`PTSLeaders`**
@@ -183,7 +184,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `pts` | numeric | Points scored. |
-| `pts_rank` | integer |  |
+| `pts_rank` | integer | All-time league rank of the player's career points figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`ASTLeaders`**
@@ -193,7 +194,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `ast` | numeric | Assists. |
-| `ast_rank` | integer |  |
+| `ast_rank` | integer | All-time league rank of the player's career assists figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`STLLeaders`**
@@ -203,7 +204,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `stl` | numeric | Steals. |
-| `stl_rank` | integer |  |
+| `stl_rank` | integer | All-time league rank of the player's career steals figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`OREBLeaders`**
@@ -213,7 +214,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `oreb` | numeric | Offensive rebounds. |
-| `oreb_rank` | integer |  |
+| `oreb_rank` | integer | All-time league rank of the player's career offensive rebounds figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`DREBLeaders`**
@@ -223,7 +224,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `dreb` | numeric | Defensive rebounds. |
-| `dreb_rank` | integer |  |
+| `dreb_rank` | integer | All-time league rank of the player's career defensive rebounds figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`REBLeaders`**
@@ -233,7 +234,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `reb` | numeric | Rebounds per game. |
-| `reb_rank` | integer |  |
+| `reb_rank` | integer | All-time league rank of the player's career total rebounds figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`BLKLeaders`**
@@ -243,7 +244,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `blk` | numeric | Blocks. |
-| `blk_rank` | integer |  |
+| `blk_rank` | integer | All-time league rank of the player's career blocks figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`FGMLeaders`**
@@ -253,7 +254,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `fgm` | numeric | Field goals made. |
-| `fgm_rank` | integer |  |
+| `fgm_rank` | integer | All-time league rank of the player's career field goals made figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`FGALeaders`**
@@ -263,7 +264,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `fga` | numeric | Field goal attempts. |
-| `fga_rank` | integer |  |
+| `fga_rank` | integer | All-time league rank of the player's career field goal attempts figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`FG_PCTLeaders`**
@@ -273,7 +274,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
-| `fg_pct_rank` | integer |  |
+| `fg_pct_rank` | integer | All-time league rank of the player's career field goal percentage on the leaders grid (1 = highest). |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`TOVLeaders`**
@@ -293,7 +294,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `fg3_m` | numeric | Three-point field goals made. |
-| `fg3_m_rank` | integer |  |
+| `fg3_m_rank` | integer | All-time league rank of the player's career three-point field goals made figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`FG3ALeaders`**
@@ -303,7 +304,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `fg3_a` | numeric | Three-point field goal attempts. |
-| `fg3_a_rank` | integer |  |
+| `fg3_a_rank` | integer | All-time league rank of the player's career three-point field goal attempts figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`FG3_PCTLeaders`**
@@ -313,7 +314,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `fg3_pct` | numeric | Three-point field goal percentage (0-1). |
-| `fg3_pct_rank` | integer |  |
+| `fg3_pct_rank` | integer | All-time league rank of the player's career three-point field goal percentage on the leaders grid (1 = highest). |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`PFLeaders`**
@@ -323,7 +324,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `pf` | numeric | Personal fouls. |
-| `pf_rank` | integer |  |
+| `pf_rank` | integer | All-time league rank of the player's career personal fouls figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`FTMLeaders`**
@@ -333,7 +334,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `ftm` | numeric | Free throws made. |
-| `ftm_rank` | integer |  |
+| `ftm_rank` | integer | All-time league rank of the player's career free throws made figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`FTALeaders`**
@@ -343,7 +344,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `fta` | numeric | Free throw attempts. |
-| `fta_rank` | integer |  |
+| `fta_rank` | integer | All-time league rank of the player's career free throw attempts figure on the leaders grid, either a total or a per-game average depending on the per-mode requested. |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **`FT_PCTLeaders`**
@@ -353,7 +354,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
 | `ft_pct` | numeric | Free throw percentage (0-1). |
-| `ft_pct_rank` | integer |  |
+| `ft_pct_rank` | integer | All-time league rank of the player's career free throw percentage on the leaders grid (1 = highest). |
 | `is_active_flag` | character | Flag indicating whether the player is currently active in the league. |
 
 **Row type:** `NbaStatsAlltimeleadersgridsTables`, `NbaStatsAlltimeleadersgridsGPLeadersRow`, `NbaStatsAlltimeleadersgridsPTSLeadersRow`, `NbaStatsAlltimeleadersgridsASTLeadersRow`, `NbaStatsAlltimeleadersgridsSTLLeadersRow`, `NbaStatsAlltimeleadersgridsOREBLeadersRow`, `NbaStatsAlltimeleadersgridsDREBLeadersRow`, `NbaStatsAlltimeleadersgridsREBLeadersRow`, `NbaStatsAlltimeleadersgridsBLKLeadersRow`, `NbaStatsAlltimeleadersgridsFGMLeadersRow`, `NbaStatsAlltimeleadersgridsFGALeadersRow`, `NbaStatsAlltimeleadersgridsFGPCTLeadersRow`, `NbaStatsAlltimeleadersgridsTOVLeadersRow`, `NbaStatsAlltimeleadersgridsFG3MLeadersRow`, `NbaStatsAlltimeleadersgridsFG3ALeadersRow`, `NbaStatsAlltimeleadersgridsFG3PCTLeadersRow`, `NbaStatsAlltimeleadersgridsPFLeadersRow`, `NbaStatsAlltimeleadersgridsFTMLeadersRow`, `NbaStatsAlltimeleadersgridsFTALeadersRow`, `NbaStatsAlltimeleadersgridsFTPCTLeadersRow` (exported from the package root).
@@ -949,15 +950,15 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_abbreviation` | character | Short team abbreviation (e.g. 'LAS'). |
 | `team_city` | character | Team city or region (e.g. 'Las Vegas'). |
 | `pts_paint` | integer | Points scored in the paint. |
-| `pts_2_nd_chance` | integer |  |
-| `pts_fb` | integer |  |
+| `pts_2_nd_chance` | integer | Second-chance points the team scored, i.e., points on possessions extended by an offensive rebound. |
+| `pts_fb` | integer | Fast-break points the team scored. |
 | `largest_lead` | integer | Largest lead during the game. |
 | `lead_changes` | integer | Lead changes. |
 | `times_tied` | integer | Times tied. |
 | `team_turnovers` | integer | Team turnovers (turnovers credited to the team rather than a player). |
 | `total_turnovers` | integer | Total turnovers (player + team). |
 | `team_rebounds` | integer | Team rebounds (rebounds credited to the team rather than a player). |
-| `pts_off_to` | integer |  |
+| `pts_off_to` | integer | Points the team scored off the opponent's turnovers. |
 
 **`Officials`**
 
@@ -1083,11 +1084,11 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `attendance` | integer | Reported attendance. |
 | `sellout` | integer | Sellout. |
 | `series_game_number` | character | Series game number. |
-| `game_label` | character |  |
+| `game_label` | character | Label the stats API gives the game, such as a playoff round or special-event name; an empty string when the game has no label. |
 | `game_sub_label` | character |  |
 | `series_text` | character | Series text. |
 | `if_necessary` | logical | If necessary. |
-| `is_neutral` | logical |  |
+| `is_neutral` | logical | True when the game is played at a neutral site rather than the home team's arena, otherwise false. |
 | `video_available_flag` | integer | Video available flag. |
 | `pt_available` | integer | Pt available. |
 | `pt_xyz_available` | integer | Pt xyz available. |
@@ -1131,11 +1132,11 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `attendance` | integer | Reported attendance. |
 | `sellout` | integer | Sellout. |
 | `series_game_number` | character | Series game number. |
-| `game_label` | character |  |
+| `game_label` | character | Label the stats API gives the game, such as a playoff round or special-event name; an empty string when the game has no label. |
 | `game_sub_label` | character |  |
 | `series_text` | character | Series text. |
 | `if_necessary` | logical | If necessary. |
-| `is_neutral` | logical |  |
+| `is_neutral` | logical | True when the game is played at a neutral site rather than the home team's arena, otherwise false. |
 | `video_available_flag` | integer | Video available flag. |
 | `pt_available` | integer | Pt available. |
 | `pt_xyz_available` | integer | Pt xyz available. |
@@ -1247,7 +1248,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_name` | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | `team_abbreviation` | character | Short team abbreviation (e.g. 'LAS'). |
 | `team_city` | character | Team city or region (e.g. 'Las Vegas'). |
-| `starters_bench` | character |  |
+| `starters_bench` | character | Which group of the team's players the row totals: "Starters" for those who started the game, otherwise the bench reserves. |
 | `min` | character | Minutes played. |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
@@ -1499,7 +1500,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 |---|---|---|
 | `player_id` | integer | Unique player identifier. |
 | `player_name` | character | Player name. |
-| `time_frame` | character |  |
+| `time_frame` | character | Season label the headline averages cover: YYYY-YY for the NBA and G League (e.g., "2025-26"), a single year for the WNBA (e.g., "2026"). |
 | `pts` | numeric | Points scored. |
 | `ast` | numeric | Assists. |
 | `reb` | numeric | Rebounds per game. |
@@ -1559,11 +1560,11 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `coach_id` | integer | ESPN coach id. |
 | `first_name` | character | Player's first name. |
 | `last_name` | character | Player's last name. |
-| `coach_name` | character |  |
-| `is_assistant` | integer |  |
-| `coach_type` | character |  |
+| `coach_name` | character | Full name of a coach or staff member listed for the team, for example a head coach, assistant coach, or trainer. |
+| `is_assistant` | integer | Integer staff-role code that accompanies coach_type. It is not a simple yes/no flag; for example, 3 appears alongside a "Trainer" entry. |
+| `coach_type` | character | Text label for the staff member's role on the team's staff (e.g., "Head Coach" or "Trainer"). |
 | `sort_sequence` | integer |  |
-| `sub_sort_sequence` | integer |  |
+| `sub_sort_sequence` | integer | Secondary sort position of the staff member within the team's coaching-staff list. |
 
 **Row type:** `NbaStatsCommonteamrosterTables`, `NbaStatsCommonteamrosterCommonTeamRosterRow`, `NbaStatsCommonteamrosterCoachesRow` (exported from the package root).
 
@@ -1587,8 +1588,8 @@ With `{ parsed: true }`: an object of tables, one per key below.
 
 | col_name | type | description |
 |---|---|---|
-| `date_est` | character |  |
-| `visitor_team` | character |  |
+| `date_est` | character | Game date in US Eastern time, formatted MM/DD/YYYY (e.g., "06/24/2026"). |
+| `visitor_team` | character | Nickname of the visiting (away) team in the game, e.g. "Mercury". |
 | `home_team` | character | Home team name. |
 | `gp` | integer | Games played. |
 | `gs` | integer | Games started. |
@@ -1747,10 +1748,10 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_id` | integer | Unique team identifier. |
 | `w` | integer | Wins. |
 | `l` | integer | Losses. |
-| `w_home` | integer |  |
-| `l_home` | integer |  |
-| `w_road` | integer |  |
-| `l_road` | integer |  |
+| `w_home` | integer | Wins in home games over the aggregated games. |
+| `l_home` | integer | Losses in home games over the aggregated games. |
+| `w_road` | integer | Wins in road (away) games over the aggregated games. |
+| `l_road` | integer | Losses in road (away) games over the aggregated games. |
 | `team_turnovers` | integer | Team turnovers (turnovers credited to the team rather than a player). |
 | `team_rebounds` | integer | Team rebounds (rebounds credited to the team rather than a player). |
 | `gp` | integer | Games played. |
@@ -2037,7 +2038,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `through_the_legs` | logical | Whether the ball went between the dunker's legs. |
 | `alley_oop` | logical | Whether the dunk finished an alley-oop pass (``passer_id`` is set exactly on these and self-oops). |
 | `tip_in` | logical | Whether the dunk tipped in a missed shot (``shooter_id`` is set exactly on these). |
-| `self_oop` | logical | Whether the dunker threw the lob to himself or herself (``passer_id`` is the dunker). |
+| `self_oop` | logical | Whether the dunker threw the lob to themself (``passer_id`` is the dunker). |
 | `player_rotation` | numeric | Dunker's body rotation in the air, in degrees. |
 | `player_lateral_speed` | numeric | Dunker's sideways speed at takeoff (nba.com does not publish the unit). |
 | `ball_distance_traveled` | numeric | Distance the ball moved during the dunk motion (nba.com does not publish the unit). |
@@ -2064,7 +2065,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `possible_attempted_charge` | logical | Whether a defender may have tried to draw a charge on the dunk. |
 | `video_available` | logical | Whether nba.com has a video clip of the dunk. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaStatsDunkscoreleadersRow` (exported from the package root).
 
 ### Returns — `nba_stats_fantasywidget` / `nbaStatsFantasywidget`
 
@@ -2302,7 +2303,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_name` | character | Team nickname (e.g. ``Thunder``; ``Aces`` in the WNBA); the city is ``team_city``. |
 | `team_city` | character | Team city or region (e.g. ``Oklahoma City``; ``Las Vegas`` in the WNBA). |
 | `frames` | integer | Tracking frames counted for the player; the four ``*frames`` columns below sum to it. |
-| `gravityscore` | numeric | Gravity score: nba.com's model of how much defensive attention the player draws (higher = pulls defenders toward him or her; can be negative). Unpublished formula. |
+| `gravityscore` | numeric | Gravity score: nba.com's model of how much defensive attention the player draws (higher = pulls defenders toward them; can be negative). Unpublished formula. |
 | `avggravityscore` | numeric | nba.com's averaged gravity score, a second aggregation of the same measure (its weighting is unpublished; in the NBA 2025-26 it differs from ``gravityscore`` by up to about 3). |
 | `onballperimeterframes` | integer | Tracking frames with the player with the ball on the perimeter. |
 | `onballperimetergravityscore` | numeric | Gravity score on the frames with the player with the ball on the perimeter. |
@@ -2322,7 +2323,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `reb` | numeric | Rebounds per game. |
 | `ast` | numeric | Assists per game. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaStatsGravityleadersRow` (exported from the package root).
 
 ### Returns — `nba_stats_handlescore` / `nbaStatsHandlescore`
 
@@ -2355,7 +2356,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `hand_switch_count` | integer | Times the ball switched hands. |
 | `total_maneuvers` | integer | Dribble moves nba.com counts as maneuvers in the handle (its own count; not always the sum of the through-the-legs, behind-the-back and spin counts). |
 | `spin_count` | integer | Spin moves in the handle. |
-| `total_distance` | numeric | Distance the ball handler travelled during the handle, in feet. |
+| `total_distance` | numeric | Distance the ball handler traveled during the handle, in feet. |
 | `max_speed` | numeric | Ball handler's top speed during the handle (nba.com does not publish the unit; 2025-26 rows run about 8 to 25). |
 | `start_distance_to_basket` | numeric | Ball handler's distance from the basket when the handle began, in feet. |
 | `end_distance_to_basket` | numeric | Ball handler's distance from the basket when the handle ended, in feet. |
@@ -2364,7 +2365,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `defender_on_ground` | logical | Whether a defender ended up on the floor during the handle (61 of 2,456 in the 2025-26 regular season). |
 | `video_data` | character | Clip metadata for the handle (GUID, video URLs, duration, thumbnails, captions) as a JSON string. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaStatsHandlescoreRow` (exported from the package root).
 
 ### Returns — `nba_stats_homepageleaders` / `nbaStatsHomepageleaders`
 
@@ -2639,6 +2640,61 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `plus_minus` | integer | Plus/minus point differential while on court. |
 
 **Row type:** `NbaStatsInfographicfanduelplayerRow` (exported from the package root).
+
+### Returns — `nba_stats_iststandings` / `nbaStatsIststandings`
+
+| col_name | type | description |
+|---|---|---|
+| `league_id` | character | League the standings belong to; ``00`` is the NBA. |
+| `season_year` | character | Season label, e.g. ``2023-24``. |
+| `team_id` | integer | Unique team identifier (nba.com ``TEAM_ID``). |
+| `team_city` | character | Team city or region (e.g. ``Boston``). |
+| `team_name` | character | Team nickname (e.g. ``Celtics``). |
+| `team_abbreviation` | character | Three-letter team abbreviation (e.g. ``BOS``). |
+| `team_slug` | character | Team nickname as nba.com spells it in a URL (e.g. ``celtics``). |
+| `conference` | character | Conference, ``East`` or ``West``. |
+| `ist_group` | character | NBA Cup group, e.g. ``East Group A``. |
+| `clinch_indicator` | character | Clinch code as nba.com prints it, with its leading space: `` -x`` won the group, `` -wc`` took the wild card, `` -o`` out. |
+| `clinched_ist_knockout` | integer | 1 when the team reached the knockout round, else 0. |
+| `clinched_ist_group` | integer | 1 when the team won its group, else 0. |
+| `clinched_ist_wildcard` | integer | 1 when the team took its conference's wild card, else 0. |
+| `ist_wildcard_rank` | integer | Rank across the team's whole conference, 1 to 15; group winners are ranked too. |
+| `ist_group_rank` | integer | Rank within the group, 1 to 5. |
+| `ist_knockout_rank` | integer | Knockout seed within the conference, 1 to 4 (4 is the wild card); null for a team that did not advance. |
+| `wins` | integer | Group-play wins. |
+| `losses` | integer | Group-play losses. |
+| `pct` | numeric | Group-play winning percentage, 0 to 1. |
+| `ist_group_gb` | numeric | Games behind the group leader. |
+| `ist_wildcard_gb` | numeric | Games behind the conference's wild card; null for a group winner. |
+| `diff` | integer | Point differential over the group games, ``pts`` minus ``opp_pts``. |
+| `pts` | integer | Total points scored in the group games. |
+| `opp_pts` | integer | Total points allowed in the group games. |
+| `game_id1` | character | NBA game id of the team's first group game. |
+| `opponent_team_abbreviation1` | character | Opponent's abbreviation in the first group game. |
+| `location1` | character | ``H`` for home or ``A`` for away in the first group game. |
+| `game_status1` | integer | Status code of the first group game; 3 is final. |
+| `game_status_text1` | character | Status of the first group game as printed, e.g. ``Final``. |
+| `outcome1` | character | ``W`` or ``L`` in the first group game. |
+| `game_id2` | character | NBA game id of the team's second group game. |
+| `opponent_team_abbreviation2` | character | Opponent's abbreviation in the second group game. |
+| `location2` | character | ``H`` for home or ``A`` for away in the second group game. |
+| `game_status2` | integer | Status code of the second group game; 3 is final. |
+| `game_status_text2` | character | Status of the second group game as printed, e.g. ``Final``. |
+| `outcome2` | character | ``W`` or ``L`` in the second group game. |
+| `game_id3` | character | NBA game id of the team's third group game. |
+| `opponent_team_abbreviation3` | character | Opponent's abbreviation in the third group game. |
+| `location3` | character | ``H`` for home or ``A`` for away in the third group game. |
+| `game_status3` | integer | Status code of the third group game; 3 is final. |
+| `game_status_text3` | character | Status of the third group game as printed, e.g. ``Final``. |
+| `outcome3` | character | ``W`` or ``L`` in the third group game. |
+| `game_id4` | character | NBA game id of the team's fourth group game. |
+| `opponent_team_abbreviation4` | character | Opponent's abbreviation in the fourth group game. |
+| `location4` | character | ``H`` for home or ``A`` for away in the fourth group game. |
+| `game_status4` | integer | Status code of the fourth group game; 3 is final. |
+| `game_status_text4` | character | Status of the fourth group game as printed, e.g. ``Final``. |
+| `outcome4` | character | ``W`` or ``L`` in the fourth group game. |
+
+**Row type:** `NbaStatsIststandingsRow` (exported from the package root).
 
 ### Returns — `nba_stats_leaderstiles` / `nbaStatsLeaderstiles`
 
@@ -3677,7 +3733,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `current_road_streak` | integer | NBA or WNBA Stats value for currentroadstreak in the leaguestandingsv3 result set. |
 | `str_current_road_streak` | character | NBA or WNBA Stats value for strcurrentroadstreak in the leaguestandingsv3 result set. |
 | `current_streak` | integer | NBA or WNBA Stats value for currentstreak in the leaguestandingsv3 result set. |
-| `str_current_streak` | character |  |
+| `str_current_streak` | character | Display text for the team's current overall streak: a W or L for wins or losses, a space, then the streak length (e.g., "W 2"). The numeric count is in current_streak. |
 | `conference_games_back` | numeric | NBA or WNBA Stats value for conferencegamesback in the leaguestandingsv3 result set. |
 | `division_games_back` | numeric | NBA or WNBA Stats value for divisiongamesback in the leaguestandingsv3 result set. |
 | `clinched_conference_title` | integer | Flag indicating clinchedconferencetitle for the requested NBA or WNBA Stats context. |
@@ -3760,7 +3816,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `reb` | numeric | Rebounds per game. |
 | `ast` | numeric | Assists per game. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaStatsLeverageleadersRow` (exported from the package root).
 
 ### Returns — `nba_stats_matchupsrollup` / `nbaStatsMatchupsrollup`
 
@@ -3820,7 +3876,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `shot_value` | integer | Points a field-goal attempt was worth (2 or 3); 0 on free throws and non-shot actions. |
 | `action_id` | integer | Sequential id of the action in the feed's order (1-based); unlike action_number it has no gaps. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaStatsPlaybyplayv3Row` (exported from the package root).
 
 ### Returns — `nba_stats_playerawards` / `nbaStatsPlayerawards`
 
@@ -6717,7 +6773,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -6752,7 +6808,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -6787,7 +6843,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -6822,7 +6878,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -6857,7 +6913,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -6892,7 +6948,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -6913,7 +6969,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket this row covers within its grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2024-25", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -7426,7 +7482,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_abbreviation` | character | Short team abbreviation (e.g. 'LAS'). |
 | `pass_type` | character | Passing or assist metric for pass type in the requested NBA or WNBA Stats split. |
 | `g` | integer | Games played. |
-| `pass_to` | character |  |
+| `pass_to` | character | Name of the teammate who received the player's passes, formatted as Last, First. |
 | `pass_teammate_player_id` | integer | Stats API identifier for pass teammate player identifier associated with this NBA or WNBA Stats row. |
 | `frequency` | numeric | NBA or WNBA Stats value for frequency in the playerdashptpass result set. |
 | `pass` | numeric | Passes per game to the paired teammate (PassesMade set) or received from the paired teammate (PassesReceived set). |
@@ -7524,7 +7580,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `player_name_last_first` | character | Player display name formatted as Last, First for sorting in NBA or WNBA Stats tables. |
 | `sort_order` | integer | Display order of the split rows within the result set (1 = first), as a string. |
 | `g` | integer | Games played. |
-| `reb_num_contesting_range` | character |  |
+| `reb_num_contesting_range` | character | Split label for the number of contesting rebounders on the rebound, as a text bucket (e.g., "0 Contesting Rebounders"); the row's rebound metrics cover only rebounds in that bucket. |
 | `reb_frequency` | numeric | Rebounding metric for rebounds frequency in the requested NBA or WNBA Stats split. |
 | `oreb` | numeric | Offensive rebounds. |
 | `dreb` | numeric | Defensive rebounds. |
@@ -7662,7 +7718,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `sort_order` | integer | Display order of the split rows within the result set (1 = first), as a string. |
 | `gp` | integer | Games played. |
 | `g` | integer | Games played. |
-| `shot_clock_range` | character |  |
+| `shot_clock_range` | character | Shot-clock bucket, in seconds remaining when the shot was taken, that defines the split row (e.g., "24-22"). |
 | `fga_frequency` | numeric | Shooting metric for fga frequency in the requested NBA or WNBA Stats split. |
 | `fgm` | numeric | Field goals made. |
 | `fga` | numeric | Field goal attempts. |
@@ -8839,34 +8895,34 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `conference` | character | Conference name. |
-| `high_seed_rank` | integer |  |
-| `high_seed_team` | character |  |
-| `high_seed_team_id` | integer |  |
-| `low_seed_rank` | integer |  |
-| `low_seed_team` | character |  |
-| `low_seed_team_id` | integer |  |
-| `high_seed_series_w` | integer |  |
-| `high_seed_series_l` | integer |  |
-| `high_seed_series_remaining_g` | integer |  |
-| `high_seed_series_remaining_home_g` | integer |  |
-| `high_seed_series_remaining_away_g` | integer |  |
+| `high_seed_rank` | integer | Conference seed of the higher-seeded team in the playoff matchup (e.g., 1). |
+| `high_seed_team` | character | City or location name of the higher-seeded team in the matchup (e.g., "Boston"). |
+| `high_seed_team_id` | integer | NBA Stats team id of the higher-seeded team in the matchup (e.g., 1610612738). |
+| `low_seed_rank` | integer | Conference seed of the lower-seeded team in the playoff matchup (e.g., 8). |
+| `low_seed_team` | character | City or location name of the lower-seeded team in the matchup (e.g., "Miami"). |
+| `low_seed_team_id` | integer | NBA Stats team id of the lower-seeded team in the matchup (e.g., 1610612748). |
+| `high_seed_series_w` | integer | Games the higher-seeded team has won in the series against the lower seed. |
+| `high_seed_series_l` | integer | Games the higher-seeded team has lost in the series against the lower seed. |
+| `high_seed_series_remaining_g` | integer | Number of games still to be played between the two teams in the matchup. |
+| `high_seed_series_remaining_home_g` | integer | Remaining games in the matchup that the higher-seeded team plays at home. |
+| `high_seed_series_remaining_away_g` | integer | Remaining games in the matchup that the higher-seeded team plays on the road. |
 
 **`WestConfPlayoffPicture`**
 
 | col_name | type | description |
 |---|---|---|
 | `conference` | character | Conference name. |
-| `high_seed_rank` | integer |  |
-| `high_seed_team` | character |  |
-| `high_seed_team_id` | integer |  |
-| `low_seed_rank` | integer |  |
-| `low_seed_team` | character |  |
-| `low_seed_team_id` | integer |  |
-| `high_seed_series_w` | integer |  |
-| `high_seed_series_l` | integer |  |
-| `high_seed_series_remaining_g` | integer |  |
-| `high_seed_series_remaining_home_g` | integer |  |
-| `high_seed_series_remaining_away_g` | integer |  |
+| `high_seed_rank` | integer | Conference seed of the higher-seeded team in the playoff matchup (e.g., 1). |
+| `high_seed_team` | character | City or location name of the higher-seeded team in the matchup (e.g., "Boston"). |
+| `high_seed_team_id` | integer | NBA Stats team id of the higher-seeded team in the matchup (e.g., 1610612738). |
+| `low_seed_rank` | integer | Conference seed of the lower-seeded team in the playoff matchup (e.g., 8). |
+| `low_seed_team` | character | City or location name of the lower-seeded team in the matchup (e.g., "Miami"). |
+| `low_seed_team_id` | integer | NBA Stats team id of the lower-seeded team in the matchup (e.g., 1610612748). |
+| `high_seed_series_w` | integer | Games the higher-seeded team has won in the series against the lower seed. |
+| `high_seed_series_l` | integer | Games the higher-seeded team has lost in the series against the lower seed. |
+| `high_seed_series_remaining_g` | integer | Number of games still to be played between the two teams in the matchup. |
+| `high_seed_series_remaining_home_g` | integer | Remaining games in the matchup that the higher-seeded team plays at home. |
+| `high_seed_series_remaining_away_g` | integer | Remaining games in the matchup that the higher-seeded team plays on the road. |
 
 **`EastConfStandings`**
 
@@ -9139,7 +9195,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `game_date_est` | character | Game date est. |
 | `home_team_wins` | integer | Home team's team wins. |
 | `home_team_losses` | integer | Home team's team losses. |
-| `series_leader` | character |  |
+| `series_leader` | character | Name of the team leading the series between the two teams, given as a team city (e.g., "Phoenix"). |
 
 **`LastMeeting`**
 
@@ -9209,14 +9265,14 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_city` | character | Team city or region (e.g. 'Las Vegas'). |
 | `team_nickname` | character | Team nickname. |
 | `team_abbreviation` | character | Short team abbreviation (e.g. 'LAS'). |
-| `pts_player_id` | integer |  |
-| `pts_player_name` | character |  |
+| `pts_player_id` | integer | Player ID of the team's leading scorer in the game. |
+| `pts_player_name` | character | Name of the team's leading scorer in the game. |
 | `pts` | integer | Points scored. |
-| `reb_player_id` | integer |  |
-| `reb_player_name` | character |  |
+| `reb_player_id` | integer | Player ID of the team's leading rebounder in the game. |
+| `reb_player_name` | character | Name of the team's leading rebounder in the game. |
 | `reb` | integer | Rebounds per game. |
-| `ast_player_id` | integer |  |
-| `ast_player_name` | character |  |
+| `ast_player_id` | integer | Player ID of the team's assists leader in the game. |
+| `ast_player_name` | character | Name of the team's assists leader in the game. |
 | `ast` | integer | Assists. |
 
 **`TicketLinks`**
@@ -9490,7 +9546,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `avgrotationdegrees_rank` | integer | Player's rank among the returned players on ``avgrotationdegrees`` (1 = the highest value), as nba.com ranks it. |
 | `avgdefenderpressurescore_rank` | integer | Player's rank among the returned players on ``avgdefenderpressurescore`` (1 = the highest value), as nba.com ranks it. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaStatsShotqualityleadersRow` (exported from the package root).
 
 ### Returns — `nba_stats_synergyplaytypes` / `nbaStatsSynergyplaytypes`
 
@@ -10549,7 +10605,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
 | `group_value` | character | Specific grouping value for this dashboard or split row. |
-| `team_game_location` | character |  |
+| `team_game_location` | character | Split label of the location rows, naming the game site the stats cover (e.g., "Home"). |
 | `gp` | integer | Games played. |
 | `w` | integer | Wins. |
 | `l` | integer | Losses. |
@@ -10669,7 +10725,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
 | `group_value` | character | Specific grouping value for this dashboard or split row. |
-| `season_month_name` | character |  |
+| `season_month_name` | character | Split label of the month rows, naming the calendar month of the season whose games the stats cover. |
 | `gp` | integer | Games played. |
 | `w` | integer | Wins. |
 | `l` | integer | Losses. |
@@ -10789,7 +10845,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
 | `group_value` | character | Specific grouping value for this dashboard or split row. |
-| `team_days_rest_range` | character |  |
+| `team_days_rest_range` | character | Split label of the days-rest rows, naming the range of days of rest the team had before the games the stats cover. |
 | `gp` | integer | Games played. |
 | `w` | integer | Wins. |
 | `l` | integer | Losses. |
@@ -11456,7 +11512,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -11491,7 +11547,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -11526,7 +11582,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -11561,7 +11617,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -11596,7 +11652,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -11631,7 +11687,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Label of the split bucket within the grouping family, such as a shot-distance band (e.g., "Less Than 5 ft.") or the season on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). |
 | `fgm` | integer | Field goals made. |
 | `fga` | integer | Field goal attempts. |
 | `fg_pct` | numeric | Field goal percentage (0-1). |
@@ -12212,7 +12268,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_name` | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | `pass_type` | character | Passing or assist metric for pass type in the requested NBA or WNBA Stats split. |
 | `g` | integer | Games played. |
-| `pass_from` | character |  |
+| `pass_from` | character | Name of the player who made the passes, in "Last, First" form (e.g., "Jokić, Nikola"). |
 | `pass_teammate_player_id` | integer | Stats API identifier for pass teammate player identifier associated with this NBA or WNBA Stats row. |
 | `frequency` | numeric | NBA or WNBA Stats value for frequency in the teamdashptpass result set. |
 | `pass` | numeric | Passes per game from the passer to the paired teammate (PassesMade set) or received by the player (PassesReceived set). |
@@ -12307,7 +12363,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_name` | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | `sort_order` | integer | Display order of the split rows within the result set (1 = first), as a string. |
 | `g` | integer | Games played. |
-| `reb_num_contesting_range` | character |  |
+| `reb_num_contesting_range` | character | Label of the split bucket by the number of contesting rebounders, e.g. "0 Contesting Rebounders". |
 | `reb_frequency` | numeric | Rebounding metric for rebounds frequency in the requested NBA or WNBA Stats split. |
 | `oreb` | numeric | Offensive rebounds. |
 | `dreb` | numeric | Defensive rebounds. |
@@ -12402,7 +12458,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_name` | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | `sort_order` | integer | Display order of the split rows within the result set (1 = first), as a string. |
 | `g` | integer | Games played. |
-| `shot_clock_range` | character |  |
+| `shot_clock_range` | character | Shot-clock bucket that defines the split row: the seconds left on the shot clock when the shot was taken, as a label (e.g., "24-22"). |
 | `fga_frequency` | numeric | Shooting metric for fga frequency in the requested NBA or WNBA Stats split. |
 | `fgm` | numeric | Field goals made. |
 | `fga` | numeric | Field goal attempts. |
@@ -12425,7 +12481,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `team_name` | character | Full team display name (e.g. 'Las Vegas Aces'). |
 | `sort_order` | integer | Display order of the split rows within the result set (1 = first), as a string. |
 | `g` | integer | Games played. |
-| `dribble_range` | character |  |
+| `dribble_range` | character | Dribble-count bucket that defines the split row: how many dribbles the shooter took before the shot, as a label (e.g., "0 Dribbles"). |
 | `fga_frequency` | numeric | Shooting metric for fga frequency in the requested NBA or WNBA Stats split. |
 | `fgm` | numeric | Field goals made. |
 | `fga` | numeric | Field goal attempts. |
@@ -12539,14 +12595,14 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `city` | character | Venue city. |
 | `nickname` | character | Team or athlete nickname. |
 | `yearfounded` | integer | Year the franchise was founded. |
-| `yearactivetill` | integer |  |
+| `yearactivetill` | integer | Last year the franchise played under this city and nickname. For the current name it is the latest season on record (e.g., 2023), not an end date. |
 
 **`TeamSocialSites`**
 
 | col_name | type | description |
 |---|---|---|
-| `accounttype` | character |  |
-| `website_link` | character |  |
+| `accounttype` | character | Platform of the team's official social media or web account (e.g., "Facebook"). |
+| `website_link` | character | URL of the team's account on that platform (e.g., "https://www.facebook.com/losangeleslakers"). |
 
 **`TeamAwardsChampionships`**
 
@@ -12767,14 +12823,14 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `league_id` | character | League identifier ('10' = WNBA). |
 | `season_id` | character | Unique season identifier. |
 | `team_id` | integer | Unique team identifier. |
-| `pts_rank` | integer |  |
-| `pts_pg` | numeric |  |
-| `reb_rank` | integer |  |
-| `reb_pg` | numeric |  |
-| `ast_rank` | integer |  |
-| `ast_pg` | numeric |  |
-| `opp_pts_rank` | integer |  |
-| `opp_pts_pg` | numeric |  |
+| `pts_rank` | integer | Team's league rank in points scored per game for the season. |
+| `pts_pg` | numeric | Points the team scored per game over the season (e.g., 115.4). |
+| `reb_rank` | integer | Team's league rank in rebounds per game for the season. |
+| `reb_pg` | numeric | Rebounds the team averaged per game over the season (e.g., 43.8). |
+| `ast_rank` | integer | Team's league rank in assists per game for the season. |
+| `ast_pg` | numeric | Assists the team averaged per game over the season (e.g., 26.4). |
+| `opp_pts_rank` | integer | Team's league rank in opponent points allowed per game for the season. |
+| `opp_pts_pg` | numeric | Points the team's opponents scored per game against it over the season (e.g., 112.3). |
 
 **`AvailableSeasons`**
 
@@ -12795,7 +12851,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
 | `team_id` | integer | Unique team identifier. |
 | `team_name` | character | Full team display name (e.g. 'Las Vegas Aces'). |
-| `group_value` | character |  |
+| `group_value` | character | Value of the grouping that defines this row within its group set, such as the season label on the overall row (e.g., "2023-24", or a single year such as "2023" for the WNBA). |
 | `gp` | integer | Games played. |
 | `w` | integer | Wins. |
 | `l` | integer | Losses. |
@@ -12930,7 +12986,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | col_name | type | description |
 |---|---|---|
 | `group_set` | character | Name of the grouping family used for this dashboard or split row. |
-| `group_value` | character |  |
+| `group_value` | character | Value of the grouping named in group_set that this row covers. In the Overall result set it is the season label (e.g., "2023-24", or a single year such as "2023" for the WNBA). |
 | `team_id` | integer | Unique team identifier. |
 | `team_abbreviation` | character | Short team abbreviation (e.g. 'LAS'). |
 | `team_name` | character | Full team display name (e.g. 'Las Vegas Aces'). |
@@ -13761,6 +13817,6 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `fg3_pct_no_zone_rank` | integer | Team's rank among the returned teams on ``fg3_pct_no_zone`` (1 = the highest value), as nba.com ranks it. |
 | `type_grouping` | character | Which side of the ball the row describes, ``defense`` or ``offense``, the payload's ``typeGrouping`` echo of the ``type_grouping`` argument. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `NbaStatsZonedefenseteamleadersRow` (exported from the package root).
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/nba_stats.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/flat-vendored)._

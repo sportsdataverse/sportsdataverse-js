@@ -81,9 +81,9 @@ export interface LoadNbaPbpRow {
   away_team_abbrev?: string | null;
   /** Alternate away team name. `String` */
   away_team_name_alt?: string | null;
-  /** The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. `Float64` */
+  /** The home team's line as ESPN gives it (negative = home favored, e.g. -5.5), the negation of home_team_spread. Null when the game has no line. `Float64` */
   game_spread?: number | null;
-  /** TRUE when the home team is favored by the line (home_team_spread > 0; a pick'em keeps the stored flag). Null when the game has no line. `Boolean` */
+  /** TRUE when the home team is favored by the line (game_spread < 0, so home_team_spread > 0; a pick'em keeps the stored flag). Null when the game has no line. `Boolean` */
   home_favorite?: boolean | null;
   /** TRUE if a point spread was available. `Boolean` */
   game_spread_available?: boolean | null;
@@ -285,7 +285,7 @@ export interface LoadNbaScheduleRow {
   neutral_site?: boolean | null;
   /** Conference competition. `Boolean` */
   conference_competition?: boolean | null;
-  /** `Boolean` */
+  /** ESPN's flag for whether play-by-play data is available for the game. `Boolean` */
   play_by_play_available?: boolean | null;
   /** Recent. `Boolean` */
   recent?: boolean | null;
@@ -293,7 +293,7 @@ export interface LoadNbaScheduleRow {
   start_date?: string | null;
   /** Broadcast information string. `String` */
   broadcast?: string | null;
-  /** `String` */
+  /** Stringified list of ESPN highlight-video entries for the game (each with ad bundle, title, links and similar metadata); "[]" when the game has no highlights. `String` */
   highlights?: string | null;
   /** Notes type. `String` */
   notes_type?: string | null;
@@ -413,7 +413,7 @@ export interface LoadNbaScheduleRow {
   status_type_alt_detail?: string | null;
   /** `Boolean` */
   game_json?: boolean | null;
-  /** `String` */
+  /** URL of the game's processed JSON file in the sportsdataverse hoopR-nba raw data repository on GitHub. `String` */
   game_json_url?: string | null;
   /** Game start date/time (ISO 8601). `Datetime(time_unit='us', time_zone='America/New_York')` */
   game_date_time?: Date | null;
@@ -579,9 +579,9 @@ export interface LoadNbaGameRostersRow {
   athlete_display_name?: string | null;
   /** Athlete short display name. `String` */
   athlete_short_name?: string | null;
-  /** `String` */
+  /** Player's given (first) name as listed on the game roster. It can be null, and in the 2002 season release it is null on every row. `String` */
   athlete_first_name?: string | null;
-  /** `String` */
+  /** Player's family (last) name as listed on the game roster. It can be null, and in the 2002 season release it is null on every row. `String` */
   athlete_last_name?: string | null;
   /** Athlete jersey number. `String` */
   athlete_jersey?: string | null;
@@ -675,9 +675,9 @@ export interface LoadNbaStandingsRow {
   season?: number | null;
   /** ESPN group id. `String` (an id) */
   group_id?: string | null;
-  /** `String` */
+  /** Full name of the standings grouping (conference) the team sits in (e.g., "Eastern Conference"). `String` */
   group_name?: string | null;
-  /** `String` */
+  /** ESPN's abbreviated label for the standings grouping the team sits in (e.g., "East"). `String` */
   group_abbreviation?: string | null;
   /** ESPN's short name for the standings grouping the team sits in, read from the group node's shortName; the NBA standings payload supplies only the group name and abbreviation, so this is null throughout. `String` */
   group_short_name?: string | null;
@@ -707,7 +707,7 @@ export interface LoadNbaStandingsRow {
   stat_name?: string | null;
   /** Stat display name. `String` */
   stat_display_name?: string | null;
-  /** `String` */
+  /** Compact display label for the standings statistic on this row (e.g., "OPP PPG", "CLINCH"). `String` */
   stat_short_display_name?: string | null;
   /** ESPN's prose gloss for the standings statistic on this row; for the clincher stat it is not a fixed label but the team's actual status text, such as Clinched Playoff Berth or Eliminated From Playoff. `String` */
   stat_description?: string | null;
@@ -743,7 +743,7 @@ export interface LoadNbaPlayerSeasonStatsRow {
   team_display_name?: string | null;
   /** Category label. `String` */
   category?: string | null;
-  /** `String` */
+  /** Short column-header abbreviation ESPN uses for the statistic on this row (e.g., "GP", "MIN", "FG"). `String` */
   stat_label?: string | null;
   /** Stat key. `String` */
   stat_name?: string | null;
@@ -781,7 +781,7 @@ export interface LoadNbaTeamSeasonStatsRow {
   team_logo?: string | null;
   /** Category label. `String` */
   category?: string | null;
-  /** `String` */
+  /** Short abbreviated label for the team statistic on this row, as ESPN displays it in stat tables (e.g., "RPG", "AST/TO", "GP"). `String` */
   stat_label?: string | null;
   /** Stat key. `String` */
   stat_name?: string | null;
@@ -819,19 +819,19 @@ export interface LoadNbaDraftRow {
   athlete_uid?: string | null;
   /** ESPN athlete GUID. `String` */
   athlete_guid?: string | null;
-  /** `String` */
+  /** First name of the drafted player (e.g., "Cooper"). `String` */
   athlete_first_name?: string | null;
-  /** `String` */
+  /** Last name of the drafted player (e.g., "Flagg"). `String` */
   athlete_last_name?: string | null;
-  /** `String` */
+  /** Full name of the drafted player, first and last name joined (e.g., "Cooper Flagg"). `String` */
   athlete_full_name?: string | null;
   /** Athlete display name (full). `String` */
   athlete_display_name?: string | null;
   /** Athlete short display name. `String` */
   athlete_short_name?: string | null;
-  /** `String` */
+  /** Listed height of the drafted player as a feet-and-inches display string (e.g., "6' 8\""). `String` */
   athlete_height?: string | null;
-  /** `String` */
+  /** Listed weight of the drafted player as a display string in pounds (e.g., "221 lbs"). `String` */
   athlete_weight?: string | null;
   /** Athlete position abbreviation (G / F / C). `String` */
   athlete_position_abbreviation?: string | null;
@@ -987,7 +987,7 @@ export interface LoadNbaDepthChartsRow {
   athlete_display_name?: string | null;
   /** Player's abbreviated name as ESPN displays it (e.g. 'O. Okongwu'). `String` */
   athlete_short_name?: string | null;
-  /** ESPN's last-updated time of the team's depth chart at the snapshot, ISO 8601 UTC text. `String` */
+  /** ESPN's payload timestamp at capture, ISO 8601 UTC text; the time ESPN served the chart, not when the chart was last edited. `String` */
   espn_timestamp?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -1007,7 +1007,7 @@ export interface LoadNbaStatsSchedulesRow {
   matchup?: string | null;
   /** Unique identifier for the home team. `Int64` (an id) */
   home_team_id?: string | null;
-  /** `String` */
+  /** Three-letter abbreviation of the home team (e.g., "LAL"). `String` */
   home_team_abbreviation?: string | null;
   /** Home team name. `String` */
   home_team_name?: string | null;
@@ -1017,7 +1017,7 @@ export interface LoadNbaStatsSchedulesRow {
   home_wl?: string | null;
   /** Unique identifier for the away team. `Int64` (an id) */
   away_team_id?: string | null;
-  /** `String` */
+  /** Three-letter abbreviation of the away team (e.g., "PHX"). `String` */
   away_team_abbreviation?: string | null;
   /** Away team name. `String` */
   away_team_name?: string | null;
@@ -1125,7 +1125,7 @@ export interface LoadNbaStatsLineupsRow {
   group_set?: string | null;
   /** ESPN group id. `String` (an id) */
   group_id?: string | null;
-  /** `String` */
+  /** Display label for the lineup: the players' abbreviated names (first initial and surname) joined by " - " (e.g., "K. Towns - O. Anunoby - J. Hart - M. Bridges - J. Brunson"). `String` */
   group_name?: string | null;
   /** Unique team identifier. `Int64` (an id) */
   team_id?: string | null;
@@ -1607,7 +1607,7 @@ export interface LoadNbaStatsPbpRow {
   is_free_throw?: boolean | null;
   /** Whether the event is a rebound. `Boolean` */
   is_rebound?: boolean | null;
-  /** `Boolean` */
+  /** Whether the event is a turnover. `Boolean` */
   is_turnover?: boolean | null;
   /** Whether the event is a foul. `Boolean` */
   is_foul?: boolean | null;
@@ -3481,7 +3481,7 @@ export interface LoadNbaPlayerCoreRow {
   birth_city?: string | null;
   /** Birth state / region. `String` */
   birth_state?: string | null;
-  /** `String` */
+  /** Country where the player was born, as listed on the ESPN athlete profile (e.g., "USA", "France"); null when not reported. `String` */
   birth_country?: string | null;
   /** Jersey number worn by the player. `String` */
   jersey?: string | null;
@@ -3495,7 +3495,7 @@ export interface LoadNbaPlayerCoreRow {
   position_display_name?: string | null;
   /** Unique identifier for college. `Int32` (an id) */
   college_id?: string | null;
-  /** `Int32` (an id) */
+  /** ESPN numeric team id of the player's current team on the athlete profile (e.g., 13). `Int32` (an id) */
   current_team_id?: string | null;
   /** Headshot image URL. `String` */
   headshot_href?: string | null;
@@ -3537,13 +3537,13 @@ export interface LoadNbaPlayerImpactRow {
   season?: number | bigint | null;
   /** Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). `String` */
   season_type?: string | null;
-  /** Offensive regularized adjusted plus-minus per 100 possessions from the single-season ridge fit over possession-level lineup indicators, at the fixed NBA penalty described under rapm; positive means the player raised his team's scoring rate while on offense. `Float64` */
+  /** Offensive regularized adjusted plus-minus per 100 possessions from the single-season ridge fit over possession-level lineup indicators, at the fixed NBA penalty described under rapm; positive means the player raised their team's scoring rate while on offense. `Float64` */
   o_rapm?: number | null;
   /** Defensive regularized adjusted plus-minus per 100 possessions, negated from the raw points-allowed coefficient so a positive value marks a defender who suppresses opponent scoring; fit at the fixed NBA penalty described under rapm. `Float64` */
   d_rapm?: number | null;
   /** Total regularized adjusted plus-minus per 100 possessions, exactly the sum of o_rapm and d_rapm. The ridge penalty is one fixed NBA value (2,683, sportsdataverse.nba.nba_rapm.RAPM_PENALTY) in every season and season type, so the scale compares across seasons (regular-season sd 1.53 to 1.99 per 100 over players with 400 possessions, 1997-2026; a shorter season, such as the 1999 lockout (1.53), shrinks harder, so part of a spread difference is sample size). Seasons published before November 2026 were fit at a per-season RidgeCV pick (1,931 or 5,179 in the regular season, up to 37,276 in the playoffs), and their spread jumps with it (sd 1.15 to 2.34): do not compare those values across seasons or with values fit at the fixed penalty. `Float64` */
   rapm?: number | null;
-  /** Number of possessions the player was on the floor on offense, the count of design-matrix rows carrying his offensive indicator and therefore the offensive-side sample size behind o_rapm. `Int64` */
+  /** Number of possessions the player was on the floor on offense, the count of design-matrix rows carrying their offensive indicator and therefore the offensive-side sample size behind o_rapm. `Int64` */
   off_poss?: number | bigint | null;
   /** Number of possessions the player was on the floor on defense, the sample size behind d_rapm; it tracks off_poss almost exactly because substitutions rarely split an offense-defense pair. `Int64` */
   def_poss?: number | bigint | null;
@@ -3563,15 +3563,15 @@ export interface LoadNbaPlayerImpactRow {
   min?: number | null;
   /** Games played. `Int64` */
   gp?: number | bigint | null;
-  /** Offensive box plus-minus per 100 possessions for this season and season type only, team-adjusted on its own so a team's minute-weighted obpm is its offensive rating minus the league's, divided by 5 (a traded player counted with his first team; league minute-weighted mean near 0). Releases fit before sportsdataverse-py #1148 put the whole team adjustment here (regular-season league minute-weighted mean about -2.9). `Float64` */
+  /** Offensive box plus-minus per 100 possessions for this season and season type only, team-adjusted on its own so a team's minute-weighted obpm is its offensive rating minus the league's, divided by 5 (a traded player counted with their first team; league minute-weighted mean near 0). Releases fit before sportsdataverse-py #1148 put the whole team adjustment here (regular-season league minute-weighted mean about -2.9). `Float64` */
   obpm?: number | null;
   /** Defensive box plus-minus per 100 possessions for this season and season type only: bpm minus obpm, so a team's minute-weighted dbpm is (the league's offensive rating minus its defensive rating) / 5, positive for a good defense (league minute-weighted mean near 0). Releases fit before sportsdataverse-py #1148 left it unadjusted (regular-season league minute-weighted mean about +2.9, mostly positive). `Float64` */
   dbpm?: number | null;
-  /** Box plus-minus (BPM 2.0) per 100 possessions for this season and season type only, not a career value: the box-score estimate of total impact. The team adjustment makes a team's minute-weighted bpm its net rating per 100 divided by 5 (the five %Min slots sum to the net rating; a traded player's minutes count with the first team he appears for in the logs). Releases fit before sportsdataverse-py #1148 targeted the full net rating, five times BPM 2.0's team mean. `Float64` */
+  /** Box plus-minus (BPM 2.0) per 100 possessions for this season and season type only, not a career value: the box-score estimate of total impact. The team adjustment makes a team's minute-weighted bpm its net rating per 100 divided by 5 (the five %Min slots sum to the net rating; a traded player's minutes count with the first team they appear for in the logs). Releases fit before sportsdataverse-py #1148 targeted the full net rating, five times BPM 2.0's team mean. `Float64` */
   bpm?: number | null;
   /** Wins above replacement, computed as (rapm minus a replacement level of -2.0 per 100) times total possessions divided by 100, divided by a points-per-win constant calibrated each season by regressing team wins on full-season point margin. `Float64` */
   war?: number | null;
-  /** BOBAN Kalman-filtered skill estimate at the end of the player's observed multi-season RAPM panel, i.e. his current-form rating after aging drift and possession-weighted observation noise. `Float64` */
+  /** BOBAN Kalman-filtered skill estimate at the end of the player's observed multi-season RAPM panel, i.e. their current-form rating after aging drift and possession-weighted observation noise. `Float64` */
   boban_filtered_skill?: number | null;
   /** One-season-ahead BOBAN forecast, the filtered skill plus the empirical aging-curve drift at the player's last observed age; both season_type rows of a player-season carry the same value because the projection is not playoff-specific. `Float64` */
   boban_projected_rating?: number | null;
@@ -3583,29 +3583,29 @@ export interface LoadNbaPlayerImpactRow {
   darko_projected_rating?: number | null;
   /** Deprecated alias of boban_projected_sd, kept for one release; use that column. `Float64` */
   darko_projected_sd?: number | null;
-  /** Possessions o_rapm is measured over: off_poss, his offensive possessions. o_rapm_rank and o_rapm_pct are set only when it reaches 1,700, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions o_rapm is measured over: off_poss, their offensive possessions. o_rapm_rank and o_rapm_pct are set only when it reaches 1,700, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   o_rapm_n?: number | bigint | null;
-  /** Possessions d_rapm is measured over: def_poss, his defensive possessions. d_rapm_rank and d_rapm_pct are set only when it reaches 1,600, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions d_rapm is measured over: def_poss, their defensive possessions. d_rapm_rank and d_rapm_pct are set only when it reaches 1,600, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   d_rapm_n?: number | bigint | null;
-  /** Possessions rapm is measured over: off_poss + def_poss, his possessions at both ends. rapm_rank and rapm_pct are set only when it reaches 3,100, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions rapm is measured over: off_poss + def_poss, their possessions at both ends. rapm_rank and rapm_pct are set only when it reaches 3,100, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   rapm_n?: number | bigint | null;
-  /** Possessions o_adj_rapm is measured over: off_poss, his offensive possessions. o_adj_rapm_rank and o_adj_rapm_pct are set only when it reaches 1,700, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions o_adj_rapm is measured over: off_poss, their offensive possessions. o_adj_rapm_rank and o_adj_rapm_pct are set only when it reaches 1,700, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   o_adj_rapm_n?: number | bigint | null;
-  /** Possessions d_adj_rapm is measured over: def_poss, his defensive possessions. d_adj_rapm_rank and d_adj_rapm_pct are set only when it reaches 1,600, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions d_adj_rapm is measured over: def_poss, their defensive possessions. d_adj_rapm_rank and d_adj_rapm_pct are set only when it reaches 1,600, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   d_adj_rapm_n?: number | bigint | null;
-  /** Possessions adj_rapm is measured over: off_poss + def_poss, his possessions at both ends. adj_rapm_rank and adj_rapm_pct are set only when it reaches 3,100, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions adj_rapm is measured over: off_poss + def_poss, their possessions at both ends. adj_rapm_rank and adj_rapm_pct are set only when it reaches 3,100, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   adj_rapm_n?: number | bigint | null;
-  /** Possessions ospm is measured over: off_poss, his offensive possessions. ospm_rank and ospm_pct are set only when it reaches 1,700, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions ospm is measured over: off_poss, their offensive possessions. ospm_rank and ospm_pct are set only when it reaches 1,700, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   ospm_n?: number | bigint | null;
-  /** Possessions dspm is measured over: def_poss, his defensive possessions. dspm_rank and dspm_pct are set only when it reaches 1,600, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions dspm is measured over: def_poss, their defensive possessions. dspm_rank and dspm_pct are set only when it reaches 1,600, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   dspm_n?: number | bigint | null;
-  /** Possessions spm is measured over: off_poss + def_poss, his possessions at both ends. spm_rank and spm_pct are set only when it reaches 3,100, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions spm is measured over: off_poss + def_poss, their possessions at both ends. spm_rank and spm_pct are set only when it reaches 3,100, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   spm_n?: number | bigint | null;
-  /** Possessions obpm is measured over: off_poss, his offensive possessions. obpm_rank and obpm_pct are set only when it reaches 1,700, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions obpm is measured over: off_poss, their offensive possessions. obpm_rank and obpm_pct are set only when it reaches 1,700, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   obpm_n?: number | bigint | null;
-  /** Possessions dbpm is measured over: def_poss, his defensive possessions. dbpm_rank and dbpm_pct are set only when it reaches 1,600, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions dbpm is measured over: def_poss, their defensive possessions. dbpm_rank and dbpm_pct are set only when it reaches 1,600, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   dbpm_n?: number | bigint | null;
-  /** Possessions bpm is measured over: off_poss + def_poss, his possessions at both ends. bpm_rank and bpm_pct are set only when it reaches 3,100, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
+  /** Possessions bpm is measured over: off_poss + def_poss, their possessions at both ends. bpm_rank and bpm_pct are set only when it reaches 3,100, the NBA sample at which a player's on-court rating of the same side is half signal (sportsdataverse._common.rate_gates.ON_OFF_MIN_N); a regularized or box rating is less noisy, so the gate is conservative. `Int64` */
   bpm_n?: number | bigint | null;
   /** Possessions behind war: off_poss + def_poss. war is a count, not a rate, so its rank has no sample gate. `Int64` */
   war_n?: number | bigint | null;
@@ -4297,6 +4297,682 @@ export interface LoadNbaPlayerAliasesRow {
   match_confidence?: number | null;
   /** The release asset or sportsdataverse/sdv-reference-data file the row came from. `String` */
   evidence?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaStatsDunkScores` (`nba_stats_dunk_scores`; sdv-py loader schema `load_nba_stats_dunk_scores`). */
+export interface LoadNbaStatsDunkScoresRow {
+  /** Season as its END year (2027 = the 2026-27 season), matching the asset filename; the loader's seasons argument is the START year, so seasons=2026 returns season 2027 (Int64). `Int64` */
+  season?: number | bigint | null;
+  /** Season type of the capture as the raw store's slug: regular-season or playoffs (playin / ist if ever captured); the 2026-27 asset holds regular-season rows only so far. `String` */
+  season_type?: string | null;
+  /** stats.nba.com game id as the zero-padded 10-character String ("0022600001"); its third character is the season type (2 = regular season). `String` (an id) */
+  game_id?: string | null;
+  /** Game date (calendar date, US Eastern), parsed from nba.com's M/D/YYYY string to a Date. `Date` */
+  game_date?: Date | null;
+  /** Game matchup as "AWAY @ HOME" ("ORL @ CLE"), the same string on both teams' dunks; one 2026-27 game (0022600189) reads "DEN vs. IND" instead. `String` */
+  matchup?: string | null;
+  /** Period of the dunk (1-4; 5 and up are overtimes). `Int64` */
+  period?: number | bigint | null;
+  /** Game clock (time left in the period) at the dunk: "M:SS", or "SS.s" inside the last minute ("30.4"). `String` */
+  game_clock_time?: string | null;
+  /** stats.nba.com play-by-play event number of the dunk within the game. Not unique: 21 (game_id, event_num) pairs in 2026-27 carry two different dunks by the same player. `Int64` */
+  event_num?: number | bigint | null;
+  /** stats.nba.com person id of the dunker (Int64); joins player_id / person_id in the other nba_stats_* loaders. `Int64` (an id) */
+  player_id?: string | null;
+  /** Dunker's display name ("P.J. Washington"); first_name + " " + last_name on every 2026-27 row. `String` */
+  player_name?: string | null;
+  /** Dunker's first name as nba.com ships it. `String` */
+  first_name?: string | null;
+  /** Dunker's last name as nba.com ships it. `String` */
+  last_name?: string | null;
+  /** stats.nba.com team id of the dunker's team (Int64, e.g. 1610612737 = Atlanta Hawks). `Int64` (an id) */
+  team_id?: string | null;
+  /** Nickname of the dunker's team ("Hawks"). `String` */
+  team_name?: string | null;
+  /** City or region of the dunker's team ("Atlanta", "LA"). `String` */
+  team_city?: string | null;
+  /** Three-letter abbreviation of the dunker's team ("ATL"). `String` */
+  team_abbreviation?: string | null;
+  /** nba.com's dunk score (unpublished formula), built from the jump, power, style and defensive-contest subscores; not capped at 100 (11.9-120.1 in 2026-27). `Float64` */
+  dunk_score?: number | null;
+  /** Jump component of dunk_score, on nba.com's 0-100 scale (4.8-92.7 in 2026-27). `Float64` */
+  jump_subscore?: number | null;
+  /** Power component of dunk_score, on nba.com's 0-100 scale (4.4-99.9 in 2026-27). `Float64` */
+  power_subscore?: number | null;
+  /** Style component of dunk_score, on nba.com's 0-100 scale (20.3-94.4 in 2026-27). `Float64` */
+  style_subscore?: number | null;
+  /** Defensive-contest component of dunk_score, 0-100; 0 on 1,404 of 3,226 2026-27 dunks (no contest). `Float64` */
+  defensive_contest_subscore?: number | null;
+  /** nba.com's maxBallHeight, passed through: highest point the ball reached on the dunk; unit not published (10.3-11.9 in 2026-27, consistent with feet above a 10-ft rim). `Float64` */
+  max_ball_height?: number | null;
+  /** nba.com's ballSpeedThroughRim, passed through: speed of the ball through the rim; unit not published (2.4-39.3 in 2026-27). `Float64` */
+  ball_speed_through_rim?: number | null;
+  /** nba.com's playerVertical, passed through: the dunker's vertical leap; unit not published (9.5-41.5 in 2026-27, consistent with inches). `Float64` */
+  player_vertical?: number | null;
+  /** nba.com's hangTime, passed through: time the dunker was in the air (0.18-0.70 in 2026-27, consistent with seconds). `Float64` */
+  hang_time?: number | null;
+  /** nba.com's takeoffDistance, passed through: the dunker's distance from the basket at takeoff; unit not published (0.3-10.4 in 2026-27, consistent with feet). `Float64` */
+  takeoff_distance?: number | null;
+  /** True when nba.com flags the dunk as a reverse (33 of 3,226 in 2026-27). `Boolean` */
+  reverse_dunk?: boolean | null;
+  /** True when nba.com flags a 360 dunk; false on every 2026-27 row. `Boolean` */
+  dunk360?: boolean | null;
+  /** True when nba.com flags a through-the-legs dunk; false on every 2026-27 row. `Boolean` */
+  through_the_legs?: boolean | null;
+  /** True when the dunk finished an alley-oop pass; passer_id is set on exactly these rows. `Boolean` */
+  alley_oop?: boolean | null;
+  /** True when the dunk put back a missed shot; shooter_id is set on exactly these rows. `Boolean` */
+  tip_in?: boolean | null;
+  /** True when the dunker threw the lob to himself; false on every 2026-27 row. `Boolean` */
+  self_oop?: boolean | null;
+  /** nba.com's playerRotation, passed through: the dunker's body rotation in the air, in degrees per sdv-py's dunkscoreleaders docs (1.1-169.2 in 2026-27). `Float64` */
+  player_rotation?: number | null;
+  /** nba.com's playerLateralSpeed, passed through: the dunker's sideways speed; unit not published (0.09-11.4 in 2026-27). `Float64` */
+  player_lateral_speed?: number | null;
+  /** nba.com's ballDistanceTraveled, passed through: distance the ball moved during the dunk motion; unit not published (0-6.7 in 2026-27). `Float64` */
+  ball_distance_traveled?: number | null;
+  /** nba.com's ballReachBack, passed through: how far the dunker drew the ball back; unit not published (0-2.8; 0 on 2,320 of 3,226 2026-27 dunks). `Float64` */
+  ball_reach_back?: number | null;
+  /** nba.com's totalBallAcceleration, passed through: the ball's acceleration through the dunk; unit not published (0-2.3 in 2026-27). `Float64` */
+  total_ball_acceleration?: number | null;
+  /** Hand that dunked: left, right or both. `String` */
+  dunking_hand?: string | null;
+  /** Takeoff foot: left, right or both. `String` */
+  jumping_foot?: string | null;
+  /** nba.com's passLength, passed through: length of the alley-oop pass (0-55.5 in 2026-27, consistent with feet); 0 on every dunk without a passer. `Float64` */
+  pass_length?: number | null;
+  /** Hand that caught the pass or tip: left, right or both on alley-oop and tip-in dunks; an empty string on every other dunk. `String` */
+  catching_hand?: string | null;
+  /** nba.com's catchDistance, passed through: the dunker's distance at the catch (0-6.2 in 2026-27, consistent with feet); 0 unless alley_oop or tip_in. `Float64` */
+  catch_distance?: number | null;
+  /** nba.com's lateralCatchDistance, passed through: the sideways part of catch_distance (never larger than it); 0 unless alley_oop or tip_in. `Float64` */
+  lateral_catch_distance?: number | null;
+  /** stats.nba.com person id of the alley-oop passer (Int64); null on every other dunk (nba.com's 0 is published as null). `Int64` (an id) */
+  passer_id?: string | null;
+  /** Alley-oop passer's display name; null when passer_id is null. `String` */
+  passer_name?: string | null;
+  /** Alley-oop passer's first name; null when passer_id is null. `String` */
+  passer_first_name?: string | null;
+  /** Alley-oop passer's last name; null when passer_id is null. `String` */
+  passer_last_name?: string | null;
+  /** Where the alley-oop pass left the passer's hand, as one "x,y,z" string ("354.306,-119.176,100.444"); unit not published; an empty string (not null) when there is no passer. `String` */
+  pass_release_point?: string | null;
+  /** stats.nba.com person id of the player whose missed shot the dunk tipped in (Int64); null unless tip_in (nba.com's 0 is published as null). `Int64` (an id) */
+  shooter_id?: string | null;
+  /** Display name of the player whose miss was tipped in; null when shooter_id is null. `String` */
+  shooter_name?: string | null;
+  /** First name of the player whose miss was tipped in; null when shooter_id is null. `String` */
+  shooter_first_name?: string | null;
+  /** Last name of the player whose miss was tipped in; null when shooter_id is null. `String` */
+  shooter_last_name?: string | null;
+  /** Where the tipped shot left the shooter's hand, as one "x,y,z" string; unit not published; an empty string (not null) unless tip_in. `String` */
+  shot_release_point?: string | null;
+  /** nba.com's shotLength, passed through: distance of the missed shot that was tipped in (up to 30.8 in 2026-27, consistent with feet); 0 unless tip_in. `Float64` */
+  shot_length?: number | null;
+  /** nba.com's defensiveContestLevel, passed through: how hard the dunk was contested (0-91.6 in 2026-27); it tracks defensive_contest_subscore closely (correlation 0.995). `Float64` */
+  defensive_contest_level?: number | null;
+  /** True when nba.com flags that a defender may have tried to draw a charge (2 of 3,226 in 2026-27). `Boolean` */
+  possible_attempted_charge?: boolean | null;
+  /** True when nba.com has a video clip of the dunk (3,218 of 3,226 in 2026-27). `Boolean` */
+  video_available?: boolean | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaStatsGameReportMoments` (`nba_stats_game_report_moments`; sdv-py loader schema `load_nba_stats_game_report_moments`). */
+export interface LoadNbaStatsGameReportMomentsRow {
+  /** stats.nba.com game id as the zero-padded 10-character String ("0022600001"); the reports cover preseason (001...), regular-season (002...) and NBA Cup final (006...) games. `String` (an id) */
+  game_id?: string | null;
+  /** Season as its END year (2027 = the 2026-27 season), matching the asset filename; the loader's seasons argument is the START year, so seasons=2026 returns season 2027 (Int64). `Int64` */
+  season?: number | bigint | null;
+  /** Order of the moment in the report, 1-5 (four moments on 12 of 411 2026-27 games). `Int64` */
+  rank?: number | bigint | null;
+  /** nba.com's video id (UUID) of the moment's clip; unique per row. `String` */
+  guid?: string | null;
+  /** Headline of the moment ("Saddiq Bey Finds the Mark from Three"). `String` */
+  title?: string | null;
+  /** nba.com's generated one-sentence write-up of the play. `String` */
+  summary?: string | null;
+  /** nba.com's label for the moment: Scoring (1,878 of 2,043 in 2026-27), Highlight, Momentum, Clutch, Defense, Creation or Milestone. `String` */
+  category?: string | null;
+  /** stats.nba.com play-by-play event number of the moment's play within the game. `Int64` */
+  event_num?: number | bigint | null;
+  /** stats.nba.com person id of the moment's player (Int64). `Int64` (an id) */
+  player_id?: string | null;
+  /** HLS (.m3u8) master playlist URL of the clip on videos.nba.com. `String` */
+  play_list_url?: string | null;
+  /** MP4 URL of the clip's large rendition (1280x720). `String` */
+  large_url?: string | null;
+  /** HLS (.m3u8) URL of the clip's large rendition (3500 kbps, 1280x720). `String` */
+  large_hls?: string | null;
+  /** Thumbnail image (JPG) URL of the clip's large rendition. `String` */
+  large_thumbnail?: string | null;
+  /** Clip length in milliseconds (4,266-31,166 in 2026-27); the same value in all three renditions. `Int64` */
+  large_duration?: number | bigint | null;
+  /** MP4 URL of the clip's medium rendition (960x540). `String` */
+  medium_url?: string | null;
+  /** HLS URL of the clip's medium rendition; an empty string on every 2026-27 row. `String` */
+  medium_hls?: string | null;
+  /** Thumbnail image (JPG) URL of the clip's medium rendition. `String` */
+  medium_thumbnail?: string | null;
+  /** Clip length in milliseconds (4,266-31,166 in 2026-27); the same value in all three renditions. `Int64` */
+  medium_duration?: number | bigint | null;
+  /** MP4 URL of the clip's small rendition (320x180). `String` */
+  small_url?: string | null;
+  /** HLS URL of the clip's small rendition; an empty string on every 2026-27 row. `String` */
+  small_hls?: string | null;
+  /** Thumbnail image (JPG) URL of the clip's small rendition. `String` */
+  small_thumbnail?: string | null;
+  /** Clip length in milliseconds (4,266-31,166 in 2026-27); the same value in all three renditions. `Int64` */
+  small_duration?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaStatsGameReportShots` (`nba_stats_game_report_shots`; sdv-py loader schema `load_nba_stats_game_report_shots`). */
+export interface LoadNbaStatsGameReportShotsRow {
+  /** stats.nba.com game id as the zero-padded 10-character String ("0022600001"); the reports cover preseason (001...), regular-season (002...) and NBA Cup final (006...) games. `String` (an id) */
+  game_id?: string | null;
+  /** Season as its END year (2027 = the 2026-27 season), matching the asset filename; the loader's seasons argument is the START year, so seasons=2026 returns season 2027 (Int64). `Int64` */
+  season?: number | bigint | null;
+  /** Period of the shot (1-4; 5 and up are overtimes). `Int64` */
+  period?: number | bigint | null;
+  /** Game clock (time left in the period) at the shot, "M:SS". `String` */
+  game_clock?: string | null;
+  /** Shot clock at the shot, in seconds (0-24). `Float64` */
+  shot_clock?: number | null;
+  /** Point value of the attempt: 2pt or 3pt. `String` */
+  shot_type?: string | null;
+  /** Home team's score after the shot (a made shot is counted). `Int64` */
+  home_score?: number | bigint | null;
+  /** Away team's score after the shot (a made shot is counted). `Int64` */
+  away_score?: number | bigint | null;
+  /** True when the shot went in; equals shot_result == MADE on every row. `Boolean` */
+  shot_made?: boolean | null;
+  /** nba.com's featured flag on the shot; true on every 2026-27 row. `Boolean` */
+  featured?: boolean | null;
+  /** stats.nba.com person id of the shooter (Int64); non-NBA ids appear for non-NBA clubs' players in preseason. `Int64` (an id) */
+  shooter_player_id?: string | null;
+  /** Shooter's first name. `String` */
+  shooter_first_name?: string | null;
+  /** Shooter's last name. `String` */
+  shooter_last_name?: string | null;
+  /** Shooter's first initial and last name ("S. Gilgeous-Alexander"). `String` */
+  shooter_name_i?: string | null;
+  /** stats.nba.com team id of the shooter's team (Int64; 50015 = London Lions in a 2026 preseason game). `Int64` (an id) */
+  shooter_team_id?: string | null;
+  /** City or region of the shooter's team ("Oklahoma City", "LA"). `String` */
+  shooter_team_city?: string | null;
+  /** Nickname of the shooter's team ("Thunder"). `String` */
+  shooter_team_name?: string | null;
+  /** Three-letter abbreviation of the shooter's team ("OKC"). `String` */
+  shooter_team_abbreviation?: string | null;
+  /** stats.nba.com person id of the closest defender at the release (Int64); always on the other team. `Int64` (an id) */
+  defender_player_id?: string | null;
+  /** Closest defender's first name. `String` */
+  defender_first_name?: string | null;
+  /** Closest defender's last name. `String` */
+  defender_last_name?: string | null;
+  /** Closest defender's first initial and last name. `String` */
+  defender_name_i?: string | null;
+  /** stats.nba.com team id of the closest defender's team (Int64). `Int64` (an id) */
+  defender_team_id?: string | null;
+  /** City or region of the closest defender's team. `String` */
+  defender_team_city?: string | null;
+  /** Nickname of the closest defender's team. `String` */
+  defender_team_name?: string | null;
+  /** Three-letter abbreviation of the closest defender's team. `String` */
+  defender_team_abbreviation?: string | null;
+  /** nba.com's attributes.contestDistance, passed through: distance from the closest defender to the shooter at the release; unit not published (median 34.9, max 749.5 in 2026-27). `Float64` */
+  contest_distance?: number | null;
+  /** nba.com's attributes.contestHeight, passed through: height of the closest defender's contest at the release; unit not published (median 92.1, -1.1 to 131.5 in 2026-27). `Float64` */
+  contest_height?: number | null;
+  /** nba.com's attributes.shotVertical, passed through: the shooter's vertical rise on the shot; unit not published (0-40.9 in 2026-27, 0 on 1,249 shots). `Float64` */
+  shot_vertical?: number | null;
+  /** nba.com's attributes.shooterSpeed, passed through: the shooter's speed going into the shot; unit not published (median 2.8, max 23.8 in 2026-27). `Float64` */
+  shooter_speed?: number | null;
+  /** nba.com's attributes.shotDistance, passed through: tracked distance of the shot from the basket (0-89.5 in 2026-27, consistent with feet). It does not always agree with shot_type (88 threes under 22 and 182 twos over 24 in 2026-27). `Float64` */
+  shot_distance?: number | null;
+  /** nba.com's attributes.releaseTime, passed through (0-1.0 in 2026-27, consistent with seconds); 0 on 42% of 2026-27 shots. `Float64` */
+  release_time?: number | null;
+  /** Outcome of the shot as nba.com ships it: MADE or MISS. `String` */
+  shot_result?: string | null;
+  /** nba.com's expected field-goal percentage for the shot (0-1), from its shot quality model; compare with shot_made. `Float64` */
+  exp_fg_pct?: number | null;
+  /** nba.com tracking (NGSS) event id of the shot within the game; 11 (game_id, ngss_event_id) pairs repeat in 2026-27, 10 of them identical duplicate rows. `Int64` (an id) */
+  ngss_event_id?: string | null;
+  /** Court x of the shot as the report ships it, in the report's own units (-250 to 250 in 2026-27). `Float64` */
+  x?: number | null;
+  /** Court y of the shot as the report ships it, in the report's own units (-52 to 759 in 2026-27). `Float64` */
+  y?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaStatsGameReportSpotlights` (`nba_stats_game_report_spotlights`; sdv-py loader schema `load_nba_stats_game_report_spotlights`). */
+export interface LoadNbaStatsGameReportSpotlightsRow {
+  /** stats.nba.com game id as the zero-padded 10-character String ("0022600001"); the reports cover preseason (001...), regular-season (002...) and NBA Cup final (006...) games. `String` (an id) */
+  game_id?: string | null;
+  /** Season as its END year (2027 = the 2026-27 season), matching the asset filename; the loader's seasons argument is the START year, so seasons=2026 returns season 2027 (Int64). `Int64` */
+  season?: number | bigint | null;
+  /** Spotlight module of the row: gravity, leverage or defensive. Only that module's columns are filled; the others are null. `String` */
+  module?: string | null;
+  /** Side of the game of the spotlighted player's team: home or away. `String` */
+  side?: string | null;
+  /** stats.nba.com team id of the spotlighted player's team (Int64; the defender's team on defensive rows; 50015 = London Lions in a 2026 preseason game). `Int64` (an id) */
+  team_id?: string | null;
+  /** stats.nba.com person id of the spotlighted player (Int64); the defender on defensive rows. `Int64` (an id) */
+  player_id?: string | null;
+  /** Spotlighted player's first name. `String` */
+  player_first_name?: string | null;
+  /** Spotlighted player's last name. `String` */
+  player_last_name?: string | null;
+  /** Spotlighted player's jersey number as text; null on every defensive row and on 40 leverage rows. `String` */
+  player_jersey?: string | null;
+  /** Spotlighted player's listed position ("PG", "F-C"); null on every defensive row and on some gravity and leverage rows. `String` */
+  player_position?: string | null;
+  /** nba.com's generated write-up of the spotlight; null on 40 leverage rows in 2026-27. `String` */
+  summary?: string | null;
+  /** Gravity rows: the player's average Gravity in the game, the defensive attention drawn beyond what nba.com's model expects (it matches the write-up's figure to one decimal on 752 of 756 2026-27 rows). `Float64` */
+  gravity_overall?: number | null;
+  /** Gravity rows: Gravity drawn with the ball on the perimeter (more than 20 feet out, per sdv-py's game-report docs); can be negative. `Float64` */
+  gravity_on_ball_perimeter?: number | null;
+  /** Gravity rows: Gravity drawn without the ball on the perimeter (more than 20 feet out). `Float64` */
+  gravity_off_ball_perimeter?: number | null;
+  /** Gravity rows: Gravity drawn with the ball in the interior (inside 20 feet); can be negative. `Float64` */
+  gravity_on_ball_interior?: number | null;
+  /** Gravity rows: Gravity drawn without the ball in the interior (inside 20 feet); can be negative. `Float64` */
+  gravity_off_ball_interior?: number | null;
+  /** Gravity rows: tracking frames behind the player's gravity heat maps. `Int64` */
+  gravity_frames_total?: number | bigint | null;
+  /** Gravity rows: of gravity_frames_total, the frames with the player holding the ball. `Int64` */
+  gravity_frames_on_ball?: number | bigint | null;
+  /** Gravity rows: the report's heat maps as a JSON string (grid, shape, extent, vmax and encoding per map) as the page ships them. `String` */
+  gravity_heat_maps?: string | null;
+  /** Leverage rows: the player's Total Leverage in the game (nba.com's model, unpublished formula). Most rows are a tenth of the figure the write-up quotes; 39 early-preseason rows are already on the quoted scale (up to 6.78). `Float64` */
+  leverage_overall?: number | null;
+  /** Leverage rows: leverage credited to shooting. The five components need not sum to leverage_overall. `Float64` */
+  leverage_shooting?: number | null;
+  /** Leverage rows: leverage credited to creation (self-created shots, assists and potential assists). `Float64` */
+  leverage_creation?: number | null;
+  /** Leverage rows: leverage credited to on-ball defense; can be negative. `Float64` */
+  leverage_on_ball_defense?: number | null;
+  /** Leverage rows: leverage credited to rebounding (0 or positive in 2026-27). `Float64` */
+  leverage_rebounding?: number | null;
+  /** Leverage rows: leverage credited to turnovers; 0 or negative (turnovers cost value). `Float64` */
+  leverage_turnovers?: number | null;
+  /** Defensive rows: stats.nba.com person id of the opponent the spotlighted defender guarded (Int64). `Int64` (an id) */
+  matchup_player_id?: string | null;
+  /** Defensive rows: guarded opponent's first name. `String` */
+  matchup_player_first_name?: string | null;
+  /** Defensive rows: guarded opponent's last name. `String` */
+  matchup_player_last_name?: string | null;
+  /** Defensive rows: stats.nba.com team id of the guarded opponent's team (Int64); always the other team. `Int64` (an id) */
+  matchup_team_id?: string | null;
+  /** Defensive rows: tracked time the defender spent on that opponent, "M:SS". `String` */
+  matchup_time?: string | null;
+  /** Defensive rows: the defender's total tracked defensive time in the game, "M:SS". `String` */
+  total_defense_time?: string | null;
+  /** Defensive rows: points the guarded opponent scored on field goals in the matchup. `Int64` */
+  matchup_player_points?: number | bigint | null;
+  /** Defensive rows: points the opponent's team scored on field goals while the defender guarded that player. `Int64` */
+  matchup_team_points?: number | bigint | null;
+  /** Defensive rows: guarded opponent's field goals made in the matchup. `Int64` */
+  matchup_fgm?: number | bigint | null;
+  /** Defensive rows: guarded opponent's field-goal attempts in the matchup (3 or more on every 2026-27 row). `Int64` */
+  matchup_fga?: number | bigint | null;
+  /** Defensive rows: matchup_fgm / matchup_fga as a decimal (0-1). `Float64` */
+  matchup_fg_pct?: number | null;
+  /** Defensive rows: guarded opponent's three-pointers made in the matchup. `Int64` */
+  matchup_fg3m?: number | bigint | null;
+  /** Defensive rows: guarded opponent's three-point attempts in the matchup. `Int64` */
+  matchup_fg3a?: number | bigint | null;
+  /** Defensive rows: matchup_fg3m / matchup_fg3a as a decimal (0-1). `Float64` */
+  matchup_fg3_pct?: number | null;
+  /** Defensive rows: guarded opponent's assists in the matchup. `Int64` */
+  matchup_assists?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaStatsHandleScores` (`nba_stats_handle_scores`; sdv-py loader schema `load_nba_stats_handle_scores`). */
+export interface LoadNbaStatsHandleScoresRow {
+  /** Season as its END year (2027 = the 2026-27 season), matching the asset filename; the loader's seasons argument is the START year, so seasons=2026 returns season 2027 (Int64). `Int64` */
+  season?: number | bigint | null;
+  /** Season type of the capture as the raw store's slug: regular-season or playoffs (playin / ist if ever captured); the 2026-27 asset holds regular-season rows only so far. `String` */
+  season_type?: string | null;
+  /** stats.nba.com game id as the zero-padded 10-character String ("0022600001"); its third character is the season type (2 = regular season). `String` (an id) */
+  game_id?: string | null;
+  /** Game date (calendar date, US Eastern), parsed from nba.com's M/D/YYYY string to a Date. `Date` */
+  game_date?: Date | null;
+  /** stats.nba.com team id of the home team (Int64). `Int64` (an id) */
+  home_team_id?: string | null;
+  /** City or region of the home team. `String` */
+  home_team_city?: string | null;
+  /** Nickname of the home team. `String` */
+  home_team_name?: string | null;
+  /** Three-letter abbreviation of the home team ("SAC"). `String` */
+  home_team_abbreviation?: string | null;
+  /** stats.nba.com team id of the away team (Int64). `Int64` (an id) */
+  away_team_id?: string | null;
+  /** City or region of the away team. `String` */
+  away_team_city?: string | null;
+  /** Nickname of the away team. `String` */
+  away_team_name?: string | null;
+  /** Three-letter abbreviation of the away team ("DET"). `String` */
+  away_team_abbreviation?: string | null;
+  /** Period of the handle (1-4; 5 and up are overtimes). `Int64` */
+  period?: number | bigint | null;
+  /** nba.com's possession identifier within the game (an id, not a count: 5-1,055 in 2026-27). `Int64` */
+  possession?: number | bigint | null;
+  /** Game clock when the handle starts: "M:SS", or "SS.s" inside the last minute. `String` */
+  start_game_clock?: string | null;
+  /** Game clock when the handle ends: "M:SS", or "SS.s" inside the last minute. `String` */
+  end_game_clock?: string | null;
+  /** stats.nba.com person id of the ball handler (Int64); joins player_id / person_id in the other nba_stats_* loaders. `Int64` (an id) */
+  player_id?: string | null;
+  /** Ball handler's display name. `String` */
+  player_name?: string | null;
+  /** stats.nba.com team id of the ball handler's team (Int64); always the home or the away team. `Int64` (an id) */
+  team_id?: string | null;
+  /** City or region of the ball handler's team. `String` */
+  team_city?: string | null;
+  /** Nickname of the ball handler's team. `String` */
+  team_name?: string | null;
+  /** Three-letter abbreviation of the ball handler's team ("OKC"). `String` */
+  team_abbreviation?: string | null;
+  /** nba.com's handle score for the handle (unpublished formula); 60 or more on every row (60.0-80.7 in 2026-27). `Float64` */
+  handle_score?: number | null;
+  /** Dribbles in the handle. `Int64` */
+  dribbles?: number | bigint | null;
+  /** Between-the-legs dribbles in the handle. `Int64` */
+  through_legs_count?: number | bigint | null;
+  /** Behind-the-back dribbles in the handle. `Int64` */
+  behind_back_count?: number | bigint | null;
+  /** Times the ball switched hands during the handle. `Int64` */
+  hand_switch_count?: number | bigint | null;
+  /** Dribble moves nba.com counts as maneuvers in the handle; its own count, equal to through-legs + behind-back + spins on 563 of 693 2026-27 rows. `Int64` */
+  total_maneuvers?: number | bigint | null;
+  /** Spin moves in the handle. `Int64` */
+  spin_count?: number | bigint | null;
+  /** nba.com's TOTAL_DISTANCE, passed through: distance the ball handler traveled during the handle (23.7-187.4 in 2026-27, consistent with feet). `Float64` */
+  total_distance?: number | null;
+  /** nba.com's MAX_SPEED, passed through: the ball handler's top speed in the handle; unit not published (8.2-31.3 in 2026-27, plus one 571.39 tracking outlier). `Float64` */
+  max_speed?: number | null;
+  /** Ball handler's distance from the basket when the handle starts (1.2-91.5 in 2026-27, consistent with feet on a 94-ft court). `Float64` */
+  start_distance_to_basket?: number | null;
+  /** Ball handler's distance from the basket when the handle ends (0.25-59.8 in 2026-27, consistent with feet). `Float64` */
+  end_distance_to_basket?: number | null;
+  /** end_distance_to_basket minus start_distance_to_basket (exact on every 2026-27 row); negative = the handler moved toward the basket. `Float64` */
+  net_distance_change?: number | null;
+  /** Mean distance of the primary defender during the handle (3.0-20.0 in 2026-27, consistent with feet). `Float64` */
+  avg_primary_defender_distance?: number | null;
+  /** True when nba.com flags that a defender ended up on the floor during the handle (16 of 693 in 2026-27). `Boolean` */
+  defender_on_ground?: boolean | null;
+  /** nba.com clip id (UUID) of the handle; unique per row. `String` */
+  video_guid?: string | null;
+  /** MP4 URL of the clip's small rendition (320x180) on videos.nba.com. `String` */
+  video_small_url?: string | null;
+  /** MP4 URL of the clip's medium rendition. `String` */
+  video_med_url?: string | null;
+  /** MP4 URL of the clip's large rendition. `String` */
+  video_large_url?: string | null;
+  /** Clip length in milliseconds (7,741-29,763 in 2026-27). `Int64` */
+  video_duration?: number | bigint | null;
+  /** Thumbnail image (JPG) URL of the clip's small rendition. `String` */
+  video_small_thumb?: string | null;
+  /** Thumbnail image (JPG) URL of the clip's medium rendition. `String` */
+  video_med_thumb?: string | null;
+  /** Thumbnail image (JPG) URL of the clip's large rendition. `String` */
+  video_large_thumb?: string | null;
+  /** WebVTT caption file URL of the clip. `String` */
+  video_vtt?: string | null;
+  /** SCC caption file URL of the clip; an empty string on every 2026-27 row. `String` */
+  video_scc?: string | null;
+  /** SRT caption file URL of the clip. `String` */
+  video_srt?: string | null;
+  /** HLS (.m3u8) URL of the clip's small rendition. `String` */
+  video_small_hls_url?: string | null;
+  /** HLS (.m3u8) URL of the clip's medium rendition. `String` */
+  video_med_hls_url?: string | null;
+  /** HLS (.m3u8) URL of the clip's large rendition. `String` */
+  video_large_hls_url?: string | null;
+  /** HLS (.m3u8) master playlist URL of the clip. `String` */
+  video_playlist?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaStatsShotQuality` (`nba_stats_shot_quality`; sdv-py loader schema `load_nba_stats_shot_quality`). */
+export interface LoadNbaStatsShotQualityRow {
+  /** Season as its END year (2027 = the 2026-27 season), matching the asset filename; the loader's seasons argument is the START year, so seasons=2026 returns season 2027 (Int64). `Int64` */
+  season?: number | bigint | null;
+  /** Season type of the capture as the raw store's slug: regular-season or playoffs (playin / ist if ever captured); the 2026-27 asset holds regular-season rows only so far. `String` */
+  season_type?: string | null;
+  /** stats.nba.com person id of the shooter (Int64); joins player_id / person_id in the other nba_stats_* loaders. `Int64` (an id) */
+  player_id?: string | null;
+  /** Player's first name, as the nba.com feed spells it. `String` */
+  first_name?: string | null;
+  /** Player's last name, as the nba.com feed spells it. `String` */
+  last_name?: string | null;
+  /** Player's display name; first_name + " " + last_name on every row. `String` */
+  player_name?: string | null;
+  /** Player's jersey number as text. `String` */
+  jersey_num?: string | null;
+  /** Player's listed position ("G", "F-C"). `String` */
+  position?: string | null;
+  /** stats.nba.com team id of the player's team (Int64, e.g. 1610612737 = Atlanta Hawks). `Int64` (an id) */
+  team_id?: string | null;
+  /** City or region of the player's team. `String` */
+  team_city?: string | null;
+  /** Nickname of the player's team. `String` */
+  team_name?: string | null;
+  /** Three-letter abbreviation of the player's team ("ATL"). `String` */
+  team_abbreviation?: string | null;
+  /** Mean shot quality (nba.com's modeled make probability of each shot, 0-1) over the player's field-goal attempts: the expected FG%. `Float64` */
+  avg_shot_quality?: number | null;
+  /** Mean shot quality (nba.com's modeled make probability, 0-1) of the player's made field goals. `Float64` */
+  avg_made_shot_quality?: number | null;
+  /** Mean shot quality (nba.com's modeled make probability, 0-1) of the player's missed field goals. `Float64` */
+  avg_missed_shot_quality?: number | null;
+  /** Lowest shot quality (modeled make probability, 0-1) among the player's made field goals: the hardest make. `Float64` */
+  min_shot_quality_on_make?: number | null;
+  /** Mean shot quality (modeled make probability, 0-1) of the player's two-point attempts. `Float64` */
+  avg_shot_quality_2pt?: number | null;
+  /** Mean shot quality (modeled make probability, 0-1) of the player's made two-point field goals. `Float64` */
+  avg_made_shot_quality_2pt?: number | null;
+  /** Mean shot quality (modeled make probability, 0-1) of the player's missed two-point field goals. `Float64` */
+  avg_missed_shot_quality_2pt?: number | null;
+  /** Mean shot quality (modeled make probability, 0-1) of the player's three-point attempts. 0 for a player with no three-point attempts. `Float64` */
+  avg_shot_quality_3pt?: number | null;
+  /** Mean shot quality (modeled make probability, 0-1) of the player's made three-point field goals. `Float64` */
+  avg_made_shot_quality_3pt?: number | null;
+  /** Mean shot quality (modeled make probability, 0-1) of the player's missed three-point field goals. `Float64` */
+  avg_missed_shot_quality_3pt?: number | null;
+  /** Two-point field goals made in the season type. `Int64` */
+  fg2m?: number | bigint | null;
+  /** Rank of fg2m among the season type's rows (1 = the most). Correct on the 2026-27 rows, but the producer docs report nba.com filled the 2025-26 playoff rows with the fg2a rank (equal to fg2a_rank); rank fg2m yourself there. `Int64` */
+  fg2m_rank?: number | bigint | null;
+  /** Two-point field goals attempted in the season type. `Int64` */
+  fg2a?: number | bigint | null;
+  /** Rank of fg2a among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg2a_rank?: number | bigint | null;
+  /** Three-point field goals made in the season type. `Int64` */
+  fg3m?: number | bigint | null;
+  /** Rank of fg3m among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg3m_rank?: number | bigint | null;
+  /** Three-point field goals attempted in the season type (0 for a few players). `Int64` */
+  fg3a?: number | bigint | null;
+  /** Rank of fg3a among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg3a_rank?: number | bigint | null;
+  /** Field goals made in the season type (fg2m + fg3m). `Int64` */
+  fgm?: number | bigint | null;
+  /** Rank of fgm among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fgm_rank?: number | bigint | null;
+  /** Field goals attempted in the season type (fg2a + fg3a); the endpoint lists only players above a server-side volume bar. `Int64` */
+  fga?: number | bigint | null;
+  /** Rank of fga among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fga_rank?: number | bigint | null;
+  /** Field-goal percentage, fgm / fga, as a decimal (0-1). `Float64` */
+  fg_pct?: number | null;
+  /** fg_pct minus avg_shot_quality (to within 0.001): positive = the player made more than the shots' difficulty predicts. `Float64` */
+  fg_pct_above_expected?: number | null;
+  /** Three-point percentage, fg3m / fg3a, as a decimal (0-1); 0 when fg3a is 0. `Float64` */
+  fg3_pct?: number | null;
+  /** fg3_pct minus avg_shot_quality_3pt (to within 0.001): three-point shooting above the threes' expected rate. `Float64` */
+  fg3_pct_above_expected?: number | null;
+  /** nba.com's AVGDEFENSIVEHANDHEIGHT, passed through: mean height of the closest defender's hand at the player's shots; unit not published (75.6-93.1 in 2026-27, consistent with inches). `Float64` */
+  avg_defensive_hand_height?: number | null;
+  /** nba.com's AVGDEFENDERBALLDISTANCE, passed through: mean distance from the closest defender to the ball at the player's shots; unit not published (32.5-67.5 in 2026-27). `Float64` */
+  avg_defender_ball_distance?: number | null;
+  /** nba.com's AVGSHOOTERSPEED, passed through: the shooter's mean speed at the shot; unit not published (2.8-8.6 in 2026-27). `Float64` */
+  avg_shooter_speed?: number | null;
+  /** Mean shooter body rotation at the shot, in degrees. 0.0 on every 2025-26 and 2026-27 row: nba.com does not fill it, so avg_rotation_degrees_rank is 1 for everyone. `Float64` */
+  avg_rotation_degrees?: number | null;
+  /** Mean defender pressure score on the player's attempts, nba.com's own composite (unpublished formula; 0.78-0.87 in 2026-27). `Float64` */
+  avg_defender_pressure_score?: number | null;
+  /** Rank of avg_shot_quality among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_shot_quality_rank?: number | bigint | null;
+  /** Rank of avg_made_shot_quality among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_made_shot_quality_rank?: number | bigint | null;
+  /** Rank of avg_missed_shot_quality among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_missed_shot_quality_rank?: number | bigint | null;
+  /** Rank of min_shot_quality_on_make among the season type's rows (1 = the lowest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  min_shot_quality_on_make_rank?: number | bigint | null;
+  /** Rank of avg_shot_quality_2pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_shot_quality_2pt_rank?: number | bigint | null;
+  /** Rank of avg_made_shot_quality_2pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_made_shot_quality_2pt_rank?: number | bigint | null;
+  /** Rank of avg_missed_shot_quality_2pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_missed_shot_quality_2pt_rank?: number | bigint | null;
+  /** Rank of avg_shot_quality_3pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_shot_quality_3pt_rank?: number | bigint | null;
+  /** Rank of avg_made_shot_quality_3pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_made_shot_quality_3pt_rank?: number | bigint | null;
+  /** Rank of avg_missed_shot_quality_3pt among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_missed_shot_quality_3pt_rank?: number | bigint | null;
+  /** Rank of fg_pct among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg_pct_rank?: number | bigint | null;
+  /** Rank of fg_pct_above_expected among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg_pct_above_expected_rank?: number | bigint | null;
+  /** Rank of fg3_pct among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg3_pct_rank?: number | bigint | null;
+  /** Rank of fg3_pct_above_expected among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg3_pct_above_expected_rank?: number | bigint | null;
+  /** Rank of avg_defensive_hand_height among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_defensive_hand_height_rank?: number | bigint | null;
+  /** Rank of avg_defender_ball_distance among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_defender_ball_distance_rank?: number | bigint | null;
+  /** Rank of avg_shooter_speed among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_shooter_speed_rank?: number | bigint | null;
+  /** Rank of avg_rotation_degrees among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. 1 on every row while avg_rotation_degrees is all 0.0. `Int64` */
+  avg_rotation_degrees_rank?: number | bigint | null;
+  /** Rank of avg_defender_pressure_score among the season type's rows (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  avg_defender_pressure_score_rank?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nba.loadNbaStatsZoneDefense` (`nba_stats_zone_defense`; sdv-py loader schema `load_nba_stats_zone_defense`). */
+export interface LoadNbaStatsZoneDefenseRow {
+  /** Season as its END year (2027 = the 2026-27 season), matching the asset filename; the loader's seasons argument is the START year, so seasons=2026 returns season 2027 (Int64). `Int64` */
+  season?: number | bigint | null;
+  /** Season type of the capture as the raw store's slug: regular-season or playoffs (playin / ist if ever captured); the 2026-27 asset holds regular-season rows only so far. `String` */
+  season_type?: string | null;
+  /** Which side the row measures: defense = the team playing zone on its defensive possessions; offense = the team on offense against opponents' zones. Each team has one row per type per season type. `String` */
+  type?: string | null;
+  /** stats.nba.com team id (Int64, e.g. 1610612737 = Atlanta Hawks). `Int64` (an id) */
+  team_id?: string | null;
+  /** Team city or region ("Atlanta", "LA"). `String` */
+  team_city?: string | null;
+  /** Team nickname ("Hawks"). `String` */
+  team_name?: string | null;
+  /** Three-letter team abbreviation ("ATL"). `String` */
+  team_abbreviation?: string | null;
+  /** Games the team played in the season type. `Int64` */
+  gp?: number | bigint | null;
+  /** Total possessions in the sample: the team's defensive possessions when type is defense, its offensive possessions when offense. `Int64` */
+  poss?: number | bigint | null;
+  /** Possessions with a zone defense on the floor: the team's own zone when type is defense, opponents' zones when offense. `Int64` */
+  poss_zone?: number | bigint | null;
+  /** poss_zone / poss as a decimal (0.003-0.082 in 2026-27). `Float64` */
+  pct_poss_zone?: number | null;
+  /** Points scored on the zone possessions. `Int64` */
+  poss_zone_pts?: number | bigint | null;
+  /** Points per zone possession, poss_zone_pts / poss_zone. `Float64` */
+  pts_per_poss_zone?: number | null;
+  /** Two-point field-goal attempts as a share of zone possessions, as a decimal; with the three-point share and the turnover share it sums to less than 1. `Float64` */
+  pct_fga_2pt_zone?: number | null;
+  /** Three-point field-goal attempts as a share of zone possessions, as a decimal. `Float64` */
+  pct_fga_3pt_zone?: number | null;
+  /** Turnovers per zone possession, as a decimal. `Float64` */
+  pct_tov_zone?: number | null;
+  /** Defensive rebound percentage on zone possessions, as a decimal (1 - oreb_pct_zone on every 2026-27 row). `Float64` */
+  dreb_pct_zone?: number | null;
+  /** Offensive rebound percentage on zone possessions, as a decimal. `Float64` */
+  oreb_pct_zone?: number | null;
+  /** Field-goal percentage on zone possessions, as a decimal. `Float64` */
+  fg_pct_zone?: number | null;
+  /** Three-point percentage on zone possessions, as a decimal. `Float64` */
+  fg3_pct_zone?: number | null;
+  /** Share of possessions with no zone on the floor, as a decimal (1 - pct_poss_zone). `Float64` */
+  pct_poss_no_zone?: number | null;
+  /** Points per no-zone (man-to-man or other) possession. `Float64` */
+  pts_per_poss_no_zone?: number | null;
+  /** Two-point field-goal attempts as a share of no-zone (man-to-man or other) possessions, as a decimal; with the three-point share and the turnover share it sums to less than 1. `Float64` */
+  pct_fga_2pt_no_zone?: number | null;
+  /** Three-point field-goal attempts as a share of no-zone (man-to-man or other) possessions, as a decimal. `Float64` */
+  pct_fga_3pt_no_zone?: number | null;
+  /** Turnovers per no-zone (man-to-man or other) possession, as a decimal. `Float64` */
+  pct_tov_no_zone?: number | null;
+  /** Defensive rebound percentage on no-zone (man-to-man or other) possessions, as a decimal (1 - oreb_pct_no_zone on every 2026-27 row). `Float64` */
+  dreb_pct_no_zone?: number | null;
+  /** Offensive rebound percentage on no-zone (man-to-man or other) possessions, as a decimal. `Float64` */
+  oreb_pct_no_zone?: number | null;
+  /** Field-goal percentage on no-zone (man-to-man or other) possessions, as a decimal. `Float64` */
+  fg_pct_no_zone?: number | null;
+  /** Three-point percentage on no-zone (man-to-man or other) possessions, as a decimal. `Float64` */
+  fg3_pct_no_zone?: number | null;
+  /** Rank of gp among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  gp_rank?: number | bigint | null;
+  /** Rank of pct_poss_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  pct_poss_zone_rank?: number | bigint | null;
+  /** Rank of pts_per_poss_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  pts_per_poss_zone_rank?: number | bigint | null;
+  /** Rank of pct_fga_2pt_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  pct_fga_2pt_zone_rank?: number | bigint | null;
+  /** Rank of pct_fga_3pt_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  pct_fga_3pt_zone_rank?: number | bigint | null;
+  /** Rank of pct_tov_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  pct_tov_zone_rank?: number | bigint | null;
+  /** Rank of dreb_pct_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  dreb_pct_zone_rank?: number | bigint | null;
+  /** Rank of oreb_pct_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  oreb_pct_zone_rank?: number | bigint | null;
+  /** Rank of fg_pct_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg_pct_zone_rank?: number | bigint | null;
+  /** Rank of fg3_pct_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg3_pct_zone_rank?: number | bigint | null;
+  /** Rank of pct_poss_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  pct_poss_no_zone_rank?: number | bigint | null;
+  /** Rank of pts_per_poss_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  pts_per_poss_no_zone_rank?: number | bigint | null;
+  /** Rank of pct_fga_2pt_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  pct_fga_2pt_no_zone_rank?: number | bigint | null;
+  /** Rank of pct_fga_3pt_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  pct_fga_3pt_no_zone_rank?: number | bigint | null;
+  /** Rank of pct_tov_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  pct_tov_no_zone_rank?: number | bigint | null;
+  /** Rank of dreb_pct_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  dreb_pct_no_zone_rank?: number | bigint | null;
+  /** Rank of oreb_pct_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  oreb_pct_no_zone_rank?: number | bigint | null;
+  /** Rank of fg_pct_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg_pct_no_zone_rank?: number | bigint | null;
+  /** Rank of fg3_pct_no_zone among the rows of the same season type and type (1 = the highest value; tied values share a rank), as nba.com ranks it. `Int64` */
+  fg3_pct_no_zone_rank?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

@@ -380,7 +380,7 @@ export interface NhlStatsRestShiftchartsRow {
   duration?: string | null;
   /** Shift end time (MM:SS countdown clock). Schema `character`. */
   end_time?: string | null;
-  /** Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  /** Text description of an event tied to the shift record, such as a goal. Null when no event is associated with the shift. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   event_description?: unknown;
   /** Serialized details describing the on-ice event associated with the shift, such as play type and participants. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   event_details?: unknown;

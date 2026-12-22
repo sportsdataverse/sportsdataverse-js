@@ -646,7 +646,7 @@ export interface NhlEdgeSkaterComparisonRow {
   player_team_slug?: string | null;
   /** Skater's single highest recorded shot speed in miles per hour for the season. Schema `double`. */
   shot_speed_details_top_shot_speed_imperial?: number | null;
-  /** Skater's single highest recorded shot speed in kilometres per hour for the season. Schema `double`. */
+  /** Skater's single highest recorded shot speed in kilometers per hour for the season. Schema `double`. */
   shot_speed_details_top_shot_speed_metric?: number | null;
   /** Skater's first name as displayed in the top-shot-speed overlay. Schema `character`. */
   shot_speed_details_top_shot_speed_overlay_player_first_name_default?: string | null;
@@ -676,7 +676,7 @@ export interface NhlEdgeSkaterComparisonRow {
   shot_speed_details_top_shot_speed_overlay_game_type?: number | null;
   /** Skater's average shot speed in miles per hour, measured by NHL EDGE puck-tracking. Schema `double`. */
   shot_speed_details_avg_shot_speed_imperial?: number | null;
-  /** Skater's average shot speed in kilometres per hour, measured by NHL EDGE puck-tracking. Schema `double`. */
+  /** Skater's average shot speed in kilometers per hour, measured by NHL EDGE puck-tracking. Schema `double`. */
   shot_speed_details_avg_shot_speed_metric?: number | null;
   /** Number of shot attempts the skater recorded at speeds exceeding 100 mph. Schema `integer`. */
   shot_speed_details_shot_attempts_over100?: number | null;
@@ -688,7 +688,7 @@ export interface NhlEdgeSkaterComparisonRow {
   shot_speed_details_shot_attempts70_to80?: number | null;
   /** Skater's single highest skating speed recorded during the season, in miles per hour. Schema `double`. */
   skating_speed_details_max_skating_speed_imperial?: number | null;
-  /** Skater's single highest skating speed recorded during the season, in kilometres per hour. Schema `double`. */
+  /** Skater's single highest skating speed recorded during the season, in kilometers per hour. Schema `double`. */
   skating_speed_details_max_skating_speed_metric?: number | null;
   /** Skater's first name as displayed in the top-skating-speed overlay. Schema `character`. */
   skating_speed_details_max_skating_speed_overlay_player_first_name_default?: string | null;
@@ -724,15 +724,15 @@ export interface NhlEdgeSkaterComparisonRow {
   skating_speed_details_bursts18_to20?: number | null;
   /** Total cumulative skating distance the skater covered across all games in the season, in miles. Schema `double`. */
   skating_distance_details_distance_total_imperial?: number | null;
-  /** Total cumulative skating distance the skater covered across all games in the season, in kilometres. Schema `double`. */
+  /** Total cumulative skating distance the skater covered across all games in the season, in kilometers. Schema `double`. */
   skating_distance_details_distance_total_metric?: number | null;
   /** Skater's average skating distance per 60 minutes of ice time during the season, in miles. Schema `double`. */
   skating_distance_details_distance_per60_imperial?: number | null;
-  /** Skater's average skating distance per 60 minutes of ice time during the season, in kilometres. Schema `double`. */
+  /** Skater's average skating distance per 60 minutes of ice time during the season, in kilometers. Schema `double`. */
   skating_distance_details_distance_per60_metric?: number | null;
   /** Greatest total distance the skater covered in any single game during the season, in miles. Schema `double`. */
   skating_distance_details_distance_max_game_imperial?: number | null;
-  /** Greatest total distance the skater covered in any single game during the season, in kilometres. Schema `double`. */
+  /** Greatest total distance the skater covered in any single game during the season, in kilometers. Schema `double`. */
   skating_distance_details_distance_max_game_metric?: number | null;
   /** Skater's first name as displayed in the single-game maximum distance overlay. Schema `character`. */
   skating_distance_details_distance_max_game_overlay_player_first_name_default?: string | null;
@@ -762,7 +762,7 @@ export interface NhlEdgeSkaterComparisonRow {
   skating_distance_details_distance_max_game_overlay_game_type?: number | null;
   /** Greatest distance the skater covered in any single period during the season, in miles. Schema `double`. */
   skating_distance_details_distance_max_period_imperial?: number | null;
-  /** Greatest distance the skater covered in any single period during the season, in kilometres. Schema `double`. */
+  /** Greatest distance the skater covered in any single period during the season, in kilometers. Schema `double`. */
   skating_distance_details_distance_max_period_metric?: number | null;
   /** Skater's first name as displayed in the single-period maximum distance overlay. Schema `character`. */
   skating_distance_details_distance_max_period_overlay_player_first_name_default?: string | null;
@@ -1156,7 +1156,7 @@ export interface NhlEdgeSkaterLandingRow {
   leaders_total_distance_skated_player_team_team_logo_dark?: string | null;
   /** Cumulative skating distance (in miles) recorded by the total distance skated leaderboard leader, per NHL EDGE tracking. Schema `double`. */
   leaders_total_distance_skated_distance_skated_imperial?: number | null;
-  /** Cumulative skating distance (in kilometres) recorded by the total distance skated leaderboard leader, per NHL EDGE tracking. Schema `double`. */
+  /** Cumulative skating distance (in kilometers) recorded by the total distance skated leaderboard leader, per NHL EDGE tracking. Schema `double`. */
   leaders_total_distance_skated_distance_skated_metric?: number | null;
   /** Unique NHL identifier for the skater who recorded the highest single-game skating distance. Schema `integer` (an id). */
   leaders_distance_max_game_player_id?: string | null;
@@ -1186,7 +1186,7 @@ export interface NhlEdgeSkaterLandingRow {
   leaders_distance_max_game_player_team_team_logo_dark?: string | null;
   /** Farthest single-game skating distance (in miles) recorded by the distance-max-game leaderboard leader, per NHL EDGE tracking. Schema `double`. */
   leaders_distance_max_game_distance_skated_imperial?: number | null;
-  /** Farthest single-game skating distance (in kilometres) recorded by the distance-max-game leaderboard leader, per NHL EDGE tracking. Schema `double`. */
+  /** Farthest single-game skating distance (in kilometers) recorded by the distance-max-game leaderboard leader, per NHL EDGE tracking. Schema `double`. */
   leaders_distance_max_game_distance_skated_metric?: number | null;
   /** First name of the skater displayed in the distance-max-game game overlay, in the default language. Schema `character`. */
   leaders_distance_max_game_overlay_player_first_name_default?: string | null;

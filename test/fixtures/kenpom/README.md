@@ -12,3 +12,20 @@ only enough rows to pin parsing behaviour are committed.
 (`sportsdataverse/mbb/kenpom_runtime.py` + `_html_tables.py`, same pin, pandas
 3.0.4 / lxml 6.1.1 / bs4 4.15.0) run on the HTML, written as
 `{table_key: {columns, rows}}`.
+
+`box.json`, `team.json`, `win_probability.json` — copied verbatim from
+sportsdataverse-py `tests/fixtures/kenpom/` at
+`3fa88e8fe803ecd8bad145dc05a7e02247d70789`; each file is the page's HTML as one JSON string.
+
+| file | page |
+|---|---|
+| `box.json` | `https://kenpom.com/box.php?g=1097&y=2025` |
+| `team.json` | `https://kenpom.com/team.php?team=Duke&y=2025` (8 rows per table; it keeps the depth-chart script) |
+| `win_probability.json` | `https://kenpom.com/winprob.php?g=3577&y=2025` (Kansas at Baylor, 2025-02-01; only the `var dataset` script) |
+
+`<name>.py.json` — sdv-py's tables for that page at the same pin, written as
+`{table_key: {columns, rows}}` like the golden master above.
+
+`subscription_lapsed_notice.html` — verbatim from the same directory. sdv-py built it by
+hand from the notice KenPom serves a lapsed account (HTTP 200, no data table, no password
+field); it is not a byte capture, and holds no account details.

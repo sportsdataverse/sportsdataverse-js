@@ -243,3 +243,25 @@ entries:
       active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or
       leave `active` out for the old result.
     changelog_anchor: espn_league_players_index-active-null-sends-no-active
+  - version: Unreleased
+    surface: espn
+    title: "`espn_<league>_game_propbets` requires `provider_id`"
+    note: >-
+      It requests one sportsbook's prop bets, `.../odds/{provider_id}/propBets` (sdv-py #1676; 100 is
+      DraftKings). A call without `provider_id` is a TypeScript type error; the old route always
+      answered 404.
+    changelog_anchor: espn_league_game_propbets-requires-provider_id
+  - version: Unreleased
+    surface: espn
+    title: "`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat"
+    note: >-
+      They gave one row per passer (or one row in all) with the stats in JSON-text `splits_*` columns
+      (sdv-py #1676). Raw mode is unchanged.
+    changelog_anchor: espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat
+  - version: Unreleased
+    surface: flat:kenpom
+    title: "KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text"
+    note: >-
+      Box-score and roster tables: read `row.jersey` where you read `row.column_0`. Depth chart:
+      `player_id` and `number` are text (sdv-py #1676). Raw mode is unchanged.
+    changelog_anchor: kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text

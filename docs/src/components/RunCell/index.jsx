@@ -259,6 +259,12 @@ function RunCellInner({ league, endpoint, params: seedParams, parsed, section: i
       if (!key) return { error: 'No parser registered for this endpoint.' };
       const out = parseEndpoint(sel.kind, key, rawData, undefined, sel.lg?.sport);
       if (out == null) return { error: 'No parser registered for this endpoint.' };
+      // a parser that returns several tables (ESPN athlete_bio, KenPom, PFF)
+      if (!Array.isArray(out)) {
+        const sections = Object.keys(out);
+        const active = sections.includes(section) ? section : sections[0];
+        return { kind: 'summary', sections, active, rows: active ? out[active] : [] };
+      }
       return { kind: 'table', rows: out };
     } catch (e) {
       return { error: String(e.message || e) };
@@ -371,7 +377,7 @@ function RunCellInner({ league, endpoint, params: seedParams, parsed, section: i
             className={styles.sectionSelect}
             value={parsedView.active || ''}
             onChange={(e) => setSection(e.target.value)}
-            title="Pick a summary sub-frame"
+            title="Pick a table"
           >
             {parsedView.sections.map((s) => (
               <option key={s} value={s}>
@@ -423,7 +429,7 @@ function RunCellInner({ league, endpoint, params: seedParams, parsed, section: i
  *   - endpoint (string, required)  "espn:<short>" or "flat:<api>:<short>"
  *   - params   (object)            default param values, e.g. {{ team_id: 13 }}
  *   - parsed   (bool)              render a tidy table via parseEndpoint
- *   - section  (string)            initial sub-frame for the ESPN summary dispatcher
+ *   - section  (string)            initial table of a parser that returns several (ESPN summary, player_bio)
  *   - title    (string)            optional heading above the cell
  */
 export default function RunCell(props) {

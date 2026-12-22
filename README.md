@@ -23,11 +23,11 @@ data: the cross-league ESPN API, the leagues' own live APIs, a set of cross-spor
 providers, and the published SportsDataverse / nflverse release datasets — with one
 parser layer, one error vocabulary and TypeScript types for every call.
 
-- **127 ESPN endpoints** on **42 leagues**: one call shape everywhere; a few are scoped (NCAA, football, MLB, golf), and lacrosse and golf expose a subset.
-- **1079 flat-API wrappers across 27 families** — 14 league families on their league
+- **129 ESPN endpoints** on **42 leagues**: one call shape everywhere; a few are scoped (NCAA, football, MLB, golf), and lacrosse and golf expose a subset.
+- **1080 flat-API wrappers across 27 families** — 14 league families on their league
   namespace (MLB Stats, Statcast, NHL ×4, NFL.com, stats.nba.com, …) and 13 provider
   families on their own (HockeyTech, The Odds API, CBS, Fox, Yahoo, 247Sports, On3, …).
-- **370 dataset loaders** (`load*`) that read the release parquet directly.
+- **441 dataset loaders** (`load*`) that read the release parquet directly.
 - `{ parsed: true }` on any wrapper → tidy, snake_cased rows, typed where verified.
 
 It is the Node.js sister to [`sportsdataverse-py`](https://py.sportsdataverse.org/) and the
@@ -59,18 +59,18 @@ and `playwright` (the NFL Pro email / password login).
 
 | Source | Host | Families (wrappers) | Where | Auth |
 |---|---|---|---|---|
-| ESPN | `site.api.espn.com`, `sports.core.api.espn.com`, `site.web.api.espn.com`, fitt v3, `cdn.espn.com` | `site_v2` 26 · `core_v2` 90 · `web_v3` 5 · `fitt_v3` 1 · `cdn` 5 shorts | every league namespace (`sdv.nba` … `sdv.wwc`), 42 leagues | none |
+| ESPN | `site.api.espn.com`, `sports.core.api.espn.com`, `site.web.api.espn.com`, fitt v3, `cdn.espn.com` | `site_v2` 25 · `core_v2` 92 · `web_v3` 6 · `fitt_v3` 1 · `cdn` 5 shorts | every league namespace (`sdv.nba` … `sdv.wwc`), 42 leagues | none |
 | MLB Stats API | `statsapi.mlb.com` | `mlb` 78 | `sdv.mlb` | none |
 | Baseball Savant / Statcast | `baseballsavant.mlb.com` | `mlb_statcast` 39 (+ the date-chunked search) | `sdv.mlb` | none |
-| NHL | `api-web.nhle.com`, `api.nhle.com/stats/rest`, `records.nhl.com` | `nhl_api_web` 27 · `nhl_edge` 35 · `nhl_stats_rest` 21 · `nhl_records` 44 | `sdv.nhl` | none |
+| NHL | `api-web.nhle.com`, `api.nhle.com/stats/rest`, `records.nhl.com` | `nhl_api_web` 38 · `nhl_edge` 35 · `nhl_stats_rest` 21 · `nhl_records` 44 | `sdv.nhl` | none |
 | NFL.com "Shield" | `api.nfl.com` | `nfl_api` 15 | `sdv.nfl` | anonymous bearer token, minted for you |
 | PFF Developer API | `api.pff.com` | `pff_api` 68 | `sdv.nfl` | your API key |
 | NFL Pro | `pro.nfl.com` | `nfl_pro` 16 | `sdv.nfl` | NFL+ token, or email / password login (`playwright`) |
-| stats.nba.com / stats.wnba.com | `stats.nba.com`, `stats.wnba.com` | `nba_stats` 128 · `wnba_stats` 111 | `sdv.nba`, `sdv.wnba` (G League + Summer League via `league_id`) | none; needs `impit` (hangs on datacenter IPs) |
+| stats.nba.com / stats.wnba.com | `stats.nba.com`, `stats.wnba.com` | `nba_stats` 135 · `wnba_stats` 113 | `sdv.nba`, `sdv.wnba` (G League + Summer League via `league_id`) | none; needs `impit` (hangs on datacenter IPs) |
 | KenPom | `kenpom.com` | `kenpom` 30 | `sdv.mbb` | subscription login; needs `impit` |
 | BartTorvik / T-Rank | `barttorvik.com` | `torvik` 5 · `bart_wbb` 1 | `sdv.torvik` | none |
 | MLS / NWSL stats | `stats-api.mlssoccer.com`, `api-sdp.nwslsoccer.com` | `mls_api` 12 · `nwsl_api` 9 | `sdv.mls`, `sdv.nwsl` | none (site `Referer` sent) |
-| American Soccer Analysis | `app.americansocceranalysis.com` | `asa` 15 | `sdv.asa` | none |
+| American Soccer Analysis | `app.americansocceranalysis.com` | `asa` 16 | `sdv.asa` | none |
 | The Odds API | `api.the-odds-api.com` | `odds_api` 10 | `sdv.odds` | your `api_key` |
 | 247Sports | `ipa.247sports.com`, `247sports.com` | `sports247` 12 · `sports247_site_pages` 35 (`recruiting` 25, deprecated) | `sdv.sports247` (`sdv.recruiting`) | free guest JWT, minted for you; needs `impit` |
 | On3 | `api.on3.com` | `on3` 78 | `sdv.on3` | none |
@@ -78,7 +78,7 @@ and `playwright` (the NFL Pro email / password login).
 | Fox Sports | `api.foxsports.com` | `fox` 38 | `sdv.fox` | public `apikey`, defaulted |
 | Yahoo Sports | `graphite-secure.sports.yahoo.com`, `api-secure.sports.yahoo.com` | `yahoo` 107 · `yahoo_scores` 2 | `sdv.yahoo` | none |
 | HockeyTech / LeagueStat | `lscluster.hockeytech.com` | `hockeytech` 16 + shifts / TOI / Corsi analytics | `sdv.hockeytech` (PWHL, AHL, OHL, WHL, QMJHL + 15 more: 20 leagues) | none (per-league public keys) |
-| Release datasets | GitHub release parquet (`sportsdataverse-data`, nflverse) | 370 `load*` loaders | `sdv.cfb` 79 · `nba` 58 · `wnba` 42 · `mlb` 37 · `mbb` 36 · `wbb` 36 · `nfl` 32 · `nhl` 29 · `pwhl` 21 | none |
+| Release datasets | GitHub release parquet (`sportsdataverse-data`, nflverse) | 441 `load*` loaders | `sdv.cfb` 97 · `nba` 65 · `nfl` 64 · `wnba` 43 · `mlb` 41 · `nhl` 38 · `mbb` 36 · `wbb` 36 · `pwhl` 21 | none |
 
 The same table, per league, is on each league's reference page; `npm run codegen` prints
 the counts. The pre-3.0 hand-written methods (`sdv.nba.getPlayByPlay(id)` and friends)
@@ -152,7 +152,7 @@ await sdv.fox.foxApiScoreboard({ parsed: true });
 
 ### Dataset loaders
 
-The 370 `load*` functions (one per entry of sportsdataverse-py's `releases.yaml`) read the
+The 441 `load*` functions (one per entry of sportsdataverse-py's `releases.yaml`) read the
 published parquet assets — play-by-play with EPA / WP, schedules, rosters, box scores,
 ratings, player value — and resolve to plain row objects with a `Load<Name>Row` type:
 
@@ -249,7 +249,7 @@ drift gate (`npm run codegen:check`) in CI. Five surfaces, each documented under
 [How this library is built](https://js.sportsdataverse.org/docs/architecture/):
 
 - **ESPN, vendored** — sdv-py's `espn_*.yaml` (copied at a pinned commit by `npm run vendor`,
-  hash-locked) → `src/generated/espn/<league>.ts`, 127 endpoints × 42 leagues.
+  hash-locked) → `src/generated/espn/<league>.ts`, 129 endpoints × 42 leagues.
 - **Native families, vendored** — sdv-py's `<family>.yaml` + returns schemas → `src/generated/flat/*.ts` (23 families).
 - **Native families, JS-owned** — `tools/codegen/endpoints/{hockeytech,odds_api,yahoo_scores,recruiting}.yaml`, edited here.
 - **Dataset loaders** — sdv-py's `releases.yaml` + `loader_schemas.yaml` → `src/generated/loaders/*.ts` + `Load<Name>Row` types.

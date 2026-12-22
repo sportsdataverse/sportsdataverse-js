@@ -985,7 +985,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `stars` | integer | Star rating (2-5). |
 | `five_star_plus` | logical | Whether On3 designates the player a Five-Star Plus+ prospect. |
 | `nearly_five_star_plus` | logical | On3 flag that the player narrowly missed the Five-Star Plus+ designation. |
-| `change_1` | character | Direction of the rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artefact. |
+| `change_1` | character | Direction of the rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artifact. |
 
 **Row type:** `On3PlayerAllRankingsRow` (exported from the package root).
 
@@ -1071,8 +1071,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ranking_sport_key_2` | integer | On3 numeric key of the sport the ranking is in (json_normalize de-duplication suffix). |
 | `ranking_sport_name` | character | Name of the sport the ranking is in (e.g. Football). |
 | `ranking_year` | integer | Ranking cycle year. |
-| `change_38` | character | Direction of the On3 rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artefact. |
-| `consensus_change_41` | character | Direction of the consensus rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artefact. |
+| `change_38` | character | Direction of the On3 rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artifact. |
+| `consensus_change_41` | character | Direction of the consensus rating change since the previous update (e.g. Increase); the numeric suffix is a json_normalize de-duplication artifact. |
 
 **Row type:** `On3PlayerPersonRankingsRow` (exported from the package root).
 

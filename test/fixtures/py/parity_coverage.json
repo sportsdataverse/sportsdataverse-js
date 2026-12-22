@@ -1,16 +1,16 @@
 {
   "_doc": "Parser-parity coverage of the vendored py returns tables, written by test/parsers/parity.test.js (SDV_PARITY_WRITE=1). py_tables = documented (attached, with columns) + no_schema (attached, missing or empty schema file) + incompatible (schema_compatible: false or schema_incompatible) + overridden (parser_overrides) + overlay_schema (the overlay attaches a JS-owned schema) + undeclared (no declaration). verified = documented endpoints checked on a real sdv-py capture; generated row types are emitted only for verified_endpoints, and each listed unexercised column (null in every capture, so its type is unchecked) must be typed unknown. A kind: frames schema counts the columns of every frame, and lists its unexercised ones as <section>.<column>. One with frames_by (a single table, the frame a request parameter picks) is always unverified: a capture records no request parameter to pick it by.",
-  "source_ref": "ab566ac7ee19a1865091a40ac5a840779e7ace3c",
+  "source_ref": "3fa88e8fe803ecd8bad145dc05a7e02247d70789",
   "totals": {
-    "py_tables": 1132,
-    "documented": 647,
-    "no_schema": 78,
+    "py_tables": 1135,
+    "documented": 653,
+    "no_schema": 73,
     "incompatible": 215,
     "overridden": 26,
     "overlay_schema": 0,
-    "undeclared": 166,
-    "verified": 449,
-    "unverified": 198,
+    "undeclared": 168,
+    "verified": 459,
+    "unverified": 194,
     "unexercised_columns": 1819
   },
   "families": {
@@ -99,13 +99,13 @@
       "verified_endpoints": {}
     },
     "espn_core_v2": {
-      "py_tables": 90,
+      "py_tables": 92,
       "documented": 0,
       "no_schema": 0,
       "incompatible": 1,
       "overridden": 0,
       "overlay_schema": 0,
-      "undeclared": 89,
+      "undeclared": 91,
       "verified": 0,
       "unverified": 0,
       "verified_endpoints": {}
@@ -123,25 +123,25 @@
       "verified_endpoints": {}
     },
     "espn_site_v2": {
-      "py_tables": 26,
+      "py_tables": 25,
       "documented": 0,
       "no_schema": 0,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
-      "undeclared": 26,
+      "undeclared": 25,
       "verified": 0,
       "unverified": 0,
       "verified_endpoints": {}
     },
     "espn_web_v3": {
-      "py_tables": 5,
+      "py_tables": 6,
       "documented": 0,
       "no_schema": 0,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
-      "undeclared": 5,
+      "undeclared": 6,
       "verified": 0,
       "unverified": 0,
       "verified_endpoints": {}
@@ -490,15 +490,15 @@
       }
     },
     "nba_stats": {
-      "py_tables": 134,
-      "documented": 133,
+      "py_tables": 135,
+      "documented": 134,
       "no_schema": 0,
       "incompatible": 1,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 126,
-      "unverified": 7,
+      "verified": 134,
+      "unverified": 0,
       "verified_endpoints": {
         "alltimeleadersgrids": {
           "columns": 95,
@@ -802,6 +802,11 @@
           "exercised": 14,
           "unexercised_columns": []
         },
+        "dunkscoreleaders": {
+          "columns": 55,
+          "exercised": 55,
+          "unexercised_columns": []
+        },
         "fantasywidget": {
           "columns": 20,
           "exercised": 20,
@@ -832,6 +837,16 @@
           "exercised": 24,
           "unexercised_columns": []
         },
+        "gravityleaders": {
+          "columns": 28,
+          "exercised": 28,
+          "unexercised_columns": []
+        },
+        "handlescore": {
+          "columns": 35,
+          "exercised": 35,
+          "unexercised_columns": []
+        },
         "homepageleaders": {
           "columns": 25,
           "exercised": 25,
@@ -850,6 +865,11 @@
         "infographicfanduelplayer": {
           "columns": 33,
           "exercised": 33,
+          "unexercised_columns": []
+        },
+        "iststandings": {
+          "columns": 48,
+          "exercised": 48,
           "unexercised_columns": []
         },
         "leaderstiles": {
@@ -984,9 +1004,19 @@
             "sep"
           ]
         },
+        "leverageleaders": {
+          "columns": 20,
+          "exercised": 20,
+          "unexercised_columns": []
+        },
         "matchupsrollup": {
           "columns": 22,
           "exercised": 22,
+          "unexercised_columns": []
+        },
+        "playbyplayv3": {
+          "columns": 24,
+          "exercised": 24,
           "unexercised_columns": []
         },
         "playerawards": {
@@ -1589,6 +1619,11 @@
             "ShotChartLineupDetail.vtm"
           ]
         },
+        "shotqualityleaders": {
+          "columns": 60,
+          "exercised": 60,
+          "unexercised_columns": []
+        },
         "synergyplaytypes": {
           "columns": 24,
           "exercised": 24,
@@ -1993,6 +2028,11 @@
           "columns": 14,
           "exercised": 14,
           "unexercised_columns": []
+        },
+        "zonedefenseteamleaders": {
+          "columns": 46,
+          "exercised": 46,
+          "unexercised_columns": []
         }
       }
     },
@@ -2190,14 +2230,14 @@
     },
     "nhl_edge": {
       "py_tables": 35,
-      "documented": 29,
-      "no_schema": 4,
+      "documented": 33,
+      "no_schema": 0,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 2,
       "verified": 21,
-      "unverified": 8,
+      "unverified": 12,
       "verified_endpoints": {
         "cat_goalie_detail": {
           "columns": 38,
@@ -2308,14 +2348,14 @@
     },
     "nhl_records": {
       "py_tables": 44,
-      "documented": 41,
-      "no_schema": 3,
+      "documented": 42,
+      "no_schema": 2,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 41,
-      "unverified": 0,
+      "unverified": 1,
       "verified_endpoints": {
         "all_time_record_vs_franchise": {
           "columns": 37,
@@ -3308,8 +3348,8 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 110,
-      "unverified": 3,
+      "verified": 112,
+      "unverified": 1,
       "verified_endpoints": {
         "alltimeleadersgrids": {
           "columns": 95,
@@ -3582,6 +3622,11 @@
         "gamerotation": {
           "columns": 24,
           "exercised": 24,
+          "unexercised_columns": []
+        },
+        "gravityleaders": {
+          "columns": 28,
+          "exercised": 28,
           "unexercised_columns": []
         },
         "homepageleaders": {
@@ -4123,6 +4168,11 @@
             "ShotChartLineupDetail.htm",
             "ShotChartLineupDetail.vtm"
           ]
+        },
+        "shotqualityleaders": {
+          "columns": 60,
+          "exercised": 60,
+          "unexercised_columns": []
         },
         "teamdashboardbyclutch": {
           "columns": 594,

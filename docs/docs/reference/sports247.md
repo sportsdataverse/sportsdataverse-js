@@ -402,8 +402,8 @@ Flat (non-ESPN) wrappers for the 247sports.com `*.json` page models. Host: `http
 | `first_name` | character | Coach's given name. |
 | `last_name` | character | Coach's family name. |
 | `full_name` | character |  |
-| `birthdate` | character |  |
-| `hometown` | integer |  |
+| `birthdate` | character | Coach's date of birth as a date-time string in M/D/YYYY h:mm:ss AM/PM form, e.g. "2/16/1987 12:00:00 AM". |
+| `hometown` | integer | Numeric 247Sports key referencing the coach's hometown record, not the place name itself. |
 | `alma_mater` | integer | School the coach graduated from, per 247Sports. |
 | `cbs_key` | integer | CBS Sports identifier for the coach (247Sports is a CBS Sports property). |
 | `twitter_contact` | character | Coach's Twitter/X handle on the 247Sports profile. |
@@ -431,8 +431,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
 | `abbreviation` | character |  |
-| `primary_color` | character |  |
-| `secondary_color` | character |  |
+| `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
+| `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
 | `site` | integer | FK -\> team Site (network site key). |
 | `default_asset` | numeric | Nested 247Sports image asset for the institution's primary logo (stringified). |
@@ -450,7 +450,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `postal_code` | character |  |
+| `postal_code` | character | Postal (ZIP) code of the location, stored as a string. It also appears in parentheses in the default display name. |
 | `city` | character |  |
 | `state` | integer | U.S. state of the location record, per 247Sports. |
 | `latitude` | numeric |  |
@@ -468,7 +468,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `coach` | integer |  |
+| `coach` | integer | Integer 247Sports identifier of the coach this ranking row credits. |
 | `institution` | integer | Nested 247Sports institution the coach recruited for during the ranking cycle (stringified). |
 | `conference` | integer |  |
 | `ranking` | integer | FK -\> the Ranking snapshot this row belongs to. |
@@ -514,7 +514,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `coach` | integer |  |
+| `coach` | integer | Integer 247Sports identifier of the coach this ranking row credits. |
 | `institution` | integer | Nested 247Sports institution the coach recruited for during the ranking cycle (stringified). |
 | `conference` | integer |  |
 | `ranking` | integer | FK -\> the Ranking snapshot this row belongs to. |
@@ -563,9 +563,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `name` | character | Full event name, normally the matchup written as away team at home team. |
 | `event_group` | integer | Grouping or series the event belongs to (e.g. a camp circuit) on 247Sports. |
 | `event_type` | integer | Numeric code for the kind of 247Sports recruiting event on this row. |
-| `event_date` | character |  |
+| `event_date` | character | Date and time of the recruiting event as a US-format text timestamp (M/D/YYYY h:mm:ss AM/PM). |
 | `default_asset` | integer | Nested 247Sports image asset for the event (stringified). |
-| `primary_color` | character |  |
+| `primary_color` | character | Primary color associated with the event, as a six-digit hex RGB string without a leading hash. |
 | `year` | integer |  |
 | `default_name` | character | Server-rendered display label for the entity. |
 
@@ -586,8 +586,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
 | `abbreviation` | character |  |
-| `primary_color` | character |  |
-| `secondary_color` | character |  |
+| `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
+| `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
 | `site` | integer | FK -\> team Site (network site key). |
 | `default_asset` | numeric | Nested 247Sports image asset for the institution's primary logo (stringified). |
@@ -615,8 +615,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
 | `abbreviation` | character |  |
-| `primary_color` | character |  |
-| `secondary_color` | character |  |
+| `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
+| `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
 | `site` | integer | FK -\> team Site (network site key). |
 | `default_asset` | numeric | Nested 247Sports image asset for the institution's primary logo (stringified). |
@@ -634,7 +634,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `key` | integer | Primary key of this entity (the id used in its `.json` route). |
-| `postal_code` | character |  |
+| `postal_code` | character | Postal (ZIP) code of the location, stored as a string. It also appears in parentheses in the default display name. |
 | `city` | character |  |
 | `state` | integer | U.S. state of the location record, per 247Sports. |
 | `latitude` | numeric |  |
@@ -699,8 +699,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
 | `abbreviation` | character |  |
-| `primary_color` | character |  |
-| `secondary_color` | character |  |
+| `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
+| `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
 | `site` | integer | FK -\> team Site (network site key). |
 | `default_asset` | numeric | Nested 247Sports image asset for the institution's primary logo (stringified). |
@@ -737,11 +737,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `weight` | numeric |  |
 | `bio` | character | Player biography text authored on 247Sports. |
 | `scout_evaluation` | character | 247Sports scouting evaluation text for the player. |
-| `birthdate` | character |  |
+| `birthdate` | character | Player's date of birth as a date-time string in M/D/YYYY h:mm:ss AM/PM form, with the time portion set to midnight. |
 | `modified_user` | character | 247Sports user who last modified the player record. |
 | `modified_date` | character | Date the player record was last modified. |
 | `cbs_key` | integer | Cross-reference key into the CBS Sports id space. |
-| `url` | character |  |
+| `url` | character | Canonical URL of the player's profile page on 247sports.com, built from the name slug and player key (e.g., "https://247sports.com/player/jason-marshall-jr-46051367/"). |
 | `last_recruitment_player_institution` | integer | Nested player-institution record from the player's most recent recruitment (stringified). |
 | `current_player_institution` | integer | FK -\> PlayerInstitution (current school). |
 | `twitter_contact` | integer | Nested 247Sports contact record for the player's Twitter/X account (stringified). |
@@ -953,11 +953,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `weight` | numeric |  |
 | `bio` | character | Player biography text authored on 247Sports. |
 | `scout_evaluation` | character | 247Sports scouting evaluation text for the player. |
-| `birthdate` | character |  |
+| `birthdate` | character | Player's date of birth as a date-time string in M/D/YYYY h:mm:ss AM/PM form, with the time portion set to midnight. |
 | `modified_user` | character | 247Sports user who last modified the player record. |
 | `modified_date` | character | Date the player record was last modified. |
 | `cbs_key` | integer | Cross-reference key into the CBS Sports id space. |
-| `url` | character |  |
+| `url` | character | Canonical URL of the player's profile page on 247sports.com, built from the name slug and player key (e.g., "https://247sports.com/player/jason-marshall-jr-46051367/"). |
 | `last_recruitment_player_institution` | integer | Nested player-institution record from the player's most recent recruitment (stringified). |
 | `current_player_institution` | integer | FK -\> PlayerInstitution (current school). |
 | `twitter_contact` | integer | Nested 247Sports contact record for the player's Twitter/X account (stringified). |
@@ -1230,8 +1230,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
 | `abbreviation` | character |  |
-| `primary_color` | character |  |
-| `secondary_color` | character |  |
+| `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
+| `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
 | `site` | integer | FK -\> team Site (network site key). |
 | `default_asset` | numeric | Nested 247Sports image asset for the institution's primary logo (stringified). |
@@ -1259,8 +1259,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
 | `abbreviation` | character |  |
-| `primary_color` | character |  |
-| `secondary_color` | character |  |
+| `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
+| `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
 | `site` | integer | FK -\> team Site (network site key). |
 | `default_asset` | numeric | Nested 247Sports image asset for the institution's primary logo (stringified). |
@@ -1288,8 +1288,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rankable` | character | Whether the institution participates in class rankings. |
 | `mascot` | character |  |
 | `abbreviation` | character |  |
-| `primary_color` | character |  |
-| `secondary_color` | character |  |
+| `primary_color` | character | Institution's primary brand color as a hex RGB string with the leading hash (e.g., "#0352a1"). |
+| `secondary_color` | character | Institution's secondary brand color as a hex RGB string with the leading hash (e.g., "#f8581d"). |
 | `is_foreign` | character | Whether the institution is located outside the United States. |
 | `site` | integer | FK -\> team Site (network site key). |
 | `default_asset` | numeric | Nested 247Sports image asset for the institution's primary logo (stringified). |

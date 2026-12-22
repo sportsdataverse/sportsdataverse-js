@@ -773,7 +773,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `assists` | numeric | Assisted tackles credited to the player. |
-| `avg_depth_of_tackle` | numeric | Average depth downfield, in yards, at which the player made his tackles on run plays. |
+| `avg_depth_of_tackle` | numeric | Average depth downfield, in yards, at which the player made their tackles on run plays. |
 | `declined_penalties` | numeric | Penalties committed by the player that were declined. |
 | `draft_season` | numeric | Season of the player's NFL draft class, per PFF. |
 | `eligible_season` | numeric | Season of the player's NFL draft eligibility, per PFF. |
@@ -1111,7 +1111,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_game_count` | numeric | Number of games the player appeared in during the period covered. |
 | `eligible_season` | numeric | Season (year) of the player's NFL draft eligibility, per PFF player metadata. |
 | `hurries_allowed` | numeric | Number of hurries allowed on the player's dropbacks, as charted by PFF. |
-| `self_percent` | numeric | Share of allowed pressures attributed to the quarterback himself, expressed as a percentage. |
+| `self_percent` | numeric | Share of allowed pressures attributed to the quarterback themself, expressed as a percentage. |
 | `pressures_rt` | numeric | Number of allowed pressures PFF attributes to right tackle. |
 | `pressures_allowed` | numeric | Total pressures allowed on the quarterback's dropbacks, as attributed by PFF. |
 | `pressures_ol_te` | numeric | Number of allowed pressures PFF attributes to the offensive line and tight ends combined. |
@@ -1126,7 +1126,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ce_percent` | numeric | Share of allowed pressures attributed to center, expressed as a percentage. |
 | `position` | character | PFF position code the player is listed at (e.g. QB, HB, FB, WR, TE, T, G, C, ED, DI, LB, CB, S, K, P). |
 | `pressures_te` | numeric | Number of allowed pressures PFF attributes to tight ends. |
-| `pressures_self` | numeric | Number of allowed pressures PFF attributes to the quarterback himself. |
+| `pressures_self` | numeric | Number of allowed pressures PFF attributes to the quarterback themself. |
 | `lg_percent` | numeric | Share of allowed pressures attributed to left guard, expressed as a percentage. |
 | `player` | character | Player's display name as PFF lists it. |
 | `rt_percent` | numeric | Share of allowed pressures attributed to right tackle, expressed as a percentage. |
@@ -1214,13 +1214,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `screen_grades_pass_route` | numeric | PFF receiving (route) grade for the player (0-100) on screen passes. |
 | `screen_grades_offense_penalty` | numeric | PFF offensive penalty grade for the player (0-100) on screen passes. |
 | `npa_spikes` | numeric | Number of clock-stopping spikes on non-play-action dropbacks. |
-| `screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on screen passes, as charted by PFF. |
+| `screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on screen passes, as charted by PFF. |
 | `no_screen_aimed_passes` | numeric | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) excluding screen passes, as charted by PFF. |
 | `screen_drops` | numeric | Number of catchable passes dropped by receivers on screen passes. |
 | `screen_ypa` | numeric | Yards gained per pass attempt on screen passes. |
 | `npa_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts on non-play-action dropbacks, per PFF charting. |
 | `screen_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on screen passes. |
-| `npa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on non-play-action dropbacks, as charted by PFF. |
+| `npa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on non-play-action dropbacks, as charted by PFF. |
 | `pa_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on play-action dropbacks. |
 | `pa_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on play-action dropbacks, as charted by PFF. |
 | `screen_avg_depth_of_target` | numeric | Average depth of target in air yards on screen passes. |
@@ -1272,7 +1272,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `no_screen_avg_depth_of_target` | numeric | Average depth of target in air yards excluding screen passes. |
 | `pa_grades_hands_fumble` | numeric | PFF hands (fumble) grade for the player, reflecting ball security (0-100) on play-action dropbacks. |
 | `no_screen_completion_percent` | numeric | Percentage of pass attempts completed excluding screen passes. |
-| `pa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on play-action dropbacks, as charted by PFF. |
+| `pa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on play-action dropbacks, as charted by PFF. |
 | `pa_grades_offense_penalty` | numeric | PFF offensive penalty grade for the player (0-100) on play-action dropbacks. |
 | `npa_dropbacks_percent` | numeric | Share of the player's total dropbacks that came on non-play-action dropbacks, expressed as a percentage. |
 | `npa_grades_pass` | numeric | PFF passing grade (0-100) on non-play-action dropbacks. |
@@ -1280,7 +1280,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `screen_first_downs` | numeric | Number of passing first downs gained on screen passes. |
 | `npa_completion_percent` | numeric | Percentage of pass attempts completed on non-play-action dropbacks. |
 | `no_screen_grades_run_block` | numeric | PFF run-blocking grade for the player (0-100) excluding screen passes. |
-| `no_screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw excluding screen passes, as charted by PFF. |
+| `no_screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw excluding screen passes, as charted by PFF. |
 | `screen_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on screen passes, plays PFF charts as deserving of a turnover. |
 | `npa_avg_depth_of_target` | numeric | Average depth of target in air yards on non-play-action dropbacks. |
 | `npa_dropbacks` | numeric | Number of dropbacks on non-play-action dropbacks. |
@@ -1372,7 +1372,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_behind_los_completions` | numeric | Number of completed passes on throws behind the line of scrimmage to the left side of the field. |
 | `left_medium_dropbacks` | numeric | Number of dropbacks on medium (10-19 air yards) throws to the left side of the field. |
 | `right_medium_grades_pass` | numeric | PFF passing grade (0-100) on medium (10-19 air yards) throws to the right side of the field. |
-| `right_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the right side of the field, as charted by PFF. |
+| `right_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the right side of the field, as charted by PFF. |
 | `behind_los_attempts_percent` | numeric | Share of the player's total pass attempts that came on throws behind the line of scrimmage, expressed as a percentage. |
 | `right_short_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on short (0-9 air yards) throws to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `right_medium_qb_rating` | numeric | Traditional NFL passer rating on medium (10-19 air yards) throws to the right side of the field. |
@@ -1466,7 +1466,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_short_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack on short (0-9 air yards) throws to the left side of the field. |
 | `center_deep_sack_percent` | numeric | Percentage of dropbacks that ended in a sack on deep (20+ air yards) throws to the center of the field. |
 | `center_deep_ypa` | numeric | Yards gained per pass attempt on deep (20+ air yards) throws to the center of the field. |
-| `left_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
+| `left_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
 | `medium_big_time_throws` | numeric | Number of big-time throws on medium (10-19 air yards) throws, per PFF's highest-value, highest-difficulty throw designation. |
 | `deep_thrown_aways` | numeric | Number of intentional throwaways on deep (20+ air yards) throws. |
 | `right_short_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on short (0-9 air yards) throws to the right side of the field. |
@@ -1485,7 +1485,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_deep_spikes` | numeric | Number of clock-stopping spikes on deep (20+ air yards) throws to the left side of the field. |
 | `center_behind_los_dropbacks` | numeric | Number of dropbacks on throws behind the line of scrimmage to the center of the field. |
 | `right_deep_big_time_throws` | numeric | Number of big-time throws on deep (20+ air yards) throws to the right side of the field, per PFF's highest-value, highest-difficulty throw designation. |
-| `medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws, as charted by PFF. |
+| `medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws, as charted by PFF. |
 | `right_short_dropbacks` | numeric | Number of dropbacks on short (0-9 air yards) throws to the right side of the field. |
 | `medium_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on medium (10-19 air yards) throws, as charted by PFF. |
 | `jersey_number` | character | Jersey number (string; zero-padded, e.g. "09"). |
@@ -1500,7 +1500,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `behind_los_interceptions` | numeric | Number of passes intercepted on throws behind the line of scrimmage. |
 | `right_deep_drops` | numeric | Number of catchable passes dropped by receivers on deep (20+ air yards) throws to the right side of the field. |
 | `right_deep_yards` | numeric | Passing yards gained on deep (20+ air yards) throws to the right side of the field. |
-| `right_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
+| `right_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
 | `right_short_avg_depth_of_target` | numeric | Average depth of target in air yards on short (0-9 air yards) throws to the right side of the field. |
 | `short_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on short (0-9 air yards) throws. |
 | `right_deep_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts on deep (20+ air yards) throws to the right side of the field, per PFF charting. |
@@ -1583,13 +1583,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `center_short_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on short (0-9 air yards) throws to the center of the field. |
 | `left_behind_los_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on throws behind the line of scrimmage to the left side of the field. |
 | `center_deep_passing_snaps` | numeric | Number of passing snaps played on deep (20+ air yards) throws to the center of the field. |
-| `right_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
+| `right_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
 | `medium_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws. |
 | `right_medium_first_downs` | numeric | Number of passing first downs gained on medium (10-19 air yards) throws to the right side of the field. |
 | `medium_spikes` | numeric | Number of clock-stopping spikes on medium (10-19 air yards) throws. |
 | `left_deep_thrown_aways` | numeric | Number of intentional throwaways on deep (20+ air yards) throws to the left side of the field. |
 | `right_deep_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on deep (20+ air yards) throws to the right side of the field. |
-| `center_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the center of the field, as charted by PFF. |
+| `center_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the center of the field, as charted by PFF. |
 | `left_behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage to the left side of the field. |
 | `center_short_ypa` | numeric | Yards gained per pass attempt on short (0-9 air yards) throws to the center of the field. |
 | `right_short_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on short (0-9 air yards) throws to the right side of the field. |
@@ -1670,7 +1670,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `short_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on short (0-9 air yards) throws. |
 | `left_medium_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws to the left side of the field. |
 | `center_deep_spikes` | numeric | Number of clock-stopping spikes on deep (20+ air yards) throws to the center of the field. |
-| `center_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
+| `center_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
 | `left_medium_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on medium (10-19 air yards) throws to the left side of the field. |
 | `center_deep_touchdowns` | numeric | Number of passing touchdowns thrown on deep (20+ air yards) throws to the center of the field. |
 | `right_deep_ypa` | numeric | Yards gained per pass attempt on deep (20+ air yards) throws to the right side of the field. |
@@ -1731,7 +1731,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `center_behind_los_first_downs` | numeric | Number of passing first downs gained on throws behind the line of scrimmage to the center of the field. |
 | `center_medium_interceptions` | numeric | Number of passes intercepted on medium (10-19 air yards) throws to the center of the field. |
 | `behind_los_grades_pass` | numeric | PFF passing grade (0-100) on throws behind the line of scrimmage. |
-| `left_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the left side of the field, as charted by PFF. |
+| `left_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the left side of the field, as charted by PFF. |
 | `deep_qb_rating` | numeric | Traditional NFL passer rating on deep (20+ air yards) throws. |
 | `center_deep_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on deep (20+ air yards) throws to the center of the field. |
 | `behind_los_ypa` | numeric | Yards gained per pass attempt on throws behind the line of scrimmage. |
@@ -1741,10 +1741,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `right_behind_los_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on throws behind the line of scrimmage to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `team` | character | Team abbreviation the player is credited to for the range. |
 | `right_medium_spikes` | numeric | Number of clock-stopping spikes on medium (10-19 air yards) throws to the right side of the field. |
-| `behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage, as charted by PFF. |
+| `behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage, as charted by PFF. |
 | `left_medium_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack on medium (10-19 air yards) throws to the left side of the field. |
 | `medium_dropbacks` | numeric | Number of dropbacks on medium (10-19 air yards) throws. |
-| `deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws, as charted by PFF. |
+| `deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws, as charted by PFF. |
 | `right_medium_completion_percent` | numeric | Percentage of pass attempts completed on medium (10-19 air yards) throws to the right side of the field. |
 | `short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws. |
 | `deep_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on deep (20+ air yards) throws. |
@@ -1754,12 +1754,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `right_short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws to the right side of the field. |
 | `medium_attempts_percent` | numeric | Share of the player's total pass attempts that came on medium (10-19 air yards) throws, expressed as a percentage. |
 | `right_behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage to the right side of the field. |
-| `left_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the left side of the field, as charted by PFF. |
+| `left_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the left side of the field, as charted by PFF. |
 | `left_behind_los_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack on throws behind the line of scrimmage to the left side of the field. |
 | `right_short_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
 | `right_short_attempts_percent` | numeric | Share of the player's total pass attempts that came on short (0-9 air yards) throws to the right side of the field, expressed as a percentage. |
 | `center_short_aimed_passes` | numeric | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
-| `short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws, as charted by PFF. |
+| `short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws, as charted by PFF. |
 | `right_medium_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on medium (10-19 air yards) throws to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `left_short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws to the left side of the field. |
 | `center_behind_los_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack on throws behind the line of scrimmage to the center of the field. |
@@ -1814,7 +1814,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `right_behind_los_thrown_aways` | numeric | Number of intentional throwaways on throws behind the line of scrimmage to the right side of the field. |
 | `base_attempts` | numeric | Number of pass attempts across all splits, the baseline total for this facet. |
 | `center_short_spikes` | numeric | Number of clock-stopping spikes on short (0-9 air yards) throws to the center of the field. |
-| `center_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
+| `center_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
 | `center_deep_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on deep (20+ air yards) throws to the center of the field, plays PFF charts as deserving of a turnover. |
 | `left_medium_sack_percent` | numeric | Percentage of dropbacks that ended in a sack on medium (10-19 air yards) throws to the left side of the field. |
 | `behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage. |
@@ -1836,7 +1836,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_short_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on short (0-9 air yards) throws to the left side of the field. |
 | `left_behind_los_scrambles` | numeric | Number of scrambles on throws behind the line of scrimmage to the left side of the field. |
 | `left_medium_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts on medium (10-19 air yards) throws to the left side of the field, per PFF charting. |
-| `right_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the right side of the field, as charted by PFF. |
+| `right_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the right side of the field, as charted by PFF. |
 | `behind_los_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on throws behind the line of scrimmage. |
 | `short_first_downs` | numeric | Number of passing first downs gained on short (0-9 air yards) throws. |
 | `left_deep_attempts` | numeric | Number of pass attempts on deep (20+ air yards) throws to the left side of the field. |
@@ -1870,7 +1870,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `center_deep_avg_time_to_throw` | numeric | Average time to throw per dropback, in seconds from snap to release, on deep (20+ air yards) throws to the center of the field. |
 | `behind_los_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on throws behind the line of scrimmage. |
 | `center_short_completion_percent` | numeric | Percentage of pass attempts completed on short (0-9 air yards) throws to the center of the field. |
-| `left_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
+| `left_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
 | `center_short_grades_pass` | numeric | PFF passing grade (0-100) on short (0-9 air yards) throws to the center of the field. |
 | `left_short_attempts_percent` | numeric | Share of the player's total pass attempts that came on short (0-9 air yards) throws to the left side of the field, expressed as a percentage. |
 | `left_deep_scrambles` | numeric | Number of scrambles on deep (20+ air yards) throws to the left side of the field. |
@@ -1882,7 +1882,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_deep_drops` | numeric | Number of catchable passes dropped by receivers on deep (20+ air yards) throws to the left side of the field. |
 | `right_behind_los_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
 | `center_deep_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on deep (20+ air yards) throws to the center of the field. |
-| `center_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the center of the field, as charted by PFF. |
+| `center_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the center of the field, as charted by PFF. |
 | `short_spikes` | numeric | Number of clock-stopping spikes on short (0-9 air yards) throws. |
 | `right_behind_los_completions` | numeric | Number of completed passes on throws behind the line of scrimmage to the right side of the field. |
 | `center_behind_los_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on throws behind the line of scrimmage to the center of the field. |
@@ -1940,7 +1940,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pa_grades_pass` | numeric | PFF passing grade (0-100) on play-action dropbacks. |
 | `left_medium_dropbacks` | numeric | Number of dropbacks on medium (10-19 air yards) throws to the left side of the field. |
 | `right_medium_grades_pass` | numeric | PFF passing grade (0-100) on medium (10-19 air yards) throws to the right side of the field. |
-| `right_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the right side of the field, as charted by PFF. |
+| `right_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the right side of the field, as charted by PFF. |
 | `behind_los_attempts_percent` | numeric | Share of the player's total pass attempts that came on throws behind the line of scrimmage, expressed as a percentage. |
 | `grades_offense` | numeric | PFF overall offense grade for the player (0-100). |
 | `no_screen_grades_offense` | numeric | PFF overall offense grade for the player (0-100) excluding screen passes. |
@@ -2107,7 +2107,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `no_screen_epa` | numeric | Total expected points added (EPA) on the player's dropbacks excluding screen passes. |
 | `center_deep_sack_percent` | numeric | Percentage of dropbacks that ended in a sack on deep (20+ air yards) throws to the center of the field. |
 | `center_deep_ypa` | numeric | Yards gained per pass attempt on deep (20+ air yards) throws to the center of the field. |
-| `left_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
+| `left_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
 | `pressure_passing_snaps` | numeric | Number of passing snaps played when under pressure. |
 | `medium_big_time_throws` | numeric | Number of big-time throws on medium (10-19 air yards) throws, per PFF's highest-value, highest-difficulty throw designation. |
 | `grades_pass` | numeric | PFF passing grade (0-100). |
@@ -2117,7 +2117,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_deep_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on deep (20+ air yards) throws to the left side of the field, plays PFF charts as deserving of a turnover. |
 | `center_medium_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws to the center of the field. |
 | `right_short_grades_pass` | numeric | PFF passing grade (0-100) on short (0-9 air yards) throws to the right side of the field. |
-| `hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw, as charted by PFF. |
+| `hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw, as charted by PFF. |
 | `right_deep_spikes` | numeric | Number of clock-stopping spikes on deep (20+ air yards) throws to the right side of the field. |
 | `left_deep_passing_snaps` | numeric | Number of passing snaps played on deep (20+ air yards) throws to the left side of the field. |
 | `center_medium_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts on medium (10-19 air yards) throws to the center of the field, per PFF charting. |
@@ -2135,7 +2135,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `center_behind_los_dropbacks` | numeric | Number of dropbacks on throws behind the line of scrimmage to the center of the field. |
 | `blitz_thrown_aways` | numeric | Number of intentional throwaways when blitzed. |
 | `right_deep_big_time_throws` | numeric | Number of big-time throws on deep (20+ air yards) throws to the right side of the field, per PFF's highest-value, highest-difficulty throw designation. |
-| `medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws, as charted by PFF. |
+| `medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws, as charted by PFF. |
 | `right_short_dropbacks` | numeric | Number of dropbacks on short (0-9 air yards) throws to the right side of the field. |
 | `no_pressure_drops` | numeric | Number of catchable passes dropped by receivers from a clean pocket (no pressure). |
 | `medium_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on medium (10-19 air yards) throws, as charted by PFF. |
@@ -2156,7 +2156,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `behind_los_interceptions` | numeric | Number of passes intercepted on throws behind the line of scrimmage. |
 | `right_deep_drops` | numeric | Number of catchable passes dropped by receivers on deep (20+ air yards) throws to the right side of the field. |
 | `right_deep_yards` | numeric | Passing yards gained on deep (20+ air yards) throws to the right side of the field. |
-| `right_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
+| `right_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
 | `npa_grades_offense` | numeric | PFF overall offense grade for the player (0-100) on non-play-action dropbacks. |
 | `right_short_avg_depth_of_target` | numeric | Average depth of target in air yards on short (0-9 air yards) throws to the right side of the field. |
 | `short_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on short (0-9 air yards) throws. |
@@ -2282,7 +2282,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_behind_los_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on throws behind the line of scrimmage to the left side of the field. |
 | `no_pressure_dropbacks` | numeric | Number of dropbacks from a clean pocket (no pressure). |
 | `center_deep_passing_snaps` | numeric | Number of passing snaps played on deep (20+ air yards) throws to the center of the field. |
-| `right_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
+| `right_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
 | `medium_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws. |
 | `right_medium_first_downs` | numeric | Number of passing first downs gained on medium (10-19 air yards) throws to the right side of the field. |
 | `completions` | numeric | Completed passes by the passer. |
@@ -2290,7 +2290,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_deep_thrown_aways` | numeric | Number of intentional throwaways on deep (20+ air yards) throws to the left side of the field. |
 | `screen_yards` | numeric | Passing yards gained on screen passes. |
 | `right_deep_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on deep (20+ air yards) throws to the right side of the field. |
-| `center_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the center of the field, as charted by PFF. |
+| `center_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the center of the field, as charted by PFF. |
 | `left_behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage to the left side of the field. |
 | `blitz_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts when blitzed, per PFF charting. |
 | `no_screen_drop_rate` | numeric | Percentage of catchable passes dropped by receivers excluding screen passes. |
@@ -2321,7 +2321,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `right_deep_touchdowns` | numeric | Number of passing touchdowns thrown on deep (20+ air yards) throws to the right side of the field. |
 | `npa_spikes` | numeric | Number of clock-stopping spikes on non-play-action dropbacks. |
 | `pressure_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added when under pressure. |
-| `screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on screen passes, as charted by PFF. |
+| `screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on screen passes, as charted by PFF. |
 | `left_behind_los_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
 | `left_behind_los_drops` | numeric | Number of catchable passes dropped by receivers on throws behind the line of scrimmage to the left side of the field. |
 | `deep_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on deep (20+ air yards) throws. |
@@ -2350,7 +2350,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `behind_los_yards` | numeric | Passing yards gained on throws behind the line of scrimmage. |
 | `center_behind_los_grades_pass` | numeric | PFF passing grade (0-100) on throws behind the line of scrimmage to the center of the field. |
 | `left_deep_dropbacks` | numeric | Number of dropbacks on deep (20+ air yards) throws to the left side of the field. |
-| `npa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on non-play-action dropbacks, as charted by PFF. |
+| `npa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on non-play-action dropbacks, as charted by PFF. |
 | `center_behind_los_spikes` | numeric | Number of clock-stopping spikes on throws behind the line of scrimmage to the center of the field. |
 | `scrambles` | numeric | Number of scrambles. |
 | `right_behind_los_aimed_passes` | numeric | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
@@ -2422,7 +2422,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_medium_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws to the left side of the field. |
 | `blitz_epa` | numeric | Total expected points added (EPA) on the player's dropbacks when blitzed. |
 | `center_deep_spikes` | numeric | Number of clock-stopping spikes on deep (20+ air yards) throws to the center of the field. |
-| `center_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
+| `center_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
 | `left_medium_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on medium (10-19 air yards) throws to the left side of the field. |
 | `center_deep_touchdowns` | numeric | Number of passing touchdowns thrown on deep (20+ air yards) throws to the center of the field. |
 | `right_deep_ypa` | numeric | Yards gained per pass attempt on deep (20+ air yards) throws to the right side of the field. |
@@ -2517,7 +2517,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `behind_los_grades_pass` | numeric | PFF passing grade (0-100) on throws behind the line of scrimmage. |
 | `no_blitz_passing_snaps` | numeric | Number of passing snaps played when not blitzed. |
 | `npa_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on non-play-action dropbacks, as charted by PFF. |
-| `left_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the left side of the field, as charted by PFF. |
+| `left_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the left side of the field, as charted by PFF. |
 | `deep_qb_rating` | numeric | Traditional NFL passer rating on deep (20+ air yards) throws. |
 | `no_blitz_aimed_passes` | numeric | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) when not blitzed, as charted by PFF. |
 | `blitz_yards` | numeric | Passing yards gained when blitzed. |
@@ -2534,15 +2534,15 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `no_screen_scrambles` | numeric | Number of scrambles excluding screen passes. |
 | `pa_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on play-action dropbacks, plays PFF charts as deserving of a turnover. |
 | `right_medium_spikes` | numeric | Number of clock-stopping spikes on medium (10-19 air yards) throws to the right side of the field. |
-| `behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage, as charted by PFF. |
+| `behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage, as charted by PFF. |
 | `no_blitz_attempts` | numeric | Number of pass attempts when not blitzed. |
 | `pressure_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF when under pressure. |
 | `left_medium_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack on medium (10-19 air yards) throws to the left side of the field. |
 | `medium_dropbacks` | numeric | Number of dropbacks on medium (10-19 air yards) throws. |
-| `deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws, as charted by PFF. |
-| `no_blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw when not blitzed, as charted by PFF. |
+| `deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws, as charted by PFF. |
+| `no_blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw when not blitzed, as charted by PFF. |
 | `right_medium_completion_percent` | numeric | Percentage of pass attempts completed on medium (10-19 air yards) throws to the right side of the field. |
-| `pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw when under pressure, as charted by PFF. |
+| `pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw when under pressure, as charted by PFF. |
 | `short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws. |
 | `deep_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on deep (20+ air yards) throws. |
 | `blitz_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack when blitzed. |
@@ -2557,14 +2557,14 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `no_blitz_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts when not blitzed, per PFF charting. |
 | `medium_attempts_percent` | numeric | Share of the player's total pass attempts that came on medium (10-19 air yards) throws, expressed as a percentage. |
 | `right_behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage to the right side of the field. |
-| `left_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the left side of the field, as charted by PFF. |
+| `left_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the left side of the field, as charted by PFF. |
 | `left_behind_los_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack on throws behind the line of scrimmage to the left side of the field. |
 | `right_short_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
 | `no_blitz_ypa` | numeric | Yards gained per pass attempt when not blitzed. |
 | `right_short_attempts_percent` | numeric | Share of the player's total pass attempts that came on short (0-9 air yards) throws to the right side of the field, expressed as a percentage. |
 | `center_short_aimed_passes` | numeric | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
 | `npa_sack_percent` | numeric | Percentage of dropbacks that ended in a sack on non-play-action dropbacks. |
-| `short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws, as charted by PFF. |
+| `short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws, as charted by PFF. |
 | `blitz_grades_run` | numeric | PFF rushing grade for the player (0-100) when blitzed. |
 | `right_medium_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on medium (10-19 air yards) throws to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `left_short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws to the left side of the field. |
@@ -2604,7 +2604,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pa_grades_hands_fumble` | numeric | PFF hands (fumble) grade for the player, reflecting ball security (0-100) on play-action dropbacks. |
 | `no_screen_completion_percent` | numeric | Percentage of pass attempts completed excluding screen passes. |
 | `left_short_avg_time_to_throw` | numeric | Average time to throw per dropback, in seconds from snap to release, on short (0-9 air yards) throws to the left side of the field. |
-| `pa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on play-action dropbacks, as charted by PFF. |
+| `pa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on play-action dropbacks, as charted by PFF. |
 | `medium_passing_snaps` | numeric | Number of passing snaps played on medium (10-19 air yards) throws. |
 | `center_short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws to the center of the field. |
 | `left_behind_los_passing_snaps` | numeric | Number of passing snaps played on throws behind the line of scrimmage to the left side of the field. |
@@ -2627,7 +2627,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_deep_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on deep (20+ air yards) throws to the left side of the field. |
 | `medium_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on medium (10-19 air yards) throws. |
 | `no_blitz_qb_rating` | numeric | Traditional NFL passer rating when not blitzed. |
-| `blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw when blitzed, as charted by PFF. |
+| `blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw when blitzed, as charted by PFF. |
 | `behind_los_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on throws behind the line of scrimmage, plays PFF charts as deserving of a turnover. |
 | `right_medium_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on medium (10-19 air yards) throws to the right side of the field. |
 | `right_deep_dropbacks` | numeric | Number of dropbacks on deep (20+ air yards) throws to the right side of the field. |
@@ -2639,7 +2639,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `no_screen_grades_run_block` | numeric | PFF run-blocking grade for the player (0-100) excluding screen passes. |
 | `pressure_ypa` | numeric | Yards gained per pass attempt when under pressure. |
 | `left_deep_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
-| `no_screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw excluding screen passes, as charted by PFF. |
+| `no_screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw excluding screen passes, as charted by PFF. |
 | `center_short_qb_rating` | numeric | Traditional NFL passer rating on short (0-9 air yards) throws to the center of the field. |
 | `center_deep_interceptions` | numeric | Number of passes intercepted on deep (20+ air yards) throws to the center of the field. |
 | `right_deep_completions` | numeric | Number of completed passes on deep (20+ air yards) throws to the right side of the field. |
@@ -2653,7 +2653,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `right_short_sacks` | numeric | Number of sacks taken on short (0-9 air yards) throws to the right side of the field. |
 | `right_behind_los_thrown_aways` | numeric | Number of intentional throwaways on throws behind the line of scrimmage to the right side of the field. |
 | `center_short_spikes` | numeric | Number of clock-stopping spikes on short (0-9 air yards) throws to the center of the field. |
-| `center_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
+| `center_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
 | `no_blitz_completions` | numeric | Number of completed passes when not blitzed. |
 | `center_deep_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on deep (20+ air yards) throws to the center of the field, plays PFF charts as deserving of a turnover. |
 | `left_medium_sack_percent` | numeric | Percentage of dropbacks that ended in a sack on medium (10-19 air yards) throws to the left side of the field. |
@@ -2689,7 +2689,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_behind_los_scrambles` | numeric | Number of scrambles on throws behind the line of scrimmage to the left side of the field. |
 | `left_medium_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts on medium (10-19 air yards) throws to the left side of the field, per PFF charting. |
 | `screen_aimed_passes` | numeric | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) on screen passes, as charted by PFF. |
-| `right_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the right side of the field, as charted by PFF. |
+| `right_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the right side of the field, as charted by PFF. |
 | `behind_los_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on throws behind the line of scrimmage. |
 | `no_pressure_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts from a clean pocket (no pressure), per PFF charting. |
 | `npa_touchdowns` | numeric | Number of passing touchdowns thrown on non-play-action dropbacks. |
@@ -2737,12 +2737,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `no_screen_spikes` | numeric | Number of clock-stopping spikes excluding screen passes. |
 | `center_short_completion_percent` | numeric | Percentage of pass attempts completed on short (0-9 air yards) throws to the center of the field. |
 | `pa_dropbacks` | numeric | Number of dropbacks on play-action dropbacks. |
-| `left_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
+| `left_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
 | `center_short_grades_pass` | numeric | PFF passing grade (0-100) on short (0-9 air yards) throws to the center of the field. |
 | `left_short_attempts_percent` | numeric | Share of the player's total pass attempts that came on short (0-9 air yards) throws to the left side of the field, expressed as a percentage. |
 | `left_deep_scrambles` | numeric | Number of scrambles on deep (20+ air yards) throws to the left side of the field. |
 | `no_blitz_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts when not blitzed, per PFF charting. |
-| `no_pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw from a clean pocket (no pressure), as charted by PFF. |
+| `no_pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw from a clean pocket (no pressure), as charted by PFF. |
 | `right_short_completions` | numeric | Number of completed passes on short (0-9 air yards) throws to the right side of the field. |
 | `center_behind_los_aimed_passes` | numeric | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
 | `right_short_scrambles` | numeric | Number of scrambles on short (0-9 air yards) throws to the right side of the field. |
@@ -2762,7 +2762,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pa_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on play-action dropbacks. |
 | `pressure_qb_rating` | numeric | Traditional NFL passer rating when under pressure. |
 | `center_deep_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on deep (20+ air yards) throws to the center of the field. |
-| `center_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the center of the field, as charted by PFF. |
+| `center_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the center of the field, as charted by PFF. |
 | `no_screen_attempts` | numeric | Number of pass attempts excluding screen passes. |
 | `pa_passing_snaps` | numeric | Number of passing snaps played on play-action dropbacks. |
 | `aimed_passes` | numeric | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit), as charted by PFF. |
@@ -3003,8 +3003,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team` | character | Team abbreviation the player is credited to for the range. |
 | `no_blitz_attempts` | numeric | Number of pass attempts when not blitzed. |
 | `pressure_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF when under pressure. |
-| `no_blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw when not blitzed, as charted by PFF. |
-| `pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw when under pressure, as charted by PFF. |
+| `no_blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw when not blitzed, as charted by PFF. |
+| `pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw when under pressure, as charted by PFF. |
 | `blitz_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack when blitzed. |
 | `declined_penalties` | numeric | Number of declined penalties committed by the player. |
 | `no_blitz_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts when not blitzed, per PFF charting. |
@@ -3019,7 +3019,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pressure_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks when under pressure, as charted by PFF. |
 | `pressure_grades_pass` | numeric | PFF passing grade (0-100) when under pressure. |
 | `no_blitz_qb_rating` | numeric | Traditional NFL passer rating when not blitzed. |
-| `blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw when blitzed, as charted by PFF. |
+| `blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw when blitzed, as charted by PFF. |
 | `pressure_ypa` | numeric | Yards gained per pass attempt when under pressure. |
 | `blitz_grades_pass_route` | numeric | PFF receiving (route) grade for the player (0-100) when blitzed. |
 | `pressure_avg_time_to_throw` | numeric | Average time to throw per dropback, in seconds from snap to release, when under pressure. |
@@ -3038,7 +3038,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `no_blitz_grades_pass_route` | numeric | PFF receiving (route) grade for the player (0-100) when not blitzed. |
 | `no_pressure_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF from a clean pocket (no pressure). |
 | `no_blitz_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts when not blitzed, per PFF charting. |
-| `no_pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw from a clean pocket (no pressure), as charted by PFF. |
+| `no_pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw from a clean pocket (no pressure), as charted by PFF. |
 | `no_pressure_grades_pass` | numeric | PFF passing grade (0-100) from a clean pocket (no pressure). |
 | `no_pressure_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added from a clean pocket (no pressure). |
 | `pressure_spikes` | numeric | Number of clock-stopping spikes when under pressure. |
@@ -3113,7 +3113,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `draft_season` | numeric | Draft class (year) of the player. |
 | `team_name` | character | Team name/abbreviation the player is credited to for the range. |
 | `grades_pass` | numeric | PFF passing grade (0-100). |
-| `hit_as_threw` | numeric | Plays where the quarterback was hit as he threw. |
+| `hit_as_threw` | numeric | Plays where the quarterback was hit as they threw. |
 | `first_downs` | numeric | Passing first downs. |
 | `jersey_number` | character | Jersey number (string; zero-padded, e.g. "09"). |
 | `sack_percent` | numeric | Sack rate (sacks per dropback). |
@@ -4131,7 +4131,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `routes` | numeric | Pass routes run by the player. |
 | `player` | character | Player's display name as PFF lists it. |
 | `franchise_id` | numeric | PFF franchise (team) id (integer join key). |
-| `rec_yards` | numeric | Receiving yards gained by the ball carrier (the rushing report also carries his receiving line). |
+| `rec_yards` | numeric | Receiving yards gained by the ball carrier (the rushing report also carries their receiving line). |
 | `gap_attempts` | numeric | Rushing attempts on gap-scheme runs. |
 | `run_plays` | numeric | Run-play snaps. |
 | `avoided_tackles` | numeric | Missed tackles forced. |
@@ -4627,13 +4627,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `screen_grades_pass_route` | numeric | PFF receiving (route) grade for the player (0-100) on screen passes. |
 | `screen_grades_offense_penalty` | numeric | PFF offensive penalty grade for the player (0-100) on screen passes. |
 | `npa_spikes` | numeric | Number of clock-stopping spikes on non-play-action dropbacks. |
-| `screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on screen passes, as charted by PFF. |
+| `screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on screen passes, as charted by PFF. |
 | `no_screen_aimed_passes` | numeric | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) excluding screen passes, as charted by PFF. |
 | `screen_drops` | numeric | Number of catchable passes dropped by receivers on screen passes. |
 | `screen_ypa` | numeric | Yards gained per pass attempt on screen passes. |
 | `npa_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts on non-play-action dropbacks, per PFF charting. |
 | `screen_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on screen passes. |
-| `npa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on non-play-action dropbacks, as charted by PFF. |
+| `npa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on non-play-action dropbacks, as charted by PFF. |
 | `pa_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on play-action dropbacks. |
 | `pa_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on play-action dropbacks, as charted by PFF. |
 | `screen_avg_depth_of_target` | numeric | Average depth of target in air yards on screen passes. |
@@ -4685,7 +4685,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `no_screen_avg_depth_of_target` | numeric | Average depth of target in air yards excluding screen passes. |
 | `pa_grades_hands_fumble` | numeric | PFF hands (fumble) grade for the player, reflecting ball security (0-100) on play-action dropbacks. |
 | `no_screen_completion_percent` | numeric | Percentage of pass attempts completed excluding screen passes. |
-| `pa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on play-action dropbacks, as charted by PFF. |
+| `pa_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on play-action dropbacks, as charted by PFF. |
 | `pa_grades_offense_penalty` | numeric | PFF offensive penalty grade for the player (0-100) on play-action dropbacks. |
 | `npa_dropbacks_percent` | numeric | Share of the player's total dropbacks that came on non-play-action dropbacks, expressed as a percentage. |
 | `npa_grades_pass` | numeric | PFF passing grade (0-100) on non-play-action dropbacks. |
@@ -4693,7 +4693,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `screen_first_downs` | numeric | Number of passing first downs gained on screen passes. |
 | `npa_completion_percent` | numeric | Percentage of pass attempts completed on non-play-action dropbacks. |
 | `no_screen_grades_run_block` | numeric | PFF run-blocking grade for the player (0-100) excluding screen passes. |
-| `no_screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw excluding screen passes, as charted by PFF. |
+| `no_screen_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw excluding screen passes, as charted by PFF. |
 | `screen_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on screen passes, plays PFF charts as deserving of a turnover. |
 | `npa_avg_depth_of_target` | numeric | Average depth of target in air yards on non-play-action dropbacks. |
 | `npa_dropbacks` | numeric | Number of dropbacks on non-play-action dropbacks. |
@@ -4785,7 +4785,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_behind_los_completions` | numeric | Number of completed passes on throws behind the line of scrimmage to the left side of the field. |
 | `left_medium_dropbacks` | numeric | Number of dropbacks on medium (10-19 air yards) throws to the left side of the field. |
 | `right_medium_grades_pass` | numeric | PFF passing grade (0-100) on medium (10-19 air yards) throws to the right side of the field. |
-| `right_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the right side of the field, as charted by PFF. |
+| `right_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the right side of the field, as charted by PFF. |
 | `behind_los_attempts_percent` | numeric | Share of the player's total pass attempts that came on throws behind the line of scrimmage, expressed as a percentage. |
 | `right_short_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on short (0-9 air yards) throws to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `right_medium_qb_rating` | numeric | Traditional NFL passer rating on medium (10-19 air yards) throws to the right side of the field. |
@@ -4879,7 +4879,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_short_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack on short (0-9 air yards) throws to the left side of the field. |
 | `center_deep_sack_percent` | numeric | Percentage of dropbacks that ended in a sack on deep (20+ air yards) throws to the center of the field. |
 | `center_deep_ypa` | numeric | Yards gained per pass attempt on deep (20+ air yards) throws to the center of the field. |
-| `left_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
+| `left_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
 | `medium_big_time_throws` | numeric | Number of big-time throws on medium (10-19 air yards) throws, per PFF's highest-value, highest-difficulty throw designation. |
 | `deep_thrown_aways` | numeric | Number of intentional throwaways on deep (20+ air yards) throws. |
 | `right_short_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on short (0-9 air yards) throws to the right side of the field. |
@@ -4898,7 +4898,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_deep_spikes` | numeric | Number of clock-stopping spikes on deep (20+ air yards) throws to the left side of the field. |
 | `center_behind_los_dropbacks` | numeric | Number of dropbacks on throws behind the line of scrimmage to the center of the field. |
 | `right_deep_big_time_throws` | numeric | Number of big-time throws on deep (20+ air yards) throws to the right side of the field, per PFF's highest-value, highest-difficulty throw designation. |
-| `medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws, as charted by PFF. |
+| `medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws, as charted by PFF. |
 | `right_short_dropbacks` | numeric | Number of dropbacks on short (0-9 air yards) throws to the right side of the field. |
 | `medium_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on medium (10-19 air yards) throws, as charted by PFF. |
 | `jersey_number` | character | Jersey number (string; zero-padded, e.g. "09"). |
@@ -4913,7 +4913,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `behind_los_interceptions` | numeric | Number of passes intercepted on throws behind the line of scrimmage. |
 | `right_deep_drops` | numeric | Number of catchable passes dropped by receivers on deep (20+ air yards) throws to the right side of the field. |
 | `right_deep_yards` | numeric | Passing yards gained on deep (20+ air yards) throws to the right side of the field. |
-| `right_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
+| `right_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
 | `right_short_avg_depth_of_target` | numeric | Average depth of target in air yards on short (0-9 air yards) throws to the right side of the field. |
 | `short_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on short (0-9 air yards) throws. |
 | `right_deep_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts on deep (20+ air yards) throws to the right side of the field, per PFF charting. |
@@ -4996,13 +4996,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `center_short_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on short (0-9 air yards) throws to the center of the field. |
 | `left_behind_los_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on throws behind the line of scrimmage to the left side of the field. |
 | `center_deep_passing_snaps` | numeric | Number of passing snaps played on deep (20+ air yards) throws to the center of the field. |
-| `right_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
+| `right_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
 | `medium_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws. |
 | `right_medium_first_downs` | numeric | Number of passing first downs gained on medium (10-19 air yards) throws to the right side of the field. |
 | `medium_spikes` | numeric | Number of clock-stopping spikes on medium (10-19 air yards) throws. |
 | `left_deep_thrown_aways` | numeric | Number of intentional throwaways on deep (20+ air yards) throws to the left side of the field. |
 | `right_deep_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on deep (20+ air yards) throws to the right side of the field. |
-| `center_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the center of the field, as charted by PFF. |
+| `center_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the center of the field, as charted by PFF. |
 | `left_behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage to the left side of the field. |
 | `center_short_ypa` | numeric | Yards gained per pass attempt on short (0-9 air yards) throws to the center of the field. |
 | `right_short_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on short (0-9 air yards) throws to the right side of the field. |
@@ -5083,7 +5083,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `short_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on short (0-9 air yards) throws. |
 | `left_medium_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws to the left side of the field. |
 | `center_deep_spikes` | numeric | Number of clock-stopping spikes on deep (20+ air yards) throws to the center of the field. |
-| `center_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
+| `center_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
 | `left_medium_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on medium (10-19 air yards) throws to the left side of the field. |
 | `center_deep_touchdowns` | numeric | Number of passing touchdowns thrown on deep (20+ air yards) throws to the center of the field. |
 | `right_deep_ypa` | numeric | Yards gained per pass attempt on deep (20+ air yards) throws to the right side of the field. |
@@ -5144,7 +5144,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `center_behind_los_first_downs` | numeric | Number of passing first downs gained on throws behind the line of scrimmage to the center of the field. |
 | `center_medium_interceptions` | numeric | Number of passes intercepted on medium (10-19 air yards) throws to the center of the field. |
 | `behind_los_grades_pass` | numeric | PFF passing grade (0-100) on throws behind the line of scrimmage. |
-| `left_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the left side of the field, as charted by PFF. |
+| `left_short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the left side of the field, as charted by PFF. |
 | `deep_qb_rating` | numeric | Traditional NFL passer rating on deep (20+ air yards) throws. |
 | `center_deep_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on deep (20+ air yards) throws to the center of the field. |
 | `behind_los_ypa` | numeric | Yards gained per pass attempt on throws behind the line of scrimmage. |
@@ -5154,10 +5154,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `right_behind_los_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on throws behind the line of scrimmage to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `team` | character | Team abbreviation the player is credited to for the range. |
 | `right_medium_spikes` | numeric | Number of clock-stopping spikes on medium (10-19 air yards) throws to the right side of the field. |
-| `behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage, as charted by PFF. |
+| `behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage, as charted by PFF. |
 | `left_medium_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack on medium (10-19 air yards) throws to the left side of the field. |
 | `medium_dropbacks` | numeric | Number of dropbacks on medium (10-19 air yards) throws. |
-| `deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws, as charted by PFF. |
+| `deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws, as charted by PFF. |
 | `right_medium_completion_percent` | numeric | Percentage of pass attempts completed on medium (10-19 air yards) throws to the right side of the field. |
 | `short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws. |
 | `deep_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on deep (20+ air yards) throws. |
@@ -5167,12 +5167,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `right_short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws to the right side of the field. |
 | `medium_attempts_percent` | numeric | Share of the player's total pass attempts that came on medium (10-19 air yards) throws, expressed as a percentage. |
 | `right_behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage to the right side of the field. |
-| `left_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the left side of the field, as charted by PFF. |
+| `left_medium_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the left side of the field, as charted by PFF. |
 | `left_behind_los_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack on throws behind the line of scrimmage to the left side of the field. |
 | `right_short_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
 | `right_short_attempts_percent` | numeric | Share of the player's total pass attempts that came on short (0-9 air yards) throws to the right side of the field, expressed as a percentage. |
 | `center_short_aimed_passes` | numeric | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
-| `short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws, as charted by PFF. |
+| `short_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws, as charted by PFF. |
 | `right_medium_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on medium (10-19 air yards) throws to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `left_short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws to the left side of the field. |
 | `center_behind_los_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack on throws behind the line of scrimmage to the center of the field. |
@@ -5227,7 +5227,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `right_behind_los_thrown_aways` | numeric | Number of intentional throwaways on throws behind the line of scrimmage to the right side of the field. |
 | `base_attempts` | numeric | Number of pass attempts across all splits, the baseline total for this facet. |
 | `center_short_spikes` | numeric | Number of clock-stopping spikes on short (0-9 air yards) throws to the center of the field. |
-| `center_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
+| `center_behind_los_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
 | `center_deep_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on deep (20+ air yards) throws to the center of the field, plays PFF charts as deserving of a turnover. |
 | `left_medium_sack_percent` | numeric | Percentage of dropbacks that ended in a sack on medium (10-19 air yards) throws to the left side of the field. |
 | `behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage. |
@@ -5249,7 +5249,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_short_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on short (0-9 air yards) throws to the left side of the field. |
 | `left_behind_los_scrambles` | numeric | Number of scrambles on throws behind the line of scrimmage to the left side of the field. |
 | `left_medium_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts on medium (10-19 air yards) throws to the left side of the field, per PFF charting. |
-| `right_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the right side of the field, as charted by PFF. |
+| `right_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the right side of the field, as charted by PFF. |
 | `behind_los_bats` | numeric | Number of pass attempts batted down at the line of scrimmage on throws behind the line of scrimmage. |
 | `short_first_downs` | numeric | Number of passing first downs gained on short (0-9 air yards) throws. |
 | `left_deep_attempts` | numeric | Number of pass attempts on deep (20+ air yards) throws to the left side of the field. |
@@ -5283,7 +5283,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `center_deep_avg_time_to_throw` | numeric | Average time to throw per dropback, in seconds from snap to release, on deep (20+ air yards) throws to the center of the field. |
 | `behind_los_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on throws behind the line of scrimmage. |
 | `center_short_completion_percent` | numeric | Percentage of pass attempts completed on short (0-9 air yards) throws to the center of the field. |
-| `left_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
+| `left_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
 | `center_short_grades_pass` | numeric | PFF passing grade (0-100) on short (0-9 air yards) throws to the center of the field. |
 | `left_short_attempts_percent` | numeric | Share of the player's total pass attempts that came on short (0-9 air yards) throws to the left side of the field, expressed as a percentage. |
 | `left_deep_scrambles` | numeric | Number of scrambles on deep (20+ air yards) throws to the left side of the field. |
@@ -5295,7 +5295,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `left_deep_drops` | numeric | Number of catchable passes dropped by receivers on deep (20+ air yards) throws to the left side of the field. |
 | `right_behind_los_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
 | `center_deep_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on deep (20+ air yards) throws to the center of the field. |
-| `center_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the center of the field, as charted by PFF. |
+| `center_deep_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the center of the field, as charted by PFF. |
 | `short_spikes` | numeric | Number of clock-stopping spikes on short (0-9 air yards) throws. |
 | `right_behind_los_completions` | numeric | Number of completed passes on throws behind the line of scrimmage to the right side of the field. |
 | `center_behind_los_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on throws behind the line of scrimmage to the center of the field. |
@@ -5461,8 +5461,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team` | character | Team abbreviation the player is credited to for the range. |
 | `no_blitz_attempts` | numeric | Number of pass attempts when not blitzed. |
 | `pressure_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF when under pressure. |
-| `no_blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw when not blitzed, as charted by PFF. |
-| `pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw when under pressure, as charted by PFF. |
+| `no_blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw when not blitzed, as charted by PFF. |
+| `pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw when under pressure, as charted by PFF. |
 | `blitz_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack when blitzed. |
 | `declined_penalties` | numeric | Number of declined penalties committed by the player. |
 | `no_blitz_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts when not blitzed, per PFF charting. |
@@ -5477,7 +5477,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pressure_def_gen_pressures` | numeric | Number of defense-generated pressures on the player's dropbacks when under pressure, as charted by PFF. |
 | `pressure_grades_pass` | numeric | PFF passing grade (0-100) when under pressure. |
 | `no_blitz_qb_rating` | numeric | Traditional NFL passer rating when not blitzed. |
-| `blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw when blitzed, as charted by PFF. |
+| `blitz_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw when blitzed, as charted by PFF. |
 | `pressure_ypa` | numeric | Yards gained per pass attempt when under pressure. |
 | `blitz_grades_pass_route` | numeric | PFF receiving (route) grade for the player (0-100) when blitzed. |
 | `pressure_avg_time_to_throw` | numeric | Average time to throw per dropback, in seconds from snap to release, when under pressure. |
@@ -5496,7 +5496,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `no_blitz_grades_pass_route` | numeric | PFF receiving (route) grade for the player (0-100) when not blitzed. |
 | `no_pressure_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF from a clean pocket (no pressure). |
 | `no_blitz_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts when not blitzed, per PFF charting. |
-| `no_pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw from a clean pocket (no pressure), as charted by PFF. |
+| `no_pressure_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw from a clean pocket (no pressure), as charted by PFF. |
 | `no_pressure_grades_pass` | numeric | PFF passing grade (0-100) from a clean pocket (no pressure). |
 | `no_pressure_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added from a clean pocket (no pressure). |
 | `pressure_spikes` | numeric | Number of clock-stopping spikes when under pressure. |
@@ -5575,7 +5575,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `all_dropbacks` | integer | All dropbacks, equal to passing_snaps; dropbacks counts a subset of these. |
 | `grades_pass` | numeric | PFF passing grade (0-100). |
 | `ttt_total_time` | numeric | Time to throw summed over the passer's dropbacks, in seconds (avg_time_to_throw = ttt_total_time / dropbacks). |
-| `hit_as_threw` | integer | Plays where the quarterback was hit as he threw. |
+| `hit_as_threw` | integer | Plays where the quarterback was hit as they threw. |
 | `first_downs` | integer | Passing first downs. |
 | `jersey_number` | character | Jersey number the player wore in the game (string; zero-padded, e.g. "09"). |
 | `sack_percent` | numeric | Sack rate (sacks per dropback). |
@@ -6394,7 +6394,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_franchise_id` | integer | PFF franchise id of the away team. |
 | `count_of_yards` | integer | Rushing attempts counted toward the yardage figures (equal to attempts in the captured rows). |
 | `routes` | integer | Pass routes run by the player. |
-| `rec_yards` | integer | Receiving yards gained by the ball carrier (the rushing report also carries his receiving line). |
+| `rec_yards` | integer | Receiving yards gained by the ball carrier (the rushing report also carries their receiving line). |
 | `home_franchise_id` | integer | PFF franchise id of the home team. |
 | `gap_attempts` | integer | Rushing attempts on gap-scheme runs. |
 | `run_plays` | integer | Run-play snaps. |
@@ -6552,7 +6552,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `draft_season` | integer | Season of the player's NFL draft class, per PFF. |
 | `team_name` | character | Team name/abbreviation the player is credited to for the range. |
 | `grades_pass` | numeric | PFF passing grade (0-100). |
-| `hit_as_threw` | integer | Plays where the quarterback was hit as he threw. |
+| `hit_as_threw` | integer | Plays where the quarterback was hit as they threw. |
 | `first_downs` | integer | First downs gained: passing first downs on the passing report, first-down receptions on receiving, rushing first downs on rushing. |
 | `jersey_number` | character | Jersey number (string; zero-padded, e.g. "09"). |
 | `sack_percent` | numeric | Sack rate (sacks per dropback). |
@@ -6600,7 +6600,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -6619,7 +6619,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `left_behind_los_completions` | integer | Number of completed passes on throws behind the line of scrimmage to the left side of the field. |
 | `left_medium_dropbacks` | integer | Number of dropbacks on medium (10-19 air yards) throws to the left side of the field. |
 | `right_medium_grades_pass` | numeric | PFF passing grade (0-100) on medium (10-19 air yards) throws to the right side of the field. |
-| `right_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the right side of the field, as charted by PFF. |
+| `right_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the right side of the field, as charted by PFF. |
 | `behind_los_attempts_percent` | numeric | Share of the player's total pass attempts that came on throws behind the line of scrimmage, expressed as a percentage. |
 | `right_short_turnover_worthy_plays` | integer | Number of turnover-worthy plays on short (0-9 air yards) throws to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `right_medium_qb_rating` | numeric | Traditional NFL passer rating on medium (10-19 air yards) throws to the right side of the field. |
@@ -6713,7 +6713,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `left_short_pressure_to_sack_rate` | integer | Percentage of pressured dropbacks that ended in a sack on short (0-9 air yards) throws to the left side of the field. |
 | `center_deep_sack_percent` | integer | Percentage of dropbacks that ended in a sack on deep (20+ air yards) throws to the center of the field. |
 | `center_deep_ypa` | numeric | Yards gained per pass attempt on deep (20+ air yards) throws to the center of the field. |
-| `left_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
+| `left_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
 | `medium_big_time_throws` | integer | Number of big-time throws on medium (10-19 air yards) throws, per PFF's highest-value, highest-difficulty throw designation. |
 | `deep_thrown_aways` | integer | Number of intentional throwaways on deep (20+ air yards) throws. |
 | `right_short_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on short (0-9 air yards) throws to the right side of the field. |
@@ -6732,7 +6732,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `left_deep_spikes` | integer | Number of clock-stopping spikes on deep (20+ air yards) throws to the left side of the field. |
 | `center_behind_los_dropbacks` | integer | Number of dropbacks on throws behind the line of scrimmage to the center of the field. |
 | `right_deep_big_time_throws` | integer | Number of big-time throws on deep (20+ air yards) throws to the right side of the field, per PFF's highest-value, highest-difficulty throw designation. |
-| `medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws, as charted by PFF. |
+| `medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws, as charted by PFF. |
 | `right_short_dropbacks` | integer | Number of dropbacks on short (0-9 air yards) throws to the right side of the field. |
 | `medium_def_gen_pressures` | integer | Number of defense-generated pressures on the player's dropbacks on medium (10-19 air yards) throws, as charted by PFF. |
 | `jersey_number` | character | Jersey number (string; zero-padded, e.g. "09"). |
@@ -6747,7 +6747,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `behind_los_interceptions` | integer | Interceptions on throws behind the line of scrimmage: thrown by the passer (passing-depth) or on passes targeting the player (receiving-depth). |
 | `right_deep_drops` | integer | Number of catchable passes dropped by receivers on deep (20+ air yards) throws to the right side of the field. |
 | `right_deep_yards` | integer | Passing yards gained on deep (20+ air yards) throws to the right side of the field. |
-| `right_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
+| `right_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
 | `right_short_avg_depth_of_target` | numeric | Average depth of target in air yards on short (0-9 air yards) throws to the right side of the field. |
 | `short_bats` | integer | Number of pass attempts batted down at the line of scrimmage on short (0-9 air yards) throws. |
 | `right_deep_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts on deep (20+ air yards) throws to the right side of the field, per PFF charting. |
@@ -6830,13 +6830,13 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `center_short_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on short (0-9 air yards) throws to the center of the field. |
 | `left_behind_los_bats` | integer | Number of pass attempts batted down at the line of scrimmage on throws behind the line of scrimmage to the left side of the field. |
 | `center_deep_passing_snaps` | integer | Number of passing snaps played on deep (20+ air yards) throws to the center of the field. |
-| `right_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
+| `right_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
 | `medium_bats` | integer | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws. |
 | `right_medium_first_downs` | integer | Number of passing first downs gained on medium (10-19 air yards) throws to the right side of the field. |
 | `medium_spikes` | integer | Number of clock-stopping spikes on medium (10-19 air yards) throws. |
 | `left_deep_thrown_aways` | integer | Number of intentional throwaways on deep (20+ air yards) throws to the left side of the field. |
 | `right_deep_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on deep (20+ air yards) throws to the right side of the field. |
-| `center_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the center of the field, as charted by PFF. |
+| `center_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the center of the field, as charted by PFF. |
 | `left_behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage to the left side of the field. |
 | `center_short_ypa` | numeric | Yards gained per pass attempt on short (0-9 air yards) throws to the center of the field. |
 | `right_short_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on short (0-9 air yards) throws to the right side of the field. |
@@ -6917,7 +6917,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `short_drop_rate` | numeric | Percentage of catchable passes dropped on short (0-9 air yards) throws: by the passer's receivers (passing-depth) or by the player (receiving-depth). |
 | `left_medium_bats` | integer | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws to the left side of the field. |
 | `center_deep_spikes` | integer | Number of clock-stopping spikes on deep (20+ air yards) throws to the center of the field. |
-| `center_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
+| `center_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
 | `left_medium_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on medium (10-19 air yards) throws to the left side of the field. |
 | `center_deep_touchdowns` | integer | Number of passing touchdowns thrown on deep (20+ air yards) throws to the center of the field. |
 | `right_deep_ypa` | numeric | Yards gained per pass attempt on deep (20+ air yards) throws to the right side of the field. |
@@ -6978,7 +6978,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `center_behind_los_first_downs` | integer | Number of passing first downs gained on throws behind the line of scrimmage to the center of the field. |
 | `center_medium_interceptions` | integer | Number of passes intercepted on medium (10-19 air yards) throws to the center of the field. |
 | `behind_los_grades_pass` | numeric | PFF passing grade (0-100) on throws behind the line of scrimmage. |
-| `left_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the left side of the field, as charted by PFF. |
+| `left_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the left side of the field, as charted by PFF. |
 | `deep_qb_rating` | numeric | Traditional NFL passer rating on deep (20+ air yards) throws. |
 | `center_deep_bats` | integer | Number of pass attempts batted down at the line of scrimmage on deep (20+ air yards) throws to the center of the field. |
 | `behind_los_ypa` | numeric | Yards gained per pass attempt on throws behind the line of scrimmage. |
@@ -6988,10 +6988,10 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `right_behind_los_turnover_worthy_plays` | integer | Number of turnover-worthy plays on throws behind the line of scrimmage to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `team` | character | Team abbreviation the player is credited to for the range. |
 | `right_medium_spikes` | integer | Number of clock-stopping spikes on medium (10-19 air yards) throws to the right side of the field. |
-| `behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage, as charted by PFF. |
+| `behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage, as charted by PFF. |
 | `left_medium_pressure_to_sack_rate` | integer | Percentage of pressured dropbacks that ended in a sack on medium (10-19 air yards) throws to the left side of the field. |
 | `medium_dropbacks` | integer | Number of dropbacks on medium (10-19 air yards) throws. |
-| `deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws, as charted by PFF. |
+| `deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws, as charted by PFF. |
 | `right_medium_completion_percent` | numeric | Percentage of pass attempts completed on medium (10-19 air yards) throws to the right side of the field. |
 | `short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws. |
 | `deep_drop_rate` | numeric | Percentage of catchable passes dropped on deep (20+ air yards) throws: by the passer's receivers (passing-depth) or by the player (receiving-depth). |
@@ -7001,12 +7001,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `right_short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws to the right side of the field. |
 | `medium_attempts_percent` | numeric | Share of the player's total pass attempts that came on medium (10-19 air yards) throws, expressed as a percentage. |
 | `right_behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage to the right side of the field. |
-| `left_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the left side of the field, as charted by PFF. |
+| `left_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the left side of the field, as charted by PFF. |
 | `left_behind_los_pressure_to_sack_rate` | integer | Percentage of pressured dropbacks that ended in a sack on throws behind the line of scrimmage to the left side of the field. |
 | `right_short_def_gen_pressures` | integer | Number of defense-generated pressures on the player's dropbacks on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
 | `right_short_attempts_percent` | numeric | Share of the player's total pass attempts that came on short (0-9 air yards) throws to the right side of the field, expressed as a percentage. |
 | `center_short_aimed_passes` | integer | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
-| `short_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws, as charted by PFF. |
+| `short_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws, as charted by PFF. |
 | `right_medium_turnover_worthy_plays` | integer | Number of turnover-worthy plays on medium (10-19 air yards) throws to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `left_short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws to the left side of the field. |
 | `center_behind_los_pressure_to_sack_rate` | integer | Percentage of pressured dropbacks that ended in a sack on throws behind the line of scrimmage to the center of the field. |
@@ -7060,7 +7060,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `right_behind_los_thrown_aways` | integer | Number of intentional throwaways on throws behind the line of scrimmage to the right side of the field. |
 | `base_attempts` | integer | Number of pass attempts across all splits, the baseline total for this facet. |
 | `center_short_spikes` | integer | Number of clock-stopping spikes on short (0-9 air yards) throws to the center of the field. |
-| `center_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
+| `center_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
 | `center_deep_turnover_worthy_plays` | integer | Number of turnover-worthy plays on deep (20+ air yards) throws to the center of the field, plays PFF charts as deserving of a turnover. |
 | `left_medium_sack_percent` | integer | Percentage of dropbacks that ended in a sack on medium (10-19 air yards) throws to the left side of the field. |
 | `behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage. |
@@ -7081,7 +7081,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `left_short_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on short (0-9 air yards) throws to the left side of the field. |
 | `left_behind_los_scrambles` | integer | Number of scrambles on throws behind the line of scrimmage to the left side of the field. |
 | `left_medium_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts on medium (10-19 air yards) throws to the left side of the field, per PFF charting. |
-| `right_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the right side of the field, as charted by PFF. |
+| `right_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the right side of the field, as charted by PFF. |
 | `behind_los_bats` | integer | Number of pass attempts batted down at the line of scrimmage on throws behind the line of scrimmage. |
 | `short_first_downs` | integer | First downs on short (0-9 air yards) throws: passing first downs (passing-depth) or first-down receptions by the player (receiving-depth). |
 | `left_deep_attempts` | integer | Number of pass attempts on deep (20+ air yards) throws to the left side of the field. |
@@ -7115,7 +7115,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `center_deep_avg_time_to_throw` | numeric | Average time to throw per dropback, in seconds from snap to release, on deep (20+ air yards) throws to the center of the field. |
 | `behind_los_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on throws behind the line of scrimmage. |
 | `center_short_completion_percent` | numeric | Percentage of pass attempts completed on short (0-9 air yards) throws to the center of the field. |
-| `left_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
+| `left_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
 | `center_short_grades_pass` | numeric | PFF passing grade (0-100) on short (0-9 air yards) throws to the center of the field. |
 | `left_short_attempts_percent` | numeric | Share of the player's total pass attempts that came on short (0-9 air yards) throws to the left side of the field, expressed as a percentage. |
 | `left_deep_scrambles` | integer | Number of scrambles on deep (20+ air yards) throws to the left side of the field. |
@@ -7127,7 +7127,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `left_deep_drops` | integer | Number of catchable passes dropped by receivers on deep (20+ air yards) throws to the left side of the field. |
 | `right_behind_los_def_gen_pressures` | integer | Number of defense-generated pressures on the player's dropbacks on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
 | `center_deep_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on deep (20+ air yards) throws to the center of the field. |
-| `center_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the center of the field, as charted by PFF. |
+| `center_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the center of the field, as charted by PFF. |
 | `short_spikes` | integer | Number of clock-stopping spikes on short (0-9 air yards) throws. |
 | `right_behind_los_completions` | integer | Number of completed passes on throws behind the line of scrimmage to the right side of the field. |
 | `center_behind_los_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on throws behind the line of scrimmage to the center of the field. |
@@ -7292,8 +7292,8 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `team` | character | Team abbreviation the player is credited to for the range. |
 | `no_blitz_attempts` | integer | Number of pass attempts when not blitzed. |
 | `pressure_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF when under pressure. |
-| `no_blitz_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw when not blitzed, as charted by PFF. |
-| `pressure_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw when under pressure, as charted by PFF. |
+| `no_blitz_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw when not blitzed, as charted by PFF. |
+| `pressure_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw when under pressure, as charted by PFF. |
 | `blitz_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack when blitzed. |
 | `declined_penalties` | integer | Penalties committed by the player that were declined. |
 | `no_blitz_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts when not blitzed, per PFF charting. |
@@ -7307,7 +7307,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `pressure_def_gen_pressures` | integer | Number of defense-generated pressures on the player's dropbacks when under pressure, as charted by PFF. |
 | `pressure_grades_pass` | numeric | PFF passing grade (0-100) when under pressure. |
 | `no_blitz_qb_rating` | numeric | Traditional NFL passer rating when not blitzed. |
-| `blitz_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw when blitzed, as charted by PFF. |
+| `blitz_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw when blitzed, as charted by PFF. |
 | `pressure_ypa` | numeric | Yards gained per pass attempt when under pressure. |
 | `pressure_avg_time_to_throw` | numeric | Average time to throw per dropback, in seconds from snap to release, when under pressure. |
 | `no_blitz_completions` | integer | Number of completed passes when not blitzed. |
@@ -7322,7 +7322,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `no_blitz_sacks` | integer | Number of sacks taken when not blitzed. |
 | `no_pressure_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF from a clean pocket (no pressure). |
 | `no_blitz_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts when not blitzed, per PFF charting. |
-| `no_pressure_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw from a clean pocket (no pressure), as charted by PFF. |
+| `no_pressure_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw from a clean pocket (no pressure), as charted by PFF. |
 | `no_pressure_grades_pass` | numeric | PFF passing grade (0-100) from a clean pocket (no pressure). |
 | `no_pressure_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added from a clean pocket (no pressure). |
 | `pressure_spikes` | integer | Number of clock-stopping spikes when under pressure. |
@@ -7438,15 +7438,15 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `penalties` | integer | Penalties charged to the player over the covered span (see declined_penalties for the ones that were declined). |
 | `receptions_oe` | numeric | Catch rate over expectation, in percentage points (receptions per target minus PFF's expected rate). |
 | `receptions_oe_total` | numeric | Receptions over expectation in total: receptions minus PFF-expected receptions on the player's targets. |
-| `lined_up_vs_cb` | numeric | Percentage of the player's charted matchups in which he lined up across from a cornerback; with lined_up_vs_lb and lined_up_vs_s it sums to 100 where populated (null for many players). |
-| `lined_up_vs_s` | numeric | Percentage of the player's charted matchups in which he lined up across from a safety; with lined_up_vs_cb and lined_up_vs_lb it sums to 100 where populated (null for many players). |
-| `lined_up_vs_lb` | numeric | Percentage of the player's charted matchups in which he lined up across from a linebacker; with lined_up_vs_cb and lined_up_vs_s it sums to 100 where populated (null for many players). |
+| `lined_up_vs_cb` | numeric | Percentage of the player's charted matchups in which they lined up across from a cornerback; with lined_up_vs_lb and lined_up_vs_s it sums to 100 where populated (null for many players). |
+| `lined_up_vs_s` | numeric | Percentage of the player's charted matchups in which they lined up across from a safety; with lined_up_vs_cb and lined_up_vs_lb it sums to 100 where populated (null for many players). |
+| `lined_up_vs_lb` | numeric | Percentage of the player's charted matchups in which they lined up across from a linebacker; with lined_up_vs_cb and lined_up_vs_s it sums to 100 where populated (null for many players). |
 | `offense_pos_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded positively. |
 | `offense_neg_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded negatively. |
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -7618,7 +7618,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -7662,7 +7662,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -7697,8 +7697,8 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `hits_allowed` | integer | Quarterback hits allowed. |
 | `hurries_allowed` | integer | Quarterback hurries allowed. |
 | `pressures_allowed` | integer | Total pressures allowed (sacks, hits, and hurries). |
-| `pressure_rate_allowed` | numeric | Percentage of the player's pass-blocking snaps on which he allowed a pressure. |
-| `sack_rate_allowed` | numeric | Percentage of the player's pass-blocking snaps on which he allowed a sack. |
+| `pressure_rate_allowed` | numeric | Percentage of the player's pass-blocking snaps on which they allowed a pressure. |
+| `sack_rate_allowed` | numeric | Percentage of the player's pass-blocking snaps on which they allowed a sack. |
 | `pbe` | numeric | PFF Pass Blocking Efficiency rating, pressures allowed per pass-blocking snap weighted toward sacks. |
 | `true_pass_set_snap_counts_pass_play` | integer | Pass-play snaps on PFF-designated true pass sets. |
 | `true_pass_set_snap_counts_pass_block` | integer | Pass-blocking snaps played on PFF-designated true pass sets. |
@@ -7710,8 +7710,8 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `true_pass_set_hits_allowed` | integer | Quarterback hits allowed on PFF-designated true pass sets. |
 | `true_pass_set_hurries_allowed` | integer | Quarterback hurries allowed on PFF-designated true pass sets. |
 | `true_pass_set_pressures_allowed` | integer | Total pressures allowed (sacks, hits, and hurries) on PFF-designated true pass sets. |
-| `true_pass_set_pressure_rate_allowed` | numeric | Percentage of the player's true-pass-set pass-blocking snaps on which he allowed a pressure. |
-| `true_pass_set_sack_rate_allowed` | numeric | Percentage of the player's true-pass-set pass-blocking snaps on which he allowed a sack. |
+| `true_pass_set_pressure_rate_allowed` | numeric | Percentage of the player's true-pass-set pass-blocking snaps on which they allowed a pressure. |
+| `true_pass_set_sack_rate_allowed` | numeric | Percentage of the player's true-pass-set pass-blocking snaps on which they allowed a sack. |
 | `true_pass_set_pbe` | numeric | PFF Pass Blocking Efficiency rating, pressures allowed per pass-blocking snap weighted toward sacks on PFF-designated true pass sets. |
 | `pbwr` | numeric | Pass-block win rate, in percent: share of the player's pass-blocking snaps PFF charted as won. |
 | `true_pass_set_pbwr` | numeric | Pass-block win rate, in percent, on PFF-designated true pass sets. |
@@ -7723,7 +7723,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -7773,7 +7773,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -7843,7 +7843,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -7855,7 +7855,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `player` | character | Player's display name as PFF lists it (e.g. "Tom Brady"). |
 | `position` | character | PFF position code the player is listed at (e.g. QB, HB, WR, TE, T, G, C, ED, DI, LB, CB, S, K, P, LS). |
 | `assists` | integer | Assisted tackles credited to the player. |
-| `avg_depth_of_tackle` | numeric | Average depth downfield, in yards, at which the player made his tackles on run plays. |
+| `avg_depth_of_tackle` | numeric | Average depth downfield, in yards, at which the player made their tackles on run plays. |
 | `declined_penalties` | integer | Penalties committed by the player that were declined. |
 | `draft_season` | integer | Season of the player's NFL draft class, per PFF. |
 | `eligible_season` | integer | Season of the player's NFL draft eligibility, per PFF. |
@@ -7884,7 +7884,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -7961,11 +7961,11 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `rhs_assists` | integer | Assisted tackles on snaps rushing from the right-hand side (RHS). |
 | `rhs_misses` | integer | Missed tackles on snaps rushing from the right-hand side (RHS). |
 | `pass_rush_grade_oe_percentile` | numeric | Percentile (0-100) of the player's pass-rush grade over expectation, as reported by PFF. |
-| `double_team_rate` | numeric | Percentage of the player's pass-rush snaps on which he was double-teamed. |
+| `double_team_rate` | numeric | Percentage of the player's pass-rush snaps on which they were double-teamed. |
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -8020,7 +8020,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -8139,7 +8139,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -8183,7 +8183,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure). NCAA /v2 rows also carry war, which PFF does not document there and whose values differ from waa; use waa for college. |
 | `war_rank` | integer | PFF's rank of the player on war within the report's player pool (1 = best); null when war is null. |
 | `war_rank_of` | integer | Number of players in the pool war_rank is out of; null when war is null. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure). Null on rows PFF leaves unvalued; SDV's /v2 captures cover 2026 only. |
 | `waa_rank` | integer | PFF's rank of the player on waa within the report's player pool (1 = best); null when waa is null. |
 | `waa_rank_of` | integer | Number of players in the pool waa_rank is out of; null when waa is null. |
 
@@ -8269,7 +8269,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `dob` | character | Player's date of birth (YYYY-MM-DD). |
 | `draft` | character | Draft-selection details for the player (year, round, pick, and franchise) as returned by the source API, JSON-stringified. |
 | `first_name` | character | Player's first name as the source lists it. |
-| `height` | numeric | Player's height as the source encodes it (PFF uses feet and inches without a separator, 602 = 6'02"; others use inches or centimetres). |
+| `height` | numeric | Player's height as the source encodes it (PFF uses feet and inches without a separator, 602 = 6'02"; others use inches or centimeters). |
 | `id` | numeric | PFF numeric player id, the key of the player-scoped endpoints. |
 | `jersey_number` | character | Jersey number as a string. |
 | `last_name` | character | Player's last name as the source lists it. |
@@ -8413,7 +8413,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `less_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts on dropbacks with time in pocket under 2.5 seconds, per PFF charting. |
 | `more_big_time_throws` | numeric | Number of big-time throws on dropbacks with time in pocket of 2.5 seconds or more, per PFF's highest-value, highest-difficulty throw designation. |
 | `less_qb_rating` | numeric | Traditional NFL passer rating on dropbacks with time in pocket under 2.5 seconds. |
-| `less_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on dropbacks with time in pocket under 2.5 seconds, as charted by PFF. |
+| `less_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on dropbacks with time in pocket under 2.5 seconds, as charted by PFF. |
 | `more_attempts` | numeric | Number of pass attempts on dropbacks with time in pocket of 2.5 seconds or more. |
 | `player_game_count` | numeric | Number of games the player appeared in during the period covered. |
 | `less_spikes` | numeric | Number of clock-stopping spikes on dropbacks with time in pocket under 2.5 seconds. |
@@ -8449,7 +8449,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `less_yards` | numeric | Passing yards gained on dropbacks with time in pocket under 2.5 seconds. |
 | `less_grades_run_block` | character | PFF run-blocking grade for the player (0-100) on dropbacks with time in pocket under 2.5 seconds. |
 | `less_grades_hands_fumble` | numeric | PFF hands (fumble) grade for the player, reflecting ball security (0-100) on dropbacks with time in pocket under 2.5 seconds. |
-| `more_hit_as_threw` | numeric | Number of attempts on which the passer was hit as he threw on dropbacks with time in pocket of 2.5 seconds or more, as charted by PFF. |
+| `more_hit_as_threw` | numeric | Number of attempts on which the passer was hit as they threw on dropbacks with time in pocket of 2.5 seconds or more, as charted by PFF. |
 | `more_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on dropbacks with time in pocket of 2.5 seconds or more. |
 | `avg_time_to_throw` | numeric | Average time to throw per dropback, in seconds from snap to release. |
 | `less_turnover_worthy_plays` | numeric | Number of turnover-worthy plays on dropbacks with time in pocket under 2.5 seconds, plays PFF charts as deserving of a turnover. |
@@ -8509,8 +8509,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `city` | character | City or place name PFF lists for the team (e.g. "Arizona"); null when PFF has none. |
 | `nickname` | character | Team nickname (e.g. "Cardinals"); null when PFF has none. |
 | `abbreviation` | character | Short display code for the team (e.g. "ARZ"): the directory's short code when it has one, else PFF's abbreviation; null when neither exists. |
-| `primary_color` | character | Team primary colour as a hex string (e.g. "#97233f"); null when PFF has no colours for the team. |
-| `secondary_color` | character | Team secondary colour as a hex string (e.g. "#ffffff"); null when PFF has no colours for the team. |
+| `primary_color` | character | Team primary color as a hex string (e.g. "#97233f"); null when PFF has no colors for the team. |
+| `secondary_color` | character | Team secondary color as a hex string (e.g. "#ffffff"); null when PFF has no colors for the team. |
 | `group_ids` | character | Ids of the conference, division or tier groups the team belongs to, joined with ";" (e.g. "6;10"); they resolve against the groups list in the raw response. Empty string for none. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -8528,61 +8528,61 @@ With `{ parsed: true }`: a single table, whose columns depend on `group` (one se
 | `position` | character | PFF position code (e.g. QB, HB, WR, TE, ED, DI, LB, CB, S); qualification floors and ranking pools are per position. |
 | `jersey` | character | Jersey number as a string; leading zeros are meaningful (e.g. "01"). |
 | `games` | integer | Games played in the requested season part (PFF column '#G'). |
-| `games_rank` | integer | Player's rank on games played among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `games_rank_of` | integer | Number of qualified players at his position league-wide ranked on games played, the pool games_rank is out of; null when the player is below his position's qualifying volume. |
-| `games_percentile` | integer | Player's percentile (0-100, higher = better) on games played among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `games_rank` | integer | Player's rank on games played among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `games_rank_of` | integer | Number of qualified players at their position league-wide ranked on games played, the pool games_rank is out of; null when the player is below their position's qualifying volume. |
+| `games_percentile` | integer | Player's percentile (0-100, higher = better) on games played among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `targets` | integer | Passes thrown to the player (targets) over the requested season part. |
-| `targets_rank` | integer | Player's rank on targets among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `targets_rank_of` | integer | Number of qualified players at his position league-wide ranked on targets, the pool targets_rank is out of; null when the player is below his position's qualifying volume. |
-| `targets_percentile` | integer | Player's percentile (0-100, higher = better) on targets among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `targets_rank` | integer | Player's rank on targets among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `targets_rank_of` | integer | Number of qualified players at their position league-wide ranked on targets, the pool targets_rank is out of; null when the player is below their position's qualifying volume. |
+| `targets_percentile` | integer | Player's percentile (0-100, higher = better) on targets among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `receptions` | integer | Passes caught by the player over the requested season part. |
-| `receptions_rank` | integer | Player's rank on receptions among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `receptions_rank_of` | integer | Number of qualified players at his position league-wide ranked on receptions, the pool receptions_rank is out of; null when the player is below his position's qualifying volume. |
-| `receptions_percentile` | integer | Player's percentile (0-100, higher = better) on receptions among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `receptions_rank` | integer | Player's rank on receptions among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `receptions_rank_of` | integer | Number of qualified players at their position league-wide ranked on receptions, the pool receptions_rank is out of; null when the player is below their position's qualifying volume. |
+| `receptions_percentile` | integer | Player's percentile (0-100, higher = better) on receptions among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `reception_pct` | numeric | Receptions per target (catch rate), as a fraction (0-1). |
-| `reception_pct_rank` | integer | Player's rank on catch rate among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `reception_pct_rank_of` | integer | Number of qualified players at his position league-wide ranked on catch rate, the pool reception_pct_rank is out of; null when the player is below his position's qualifying volume. |
-| `reception_pct_percentile` | integer | Player's percentile (0-100, higher = better) on catch rate among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `reception_pct_rank` | integer | Player's rank on catch rate among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `reception_pct_rank_of` | integer | Number of qualified players at their position league-wide ranked on catch rate, the pool reception_pct_rank is out of; null when the player is below their position's qualifying volume. |
+| `reception_pct_percentile` | integer | Player's percentile (0-100, higher = better) on catch rate among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `receiving_yards` | integer | Receiving yards gained by the player. |
-| `receiving_yards_rank` | integer | Player's rank on receiving yards among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `receiving_yards_rank_of` | integer | Number of qualified players at his position league-wide ranked on receiving yards, the pool receiving_yards_rank is out of; null when the player is below his position's qualifying volume. |
-| `receiving_yards_percentile` | integer | Player's percentile (0-100, higher = better) on receiving yards among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `receiving_yards_rank` | integer | Player's rank on receiving yards among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `receiving_yards_rank_of` | integer | Number of qualified players at their position league-wide ranked on receiving yards, the pool receiving_yards_rank is out of; null when the player is below their position's qualifying volume. |
+| `receiving_yards_percentile` | integer | Player's percentile (0-100, higher = better) on receiving yards among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `yards_per_reception` | numeric | Receiving yards per reception (receiving_yards / receptions). |
-| `yards_per_reception_rank` | integer | Player's rank on yards per reception among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `yards_per_reception_rank_of` | integer | Number of qualified players at his position league-wide ranked on yards per reception, the pool yards_per_reception_rank is out of; null when the player is below his position's qualifying volume. |
-| `yards_per_reception_percentile` | integer | Player's percentile (0-100, higher = better) on yards per reception among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `yards_per_reception_rank` | integer | Player's rank on yards per reception among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `yards_per_reception_rank_of` | integer | Number of qualified players at their position league-wide ranked on yards per reception, the pool yards_per_reception_rank is out of; null when the player is below their position's qualifying volume. |
+| `yards_per_reception_percentile` | integer | Player's percentile (0-100, higher = better) on yards per reception among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `receiving_td` | integer | Receiving touchdowns scored by the player. |
-| `receiving_td_rank` | integer | Player's rank on receiving touchdowns among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `receiving_td_rank_of` | integer | Number of qualified players at his position league-wide ranked on receiving touchdowns, the pool receiving_td_rank is out of; null when the player is below his position's qualifying volume. |
-| `receiving_td_percentile` | integer | Player's percentile (0-100, higher = better) on receiving touchdowns among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `receiving_td_rank` | integer | Player's rank on receiving touchdowns among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `receiving_td_rank_of` | integer | Number of qualified players at their position league-wide ranked on receiving touchdowns, the pool receiving_td_rank is out of; null when the player is below their position's qualifying volume. |
+| `receiving_td_percentile` | integer | Player's percentile (0-100, higher = better) on receiving touchdowns among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_offense` | numeric | PFF overall offense grade (0-100). |
-| `grade_offense_rank` | integer | Player's rank on PFF offense grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_offense_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF offense grade, the pool grade_offense_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_offense_percentile` | integer | Player's percentile (0-100, higher = better) on PFF offense grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_offense_rank` | integer | Player's rank on PFF offense grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_offense_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF offense grade, the pool grade_offense_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_offense_percentile` | integer | Player's percentile (0-100, higher = better) on PFF offense grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_receiving` | numeric | PFF receiving grade (0-100). |
-| `grade_receiving_rank` | integer | Player's rank on PFF receiving grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_receiving_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF receiving grade, the pool grade_receiving_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_receiving_percentile` | integer | Player's percentile (0-100, higher = better) on PFF receiving grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_receiving_rank` | integer | Player's rank on PFF receiving grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_receiving_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF receiving grade, the pool grade_receiving_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_receiving_percentile` | integer | Player's percentile (0-100, higher = better) on PFF receiving grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_drop` | numeric | PFF hands/drop grade (0-100). |
-| `grade_drop_rank` | integer | Player's rank on PFF hands/drop grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_drop_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF hands/drop grade, the pool grade_drop_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_drop_percentile` | integer | Player's percentile (0-100, higher = better) on PFF hands/drop grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_drop_rank` | integer | Player's rank on PFF hands/drop grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_drop_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF hands/drop grade, the pool grade_drop_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_drop_percentile` | integer | Player's percentile (0-100, higher = better) on PFF hands/drop grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_fumble` | numeric | PFF ball-security (hands/fumble) grade (0-100). |
-| `grade_fumble_rank` | integer | Player's rank on PFF ball-security grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_fumble_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF ball-security grade, the pool grade_fumble_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_fumble_percentile` | integer | Player's percentile (0-100, higher = better) on PFF ball-security grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_fumble_rank` | integer | Player's rank on PFF ball-security grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_fumble_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF ball-security grade, the pool grade_fumble_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_fumble_percentile` | integer | Player's percentile (0-100, higher = better) on PFF ball-security grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_pass_block` | numeric | PFF pass-blocking grade (0-100); null when the player has no graded pass-blocking snaps. |
-| `grade_pass_block_rank` | integer | Player's rank on PFF pass-blocking grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_pass_block_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF pass-blocking grade, the pool grade_pass_block_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_pass_block_percentile` | integer | Player's percentile (0-100, higher = better) on PFF pass-blocking grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_pass_block_rank` | integer | Player's rank on PFF pass-blocking grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_pass_block_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF pass-blocking grade, the pool grade_pass_block_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_pass_block_percentile` | integer | Player's percentile (0-100, higher = better) on PFF pass-blocking grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure; whole-season windows only). PFF documents war for the NFL and waa for college; on NCAA rows use waa. |
-| `war_rank` | integer | Player's rank on war among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
-| `war_rank_of` | integer | Number of qualified players at his position league-wide ranked on war, the pool war_rank is out of; null when the player is below his position's qualifying volume. |
-| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
-| `waa_rank` | integer | Player's rank on waa among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
-| `waa_rank_of` | integer | Number of qualified players at his position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below his position's qualifying volume. |
-| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
+| `war_rank` | integer | Player's rank on war among qualified players at their position league-wide, as published by PFF (1 = best); null when the player is below their position's qualifying volume. |
+| `war_rank_of` | integer | Number of qualified players at their position league-wide ranked on war, the pool war_rank is out of; null when the player is below their position's qualifying volume. |
+| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at their position league-wide, as published by PFF; null when the player is below their position's qualifying volume. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | Player's rank on waa among qualified players at their position league-wide, as published by PFF (1 = best); null when the player is below their position's qualifying volume. |
+| `waa_rank_of` | integer | Number of qualified players at their position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below their position's qualifying volume. |
+| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at their position league-wide, as published by PFF; null when the player is below their position's qualifying volume. |
 
 **When `group` is `passing`**
 
@@ -8593,61 +8593,61 @@ With `{ parsed: true }`: a single table, whose columns depend on `group` (one se
 | `position` | character | PFF position code (e.g. QB, HB, WR, TE, ED, DI, LB, CB, S); qualification floors and ranking pools are per position. |
 | `jersey` | character | Jersey number as a string; leading zeros are meaningful (e.g. "01"). |
 | `games` | integer | Games played in the requested season part (PFF column '#G'). |
-| `games_rank` | integer | Player's rank on games played among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `games_rank_of` | integer | Number of qualified players at his position league-wide ranked on games played, the pool games_rank is out of; null when the player is below his position's qualifying volume. |
-| `games_percentile` | integer | Player's percentile (0-100, higher = better) on games played among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `games_rank` | integer | Player's rank on games played among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `games_rank_of` | integer | Number of qualified players at their position league-wide ranked on games played, the pool games_rank is out of; null when the player is below their position's qualifying volume. |
+| `games_percentile` | integer | Player's percentile (0-100, higher = better) on games played among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `pass_attempts` | integer | Pass attempts thrown by the player. |
-| `pass_attempts_rank` | integer | Player's rank on pass attempts among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `pass_attempts_rank_of` | integer | Number of qualified players at his position league-wide ranked on pass attempts, the pool pass_attempts_rank is out of; null when the player is below his position's qualifying volume. |
-| `pass_attempts_percentile` | integer | Player's percentile (0-100, higher = better) on pass attempts among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `pass_attempts_rank` | integer | Player's rank on pass attempts among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `pass_attempts_rank_of` | integer | Number of qualified players at their position league-wide ranked on pass attempts, the pool pass_attempts_rank is out of; null when the player is below their position's qualifying volume. |
+| `pass_attempts_percentile` | integer | Player's percentile (0-100, higher = better) on pass attempts among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `completions` | integer | Passes the player completed. |
-| `completions_rank` | integer | Player's rank on completions among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `completions_rank_of` | integer | Number of qualified players at his position league-wide ranked on completions, the pool completions_rank is out of; null when the player is below his position's qualifying volume. |
-| `completions_percentile` | integer | Player's percentile (0-100, higher = better) on completions among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `completions_rank` | integer | Player's rank on completions among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `completions_rank_of` | integer | Number of qualified players at their position league-wide ranked on completions, the pool completions_rank is out of; null when the player is below their position's qualifying volume. |
+| `completions_percentile` | integer | Player's percentile (0-100, higher = better) on completions among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `completion_pct` | numeric | Completion percentage as a fraction (0-1). |
-| `completion_pct_rank` | integer | Player's rank on completion percentage among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `completion_pct_rank_of` | integer | Number of qualified players at his position league-wide ranked on completion percentage, the pool completion_pct_rank is out of; null when the player is below his position's qualifying volume. |
-| `completion_pct_percentile` | integer | Player's percentile (0-100, higher = better) on completion percentage among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `completion_pct_rank` | integer | Player's rank on completion percentage among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `completion_pct_rank_of` | integer | Number of qualified players at their position league-wide ranked on completion percentage, the pool completion_pct_rank is out of; null when the player is below their position's qualifying volume. |
+| `completion_pct_percentile` | integer | Player's percentile (0-100, higher = better) on completion percentage among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `passing_yards` | integer | Passing yards gained by the player. |
-| `passing_yards_rank` | integer | Player's rank on passing yards among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `passing_yards_rank_of` | integer | Number of qualified players at his position league-wide ranked on passing yards, the pool passing_yards_rank is out of; null when the player is below his position's qualifying volume. |
-| `passing_yards_percentile` | integer | Player's percentile (0-100, higher = better) on passing yards among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `passing_yards_rank` | integer | Player's rank on passing yards among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `passing_yards_rank_of` | integer | Number of qualified players at their position league-wide ranked on passing yards, the pool passing_yards_rank is out of; null when the player is below their position's qualifying volume. |
+| `passing_yards_percentile` | integer | Player's percentile (0-100, higher = better) on passing yards among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `yards_per_attempt` | numeric | Passing yards per pass attempt (passing_yards / pass_attempts). |
-| `yards_per_attempt_rank` | integer | Player's rank on yards per pass attempt among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `yards_per_attempt_rank_of` | integer | Number of qualified players at his position league-wide ranked on yards per pass attempt, the pool yards_per_attempt_rank is out of; null when the player is below his position's qualifying volume. |
-| `yards_per_attempt_percentile` | integer | Player's percentile (0-100, higher = better) on yards per pass attempt among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `yards_per_attempt_rank` | integer | Player's rank on yards per pass attempt among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `yards_per_attempt_rank_of` | integer | Number of qualified players at their position league-wide ranked on yards per pass attempt, the pool yards_per_attempt_rank is out of; null when the player is below their position's qualifying volume. |
+| `yards_per_attempt_percentile` | integer | Player's percentile (0-100, higher = better) on yards per pass attempt among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `passing_td` | integer | Passing touchdowns thrown by the player. |
-| `passing_td_rank` | integer | Player's rank on passing touchdowns among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `passing_td_rank_of` | integer | Number of qualified players at his position league-wide ranked on passing touchdowns, the pool passing_td_rank is out of; null when the player is below his position's qualifying volume. |
-| `passing_td_percentile` | integer | Player's percentile (0-100, higher = better) on passing touchdowns among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `passing_td_rank` | integer | Player's rank on passing touchdowns among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `passing_td_rank_of` | integer | Number of qualified players at their position league-wide ranked on passing touchdowns, the pool passing_td_rank is out of; null when the player is below their position's qualifying volume. |
+| `passing_td_percentile` | integer | Player's percentile (0-100, higher = better) on passing touchdowns among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `interceptions` | integer | Interceptions: thrown by the passer in the passing group, made by the defender in the defense group. |
-| `interceptions_rank` | integer | Player's rank on interceptions among qualified players at his position league-wide (1 = best: fewest thrown in the passing group, most made in the defense group; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `interceptions_rank_of` | integer | Number of qualified players at his position league-wide ranked on interceptions, the pool interceptions_rank is out of; null when the player is below his position's qualifying volume. |
-| `interceptions_percentile` | integer | Player's percentile (0-100, higher = better) on interceptions among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `interceptions_rank` | integer | Player's rank on interceptions among qualified players at their position league-wide (1 = best: fewest thrown in the passing group, most made in the defense group; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `interceptions_rank_of` | integer | Number of qualified players at their position league-wide ranked on interceptions, the pool interceptions_rank is out of; null when the player is below their position's qualifying volume. |
+| `interceptions_percentile` | integer | Player's percentile (0-100, higher = better) on interceptions among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_offense` | numeric | PFF overall offense grade (0-100). |
-| `grade_offense_rank` | integer | Player's rank on PFF offense grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_offense_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF offense grade, the pool grade_offense_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_offense_percentile` | integer | Player's percentile (0-100, higher = better) on PFF offense grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_offense_rank` | integer | Player's rank on PFF offense grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_offense_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF offense grade, the pool grade_offense_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_offense_percentile` | integer | Player's percentile (0-100, higher = better) on PFF offense grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_pass` | numeric | PFF passing grade (0-100). |
-| `grade_pass_rank` | integer | Player's rank on PFF passing grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_pass_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF passing grade, the pool grade_pass_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_pass_percentile` | integer | Player's percentile (0-100, higher = better) on PFF passing grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_pass_rank` | integer | Player's rank on PFF passing grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_pass_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF passing grade, the pool grade_pass_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_pass_percentile` | integer | Player's percentile (0-100, higher = better) on PFF passing grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_run` | numeric | PFF rushing grade (0-100). |
-| `grade_run_rank` | integer | Player's rank on PFF rushing grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_run_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF rushing grade, the pool grade_run_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_run_percentile` | integer | Player's percentile (0-100, higher = better) on PFF rushing grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_run_rank` | integer | Player's rank on PFF rushing grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_run_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF rushing grade, the pool grade_run_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_run_percentile` | integer | Player's percentile (0-100, higher = better) on PFF rushing grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_fumble` | numeric | PFF ball-security (hands/fumble) grade (0-100). |
-| `grade_fumble_rank` | integer | Player's rank on PFF ball-security grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_fumble_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF ball-security grade, the pool grade_fumble_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_fumble_percentile` | integer | Player's percentile (0-100, higher = better) on PFF ball-security grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_fumble_rank` | integer | Player's rank on PFF ball-security grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_fumble_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF ball-security grade, the pool grade_fumble_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_fumble_percentile` | integer | Player's percentile (0-100, higher = better) on PFF ball-security grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure; whole-season windows only). PFF documents war for the NFL and waa for college; on NCAA rows use waa. |
-| `war_rank` | integer | Player's rank on war among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
-| `war_rank_of` | integer | Number of qualified players at his position league-wide ranked on war, the pool war_rank is out of; null when the player is below his position's qualifying volume. |
-| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
-| `waa_rank` | integer | Player's rank on waa among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
-| `waa_rank_of` | integer | Number of qualified players at his position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below his position's qualifying volume. |
-| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
+| `war_rank` | integer | Player's rank on war among qualified players at their position league-wide, as published by PFF (1 = best); null when the player is below their position's qualifying volume. |
+| `war_rank_of` | integer | Number of qualified players at their position league-wide ranked on war, the pool war_rank is out of; null when the player is below their position's qualifying volume. |
+| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at their position league-wide, as published by PFF; null when the player is below their position's qualifying volume. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | Player's rank on waa among qualified players at their position league-wide, as published by PFF (1 = best); null when the player is below their position's qualifying volume. |
+| `waa_rank_of` | integer | Number of qualified players at their position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below their position's qualifying volume. |
+| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at their position league-wide, as published by PFF; null when the player is below their position's qualifying volume. |
 
 **When `group` is `rushing`**
 
@@ -8658,61 +8658,61 @@ With `{ parsed: true }`: a single table, whose columns depend on `group` (one se
 | `position` | character | PFF position code (e.g. QB, HB, WR, TE, ED, DI, LB, CB, S); qualification floors and ranking pools are per position. |
 | `jersey` | character | Jersey number as a string; leading zeros are meaningful (e.g. "01"). |
 | `games` | integer | Games played in the requested season part (PFF column '#G'). |
-| `games_rank` | integer | Player's rank on games played among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `games_rank_of` | integer | Number of qualified players at his position league-wide ranked on games played, the pool games_rank is out of; null when the player is below his position's qualifying volume. |
-| `games_percentile` | integer | Player's percentile (0-100, higher = better) on games played among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `games_rank` | integer | Player's rank on games played among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `games_rank_of` | integer | Number of qualified players at their position league-wide ranked on games played, the pool games_rank is out of; null when the player is below their position's qualifying volume. |
+| `games_percentile` | integer | Player's percentile (0-100, higher = better) on games played among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `rush_attempts` | integer | Rushing attempts (carries) by the player. |
-| `rush_attempts_rank` | integer | Player's rank on rushing attempts among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `rush_attempts_rank_of` | integer | Number of qualified players at his position league-wide ranked on rushing attempts, the pool rush_attempts_rank is out of; null when the player is below his position's qualifying volume. |
-| `rush_attempts_percentile` | integer | Player's percentile (0-100, higher = better) on rushing attempts among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `rush_attempts_rank` | integer | Player's rank on rushing attempts among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `rush_attempts_rank_of` | integer | Number of qualified players at their position league-wide ranked on rushing attempts, the pool rush_attempts_rank is out of; null when the player is below their position's qualifying volume. |
+| `rush_attempts_percentile` | integer | Player's percentile (0-100, higher = better) on rushing attempts among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `rushing_yards` | integer | Rushing yards gained by the player. |
-| `rushing_yards_rank` | integer | Player's rank on rushing yards among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `rushing_yards_rank_of` | integer | Number of qualified players at his position league-wide ranked on rushing yards, the pool rushing_yards_rank is out of; null when the player is below his position's qualifying volume. |
-| `rushing_yards_percentile` | integer | Player's percentile (0-100, higher = better) on rushing yards among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `rushing_yards_rank` | integer | Player's rank on rushing yards among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `rushing_yards_rank_of` | integer | Number of qualified players at their position league-wide ranked on rushing yards, the pool rushing_yards_rank is out of; null when the player is below their position's qualifying volume. |
+| `rushing_yards_percentile` | integer | Player's percentile (0-100, higher = better) on rushing yards among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `yards_per_carry` | numeric | Rushing yards per carry (rushing_yards / rush_attempts). |
-| `yards_per_carry_rank` | integer | Player's rank on yards per carry among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `yards_per_carry_rank_of` | integer | Number of qualified players at his position league-wide ranked on yards per carry, the pool yards_per_carry_rank is out of; null when the player is below his position's qualifying volume. |
-| `yards_per_carry_percentile` | integer | Player's percentile (0-100, higher = better) on yards per carry among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `yards_per_carry_rank` | integer | Player's rank on yards per carry among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `yards_per_carry_rank_of` | integer | Number of qualified players at their position league-wide ranked on yards per carry, the pool yards_per_carry_rank is out of; null when the player is below their position's qualifying volume. |
+| `yards_per_carry_percentile` | integer | Player's percentile (0-100, higher = better) on yards per carry among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `yards_after_contact_per_attempt` | numeric | Rushing yards after contact per attempt (PFF column 'YAC/ATT'). |
-| `yards_after_contact_per_attempt_rank` | integer | Player's rank on yards after contact per attempt among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `yards_after_contact_per_attempt_rank_of` | integer | Number of qualified players at his position league-wide ranked on yards after contact per attempt, the pool yards_after_contact_per_attempt_rank is out of; null when the player is below his position's qualifying volume. |
-| `yards_after_contact_per_attempt_percentile` | integer | Player's percentile (0-100, higher = better) on yards after contact per attempt among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `yards_after_contact_per_attempt_rank` | integer | Player's rank on yards after contact per attempt among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `yards_after_contact_per_attempt_rank_of` | integer | Number of qualified players at their position league-wide ranked on yards after contact per attempt, the pool yards_after_contact_per_attempt_rank is out of; null when the player is below their position's qualifying volume. |
+| `yards_after_contact_per_attempt_percentile` | integer | Player's percentile (0-100, higher = better) on yards after contact per attempt among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `rushing_td` | integer | Rushing touchdowns scored by the player. |
-| `rushing_td_rank` | integer | Player's rank on rushing touchdowns among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `rushing_td_rank_of` | integer | Number of qualified players at his position league-wide ranked on rushing touchdowns, the pool rushing_td_rank is out of; null when the player is below his position's qualifying volume. |
-| `rushing_td_percentile` | integer | Player's percentile (0-100, higher = better) on rushing touchdowns among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `rushing_td_rank` | integer | Player's rank on rushing touchdowns among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `rushing_td_rank_of` | integer | Number of qualified players at their position league-wide ranked on rushing touchdowns, the pool rushing_td_rank is out of; null when the player is below their position's qualifying volume. |
+| `rushing_td_percentile` | integer | Player's percentile (0-100, higher = better) on rushing touchdowns among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `fumbles` | integer | Fumbles by the player (rushing group). |
-| `fumbles_rank` | integer | Player's rank on fumbles among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `fumbles_rank_of` | integer | Number of qualified players at his position league-wide ranked on fumbles, the pool fumbles_rank is out of; null when the player is below his position's qualifying volume. |
-| `fumbles_percentile` | integer | Player's percentile (0-100, higher = better) on fumbles among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `fumbles_rank` | integer | Player's rank on fumbles among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `fumbles_rank_of` | integer | Number of qualified players at their position league-wide ranked on fumbles, the pool fumbles_rank is out of; null when the player is below their position's qualifying volume. |
+| `fumbles_percentile` | integer | Player's percentile (0-100, higher = better) on fumbles among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_offense` | numeric | PFF overall offense grade (0-100). |
-| `grade_offense_rank` | integer | Player's rank on PFF offense grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_offense_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF offense grade, the pool grade_offense_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_offense_percentile` | integer | Player's percentile (0-100, higher = better) on PFF offense grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_offense_rank` | integer | Player's rank on PFF offense grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_offense_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF offense grade, the pool grade_offense_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_offense_percentile` | integer | Player's percentile (0-100, higher = better) on PFF offense grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_run` | numeric | PFF rushing grade (0-100). |
-| `grade_run_rank` | integer | Player's rank on PFF rushing grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_run_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF rushing grade, the pool grade_run_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_run_percentile` | integer | Player's percentile (0-100, higher = better) on PFF rushing grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_run_rank` | integer | Player's rank on PFF rushing grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_run_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF rushing grade, the pool grade_run_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_run_percentile` | integer | Player's percentile (0-100, higher = better) on PFF rushing grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_fumble` | numeric | PFF ball-security (hands/fumble) grade (0-100). |
-| `grade_fumble_rank` | integer | Player's rank on PFF ball-security grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_fumble_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF ball-security grade, the pool grade_fumble_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_fumble_percentile` | integer | Player's percentile (0-100, higher = better) on PFF ball-security grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_fumble_rank` | integer | Player's rank on PFF ball-security grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_fumble_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF ball-security grade, the pool grade_fumble_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_fumble_percentile` | integer | Player's percentile (0-100, higher = better) on PFF ball-security grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_receiving` | numeric | PFF receiving grade (0-100). |
-| `grade_receiving_rank` | integer | Player's rank on PFF receiving grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_receiving_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF receiving grade, the pool grade_receiving_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_receiving_percentile` | integer | Player's percentile (0-100, higher = better) on PFF receiving grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_receiving_rank` | integer | Player's rank on PFF receiving grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_receiving_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF receiving grade, the pool grade_receiving_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_receiving_percentile` | integer | Player's percentile (0-100, higher = better) on PFF receiving grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_pass_block` | numeric | PFF pass-blocking grade (0-100); null when the player has no graded pass-blocking snaps. |
-| `grade_pass_block_rank` | integer | Player's rank on PFF pass-blocking grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_pass_block_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF pass-blocking grade, the pool grade_pass_block_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_pass_block_percentile` | integer | Player's percentile (0-100, higher = better) on PFF pass-blocking grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_pass_block_rank` | integer | Player's rank on PFF pass-blocking grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_pass_block_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF pass-blocking grade, the pool grade_pass_block_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_pass_block_percentile` | integer | Player's percentile (0-100, higher = better) on PFF pass-blocking grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure; whole-season windows only). PFF documents war for the NFL and waa for college; on NCAA rows use waa. |
-| `war_rank` | integer | Player's rank on war among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
-| `war_rank_of` | integer | Number of qualified players at his position league-wide ranked on war, the pool war_rank is out of; null when the player is below his position's qualifying volume. |
-| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
-| `waa_rank` | integer | Player's rank on waa among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
-| `waa_rank_of` | integer | Number of qualified players at his position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below his position's qualifying volume. |
-| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
+| `war_rank` | integer | Player's rank on war among qualified players at their position league-wide, as published by PFF (1 = best); null when the player is below their position's qualifying volume. |
+| `war_rank_of` | integer | Number of qualified players at their position league-wide ranked on war, the pool war_rank is out of; null when the player is below their position's qualifying volume. |
+| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at their position league-wide, as published by PFF; null when the player is below their position's qualifying volume. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | Player's rank on waa among qualified players at their position league-wide, as published by PFF (1 = best); null when the player is below their position's qualifying volume. |
+| `waa_rank_of` | integer | Number of qualified players at their position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below their position's qualifying volume. |
+| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at their position league-wide, as published by PFF; null when the player is below their position's qualifying volume. |
 
 **When `group` is `defense`**
 
@@ -8723,61 +8723,61 @@ With `{ parsed: true }`: a single table, whose columns depend on `group` (one se
 | `position` | character | PFF position code (e.g. QB, HB, WR, TE, ED, DI, LB, CB, S); qualification floors and ranking pools are per position. |
 | `jersey` | character | Jersey number as a string; leading zeros are meaningful (e.g. "01"). |
 | `games` | integer | Games played in the requested season part (PFF column '#G'). |
-| `games_rank` | integer | Player's rank on games played among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `games_rank_of` | integer | Number of qualified players at his position league-wide ranked on games played, the pool games_rank is out of; null when the player is below his position's qualifying volume. |
-| `games_percentile` | integer | Player's percentile (0-100, higher = better) on games played among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `games_rank` | integer | Player's rank on games played among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `games_rank_of` | integer | Number of qualified players at their position league-wide ranked on games played, the pool games_rank is out of; null when the player is below their position's qualifying volume. |
+| `games_percentile` | integer | Player's percentile (0-100, higher = better) on games played among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `tackles` | integer | Tackles made by the player, as charted by PFF (assisted tackles are reported in assists). |
-| `tackles_rank` | integer | Player's rank on tackles among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `tackles_rank_of` | integer | Number of qualified players at his position league-wide ranked on tackles, the pool tackles_rank is out of; null when the player is below his position's qualifying volume. |
-| `tackles_percentile` | integer | Player's percentile (0-100, higher = better) on tackles among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `tackles_rank` | integer | Player's rank on tackles among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `tackles_rank_of` | integer | Number of qualified players at their position league-wide ranked on tackles, the pool tackles_rank is out of; null when the player is below their position's qualifying volume. |
+| `tackles_percentile` | integer | Player's percentile (0-100, higher = better) on tackles among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `assists` | integer | Assisted tackles credited to the player. |
-| `assists_rank` | integer | Player's rank on assisted tackles among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `assists_rank_of` | integer | Number of qualified players at his position league-wide ranked on assisted tackles, the pool assists_rank is out of; null when the player is below his position's qualifying volume. |
-| `assists_percentile` | integer | Player's percentile (0-100, higher = better) on assisted tackles among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `assists_rank` | integer | Player's rank on assisted tackles among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `assists_rank_of` | integer | Number of qualified players at their position league-wide ranked on assisted tackles, the pool assists_rank is out of; null when the player is below their position's qualifying volume. |
+| `assists_percentile` | integer | Player's percentile (0-100, higher = better) on assisted tackles among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `sacks` | numeric | Sacks recorded by the defender. |
-| `sacks_rank` | integer | Player's rank on sacks among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `sacks_rank_of` | integer | Number of qualified players at his position league-wide ranked on sacks, the pool sacks_rank is out of; null when the player is below his position's qualifying volume. |
-| `sacks_percentile` | integer | Player's percentile (0-100, higher = better) on sacks among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `sacks_rank` | integer | Player's rank on sacks among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `sacks_rank_of` | integer | Number of qualified players at their position league-wide ranked on sacks, the pool sacks_rank is out of; null when the player is below their position's qualifying volume. |
+| `sacks_percentile` | integer | Player's percentile (0-100, higher = better) on sacks among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `qb_hurries` | integer | Quarterback hurries recorded by the defender. |
-| `qb_hurries_rank` | integer | Player's rank on quarterback hurries among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `qb_hurries_rank_of` | integer | Number of qualified players at his position league-wide ranked on quarterback hurries, the pool qb_hurries_rank is out of; null when the player is below his position's qualifying volume. |
-| `qb_hurries_percentile` | integer | Player's percentile (0-100, higher = better) on quarterback hurries among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `qb_hurries_rank` | integer | Player's rank on quarterback hurries among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `qb_hurries_rank_of` | integer | Number of qualified players at their position league-wide ranked on quarterback hurries, the pool qb_hurries_rank is out of; null when the player is below their position's qualifying volume. |
+| `qb_hurries_percentile` | integer | Player's percentile (0-100, higher = better) on quarterback hurries among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `interceptions` | integer | Interceptions: thrown by the passer in the passing group, made by the defender in the defense group. |
-| `interceptions_rank` | integer | Player's rank on interceptions among qualified players at his position league-wide (1 = best: fewest thrown in the passing group, most made in the defense group; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `interceptions_rank_of` | integer | Number of qualified players at his position league-wide ranked on interceptions, the pool interceptions_rank is out of; null when the player is below his position's qualifying volume. |
-| `interceptions_percentile` | integer | Player's percentile (0-100, higher = better) on interceptions among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `interceptions_rank` | integer | Player's rank on interceptions among qualified players at their position league-wide (1 = best: fewest thrown in the passing group, most made in the defense group; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `interceptions_rank_of` | integer | Number of qualified players at their position league-wide ranked on interceptions, the pool interceptions_rank is out of; null when the player is below their position's qualifying volume. |
+| `interceptions_percentile` | integer | Player's percentile (0-100, higher = better) on interceptions among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `passes_defended` | integer | Passes defended credited to the defender (PFF column 'PD'). |
-| `passes_defended_rank` | integer | Player's rank on passes defended among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `passes_defended_rank_of` | integer | Number of qualified players at his position league-wide ranked on passes defended, the pool passes_defended_rank is out of; null when the player is below his position's qualifying volume. |
-| `passes_defended_percentile` | integer | Player's percentile (0-100, higher = better) on passes defended among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `passes_defended_rank` | integer | Player's rank on passes defended among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `passes_defended_rank_of` | integer | Number of qualified players at their position league-wide ranked on passes defended, the pool passes_defended_rank is out of; null when the player is below their position's qualifying volume. |
+| `passes_defended_percentile` | integer | Player's percentile (0-100, higher = better) on passes defended among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_defense` | numeric | PFF overall defense grade (0-100). |
-| `grade_defense_rank` | integer | Player's rank on PFF defense grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_defense_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF defense grade, the pool grade_defense_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_defense_percentile` | integer | Player's percentile (0-100, higher = better) on PFF defense grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_defense_rank` | integer | Player's rank on PFF defense grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_defense_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF defense grade, the pool grade_defense_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_defense_percentile` | integer | Player's percentile (0-100, higher = better) on PFF defense grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_run_defense` | numeric | PFF run-defense grade (0-100). |
-| `grade_run_defense_rank` | integer | Player's rank on PFF run-defense grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_run_defense_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF run-defense grade, the pool grade_run_defense_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_run_defense_percentile` | integer | Player's percentile (0-100, higher = better) on PFF run-defense grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_run_defense_rank` | integer | Player's rank on PFF run-defense grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_run_defense_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF run-defense grade, the pool grade_run_defense_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_run_defense_percentile` | integer | Player's percentile (0-100, higher = better) on PFF run-defense grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_tackle` | numeric | PFF tackling grade (0-100). |
-| `grade_tackle_rank` | integer | Player's rank on PFF tackling grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_tackle_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF tackling grade, the pool grade_tackle_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_tackle_percentile` | integer | Player's percentile (0-100, higher = better) on PFF tackling grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_tackle_rank` | integer | Player's rank on PFF tackling grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_tackle_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF tackling grade, the pool grade_tackle_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_tackle_percentile` | integer | Player's percentile (0-100, higher = better) on PFF tackling grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_pass_rush` | numeric | PFF pass-rush grade (0-100). |
-| `grade_pass_rush_rank` | integer | Player's rank on PFF pass-rush grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_pass_rush_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF pass-rush grade, the pool grade_pass_rush_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_pass_rush_percentile` | integer | Player's percentile (0-100, higher = better) on PFF pass-rush grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_pass_rush_rank` | integer | Player's rank on PFF pass-rush grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_pass_rush_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF pass-rush grade, the pool grade_pass_rush_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_pass_rush_percentile` | integer | Player's percentile (0-100, higher = better) on PFF pass-rush grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `grade_coverage` | numeric | PFF coverage grade (0-100). |
-| `grade_coverage_rank` | integer | Player's rank on PFF coverage grade among qualified players at his position league-wide (1 = best; tied players share a rank); null when the player is below his position's qualifying volume. |
-| `grade_coverage_rank_of` | integer | Number of qualified players at his position league-wide ranked on PFF coverage grade, the pool grade_coverage_rank is out of; null when the player is below his position's qualifying volume. |
-| `grade_coverage_percentile` | integer | Player's percentile (0-100, higher = better) on PFF coverage grade among qualified players at his position league-wide; null when the player is below his position's qualifying volume. |
+| `grade_coverage_rank` | integer | Player's rank on PFF coverage grade among qualified players at their position league-wide (1 = best; tied players share a rank); null when the player is below their position's qualifying volume. |
+| `grade_coverage_rank_of` | integer | Number of qualified players at their position league-wide ranked on PFF coverage grade, the pool grade_coverage_rank is out of; null when the player is below their position's qualifying volume. |
+| `grade_coverage_percentile` | integer | Player's percentile (0-100, higher = better) on PFF coverage grade among qualified players at their position league-wide; null when the player is below their position's qualifying volume. |
 | `war` | numeric | Wins above replacement, PFF's estimate of the wins the player added over a replacement-level player (PFF's NFL measure; whole-season windows only). PFF documents war for the NFL and waa for college; on NCAA rows use waa. |
-| `war_rank` | integer | Player's rank on war among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
-| `war_rank_of` | integer | Number of qualified players at his position league-wide ranked on war, the pool war_rank is out of; null when the player is below his position's qualifying volume. |
-| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
-| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at his position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
-| `waa_rank` | integer | Player's rank on waa among qualified players at his position league-wide, as published by PFF (1 = best); null when the player is below his position's qualifying volume. |
-| `waa_rank_of` | integer | Number of qualified players at his position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below his position's qualifying volume. |
-| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at his position league-wide, as published by PFF; null when the player is below his position's qualifying volume. |
+| `war_rank` | integer | Player's rank on war among qualified players at their position league-wide, as published by PFF (1 = best); null when the player is below their position's qualifying volume. |
+| `war_rank_of` | integer | Number of qualified players at their position league-wide ranked on war, the pool war_rank is out of; null when the player is below their position's qualifying volume. |
+| `war_percentile` | integer | Player's percentile (0-100, higher = better) on war among qualified players at their position league-wide, as published by PFF; null when the player is below their position's qualifying volume. |
+| `waa` | numeric | Wins above average, PFF's estimate of the wins the player added over an average FBS player at their position (PFF's college measure; whole-season windows only). SDV's /v2 captures cover 2026 only. |
+| `waa_rank` | integer | Player's rank on waa among qualified players at their position league-wide, as published by PFF (1 = best); null when the player is below their position's qualifying volume. |
+| `waa_rank_of` | integer | Number of qualified players at their position league-wide ranked on waa, the pool waa_rank is out of; null when the player is below their position's qualifying volume. |
+| `waa_percentile` | integer | Player's percentile (0-100, higher = better) on waa among qualified players at their position league-wide, as published by PFF; null when the player is below their position's qualifying volume. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -8873,7 +8873,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `draft_season` | integer | Season of the player's NFL draft class, per PFF. |
 | `team_name` | character | Team name/abbreviation the player is credited to for the range. |
 | `grades_pass` | numeric | PFF passing grade (0-100). |
-| `hit_as_threw` | integer | Plays where the quarterback was hit as he threw. |
+| `hit_as_threw` | integer | Plays where the quarterback was hit as they threw. |
 | `first_downs` | integer | First downs gained: passing first downs on the passing report, first-down receptions on receiving, rushing first downs on rushing. |
 | `jersey_number` | character | Jersey number (string; zero-padded, e.g. "09"). |
 | `sack_percent` | numeric | Sack rate (sacks per dropback). |
@@ -8934,7 +8934,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `left_behind_los_completions` | integer | Number of completed passes on throws behind the line of scrimmage to the left side of the field. |
 | `left_medium_dropbacks` | integer | Number of dropbacks on medium (10-19 air yards) throws to the left side of the field. |
 | `right_medium_grades_pass` | numeric | PFF passing grade (0-100) on medium (10-19 air yards) throws to the right side of the field. |
-| `right_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the right side of the field, as charted by PFF. |
+| `right_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the right side of the field, as charted by PFF. |
 | `behind_los_attempts_percent` | numeric | Share of the player's total pass attempts that came on throws behind the line of scrimmage, expressed as a percentage. |
 | `right_short_turnover_worthy_plays` | integer | Number of turnover-worthy plays on short (0-9 air yards) throws to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `right_medium_qb_rating` | numeric | Traditional NFL passer rating on medium (10-19 air yards) throws to the right side of the field. |
@@ -9028,7 +9028,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `left_short_pressure_to_sack_rate` | integer | Percentage of pressured dropbacks that ended in a sack on short (0-9 air yards) throws to the left side of the field. |
 | `center_deep_sack_percent` | integer | Percentage of dropbacks that ended in a sack on deep (20+ air yards) throws to the center of the field. |
 | `center_deep_ypa` | numeric | Yards gained per pass attempt on deep (20+ air yards) throws to the center of the field. |
-| `left_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
+| `left_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the left side of the field, as charted by PFF. |
 | `medium_big_time_throws` | integer | Number of big-time throws on medium (10-19 air yards) throws, per PFF's highest-value, highest-difficulty throw designation. |
 | `deep_thrown_aways` | integer | Number of intentional throwaways on deep (20+ air yards) throws. |
 | `right_short_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on short (0-9 air yards) throws to the right side of the field. |
@@ -9047,7 +9047,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `left_deep_spikes` | integer | Number of clock-stopping spikes on deep (20+ air yards) throws to the left side of the field. |
 | `center_behind_los_dropbacks` | integer | Number of dropbacks on throws behind the line of scrimmage to the center of the field. |
 | `right_deep_big_time_throws` | integer | Number of big-time throws on deep (20+ air yards) throws to the right side of the field, per PFF's highest-value, highest-difficulty throw designation. |
-| `medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws, as charted by PFF. |
+| `medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws, as charted by PFF. |
 | `right_short_dropbacks` | integer | Number of dropbacks on short (0-9 air yards) throws to the right side of the field. |
 | `medium_def_gen_pressures` | integer | Number of defense-generated pressures on the player's dropbacks on medium (10-19 air yards) throws, as charted by PFF. |
 | `jersey_number` | character | Jersey number (string; zero-padded, e.g. "09"). |
@@ -9062,7 +9062,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `behind_los_interceptions` | integer | Interceptions on throws behind the line of scrimmage: thrown by the passer (passing-depth) or on passes targeting the player (receiving-depth). |
 | `right_deep_drops` | integer | Number of catchable passes dropped by receivers on deep (20+ air yards) throws to the right side of the field. |
 | `right_deep_yards` | integer | Passing yards gained on deep (20+ air yards) throws to the right side of the field. |
-| `right_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
+| `right_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
 | `right_short_avg_depth_of_target` | numeric | Average depth of target in air yards on short (0-9 air yards) throws to the right side of the field. |
 | `short_bats` | integer | Number of pass attempts batted down at the line of scrimmage on short (0-9 air yards) throws. |
 | `right_deep_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts on deep (20+ air yards) throws to the right side of the field, per PFF charting. |
@@ -9145,13 +9145,13 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `center_short_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF on short (0-9 air yards) throws to the center of the field. |
 | `left_behind_los_bats` | integer | Number of pass attempts batted down at the line of scrimmage on throws behind the line of scrimmage to the left side of the field. |
 | `center_deep_passing_snaps` | integer | Number of passing snaps played on deep (20+ air yards) throws to the center of the field. |
-| `right_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
+| `right_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
 | `medium_bats` | integer | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws. |
 | `right_medium_first_downs` | integer | Number of passing first downs gained on medium (10-19 air yards) throws to the right side of the field. |
 | `medium_spikes` | integer | Number of clock-stopping spikes on medium (10-19 air yards) throws. |
 | `left_deep_thrown_aways` | integer | Number of intentional throwaways on deep (20+ air yards) throws to the left side of the field. |
 | `right_deep_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on deep (20+ air yards) throws to the right side of the field. |
-| `center_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the center of the field, as charted by PFF. |
+| `center_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the center of the field, as charted by PFF. |
 | `left_behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage to the left side of the field. |
 | `center_short_ypa` | numeric | Yards gained per pass attempt on short (0-9 air yards) throws to the center of the field. |
 | `right_short_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on short (0-9 air yards) throws to the right side of the field. |
@@ -9232,7 +9232,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `short_drop_rate` | integer | Percentage of catchable passes dropped on short (0-9 air yards) throws: by the passer's receivers (passing-depth) or by the player (receiving-depth). |
 | `left_medium_bats` | integer | Number of pass attempts batted down at the line of scrimmage on medium (10-19 air yards) throws to the left side of the field. |
 | `center_deep_spikes` | integer | Number of clock-stopping spikes on deep (20+ air yards) throws to the center of the field. |
-| `center_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
+| `center_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
 | `left_medium_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on medium (10-19 air yards) throws to the left side of the field. |
 | `center_deep_touchdowns` | integer | Number of passing touchdowns thrown on deep (20+ air yards) throws to the center of the field. |
 | `right_deep_ypa` | numeric | Yards gained per pass attempt on deep (20+ air yards) throws to the right side of the field. |
@@ -9293,7 +9293,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `center_behind_los_first_downs` | integer | Number of passing first downs gained on throws behind the line of scrimmage to the center of the field. |
 | `center_medium_interceptions` | integer | Number of passes intercepted on medium (10-19 air yards) throws to the center of the field. |
 | `behind_los_grades_pass` | numeric | PFF passing grade (0-100) on throws behind the line of scrimmage. |
-| `left_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws to the left side of the field, as charted by PFF. |
+| `left_short_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws to the left side of the field, as charted by PFF. |
 | `deep_qb_rating` | numeric | Traditional NFL passer rating on deep (20+ air yards) throws. |
 | `center_deep_bats` | integer | Number of pass attempts batted down at the line of scrimmage on deep (20+ air yards) throws to the center of the field. |
 | `behind_los_ypa` | integer | Yards gained per pass attempt on throws behind the line of scrimmage. |
@@ -9303,10 +9303,10 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `right_behind_los_turnover_worthy_plays` | integer | Number of turnover-worthy plays on throws behind the line of scrimmage to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `team` | character | Team abbreviation the player is credited to for the range. |
 | `right_medium_spikes` | integer | Number of clock-stopping spikes on medium (10-19 air yards) throws to the right side of the field. |
-| `behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage, as charted by PFF. |
+| `behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage, as charted by PFF. |
 | `left_medium_pressure_to_sack_rate` | integer | Percentage of pressured dropbacks that ended in a sack on medium (10-19 air yards) throws to the left side of the field. |
 | `medium_dropbacks` | integer | Number of dropbacks on medium (10-19 air yards) throws. |
-| `deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws, as charted by PFF. |
+| `deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws, as charted by PFF. |
 | `right_medium_completion_percent` | numeric | Percentage of pass attempts completed on medium (10-19 air yards) throws to the right side of the field. |
 | `short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws. |
 | `deep_drop_rate` | numeric | Percentage of catchable passes dropped on deep (20+ air yards) throws: by the passer's receivers (passing-depth) or by the player (receiving-depth). |
@@ -9316,12 +9316,12 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `right_short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws to the right side of the field. |
 | `medium_attempts_percent` | numeric | Share of the player's total pass attempts that came on medium (10-19 air yards) throws, expressed as a percentage. |
 | `right_behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage to the right side of the field. |
-| `left_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on medium (10-19 air yards) throws to the left side of the field, as charted by PFF. |
+| `left_medium_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on medium (10-19 air yards) throws to the left side of the field, as charted by PFF. |
 | `left_behind_los_pressure_to_sack_rate` | integer | Percentage of pressured dropbacks that ended in a sack on throws behind the line of scrimmage to the left side of the field. |
 | `right_short_def_gen_pressures` | integer | Number of defense-generated pressures on the player's dropbacks on short (0-9 air yards) throws to the right side of the field, as charted by PFF. |
 | `right_short_attempts_percent` | numeric | Share of the player's total pass attempts that came on short (0-9 air yards) throws to the right side of the field, expressed as a percentage. |
 | `center_short_aimed_passes` | integer | Number of aimed passes (attempts excluding throwaways, spikes, batted passes and throws made while hit) on short (0-9 air yards) throws to the center of the field, as charted by PFF. |
-| `short_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on short (0-9 air yards) throws, as charted by PFF. |
+| `short_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on short (0-9 air yards) throws, as charted by PFF. |
 | `right_medium_turnover_worthy_plays` | integer | Number of turnover-worthy plays on medium (10-19 air yards) throws to the right side of the field, plays PFF charts as deserving of a turnover. |
 | `left_short_epa` | numeric | Total expected points added (EPA) on the player's dropbacks on short (0-9 air yards) throws to the left side of the field. |
 | `center_behind_los_pressure_to_sack_rate` | integer | Percentage of pressured dropbacks that ended in a sack on throws behind the line of scrimmage to the center of the field. |
@@ -9375,7 +9375,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `right_behind_los_thrown_aways` | integer | Number of intentional throwaways on throws behind the line of scrimmage to the right side of the field. |
 | `base_attempts` | integer | Number of pass attempts across all splits, the baseline total for this facet. |
 | `center_short_spikes` | integer | Number of clock-stopping spikes on short (0-9 air yards) throws to the center of the field. |
-| `center_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
+| `center_behind_los_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on throws behind the line of scrimmage to the center of the field, as charted by PFF. |
 | `center_deep_turnover_worthy_plays` | integer | Number of turnover-worthy plays on deep (20+ air yards) throws to the center of the field, plays PFF charts as deserving of a turnover. |
 | `left_medium_sack_percent` | integer | Percentage of dropbacks that ended in a sack on medium (10-19 air yards) throws to the left side of the field. |
 | `behind_los_completion_percent` | numeric | Percentage of pass attempts completed on throws behind the line of scrimmage. |
@@ -9396,7 +9396,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `left_short_drop_rate` | integer | Percentage of catchable passes dropped by receivers on short (0-9 air yards) throws to the left side of the field. |
 | `left_behind_los_scrambles` | integer | Number of scrambles on throws behind the line of scrimmage to the left side of the field. |
 | `left_medium_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts on medium (10-19 air yards) throws to the left side of the field, per PFF charting. |
-| `right_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the right side of the field, as charted by PFF. |
+| `right_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the right side of the field, as charted by PFF. |
 | `behind_los_bats` | integer | Number of pass attempts batted down at the line of scrimmage on throws behind the line of scrimmage. |
 | `short_first_downs` | integer | First downs on short (0-9 air yards) throws: passing first downs (passing-depth) or first-down receptions by the player (receiving-depth). |
 | `left_deep_attempts` | integer | Number of pass attempts on deep (20+ air yards) throws to the left side of the field. |
@@ -9430,7 +9430,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `center_deep_avg_time_to_throw` | numeric | Average time to throw per dropback, in seconds from snap to release, on deep (20+ air yards) throws to the center of the field. |
 | `behind_los_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on throws behind the line of scrimmage. |
 | `center_short_completion_percent` | numeric | Percentage of pass attempts completed on short (0-9 air yards) throws to the center of the field. |
-| `left_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
+| `left_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the left side of the field, as charted by PFF. |
 | `center_short_grades_pass` | numeric | PFF passing grade (0-100) on short (0-9 air yards) throws to the center of the field. |
 | `left_short_attempts_percent` | numeric | Share of the player's total pass attempts that came on short (0-9 air yards) throws to the left side of the field, expressed as a percentage. |
 | `left_deep_scrambles` | integer | Number of scrambles on deep (20+ air yards) throws to the left side of the field. |
@@ -9442,7 +9442,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `left_deep_drops` | integer | Number of catchable passes dropped by receivers on deep (20+ air yards) throws to the left side of the field. |
 | `right_behind_los_def_gen_pressures` | integer | Number of defense-generated pressures on the player's dropbacks on throws behind the line of scrimmage to the right side of the field, as charted by PFF. |
 | `center_deep_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added on deep (20+ air yards) throws to the center of the field. |
-| `center_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw on deep (20+ air yards) throws to the center of the field, as charted by PFF. |
+| `center_deep_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw on deep (20+ air yards) throws to the center of the field, as charted by PFF. |
 | `short_spikes` | integer | Number of clock-stopping spikes on short (0-9 air yards) throws. |
 | `right_behind_los_completions` | integer | Number of completed passes on throws behind the line of scrimmage to the right side of the field. |
 | `center_behind_los_drop_rate` | numeric | Percentage of catchable passes dropped by receivers on throws behind the line of scrimmage to the center of the field. |
@@ -9608,8 +9608,8 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `team` | character | Team abbreviation the player is credited to for the range. |
 | `no_blitz_attempts` | integer | Number of pass attempts when not blitzed. |
 | `pressure_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF when under pressure. |
-| `no_blitz_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw when not blitzed, as charted by PFF. |
-| `pressure_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw when under pressure, as charted by PFF. |
+| `no_blitz_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw when not blitzed, as charted by PFF. |
+| `pressure_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw when under pressure, as charted by PFF. |
 | `blitz_pressure_to_sack_rate` | numeric | Percentage of pressured dropbacks that ended in a sack when blitzed. |
 | `declined_penalties` | integer | Penalties committed by the player that were declined. |
 | `no_blitz_btt_rate` | numeric | Big-time throws as a percentage of qualifying attempts when not blitzed, per PFF charting. |
@@ -9623,7 +9623,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `pressure_def_gen_pressures` | integer | Number of defense-generated pressures on the player's dropbacks when under pressure, as charted by PFF. |
 | `pressure_grades_pass` | numeric | PFF passing grade (0-100) when under pressure. |
 | `no_blitz_qb_rating` | numeric | Traditional NFL passer rating when not blitzed. |
-| `blitz_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw when blitzed, as charted by PFF. |
+| `blitz_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw when blitzed, as charted by PFF. |
 | `pressure_ypa` | numeric | Yards gained per pass attempt when under pressure. |
 | `blitz_grades_pass_route` | numeric | PFF receiving (route) grade for the player (0-100) when blitzed. |
 | `pressure_avg_time_to_throw` | numeric | Average time to throw per dropback, in seconds from snap to release, when under pressure. |
@@ -9641,7 +9641,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `no_blitz_grades_pass_route` | numeric | PFF receiving (route) grade for the player (0-100) when not blitzed. |
 | `no_pressure_accuracy_percent` | numeric | Percentage of aimed passes charted as accurate by PFF from a clean pocket (no pressure). |
 | `no_blitz_twp_rate` | numeric | Turnover-worthy plays as a percentage of qualifying attempts when not blitzed, per PFF charting. |
-| `no_pressure_hit_as_threw` | integer | Number of attempts on which the passer was hit as he threw from a clean pocket (no pressure), as charted by PFF. |
+| `no_pressure_hit_as_threw` | integer | Number of attempts on which the passer was hit as they threw from a clean pocket (no pressure), as charted by PFF. |
 | `no_pressure_grades_pass` | numeric | PFF passing grade (0-100) from a clean pocket (no pressure). |
 | `no_pressure_positive_epa_percent` | numeric | Percentage of dropbacks with positive expected points added from a clean pocket (no pressure). |
 | `pressure_spikes` | integer | Number of clock-stopping spikes when under pressure. |
@@ -9729,9 +9729,9 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `penalties` | integer | Penalties charged to the player over the covered span (see declined_penalties for the ones that were declined). |
 | `receptions_oe` | numeric | Catch rate over expectation, in percentage points (receptions per target minus PFF's expected rate). |
 | `receptions_oe_total` | numeric | Receptions over expectation in total: receptions minus PFF-expected receptions on the player's targets. |
-| `lined_up_vs_cb` | numeric | Percentage of the player's charted matchups in which he lined up across from a cornerback; with lined_up_vs_lb and lined_up_vs_s it sums to 100 where populated (null for many players). |
-| `lined_up_vs_s` | numeric | Percentage of the player's charted matchups in which he lined up across from a safety; with lined_up_vs_cb and lined_up_vs_lb it sums to 100 where populated (null for many players). |
-| `lined_up_vs_lb` | numeric | Percentage of the player's charted matchups in which he lined up across from a linebacker; with lined_up_vs_cb and lined_up_vs_s it sums to 100 where populated (null for many players). |
+| `lined_up_vs_cb` | numeric | Percentage of the player's charted matchups in which they lined up across from a cornerback; with lined_up_vs_lb and lined_up_vs_s it sums to 100 where populated (null for many players). |
+| `lined_up_vs_s` | numeric | Percentage of the player's charted matchups in which they lined up across from a safety; with lined_up_vs_cb and lined_up_vs_lb it sums to 100 where populated (null for many players). |
+| `lined_up_vs_lb` | numeric | Percentage of the player's charted matchups in which they lined up across from a linebacker; with lined_up_vs_cb and lined_up_vs_s it sums to 100 where populated (null for many players). |
 | `position_target_share` | numeric | Percentage of the team's targets that went to players at the player's position; the same value repeats on every row at that position (e.g. the whole WR group's share). |
 | `offense_pos_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded positively. |
 | `offense_neg_graded_rate` | numeric | Percentage of the player's offensive plays that PFF graded negatively. |
@@ -9971,8 +9971,8 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `hits_allowed` | integer | Quarterback hits allowed. |
 | `hurries_allowed` | integer | Quarterback hurries allowed. |
 | `pressures_allowed` | integer | Total pressures allowed (sacks, hits, and hurries). |
-| `pressure_rate_allowed` | numeric | Percentage of the player's pass-blocking snaps on which he allowed a pressure. |
-| `sack_rate_allowed` | numeric | Percentage of the player's pass-blocking snaps on which he allowed a sack. |
+| `pressure_rate_allowed` | numeric | Percentage of the player's pass-blocking snaps on which they allowed a pressure. |
+| `sack_rate_allowed` | numeric | Percentage of the player's pass-blocking snaps on which they allowed a sack. |
 | `pbe` | numeric | PFF Pass Blocking Efficiency rating, pressures allowed per pass-blocking snap weighted toward sacks. |
 | `true_pass_set_snap_counts_pass_play` | integer | Pass-play snaps on PFF-designated true pass sets. |
 | `true_pass_set_snap_counts_pass_block` | integer | Pass-blocking snaps played on PFF-designated true pass sets. |
@@ -9984,8 +9984,8 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `true_pass_set_hits_allowed` | integer | Quarterback hits allowed on PFF-designated true pass sets. |
 | `true_pass_set_hurries_allowed` | integer | Quarterback hurries allowed on PFF-designated true pass sets. |
 | `true_pass_set_pressures_allowed` | integer | Total pressures allowed (sacks, hits, and hurries) on PFF-designated true pass sets. |
-| `true_pass_set_pressure_rate_allowed` | numeric | Percentage of the player's true-pass-set pass-blocking snaps on which he allowed a pressure. |
-| `true_pass_set_sack_rate_allowed` | numeric | Percentage of the player's true-pass-set pass-blocking snaps on which he allowed a sack. |
+| `true_pass_set_pressure_rate_allowed` | numeric | Percentage of the player's true-pass-set pass-blocking snaps on which they allowed a pressure. |
+| `true_pass_set_sack_rate_allowed` | numeric | Percentage of the player's true-pass-set pass-blocking snaps on which they allowed a sack. |
 | `true_pass_set_pbe` | numeric | PFF Pass Blocking Efficiency rating, pressures allowed per pass-blocking snap weighted toward sacks on PFF-designated true pass sets. |
 | `pbwr` | numeric | Pass-block win rate, in percent: share of the player's pass-blocking snaps PFF charted as won. |
 | `true_pass_set_pbwr` | numeric | Pass-block win rate, in percent, on PFF-designated true pass sets. |
@@ -10111,7 +10111,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `player` | character | Player's display name as PFF lists it (e.g. "Tom Brady"). |
 | `position` | character | PFF position code the player is listed at (e.g. QB, HB, WR, TE, T, G, C, ED, DI, LB, CB, S, K, P, LS). |
 | `assists` | integer | Assisted tackles credited to the player. |
-| `avg_depth_of_tackle` | numeric | Average depth downfield, in yards, at which the player made his tackles on run plays. |
+| `avg_depth_of_tackle` | numeric | Average depth downfield, in yards, at which the player made their tackles on run plays. |
 | `declined_penalties` | integer | Penalties committed by the player that were declined. |
 | `draft_season` | integer | Season of the player's NFL draft class, per PFF. |
 | `eligible_season` | integer | Season of the player's NFL draft eligibility, per PFF. |
@@ -10211,7 +10211,7 @@ With `{ parsed: true }`: a single table, whose columns depend on `report` (one s
 | `rhs_assists` | integer | Assisted tackles on snaps rushing from the right-hand side (RHS). |
 | `rhs_misses` | integer | Missed tackles on snaps rushing from the right-hand side (RHS). |
 | `pass_rush_grade_oe_percentile` | numeric | Percentile (0-100) of the player's pass-rush grade over expectation, as reported by PFF. |
-| `double_team_rate` | numeric | Percentage of the player's pass-rush snaps on which he was double-teamed. |
+| `double_team_rate` | numeric | Percentage of the player's pass-rush snaps on which they were double-teamed. |
 
 **When `report` is `coverage`**
 
@@ -10457,17 +10457,17 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `position` | character | PFF position code the player is listed at (e.g. QB, HB, WR, TE, T, G, C, ED, DI, LB, CB, S, K, P). |
 | `alignment` | character | Depth-chart alignment PFF lists the player at (e.g. "QB", "HB"); rows come in depth-chart order. |
 | `unit` | character | Depth-chart unit of the row: offense, defense or special-teams. |
-| `depth_order` | integer | Player's order on the depth chart at his alignment (1 = first on the depth chart). |
-| `grade` | numeric | Player's PFF season grade (0-100) for the requested season; null when he has no graded snaps. |
-| `grade_rank` | integer | Rank of the player's PFF grade within the pool PFF ranks him in (1 = highest grade; pool size in grade_rank_of). |
+| `depth_order` | integer | Player's order on the depth chart at their alignment (1 = first on the depth chart). |
+| `grade` | numeric | Player's PFF season grade (0-100) for the requested season; null when they have no graded snaps. |
+| `grade_rank` | integer | Rank of the player's PFF grade within the pool PFF ranks them in (1 = highest grade; pool size in grade_rank_of). |
 | `grade_rank_of` | integer | Size of the ranked pool behind grade_rank (PFF's 'Grade rank of'); null when the player is unranked. |
 | `height` | integer | Player height packed as feet x 100 + inches (e.g. 604 = 6 ft 4 in); null when PFF has none. |
 | `weight` | integer | Player weight in pounds; null when PFF has none. |
 | `birth_date` | character | Player's date of birth (YYYY-MM-DD). |
 | `eligibility_year` | integer | Eligibility year PFF lists for the player; on the NFL rows captured it is the season the player became draft-eligible (e.g. 2020). |
 | `status` | character | Player availability status: "active", "questionable" or "out". |
-| `snap_counts` | integer | Snaps the player played for the team in the requested season; null when he played none. |
-| `snap_pct` | numeric | Player's snap share in percent (e.g. 98.8), PFF's 'Snap %'; null when he played no snaps. |
+| `snap_counts` | integer | Snaps the player played for the team in the requested season; null when they played none. |
+| `snap_pct` | numeric | Player's snap share in percent (e.g. 98.8), PFF's 'Snap %'; null when they played no snaps. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -10856,7 +10856,7 @@ Flat (non-ESPN) wrappers for NFL Pro's secured Next Gen Stats API (pro.nfl.com; 
 | `ngs_position_group` | character | Position group of ngs_position; null when ngs_position is null. |
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
-| `tg` | integer | Games the player's team played while he was on the roster; equals gp in sampled data. |
+| `tg` | integer | Games the player's team played while they were on the roster; equals gp in sampled data. |
 | `total_tg` | integer | Total games the player's team played in the season type (17 for a full regular season). |
 | `cov` | integer |  |
 | `cov_nd` | integer |  |
@@ -10869,7 +10869,7 @@ Flat (non-ESPN) wrappers for NFL Pro's secured Next Gen Stats API (pro.nfl.com; 
 | `catch_nd` | double | Catch rate allowed as the nearest defender (rec_nd / tgt_nd), as a fraction. |
 | `croe_nd` | double | Catch rate over expected allowed as the nearest defender (actual minus expected catch rate), per Next Gen Stats. |
 | `tgt_epa_nd` | double | Total expected points added allowed on targets where the player was the nearest defender. |
-| `tgt_r_nd` | double | Target rate as the nearest defender: share of coverage snaps on which the receiver he covered was targeted. |
+| `tgt_r_nd` | double | Target rate as the nearest defender: share of coverage snaps on which the receiver they covered was targeted. |
 | `sep` | double | Average separation in yards allowed at pass arrival as the nearest defender, per Next Gen Stats. |
 | `twf_pct` | double |  |
 | `bh_pct` | double |  |
@@ -10896,7 +10896,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ngs_position_group` | character | Position group of ngs_position; null when ngs_position is null. |
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
-| `tg` | integer | Games the player's team played while he was on the roster; equals gp in sampled data. |
+| `tg` | integer | Games the player's team played while they were on the roster; equals gp in sampled data. |
 | `total_tg` | integer | Total games the player's team played in the season type (17 for a full regular season). |
 | `week_slug` | character | Week slug of the game (e.g. 'WEEK_1', 'WEEK_18'); the week scope of the row. |
 | `game_id` | integer | NFL game id as an integer (e.g. 2024090900, the date followed by a two-digit sequence). |
@@ -10916,7 +10916,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `catch_nd` | double | Catch rate allowed as the nearest defender (rec_nd / tgt_nd), as a fraction. |
 | `croe_nd` | double | Catch rate over expected allowed as the nearest defender (actual minus expected catch rate), per Next Gen Stats. |
 | `tgt_epa_nd` | double | Total expected points added allowed on targets where the player was the nearest defender. |
-| `tgt_r_nd` | double | Target rate as the nearest defender: share of coverage snaps on which the receiver he covered was targeted. |
+| `tgt_r_nd` | double | Target rate as the nearest defender: share of coverage snaps on which the receiver they covered was targeted. |
 | `sep` | double | Average separation in yards allowed at pass arrival as the nearest defender, per Next Gen Stats. |
 | `twf_pct` | integer |  |
 | `bh_pct` | double |  |
@@ -10943,7 +10943,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ngs_position_group` | character | Position group of ngs_position; null when ngs_position is null. |
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
-| `tg` | integer | Games the player's team played while he was on the roster; equals gp in sampled data. |
+| `tg` | integer | Games the player's team played while they were on the roster; equals gp in sampled data. |
 | `total_tg` | integer | Total games the player's team played in the season type (17 for a full regular season). |
 | `snap` | integer | Defensive snaps played, season total. |
 | `snap_pct` | double | Share of the team's defensive snaps the player played (snap / team_snap). |
@@ -10983,7 +10983,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ngs_position_group` | character | Position group of ngs_position; null when ngs_position is null. |
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
-| `tg` | integer | Games the player's team played while he was on the roster; equals gp in sampled data. |
+| `tg` | integer | Games the player's team played while they were on the roster; equals gp in sampled data. |
 | `total_tg` | integer | Total games the player's team played in the season type (17 for a full regular season). |
 | `week_slug` | character | Week slug of the game (e.g. 'WEEK_1', 'WEEK_18'); the week scope of the row. |
 | `game_id` | integer | NFL game id as an integer (e.g. 2024090900, the date followed by a two-digit sequence). |
@@ -11433,7 +11433,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ngs_position_group` | character | Position group of ngs_position; null when ngs_position is null. |
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
-| `tg` | integer | Games the player's team played while he was on the roster; equals gp in sampled data. |
+| `tg` | integer | Games the player's team played while they were on the roster; equals gp in sampled data. |
 | `total_tg` | integer | Total games the player's team played in the season type (17 for a full regular season). |
 | `cmp` | integer | Pass completions, season total. |
 | `att` | integer | Pass attempts, season total. |
@@ -11497,7 +11497,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ngs_position_group` | character | Position group of ngs_position; null when ngs_position is null. |
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
-| `tg` | integer | Games the player's team played while he was on the roster; equals gp in sampled data. |
+| `tg` | integer | Games the player's team played while they were on the roster; equals gp in sampled data. |
 | `total_tg` | integer | Total games the player's team played in the season type (17 for a full regular season). |
 | `week_slug` | character | Week slug of the game (e.g. 'WEEK_1', 'WEEK_18'); the week scope of the row. |
 | `game_id` | integer | NFL game id as an integer (e.g. 2024090900, the date followed by a two-digit sequence). |
@@ -11568,7 +11568,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ngs_position_group` | character | Position group of ngs_position; null when ngs_position is null. |
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
-| `tg` | integer | Games the player's team played while he was on the roster; equals gp in sampled data. |
+| `tg` | integer | Games the player's team played while they were on the roster; equals gp in sampled data. |
 | `total_tg` | integer | Total games the player's team played in the season type (17 for a full regular season). |
 | `rt` | integer | Routes run, season total. |
 | `tgt` | integer | Targets, season total. |
@@ -11576,7 +11576,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `yds` | integer | Receiving yards, season total. |
 | `td` | integer | Receiving touchdowns, season total. |
 | `int` | integer | Interceptions thrown on passes targeting the player, season total. |
-| `rating` | double | Passer rating on throws targeting the player (the standard formula applied to his targets). |
+| `rating` | double | Passer rating on throws targeting the player (the standard formula applied to the player's targets). |
 | `catch` | double | Catch rate as a fraction (rec / tgt; nflverse ``catch_percentage`` / 100). |
 | `x_catch` | double | Expected catch rate as a fraction, per Next Gen Stats; catch = x_catch + croe. |
 | `croe` | double | Catch rate over expected as a fraction (catch - x_catch). |
@@ -11634,7 +11634,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ngs_position_group` | character | Position group of ngs_position; null when ngs_position is null. |
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
-| `tg` | integer | Games the player's team played while he was on the roster; equals gp in sampled data. |
+| `tg` | integer | Games the player's team played while they were on the roster; equals gp in sampled data. |
 | `total_tg` | integer | Total games the player's team played in the season type (17 for a full regular season). |
 | `week_slug` | character | Week slug of the game (e.g. 'WEEK_1', 'WEEK_18'); the week scope of the row. |
 | `game_id` | integer | NFL game id as an integer (e.g. 2024090900, the date followed by a two-digit sequence). |
@@ -11649,7 +11649,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `yds` | integer | Receiving yards in the game. |
 | `td` | integer | Receiving touchdowns in the game. |
 | `int` | integer | Interceptions thrown on passes targeting the player in the game. |
-| `rating` | integer | Passer rating on throws targeting the player (the standard formula applied to his targets). |
+| `rating` | integer | Passer rating on throws targeting the player (the standard formula applied to the player's targets). |
 | `catch` | integer | Catch rate as a fraction (rec / tgt; nflverse ``catch_percentage`` / 100). |
 | `x_catch` | integer | Expected catch rate as a fraction, per Next Gen Stats; catch = x_catch + croe. |
 | `croe` | integer | Catch rate over expected as a fraction (catch - x_catch). |
@@ -11707,7 +11707,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ngs_position_group` | character | Position group of ngs_position; null when ngs_position is null. |
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
-| `tg` | integer | Games the player's team played while he was on the roster; equals gp in sampled data. |
+| `tg` | integer | Games the player's team played while they were on the roster; equals gp in sampled data. |
 | `total_tg` | integer | Total games the player's team played in the season type (17 for a full regular season). |
 | `att` | integer | Rush attempts, season total. |
 | `yds` | integer | Rushing yards, season total. |
@@ -11729,7 +11729,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rush10_p_yds` | integer | Rush attempts that gained 10 or more yards, season total. |
 | `rush15_p_mph` | integer | Rush attempts on which the ball carrier reached 15+ mph, per Next Gen Stats. |
 | `rush20_p_mph` | integer | Rush attempts on which the ball carrier reached 20+ mph, per Next Gen Stats. |
-| `eff` | double | Rushing efficiency: distance travelled per rushing yard gained (lower is more direct), per Next Gen Stats (nflverse ``efficiency``). |
+| `eff` | double | Rushing efficiency: distance traveled per rushing yard gained (lower is more direct), per Next Gen Stats (nflverse ``efficiency``). |
 | `in_t_pct` | double |  |
 | `st_box_pct` | double | Share of rush attempts against a stacked box (8 or more defenders), per Next Gen Stats. |
 | `under_pct` | double |  |
@@ -11766,7 +11766,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ngs_position_group` | character | Position group of ngs_position; null when ngs_position is null. |
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
-| `tg` | integer | Games the player's team played while he was on the roster; equals gp in sampled data. |
+| `tg` | integer | Games the player's team played while they were on the roster; equals gp in sampled data. |
 | `total_tg` | integer | Total games the player's team played in the season type (17 for a full regular season). |
 | `week_slug` | character | Week slug of the game (e.g. 'WEEK_1', 'WEEK_18'); the week scope of the row. |
 | `game_id` | integer | NFL game id as an integer (e.g. 2024090900, the date followed by a two-digit sequence). |
@@ -11795,7 +11795,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rush10_p_yds` | integer | Rush attempts that gained 10 or more yards in the game. |
 | `rush15_p_mph` | integer | Rush attempts on which the ball carrier reached 15+ mph, per Next Gen Stats. |
 | `rush20_p_mph` | integer | Rush attempts on which the ball carrier reached 20+ mph, per Next Gen Stats. |
-| `eff` | double | Rushing efficiency: distance travelled per rushing yard gained (lower is more direct), per Next Gen Stats (nflverse ``efficiency``). |
+| `eff` | double | Rushing efficiency: distance traveled per rushing yard gained (lower is more direct), per Next Gen Stats (nflverse ``efficiency``). |
 | `in_t_pct` | double |  |
 | `st_box_pct` | integer | Share of rush attempts against a stacked box (8 or more defenders), per Next Gen Stats. |
 | `under_pct` | double |  |

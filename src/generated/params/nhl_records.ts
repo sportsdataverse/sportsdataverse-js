@@ -138,5 +138,5 @@ export type NhlRecordsHomeTeamRecordParams = NoParams & NhlRecordsControls;
 /** Params of `nhl_records_skater_career_leaders` (`GET https://records.nhl.com/site/api/skater-career-leaders`). */
 export type NhlRecordsSkaterCareerLeadersParams = NoParams & NhlRecordsControls;
 
-/** Params of `nhl_records_skater_career_stats` (`GET https://records.nhl.com/site/api/skater-career-statistics`). */
+/** Params of `nhl_records_skater_career_stats` (`GET https://records.nhl.com/site/api/skater-career-scoring-regular-season`). */
 export type NhlRecordsSkaterCareerStatsParams = NoParams & NhlRecordsControls;

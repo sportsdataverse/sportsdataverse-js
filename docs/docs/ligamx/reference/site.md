@@ -11,6 +11,8 @@ sidebar_position: 1
 - **`espn_<league>_player_injuries` is removed for ten leagues** — MLS, Liga MX, UCL, UEL, NWSL, WC, WWC, college baseball, college softball and CFL (sdv-py #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other league, `soccer` and `epl` included, keeps it. ([changelog](/CHANGELOG#espn_league_player_injuries-is-removed-for-ten-leagues))
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
 - **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
+- **`espn_<league>_game_propbets` requires `provider_id`** — It requests one sportsbook's prop bets, `.../odds/{provider_id}/propBets` (sdv-py #1676; 100 is DraftKings). A call without `provider_id` is a TypeScript type error; the old route always answered 404. ([changelog](/CHANGELOG#espn_league_game_propbets-requires-provider_id))
+- **`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat** — They gave one row per passer (or one row in all) with the stats in JSON-text `splits_*` columns (sdv-py #1676). Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat))
 
 :::
 
@@ -28,37 +30,19 @@ sidebar_position: 1
 
 # `ligamx` — Site API
 
-24 endpoints on `sdv.ligamx`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
-
-## `espnLigamxPlayerBio`
-
-LIGAMX — player bio (ESPN site.api.espn.com).
-
-**Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}/bio`
-
-**Deprecated aliases (pre-v4 names, still callable):** `espn_ligamx_athlete_bio` / `espnLigamxAthleteBio`
-
-| API param | JS | required | description |
-|---|---|---|---|
-| `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
-| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
-
-**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 40 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
-
-_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
-
-**Example:**
-
-```js
-await sdv.ligamx.espnLigamxPlayerBio({ athlete_id: '…' });
-// snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_player_bio(...)
-```
+23 endpoints on `sdv.ligamx`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
 
 ## `espnLigamxPlayerInfo`
 
 LIGAMX — player info (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/athletes/{athlete_id}`
+
+:::warning Deprecated
+
+`espnLigamxPlayerInfo` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxPlayerCore`](./core.md#espnligamxplayercore) instead. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl for active athletes (2026-12-15). The Core v2 athlete document carries the same profile (name, team, position, status, draft, headshot).
+
+:::
 
 **Deprecated aliases (pre-v4 names, still callable):** `espn_ligamx_athlete_info` / `espnLigamxAthleteInfo`
 
@@ -77,6 +61,10 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 await sdv.ligamx.espnLigamxPlayerInfo({ athlete_id: '…' });
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_player_info(...)
 ```
+
+**See also:**
+
+- [`espnLigamxPlayerCore`](./core.md#espnligamxplayercore) — its replacement; this wrapper is deprecated.
 
 ## `espnLigamxPlayerNews`
 
@@ -138,6 +126,12 @@ LIGAMX — calendar (ESPN site.api.espn.com).
 
 **Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/soccer/mex.1/calendar`
 
+:::warning Deprecated
+
+`espnLigamxCalendar` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxLeagueCalendar`](./core.md#espnligamxleaguecalendar) instead. ESPN answered HTTP 404 in nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl (2026-12-15). The Core v2 league calendar lists the season's game days, and its sections frame the season types and weeks.
+
+:::
+
 | API param | JS | required | description |
 |---|---|---|---|
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -156,6 +150,10 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 await sdv.ligamx.espnLigamxCalendar({});
 // snake_case alias (py/R parity): sdv.ligamx.espn_ligamx_calendar(...)
 ```
+
+**See also:**
+
+- [`espnLigamxLeagueCalendar`](./core.md#espnligamxleaguecalendar) — its replacement; this wrapper is deprecated.
 
 ## `espnLigamxConferences`
 
@@ -186,13 +184,37 @@ LIGAMX — draft (ESPN site.api.espn.com).
 
 | API param | JS | required | description |
 |---|---|---|---|
+| `season` | `season` | no | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
+**Returns** (with `{ parsed: true }`, via `parse_site_draft`):
 
 | col_name | type | description |
 |---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+| `year` | integer | Year of the draft (e.g., 2024). |
+| `round` | integer | Round of the pick. |
+| `pick` | integer | Pick number within the round. |
+| `overall` | integer | Overall pick number across every round. |
+| `team_id` | character | ESPN team id of the team holding the pick. |
+| `team_abbreviation` | character | Abbreviation of the team holding the pick (e.g., "ATL"), looked up from the payload's teams list. |
+| `team_display_name` | character | Full name of the team holding the pick (e.g., "Atlanta Hawks"). |
+| `traded` | logical | Whether the pick changed hands before it was made. |
+| `trade_note` | character | ESPN's note on a traded pick (e.g., "From CAR"); null when the pick was not traded. |
+| `pick_status` | character | State of the pick (e.g., "SELECTION_MADE", "ON_THE_CLOCK"). |
+| `athlete_id` | character | ESPN athlete id of the drafted player (the athlete's alternativeId, else read from its uid), the id every other ESPN route takes; null before the pick is made, and on every NHL pick (ESPN lists NHL picks without the athlete). |
+| `prospect_id` | character | ESPN's id for the draft-prospect record, which differs from athlete_id. |
+| `athlete_display_name` | character | Full name of the drafted player. |
+| `position_id` | character | ESPN position id of the drafted player. |
+| `position_abbreviation` | character | Abbreviation of the drafted player's position (e.g., "PG", "QB"), looked up from the payload's positions list. |
+| `athlete_height` | character | Height of the drafted player as ESPN displays it (e.g., 6'9"). |
+| `athlete_weight` | character | Weight of the drafted player as ESPN displays it (e.g., "195 lbs"); null where ESPN gives none. |
+| `prior_team_abbreviation` | character | Abbreviation of the player's team before the draft (a college, club or country, e.g., "USC"). |
+| `prior_team_location` | character | Location name of the player's pre-draft team (e.g., "Iowa"). |
+| `prior_team_name` | character | Name of the player's pre-draft team (e.g., "Hawkeyes"). |
+| `league_affiliation` | character | League or country the player came from when not a US college (e.g., "France", "G League Ignite"). |
+| `position_rank` | integer | ESPN's pre-draft rank of the player among prospects at the position. |
+| `overall_rank` | integer | ESPN's pre-draft overall rank of the player among prospects. |
+| `grade` | integer | ESPN's pre-draft scouting grade of the player (NFL; rare elsewhere). |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -424,11 +446,28 @@ LIGAMX — statistics league (ESPN site.api.espn.com).
 |---|---|---|---|
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
+**Returns** (with `{ parsed: true }`, via `parse_statistics_league`):
 
 | col_name | type | description |
 |---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+| `season` | integer | Season of the leaderboard (payload season.year; the NBA 2026-27 season is 2027). |
+| `season_type` | integer | Season type of the leaderboard (payload season.type; 2 regular season, 3 postseason, 4 off season; soccer gives its competition-season id instead, e.g., 14308 for the 2026-27 Premier League). |
+| `split_name` | character | Name of the stats split the leaderboard covers (e.g., "TOTAL", "Season"); null for soccer, which sends no split. |
+| `category_name` | character | ESPN stat key of the leaderboard (e.g., "passingYards", "goals"). |
+| `category_display_name` | character | Full name of the leaderboard (e.g., "Passing Yards"). |
+| `category_short_display_name` | character | Short name of the leaderboard (e.g., "PYDS"). |
+| `category_abbreviation` | character | Abbreviation of the leaderboard's stat (e.g., "YDS"). |
+| `sort_order` | integer | Place of the leader in the category's list, from 1 (up to 50 a category); a position, not a rank, so tied values still count up. |
+| `athlete_id` | character | ESPN athlete id of the leader. |
+| `athlete_display_name` | character | Full name of the leader (e.g., "Lamar Jackson"). |
+| `athlete_short_name` | character | Short name of the leader (e.g., "L. Jackson"). |
+| `athlete_jersey` | character | Jersey number of the leader as text; null where ESPN gives none. |
+| `team_id` | character | ESPN team id of the leader's team; null where ESPN lists no team on the leader or the athlete (WNBA free agents in the off season). |
+| `team_abbreviation` | character | Abbreviation of the leader's team (e.g., "BAL"). |
+| `team_display_name` | character | Full name of the leader's team (e.g., "Baltimore Ravens"). |
+| `value` | double | The leader's value of the category's stat. |
+| `display_value` | character | The value as ESPN displays it (e.g., "509"; MLB batting lines read like "2-2, HR, 3 RBI, R"). |
+| `short_display_value` | character | Short form of the soccer summary (e.g., "M: 15, G: 13: A: 0"); soccer only, null elsewhere. |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -499,11 +538,26 @@ LIGAMX — team depthcharts (ESPN site.api.espn.com).
 | `{team_id}` | `team_id` | yes | `number \| string` — the ESPN team id (see `espn_<league>_teams`) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
+**Returns** (with `{ parsed: true }`, via `parse_team_depthcharts`):
 
 | col_name | type | description |
 |---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+| `season` | integer | Season the depth chart belongs to (payload season.year). |
+| `season_type` | integer | Season type of the depth chart (payload season.type; 2 regular season, 4 off season). |
+| `team_id` | character | ESPN team id (Int64), read from the payload's inline team object (team.id, sent as a string such as "4"); the same on every row. |
+| `team_display_name` | character | Full name of the team (e.g., "Cincinnati Bengals"). |
+| `team_abbreviation` | character | Abbreviation of the team (e.g., "CIN"). |
+| `group_id` | character | ESPN id of the depth-chart group (e.g., 16 for the NFL's "Base 4-3 D"). |
+| `group_name` | character | Name of the depth-chart group (e.g., "3WR 1TE", "Special Teams", "Power Play"; "Depth Chart" where a league has one group). |
+| `position_slot` | character | ESPN's key for the slot (e.g., "wr1", "lde", "c"); it tells apart slots that share a position, such as NFL's three wide-receiver spots. |
+| `position_id` | character | ESPN position id of the slot. |
+| `position_abbreviation` | character | Abbreviation of the slot's position (e.g., "WR", "LDE"). |
+| `position_name` | character | Full name of the slot's position (e.g., "Wide Receiver"). |
+| `depth_rank` | integer | The athlete's place in the slot's list, from 1 (1 = the starter). |
+| `athlete_id` | character | ESPN athlete id (Int64), read from the athlete entry's own id in the slot's athletes list (inline, sent as a string, no $ref). |
+| `athlete_display_name` | character | Full name of the athlete. |
+| `athlete_short_name` | character | Short name of the athlete (e.g., "B. Cook"). |
+| `espn_timestamp` | character | Time ESPN stamped on the payload (ISO-8601 UTC, e.g., "2026-12-15T16:55:43Z"). |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -522,7 +576,7 @@ LIGAMX — team history (ESPN site.api.espn.com).
 
 :::warning Deprecated
 
-`espnLigamxTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). ESPN publishes no season-by-season team history route.
+`espnLigamxTeamHistory` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). ESPN publishes no season-by-season team history route.
 
 :::
 
@@ -592,7 +646,7 @@ LIGAMX — team leaders (ESPN site.api.espn.com).
 
 :::warning Deprecated
 
-`espnLigamxTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxSeasonTypeLeaders`](./core.md#espnligamxseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
+`espnLigamxTeamLeaders` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxSeasonTypeLeaders`](./core.md#espnligamxseasontypeleaders) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). That is the league list; ESPN's per-team leaders are on the Core v2 route seasons/\{season\}/types/\{type\}/teams/\{team_id\}/leaders.
 
 :::
 
@@ -681,7 +735,7 @@ LIGAMX — team record (ESPN site.api.espn.com).
 
 :::warning Deprecated
 
-`espnLigamxTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxTeam`](./site.md#espnligamxteam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The team document carries the record (its `record.items`).
+`espnLigamxTeamRecord` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxTeam`](./site.md#espnligamxteam) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The team document carries the record (its `record.items`).
 
 :::
 
@@ -834,7 +888,7 @@ LIGAMX — team transactions (ESPN site.api.espn.com).
 
 :::warning Deprecated
 
-`espnLigamxTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxTransactions`](./site.md#espnligamxtransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17). The league feed lists every team; filter it by team.
+`espnLigamxTeamTransactions` warns once per process when called (`DeprecationWarning`, code `SDV_DEPRECATED_ENDPOINT`). Use [`espnLigamxTransactions`](./site.md#espnligamxtransactions) instead. ESPN answered HTTP 200 with an empty object for nba, nfl and college-football (2026-11-17), and for nba, wnba, mbb, wbb, nfl, cfb, mlb and nhl with a team of a played game (2026-12-15). The league feed lists every team; filter it by team.
 
 :::
 

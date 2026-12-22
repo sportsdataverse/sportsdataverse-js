@@ -1,0 +1,54 @@
+# Columns of sdv-py's `parse_site_draft` at the vendor pin (tools/codegen/vendor/upstream/schemas/draft.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# One row per pick of a Site v2 draft.
+schema: draft
+kind: dataframe
+columns:
+- name: year
+  type: integer
+- name: round
+  type: integer
+- name: pick
+  type: integer
+- name: overall
+  type: integer
+- name: team_id
+  type: character
+- name: team_abbreviation
+  type: character
+- name: team_display_name
+  type: character
+- name: traded
+  type: logical
+- name: trade_note
+  type: character
+- name: pick_status
+  type: character
+- name: athlete_id
+  type: character
+- name: prospect_id
+  type: character
+- name: athlete_display_name
+  type: character
+- name: position_id
+  type: character
+- name: position_abbreviation
+  type: character
+- name: athlete_height
+  type: character
+- name: athlete_weight
+  type: character
+- name: prior_team_abbreviation
+  type: character
+- name: prior_team_location
+  type: character
+- name: prior_team_name
+  type: character
+- name: league_affiliation
+  type: character
+- name: position_rank
+  type: integer
+- name: overall_rank
+  type: integer
+- name: grade
+  type: integer

@@ -141,6 +141,9 @@ export type NbaStatsHustlestatsboxscoreParams = OptionalParams<{ game_id: number
 /** Params of `nba_stats_infographicfanduelplayer` (`GET https://stats.nba.com/stats/infographicfanduelplayer`). */
 export type NbaStatsInfographicfanduelplayerParams = OptionalParams<{ game_id: number | string }> & NbaStatsControls;
 
+/** Params of `nba_stats_iststandings` (`GET https://stats.nba.com/stats/iststandings`). */
+export type NbaStatsIststandingsParams = OptionalParams<{ league_id: number | string; season: number | string; section: number | string }> & NbaStatsControls;
+
 /** Params of `nba_stats_leaderstiles` (`GET https://stats.nba.com/stats/leaderstiles`). */
 export type NbaStatsLeaderstilesParams = OptionalParams<{ game_scope_detailed: number | string; league_id: number | string; player_or_team: number | string; player_scope: number | string; season: number | string; season_type_playoffs: number | string; stat: number | string }> & NbaStatsControls;
 

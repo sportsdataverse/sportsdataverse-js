@@ -1,0 +1,26 @@
+# Columns of sdv-py's `parse_draft_rounds` at the vendor pin (tools/codegen/vendor/upstream/schemas/season_draft_rounds.yaml), checked
+# against the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+# One row per pick of a Core v2 draft. sdv-py names the links `athlete_$ref` / `team_$ref`.
+schema: season_draft_rounds
+kind: dataframe
+columns:
+- name: round_number
+  type: integer
+- name: pick
+  type: integer
+- name: overall
+  type: integer
+- name: traded
+  type: logical
+- name: trade_note
+  type: character
+- name: status_id
+  type: character
+- name: status_name
+  type: character
+- name: status_description
+  type: character
+- name: athlete_ref
+  type: character
+- name: team_ref
+  type: character

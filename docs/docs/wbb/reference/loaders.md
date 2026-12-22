@@ -119,8 +119,8 @@ const rows = await sdv.wbb.loadWbbPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `away_team_mascot` | `string` | Away team mascot. |
 | `away_team_abbrev` | `string` | Away team three-letter abbreviation. |
 | `away_team_name_alt` | `string` | Alternate versions of the away team abbreviation |
-| `game_spread` | `number` | The game's point spread, unsigned (the favorite's margin); which side is favored is in home_favorite and home_team_spread. Null when the game has no line. |
-| `home_favorite` | `boolean` | TRUE when the home team is favored by the line (home_team_spread \> 0; a pick'em keeps the stored flag). Null when the game has no line. |
+| `game_spread` | `number` | The home team's line as ESPN gives it (negative = home favored, e.g. -5.5), the negation of home_team_spread. Null when the game has no line. |
+| `home_favorite` | `boolean` | TRUE when the home team is favored by the line (game_spread \< 0, so home_team_spread \> 0; a pick'em keeps the stored flag). Null when the game has no line. |
 | `game_spread_available` | `boolean` | Logical (TRUE/FALSE) indicating whether the spread was available from ESPN. Basically, I would just not recommend using any of the spread information, I think I defaulted a lot of them to -2.5 for the home team. Most games probably do not have spread information. This column should really be listed first |
 | `home_team_spread` | `number` | The line as the expected home margin (positive = home favored, negative = away favored). Null when the game has no line. |
 | `qtr` | `number` | Quarter of the game |
@@ -265,7 +265,7 @@ const rows = await sdv.wbb.loadWbbSchedule({ seasons: 2024 });
 | `time_valid` | `boolean` | Time valid. |
 | `neutral_site` | `boolean` | Neutral site. |
 | `conference_competition` | `boolean` | Conference competition. |
-| `play_by_play_available` | `boolean` |  |
+| `play_by_play_available` | `boolean` | ESPN's flag indicating whether play-by-play data is available for the game, passed through from the schedule feed. |
 | `recent` | `boolean` | Recent. |
 | `start_date` | `string` | Start date (YYYY-MM-DD). |
 | `broadcast` | `string` | Broadcast information string. |
@@ -338,7 +338,7 @@ const rows = await sdv.wbb.loadWbbSchedule({ seasons: 2024 });
 | `groups_short_name` | `string` | Groups short name. |
 | `groups_is_conference` | `boolean` | Groups is conference. |
 | `game_json` | `boolean` |  |
-| `game_json_url` | `string` |  |
+| `game_json_url` | `string` | raw.githubusercontent.com URL of the game's JSON payload in the wehoop-wbb raw repository; null for games without one. |
 | `has_game_json` | `boolean` | Whether the raw game JSON payload exists in the raw store for this game. |
 | `game_json_raw_url` | `string` | raw.githubusercontent.com URL of the game's raw JSON payload in wehoop-wbb-raw. |
 | `game_rosters_json_url` | `string` | raw.githubusercontent.com URL of the game's rosters JSON payload in wehoop-wbb-raw. |
@@ -464,7 +464,7 @@ const rows = await sdv.wbb.loadWbbRatings({ seasons: 2025 });
 | `adj_o` | `number` | Adj o. |
 | `adj_d` | `number` | Adj d. |
 | `adj_em` | `number` | Adj em. |
-| `adj_tempo` | `number` | Opponent-adjusted tempo in possessions per 40 minutes, produced by the same fixed-point adjustment as the efficiencies applied to game possessions under the additive model poss = tempo_i + tempo_j minus the league baseline. |
+| `adj_tempo` | `number` | Opponent-adjusted tempo in possessions per 40 minutes, produced by the same fixed-point adjustment as the efficiencies applied to game possessions under the additive model poss = tempo_i + tempo_j minus the season's mean. A season asset built before December 2026 counts overtime in full and reads about 0.5 possessions high. |
 | `raw_o` | `number` | Raw o. |
 | `raw_d` | `number` | Raw d. |
 | `games` | `number \| bigint` | Games played. |
@@ -544,8 +544,8 @@ const rows = await sdv.wbb.loadWbbGameRosters({ seasons: 2026 });
 | `athlete_guid` | `string` | ESPN athlete GUID. |
 | `athlete_display_name` | `string` | Athlete display name (full). |
 | `athlete_short_name` | `string` | Athlete short display name. |
-| `athlete_first_name` | `string` |  |
-| `athlete_last_name` | `string` |  |
+| `athlete_first_name` | `string` | Player's given name as listed on the game roster entry. It is null in every row of the 2026 release, so use athlete_display_name instead. |
+| `athlete_last_name` | `string` | Player's family name as listed on the game roster entry. It is null in every row of the 2026 release, so use athlete_display_name instead. |
 | `athlete_jersey` | `string` | Athlete jersey number. |
 | `athlete_position` | `string` | Athlete position. |
 | `athlete_headshot` | `string` | URL of the player's ESPN headshot image on a.espncdn.com, whose filename is the athlete_id; null when ESPN publishes no headshot for that player. |
@@ -616,14 +616,14 @@ const rows = await sdv.wbb.loadWbbPlayerSeasonStats({ seasons: 2026 });
 | `season` | `number` | Season as its 4-digit ending year (integer; 2026 = 2025-26). A 'YYYY-YY' string is not accepted. |
 | `athlete_id` | `string` | Unique athlete identifier (ESPN). |
 | `athlete_display_name` | `string` | Athlete display name (full). |
-| `athlete_first_name` | `string` |  |
-| `athlete_last_name` | `string` |  |
+| `athlete_first_name` | `string` | Player's given name as ESPN lists it (e.g., "Morgan"); null for a small share of rows. |
+| `athlete_last_name` | `string` | Player's family name as ESPN lists it, including hyphenated forms (e.g., "Robinson-Nwagwu"); null for a small share of rows. |
 | `athlete_position_abbreviation` | `string` | Athlete position abbreviation (G / F / C). |
 | `athlete_jersey` | `string` | Athlete jersey number. |
 | `team_id` | `string` | Unique team identifier. |
 | `team_display_name` | `string` | Full team display name. |
 | `category` | `string` | Category label. |
-| `stat_label` | `string` |  |
+| `stat_label` | `string` | Short abbreviation ESPN uses for the statistic in table headers (e.g., "GP", "MIN", "PTS"). |
 | `stat_name` | `string` | Internal stat key. |
 | `stat_display_name` | `string` | Stat display name. |
 | `stat_description` | `string` | ESPN's prose definition of the statistic named in stat_name, for example The average assists per game for avgAssists; combined made-attempted stats carry both definitions joined by a hyphen. |
@@ -759,8 +759,8 @@ const rows = await sdv.wbb.loadWbbStandings({ seasons: 2026 });
 |---|---|---|
 | `season` | `number` | Season as its 4-digit ending year (integer; 2026 = 2025-26). A 'YYYY-YY' string is not accepted. |
 | `group_id` | `string` | ESPN group id. |
-| `group_name` | `string` |  |
-| `group_abbreviation` | `string` |  |
+| `group_name` | `string` | Full name of the conference or division grouping the row belongs to (e.g., "Atlantic 10 Conference"). |
+| `group_abbreviation` | `string` | Abbreviation of the conference grouping the team belongs to, as supplied by the provider (e.g., "aeast", "American", "a-sun"). Casing and punctuation are not consistent across groups. |
 | `group_short_name` | `string` | Short display name of the conference or division grouping the row belongs to. |
 | `team_id` | `string` | Unique team identifier. |
 | `team_uid` | `string` | ESPN universal team identifier (UID format 's:40~l:...~t:...'). |
@@ -775,7 +775,7 @@ const rows = await sdv.wbb.loadWbbStandings({ seasons: 2026 });
 | `team_logo` | `string` | Team logo image URL. |
 | `stat_name` | `string` | Internal stat key. |
 | `stat_display_name` | `string` | Stat display name. |
-| `stat_short_display_name` | `string` |  |
+| `stat_short_display_name` | `string` | Short display label for the standings stat (e.g., "OPP PPG", "GB"); null for some stats. |
 | `stat_description` | `string` | ESPN's longer wording for the standings stat, for example Overall Record for the Team Season Record entry and Current Streak for Streak; null for stats ESPN ships without one, such as vs AP Top 25. |
 | `stat_abbreviation` | `string` | ESPN's abbreviation for the standings stat, such as GB, OPP PPG or VS CONF; always populated and matching stat_short_display_name for about 90 percent of rows. |
 | `stat_type` | `string` | Stat type code (e.g. "win", "loss"). |
@@ -815,7 +815,7 @@ const rows = await sdv.wbb.loadWbbTeamSeasonStats({ seasons: 2026 });
 | `team_alternate_color` | `string` | Team alternate color (hex without leading '#'). |
 | `team_logo` | `string` | Team logo image URL. |
 | `category` | `string` | Category label. |
-| `stat_label` | `string` |  |
+| `stat_label` | `string` | Short abbreviated label for the team statistic in each row, such as "RPG", "AST/TO", "PFPG" or "GP". |
 | `stat_name` | `string` | Internal stat key. |
 | `stat_display_name` | `string` | Stat display name. |
 | `stat_description` | `string` | ESPN's prose definition of the team statistic named in stat_name, for example The average blocks per game for avgBlocks or the full sentence defining a blocked shot for blocks. |
@@ -986,14 +986,14 @@ const rows = await sdv.wbb.loadWbbPlayerCore({ seasons: 2025 });
 | `date_of_birth` | `string` | Date of birth (YYYY-MM-DD). |
 | `birth_city` | `string` | Birth city. |
 | `birth_state` | `string` | Birth state / region. |
-| `birth_country` | `string` |  |
+| `birth_country` | `string` | Country of the player's birthplace as listed on the athlete profile (e.g., "USA", "Puerto Rico", "Brazil"); null when not recorded. |
 | `jersey` | `string` | Jersey number worn by the player. |
 | `position_id` | `string` | Unique position identifier. |
 | `position_name` | `string` | Listed roster position ('Guard', 'Forward', 'Center'). |
 | `position_abbreviation` | `string` | Position abbreviation ('G' / 'F' / 'C'). |
 | `position_display_name` | `string` | Position display name. |
 | `college_id` | `string` | Unique identifier for college. |
-| `current_team_id` | `string` |  |
+| `current_team_id` | `string` | ESPN team identifier of the team the player is currently associated with (e.g., 2069). |
 | `headshot_href` | `string` | Headshot image URL. |
 | `experience_years` | `number` | Experience years. |
 | `status_id` | `string` | Status identifier. |
@@ -1173,7 +1173,7 @@ const rows = await sdv.wbb.loadNcaaWbbSchedule({ seasons: 2024 });
 
 | col_name | type | description |
 |---|---|---|
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | NCAA contest identifier for the game, stored as a numeric string (e.g., "3728200"). |
 | `game_date` | `string` | Game date (YYYY-MM-DD). |
 | `home` | `string` | Home. |
 | `away` | `string` | Away record. |
@@ -1243,11 +1243,11 @@ const rows = await sdv.wbb.loadNcaaWbbPlayerBox({ seasons: 2024 });
 | `blk_mid` | `number` | Blocks recorded against opponent mid-range attempts. |
 | `blk_three` | `number` | Blocks recorded against opponent three-point attempts. |
 | `pct_fga_trans` | `number` | Share of the player's field-goal attempts taken in transition. |
-| `pct_tpa_trans` | `number` | Share of the player's three-point attempts taken in transition. |
-| `pct_rima_trans` | `number` | Share of the player's rim attempts taken in transition. |
+| `pct_tpa_trans` | `number` | Share of all the player's field-goal attempts that were transition three-point attempts, as a 0-1 ratio (tpa_trans / fga). |
+| `pct_rima_trans` | `number` | Share of all the player's field-goal attempts that were transition rim attempts, as a 0-1 ratio (rima_trans / fga). |
 | `pct_fgm_trans` | `number` | Share of the player's field-goal makes that came in transition. |
-| `pct_tpm_trans` | `number` | Share of the player's three-point makes that came in transition. |
-| `pct_rimm_trans` | `number` | Share of the player's rim makes that came in transition. |
+| `pct_tpm_trans` | `number` | Share of all the player's made field goals that were transition three-pointers, as a 0-1 ratio (tpm_trans / fgm). |
+| `pct_rimm_trans` | `number` | Share of all the player's made field goals that were transition rim makes, as a 0-1 ratio (rimm_trans / fgm). |
 | `pct_fgm_ast` | `number` | Share of the player's made field goals that were assisted. |
 | `pct_tpm_ast` | `number` | Share of the player's made threes that were assisted. |
 | `pct_rimm_ast` | `number` | Share of the player's made rim shots that were assisted. |
@@ -1318,7 +1318,7 @@ const rows = await sdv.wbb.loadNcaaWbbPlayerBox({ seasons: 2024 });
 | `midm_unast` | `number` | Mid-range shots made in the unassisted split (makes for which no assist was credited). |
 | `mida_unast` | `number` | Mid-range shots attempted in the unassisted split (makes for which no assist was credited). |
 | `mid_pct_unast` | `number` | Mid-range field-goal percentage in the unassisted split (makes for which no assist was credited). |
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | stats.ncaa.org contest (game) identifier for the game the box-score row belongs to, stored as a numeric string (e.g., "3728200"). |
 | `home_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the home team. |
 | `home_espn_team_id` | `string` | ESPN home team id (NA for bart-only rows). |
 | `away_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the away team. |
@@ -1425,7 +1425,7 @@ const rows = await sdv.wbb.loadNcaaWbbTeamBox({ seasons: 2024 });
 | `drb_pct` | `number` | Defensive rebound percentage. |
 | `time_per_poss` | `number` | Average seconds per offensive possession. |
 | `d_time_per_poss` | `number` | Average seconds per defensive possession. |
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | stats.ncaa.org contest (game) identifier for the game, stored as a numeric string (e.g., "3728200"). |
 | `home_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the home team. |
 | `home_espn_team_id` | `string` | ESPN home team id (NA for bart-only rows). |
 | `away_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the away team. |
@@ -1499,7 +1499,7 @@ const rows = await sdv.wbb.loadNcaaWbbTeamRosters({ seasons: 2024 });
 | `height` | `string` | Player height (string e.g. '6-2' or inches). |
 | `ht_inches` | `number \| bigint` | Player height converted to total inches from the stats.ncaa.org roster listing. |
 | `hometown` | `string` | Player hometown. |
-| `high_school` | `string` |  |
+| `high_school` | `string` | Name of the high school or secondary school the player attended, as listed on the roster. For international players this can be a foreign school. |
 | `gp` | `string` | Games played. |
 | `gs` | `string` | Games started. |
 
@@ -1581,7 +1581,7 @@ const rows = await sdv.wbb.loadNcaaWbbPossessions({ seasons: 2024, columns: ['ga
 | `first_shot_type` | `string` | stats.ncaa.org event name of the possession's first field-goal attempt ("Layup", "Three Point Jumper", "Two Point Jumper", "Hook", "Dunk", "Tip In"); null when the possession had no shot. |
 | `last_event_time` | `number \| bigint` | Seconds into the possession (poss_length) at its final event. |
 | `last_event_type` | `string` | Event type that ended the possession (e.g., a made shot, turnover, or defensive rebound). |
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | stats.ncaa.org contest (game) identifier for the game the possession belongs to, stored as a numeric string (e.g., "3728200"). |
 | `home_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the home team. |
 | `home_espn_team_id` | `string` | ESPN home team id (NA for bart-only rows). |
 | `away_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the away team. |
@@ -1709,7 +1709,7 @@ const rows = await sdv.wbb.loadNcaaWbbLineups({ seasons: 2024 });
 | `opp_ast` | `number \| bigint` | Opponent assists while the lineup was on the floor during the stint. |
 | `opp_foul` | `number \| bigint` | Opponent fouls committed while the lineup was on the floor during the stint. |
 | `stint_num` | `number \| bigint` | Sequential on-floor stint number for the lineup within the game. |
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | Identifier of the game (contest) the lineup stint belongs to, stored as a numeric string (e.g., "3728200"). |
 | `season` | `number \| bigint` | Season as its 4-digit ending year (integer; 2026 = 2025-26). A 'YYYY-YY' string is not accepted. |
 
 ## `loadNcaaWbbMatchupStints`
@@ -1735,7 +1735,7 @@ const rows = await sdv.wbb.loadNcaaWbbMatchupStints({ seasons: 2024 });
 
 | col_name | type | description |
 |---|---|---|
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | NCAA contest identifier for the game the stint belongs to, stored as a numeric string (e.g., "3728200"). |
 | `season` | `number \| bigint` | Season as its 4-digit ending year (integer; 2026 = 2025-26). A 'YYYY-YY' string is not accepted. |
 | `game_date` | `string` | Game date (YYYY-MM-DD). |
 | `home` | `string` | Home. |
@@ -1804,8 +1804,8 @@ const rows = await sdv.wbb.loadNcaaWbbShots({ seasons: 2024 });
 | `point_value` | `number \| bigint` | Point value of the attempt (2 or 3). |
 | `period` | `unknown` | Period of the game (1-4 quarters; 5+ for OT). |
 | `sec_left` | `unknown` | Seconds remaining in the period when the shot was taken (all-null in current captures). |
-| `source` | `string` |  |
-| `contest_id` | `string` |  |
+| `source` | `string` | Provider tag naming where the shot record came from (e.g., "ncaa" for stats.ncaa.org shot charts). |
+| `contest_id` | `string` | stats.ncaa.org contest (game) identifier the shot belongs to, stored as a numeric string (e.g., "3728200"). |
 | `ncaa_team_id` | `string` | stats.ncaa.org team identifier of the shooting team. |
 | `espn_team_id` | `string` | ESPN team id (canonical key). |
 | `shooter_player_id` | `string` | stats.ncaa.org player identifier of the shooter. |

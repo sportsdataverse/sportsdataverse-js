@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 79 dataset loaders for `sdv.cfb`: each reads a published
+// 97 dataset loaders for `sdv.cfb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -90,6 +90,24 @@ import type {
   LoadCfbTeamGroupSeasonsRow,
   LoadCfbTeamAliasesRow,
   LoadCfbPlayerAliasesRow,
+  LoadCfbDefenseVsPositionRow,
+  LoadCfbLeagueAveragesRow,
+  LoadCfbMetricCurvesRow,
+  LoadCfbPollAnalyticsRow,
+  LoadCfbPollWeekSummaryRow,
+  LoadCfbRollingWindowsRow,
+  LoadCfbTeamOpponentSplitsRow,
+  LoadCfbAdvDriveScriptingRow,
+  LoadCfbAdvPlayerUsageRow,
+  LoadCfbAdvPositionGroupTacklesRow,
+  LoadCfbAdvPositionGroupUsageRow,
+  LoadCfbAdvStBlocksRow,
+  LoadCfbAdvStKickersRow,
+  LoadCfbAdvStPuntersRow,
+  LoadCfbAdvStReturnersRow,
+  LoadCfbAdvStTeamRow,
+  LoadCfbAdvTacklesRow,
+  LoadCfbAdvTeamUsageRow,
 } from "../loader_rows/cfb.js";
 
 const LOAD_CFB_PBP: ReleaseLoaderDef = {"fn":"load_cfb_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_pbp/play_by_play_{season}.parquet","minSeason":2004};
@@ -384,20 +402,20 @@ export const loadCfbTeamPortal = seasonLoader<LoadCfbTeamPortalRow>(LOAD_CFB_TEA
 /** snake_case alias of {@link loadCfbTeamPortal} (py/R parity). */
 export const load_cfb_team_portal = loadCfbTeamPortal;
 
-const LOAD_CFB_TEAM_TALENT: ReleaseLoaderDef = {"fn":"load_cfb_team_talent","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_team_talent/cfb_team_talent_{season}.parquet","minSeason":2005,"idInt64":["team_id"]};
+const LOAD_CFB_TEAM_TALENT: ReleaseLoaderDef = {"fn":"load_cfb_team_talent","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_team_talent/cfb_team_talent_{season}.parquet","minSeason":2004,"idInt64":["team_id"]};
 
 /**
  * Load `cfb_team_talent` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_team_talent
  *
- * @param opts.seasons - a season or a list of seasons (>= 2005); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2005.
+ * @throws SeasonNotFoundError if a season is below 2004.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.cfb.loadCfbTeamTalent({ seasons: 2024 });
@@ -1144,22 +1162,22 @@ export const loadCfbAdjustedBreakdowns = seasonLoader<LoadCfbAdjustedBreakdownsR
 /** snake_case alias of {@link loadCfbAdjustedBreakdowns} (py/R parity). */
 export const load_cfb_adjusted_breakdowns = loadCfbAdjustedBreakdowns;
 
-const LOAD_CFB_SPECIAL_TEAMS_PHASE: ReleaseLoaderDef = {"fn":"load_cfb_special_teams_phase","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_special_teams_phase/cfb_special_teams_phase_{season}.parquet","minSeason":2014,"idInt64":["team_id"]};
+const LOAD_CFB_SPECIAL_TEAMS_PHASE: ReleaseLoaderDef = {"fn":"load_cfb_special_teams_phase","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_special_teams_phase/cfb_special_teams_phase_{season}.parquet","minSeason":2004,"idInt64":["team_id"]};
 
 /**
  * Load `cfb_special_teams_phase` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_special_teams_phase
  *
- * Note: Every phase is low-reliability on one season (shrunk split-half .19-.41 on 2014-2023). Kick returns are labelled noisier: the one phase whose shrunk value is less reliable split-half than its raw value on 2014-2023 (.259 vs .267), so read a kick return value or rank as a weak signal. A team with no opportunity in a phase (or no rated FG attempt) gets a trailing rank with no meaning: filter on the phase's _n (or fg_att) not null.
+ * Note: Every phase is low-reliability on one season (shrunk split-half .19-.41 on 2014-2023). Kick returns are labeled noisier: the one phase whose shrunk value is less reliable split-half than its raw value on 2014-2023 (.259 vs .267), so read a kick return value or rank as a weak signal. A team with no opportunity in a phase (or no rated FG attempt) gets a trailing rank with no meaning: filter on the phase's _n (or fg_att) not null.
  *
- * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2014.
+ * @throws SeasonNotFoundError if a season is below 2004.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.cfb.loadCfbSpecialTeamsPhase({ seasons: 2024 });
@@ -1168,7 +1186,7 @@ export const loadCfbSpecialTeamsPhase = seasonLoader<LoadCfbSpecialTeamsPhaseRow
 /** snake_case alias of {@link loadCfbSpecialTeamsPhase} (py/R parity). */
 export const load_cfb_special_teams_phase = loadCfbSpecialTeamsPhase;
 
-const LOAD_CFB_USAGE_PLAYERS: ReleaseLoaderDef = {"fn":"load_cfb_usage_players","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_players/usage_players_{season}.parquet","minSeason":2004};
+const LOAD_CFB_USAGE_PLAYERS: ReleaseLoaderDef = {"fn":"load_cfb_usage_players","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_players/usage_players_{season}.parquet","minSeason":2004,"idInt64":["player_id"]};
 
 /**
  * Load `espn_cfb_usage_players` (sportsdataverse-data releases).
@@ -1192,22 +1210,22 @@ export const loadCfbUsagePlayers = seasonLoader<LoadCfbUsagePlayersRow>(LOAD_CFB
 /** snake_case alias of {@link loadCfbUsagePlayers} (py/R parity). */
 export const load_cfb_usage_players = loadCfbUsagePlayers;
 
-const LOAD_CFB_USAGE_POSITION_GROUPS: ReleaseLoaderDef = {"fn":"load_cfb_usage_position_groups","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_position_groups/usage_position_groups_{season}.parquet","minSeason":2004};
+const LOAD_CFB_USAGE_POSITION_GROUPS: ReleaseLoaderDef = {"fn":"load_cfb_usage_position_groups","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_position_groups/usage_position_groups_{season}.parquet","minSeason":2014};
 
 /**
  * Load `espn_cfb_usage_position_groups` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_usage_position_groups
  *
- * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_usage_position_groups_post_hook`), which this sdv-py note describes: Needs ESPN play participants: rows exist only for seasons whose play-by-play carried player positions.
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_usage_position_groups_post_hook`), which this sdv-py note describes: Needs ESPN play participants with player positions, so the release starts in 2014.
  *
- * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SeasonNotFoundError if a season is below 2014.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.cfb.loadCfbUsagePositionGroups({ seasons: 2024 });
@@ -1216,22 +1234,22 @@ export const loadCfbUsagePositionGroups = seasonLoader<LoadCfbUsagePositionGroup
 /** snake_case alias of {@link loadCfbUsagePositionGroups} (py/R parity). */
 export const load_cfb_usage_position_groups = loadCfbUsagePositionGroups;
 
-const LOAD_CFB_USAGE_TACKLES: ReleaseLoaderDef = {"fn":"load_cfb_usage_tackles","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_tackles/usage_tackles_{season}.parquet","minSeason":2004};
+const LOAD_CFB_USAGE_TACKLES: ReleaseLoaderDef = {"fn":"load_cfb_usage_tackles","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_tackles/usage_tackles_{season}.parquet","minSeason":2014,"idInt64":["player_id"]};
 
 /**
  * Load `espn_cfb_usage_tackles` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_usage_tackles
  *
- * Note: Needs ESPN play participants (tackler / assist ids); a season without them has no rows, and position_group is null when no participant carried a position.
+ * Note: Needs ESPN play participants (tackler / assist ids), so the release starts in 2014; position_group is null when no participant carried a position.
  *
- * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SeasonNotFoundError if a season is below 2014.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.cfb.loadCfbUsageTackles({ seasons: 2024 });
@@ -1240,22 +1258,22 @@ export const loadCfbUsageTackles = seasonLoader<LoadCfbUsageTacklesRow>(LOAD_CFB
 /** snake_case alias of {@link loadCfbUsageTackles} (py/R parity). */
 export const load_cfb_usage_tackles = loadCfbUsageTackles;
 
-const LOAD_CFB_USAGE_POSITION_GROUP_TACKLES: ReleaseLoaderDef = {"fn":"load_cfb_usage_position_group_tackles","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_position_group_tackles/usage_position_group_tackles_{season}.parquet","minSeason":2004};
+const LOAD_CFB_USAGE_POSITION_GROUP_TACKLES: ReleaseLoaderDef = {"fn":"load_cfb_usage_position_group_tackles","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_position_group_tackles/usage_position_group_tackles_{season}.parquet","minSeason":2014};
 
 /**
  * Load `espn_cfb_usage_position_group_tackles` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_usage_position_group_tackles
  *
- * Note: Needs ESPN play participants with player positions; a season without them has no rows.
+ * Note: Needs ESPN play participants with player positions, so the release starts in 2014.
  *
- * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SeasonNotFoundError if a season is below 2014.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.cfb.loadCfbUsagePositionGroupTackles({ seasons: 2024 });
@@ -1310,7 +1328,7 @@ export const loadCfbUsageDriveScripting = seasonLoader<LoadCfbUsageDriveScriptin
 /** snake_case alias of {@link loadCfbUsageDriveScripting} (py/R parity). */
 export const load_cfb_usage_drive_scripting = loadCfbUsageDriveScripting;
 
-const LOAD_CFB_USAGE_ST_KICKERS: ReleaseLoaderDef = {"fn":"load_cfb_usage_st_kickers","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_st_kickers/usage_st_kickers_{season}.parquet","minSeason":2004};
+const LOAD_CFB_USAGE_ST_KICKERS: ReleaseLoaderDef = {"fn":"load_cfb_usage_st_kickers","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_st_kickers/usage_st_kickers_{season}.parquet","minSeason":2004,"idInt64":["player_id"]};
 
 /**
  * Load `espn_cfb_usage_st_kickers` (sportsdataverse-data releases).
@@ -1332,7 +1350,7 @@ export const loadCfbUsageStKickers = seasonLoader<LoadCfbUsageStKickersRow>(LOAD
 /** snake_case alias of {@link loadCfbUsageStKickers} (py/R parity). */
 export const load_cfb_usage_st_kickers = loadCfbUsageStKickers;
 
-const LOAD_CFB_USAGE_ST_PUNTERS: ReleaseLoaderDef = {"fn":"load_cfb_usage_st_punters","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_st_punters/usage_st_punters_{season}.parquet","minSeason":2004};
+const LOAD_CFB_USAGE_ST_PUNTERS: ReleaseLoaderDef = {"fn":"load_cfb_usage_st_punters","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_st_punters/usage_st_punters_{season}.parquet","minSeason":2004,"idInt64":["player_id"]};
 
 /**
  * Load `espn_cfb_usage_st_punters` (sportsdataverse-data releases).
@@ -1354,7 +1372,7 @@ export const loadCfbUsageStPunters = seasonLoader<LoadCfbUsageStPuntersRow>(LOAD
 /** snake_case alias of {@link loadCfbUsageStPunters} (py/R parity). */
 export const load_cfb_usage_st_punters = loadCfbUsageStPunters;
 
-const LOAD_CFB_USAGE_ST_RETURNERS: ReleaseLoaderDef = {"fn":"load_cfb_usage_st_returners","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_st_returners/usage_st_returners_{season}.parquet","minSeason":2004};
+const LOAD_CFB_USAGE_ST_RETURNERS: ReleaseLoaderDef = {"fn":"load_cfb_usage_st_returners","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_st_returners/usage_st_returners_{season}.parquet","minSeason":2004,"idInt64":["player_id"]};
 
 /**
  * Load `espn_cfb_usage_st_returners` (sportsdataverse-data releases).
@@ -1376,20 +1394,22 @@ export const loadCfbUsageStReturners = seasonLoader<LoadCfbUsageStReturnersRow>(
 /** snake_case alias of {@link loadCfbUsageStReturners} (py/R parity). */
 export const load_cfb_usage_st_returners = loadCfbUsageStReturners;
 
-const LOAD_CFB_USAGE_ST_BLOCKS: ReleaseLoaderDef = {"fn":"load_cfb_usage_st_blocks","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_st_blocks/usage_st_blocks_{season}.parquet","minSeason":2004};
+const LOAD_CFB_USAGE_ST_BLOCKS: ReleaseLoaderDef = {"fn":"load_cfb_usage_st_blocks","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_usage_st_blocks/usage_st_blocks_{season}.parquet","minSeason":2008,"idInt64":["player_id"]};
 
 /**
  * Load `espn_cfb_usage_st_blocks` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_usage_st_blocks
  *
- * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * Note: Published from 2008: earlier play-by-play carries no block participants.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2008); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SeasonNotFoundError if a season is below 2008.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.cfb.loadCfbUsageStBlocks({ seasons: 2024 });
@@ -1871,3 +1891,435 @@ const LOAD_CFB_PLAYER_ALIASES: ReleaseLoaderDef = {"fn":"load_cfb_player_aliases
 export const loadCfbPlayerAliases = assetLoader<LoadCfbPlayerAliasesRow>(LOAD_CFB_PLAYER_ALIASES);
 /** snake_case alias of {@link loadCfbPlayerAliases} (py/R parity). */
 export const load_cfb_player_aliases = loadCfbPlayerAliases;
+
+const LOAD_CFB_DEFENSE_VS_POSITION: ReleaseLoaderDef = {"fn":"load_cfb_defense_vs_position","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_defense_vs_position/cfb_defense_vs_position_{season}.parquet","minSeason":2014};
+
+/**
+ * Load `cfb_defense_vs_position` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_defense_vs_position
+ *
+ * Note: One row per (season, defense team_id, position_group QB / RB / WR / TE): what each defense allowed to that offensive group, sdv-py's defense_vs_position over the season's ESPN pbp and ESPN rosters (cfbfastR-cfb-data stage 66), regular season + postseason, FBS and FCS defenses alike (division says which). Published 2014-2026 (earlier ESPN rosters carry no positions, so no asset); a season with no asset is skipped. WR / TE rates are over targets naming a receiver, which ESPN often omits on incompletions (unattributed_target_share), so they read high; every _pct is among FBS qualifiers only and reads higher = better defense.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2014.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbDefenseVsPosition({ seasons: 2026 });
+ */
+export const loadCfbDefenseVsPosition = seasonLoader<LoadCfbDefenseVsPositionRow>(LOAD_CFB_DEFENSE_VS_POSITION);
+/** snake_case alias of {@link loadCfbDefenseVsPosition} (py/R parity). */
+export const load_cfb_defense_vs_position = loadCfbDefenseVsPosition;
+
+const LOAD_CFB_LEAGUE_AVERAGES: ReleaseLoaderDef = {"fn":"load_cfb_league_averages","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_league_averages/cfb_league_averages_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `cfb_league_averages` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_league_averages
+ *
+ * Note: One row per (season, level, entity, category, metric): the mean / median / sd / n baseline of every published metric column of the cfb team_summaries, passing, rushing and receiving tables plus the team-game frame behind cfb percentiles (cfbfastR-cfb-data league_averages.py). The statistics describe the distribution of team, qualified-player or team-game rows over the same population the _rank / _pct columns use, not a pooled per-play rate, and only FBS-vs-FBS games feed the family. Published 2004-2026; a season with no asset is skipped.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbLeagueAverages({ seasons: 2026 });
+ */
+export const loadCfbLeagueAverages = seasonLoader<LoadCfbLeagueAveragesRow>(LOAD_CFB_LEAGUE_AVERAGES);
+/** snake_case alias of {@link loadCfbLeagueAverages} (py/R parity). */
+export const load_cfb_league_averages = loadCfbLeagueAverages;
+
+const LOAD_CFB_METRIC_CURVES: ReleaseLoaderDef = {"fn":"load_cfb_metric_curves","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_metric_curves/metric_curves_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `cfb_metric_curves` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_metric_curves
+ *
+ * Note: One row per (season, entity, metric, down, x bucket): the league, team and player rate curves sdv-py's metric_curves builds from one season of the ESPN CFB pbp, regular season + postseason (cfbfastR-cfb-data stage 65): fg_pct_by_distance, fourth_conv_by_ytg and success_by_down_distance every season, cmp_pct_by_air_yards and epa_by_air_yards from 2025 only (earlier pbp has almost no air yards, so the producer drops them). Published 2004-2026; a season with no asset is skipped; a bucket with no attempt has no row. entity_id stays String, as metric_curves emits it (team and athlete ids share the column, id_source names the id space); team_id is Int64.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbMetricCurves({ seasons: 2026 });
+ */
+export const loadCfbMetricCurves = seasonLoader<LoadCfbMetricCurvesRow>(LOAD_CFB_METRIC_CURVES);
+/** snake_case alias of {@link loadCfbMetricCurves} (py/R parity). */
+export const load_cfb_metric_curves = loadCfbMetricCurves;
+
+const LOAD_CFB_POLL_ANALYTICS: ReleaseLoaderDef = {"fn":"load_cfb_poll_analytics","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_analytics/cfb_poll_analytics_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `cfb_poll_analytics` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_poll_analytics
+ *
+ * Note: One row per (season, season_type, week, poll, team_id): each published AP ('ap'), AFCA Coaches ('coaches') and CFP committee ('cfp') top 25 from ESPN's core-v2 rankings, plus an exit row for a team ranked in the poll's previous week and not this one (cfbfastR-cfb-data polls.py). ESPN's week W poll is the one released entering week W, and only the 25 ranked teams are captured, never others receiving votes. Published 2004-2026; a season with no asset is skipped. The 2026 asset's first week is 2 for AP and Coaches and 10 for the CFP.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbPollAnalytics({ seasons: 2026 });
+ */
+export const loadCfbPollAnalytics = seasonLoader<LoadCfbPollAnalyticsRow>(LOAD_CFB_POLL_ANALYTICS);
+/** snake_case alias of {@link loadCfbPollAnalytics} (py/R parity). */
+export const load_cfb_poll_analytics = loadCfbPollAnalytics;
+
+const LOAD_CFB_POLL_WEEK_SUMMARY: ReleaseLoaderDef = {"fn":"load_cfb_poll_week_summary","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_poll_week_summary/cfb_poll_week_summary_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `cfb_poll_week_summary` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_poll_week_summary
+ *
+ * Note: One row per (season, season_type, week, poll): how much that week's AP, Coaches or CFP poll moved, computed from the week's cfb_poll_analytics rows (same producer). An unranked team counts as rank 26, over the union of teams ranked in this or the previous week. Published 2004-2026; a season with no asset is skipped.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbPollWeekSummary({ seasons: 2026 });
+ */
+export const loadCfbPollWeekSummary = seasonLoader<LoadCfbPollWeekSummaryRow>(LOAD_CFB_POLL_WEEK_SUMMARY);
+/** snake_case alias of {@link loadCfbPollWeekSummary} (py/R parity). */
+export const load_cfb_poll_week_summary = loadCfbPollWeekSummary;
+
+const LOAD_CFB_ROLLING_WINDOWS: ReleaseLoaderDef = {"fn":"load_cfb_rolling_windows","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_rolling_windows/rolling_windows_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `cfb_rolling_windows` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_rolling_windows
+ *
+ * Note: One row per (entity, window_unit, metric, window_n): a player's last-N dropbacks / targets / carries or a team's last-N offensive plays, EPA per play and success rate against the previous N, the season start and the career baseline, from sdv-py's rolling_windows over every ESPN CFB pbp season 2004..season (cfbfastR-cfb-data stage 64). Events are scrimmage plays on downs 1-4 with an EPA, regular season + postseason; windows count events, not games, and cross season boundaries. Published 2004-2026, each computed through the season's last game (as_of_date); a season with no asset is skipped. entity_id stays String, as rolling_windows emits it; team_id is Int64.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbRollingWindows({ seasons: 2026 });
+ */
+export const loadCfbRollingWindows = seasonLoader<LoadCfbRollingWindowsRow>(LOAD_CFB_ROLLING_WINDOWS);
+/** snake_case alias of {@link loadCfbRollingWindows} (py/R parity). */
+export const load_cfb_rolling_windows = loadCfbRollingWindows;
+
+const LOAD_CFB_TEAM_OPPONENT_SPLITS: ReleaseLoaderDef = {"fn":"load_cfb_team_opponent_splits","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfb_team_opponent_splits/cfb_team_opponent_splits_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `cfb_team_opponent_splits` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfb_team_opponent_splits
+ *
+ * Note: One row per team per game (two rows per game): the team's offensive EPA per play, success rate, pass / rush splits and the final score, projected from cfbfastR-cfb-data's adv_team_gamelog and left-joined to adv_situational on (game_id, team_id) (derived.py). Every game is kept, FCS opponents, bowls and all-star games included; filter season_type or opponent_fbs for narrower views. Published 2004-2026; a season with no asset is skipped. epa_per_play, epa_per_pass and epa_per_rush carry two decimals in the published asset (checked on 2026).
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbTeamOpponentSplits({ seasons: 2026 });
+ */
+export const loadCfbTeamOpponentSplits = seasonLoader<LoadCfbTeamOpponentSplitsRow>(LOAD_CFB_TEAM_OPPONENT_SPLITS);
+/** snake_case alias of {@link loadCfbTeamOpponentSplits} (py/R parity). */
+export const load_cfb_team_opponent_splits = loadCfbTeamOpponentSplits;
+
+const LOAD_CFB_ADV_DRIVE_SCRIPTING: ReleaseLoaderDef = {"fn":"load_cfb_adv_drive_scripting","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_drive_scripting/adv_drive_scripting_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `espn_cfb_adv_drive_scripting` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_drive_scripting
+ *
+ * Note: One row per (offense, script) per game: the drive_scripting section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_drive_scripting sums the same rows per season. The box's team id is split into pos_team_id (ESPN team id) and pos_team (the schedule's display name); every 2026 team-game has both rows, its scripted row covering four drives. Published 2004-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvDriveScripting({ seasons: 2026 });
+ */
+export const loadCfbAdvDriveScripting = seasonLoader<LoadCfbAdvDriveScriptingRow>(LOAD_CFB_ADV_DRIVE_SCRIPTING);
+/** snake_case alias of {@link loadCfbAdvDriveScripting} (py/R parity). */
+export const load_cfb_adv_drive_scripting = loadCfbAdvDriveScripting;
+
+const LOAD_CFB_ADV_PLAYER_USAGE: ReleaseLoaderDef = {"fn":"load_cfb_adv_player_usage","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_player_usage/adv_player_usage_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `espn_cfb_adv_player_usage` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_player_usage
+ *
+ * Note: One row per (offense, rusher or receiver) per game: the player_usage section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_players sums the same rows per season. The box's team id is split into pos_team_id (ESPN team id) and pos_team (the schedule's display name); shares and rates use that game's counts, and a player named without an id is keyed on his name. Published 2004-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvPlayerUsage({ seasons: 2026 });
+ */
+export const loadCfbAdvPlayerUsage = seasonLoader<LoadCfbAdvPlayerUsageRow>(LOAD_CFB_ADV_PLAYER_USAGE);
+/** snake_case alias of {@link loadCfbAdvPlayerUsage} (py/R parity). */
+export const load_cfb_adv_player_usage = loadCfbAdvPlayerUsage;
+
+const LOAD_CFB_ADV_POSITION_GROUP_TACKLES: ReleaseLoaderDef = {"fn":"load_cfb_adv_position_group_tackles","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_position_group_tackles/adv_position_group_tackles_{season}.parquet","minSeason":2014};
+
+/**
+ * Load `espn_cfb_adv_position_group_tackles` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_position_group_tackles
+ *
+ * Note: One row per (tackler's team, position group) per game: the position_group_tackles section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_position_group_tackles sums the same rows per season. The box's team id is split into def_pos_team_id (ESPN team id) and def_pos_team (the schedule's display name); tackle credits come from the play participants' tackler / assist lists. Published 2014-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2014.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvPositionGroupTackles({ seasons: 2026 });
+ */
+export const loadCfbAdvPositionGroupTackles = seasonLoader<LoadCfbAdvPositionGroupTacklesRow>(LOAD_CFB_ADV_POSITION_GROUP_TACKLES);
+/** snake_case alias of {@link loadCfbAdvPositionGroupTackles} (py/R parity). */
+export const load_cfb_adv_position_group_tackles = loadCfbAdvPositionGroupTackles;
+
+const LOAD_CFB_ADV_POSITION_GROUP_USAGE: ReleaseLoaderDef = {"fn":"load_cfb_adv_position_group_usage","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_position_group_usage/adv_position_group_usage_{season}.parquet","minSeason":2014};
+
+/**
+ * Load `espn_cfb_adv_position_group_usage` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_position_group_usage
+ *
+ * Note: One row per (offense, position group) per game: the position_group_usage section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_position_groups sums the same rows per season. The box's team id is split into pos_team_id (ESPN team id) and pos_team (the schedule's display name); groups come from ESPN position ids on the participants or game roster. Published 2014-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2014.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvPositionGroupUsage({ seasons: 2026 });
+ */
+export const loadCfbAdvPositionGroupUsage = seasonLoader<LoadCfbAdvPositionGroupUsageRow>(LOAD_CFB_ADV_POSITION_GROUP_USAGE);
+/** snake_case alias of {@link loadCfbAdvPositionGroupUsage} (py/R parity). */
+export const load_cfb_adv_position_group_usage = loadCfbAdvPositionGroupUsage;
+
+const LOAD_CFB_ADV_ST_BLOCKS: ReleaseLoaderDef = {"fn":"load_cfb_adv_st_blocks","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_st_blocks/adv_st_blocks_{season}.parquet","minSeason":2008};
+
+/**
+ * Load `espn_cfb_adv_st_blocks` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_st_blocks
+ *
+ * Note: One row per (blocking team, player credited with a block) per game: the st_blocks section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_st_blocks sums the same rows per season. The box's team id is split into def_pos_team_id (ESPN team id) and def_pos_team (the schedule's display name); a blocked kick with no named blocker has no row here but still counts in load_cfb_adv_st_team. Published 2008-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2008); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2008.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvStBlocks({ seasons: 2026 });
+ */
+export const loadCfbAdvStBlocks = seasonLoader<LoadCfbAdvStBlocksRow>(LOAD_CFB_ADV_ST_BLOCKS);
+/** snake_case alias of {@link loadCfbAdvStBlocks} (py/R parity). */
+export const load_cfb_adv_st_blocks = loadCfbAdvStBlocks;
+
+const LOAD_CFB_ADV_ST_KICKERS: ReleaseLoaderDef = {"fn":"load_cfb_adv_st_kickers","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_st_kickers/adv_st_kickers_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `espn_cfb_adv_st_kickers` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_st_kickers
+ *
+ * Note: One row per (kicking team, kicker) per game: the st_kickers section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_st_kickers sums the same rows per season. The box's team id is split into pos_team_id (ESPN team id) and pos_team (the schedule's display name); kickoffs, field goals and extra points usually merge on one kicker row, but a kicker can also have a second row under the opponent's pos_team_id that holds only extra points (rarely a field goal): 494 of 3,335 rows in 2026 (247 kicker-games, 135 kickers, 233 of 923 games), so group by player_id, not (pos_team_id, player_id), to total a kicker's game; and the field-goal range columns are null in a game with no field-goal attempt. Published 2004-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvStKickers({ seasons: 2026 });
+ */
+export const loadCfbAdvStKickers = seasonLoader<LoadCfbAdvStKickersRow>(LOAD_CFB_ADV_ST_KICKERS);
+/** snake_case alias of {@link loadCfbAdvStKickers} (py/R parity). */
+export const load_cfb_adv_st_kickers = loadCfbAdvStKickers;
+
+const LOAD_CFB_ADV_ST_PUNTERS: ReleaseLoaderDef = {"fn":"load_cfb_adv_st_punters","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_st_punters/adv_st_punters_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `espn_cfb_adv_st_punters` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_st_punters
+ *
+ * Note: One row per (punting team, punter) per game: the st_punters section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_st_punters sums the same rows per season. The box's team id is split into pos_team_id (ESPN team id) and pos_team (the schedule's display name). Published 2004-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvStPunters({ seasons: 2026 });
+ */
+export const loadCfbAdvStPunters = seasonLoader<LoadCfbAdvStPuntersRow>(LOAD_CFB_ADV_ST_PUNTERS);
+/** snake_case alias of {@link loadCfbAdvStPunters} (py/R parity). */
+export const load_cfb_adv_st_punters = loadCfbAdvStPunters;
+
+const LOAD_CFB_ADV_ST_RETURNERS: ReleaseLoaderDef = {"fn":"load_cfb_adv_st_returners","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_st_returners/adv_st_returners_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `espn_cfb_adv_st_returners` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_st_returners
+ *
+ * Note: One row per (returning team, returner) per game: the st_returners section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_st_returners sums the same rows per season. The box's team id is split into pos_team_id (ESPN team id) and pos_team (the schedule's display name). Published 2004-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvStReturners({ seasons: 2026 });
+ */
+export const loadCfbAdvStReturners = seasonLoader<LoadCfbAdvStReturnersRow>(LOAD_CFB_ADV_ST_RETURNERS);
+/** snake_case alias of {@link loadCfbAdvStReturners} (py/R parity). */
+export const load_cfb_adv_st_returners = loadCfbAdvStReturners;
+
+const LOAD_CFB_ADV_ST_TEAM: ReleaseLoaderDef = {"fn":"load_cfb_adv_st_team","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_st_team/adv_st_team_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `espn_cfb_adv_st_team` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_st_team
+ *
+ * Note: One row per team per game: the st_team section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_st_team sums the same rows per season. The box's team id is split into pos_team_id (ESPN team id) and pos_team (the schedule's display name); columns a game never produced (no block, no return, no field goal) are null for both of its teams. Published 2004-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvStTeam({ seasons: 2026 });
+ */
+export const loadCfbAdvStTeam = seasonLoader<LoadCfbAdvStTeamRow>(LOAD_CFB_ADV_ST_TEAM);
+/** snake_case alias of {@link loadCfbAdvStTeam} (py/R parity). */
+export const load_cfb_adv_st_team = loadCfbAdvStTeam;
+
+const LOAD_CFB_ADV_TACKLES: ReleaseLoaderDef = {"fn":"load_cfb_adv_tackles","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_tackles/adv_tackles_{season}.parquet","minSeason":2014};
+
+/**
+ * Load `espn_cfb_adv_tackles` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_tackles
+ *
+ * Note: One row per (tackler's team, tackler) per game: the tackles section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_tackles sums the same rows per season. The box's team id is split into def_pos_team_id (ESPN team id) and def_pos_team (the schedule's display name); tackle credits come from the play participants' tackler / assist lists. Published 2014-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2014.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvTackles({ seasons: 2026 });
+ */
+export const loadCfbAdvTackles = seasonLoader<LoadCfbAdvTacklesRow>(LOAD_CFB_ADV_TACKLES);
+/** snake_case alias of {@link loadCfbAdvTackles} (py/R parity). */
+export const load_cfb_adv_tackles = loadCfbAdvTackles;
+
+const LOAD_CFB_ADV_TEAM_USAGE: ReleaseLoaderDef = {"fn":"load_cfb_adv_team_usage","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_cfb_adv_team_usage/adv_team_usage_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `espn_cfb_adv_team_usage` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_adv_team_usage
+ *
+ * Note: One row per offense per game: the team_usage section, built per game by cfbfastR-cfb-data from each game's processed plays, play participants and game roster with sportsdataverse.football.usage_box.create_usage_box; load_cfb_usage_teams sums the same rows per season. The box's team id is split into pos_team_id (ESPN team id) and pos_team (the schedule's display name). Published 2004-2026 (season = START year); a season with no asset is skipped, and the 2026 asset holds weeks 1-15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.cfb.loadCfbAdvTeamUsage({ seasons: 2026 });
+ */
+export const loadCfbAdvTeamUsage = seasonLoader<LoadCfbAdvTeamUsageRow>(LOAD_CFB_ADV_TEAM_USAGE);
+/** snake_case alias of {@link loadCfbAdvTeamUsage} (py/R parity). */
+export const load_cfb_adv_team_usage = loadCfbAdvTeamUsage;

@@ -327,7 +327,14 @@ describe('parser parity: nba_stats / wnba_stats `section` = sdv-py result_set (r
   const oneSetName = (raw) => {
     const rs = raw.resultSets ?? raw.resultSet;
     const first = Array.isArray(rs) ? rs[0] : rs;
-    return first?.name ?? (raw.scoreboard ? 'GameHeader' : raw.leagueSchedule ? 'SeasonGames' : undefined);
+    if (first?.name) return first.name;
+    if (raw.scoreboard) return 'GameHeader';
+    if (raw.leagueSchedule) return 'SeasonGames';
+    if (raw.game?.actions) return 'PlayByPlay';
+    if (raw.teams && raw.seasonYear) return 'Standings'; // iststandings (the NBA Cup)
+    // an Inside the Game body: its one list, capitalized
+    const [list] = Object.keys(raw).filter((k) => Array.isArray(raw[k]));
+    return list && list[0].toUpperCase() + list.slice(1);
   };
   it('is a multi-table parser whose names come from the payload', () => {
     MULTI_TABLE_SECTIONS[parser].should.containEql({ default: null, sections: null, resultSet: true });
