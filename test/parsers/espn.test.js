@@ -208,9 +208,9 @@ describe('parsers/espn: parse_leaders + parse_event_plays (inline payloads)', ()
 });
 
 describe('parsers/espn: ESPN_ENDPOINT_PARSERS registry', () => {
-  it('has exactly 132 entries, all functions', () => {
+  it('has exactly 134 entries, all functions', () => {
     const entries = Object.entries(ESPN_ENDPOINT_PARSERS);
-    entries.length.should.equal(132); // + the 5 CDN shorts (sdv-py #681), + golf leaderboard
+    entries.length.should.equal(134); // + the 5 CDN shorts (sdv-py #681), + golf leaderboard, league_calendar and season_draft_rounds
     for (const [, fn] of entries) (typeof fn).should.equal('function');
   });
 
