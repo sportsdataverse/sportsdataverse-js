@@ -13150,9 +13150,9 @@ export interface MlbWrappers {
   mlb_all_star_final_vote: Wrapper<MlbAllStarFinalVoteRow[], MlbAllStarFinalVoteParams>;
   /** MLB Stats API — all star write ins. `GET https://statsapi.mlb.com/api/v1/league/{league_id}/allStarWriteIns` */
   mlb_all_star_write_ins: Wrapper<MlbAllStarWriteInsRow[], MlbAllStarWriteInsParams>;
-  /** MLB Stats API — analytics games. `GET https://statsapi.mlb.com/api/v1/game/analytics/game` @deprecated [object Object] */
+  /** MLB Stats API — analytics games. `GET https://statsapi.mlb.com/api/v1/game/analytics/game` @deprecated statsapi.mlb.com answers HTTP 404 for /api/v1/game/analytics/game direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). */
   mlb_analytics_games: Wrapper<Row[], MlbAnalyticsGamesParams>;
-  /** MLB Stats API — analytics guids. `GET https://statsapi.mlb.com/api/v1/game/analytics/guids` @deprecated [object Object] */
+  /** MLB Stats API — analytics guids. `GET https://statsapi.mlb.com/api/v1/game/analytics/guids` @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/game/analytics/guids direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. */
   mlb_analytics_guids: Wrapper<Row[], MlbAnalyticsGuidsParams>;
   /** Pre-v4 name of `mlb_all_star_ballot`: forwards to it and warns once per process. @deprecated Renamed `mlb_all_star_ballot` in v4. */
   mlb_api_all_star_ballot: Wrapper<MlbAllStarBallotRow[], MlbAllStarBallotParams>;
@@ -13336,17 +13336,17 @@ export interface MlbWrappers {
   mlb_free_agents: Wrapper<MlbFreeAgentsRow[], MlbFreeAgentsParams>;
   /** MLB Stats API — game changes. `GET https://statsapi.mlb.com/api/v1/game/changes` */
   mlb_game_changes: Wrapper<MlbGameChangesRow[], MlbGameChangesParams>;
-  /** MLB Stats API — game color. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color` @deprecated [object Object] */
+  /** MLB Stats API — game color. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color` @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed carries the game's plays. */
   mlb_game_color: Wrapper<Row[], MlbGameColorParams>;
-  /** MLB Stats API — game color diff. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/diffPatch` @deprecated [object Object] */
+  /** MLB Stats API — game color diff. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/diffPatch` @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/diffPatch` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed's own diffPatch (`/api/v1.1/game/{gamePk}/feed/live/diffPatch`) still answers. */
   mlb_game_color_diff: Wrapper<Row[], MlbGameColorDiffParams>;
-  /** MLB Stats API — game color timestamps. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/timestamps` @deprecated [object Object] */
+  /** MLB Stats API — game color timestamps. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/timestamps` @deprecated use mlb_game_timestamps() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/timestamps` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). */
   mlb_game_color_timestamps: Wrapper<Row[], MlbGameColorTimestampsParams>;
   /** MLB Stats API — game content. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/content` */
   mlb_game_content: Wrapper<Row[], MlbGameContentParams>;
   /** MLB Stats API — game context metrics. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/contextMetrics` */
   mlb_game_context_metrics: Wrapper<Row[], MlbGameContextMetricsParams>;
-  /** MLB Stats API — game guids. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/guids` @deprecated [object Object] */
+  /** MLB Stats API — game guids. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/guids` @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/guids` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data. */
   mlb_game_guids: Wrapper<Row[], MlbGameGuidsParams>;
   /** MLB Stats API — game pace. `GET https://statsapi.mlb.com/api/v1/gamePace` */
   mlb_game_pace: Wrapper<MlbGamePaceRow[], MlbGamePaceParams>;
@@ -13382,11 +13382,11 @@ export interface MlbWrappers {
   mlb_person_game_stats: Wrapper<MlbPersonGameStatsRow[], MlbPersonGameStatsParams>;
   /** MLB Stats API — person stats. `GET https://statsapi.mlb.com/api/v1/people/{person_id}/stats` */
   mlb_person_stats: Wrapper<Row[], MlbPersonStatsParams>;
-  /** MLB Stats API — play analytics. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/analytics` @deprecated [object Object] */
+  /** MLB Stats API — play analytics. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/analytics` @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/analytics` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data. */
   mlb_play_analytics: Wrapper<Row[], MlbPlayAnalyticsParams>;
   /** MLB Stats API — play by play. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/playByPlay` */
   mlb_play_by_play: Wrapper<MlbPlayByPlayRow[], MlbPlayByPlayParams>;
-  /** MLB Stats API — play context metrics averages. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/contextMetricsAverages` @deprecated [object Object] */
+  /** MLB Stats API — play context metrics averages. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/contextMetricsAverages` @deprecated use mlb_game_context_metrics() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/contextMetricsAverages` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The game-level contextMetrics route still answers. */
   mlb_play_context_metrics_averages: Wrapper<Row[], MlbPlayContextMetricsAveragesParams>;
   /** MLB Stats API — schedule. `GET https://statsapi.mlb.com/api/v1/schedule` */
   mlb_schedule: Wrapper<Row[], MlbScheduleParams>;
@@ -13494,7 +13494,7 @@ export interface MlbWrappers {
   mlb_stats: Wrapper<Row[], MlbStatsParams>;
   /** MLB Stats API — stats leaders. `GET https://statsapi.mlb.com/api/v1/stats/leaders` */
   mlb_stats_leaders: Wrapper<Row[], MlbStatsLeadersParams>;
-  /** MLB Stats API — stats metrics. `GET https://statsapi.mlb.com/api/v1/stats/metrics` @deprecated [object Object] */
+  /** MLB Stats API — stats metrics. `GET https://statsapi.mlb.com/api/v1/stats/metrics` @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/stats/metrics direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. Statcast leaderboards come from the Baseball Savant wrappers. */
   mlb_stats_metrics: Wrapper<Row[], MlbStatsMetricsParams>;
   /** MLB Stats API — stats streaks. `GET https://statsapi.mlb.com/api/v1/stats/streaks` */
   mlb_stats_streaks: Wrapper<Row[], MlbStatsStreaksParams>;
@@ -13524,7 +13524,7 @@ export interface MlbWrappers {
   mlb_teams_stats: Wrapper<Row[], MlbTeamsStatsParams>;
   /** MLB Stats API — teams stats leaders. `GET https://statsapi.mlb.com/api/v1/teams/stats/leaders` */
   mlb_teams_stats_leaders: Wrapper<MlbTeamsStatsLeadersRow[], MlbTeamsStatsLeadersParams>;
-  /** MLB Stats API — umpire games. `GET https://statsapi.mlb.com/api/v1/jobs/umpires/games/{umpire_id}` @deprecated [object Object] */
+  /** MLB Stats API — umpire games. `GET https://statsapi.mlb.com/api/v1/jobs/umpires/games/{umpire_id}` @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/jobs/umpires/games/{umpireId}` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. */
   mlb_umpire_games: Wrapper<Row[], MlbUmpireGamesParams>;
   /** MLB Stats API — umpires. `GET https://statsapi.mlb.com/api/v1/jobs/umpires` */
   mlb_umpires: Wrapper<MlbUmpiresRow[], MlbUmpiresParams>;
@@ -13540,9 +13540,9 @@ export interface MlbWrappers {
   mlbAllStarFinalVote: Wrapper<MlbAllStarFinalVoteRow[], MlbAllStarFinalVoteParams>;
   /** MLB Stats API — all star write ins. `GET https://statsapi.mlb.com/api/v1/league/{league_id}/allStarWriteIns` */
   mlbAllStarWriteIns: Wrapper<MlbAllStarWriteInsRow[], MlbAllStarWriteInsParams>;
-  /** MLB Stats API — analytics games. `GET https://statsapi.mlb.com/api/v1/game/analytics/game` @deprecated [object Object] */
+  /** MLB Stats API — analytics games. `GET https://statsapi.mlb.com/api/v1/game/analytics/game` @deprecated statsapi.mlb.com answers HTTP 404 for /api/v1/game/analytics/game direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). */
   mlbAnalyticsGames: Wrapper<Row[], MlbAnalyticsGamesParams>;
-  /** MLB Stats API — analytics guids. `GET https://statsapi.mlb.com/api/v1/game/analytics/guids` @deprecated [object Object] */
+  /** MLB Stats API — analytics guids. `GET https://statsapi.mlb.com/api/v1/game/analytics/guids` @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/game/analytics/guids direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. */
   mlbAnalyticsGuids: Wrapper<Row[], MlbAnalyticsGuidsParams>;
   /** Pre-v4 name of `mlbAllStarBallot`: forwards to it and warns once per process. @deprecated Renamed `mlbAllStarBallot` in v4. */
   mlbApiAllStarBallot: Wrapper<MlbAllStarBallotRow[], MlbAllStarBallotParams>;
@@ -13726,17 +13726,17 @@ export interface MlbWrappers {
   mlbFreeAgents: Wrapper<MlbFreeAgentsRow[], MlbFreeAgentsParams>;
   /** MLB Stats API — game changes. `GET https://statsapi.mlb.com/api/v1/game/changes` */
   mlbGameChanges: Wrapper<MlbGameChangesRow[], MlbGameChangesParams>;
-  /** MLB Stats API — game color. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color` @deprecated [object Object] */
+  /** MLB Stats API — game color. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color` @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed carries the game's plays. */
   mlbGameColor: Wrapper<Row[], MlbGameColorParams>;
-  /** MLB Stats API — game color diff. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/diffPatch` @deprecated [object Object] */
+  /** MLB Stats API — game color diff. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/diffPatch` @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/diffPatch` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed's own diffPatch (`/api/v1.1/game/{gamePk}/feed/live/diffPatch`) still answers. */
   mlbGameColorDiff: Wrapper<Row[], MlbGameColorDiffParams>;
-  /** MLB Stats API — game color timestamps. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/timestamps` @deprecated [object Object] */
+  /** MLB Stats API — game color timestamps. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/timestamps` @deprecated use mlb_game_timestamps() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/timestamps` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). */
   mlbGameColorTimestamps: Wrapper<Row[], MlbGameColorTimestampsParams>;
   /** MLB Stats API — game content. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/content` */
   mlbGameContent: Wrapper<Row[], MlbGameContentParams>;
   /** MLB Stats API — game context metrics. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/contextMetrics` */
   mlbGameContextMetrics: Wrapper<Row[], MlbGameContextMetricsParams>;
-  /** MLB Stats API — game guids. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/guids` @deprecated [object Object] */
+  /** MLB Stats API — game guids. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/guids` @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/guids` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data. */
   mlbGameGuids: Wrapper<Row[], MlbGameGuidsParams>;
   /** MLB Stats API — game pace. `GET https://statsapi.mlb.com/api/v1/gamePace` */
   mlbGamePace: Wrapper<MlbGamePaceRow[], MlbGamePaceParams>;
@@ -13772,11 +13772,11 @@ export interface MlbWrappers {
   mlbPersonGameStats: Wrapper<MlbPersonGameStatsRow[], MlbPersonGameStatsParams>;
   /** MLB Stats API — person stats. `GET https://statsapi.mlb.com/api/v1/people/{person_id}/stats` */
   mlbPersonStats: Wrapper<Row[], MlbPersonStatsParams>;
-  /** MLB Stats API — play analytics. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/analytics` @deprecated [object Object] */
+  /** MLB Stats API — play analytics. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/analytics` @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/analytics` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data. */
   mlbPlayAnalytics: Wrapper<Row[], MlbPlayAnalyticsParams>;
   /** MLB Stats API — play by play. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/playByPlay` */
   mlbPlayByPlay: Wrapper<MlbPlayByPlayRow[], MlbPlayByPlayParams>;
-  /** MLB Stats API — play context metrics averages. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/contextMetricsAverages` @deprecated [object Object] */
+  /** MLB Stats API — play context metrics averages. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/contextMetricsAverages` @deprecated use mlb_game_context_metrics() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/contextMetricsAverages` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The game-level contextMetrics route still answers. */
   mlbPlayContextMetricsAverages: Wrapper<Row[], MlbPlayContextMetricsAveragesParams>;
   /** MLB Stats API — schedule. `GET https://statsapi.mlb.com/api/v1/schedule` */
   mlbSchedule: Wrapper<Row[], MlbScheduleParams>;
@@ -13884,7 +13884,7 @@ export interface MlbWrappers {
   mlbStats: Wrapper<Row[], MlbStatsParams>;
   /** MLB Stats API — stats leaders. `GET https://statsapi.mlb.com/api/v1/stats/leaders` */
   mlbStatsLeaders: Wrapper<Row[], MlbStatsLeadersParams>;
-  /** MLB Stats API — stats metrics. `GET https://statsapi.mlb.com/api/v1/stats/metrics` @deprecated [object Object] */
+  /** MLB Stats API — stats metrics. `GET https://statsapi.mlb.com/api/v1/stats/metrics` @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/stats/metrics direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. Statcast leaderboards come from the Baseball Savant wrappers. */
   mlbStatsMetrics: Wrapper<Row[], MlbStatsMetricsParams>;
   /** MLB Stats API — stats streaks. `GET https://statsapi.mlb.com/api/v1/stats/streaks` */
   mlbStatsStreaks: Wrapper<Row[], MlbStatsStreaksParams>;
@@ -13914,7 +13914,7 @@ export interface MlbWrappers {
   mlbTeamsStatsLeaders: Wrapper<MlbTeamsStatsLeadersRow[], MlbTeamsStatsLeadersParams>;
   /** MLB Stats API — team stats. `GET https://statsapi.mlb.com/api/v1/teams/{team_id}/stats` */
   mlbTeamStats: Wrapper<Row[], MlbTeamStatsParams>;
-  /** MLB Stats API — umpire games. `GET https://statsapi.mlb.com/api/v1/jobs/umpires/games/{umpire_id}` @deprecated [object Object] */
+  /** MLB Stats API — umpire games. `GET https://statsapi.mlb.com/api/v1/jobs/umpires/games/{umpire_id}` @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/jobs/umpires/games/{umpireId}` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. */
   mlbUmpireGames: Wrapper<Row[], MlbUmpireGamesParams>;
   /** MLB Stats API — umpires. `GET https://statsapi.mlb.com/api/v1/jobs/umpires` */
   mlbUmpires: Wrapper<MlbUmpiresRow[], MlbUmpiresParams>;
@@ -21528,7 +21528,7 @@ export interface NhlWrappers {
   nhl_records_hof_players_by_office: Wrapper<NhlRecordsHofPlayersByOfficeRow[], NhlRecordsHofPlayersByOfficeParams>;
   /** NHL Records — home team record. `GET https://records.nhl.com/site/api/home-team-record` */
   nhl_records_home_team_record: Wrapper<NhlRecordsHomeTeamRecordRow[], NhlRecordsHomeTeamRecordParams>;
-  /** NHL Records — skater career leaders. `GET https://records.nhl.com/site/api/skater-career-leaders` @deprecated [object Object] */
+  /** NHL Records — skater career leaders. `GET https://records.nhl.com/site/api/skater-career-leaders` @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: points }` is ignored). */
   nhl_records_skater_career_leaders: Wrapper<Row[], NhlRecordsSkaterCareerLeadersParams>;
   /** NHL Records — skater career stats. `GET https://records.nhl.com/site/api/skater-career-scoring-regular-season` */
   nhl_records_skater_career_stats: Wrapper<Row[], NhlRecordsSkaterCareerStatsParams>;
@@ -21600,7 +21600,7 @@ export interface NhlWrappers {
   nhl_web_pbp: Wrapper<NhlApiWebPbpRow[], NhlWebPbpParams>;
   /** NHL api-web (game feed) — schedule. `GET https://api-web.nhle.com/v1/schedule/{date}` */
   nhl_web_schedule: Wrapper<NhlApiWebScheduleRow[], NhlWebScheduleParams>;
-  /** NHL api-web (game feed) — where to watch. `GET https://api-web.nhle.com/v1/where-to-watch` @deprecated [object Object] */
+  /** NHL api-web (game feed) — where to watch. `GET https://api-web.nhle.com/v1/where-to-watch` @deprecated use nhl_postal_lookup() instead. api-web.nhle.com answers HTTP 404 for /v1/where-to-watch with and without arguments (2026-11-30, again 2026-12-15, also /v1/where-to-watch/US and /now), and nhl.com no longer calls it. Broadcast rights by area come from the postal lookup; the NHL Network listings from the TV schedule. */
   nhl_where_to_watch: Wrapper<Row[], NhlWhereToWatchParams>;
   /** Pre-v4 name of `nhlBoxscore`: forwards to it and warns once per process. @deprecated Renamed `nhlBoxscore` in v4. */
   nhlApiWebBoxscore: Wrapper<NhlApiWebBoxscoreRow[], NhlBoxscoreParams>;
@@ -21858,7 +21858,7 @@ export interface NhlWrappers {
   nhlRecordsHofPlayersByOffice: Wrapper<NhlRecordsHofPlayersByOfficeRow[], NhlRecordsHofPlayersByOfficeParams>;
   /** NHL Records — home team record. `GET https://records.nhl.com/site/api/home-team-record` */
   nhlRecordsHomeTeamRecord: Wrapper<NhlRecordsHomeTeamRecordRow[], NhlRecordsHomeTeamRecordParams>;
-  /** NHL Records — skater career leaders. `GET https://records.nhl.com/site/api/skater-career-leaders` @deprecated [object Object] */
+  /** NHL Records — skater career leaders. `GET https://records.nhl.com/site/api/skater-career-leaders` @deprecated use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: points }` is ignored). */
   nhlRecordsSkaterCareerLeaders: Wrapper<Row[], NhlRecordsSkaterCareerLeadersParams>;
   /** NHL Records — skater career stats. `GET https://records.nhl.com/site/api/skater-career-scoring-regular-season` */
   nhlRecordsSkaterCareerStats: Wrapper<Row[], NhlRecordsSkaterCareerStatsParams>;
@@ -21930,7 +21930,7 @@ export interface NhlWrappers {
   nhlWebPbp: Wrapper<NhlApiWebPbpRow[], NhlWebPbpParams>;
   /** NHL api-web (game feed) — schedule. `GET https://api-web.nhle.com/v1/schedule/{date}` */
   nhlWebSchedule: Wrapper<NhlApiWebScheduleRow[], NhlWebScheduleParams>;
-  /** NHL api-web (game feed) — where to watch. `GET https://api-web.nhle.com/v1/where-to-watch` @deprecated [object Object] */
+  /** NHL api-web (game feed) — where to watch. `GET https://api-web.nhle.com/v1/where-to-watch` @deprecated use nhl_postal_lookup() instead. api-web.nhle.com answers HTTP 404 for /v1/where-to-watch with and without arguments (2026-11-30, again 2026-12-15, also /v1/where-to-watch/US and /now), and nhl.com no longer calls it. Broadcast rights by area come from the postal lookup; the NHL Network listings from the TV schedule. */
   nhlWhereToWatch: Wrapper<Row[], NhlWhereToWatchParams>;
 }
 

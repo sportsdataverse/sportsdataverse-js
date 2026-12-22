@@ -36,6 +36,7 @@ Turn a raw provider payload (ESPN, MLB, NHL, stats.nba.com, …) into tidy rows 
 | [`SECTIONED_ENDPOINTS`](#sectioned_endpoints) | const | `src/parsers/index.ts` |
 | [`SUMMARY_SECTION_PARSERS`](#summary_section_parsers) | const | `src/parsers/index.ts` |
 | [`parse_kenpom_page`](#parse_kenpom_page) | function | `src/parsers/index.ts` |
+| [`parse_kenpom_win_probability`](#parse_kenpom_win_probability) | function | `src/parsers/index.ts` |
 | [`parse_asa_goals_added_tables`](#parse_asa_goals_added_tables) | function | `src/parsers/index.ts` |
 | [`parse_mls_standings_tables`](#parse_mls_standings_tables) | function | `src/parsers/index.ts` |
 | [`parse_mls_match_tables`](#parse_mls_match_tables) | function | `src/parsers/index.ts` |
@@ -52,7 +53,7 @@ Turn a raw provider payload (ESPN, MLB, NHL, stats.nba.com, …) into tidy rows 
 
 ## `src/parsers/index.ts`
 
-The parser layer: every registered parser, the ESPN endpoint -\> parser map and the summary dispatcher. Browser-safe except `parse_kenpom_page` (cheerio).
+The parser layer: every registered parser, the ESPN endpoint -\> parser map and the summary dispatcher. Browser-safe except `parse_kenpom_page` and `parse_kenpom_win_probability` (cheerio).
 
 **Import:** `import { … } from 'sportsdataverse/parsers'`
 
@@ -168,6 +169,16 @@ export function parse_kenpom_page(raw: any, section?: string): Record<string, Ro
 ```
 
 **Import:** `import { parse_kenpom_page } from 'sportsdataverse'`
+
+### `parse_kenpom_win_probability`
+
+A KenPom win-probability page -\> `winprob_dataset`, `game_data` and `runs` (node only — cheerio).
+
+```ts
+export function parse_kenpom_win_probability(raw: any, section?: string): Record<string, Row[]> | Row[]
+```
+
+**Import:** `import { parse_kenpom_win_probability } from 'sportsdataverse'`
 
 ### `parse_asa_goals_added_tables`
 

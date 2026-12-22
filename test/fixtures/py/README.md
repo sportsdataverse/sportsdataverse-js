@@ -3,7 +3,8 @@
 Real API response bodies copied from sportsdataverse-py: the first batch at
 `719de79edb685b89c524f8b4c0c146fea0b53855`, the stats.nba.com / stats.wnba.com / On3
 batch (the captures sdv-py #683 derives those returns tables from, trimmed by its
-`tools/codegen/vendor_captures.py`) at `81eb7e7060de58ec79b6bdf8bbc1a797f9eb537f`.
+`tools/codegen/vendor_captures.py`) at `81eb7e7060de58ec79b6bdf8bbc1a797f9eb537f`, and
+ten later stats captures at `3fa88e8fe803ecd8bad145dc05a7e02247d70789`.
 No synthetic payloads: each file is the sdv-py capture byte for byte, and a
 `*.gz` file is that capture gzipped (`gzip -9 -n`; byte-identical after
 gunzip) to keep the repo small. Capture dates, request URLs and any trimming are
@@ -257,20 +258,16 @@ At `@81eb7e7060` (one capture per endpoint; the file name is the endpoint short)
 | `nba_stats/endpoints/draftcombinespotshooting.json` | `tests/fixtures/nba_stats/endpoints/draftcombinespotshooting.json` |  |
 | `nba_stats/endpoints/draftcombinestats.json` | `tests/fixtures/nba_stats/endpoints/draftcombinestats.json` |  |
 | `nba_stats/endpoints/drafthistory.json` | `tests/fixtures/nba_stats/endpoints/drafthistory.json` |  |
-| `nba_stats/endpoints/dunkscoreleaders.json` | `tests/nba/fixtures/cap_dunkscoreleaders_nba.json` |  |
 | `nba_stats/endpoints/fantasywidget.json` | `tests/fixtures/nba_stats/endpoints/fantasywidget.json` |  |
 | `nba_stats/endpoints/franchisehistory.json` | `tests/fixtures/nba_stats/endpoints/franchisehistory.json` |  |
 | `nba_stats/endpoints/franchiseleaders.json` | `tests/fixtures/nba_stats/endpoints/franchiseleaders.json` |  |
 | `nba_stats/endpoints/franchiseleaderswrank.json` | `tests/fixtures/nba_stats/endpoints/franchiseleaderswrank.json` |  |
 | `nba_stats/endpoints/franchiseplayers.json` | `tests/fixtures/nba_stats/endpoints/franchiseplayers.json` |  |
 | `nba_stats/endpoints/gamerotation.json` | `tests/fixtures/nba_stats/endpoints/gamerotation.json` |  |
-| `nba_stats/endpoints/gravityleaders.json` | `tests/nba/fixtures/cap_gravityleaders_nba.json` |  |
-| `nba_stats/endpoints/handlescore.json` | `tests/nba/fixtures/cap_handlescore_nba.json` |  |
 | `nba_stats/endpoints/homepageleaders.json` | `tests/fixtures/nba_stats/endpoints/homepageleaders.json` |  |
 | `nba_stats/endpoints/homepagev2.json` | `tests/fixtures/nba_stats/endpoints/homepagev2.json` |  |
 | `nba_stats/endpoints/hustlestatsboxscore.json` | `tests/fixtures/nba_stats/endpoints/hustlestatsboxscore.json` |  |
 | `nba_stats/endpoints/infographicfanduelplayer.json` | `tests/fixtures/nba_stats/endpoints/infographicfanduelplayer.json` |  |
-| `nba_stats/endpoints/iststandings.json` | `tests/fixtures/nba_stats/endpoints/iststandings.json` |  |
 | `nba_stats/endpoints/leaderstiles.json` | `tests/fixtures/nba_stats/endpoints/leaderstiles.json` |  |
 | `nba_stats/endpoints/leaguedashlineups.json` | `tests/fixtures/nba_stats/endpoints/leaguedashlineups.json` |  |
 | `nba_stats/endpoints/leaguedashoppptshot.json` | `tests/fixtures/nba_stats/endpoints/leaguedashoppptshot.json` |  |
@@ -296,9 +293,7 @@ At `@81eb7e7060` (one capture per endpoint; the file name is the endpoint short)
 | `nba_stats/endpoints/leagueseasonmatchups.json` | `tests/fixtures/nba_stats/endpoints/leagueseasonmatchups.json` |  |
 | `nba_stats/endpoints/leaguestandings.json` | `tests/fixtures/nba_stats/endpoints/leaguestandings.json` |  |
 | `nba_stats/endpoints/leaguestandingsv3.json` | `tests/fixtures/nba_stats/endpoints/leaguestandingsv3.json` |  |
-| `nba_stats/endpoints/leverageleaders.json` | `tests/nba/fixtures/cap_leverageleaders_nba.json` |  |
 | `nba_stats/endpoints/matchupsrollup.json` | `tests/fixtures/nba_stats/endpoints/matchupsrollup.json` |  |
-| `nba_stats/endpoints/playbyplayv3.json.gz` | `tests/fixtures/nba_engine/0021700520/playbyplayv3.json` | gzipped |
 | `nba_stats/endpoints/playerawards.json` | `tests/fixtures/nba_stats/endpoints/playerawards.json` |  |
 | `nba_stats/endpoints/playercareerbycollegerollup.json` | `tests/fixtures/nba_stats/endpoints/playercareerbycollegerollup.json` |  |
 | `nba_stats/endpoints/playercareerstats.json` | `tests/fixtures/nba_stats/endpoints/playercareerstats.json` |  |
@@ -332,7 +327,6 @@ At `@81eb7e7060` (one capture per endpoint; the file name is the endpoint short)
 | `nba_stats/endpoints/shotchartdetail.json` | `tests/fixtures/nba_stats/endpoints/shotchartdetail.json` |  |
 | `nba_stats/endpoints/shotchartleaguewide.json` | `tests/fixtures/nba_stats/endpoints/shotchartleaguewide.json` |  |
 | `nba_stats/endpoints/shotchartlineupdetail.json` | `tests/fixtures/nba_stats/endpoints/shotchartlineupdetail.json` |  |
-| `nba_stats/endpoints/shotqualityleaders.json` | `tests/nba/fixtures/cap_shotqualityleaders_nba.json` |  |
 | `nba_stats/endpoints/synergyplaytypes.json` | `tests/fixtures/nba_stats/endpoints/synergyplaytypes.json` |  |
 | `nba_stats/endpoints/teamdashboardbyclutch.json` | `tests/fixtures/nba_stats/endpoints/teamdashboardbyclutch.json` |  |
 | `nba_stats/endpoints/teamdashboardbygamesplits.json` | `tests/fixtures/nba_stats/endpoints/teamdashboardbygamesplits.json` |  |
@@ -357,7 +351,6 @@ At `@81eb7e7060` (one capture per endpoint; the file name is the endpoint short)
 | `nba_stats/endpoints/teamvsplayer.json` | `tests/fixtures/nba_stats/endpoints/teamvsplayer.json` |  |
 | `nba_stats/endpoints/teamyearbyyearstats.json` | `tests/fixtures/nba_stats/endpoints/teamyearbyyearstats.json` |  |
 | `nba_stats/endpoints/videostatus.json` | `tests/fixtures/nba_stats/endpoints/videostatus.json` |  |
-| `nba_stats/endpoints/zonedefenseteamleaders.json` | `tests/nba/fixtures/cap_zonedefenseteamleaders_nba.json` |  |
 | `wnba_stats/endpoints/alltimeleadersgrids.json` | `tests/fixtures/wnba_stats/endpoints/alltimeleadersgrids.json` |  |
 | `wnba_stats/endpoints/assistleaders.json` | `tests/fixtures/wnba_stats/endpoints/assistleaders.json` |  |
 | `wnba_stats/endpoints/assisttracker.json` | `tests/fixtures/wnba_stats/endpoints/assisttracker.json` |  |
@@ -396,7 +389,6 @@ At `@81eb7e7060` (one capture per endpoint; the file name is the endpoint short)
 | `wnba_stats/endpoints/franchiseleaderswrank.json` | `tests/fixtures/wnba_stats/endpoints/franchiseleaderswrank.json` |  |
 | `wnba_stats/endpoints/franchiseplayers.json` | `tests/fixtures/wnba_stats/endpoints/franchiseplayers.json` |  |
 | `wnba_stats/endpoints/gamerotation.json` | `tests/fixtures/wnba_stats/endpoints/gamerotation.json` |  |
-| `wnba_stats/endpoints/gravityleaders.json` | `tests/nba/fixtures/cap_gravityleaders_wnba.json` |  |
 | `wnba_stats/endpoints/homepageleaders.json` | `tests/fixtures/wnba_stats/endpoints/homepageleaders.json` |  |
 | `wnba_stats/endpoints/hustlestatsboxscore.json` | `tests/fixtures/wnba_stats/endpoints/hustlestatsboxscore.json` |  |
 | `wnba_stats/endpoints/infographicfanduelplayer.json` | `tests/fixtures/wnba_stats/endpoints/infographicfanduelplayer.json` |  |
@@ -448,7 +440,6 @@ At `@81eb7e7060` (one capture per endpoint; the file name is the endpoint short)
 | `wnba_stats/endpoints/shotchartdetail.json` | `tests/fixtures/wnba_stats/endpoints/shotchartdetail.json` |  |
 | `wnba_stats/endpoints/shotchartleaguewide.json` | `tests/fixtures/wnba_stats/endpoints/shotchartleaguewide.json` |  |
 | `wnba_stats/endpoints/shotchartlineupdetail.json` | `tests/fixtures/wnba_stats/endpoints/shotchartlineupdetail.json` |  |
-| `wnba_stats/endpoints/shotqualityleaders.json` | `tests/nba/fixtures/cap_shotqualityleaders_wnba.json` |  |
 | `wnba_stats/endpoints/teamdashboardbyclutch.json` | `tests/fixtures/wnba_stats/endpoints/teamdashboardbyclutch.json` |  |
 | `wnba_stats/endpoints/teamdashboardbygamesplits.json` | `tests/fixtures/wnba_stats/endpoints/teamdashboardbygamesplits.json` |  |
 | `wnba_stats/endpoints/teamdashboardbygeneralsplits.json` | `tests/fixtures/wnba_stats/endpoints/teamdashboardbygeneralsplits.json` |  |
@@ -495,3 +486,18 @@ At `@81eb7e7060` (one capture per endpoint; the file name is the endpoint short)
 | `on3/recruitments_rpm_summary.json` | `tests/fixtures/on3/recruitments_rpm_summary.json` |  |
 | `on3/transfers_best_available.json.gz` | `tests/fixtures/on3/transfers_best_available.json` | gzipped |
 | `on3/transfers_latest.json.gz` | `tests/fixtures/on3/transfers_latest.json` | gzipped |
+
+At `@3fa88e8fe8`:
+
+| file (under `py/`) | sdv-py source (`@3fa88e8fe8`) | |
+|---|---|---|
+| `nba_stats/endpoints/dunkscoreleaders.json` | `tests/nba/fixtures/cap_dunkscoreleaders_nba.json` |  |
+| `nba_stats/endpoints/gravityleaders.json` | `tests/nba/fixtures/cap_gravityleaders_nba.json` |  |
+| `nba_stats/endpoints/handlescore.json` | `tests/nba/fixtures/cap_handlescore_nba.json` |  |
+| `nba_stats/endpoints/iststandings.json` | `tests/fixtures/nba_stats/endpoints/iststandings.json` |  |
+| `nba_stats/endpoints/leverageleaders.json` | `tests/nba/fixtures/cap_leverageleaders_nba.json` |  |
+| `nba_stats/endpoints/playbyplayv3.json.gz` | `tests/fixtures/nba_engine/0021700520/playbyplayv3.json` | gzipped |
+| `nba_stats/endpoints/shotqualityleaders.json` | `tests/nba/fixtures/cap_shotqualityleaders_nba.json` |  |
+| `nba_stats/endpoints/zonedefenseteamleaders.json` | `tests/nba/fixtures/cap_zonedefenseteamleaders_nba.json` |  |
+| `wnba_stats/endpoints/gravityleaders.json` | `tests/nba/fixtures/cap_gravityleaders_wnba.json` |  |
+| `wnba_stats/endpoints/shotqualityleaders.json` | `tests/nba/fixtures/cap_shotqualityleaders_wnba.json` |  |

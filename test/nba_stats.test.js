@@ -57,6 +57,13 @@ describe('nba_stats / wnba_stats: surface', () => {
   });
 });
 
+describe('nba_stats: a zero-padded default keeps its zeros', () => {
+  it('as sdv-py sends it (cumestatsteam GameIDs)', () => {
+    const def = FLAT_WRAPPERS.find((w) => w.api === 'nba_stats' && w.short === 'cumestatsteam');
+    resolveFlat(def, {}).query.GameIDs.should.equal('0022201094');
+  });
+});
+
 describe('parse_nba_stats_result_sets: real captures', () => {
   for (const file of [
     'cap_leaguedashplayerstats_nba.json',

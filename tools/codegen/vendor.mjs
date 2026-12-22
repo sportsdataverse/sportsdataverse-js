@@ -230,7 +230,8 @@ export function transformFamily(key, cfg, upstreamText, overlayText, source) {
 const transformMemo = new Map();
 
 function transformFamilyUncached(key, cfg, upstreamText, overlayText, source) {
-  const doc = parseDocument(upstreamText);
+  // PyYAML (YAML 1.1) reads `0022201094` as text: an 8 or 9 is no octal digit. YAML 1.2 reads a number, zeros lost.
+  const doc = parseDocument(upstreamText.replace(/^(\s*(?:- )?\w+: )(0\d*[89]\d*)$/gm, "$1'$2'"));
   const from = cfg.from ?? key;
   const header =
     ` VENDORED from ${source.repo}@${source.ref}\n` +

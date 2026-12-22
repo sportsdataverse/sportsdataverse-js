@@ -29,6 +29,9 @@ export function parse_asa_goals_added_tables(raw: any): {
 export function parse_kenpom_page(raw: any, section?: string): Record<string, ParserRow[]> | ParserRow[];
 
 // @public
+export function parse_kenpom_win_probability(raw: any, section?: string): Record<string, ParserRow[]> | ParserRow[];
+
+// @public
 export function parse_mls_match_tables(raw: any): MatchTables;
 
 // @public

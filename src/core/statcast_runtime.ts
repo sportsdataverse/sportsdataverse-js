@@ -22,7 +22,10 @@
 // fetches (sdv-py `mlb_statcast_runtime._get`), never an empty table.
 
 import { InvalidParameterError } from "./errors.js";
-import { jsonBody, requestResponse } from "./request.js";
+import { jsonBody, requestResponse, textBody } from "./request.js";
+
+/** The paths Savant answers with a page whose script holds the rows; HTML from any other is its error page (sdv-py `_HTML_PAGES`). */
+const HTML_PAGES = /^\/(leaderboard\/(fielding-run-value|statcast-park-factors)|savant-player\/[^/]+)\/*$/;
 
 const RANGE = ["season_start", "season_end"];
 const CAMEL_RANGE = ["seasonStart", "seasonEnd"];
@@ -83,8 +86,8 @@ function savantParams(url: string, params: Record<string, unknown>): Record<stri
  * @returns Parsed JSON object for JSON responses, raw `string` for CSV/HTML.
  * @throws NoDataError on 404; InvalidParameterError on 400 / 422, or a list for a board that
  *         takes one season; AssetFetchError on any
- *         other failed fetch, an empty 200, or a JSON-labelled body that does not decode
- *         (Savant's error page is not data).
+ *         other failed fetch, an empty 200, a JSON-labelled body that does not decode, or an HTML
+ *         page from a path that serves none (Savant's error page is not data).
  */
 export async function statcastGet(
   url: string,
@@ -102,5 +105,5 @@ export async function statcastGet(
   if (String(res.headers["content-type"] ?? "").toLowerCase().includes("json")) {
     return jsonBody("mlb_statcast", res, url);
   }
-  return typeof res.data === "string" ? res.data : String(res.data ?? "");
+  return textBody("mlb_statcast", res, url, HTML_PAGES.test(new URL(url).pathname));
 }

@@ -7,7 +7,7 @@ toc_max_heading_level: 2
 
 :::danger Breaking in Unreleased
 
-- **KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text** — Box-score and roster tables: read `row.jersey` where you read `row.column_0`. Depth chart: `player_id` and `number` are text (sdv-py #1676). Raw mode is unchanged. ([changelog](/CHANGELOG#kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text))
+- **KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text** — Read `row.jersey` where you read `row.column_0_rk` (box score) or `row.column_0` (roster). Depth chart: `player_id` and `number` are text (sdv-py #1676). Raw mode is unchanged. ([changelog](/CHANGELOG#kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text))
 
 :::
 

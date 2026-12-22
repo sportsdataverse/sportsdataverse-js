@@ -65,7 +65,7 @@ Flat (non-ESPN) wrappers for the modern NHL game-feed API. Host: `https://api-we
 | `nhl_standings_season` / `nhlStandingsSeason` *(was `nhl_api_web_standings_season`)* | `https://api-web.nhle.com/v1/standings-season` | — | — | `parse_nhl_web_standings_season` | — |
 | `nhl_team_prospects` / `nhlTeamProspects` | `https://api-web.nhle.com/v1/prospects/{team}` | `team`\* | — | `parse_nhl_web_team_prospects` | — |
 | `nhl_tv_schedule` / `nhlTvSchedule` | `https://api-web.nhle.com/v1/network/tv-schedule/{date}` | `date` | — | `parse_nhl_web_tv_schedule` | — |
-| `nhl_where_to_watch` / `nhlWhereToWatch` — **deprecated:** [object Object] | `https://api-web.nhle.com/v1/where-to-watch` | — | — | `parse_nhl_web_flat` | — |
+| `nhl_where_to_watch` / `nhlWhereToWatch` — **deprecated:** use nhl_postal_lookup() instead. api-web.nhle.com answers HTTP 404 for /v1/where-to-watch with and without arguments (2026-11-30, again 2026-12-15, also /v1/where-to-watch/US and /now), and nhl.com no longer calls it. Broadcast rights by area come from the postal lookup; the NHL Network listings from the TV schedule. | `https://api-web.nhle.com/v1/where-to-watch` | — | — | `parse_nhl_web_flat` | — |
 
 ### Returns — `nhl_boxscore` / `nhlBoxscore`
 
@@ -3281,7 +3281,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `nhl_records_hof_players` / `nhlRecordsHofPlayers` | `https://records.nhl.com/site/api/hof/players` | — | — | `parse_nhl_records` | — |
 | `nhl_records_hof_players_by_office` / `nhlRecordsHofPlayersByOffice` | `https://records.nhl.com/site/api/hof/players/{office_id}` | `office_id`\* | — | `parse_nhl_records` | — |
 | `nhl_records_home_team_record` / `nhlRecordsHomeTeamRecord` | `https://records.nhl.com/site/api/home-team-record` | — | — | `parse_nhl_records` | — |
-| `nhl_records_skater_career_leaders` / `nhlRecordsSkaterCareerLeaders` — **deprecated:** [object Object] | `https://records.nhl.com/site/api/skater-career-leaders` | — | — | `parse_nhl_records` | — |
+| `nhl_records_skater_career_leaders` / `nhlRecordsSkaterCareerLeaders` — **deprecated:** use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{"property":"points","direction":"DESC"}]' }` (a bare `{ sort: points }` is ignored). | `https://records.nhl.com/site/api/skater-career-leaders` | — | — | `parse_nhl_records` | — |
 | `nhl_records_skater_career_stats` / `nhlRecordsSkaterCareerStats` | `https://records.nhl.com/site/api/skater-career-scoring-regular-season` | — | — | `parse_nhl_records` | — |
 
 ### Returns — `nhl_records_all_time_record_vs_franchise` / `nhlRecordsAllTimeRecordVsFranchise`

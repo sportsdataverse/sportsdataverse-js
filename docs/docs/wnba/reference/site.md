@@ -12,7 +12,7 @@ sidebar_position: 1
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
 - **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
 - **`espn_<league>_game_propbets` requires `provider_id`** — It requests one sportsbook's prop bets, `.../odds/{provider_id}/propBets` (sdv-py #1676; 100 is DraftKings). A call without `provider_id` is a TypeScript type error; the old route always answered 404. ([changelog](/CHANGELOG#espn_league_game_propbets-requires-provider_id))
-- **`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat** — They gave one row per passer (or one row in all) with the stats in JSON-text `splits_*` columns (sdv-py #1676). Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat))
+- **`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat** — They gave one row per passer (or one row in all) with the stats in JSON-text `splits_*` columns (sdv-py #1676). The `*_$ref` columns are gone: read `athlete_id` / `team_id`. Raw QBR keeps its shape and now sends a `limit` of 500, so it returns every passer, not 25. ([changelog](/CHANGELOG#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat))
 
 :::
 
@@ -965,11 +965,21 @@ WNBA — transactions (ESPN site.api.espn.com).
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_items`):
+**Returns** (with `{ parsed: true }`, via `parse_transactions`):
 
 | col_name | type | description |
 |---|---|---|
-| `$ref` | character | Core v2 $ref URL to the resource |
+| `date` | character | Timestamp of the transaction in UTC ISO 8601 form (e.g., "2026-10-06T07:00Z"). |
+| `description` | character | Text summary of the roster move, including the action, player position and player name (e.g., "Waived G Terrell Brown Jr."). |
+| `team_abbreviation` | character | Short abbreviation of the team involved in the transaction (e.g., "UTAH"). |
+| `team_alternate_color` | character | Secondary brand color of the team as a hex RGB string without the leading hash (e.g., "79a3dc"). |
+| `team_color` | character | Primary brand color of the team as a hex RGB string without the leading hash (e.g., "4e008e"). |
+| `team_display_name` | character | Full display name of the team involved in the transaction, including location and nickname (e.g., "Utah Jazz"). |
+| `team_id` | character | ESPN numeric identifier of the team involved in the transaction (e.g., 26). |
+| `team_links` | character | JSON-encoded list of ESPN web link nodes for the team, such as its clubhouse page, each with href, text, language and rel. |
+| `team_location` | character | Location portion of the team's name, usually the city or state (e.g., "Utah"). |
+| `team_logos` | character | JSON-encoded list of logo image nodes for the team, each with href, width, height, rel and last-updated timestamp. |
+| `team_name` | character | Nickname of the team without the location (e.g., "Jazz"). |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 

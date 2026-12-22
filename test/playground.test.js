@@ -29,6 +29,15 @@ describe('flat endpoint fixed_params (sdv-py spec.Endpoint.fixed_params)', () =>
   });
 });
 
+describe('playground: Savant query names', () => {
+  it('a board that reads another name for `year` / `type` gets it, as the package sends', () => {
+    const url = (short, params) => decodeURIComponent(new URL(resolveFlatUrl(F[`mlb_statcast:${short}`], params, FLAT_HOSTS)).search);
+    url('leaderboard_catcher_blocking', { year: '2019' }).should.match(/season_start=2019&season_end=2019/).and.not.match(/[?&]year=/);
+    url('leaderboard_swing_take', { type: 'Pitcher', year: '2019' }).should.match(/group=Pitcher/).and.match(/year=2019/);
+    url('leaderboard_catcher_blocking', {}).should.not.match(/season_start/);
+  });
+});
+
 describe('playground resolve.mjs matches the package resolver', () => {
   const cases = [
     ['nba', 'scoreboard', {}],

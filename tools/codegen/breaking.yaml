@@ -256,12 +256,21 @@ entries:
     title: "`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat"
     note: >-
       They gave one row per passer (or one row in all) with the stats in JSON-text `splits_*` columns
-      (sdv-py #1676). Raw mode is unchanged.
+      (sdv-py #1676). The `*_$ref` columns are gone: read `athlete_id` / `team_id`. Raw QBR keeps its
+      shape and now sends a `limit` of 500, so it returns every passer, not 25.
     changelog_anchor: espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat
   - version: Unreleased
     surface: flat:kenpom
     title: "KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text"
     note: >-
-      Box-score and roster tables: read `row.jersey` where you read `row.column_0`. Depth chart:
+      Read `row.jersey` where you read `row.column_0_rk` (box score) or `row.column_0` (roster). Depth chart:
       `player_id` and `number` are text (sdv-py #1676). Raw mode is unchanged.
     changelog_anchor: kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text
+  - version: Unreleased
+    surface: loaders
+    title: "Four cfb usage loaders start later"
+    note: >-
+      `load_cfb_usage_position_groups`, `load_cfb_usage_tackles` and
+      `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from
+      2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws.
+    changelog_anchor: four-cfb-usage-loaders-start-later

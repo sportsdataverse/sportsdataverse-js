@@ -19,11 +19,11 @@ sidebar_position: 0
 These utilities never fetch a provider payload by themselves — they transform, classify, configure or look things up. The data surface (every `espn*` / native wrapper and `load*` loader) is under [ESPN Reference](/docs/reference/).
 :::
 
-**208** hand-written exports in **20** modules, in 10 categories (tools/codegen/utilities.yaml). Each category links to its page; every entry there shows the signature read from the TypeScript source.
+**209** hand-written exports in **20** modules, in 10 categories (tools/codegen/utilities.yaml). Each category links to its page; every entry there shows the signature read from the TypeScript source.
 
 | Category | exports | modules | what |
 |---|---:|---:|---|
-| [Parsers](./parsers) | 26 | 1 | Turn a raw provider payload (ESPN, MLB, NHL, stats.nba.com, …) into tidy rows — the same functions `\{ parsed: true \}` runs. |
+| [Parsers](./parsers) | 27 | 1 | Turn a raw provider payload (ESPN, MLB, NHL, stats.nba.com, …) into tidy rows — the same functions `\{ parsed: true \}` runs. |
 | [Analytics](./analytics) | 26 | 2 | Pure frame-to-frame hockey analytics (shifts, on-ice, strength state, Corsi/Fenwick) and their league-parameterised fetch-and-enrich wrappers. |
 | [Odds math](./odds) | 13 | 1 | Implied probabilities, vig removal and market blends — ports of sdv-py `wexp.market`. |
 | [Models](./models) | 13 | 1 | Offline models shipped with the package — cricket in-play win probability. |

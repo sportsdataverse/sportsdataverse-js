@@ -986,7 +986,7 @@ export function parse_statistics_league(payload: any): ParserRow[] {
           athlete_id: intText(athlete.id),
           athlete_display_name: athlete.displayName ?? null,
           athlete_short_name: athlete.shortName ?? null,
-          athlete_jersey: athlete.jersey ?? null,
+          athlete_jersey: text(athlete.jersey),
           team_id: intText(team.id),
           team_abbreviation: team.abbreviation ?? null,
           team_display_name: team.displayName ?? null,
@@ -1210,6 +1210,11 @@ export function parse_items(payload: any): ParserRow[] {
   }
   if (rows === null) return [];
   return normalize(rows);
+}
+
+/** Parse a Site v2 `transactions` response into one row per transaction, the team flattened (sdv-py `parse_transactions`). */
+export function parse_transactions(payload: any): ParserRow[] {
+  return normalize(objects(isPlainObject(payload) ? payload.transactions : null));
 }
 
 // ===========================================================================
@@ -2052,7 +2057,7 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
   awards: parse_items,
   tournaments: parse_items,
   positions: parse_items,
-  transactions: parse_items,
+  transactions: parse_transactions,
   team_transactions: parse_items,
   team_record: parse_items,
   team_history: parse_items,

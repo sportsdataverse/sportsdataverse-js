@@ -1,7 +1,7 @@
 import should from 'should';
 import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
-import { DEPRECATED_ENDPOINT_CODE, LEAGUES, WRAPPERS, configure, makeLeagueModule, resetConfig } from '../dist/index.js';
+import { DEPRECATED_ENDPOINT_CODE, FLAT_WRAPPERS, LEAGUES, WRAPPERS, configure, makeLeagueModule, resetConfig } from '../dist/index.js';
 import { WRITTEN_ESPN } from '../dist/generated/espn/index.js';
 import { deprecationReason, espnPublicName, leagueEmits, toCamel } from '../dist/core/espn.js';
 import { resetWarnOnce } from '../dist/core/deprecation.js';
@@ -9,6 +9,7 @@ import { captureWarnings } from './helpers/warnings.mjs';
 import { escapeCell } from '../tools/codegen/returns-tables.mjs';
 import {
   espnDeprecation,
+  flatDeprecation,
   parseDeprecated,
   parseRelated,
   parseSlugDoc,
@@ -269,6 +270,44 @@ describe('codegen see-also.mjs (sdv-py spec validation)', () => {
     ]);
     espnDeprecation({}, byShort, 'API gone.', new Set()).should.eql({ replacement: null, notes: ['API gone.'] });
     seeAlsoFns({ b: 'B.', c: 'C.', zz: 'Z.' }, null, byShort, new Set(['espn_x_c'])).should.eql([['espn_x_b', 'B.']]);
+  });
+});
+
+describe('codegen flatDeprecation: a flat endpoint `deprecated:` as one text', () => {
+  const opts = (short, dead = []) => ({
+    where: 'mlb.yaml x',
+    short,
+    names: new Map([['pbp', 'mlb_pbp'], ['guids', 'mlb_game_guids']]),
+    dead: new Set(['guids', ...dead]),
+  });
+
+  it('keeps a string, names the replacement by its public name and code-formats a braced path', () => {
+    flatDeprecation('gone.', opts('guids')).should.equal('gone.');
+    flatDeprecation({ replacement: 'pbp', note: '404 for /game/{gamePk}/guids (or /v1/{id}).' }, opts('guids'))
+      .should.equal('use mlb_pbp() instead. 404 for `/game/{gamePk}/guids` (or `/v1/{id}`).');
+    should(flatDeprecation(undefined, opts('guids'))).be.undefined();
+    flatDeprecation({ note: `rank by sort='[{"a":"b c"}]' (a bare sort=points is ignored), not /x?sort=points.` }, opts('guids'))
+      .should.equal('rank by `{ sort: \'[{"a":"b c"}]\' }` (a bare `{ sort: points }` is ignored), not /x?sort=points.');
+  });
+
+  it('drops a sentence naming a function JS lacks, and reports it', () => {
+    const dropped = [];
+    flatDeprecation({ note: 'Answers 401. mlb_game_officials reads them.' }, { ...opts('guids'), onDrop: (...a) => dropped.push(a) })
+      .should.equal('Answers 401.');
+    dropped.should.eql([['mlb_game_officials reads them.', 'mlb_game_officials is not a function of this package']]);
+  });
+
+  it('refuses a replacement that is itself, unknown or deprecated', () => {
+    for (const [replacement, dead] of [['guids', []], ['nope', []], ['pbp', ['pbp']]]) {
+      (() => flatDeprecation({ replacement }, opts('guids', dead))).should.throw(/mlb.yaml x: deprecated.replacement .* is not another live endpoint/);
+    }
+  });
+
+  it('every generated flat deprecation is readable text', () => {
+    const texts = FLAT_WRAPPERS.filter((w) => w.deprecated).map((w) => w.deprecated);
+    texts.length.should.be.above(40);
+    texts.filter((t) => typeof t !== 'string' || t.includes('[object')).should.eql([]);
+    FLAT_WRAPPERS.find((w) => w.api === 'mlb' && w.short === 'game_guids').deprecated.should.startWith('use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401');
   });
 });
 

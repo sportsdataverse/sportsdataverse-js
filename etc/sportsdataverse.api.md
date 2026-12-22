@@ -63087,6 +63087,9 @@ export type ParamsArg<A> = {} extends A ? [params?: A] : [params: A];
 export function parse_kenpom_page(raw: any, section?: string): Record<string, ParserRow[]> | ParserRow[];
 
 // @public
+export function parse_kenpom_win_probability(raw: any, section?: string): Record<string, ParserRow[]> | ParserRow[];
+
+// @public
 export type ParsedTables = Record<string, Row[]>;
 
 // @public

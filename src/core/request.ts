@@ -150,6 +150,24 @@ export function jsonBody(family: string, res: TransportResponse, url: string): u
 }
 
 /**
+ * The text of a CSV / JSON-file response (sdv-py `_text_body(html=False)`): a body that opens
+ * with `<` is an outage, challenge or error page, not data for a parser. No CSV starts with `<`.
+ *
+ * @param family - Family stem, for the error message.
+ * @param res - The {@link TransportResponse} from {@link requestResponse}, sent with `responseType: "text"`.
+ * @param url - Request URL, for the error (reduced to host / path in the message).
+ * @param html - `true` for the few paths whose data IS an HTML page.
+ * @returns The body text; `""` for a 204 / 205.
+ * @throws AssetFetchError when the body is an HTML page and `html` is not set.
+ * @internal
+ */
+export function textBody(family: string, res: TransportResponse, url: string, html = false): string {
+  const text = typeof res.data === "string" ? res.data : String(res.data ?? "");
+  if (!html && /^\s*</.test(text)) throw failedBody(family, url, res.status, `with an HTML page, not data: ${excerpt(text)}`);
+  return text;
+}
+
+/**
  * Like {@link request} but resolves with the whole response (status, headers,
  * data) — for runtimes that branch on response headers (e.g. content-type).
  *

@@ -422,7 +422,7 @@ transform is what made the provider families largely mechanical to add.
   default; passing `{ parsed: true }` runs the registered parser. Omitting the kwarg
   preserves the raw return for every existing caller. This mirrors
   `sportsdataverse-py`'s `return_parsed=True`.
-- ESPN parsed dispatch is a port of py's `_common_espn_parsers` — **41 parsers**
+- ESPN parsed dispatch is a port of py's `_common_espn_parsers` — **42 parsers**
   (scoreboard / standings / rosters / leaders / athlete deep-dives / FPI / the
   21-sub-frame `summary` dispatcher + two generics for Core v2 list + single-resource,
   plus 4 for the ESPN CDN pages: `parse_cdn_game` runs `summary` on a game page's

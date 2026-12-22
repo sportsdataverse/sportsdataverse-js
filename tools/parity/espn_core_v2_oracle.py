@@ -42,6 +42,7 @@ PARSERS = {
     "season_type_leaders_": "parse_core_leaders",
     "statistics_league_": "parse_statistics_league",
     "team_depthcharts_": "parse_team_depthcharts",
+    "transactions_": "parse_transactions",
 }
 
 

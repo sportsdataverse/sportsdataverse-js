@@ -12,7 +12,7 @@ sidebar_position: 1
 - **`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`** — Division I, as sdv-py's `league_defaults` (sdv-py's hand-written schedules already send it). Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default). ([changelog](/CHANGELOG#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50))
 - **`espn_<league>_players_index`: `active: null` sends no `active`** — In the twelve leagues that default `active` to `true` (nba, mbb, wbb, cfb, nfl, mlb, nhl, mch, wch, cricket, lacrosse, golf), an explicit `active: null` now sends nothing, so ESPN lists every athlete, active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or leave `active` out for the old result. ([changelog](/CHANGELOG#espn_league_players_index-active-null-sends-no-active))
 - **`espn_<league>_game_propbets` requires `provider_id`** — It requests one sportsbook's prop bets, `.../odds/{provider_id}/propBets` (sdv-py #1676; 100 is DraftKings). A call without `provider_id` is a TypeScript type error; the old route always answered 404. ([changelog](/CHANGELOG#espn_league_game_propbets-requires-provider_id))
-- **`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat** — They gave one row per passer (or one row in all) with the stats in JSON-text `splits_*` columns (sdv-py #1676). Raw mode is unchanged. ([changelog](/CHANGELOG#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat))
+- **`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat** — They gave one row per passer (or one row in all) with the stats in JSON-text `splits_*` columns (sdv-py #1676). The `*_$ref` columns are gone: read `athlete_id` / `team_id`. Raw QBR keeps its shape and now sends a `limit` of 500, so it returns every passer, not 25. ([changelog](/CHANGELOG#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat))
 
 :::
 
@@ -37,7 +37,7 @@ const raw  = await sdv.nba.espnNbaScoreboard({});               // raw Dict
 const rows = await sdv.nba.espnNbaScoreboard({ parsed: true }); // tidy row[]
 ```
 
-The **129** ESPN endpoints route through just **41** parsers, so the returned columns are determined by the endpoint's *parser*, not the league — the same parser yields the same shape across every league. Each parser's column set is documented once below; the **Endpoints** line under each lists the short names that use it. Columns are snake_cased and nested objects flattened with `_` (e.g. `team.abbreviation` -> `team_abbreviation`). Generic / league-variable passthroughs show no fixed table.
+The **129** ESPN endpoints route through just **42** parsers, so the returned columns are determined by the endpoint's *parser*, not the league — the same parser yields the same shape across every league. Each parser's column set is documented once below; the **Endpoints** line under each lists the short names that use it. Columns are snake_cased and nested objects flattened with `_` (e.g. `team.abbreviation` -> `team_abbreviation`). Generic / league-variable passthroughs show no fixed table.
 
 ## `parse_scoreboard`
 
@@ -700,6 +700,26 @@ ESPN news articles (league / team / athlete scoped).
 | `links_app_sportscenter_href` | character | SportsCenter app deep link. |
 | `byline` | character | Author byline string as published by ESPN. |
 
+## `parse_transactions`
+
+Site v2 transactions: one row per transaction, with the date, the text and the team.
+
+**Endpoints (1):** `transactions`
+
+| col_name | type | description |
+|---|---|---|
+| `date` | character | Timestamp of the transaction in UTC ISO 8601 form (e.g., "2026-10-06T07:00Z"). |
+| `description` | character | Text summary of the roster move, including the action, player position and player name (e.g., "Waived G Terrell Brown Jr."). |
+| `team_abbreviation` | character | Short abbreviation of the team involved in the transaction (e.g., "UTAH"). |
+| `team_alternate_color` | character | Secondary brand color of the team as a hex RGB string without the leading hash (e.g., "79a3dc"). |
+| `team_color` | character | Primary brand color of the team as a hex RGB string without the leading hash (e.g., "4e008e"). |
+| `team_display_name` | character | Full display name of the team involved in the transaction, including location and nickname (e.g., "Utah Jazz"). |
+| `team_id` | character | ESPN numeric identifier of the team involved in the transaction (e.g., 26). |
+| `team_links` | character | JSON-encoded list of ESPN web link nodes for the team, such as its clubhouse page, each with href, text, language and rel. |
+| `team_location` | character | Location portion of the team's name, usually the city or state (e.g., "Utah"). |
+| `team_logos` | character | JSON-encoded list of logo image nodes for the team, each with href, width, height, rel and last-updated timestamp. |
+| `team_name` | character | Nickname of the team without the location (e.g., "Jazz"). |
+
 ## `parse_injuries`
 
 Injury report rows (league / team / athlete scoped).
@@ -796,7 +816,7 @@ Site v2 game summary dispatcher — returns 21 sub-frames.
 
 Generic Core v2 paginated list — one row per item (often a `$ref` pointer).
 
-**Endpoints (53):** `athlete_awards`, `athlete_contracts`, `athlete_injuries`, `athlete_notes`, `athlete_records`, `athlete_seasons`, `athlete_statisticslog`, `athletes_index`, `awards`, `calendar`, `event_broadcasts`, `event_competitor_record`, `event_competitors`, `event_odds`, `event_officials`, `event_probabilities`, `event_propbets`, `event_scoringplays`, `events`, `franchises`, `league_notes`, `positions`, `recruiting_athletes`, `recruiting_rankings`, `recruiting_years`, `season_athletes`, `season_awards`, `season_draft_round_picks`, `season_freeagents`, `season_futures`, `season_group_children`, `season_group_teams`, `season_groups`, `season_powerindex`, `season_powerindex_leaders`, `season_recruits`, `season_teams`, `season_type_corrections`, `season_types`, `season_week_events`, `season_week_powerindex`, `season_week_rankings`, `season_weeks`, `seasons`, `talentpicks`, `team_history`, `team_leaders`, `team_record`, `team_transactions`, `teams_core`, `tournaments`, `transactions`, `venues`
+**Endpoints (52):** `athlete_awards`, `athlete_contracts`, `athlete_injuries`, `athlete_notes`, `athlete_records`, `athlete_seasons`, `athlete_statisticslog`, `athletes_index`, `awards`, `calendar`, `event_broadcasts`, `event_competitor_record`, `event_competitors`, `event_odds`, `event_officials`, `event_probabilities`, `event_propbets`, `event_scoringplays`, `events`, `franchises`, `league_notes`, `positions`, `recruiting_athletes`, `recruiting_rankings`, `recruiting_years`, `season_athletes`, `season_awards`, `season_draft_round_picks`, `season_freeagents`, `season_futures`, `season_group_children`, `season_group_teams`, `season_groups`, `season_powerindex`, `season_powerindex_leaders`, `season_recruits`, `season_teams`, `season_type_corrections`, `season_types`, `season_week_events`, `season_week_powerindex`, `season_week_rankings`, `season_weeks`, `seasons`, `talentpicks`, `team_history`, `team_leaders`, `team_record`, `team_transactions`, `teams_core`, `tournaments`, `venues`
 
 | col_name | type | description |
 |---|---|---|

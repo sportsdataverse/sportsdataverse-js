@@ -61,7 +61,7 @@ regular season (71 games, 1,822 points).
 
 sportsdataverse-py's real captures (`tests/fixtures/espn/` at
 `3fa88e8fe803ecd8bad145dc05a7e02247d70789`, the vendor pin; captured 2026-12-05 and 2026-12-15 for
-sdv-py #1520 / #1540 / #1676, URLs in that directory's README), each file byte for byte,
+sdv-py #1520 / #1540 / #1676, `transactions_nba` earlier; URLs in that directory's README), each file byte for byte,
 gzipped (`gzip -9 -n`). The `statistics_league_*` and `team_depthcharts_*` captures were
 trimmed by sdv-py of every `links`, `logos` and `headshot` key, which no parser reads.
 
@@ -78,6 +78,7 @@ trimmed by sdv-py of every `links`, `logos` and `headshot` key, which no parser 
 | `statistics_league_nfl`, `statistics_league_nhl`, `statistics_league_epl` (soccer's list shape) | `parse_statistics_league` |
 | `draft_nba` (58 picks), `draft_wnba` (pick 30 has no `alternativeId`) | `parse_site_draft` |
 | `team_depthcharts_nfl` (3 groups, 67 slots), `team_depthcharts_nhl` (3 groups, 45 slots) | `parse_team_depthcharts` |
+| `transactions_nba` (25 rows), `transactions_nfl` (6 rows) | `parse_transactions` |
 | `athlete_bio_nba` (team history and awards) | `parse_athlete_bio` |
 | `event_competitor_record_nba` (5 records) | `parse_items` |
 

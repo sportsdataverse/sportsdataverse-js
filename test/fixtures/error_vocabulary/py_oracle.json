@@ -1,5 +1,5 @@
 {
- "sdv_py": "938df901a5d50b3224c438dde817b3e1e48eb3ab",
+ "sdv_py": "3fa88e8fe803ecd8bad145dc05a7e02247d70789",
  "generator": "tools/oracle/error_vocabulary_oracle.py",
  "cases": [
   {
@@ -97,7 +97,7 @@
    "status": 200,
    "content_type": "text/html",
    "body": "<html><body>Checking your browser...</body></html>",
-   "ok": "<html><body>Checking your browser...</body></html>"
+   "error": "AssetFetchError"
   },
   {
    "getter": "torvik",
@@ -148,7 +148,7 @@
    "status": 200,
    "content_type": "text/html",
    "body": "<html><body>Checking your browser...</body></html>",
-   "ok": "<html><body>Checking your browser...</body></html>"
+   "error": "AssetFetchError"
   },
   {
    "getter": "statcast",

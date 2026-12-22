@@ -683,7 +683,7 @@ endpoints:
     league_id: '00'
     season: 2024-25
   extra_params:
-  - default: 22201094
+  - default: '0022201094'
     name: game_ids
     query_key: GameIDs
     type: str
@@ -1316,7 +1316,7 @@ endpoints:
   summary: GET /stats/hustlestatsboxscore
 - example_args: {}
   extra_params:
-  - default: 22201086
+  - default: '0022201086'
     name: game_id
     query_key: GameID
     type: str
@@ -4350,7 +4350,7 @@ endpoints:
     name: end_period
     query_key: EndPeriod
     type: str
-  - default: 22201086
+  - default: '0022201086'
     name: game_id
     query_key: GameID
     type: str
@@ -8905,7 +8905,7 @@ endpoints:
     name: game_event_id
     query_key: GameEventID
     type: str
-  - default: 21700807
+  - default: '0021700807'
     name: game_id
     query_key: GameID
     type: str
@@ -8922,7 +8922,7 @@ endpoints:
     name: game_event_id
     query_key: GameEventID
     type: str
-  - default: 21700807
+  - default: '0021700807'
     name: game_id
     query_key: GameID
     type: str

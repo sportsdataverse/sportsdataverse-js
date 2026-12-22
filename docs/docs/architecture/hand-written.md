@@ -17,7 +17,7 @@ their public exports by category.
 <!-- gen:status -->
 | Category | exports | modules |
 |---|---:|---:|
-| [parsers](/docs/utilities/parsers) | 26 | 1 |
+| [parsers](/docs/utilities/parsers) | 27 | 1 |
 | [analytics](/docs/utilities/analytics) | 26 | 2 |
 | [odds](/docs/utilities/odds) | 13 | 1 |
 | [models](/docs/utilities/models) | 13 | 1 |
@@ -28,7 +28,7 @@ their public exports by category.
 | [errors](/docs/utilities/errors) | 8 | 1 |
 | [config](/docs/utilities/config) | 10 | 1 |
 
-208 exports in 20 modules (tools/codegen/utilities.yaml).
+209 exports in 20 modules (tools/codegen/utilities.yaml).
 <!-- /gen:status -->
 
 **Generator step:** `generate.mjs` reads `utilities.yaml`, looks each export's signature up in

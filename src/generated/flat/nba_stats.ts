@@ -1944,7 +1944,7 @@ const CUMESTATSTEAM_DEF: WrapperDef = {
     {
       "name": "game_ids",
       "queryKey": "GameIDs",
-      "default": 22201094
+      "default": "0022201094"
     },
     {
       "name": "league_id",
@@ -1977,7 +1977,7 @@ const CUMESTATSTEAM_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://stats.nba.com/stats/cumestatsteam`
  *
- * @param params.game_ids - `number | string` — the `GameIDs` query parameter; default `22201094`.
+ * @param params.game_ids - `number | string` — the `GameIDs` query parameter; default `0022201094`.
  * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `00`.
  * @param params.season - `number | string` — Season label, e.g. `2024-25`. Defaults at call time by a calendar cutoff, the month after a season's first games, so it can lag the newest rows by a few weeks. An NBA season tips off in late October and becomes the default in November (`2025-26` through October 2026, `2026-27` from November 2026); a G League season (regular season from late December) in January; a Summer League (played in July, which stats.nba.com labels `2026-27` in 2026) in August; a draft combine (May) in June; a draft (`drafthistory`, a year; late June) in July. With season type `Playoffs` / `PlayIn` (or `commonplayoffseries`) the NBA and the G League roll over in May, after their playoffs start; with `All Star` the NBA rolls over in March, after the February game (the G League has no All-Star rows and keeps its own rule). A month table cannot follow a lockout or pandemic calendar (1998-99, 2011-12, 2020-21): pass a season then. Without one stats.nba.com answers an empty HTTP 500 or every season summed; default `null`.
  * @param params.season_type_all_star - `number | string` — Season type, a label: `Regular Season`, `Pre Season`, `Playoffs`, `PlayIn` or `All Star` (each endpoint takes a subset). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` / `PlayIn` roll over in May (NBA, G League), `All Star` in March (NBA); default `Regular Season`.
@@ -3096,7 +3096,7 @@ const INFOGRAPHICFANDUELPLAYER_DEF: WrapperDef = {
     {
       "name": "game_id",
       "queryKey": "GameID",
-      "default": 22201086
+      "default": "0022201086"
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -3108,7 +3108,7 @@ const INFOGRAPHICFANDUELPLAYER_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://stats.nba.com/stats/infographicfanduelplayer`
  *
- * @param params.game_id - `number | string` — the `GameID` query parameter; default `22201086`.
+ * @param params.game_id - `number | string` — the `GameID` query parameter; default `0022201086`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsInfographicfanduelplayerRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -7983,7 +7983,7 @@ const PLAYBYPLAYV3_DEF: WrapperDef = {
     {
       "name": "game_id",
       "queryKey": "GameID",
-      "default": 22201086
+      "default": "0022201086"
     },
     {
       "name": "start_period",
@@ -8001,7 +8001,7 @@ const PLAYBYPLAYV3_DEF: WrapperDef = {
  * **Endpoint:** `GET https://stats.nba.com/stats/playbyplayv3`
  *
  * @param params.end_period - `number | string` — the `EndPeriod` query parameter; default `0`.
- * @param params.game_id - `number | string` — the `GameID` query parameter; default `22201086`.
+ * @param params.game_id - `number | string` — the `GameID` query parameter; default `0022201086`.
  * @param params.start_period - `number | string` — the `StartPeriod` query parameter; default `0`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
@@ -15443,7 +15443,7 @@ const VIDEOEVENTS_DEF: WrapperDef = {
     {
       "name": "game_id",
       "queryKey": "GameID",
-      "default": 21700807
+      "default": "0021700807"
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -15456,7 +15456,7 @@ const VIDEOEVENTS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://stats.nba.com/stats/videoevents`
  *
  * @param params.game_event_id - `number | string` — the `GameEventID` query parameter; default `10`.
- * @param params.game_id - `number | string` — the `GameID` query parameter; default `21700807`.
+ * @param params.game_id - `number | string` — the `GameID` query parameter; default `0021700807`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsVideoeventsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `videoUrls`, `playlist`; the raw response (`unknown`) otherwise.
@@ -15484,7 +15484,7 @@ const VIDEOEVENTSASSET_DEF: WrapperDef = {
     {
       "name": "game_id",
       "queryKey": "GameID",
-      "default": 21700807
+      "default": "0021700807"
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -15497,7 +15497,7 @@ const VIDEOEVENTSASSET_DEF: WrapperDef = {
  * **Endpoint:** `GET https://stats.nba.com/stats/videoeventsasset`
  *
  * @param params.game_event_id - `number | string` — the `GameEventID` query parameter; default `0`.
- * @param params.game_id - `number | string` — the `GameID` query parameter; default `21700807`.
+ * @param params.game_id - `number | string` — the `GameID` query parameter; default `0021700807`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsVideoeventsassetTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `videoUrls`, `playlist`; the raw response (`unknown`) otherwise.

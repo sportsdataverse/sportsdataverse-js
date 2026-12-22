@@ -138,6 +138,6 @@ endpoints:
   teams_core: parse_items
   teams_site: parse_teams
   tournaments: parse_items
-  transactions: parse_items
+  transactions: parse_transactions
   venue: parse_single_entity
   venues: parse_items

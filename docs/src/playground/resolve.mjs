@@ -196,6 +196,30 @@ export function resolveUrl(def, league, params, hosts) {
 // `def.host`, which carries any per-endpoint override, else `flatHosts[def.api]`).
 // ---------------------------------------------------------------------------
 
+const RANGE = ['season_start', 'season_end'];
+const CAMEL_RANGE = ['seasonStart', 'seasonEnd'];
+/** The names some Savant boards read for `year` / `type` (mirrors src/core/statcast_runtime.ts). */
+export const SAVANT_QUERY_NAMES = {
+  '/leaderboard/baserunning': { year: RANGE },
+  '/leaderboard/baserunning-run-value': { year: RANGE },
+  '/leaderboard/basestealing-run-value': { year: RANGE },
+  '/leaderboard/catcher-blocking': { year: RANGE },
+  '/leaderboard/catcher-throwing': { year: RANGE },
+  '/leaderboard/pitch-tempo': { year: RANGE },
+  '/leaderboard/pitcher-running-game': { year: RANGE },
+  '/leaderboard/bat-tracking': { year: CAMEL_RANGE },
+  '/leaderboard/bat-tracking/swing-path-attack-angle': { year: CAMEL_RANGE },
+  '/leaderboard/catcher-framing': { year: CAMEL_RANGE },
+  '/leaderboard/catcher-stance': { year: CAMEL_RANGE },
+  '/leaderboard/fielding-run-value': { year: CAMEL_RANGE },
+  '/leaderboard/bat-tracking/swing-timing-miss-distance': { year: ['season[]'] },
+  '/leaderboard/pitch-timer-infractions': { year: ['season'] },
+  '/leaderboard/pitcher-arm-angles': { year: ['season'] },
+  '/leaderboard/home-runs': { type: ['player_type'] },
+  '/leaderboard/statcast-year-to-year': { type: ['group'] },
+  '/leaderboard/swing-take': { type: ['group'] },
+};
+
 /** Build the flat query map from `queryParams` (+ defaults), dropping empties. */
 function cleanFlatQuery(def, params) {
   const out = {};
@@ -205,6 +229,13 @@ function cleanFlatQuery(def, params) {
     if (v !== undefined && v !== null && v !== '') out[qp.queryKey] = v;
   }
   redateDefaultSeasons(def, out);
+  if (def.api === 'mlb_statcast') {
+    for (const [ours, theirs] of Object.entries(SAVANT_QUERY_NAMES[def.path] || {})) {
+      if (out[ours] === undefined) continue;
+      for (const name of theirs) out[name] ??= out[ours];
+      delete out[ours];
+    }
+  }
   return out;
 }
 

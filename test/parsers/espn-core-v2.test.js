@@ -42,10 +42,10 @@ function withWarnings(fn) {
 
 describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, season-type leaders)', () => {
   it('has an oracle entry for every capture its tool reads', () => {
-    captures.length.should.equal(24);
+    captures.length.should.equal(26);
     const committed = readdirSync(dir).filter((f) => f.endsWith('.json.gz'));
     captures.forEach((f) => committed.should.containEql(f));
-    Object.keys(PARSERS).length.should.equal(12);
+    Object.keys(PARSERS).length.should.equal(13);
   });
 
   for (const file of captures) {
@@ -64,8 +64,8 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
           for (const col of py.columns) {
             const cell = row[col.replace('_$ref', '_ref')];
             const pyCell = py.rows[i][col];
-            // a list cell is JSON text here and Python's `str(list)` there (parse_athlete_bio): held to the payload below
-            if (want.parser === 'parse_athlete_bio' && String(pyCell).startsWith('[')) JSON.parse(cell).should.be.an.Array();
+            // a list cell is JSON text here and Python's `str(list)` there: held to the payload below
+            if (['parse_athlete_bio', 'parse_transactions'].includes(want.parser) && String(pyCell).startsWith('[')) JSON.parse(cell).should.be.an.Array();
             else should(cell).eql(ID.test(col) && pyCell !== null ? String(pyCell) : pyCell, `${file} ${name} row ${i} ${col}`);
           }
         });
@@ -76,7 +76,10 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
     });
   }
 
-  it('parse_athlete_bio keeps a list cell as the payload list, in JSON', () => {
+  it('parse_athlete_bio and parse_transactions keep a list cell as the payload list, in JSON', () => {
+    const moves = load('transactions_nba.json.gz');
+    espn.parse_transactions(moves).forEach((r, i) => JSON.parse(r.team_links).should.eql(moves.transactions[i].team.links));
+    for (const nothing of [null, [], {}, { count: 0 }, { transactions: 'x' }]) espn.parse_transactions(nothing).should.eql([]);
     const raw = load('athlete_bio_nba.json.gz');
     const { team_history, awards } = parse_athlete_bio(raw);
     team_history.forEach((r, i) => JSON.parse(r.links).should.eql(raw.teamHistory[i].links));
@@ -130,12 +133,13 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
     }
   });
 
-  it('every endpoint sdv-py gives one of these parsers uses it here', () => {
+  it('every endpoint uses the parser sdv-py gives it', () => {
     const api = (f) => parseYaml(readFileSync(new URL(`../../tools/codegen/vendor/upstream/endpoints/${f}`, import.meta.url), 'utf8'));
     const files = readdirSync(new URL('../../tools/codegen/vendor/upstream/endpoints/', import.meta.url)).filter((f) => /^espn_.*\.yaml$/.test(f));
-    const wired = files.flatMap((f) => api(f).endpoints ?? []).filter((ep) => ep.parser in PARSERS);
-    wired.length.should.equal(16);
-    for (const ep of wired) ESPN_ENDPOINT_PARSERS[ep.short].should.equal(PARSERS[ep.parser], ep.short);
+    const all = files.flatMap((f) => api(f).endpoints ?? []).filter((ep) => ep.short);
+    all.length.should.equal(129);
+    // season_week_powerindex: vendor.yaml maps parse_weekly_powerindex to parse_items
+    all.filter((ep) => ESPN_ENDPOINT_PARSERS[ep.short] !== espn[ep.parser]).map((ep) => ep.short).should.eql(['season_week_powerindex']);
     ESPN_ENDPOINT_PARSERS.event_competitor_record.should.equal(espn.parse_items); // one row per record, not one entity
     const records = load('event_competitor_record_nba.json.gz');
     espn.parse_items(records).length.should.equal(records.items.length);

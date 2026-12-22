@@ -18,8 +18,9 @@ import { parserFor, PARSERS } from '../../dist/parsers/_registry.js';
 import sdv from '../../dist/index.js';
 import { configure, resetConfig } from '../../dist/core/config.js';
 import { SAVANT_QUERY_NAMES, statcastGet } from '../../dist/core/statcast_runtime.js';
-import { InvalidParameterError } from '../../dist/core/errors.js';
+import { AssetFetchError, InvalidParameterError } from '../../dist/core/errors.js';
 import { _int64Warned } from '../../dist/core/int64.js';
+import { SAVANT_QUERY_NAMES as PLAYGROUND_NAMES } from '../../docs/src/playground/resolve.mjs';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { parse as parseYaml } from 'yaml';
@@ -383,6 +384,40 @@ describe('statcast leaderboards: `year` / `type` go out under the names each boa
     const spec = parseYaml(readFileSync(new URL('../../tools/codegen/endpoints/mlb_statcast.yaml', import.meta.url), 'utf8'));
     const paths = new Set(spec.endpoints.map((e) => e.path));
     Object.keys(SAVANT_QUERY_NAMES).filter((p) => !paths.has(p)).should.eql([]);
-    Object.keys(SAVANT_QUERY_NAMES).length.should.equal(18);
+    // sdv-py mlb_statcast_runtime._QUERY_NAMES at 3fa88e8fe8, written out: the map cannot vouch for itself
+    const names = [
+      ['/leaderboard/baserunning', 'year', 'season_start season_end'],
+      ['/leaderboard/baserunning-run-value', 'year', 'season_start season_end'],
+      ['/leaderboard/basestealing-run-value', 'year', 'season_start season_end'],
+      ['/leaderboard/catcher-blocking', 'year', 'season_start season_end'],
+      ['/leaderboard/catcher-throwing', 'year', 'season_start season_end'],
+      ['/leaderboard/pitch-tempo', 'year', 'season_start season_end'],
+      ['/leaderboard/pitcher-running-game', 'year', 'season_start season_end'],
+      ['/leaderboard/bat-tracking', 'year', 'seasonStart seasonEnd'],
+      ['/leaderboard/bat-tracking/swing-path-attack-angle', 'year', 'seasonStart seasonEnd'],
+      ['/leaderboard/catcher-framing', 'year', 'seasonStart seasonEnd'],
+      ['/leaderboard/catcher-stance', 'year', 'seasonStart seasonEnd'],
+      ['/leaderboard/fielding-run-value', 'year', 'seasonStart seasonEnd'],
+      ['/leaderboard/bat-tracking/swing-timing-miss-distance', 'year', 'season[]'],
+      ['/leaderboard/pitch-timer-infractions', 'year', 'season'],
+      ['/leaderboard/pitcher-arm-angles', 'year', 'season'],
+      ['/leaderboard/home-runs', 'type', 'player_type'],
+      ['/leaderboard/statcast-year-to-year', 'type', 'group'],
+      ['/leaderboard/swing-take', 'type', 'group'],
+    ];
+    SAVANT_QUERY_NAMES.should.eql(Object.fromEntries(names.map(([path, ours, theirs]) => [path, { [ours]: theirs.split(' ') }])));
+    PLAYGROUND_NAMES.should.eql(SAVANT_QUERY_NAMES); // the docs playground's copy
+  });
+
+  it('an HTML page is data only from the paths that serve one', async () => {
+    const page = '\n<!DOCTYPE html><html></html>';
+    configure({ transport: { mlb_statcast: async (req) => ({ status: 200, headers: { 'content-type': 'text/html' }, data: page, url: req.url }) } });
+    const at = (path) => statcastGet(`https://baseballsavant.mlb.com${path}`);
+    for (const path of ['/leaderboard/fielding-run-value', '/leaderboard/statcast-park-factors/', '/savant-player/592450']) {
+      (await at(path)).should.equal(page);
+    }
+    for (const path of ['/leaderboard/catcher-blocking', '/leaderboard/fielding-run-value/x', '/savant-player/']) {
+      await at(path).should.be.rejectedWith(AssetFetchError, { status: 200, message: /an HTML page, not data/ });
+    }
   });
 });

@@ -167,7 +167,7 @@ describe('error vocabulary: status x family matrix through request()', () => {
         ['200 JSON-labelled JSON', { status: 200, body: '[[1,2]]' }, { ok: '[[1,2]]' }],
         ['204', { status: 204, ct: 'text/csv' }, { ok: '' }],
         ['205', { status: 205, ct: 'text/csv' }, { ok: '' }],
-        ['HTML 200', { status: 200, ct: 'text/html', body: HTML }, { ok: HTML }],
+        ['HTML 200 (the outage page)', { status: 200, ct: 'text/html', body: HTML }, { error: 'AssetFetchError' }],
         ['empty 200 (the block page)', { status: 200, ct: 'text/html' }, { error: 'AssetFetchError' }],
         ['JSON-labelled HTML', { status: 200, body: HTML }, { error: 'AssetFetchError' }],
       ],
@@ -180,7 +180,7 @@ describe('error vocabulary: status x family matrix through request()', () => {
         ['204 JSON', { status: 204 }, { ok: {} }],
         ['205 JSON', { status: 205 }, { ok: {} }],
         ['204 CSV', { status: 204, ct: 'text/csv' }, { ok: '' }],
-        ['HTML 200', { status: 200, ct: 'text/html', body: HTML }, { ok: HTML }],
+        ['HTML 200 (Savant\'s error page)', { status: 200, ct: 'text/html', body: HTML }, { error: 'AssetFetchError' }],
         ['empty 200', { status: 200, ct: 'text/csv' }, { error: 'AssetFetchError' }],
         ['JSON-labelled HTML', { status: 200, body: HTML }, { error: 'AssetFetchError' }],
       ],
@@ -188,7 +188,7 @@ describe('error vocabulary: status x family matrix through request()', () => {
   };
 
   for (const [family, { call, cases }] of Object.entries(TEXT_CASES)) {
-    it(`${family}: CSV / HTML stay text, a JSON-labelled body must decode, an empty 200 raises, statuses as everywhere`, async () => {
+    it(`${family}: text stays text, an HTML page raises, a JSON-labelled body must decode, an empty 200 raises, statuses as everywhere`, async () => {
       const stem = family === 'statcast' ? 'mlb_statcast' : family;
       const got = {};
       const want = {};

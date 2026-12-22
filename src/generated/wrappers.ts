@@ -3221,7 +3221,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_mlb_list",
     "returnsSchema": "native/mlb/analytics_games",
-    "deprecated": "[object Object]"
+    "deprecated": "statsapi.mlb.com answers HTTP 404 for /api/v1/game/analytics/game direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path)."
   },
   {
     "short": "analytics_guids",
@@ -3263,7 +3263,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_mlb_list",
     "returnsSchema": "native/mlb/analytics_guids",
-    "deprecated": "[object Object]"
+    "deprecated": "statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/game/analytics/guids direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold."
   },
   {
     "short": "game_guids",
@@ -3313,7 +3313,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_mlb_list",
     "returnsSchema": "native/mlb/game_guids",
-    "deprecated": "[object Object]"
+    "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/guids` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data."
   },
   {
     "short": "play_analytics",
@@ -3342,7 +3342,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_mlb_list",
     "returnsSchema": "native/mlb/play_analytics",
-    "deprecated": "[object Object]"
+    "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/analytics` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data."
   },
   {
     "short": "play_context_metrics_averages",
@@ -3367,7 +3367,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_mlb_list",
     "returnsSchema": "native/mlb/play_context_metrics_averages",
-    "deprecated": "[object Object]"
+    "deprecated": "use mlb_game_context_metrics() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/contextMetricsAverages` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The game-level contextMetrics route still answers."
   },
   {
     "short": "game_color",
@@ -3393,7 +3393,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_mlb_list",
     "returnsSchema": "native/mlb/game_color",
-    "deprecated": "[object Object]"
+    "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed carries the game's plays."
   },
   {
     "short": "game_color_diff",
@@ -3419,7 +3419,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_mlb_list",
     "returnsSchema": "native/mlb/game_color_diff",
-    "deprecated": "[object Object]"
+    "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/diffPatch` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed's own diffPatch (`/api/v1.1/game/{gamePk}/feed/live/diffPatch`) still answers."
   },
   {
     "short": "game_color_timestamps",
@@ -3436,7 +3436,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "queryParams": [],
     "parser": "parse_mlb_timecodes",
     "returnsSchema": "native/mlb/game_color_timestamps",
-    "deprecated": "[object Object]"
+    "deprecated": "use mlb_game_timestamps() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/timestamps` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path)."
   },
   {
     "short": "game_pace",
@@ -3834,7 +3834,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_mlb_list",
     "returnsSchema": "native/mlb/umpire_games",
-    "deprecated": "[object Object]"
+    "deprecated": "statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/jobs/umpires/games/{umpireId}` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold."
   },
   {
     "short": "schedule_tied",
@@ -4061,7 +4061,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_mlb_list",
     "returnsSchema": "native/mlb/stats_metrics",
-    "deprecated": "[object Object]"
+    "deprecated": "statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/stats/metrics direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. Statcast leaderboards come from the Baseball Savant wrappers."
   },
   {
     "short": "teams_history",
@@ -6621,7 +6621,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "queryParams": [],
     "parser": "parse_nhl_web_flat",
     "returnsSchema": "native/nhl_api_web/where_to_watch",
-    "deprecated": "[object Object]"
+    "deprecated": "use nhl_postal_lookup() instead. api-web.nhle.com answers HTTP 404 for /v1/where-to-watch with and without arguments (2026-11-30, again 2026-12-15, also /v1/where-to-watch/US and /now), and nhl.com no longer calls it. Broadcast rights by area come from the postal lookup; the NHL Network listings from the TV schedule."
   },
   {
     "short": "postal_lookup",
@@ -8312,7 +8312,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "queryParams": [],
     "parser": "parse_nhl_records",
     "returnsSchema": "native/nhl_records/skater_career_leaders",
-    "deprecated": "[object Object]"
+    "deprecated": "use nhl_records_skater_career_stats() instead. records.nhl.com answers HTTP 404 for /site/api/skater-career-leaders (2026-10-07, again 2026-12-15, also /skater-career-leaders-regular-season and /career-leaders). The career table it ranked is /skater-career-scoring-regular-season; rank it by passing `{ sort: '[{\"property\":\"points\",\"direction\":\"DESC\"}]' }` (a bare `{ sort: points }` is ignored)."
   },
   {
     "short": "consecutive_100pt_seasons",
@@ -25774,7 +25774,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "game_ids",
         "queryKey": "GameIDs",
-        "default": 22201094
+        "default": "0022201094"
       },
       {
         "name": "league_id",
@@ -26513,7 +26513,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "game_id",
         "queryKey": "GameID",
-        "default": 22201086
+        "default": "0022201086"
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -30267,7 +30267,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "game_id",
         "queryKey": "GameID",
-        "default": 22201086
+        "default": "0022201086"
       },
       {
         "name": "start_period",
@@ -35833,7 +35833,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "game_id",
         "queryKey": "GameID",
-        "default": 21700807
+        "default": "0021700807"
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -35856,7 +35856,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "game_id",
         "queryKey": "GameID",
-        "default": 21700807
+        "default": "0021700807"
       }
     ],
     "parser": "parse_nba_stats_result_sets",

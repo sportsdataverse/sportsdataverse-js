@@ -53,7 +53,8 @@ modules:
     import: sportsdataverse/parsers
     summary: >-
       The parser layer: every registered parser, the ESPN endpoint -> parser map and the
-      summary dispatcher. Browser-safe except `parse_kenpom_page` (cheerio).
+      summary dispatcher. Browser-safe except `parse_kenpom_page` and
+      `parse_kenpom_win_probability` (cheerio).
     sources:
       - src/parsers/_registry.ts
       - src/parsers/_normalize.ts
@@ -109,6 +110,10 @@ modules:
       - name: parse_kenpom_page
         kind: function
         summary: Every table of a KenPom HTML page keyed by its HTML id (node only — cheerio).
+        import: sportsdataverse
+      - name: parse_kenpom_win_probability
+        kind: function
+        summary: A KenPom win-probability page -> `winprob_dataset`, `game_data` and `runs` (node only — cheerio).
         import: sportsdataverse
       - name: parse_asa_goals_added_tables
         kind: function

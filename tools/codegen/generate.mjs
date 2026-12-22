@@ -37,7 +37,7 @@ import { registerUtilityDocs, utilitiesCoverage, utilitiesSidebar, loadUtilities
 import { architectureSidebar, registerArchitectureDocs } from "./architecture.mjs";
 import { renderSourcesJson } from "./sources.mjs";
 import { optionalSegmentParams, validateLeagueKeys } from "./league-keys.mjs";
-import { espnDeprecation as resolveEspnDeprecation, parseDeprecated, parseRelated, parseSlugDoc, pyToJsNote, seeAlsoFns, validateRelated } from "./see-also.mjs";
+import { espnDeprecation as resolveEspnDeprecation, flatDeprecation, parseDeprecated, parseRelated, parseSlugDoc, pyToJsNote, seeAlsoFns, validateRelated } from "./see-also.mjs";
 import {
   CONTROL_TYPES,
   espnParamsName,
@@ -716,10 +716,20 @@ function loadFlatWrappers() {
     // sdv-py merges a family-level fixed_params only for ESPN API YAML; a flat one
     // would be dropped there too, so refuse it rather than silently ignore it.
     if (doc.fixed_params) throw new Error(`${doc.api}: family-level fixed_params is ESPN-only; set it per endpoint`);
+    const publicNames = new Map((doc.endpoints ?? []).map((ep) => [ep.short, ep.public_name ?? names.get(ep.short) ?? `${doc.api}_${ep.short}`]));
+    const dead = new Set((doc.endpoints ?? []).filter((ep) => ep.deprecated).map((ep) => ep.short));
     for (const ep of doc.endpoints ?? []) {
       if (ep.legacy_short) FLAT_LEGACY_SHORT.set(`${doc.api}.${ep.short}`, ep.legacy_short);
       // An overlay addition may pin its pre-v4 name (`public_name`, see vendor.yaml).
       const publicName = ep.public_name ?? names.get(ep.short);
+      const where = `${stem}.yaml ${ep.short}`;
+      const deprecated = flatDeprecation(ep.deprecated, {
+        where,
+        short: ep.short,
+        names: publicNames,
+        dead,
+        onDrop: (sentence, reason) => NOTE_DROPS.push(`${where}.deprecated: dropped "${sentence}" (${reason})`),
+      });
       wrappers.push({
         short: ep.short,
         // sdv-py's public name, when it isn't JS's pre-v4 `<api>_<short>`.
@@ -742,7 +752,7 @@ function loadFlatWrappers() {
         ...(ep.parser ? { parser: ep.parser } : {}),
         ...(ep.returns_schema ? { returnsSchema: ep.returns_schema } : {}),
         ...(auth ? { auth: true } : {}),
-        ...(ep.deprecated ? { deprecated: String(ep.deprecated) } : {}),
+        ...(deprecated ? { deprecated } : {}),
       });
     }
   }
@@ -1509,7 +1519,7 @@ function renderNativeFamilySection(api, rows, nsPrefix) {
     const was = aliasesOf(ALIASES.flat[api], snake).map((o) => `\`${o}\``).join(", ");
     const method =
       `\`${snake}\` / \`${toCamel(snake)}\`${was ? ` *(was ${was})*` : ""}` +
-      (w.deprecated ? ` — **deprecated:** ${escapeCell(w.deprecated)}` : "");
+      (w.deprecated ? ` — **deprecated:** ${mdxProse(escapeCell(w.deprecated))}` : "");
     const http = `\`${w.host}${w.path}\``;
     const auth = w.auth ? "yes" : "—";
     body += `| ${method} | ${http} | ${pathParamsCell(w)} | ${queryParamsCell(w)} | ${flatParserCell(w)} | ${auth} |\n`;
@@ -2039,7 +2049,7 @@ const ESPN_PARSER_ORDER = [
   "parse_coaches", "parse_draft", "parse_site_draft", "parse_draft_rounds", "parse_team_depthcharts", "parse_league_calendar",
   "parse_event_competitor_roster", "parse_event_competitor_statistics",
   "parse_event_competitor_linescores", "parse_event_plays", "parse_event_play_personnel",
-  "parse_team_schedule", "parse_team_roster", "parse_news", "parse_injuries", "parse_rankings", "parse_leaderboard",
+  "parse_team_schedule", "parse_team_roster", "parse_news", "parse_transactions", "parse_injuries", "parse_rankings", "parse_leaderboard",
   "parse_summary", "parse_items", "parse_single_entity",
   "parse_cdn_game", "parse_cdn_scoreboard", "parse_cdn_schedule", "parse_cdn_rankings",
 ];
@@ -2074,6 +2084,7 @@ const ESPN_PARSER_DESC = {
     "Core v2 season or week QBR: one row per (passer, stat). A page that is not the whole list warns and names the `limit` param.",
   parse_statistics_league: "Site v2 league statistics: one row per (category, leader), with the athlete and team.",
   parse_athlete_bio: "Web v3 athlete bio: `{ team_history, awards }`, one row per team played for and one per award.",
+  parse_transactions: "Site v2 transactions: one row per transaction, with the date, the text and the team.",
   parse_coaches: "Coaches catalog.",
   parse_draft: "Draft rounds / picks.",
   parse_site_draft: "Site v2 draft: one row per pick, with the team, athlete, position and prospect grades.",

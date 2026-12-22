@@ -305,7 +305,7 @@ const ANALYTICS_GAMES_DEF: WrapperDef = {
   ],
   "parser": "parse_mlb_list",
   "returnsSchema": "native/mlb/analytics_games",
-  "deprecated": "[object Object]"
+  "deprecated": "statsapi.mlb.com answers HTTP 404 for /api/v1/game/analytics/game direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path)."
 };
 
 /**
@@ -324,12 +324,12 @@ const ANALYTICS_GAMES_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbAnalyticsGames({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
- * @deprecated [object Object]
+ * @deprecated statsapi.mlb.com answers HTTP 404 for /api/v1/game/analytics/game direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path).
  */
 export const mlbAnalyticsGames: Wrapper<Row[], MlbAnalyticsGamesParams> = (params: WrapperParams = {}) => callFlat(ANALYTICS_GAMES_DEF, params);
 /**
  * snake_case alias of {@link mlbAnalyticsGames} (py/R parity).
- * @deprecated [object Object]
+ * @deprecated statsapi.mlb.com answers HTTP 404 for /api/v1/game/analytics/game direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path).
  */
 export const mlb_analytics_games = mlbAnalyticsGames;
 
@@ -373,7 +373,7 @@ const ANALYTICS_GUIDS_DEF: WrapperDef = {
   ],
   "parser": "parse_mlb_list",
   "returnsSchema": "native/mlb/analytics_guids",
-  "deprecated": "[object Object]"
+  "deprecated": "statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/game/analytics/guids direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold."
 };
 
 /**
@@ -392,12 +392,12 @@ const ANALYTICS_GUIDS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbAnalyticsGuids({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
- * @deprecated [object Object]
+ * @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/game/analytics/guids direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold.
  */
 export const mlbAnalyticsGuids: Wrapper<Row[], MlbAnalyticsGuidsParams> = (params: WrapperParams = {}) => callFlat(ANALYTICS_GUIDS_DEF, params);
 /**
  * snake_case alias of {@link mlbAnalyticsGuids} (py/R parity).
- * @deprecated [object Object]
+ * @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/game/analytics/guids direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold.
  */
 export const mlb_analytics_guids = mlbAnalyticsGuids;
 
@@ -999,7 +999,7 @@ const GAME_COLOR_DEF: WrapperDef = {
   ],
   "parser": "parse_mlb_list",
   "returnsSchema": "native/mlb/game_color",
-  "deprecated": "[object Object]"
+  "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed carries the game's plays."
 };
 
 /**
@@ -1014,12 +1014,12 @@ const GAME_COLOR_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbGameColor({ game_pk: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
- * @deprecated [object Object]
+ * @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed carries the game's plays.
  */
 export const mlbGameColor: Wrapper<Row[], MlbGameColorParams> = (params: WrapperParams = {}) => callFlat(GAME_COLOR_DEF, params);
 /**
  * snake_case alias of {@link mlbGameColor} (py/R parity).
- * @deprecated [object Object]
+ * @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed carries the game's plays.
  */
 export const mlb_game_color = mlbGameColor;
 
@@ -1047,7 +1047,7 @@ const GAME_COLOR_DIFF_DEF: WrapperDef = {
   ],
   "parser": "parse_mlb_list",
   "returnsSchema": "native/mlb/game_color_diff",
-  "deprecated": "[object Object]"
+  "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/diffPatch` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed's own diffPatch (`/api/v1.1/game/{gamePk}/feed/live/diffPatch`) still answers."
 };
 
 /**
@@ -1062,12 +1062,12 @@ const GAME_COLOR_DIFF_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbGameColorDiff({ game_pk: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
- * @deprecated [object Object]
+ * @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/diffPatch` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed's own diffPatch (`/api/v1.1/game/{gamePk}/feed/live/diffPatch`) still answers.
  */
 export const mlbGameColorDiff: Wrapper<Row[], MlbGameColorDiffParams> = (params: WrapperParams = {}) => callFlat(GAME_COLOR_DIFF_DEF, params);
 /**
  * snake_case alias of {@link mlbGameColorDiff} (py/R parity).
- * @deprecated [object Object]
+ * @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/diffPatch` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed's own diffPatch (`/api/v1.1/game/{gamePk}/feed/live/diffPatch`) still answers.
  */
 export const mlb_game_color_diff = mlbGameColorDiff;
 
@@ -1086,7 +1086,7 @@ const GAME_COLOR_TIMESTAMPS_DEF: WrapperDef = {
   "queryParams": [],
   "parser": "parse_mlb_timecodes",
   "returnsSchema": "native/mlb/game_color_timestamps",
-  "deprecated": "[object Object]"
+  "deprecated": "use mlb_game_timestamps() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/timestamps` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path)."
 };
 
 /**
@@ -1099,12 +1099,12 @@ const GAME_COLOR_TIMESTAMPS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbGameColorTimestamps({ game_pk: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
- * @deprecated [object Object]
+ * @deprecated use mlb_game_timestamps() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/timestamps` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path).
  */
 export const mlbGameColorTimestamps: Wrapper<Row[], MlbGameColorTimestampsParams> = (params: WrapperParams = {}) => callFlat(GAME_COLOR_TIMESTAMPS_DEF, params);
 /**
  * snake_case alias of {@link mlbGameColorTimestamps} (py/R parity).
- * @deprecated [object Object]
+ * @deprecated use mlb_game_timestamps() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/timestamps` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path).
  */
 export const mlb_game_color_timestamps = mlbGameColorTimestamps;
 
@@ -1226,7 +1226,7 @@ const GAME_GUIDS_DEF: WrapperDef = {
   ],
   "parser": "parse_mlb_list",
   "returnsSchema": "native/mlb/game_guids",
-  "deprecated": "[object Object]"
+  "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/guids` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data."
 };
 
 /**
@@ -1247,12 +1247,12 @@ const GAME_GUIDS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbGameGuids({ game_pk: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
- * @deprecated [object Object]
+ * @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/guids` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data.
  */
 export const mlbGameGuids: Wrapper<Row[], MlbGameGuidsParams> = (params: WrapperParams = {}) => callFlat(GAME_GUIDS_DEF, params);
 /**
  * snake_case alias of {@link mlbGameGuids} (py/R parity).
- * @deprecated [object Object]
+ * @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/guids` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data.
  */
 export const mlb_game_guids = mlbGameGuids;
 
@@ -2101,7 +2101,7 @@ const PLAY_ANALYTICS_DEF: WrapperDef = {
   ],
   "parser": "parse_mlb_list",
   "returnsSchema": "native/mlb/play_analytics",
-  "deprecated": "[object Object]"
+  "deprecated": "use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/analytics` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data."
 };
 
 /**
@@ -2117,12 +2117,12 @@ const PLAY_ANALYTICS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbPlayAnalytics({ game_pk: '…', guid: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
- * @deprecated [object Object]
+ * @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/analytics` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data.
  */
 export const mlbPlayAnalytics: Wrapper<Row[], MlbPlayAnalyticsParams> = (params: WrapperParams = {}) => callFlat(PLAY_ANALYTICS_DEF, params);
 /**
  * snake_case alias of {@link mlbPlayAnalytics} (py/R parity).
- * @deprecated [object Object]
+ * @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/analytics` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data.
  */
 export const mlb_play_analytics = mlbPlayAnalytics;
 
@@ -2192,7 +2192,7 @@ const PLAY_CONTEXT_METRICS_AVERAGES_DEF: WrapperDef = {
   ],
   "parser": "parse_mlb_list",
   "returnsSchema": "native/mlb/play_context_metrics_averages",
-  "deprecated": "[object Object]"
+  "deprecated": "use mlb_game_context_metrics() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/contextMetricsAverages` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The game-level contextMetrics route still answers."
 };
 
 /**
@@ -2207,12 +2207,12 @@ const PLAY_CONTEXT_METRICS_AVERAGES_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbPlayContextMetricsAverages({ game_pk: '…', guid: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
- * @deprecated [object Object]
+ * @deprecated use mlb_game_context_metrics() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/contextMetricsAverages` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The game-level contextMetrics route still answers.
  */
 export const mlbPlayContextMetricsAverages: Wrapper<Row[], MlbPlayContextMetricsAveragesParams> = (params: WrapperParams = {}) => callFlat(PLAY_CONTEXT_METRICS_AVERAGES_DEF, params);
 /**
  * snake_case alias of {@link mlbPlayContextMetricsAverages} (py/R parity).
- * @deprecated [object Object]
+ * @deprecated use mlb_game_context_metrics() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/contextMetricsAverages` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The game-level contextMetrics route still answers.
  */
 export const mlb_play_context_metrics_averages = mlbPlayContextMetricsAverages;
 
@@ -3022,7 +3022,7 @@ const STATS_METRICS_DEF: WrapperDef = {
   ],
   "parser": "parse_mlb_list",
   "returnsSchema": "native/mlb/stats_metrics",
-  "deprecated": "[object Object]"
+  "deprecated": "statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/stats/metrics direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. Statcast leaderboards come from the Baseball Savant wrappers."
 };
 
 /**
@@ -3049,12 +3049,12 @@ const STATS_METRICS_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbStatsMetrics({});
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
- * @deprecated [object Object]
+ * @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/stats/metrics direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. Statcast leaderboards come from the Baseball Savant wrappers.
  */
 export const mlbStatsMetrics: Wrapper<Row[], MlbStatsMetricsParams> = (params: WrapperParams = {}) => callFlat(STATS_METRICS_DEF, params);
 /**
  * snake_case alias of {@link mlbStatsMetrics} (py/R parity).
- * @deprecated [object Object]
+ * @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for /api/v1/stats/metrics direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. Statcast leaderboards come from the Baseball Savant wrappers.
  */
 export const mlb_stats_metrics = mlbStatsMetrics;
 
@@ -3883,7 +3883,7 @@ const UMPIRE_GAMES_DEF: WrapperDef = {
   ],
   "parser": "parse_mlb_list",
   "returnsSchema": "native/mlb/umpire_games",
-  "deprecated": "[object Object]"
+  "deprecated": "statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/jobs/umpires/games/{umpireId}` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold."
 };
 
 /**
@@ -3899,12 +3899,12 @@ const UMPIRE_GAMES_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.mlb.mlbUmpireGames({ umpire_id: '…' });
  * @see https://js.sportsdataverse.org/docs/mlb/reference/native#native-api--mlb-stats-api
- * @deprecated [object Object]
+ * @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/jobs/umpires/games/{umpireId}` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold.
  */
 export const mlbUmpireGames: Wrapper<Row[], MlbUmpireGamesParams> = (params: WrapperParams = {}) => callFlat(UMPIRE_GAMES_DEF, params);
 /**
  * snake_case alias of {@link mlbUmpireGames} (py/R parity).
- * @deprecated [object Object]
+ * @deprecated statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/jobs/umpires/games/{umpireId}` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold.
  */
 export const mlb_umpire_games = mlbUmpireGames;
 
