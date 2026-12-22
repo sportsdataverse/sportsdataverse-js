@@ -109,7 +109,7 @@ function cleanQuery(def, league, params) {
     if (v !== undefined && v !== null && v !== '') out[qp.queryKey] = v;
   }
   // sdv-py league_defaults_when: fill a param the caller left out only when one of its `when` params is sent.
-  const keyOf = (name) => (def.queryParams || []).find((qp) => qp.name === name)?.queryKey ?? name;
+  const keyOf = (name) => def.queryParams.find((qp) => qp.name === name).queryKey;
   const sent = (name) => (out[keyOf(name)] ?? '') !== '';
   for (const [name, rule] of Object.entries(def.leagueDefaultsWhen?.[league.prefix] || {})) {
     if (!sent(name) && rule.when.some(sent)) out[keyOf(name)] = rule.value;
