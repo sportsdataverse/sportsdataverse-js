@@ -133,7 +133,7 @@ _Mirrors sdv-py #1540 (`active=None`)_
 
 ### Fixed
 
-- **CFB:** `sdv.cfb.getRankings({ year, week })` returns data again. ESPN's rankings page now needs `seasontype` with a year or week and answers a web page (an `AssetFetchError`) without it. The method sends the regular season by default and takes `seasontype: 3` with `week: 1` for the postseason poll. Week 0 throws a `RangeError`: ESPN has no such poll and would send its latest one. `espnCfbCdnRankings` callers must pass `season_type` with `season` or `week`; examples 05 and 95 now do.
+- **CFB:** `sdv.cfb.getRankings({ year, week })` returns data again. Without `seasontype` ESPN looks the week up in the current season phase, so in bowl season week 1 was the final poll and other weeks were a web page (an `AssetFetchError`). The method sends the regular season by default and takes `seasontype: 3` with `week: 1` for the postseason poll. Week 0 throws a `RangeError`: ESPN has no such poll and would send its latest one. `espnCfbCdnRankings` callers must pass `season_type` with `season` or `week`; examples 05 and 95 now do.
 - **Codegen:** `league_defaults` may name a path param, as in sdv-py (season QBR: ESPN group 9 for `nfl`, 80 for `cfb`). Before, the generator rejected it and the weekly sdv-py sync stopped. The league's value replaces the param's own default; a caller's value wins; an explicit `null` drops the optional segment (sdv-py `group_id=None`). No wrapper changes until the next sync brings such an endpoint in.
 #### Cricket win probability: sync the Python refit (#133)
 

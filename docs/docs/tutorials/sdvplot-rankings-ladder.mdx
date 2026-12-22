@@ -108,7 +108,7 @@ const POLL = process.env.POLL || 'AP Top 25';
 const args = {};
 if (process.env.SEASON) args.season = Number(process.env.SEASON);
 if (process.env.WEEK) args.week = Number(process.env.WEEK);
-if (Object.keys(args).length) args.season_type = 2; // without it ESPN answers a web page, not data
+if (Object.keys(args).length) args.season_type = 2; // regular season; without it ESPN assumes the current phase
 
 // One request: keep the raw page (for the week label below) and parse it with the same parser `parsed: true` uses.
 const raw = await sdv.cfb.espnCfbCdnRankings(args);

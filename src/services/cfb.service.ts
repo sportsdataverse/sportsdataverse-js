@@ -310,8 +310,8 @@ export default {
      * @function
      * @param {*} year - Year (YYYY)
      * @param {*} week - Week
-     * @param {number} seasontype - Regular Season: 2, Postseason: 3 (sent with `year` or `week`; ESPN answers a web page
-     * instead of data when a year or week comes without it). Pass `week` with `year`: without it ESPN picks the week.
+     * @param {number} seasontype - Regular Season: 2, Postseason: 3 (sent with `year` or `week`; without it ESPN
+     * looks the week up in the current season phase, so a regular-season week fails during the bowls). Pass `week` with `year`: without it ESPN picks the week.
      * The postseason poll needs `week: 1`.
      * @returns json
      * @throws {RangeError} When `week` is 0: polls start at week 1, and ESPN answers week 0 with its latest poll.
