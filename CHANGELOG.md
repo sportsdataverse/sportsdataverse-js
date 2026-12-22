@@ -137,6 +137,7 @@ _Mirrors sdv-py #1540 (`active=None`)_
 
 ### Fixed
 
+- **Codegen:** `league_defaults` may name a path param, as in sdv-py (season QBR: ESPN group 9 for `nfl`, 80 for `cfb`). Before, the generator rejected it and the weekly sdv-py sync stopped. The league's value replaces the param's own default; a caller's value wins; an explicit `null` drops the optional segment (sdv-py `group_id=None`). No wrapper changes until the next sync brings such an endpoint in.
 #### Cricket win probability: sync the Python refit (#133)
 
 - Refresh the cricket win-probability tables and oracle to the same Python revision, including ODI regimes selected by match date.

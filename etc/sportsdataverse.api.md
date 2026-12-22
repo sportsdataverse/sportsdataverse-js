@@ -59756,6 +59756,7 @@ export interface PathParam {
     defaultFrom?: string;
     // (undocumented)
     name: string;
+    nullOmits?: boolean;
     // (undocumented)
     required?: boolean;
     transform?: string;

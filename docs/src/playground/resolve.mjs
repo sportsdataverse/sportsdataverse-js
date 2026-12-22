@@ -116,7 +116,10 @@ function buildPath(def, league, params) {
   const override = league.leagueParam ? lookup(params, 'league') : undefined;
   const leagueSlug = override != null ? override : league.league;
   const byName = new Map((def.pathParams || []).map((p) => [p.name, p]));
+  const leagueDefaults = def.leagueDefaults?.[league.prefix];
 
+  // caller's value, else `defaultFrom`, else this league's default (it REPLACES the param default), else the
+  // param's own; an explicit `null` on a `nullOmits` param drops its optional segment (mirrors src/core/espn.ts).
   const raw = (name) => {
     const v = lookup(params, name);
     if (v !== undefined) return v;
@@ -125,7 +128,9 @@ function buildPath(def, league, params) {
       const from = lookup(params, pp.defaultFrom);
       if (from !== undefined) return from;
     }
-    return pp ? pp.default : undefined;
+    if (pp && pp.nullOmits && (params[name] === null || params[toCamel(name)] === null)) return undefined;
+    const leagueDefault = leagueDefaults?.[name];
+    return leagueDefault === undefined ? pp?.default : leagueDefault;
   };
   const resolve = (name) => applyTransform(byName.get(name)?.transform, raw(name), undefined, name);
 

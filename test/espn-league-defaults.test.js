@@ -4,9 +4,9 @@ import { parse } from 'yaml';
 import sdv, { LEAGUES, WRAPPERS, configure, resetConfig } from '../dist/index.js';
 import { resolveRequest as pkgResolve } from '../dist/core/espn.js';
 import { resolveRequest } from '../docs/src/playground/resolve.mjs';
-import { validateLeagueKeys } from '../tools/codegen/league-keys.mjs';
+import { optionalSegmentParams, validateLeagueKeys } from '../tools/codegen/league-keys.mjs';
 
-// sdv-py `league_defaults` (a per-league default for a query param) and `league_example_args`
+// sdv-py `league_defaults` (a per-league default for a query or path param) and `league_example_args`
 // (a per-league example), vendored in tools/codegen/endpoints/espn_*.yaml.
 
 const read = (rel) => readFileSync(new URL(rel, import.meta.url), 'utf8');
@@ -198,6 +198,72 @@ describe('league default REPLACES the param default (made-up def: season_type de
   });
 });
 
+describe('league_defaults on a path param (sdv-py season_qbr: nfl group 9, cfb group 80)', () => {
+  const ENDPOINTS = JSON.parse(read('../docs/src/playground/endpoints.json'));
+  // sdv-py espn_core_v2.yaml `season_qbr`, written out so the cases do not depend on the vendored pin.
+  const def = {
+    short: 'season_qbr', family: 'core_v2', scope: 'football',
+    path: '/{sport}/leagues/{league}/seasons/{season}/types/{season_type}[/groups/{group_id}]/qbr/{split}',
+    pathParams: [
+      { name: 'season' },
+      { name: 'season_type', required: false, default: 2 },
+      { name: 'group_id', required: false, nullOmits: true },
+      { name: 'split', required: false, default: 0 },
+    ],
+    queryParams: [],
+    leagueDefaults: { nfl: { group_id: 9 }, cfb: { group_id: 80 } },
+  };
+  const path = (prefix, params, over = {}) => {
+    const d = { ...def, ...over };
+    const args = { season: 2025, ...params };
+    const a = pkgResolve(d, LEAGUES.find((l) => l.prefix === prefix), args).url;
+    const b = resolveRequest(d, ENDPOINTS.leagues.find((l) => l.prefix === prefix), args, ENDPOINTS.hosts).url;
+    b.should.equal(a); // the package and the playground resolver agree on every case
+    return a.replace(/^.*\/seasons\//, '');
+  };
+
+  it('each league sends its own group; a league with no default sends no groups segment', () => {
+    path('nfl', {}).should.equal('2025/types/2/groups/9/qbr/0');
+    path('cfb', {}).should.equal('2025/types/2/groups/80/qbr/0');
+    path('ufl', {}).should.equal('2025/types/2/qbr/0');
+  });
+
+  it("a caller's group wins (either case, 0 included); undefined and '' keep the league default", () => {
+    path('nfl', { group_id: 7 }).should.equal('2025/types/2/groups/7/qbr/0');
+    path('nfl', { groupId: 7 }).should.equal('2025/types/2/groups/7/qbr/0');
+    path('nfl', { group_id: 0 }).should.equal('2025/types/2/groups/0/qbr/0');
+    path('nfl', { group_id: undefined }).should.equal('2025/types/2/groups/9/qbr/0');
+    path('nfl', { group_id: '' }).should.equal('2025/types/2/groups/9/qbr/0');
+    path('ufl', { group_id: '' }).should.equal('2025/types/2/qbr/0');
+  });
+
+  it('an explicit null drops the optional segment (sdv-py group_id=None), in either case', () => {
+    path('nfl', { group_id: null }).should.equal('2025/types/2/qbr/0');
+    path('nfl', { groupId: null }).should.equal('2025/types/2/qbr/0');
+    path('nfl', { group_id: null, groupId: 7 }).should.equal('2025/types/2/groups/7/qbr/0');
+    path('ufl', { group_id: null }).should.equal('2025/types/2/qbr/0');
+  });
+
+  it('a null league default sends no segment unless the caller passes a value', () => {
+    const over = { leagueDefaults: { nfl: { group_id: null } } };
+    path('nfl', {}, over).should.equal('2025/types/2/qbr/0');
+    path('nfl', { group_id: 9 }, over).should.equal('2025/types/2/groups/9/qbr/0');
+  });
+
+  it('outside an optional segment it replaces the param default, and null keeps it (no hole in the URL)', () => {
+    const over = { leagueDefaults: { nfl: { season_type: 3 } } };
+    path('nfl', {}, over).should.equal('2025/types/3/qbr/0');
+    path('nfl', { season_type: null }, over).should.equal('2025/types/3/qbr/0');
+    path('cfb', {}, over).should.equal('2025/types/2/qbr/0');
+  });
+
+  it('optionalSegmentParams finds the tokens inside `[...]` only', () => {
+    [...optionalSegmentParams(def.path)].should.eql(['group_id']);
+    [...optionalSegmentParams('/a[/{x}/b/{y}]/{z}[/{w}]')].should.eql(['x', 'y', 'w']);
+    [...optionalSegmentParams('/a/{b}')].should.eql([]);
+  });
+});
+
 describe('league_example_args: a league example is used where the YAML gives one', () => {
   const src = (prefix) => read(`../src/generated/espn/${prefix}.ts`);
 
@@ -241,16 +307,23 @@ describe('league_example_args: a league example is used where the YAML gives one
 
 describe('validateLeagueKeys (sdv-py validate_league_keys)', () => {
   const leagues = [{ prefix: 'mbb', league: 'mens-college-basketball' }, { prefix: 'epl', league: 'eng.1' }];
-  const ep = (over) => ({ api: 'espn_site_v2', short: 'scoreboard', queryParams: [{ name: 'groups' }, { name: 'limit' }], ...over });
+  const ep = (over) => ({
+    api: 'espn_site_v2',
+    short: 'scoreboard',
+    queryParams: [{ name: 'groups' }, { name: 'limit' }],
+    path: '/{season}/types/{season_type}[/groups/{group_id}]',
+    pathParams: [{ name: 'season' }, { name: 'season_type', required: false }, { name: 'group_id', required: false }],
+    ...over,
+  });
 
-  it('accepts known prefixes, slugs and query params', () => {
+  it('accepts known prefixes, slugs, query params and optional path params', () => {
     validateLeagueKeys(
       [
         ep({
           includePrefixes: ['mbb'],
           excludeLeagues: ['eng.1'],
           leagueExampleArgs: { epl: { dates: '20240115' } },
-          leagueDefaults: { mbb: { groups: 50 } },
+          leagueDefaults: { mbb: { groups: 50, season_type: 3, group_id: 9 }, epl: { group_id: null } },
         }),
       ],
       leagues
@@ -271,9 +344,18 @@ describe('validateLeagueKeys (sdv-py validate_league_keys)', () => {
     (() => validateLeagueKeys([ep({ excludeLeagues: ['epl'] })], leagues)).should.throw(/exclude_leagues names unknown league slug/);
   });
 
-  it('rejects an unknown query param in league_defaults, naming the league and param', () => {
+  it('rejects an unknown param in league_defaults, naming the league and param', () => {
     (() => validateLeagueKeys([ep({ leagueDefaults: { mbb: { group: 50 } } })], leagues)).should.throw(
-      'espn_site_v2.scoreboard: league_defaults[mbb] names unknown query param(s) ["group"]'
+      'espn_site_v2.scoreboard: league_defaults[mbb] names unknown param(s) ["group"]'
+    );
+  });
+
+  it('rejects a league default on a required path param, and null outside an optional segment', () => {
+    (() => validateLeagueKeys([ep({ leagueDefaults: { mbb: { season: 2025 } } })], leagues)).should.throw(
+      'espn_site_v2.scoreboard: league_defaults[mbb] sets required path param season'
+    );
+    (() => validateLeagueKeys([ep({ leagueDefaults: { mbb: { season_type: null } } })], leagues)).should.throw(
+      'espn_site_v2.scoreboard: league_defaults[mbb] sets path param season_type to null, but only an optional segment may be left out'
     );
   });
 
@@ -290,6 +372,8 @@ describe('validateLeagueKeys (sdv-py validate_league_keys)', () => {
           leagueExampleArgs: e.league_example_args,
           leagueDefaults: e.league_defaults,
           queryParams: def.queryParams,
+          path: e.path,
+          pathParams: def.pathParams,
         });
       }
     }

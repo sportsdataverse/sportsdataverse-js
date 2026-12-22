@@ -136,7 +136,7 @@ function fieldsFor(league, sel) {
     fields.push({ name: 'league', kind: 'league', required: false, def: league.league });
   }
   for (const p of sel.def.pathParams || []) {
-    fields.push({ name: p.name, kind: 'path', required: p.required !== false, def: p.default });
+    fields.push({ name: p.name, kind: 'path', required: p.required !== false, def: leagueDefault(sel.def, league.prefix, p) });
   }
   for (const p of sel.def.queryParams || []) {
     fields.push({ name: p.name, kind: 'query', required: false, def: leagueDefault(sel.def, league.prefix, p) });

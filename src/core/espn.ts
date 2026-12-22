@@ -65,19 +65,25 @@ function buildPath(
   const override = cfg.leagueParam ? lookup(params, "league") : undefined;
   const league = override != null ? override : cfg.league;
   const byName = new Map(def.pathParams.map((p) => [p.name, p]));
+  const leagueDefaults = def.leagueDefaults?.[cfg.prefix];
 
-  // Resolve a path token: explicit param -> `defaultFrom` param -> `default`
-  // (each lookup accepts the snake_case name or a camelCase alias), then the
-  // param's `transform`.
+  // Resolve a path token: explicit param -> `defaultFrom` param -> this league's
+  // default (sdv-py league_defaults REPLACES the param default) or `default` (each
+  // lookup accepts the snake_case name or a camelCase alias), then the param's
+  // `transform`. As in cleanQuery, `''` counts as omitted for a param some league
+  // defaults, and an explicit `null` on a `nullOmits` param drops its segment.
   const raw = (name: string): any => {
     const v = lookup(params, name);
-    if (v !== undefined && v !== null) return v;
     const pp = byName.get(name);
+    const leagueDefault = leagueDefaults?.[name];
+    const blank = v === '' && (leagueDefault !== undefined || pp?.nullOmits);
+    if (v !== undefined && v !== null && !blank) return v;
     if (pp?.defaultFrom != null) {
       const from = lookup(params, pp.defaultFrom);
       if (from !== undefined && from !== null) return from;
     }
-    return pp?.default;
+    if (pp?.nullOmits && (params[name] === null || params[toCamel(name)] === null)) return undefined;
+    return leagueDefault === undefined ? pp?.default : leagueDefault;
   };
   const resolve = (name: string): any => applyTransform(byName.get(name)?.transform, raw(name), undefined, name);
 

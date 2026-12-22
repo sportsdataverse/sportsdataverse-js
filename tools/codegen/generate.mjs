@@ -36,7 +36,7 @@ import { leagueDeprecatedApis } from "./deprecated-apis.mjs";
 import { registerUtilityDocs, utilitiesCoverage, utilitiesSidebar, loadUtilities, renderUtilitiesTs } from "./utilities.mjs";
 import { architectureSidebar, registerArchitectureDocs } from "./architecture.mjs";
 import { renderSourcesJson } from "./sources.mjs";
-import { validateLeagueKeys } from "./league-keys.mjs";
+import { optionalSegmentParams, validateLeagueKeys } from "./league-keys.mjs";
 import { espnDeprecation as resolveEspnDeprecation, parseDeprecated, parseRelated, parseSlugDoc, pyToJsNote, seeAlsoFns, validateRelated } from "./see-also.mjs";
 import {
   CONTROL_TYPES,
@@ -383,13 +383,19 @@ const mapTransform = (ep, p, api) =>
     ? { transform: checkTransform(p.transform, `${ep.short}.${p.name}`, api) }
     : {};
 
+// Does some league default this param (sdv-py league_defaults)?
+const leagueDefaulted = (ep, p) => Object.values(ep.league_defaults ?? {}).some((d) => d && p.name in d);
+
 function mapPathParams(ep, api) {
+  const optionalSegment = optionalSegmentParams(ep.path);
   return (ep.path_params ?? []).map((p) => ({
     name: p.name,
     ...(p.required === false ? { required: false } : {}),
     ...(p.default !== undefined ? { default: p.default } : {}),
     ...(p.default_from !== undefined ? { defaultFrom: p.default_from } : {}),
     ...mapTransform(ep, p, api),
+    // An explicit `null` drops the optional segment instead of taking the league default (sdv-py `group_id=None`).
+    ...(leagueDefaulted(ep, p) && optionalSegment.has(p.name) ? { nullOmits: true } : {}),
   }));
 }
 
@@ -401,7 +407,7 @@ function mapQueryParams(ep, api) {
     ...mapTransform(ep, p, api),
     // sdv-py: `None` sends nothing. A param some league defaults (league_defaults) honours an explicit
     // `null` in every league, not only the defaulted ones (athletes_index `active=None` = every athlete).
-    ...(Object.values(ep.league_defaults ?? {}).some((d) => d && p.name in d) ? { nullOmits: true } : {}),
+    ...(leagueDefaulted(ep, p) ? { nullOmits: true } : {}),
   }));
 }
 
@@ -592,7 +598,8 @@ function loadWrappers() {
       // endpoint's (the endpoint's own keys win).
       const fixedParams = { ...(doc.fixed_params ?? {}), ...(ep.fixed_params ?? {}) };
       const queryParams = mapQueryParams(ep);
-      // sdv-py league_defaults: { league prefix -> { query param -> default } }, applied over the param's own default.
+      const pathParams = mapPathParams(ep);
+      // sdv-py league_defaults: { league prefix -> { query or path param -> default } }, applied over the param's own default.
       const leagueDefaults = Object.fromEntries(Object.entries(ep.league_defaults ?? {}).map(([p, v]) => [p, { ...(v ?? {}) }]));
       const leagueExampleArgs = Object.fromEntries(Object.entries(ep.league_example_args ?? {}).map(([p, v]) => [p, { ...(v ?? {}) }]));
       if (Object.keys(leagueExampleArgs).length) LEAGUE_EXAMPLE_ARGS.set(ep.short, leagueExampleArgs);
@@ -609,6 +616,8 @@ function loadWrappers() {
         leagueExampleArgs,
         leagueDefaults,
         queryParams,
+        path: ep.path,
+        pathParams,
       });
       wrappers.push({
         short: ep.short,
@@ -622,7 +631,7 @@ function loadWrappers() {
         // sdv-py exclude_leagues: ESPN league slugs (LeagueConfig.league, not prefix) that never get this wrapper.
         ...(ep.exclude_leagues?.length ? { excludeLeagues: ep.exclude_leagues } : {}),
         path: ep.path,
-        pathParams: mapPathParams(ep),
+        pathParams,
         queryParams,
         ...(Object.keys(leagueDefaults).length ? { leagueDefaults } : {}),
         ...(Object.keys(fixedParams).length ? { fixedParams } : {}),
@@ -993,7 +1002,7 @@ function paramDescription(specKey, p, kind, apiLabel = "") {
   if (p.required === false || (kind === "path" && (p.default !== undefined || p.defaultFrom !== undefined))) bits.push("optional");
   if (p.leagueDefault && p.default === null) bits.push("not sent for this league unless you pass it");
   else if (p.default !== undefined)
-    bits.push(`default \`${p.default}\`${p.leagueDefault ? " for this league" : ""}${p.leagueDefault || p.nullOmits ? " (`null` omits it)" : ""}`);
+    bits.push(`default \`${p.default}\`${p.leagueDefault ? " for this league" : ""}${p.nullOmits ? " (`null` omits it)" : ""}`);
   else if (p.defaultFrom !== undefined) bits.push(`default from \`${p.defaultFrom}\``);
   if (y?.example !== undefined && y?.example !== null) bits.push(`e.g. \`${y.example}\``);
   return { ts, text: bits.join("; ") };
@@ -1149,7 +1158,7 @@ function renderWrittenEspnModule(league, wrappers) {
       jsdoc += ` *\n`;
     }
     for (const p of w.pathParams) {
-      jsdoc += ` * @param params.${p.name} - ${paramDoc(`espn.${w.short}`, p, "path")}.\n`;
+      jsdoc += ` * @param params.${p.name} - ${paramDoc(`espn.${w.short}`, withLeagueDefault(w, league, p), "path")}.\n`;
     }
     for (const p of w.queryParams) {
       jsdoc += ` * @param params.${p.name} - ${paramDoc(`espn.${w.short}`, withLeagueDefault(w, league, p), "query", "ESPN")}.\n`;
@@ -1721,7 +1730,7 @@ function renderFunctionBlock(league, wrapper, parserMap) {
   }
   for (const p of wrapper.pathParams) {
     const req = p.required === false || p.default !== undefined || p.defaultFrom !== undefined ? "no" : "yes";
-    rows.push([`\`{${p.name}}\``, `\`${p.name}\``, req, mdxProse(escapeCell(paramDoc(`espn.${wrapper.short}`, p, "path")))]);
+    rows.push([`\`{${p.name}}\``, `\`${p.name}\``, req, mdxProse(escapeCell(paramDoc(`espn.${wrapper.short}`, withLeagueDefault(wrapper, league, p), "path")))]);
   }
   for (const p of wrapper.queryParams) {
     const apiName = p.queryKey || p.name;

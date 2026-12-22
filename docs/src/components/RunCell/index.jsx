@@ -98,6 +98,11 @@ function resolveSelection(league, endpoint) {
  */
 function fieldsFor(sel) {
   const fields = [];
+  // a league default replaces the param default; a `null` one sends nothing (sdv-py league_defaults)
+  const leagueDefault = (p) => {
+    const ld = sel.def.leagueDefaults?.[sel.lg?.prefix];
+    return ld && Object.prototype.hasOwnProperty.call(ld, p.name) ? ld[p.name] : p.default;
+  };
   if (sel.kind === 'espn' && sel.lg && sel.lg.leagueParam) {
     fields.push({ name: 'league', required: false, def: sel.lg.league, kind: 'league' });
   }
@@ -105,7 +110,7 @@ function fieldsFor(sel) {
     fields.push({
       name: p.name,
       required: p.required !== false,
-      def: p.default,
+      def: leagueDefault(p),
       kind: 'path',
       options: ENUM_PARAMS[p.name],
     });
@@ -114,11 +119,7 @@ function fieldsFor(sel) {
     fields.push({
       name: p.name,
       required: false,
-      // a league default replaces the param default; a `null` one sends nothing (sdv-py league_defaults)
-      def: (() => {
-        const ld = sel.def.leagueDefaults?.[sel.lg?.prefix];
-        return ld && Object.prototype.hasOwnProperty.call(ld, p.name) ? ld[p.name] : p.default;
-      })(),
+      def: leagueDefault(p),
       kind: 'query',
       options: ENUM_PARAMS[p.name],
     });
