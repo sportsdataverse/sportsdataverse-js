@@ -311,7 +311,8 @@ export default {
      * @param {*} year - Year (YYYY)
      * @param {*} week - Week
      * @param {number} seasontype - Regular Season: 2, Postseason: 3 (sent with `year` or `week`; ESPN answers a web page
-     * instead of data when a year or week comes without it). The postseason poll needs `week: 1`; a year on its own gives week 1.
+     * instead of data when a year or week comes without it). Pass `week` with `year`: without it ESPN picks the week.
+     * The postseason poll needs `week: 1`.
      * @returns json
      * @example
      * const result = await sdv.cfb.getRankings({ year: 2020, week: 4 })

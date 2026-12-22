@@ -30,7 +30,7 @@ released 2026-10-04.
 
 | Source | Host | Call |
 | --- | --- | --- |
-| ESPN CDN (the espn.com rankings page data) | `cdn.espn.com/core/college-football/rankings?xhr=1[&year=&week=&seasontype=]` | `sdv.cfb.espnCfbCdnRankings({ season?, week?, season_type? })` |
+| ESPN CDN (the espn.com rankings page data) | `cdn.espn.com/core/college-football/rankings?xhr=1[&year=&week=&seasontype=]` | `sdv.cfb.espnCfbCdnRankings({ season?, week?, season_type? })` (`season_type` is required with `season` or `week`) |
 | `sportsdataverse/parsers` | (library) | `parseEndpoint('espn', 'cdn_rankings', raw)`, the parser that `parsed: true` runs |
 | `@sportsdataverse/sdvplot` | (library; bundled team index, no network) | `palette('cfb', ids, { idSystem: 'espn' })`, `logoUrl`, `onColor` |
 | `@sportsdataverse/sdvplot/export` | (library) + the logo CDN | `socialCard(svg, { aspect: '4:5' })`, `toPNG(svg, { width: 1080 })` |
