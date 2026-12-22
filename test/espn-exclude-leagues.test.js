@@ -94,7 +94,7 @@ describe('exclude_leagues validation (sdv-py validate_league_keys)', () => {
     const call = src.search(/^validateLeagueKeys\(ESPN_KEY_DECLS, leagues\);$/m); // at line start: a commented-out call fails
     load.should.be.above(-1);
     call.should.be.above(load);
-    src.should.containEql('import { validateLeagueKeys } from "./league-keys.mjs";');
+    src.should.match(/^import \{[^}]*\bvalidateLeagueKeys\b[^}]*\} from "\.\/league-keys\.mjs";$/m);
   });
 
   it('every shipped exclude_leagues entry is a slug of leagues.yaml', () => {

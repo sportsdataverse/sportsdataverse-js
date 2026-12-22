@@ -98,6 +98,11 @@ function resolveSelection(league, endpoint) {
  */
 function fieldsFor(sel) {
   const fields = [];
+  // a league default replaces the param default; a `null` one sends nothing (sdv-py league_defaults)
+  const leagueDefault = (p) => {
+    const ld = sel.def.leagueDefaults?.[sel.lg?.prefix];
+    return ld && Object.prototype.hasOwnProperty.call(ld, p.name) ? ld[p.name] : p.default;
+  };
   if (sel.kind === 'espn' && sel.lg && sel.lg.leagueParam) {
     fields.push({ name: 'league', required: false, def: sel.lg.league, kind: 'league' });
   }
@@ -105,7 +110,7 @@ function fieldsFor(sel) {
     fields.push({
       name: p.name,
       required: p.required !== false,
-      def: p.default,
+      def: leagueDefault(p),
       kind: 'path',
       options: ENUM_PARAMS[p.name],
     });
@@ -114,11 +119,7 @@ function fieldsFor(sel) {
     fields.push({
       name: p.name,
       required: false,
-      // a league default replaces the param default; a `null` one sends nothing (sdv-py league_defaults)
-      def: (() => {
-        const ld = sel.def.leagueDefaults?.[sel.lg?.prefix];
-        return ld && Object.prototype.hasOwnProperty.call(ld, p.name) ? ld[p.name] : p.default;
-      })(),
+      def: leagueDefault(p),
       kind: 'query',
       options: ENUM_PARAMS[p.name],
     });
@@ -195,7 +196,8 @@ function RunCellInner({ league, endpoint, params: seedParams, parsed, section: i
       if (f.def !== undefined && f.def !== null) out[f.name] = String(f.def);
     }
     for (const [k, v] of Object.entries(seedParams || {})) {
-      if (v !== undefined && v !== null) out[k] = String(v);
+      // an explicit null stays null: it opts out of a league default ("send nothing") until the reader types a value
+      if (v !== undefined) out[k] = v === null ? null : String(v);
     }
     return out;
   });
@@ -228,14 +230,14 @@ function RunCellInner({ league, endpoint, params: seedParams, parsed, section: i
   const method = useMemo(() => {
     if (sel.error) return '';
     const m = sel.kind === 'flat' ? flatMethodName(sel.api, sel.short) : espnMethodName(league, sel.short);
-    const entries = Object.entries(params).filter(([, v]) => v !== '' && v != null);
+    const entries = Object.entries(params).filter(([, v]) => v !== '' && v !== undefined);
     if (parsed) entries.push(['parsed', 'true']);
     if (parsed && isSummary && section) entries.push(['section', section]);
     const args = entries
       .map(([k, v]) => {
         const isBool = v === 'true' || v === 'false';
         const isNum = /^-?\d+(\.\d+)?$/.test(v);
-        return `${k}: ${isBool || isNum ? v : `'${v}'`}`;
+        return `${k}: ${v === null || isBool || isNum ? v : `'${v}'`}`;
       })
       .join(', ');
     return `await sdv.${league}.${m}(${args ? `{ ${args} }` : '{}'});`;

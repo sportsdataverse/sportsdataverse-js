@@ -58,7 +58,8 @@ export interface QueryParam {
 /**
  * A `{token}` in a path template. `required` defaults to true; a missing value
  * falls back to `default`, then to the value of another param (`defaultFrom`,
- * e.g. a competition id that defaults from the event id).
+ * e.g. a competition id that defaults from the event id). On a league the
+ * endpoint's `leagueDefaults` name it for, that value replaces `default`.
  */
 export interface PathParam {
   name: string;
@@ -67,6 +68,11 @@ export interface PathParam {
   defaultFrom?: string;
   /** sdv-py param transform applied to the resolved value (src/core/transforms.ts). */
   transform?: string;
+  /**
+   * ESPN only: some league defaults this param and it sits in an optional `[...]` segment,
+   * so a caller's explicit `null` leaves the segment out (sdv-py `group_id=None`).
+   */
+  nullOmits?: boolean;
 }
 
 /**
@@ -126,10 +132,12 @@ export interface WrapperDef {
    */
   leagueQuery?: string;
   /**
-   * ESPN only: per-league default query-param values, keyed by league prefix
+   * ESPN only: per-league default query- and path-param values, keyed by league prefix
    * (sdv-py `league_defaults`, e.g. `{ mbb: { groups: 50 } }`). Applied between a
    * caller's value (which wins) and the param's own `default`. An explicit `null`
-   * from the caller opts out of the league default (sdv-py `groups=None`): nothing is sent.
+   * from the caller opts out of the league default (sdv-py `groups=None`): nothing is sent for a
+   * query param, or for a path param in an optional `[...]` segment, which drops. A path param
+   * outside one (`season_type`) keeps the league default: its place in the URL can't be left out.
    * A `null` league default sends nothing unless the caller passes a value (sdv-py
    * `active: None` for the leagues that answer HTTP 400 to `active`).
    */
