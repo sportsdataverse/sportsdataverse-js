@@ -215,6 +215,9 @@ export async function hockeytechFetch(params: Record<string, unknown>): Promise<
   } catch {
     throw new AssetFetchError(`${where}: empty or unparseable response body`, details);
   }
+  if (typeof payload !== "object" || payload === null) {
+    throw new AssetFetchError(`${where}: answered a JSON ${payload === null ? "null" : typeof payload}, not an object or array`, details);
+  }
   const reason = hockeytechErrorReason(payload);
   if (reason) throw new AssetFetchError(`${where}: upstream error sentinel (${reason})`, details);
   return payload;

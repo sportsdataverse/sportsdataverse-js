@@ -4569,7 +4569,7 @@ function espnId(v) {
   if (typeof v === "string") return /^-?(?:0|[1-9]\d*)$/.test(v.trim()) ? v.trim() : null;
   return Number.isInteger(v) ? String(v) : null;
 }
-var text = (v) => v === null || v === void 0 ? null : String(v);
+var text = (v) => v === null || v === void 0 ? null : typeof v === "object" ? JSON.stringify(v) : String(v);
 function depthChartAthleteId(athlete) {
   const direct = espnId(athlete.id);
   if (direct !== null) return direct;

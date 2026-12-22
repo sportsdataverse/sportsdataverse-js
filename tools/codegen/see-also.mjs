@@ -81,7 +81,14 @@ export function flatDeprecation(raw, { where, short, names, dead, onDrop = () =>
   return [replacement && `use ${names.get(replacement)}() instead.`, ...note]
     .filter(Boolean)
     .join(" ")
-    .replace(/(?<![\w?&/.])(\w+)=('[^']*'|\w[\w.-]*\w|\w)|[^\s()]*\{[^\s()]*/g, (m, name, value) => (name ? `\`{ ${name}: ${jsArg(value)} }\`` : `\`${m}\``));
+    .replace(/(?<![\w?&/.])(\w+)=('[^']*'|\w[\w.-]*\w|\w)|[^\s()]*\{[^\s()]*/g, (m, name, value, at, s) => {
+      if (!name) return `\`${m}\``;
+      // the value must be the whole argument: a list, a path, an inner quote or a code span needs a rewritten note
+      if (value === "None" || s[at - 1] === "`" || !/^([.,;:)]*(\s|$))/.test(s.slice(at + m.length))) {
+        throw new Error(`${where}: deprecated.note argument ${m} has no plain JS spelling: reword the note`);
+      }
+      return `\`{ ${name}: ${jsArg(value)} }\``;
+    });
 }
 
 /** The JS control params every ESPN wrapper takes on top of its declared path / query params. */
@@ -91,7 +98,7 @@ export const CONTROL_PARAMS = Object.freeze(["parsed", "section", "league"]);
 const jsValue = (v) => ({ True: "true", False: "false" })[v.trim()] ?? v.trim();
 
 /** A bare word of a note's `name=word` as a JS string; a quoted value, a number or a boolean as JS writes it. */
-const jsArg = (v) => (/^('|-?\d+(\.\d+)?$|(True|False)$)/.test(v) ? jsValue(v) : `'${v}'`);
+const jsArg = (v) => (/^('|-?(0|[1-9]\d*)(\.\d+)?$|(True|False|true|false)$)/.test(v) ? jsValue(v) : `'${v}'`);
 
 /** One `name=value` / `'k': v` value: refused when it holds a `,` (two arguments, or a Python tuple) or is `None`. */
 function checkedValue(name, value, where) {

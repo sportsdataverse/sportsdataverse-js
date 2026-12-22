@@ -290,6 +290,12 @@ describe('codegen flatDeprecation: a flat endpoint `deprecated:` as one text', (
       .should.equal('rank by `{ sort: \'[{"a":"b c"}]\' }` (a bare `{ sort: \'points\' }` is ignored), not /x?sort=points.');
   });
 
+  it('refuses a keyword argument it cannot spell as one JS param', () => {
+    const note = (text) => () => flatDeprecation({ note: text }, opts('guids'));
+    for (const bad of ['x=None', 'ids=1,2,3', "`sort='x'`", "s='don't stop'", 'x=a/b', 'kw=S\u00fcd']) note(`pass ${bad} here.`).should.throw(/has no plain JS spelling/, bad);
+    note('pass limit=1.5, full=True (or id=007).')().should.equal("pass `{ limit: 1.5 }`, `{ full: true }` (or `{ id: '007' }`).");
+  });
+
   it('drops a sentence naming a function JS lacks, and reports it', () => {
     const dropped = [];
     flatDeprecation({ note: 'Answers 401. mlb_game_officials reads them.' }, { ...opts('guids'), onDrop: (...a) => dropped.push(a) })

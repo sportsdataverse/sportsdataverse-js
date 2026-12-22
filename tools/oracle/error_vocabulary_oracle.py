@@ -2,11 +2,10 @@
 getters do with one final HTTP answer, for test/core/error_vocabulary.test.js to
 hold sdv-js's ``request()`` (and the torvik / statcast getters) to.
 
-Each case is ``(getter, status, content-type, body)``. ``download`` is replaced by a
-stub that returns that answer, so the case runs sdv-py's own ``_check_status`` /
-``_json_body`` / ``_text_body`` path (``_codegen_runtime._get``,
-``mbb.torvik_runtime._get``, ``mlb.mlb_statcast_runtime._get``) with nothing else
-in the way. The outcome is ``{"ok": <returned value>}`` or ``{"error": <class>}``,
+Each case is ``(getter, status, content-type, body)``. A local HTTP server gives that answer,
+so the case runs sdv-py's own fetch end to end: ``dl_utils.download`` (its retries, without the
+waits, and its ``code: 404`` check) and then each getter's body rules. ``nba_stats`` gets a plain
+``requests`` transport in place of its impersonating one. The outcome is ``{"ok": <returned value>}`` or ``{"error": <class>}``,
 with py's ``ValueError`` written as sdv-js's ``InvalidParameterError``. Run it from
 sdv-py checked out at ERROR_VOCAB_PIN (tools/sdv_py_pin.py, whose shared guard
 refuses any other checkout, a dirty one, or another copy):
@@ -21,7 +20,13 @@ from __future__ import annotations
 import importlib
 import json
 import sys
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
+
+import requests
 
 JS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(JS / "tools"))
@@ -31,6 +36,8 @@ GETTERS = {
     "default": "sportsdataverse._codegen_runtime",
     "torvik": "sportsdataverse.mbb.torvik_runtime",
     "statcast": "sportsdataverse.mlb.mlb_statcast_runtime",
+    "nba_stats": "sportsdataverse.nba.nba_stats_runtime",
+    "nfl_pro": "sportsdataverse.nfl.nflpro_runtime",
 }
 JSON_CT = "application/json"
 HTML = "<html><body>Checking your browser...</body></html>"
@@ -48,7 +55,7 @@ CASES = [
     ("default", 500, JSON_CT, ""),
     *[
         (getter, 200, JSON_CT, body)
-        for getter in ("default", "statcast", "torvik")
+        for getter in GETTERS
         for body in (
             "null",
             "5",
@@ -56,9 +63,11 @@ CASES = [
             '{"code": 404, "message": "x"}',
             '{"code": 422, "message": "x"}',
             '{"code": 500, "message": "x"}',
+            '{"code": 404, "message": "x", "rows": []}',
+            '{"code": 500, "message": "x", "rows": []}',
         )
     ],
-    ("default", 200, JSON_CT, '{"code": 404, "message": "x", "rows": []}'),
+    ("default", 200, JSON_CT, '{"code": 404}'),
     ("default", 200, JSON_CT, '{"code": 1001, "message": "x"}'),
     ("torvik", 200, "text/csv", "team,adj_o\nHouston,118.2\n"),
     ("torvik", 200, "text/html", HTML),
@@ -77,26 +86,46 @@ CASES = [
 ]
 
 
-class _Resp:
-    def __init__(self, status: int, ctype: str, text: str) -> None:
-        self.status_code = status
-        self.headers = {"content-type": ctype}
-        self.text = text
-        self.content = text.encode()
+class _Answer(BaseHTTPRequestHandler):
+    """``/case/<i>`` answers ``CASES[i]``."""
 
-    def json(self):
-        return json.loads(self.text)
+    def do_GET(self) -> None:
+        _getter, status, ctype, body = CASES[int(urlsplit(self.path).path.split("/")[2])]
+        data = b"" if status in (204, 205) else body.encode()
+        self.send_response(status)
+        self.send_header("content-type", ctype)
+        self.send_header("content-length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def log_message(self, *args) -> None:
+        pass
+
+
+def _plain(url: str, params: dict, headers: dict, proxy: str | None) -> tuple[int, str]:
+    resp = requests.get(url, params=params, headers=headers, timeout=10)
+    return resp.status_code, resp.text
+
+
+#: What a getter needs beyond the url and the params; the token is a placeholder no site sees.
+EXTRA = {
+    "nba_stats": {"transport": _plain},
+    "nfl_pro": {"headers": {"Authorization": "Bearer placeholder"}},
+}
 
 
 def main() -> None:
     pin, _root = pinned_checkout(ERROR_VOCAB_PIN)
     errors = importlib.import_module("sportsdataverse.errors")
+    time.sleep = lambda *_a: None  # the retries, not their waits
+    server = ThreadingHTTPServer(("127.0.0.1", 0), _Answer)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}/case"
     out = []
-    for getter, status, ctype, body in CASES:
-        mod = importlib.import_module(GETTERS[getter])
-        mod.download = lambda *a, _r=_Resp(status, ctype, body), **k: _r
+    for i, (getter, status, ctype, body) in enumerate(CASES):
+        get = importlib.import_module(GETTERS[getter])._get
         try:
-            outcome = {"ok": mod._get("https://example.test/api/x", {})}
+            outcome = {"ok": get(f"{base}/{i}", {}, **EXTRA.get(getter, {}))}
         except (errors.NoDataError, errors.AssetFetchError) as exc:
             outcome = {"error": type(exc).__name__}
         except ValueError:

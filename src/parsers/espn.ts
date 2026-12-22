@@ -1049,8 +1049,8 @@ function espnId(v: any): string | null {
   return Number.isInteger(v) ? String(v) : null;
 }
 
-/** `v` as text, null when missing (sdv-py `_text`). */
-const text = (v: any): string | null => (v === null || v === undefined ? null : String(v));
+/** `v` as text, null when missing (sdv-py `_text`); an object or list as JSON. */
+const text = (v: any): string | null => (v === null || v === undefined ? null : typeof v === "object" ? JSON.stringify(v) : String(v));
 
 /** The athlete's id, else the one in their player-card link, else in their headshot URL (sdv-py `_athlete_id`). */
 function depthChartAthleteId(athlete: Record<string, any>): string | null {

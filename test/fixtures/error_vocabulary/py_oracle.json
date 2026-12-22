@@ -128,91 +128,187 @@
    "error": "AssetFetchError"
   },
   {
-   "getter": "statcast",
+   "getter": "default",
    "status": 200,
    "content_type": "application/json",
-   "body": "null",
-   "error": "AssetFetchError"
-  },
-  {
-   "getter": "statcast",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "5",
-   "error": "AssetFetchError"
-  },
-  {
-   "getter": "statcast",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "\"x\"",
-   "error": "AssetFetchError"
-  },
-  {
-   "getter": "statcast",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "{\"code\": 404, \"message\": \"x\"}",
+   "body": "{\"code\": 404, \"message\": \"x\", \"rows\": []}",
    "error": "NoDataError"
-  },
-  {
-   "getter": "statcast",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "{\"code\": 422, \"message\": \"x\"}",
-   "error": "InvalidParameterError"
-  },
-  {
-   "getter": "statcast",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "{\"code\": 500, \"message\": \"x\"}",
-   "error": "AssetFetchError"
-  },
-  {
-   "getter": "torvik",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "null",
-   "error": "AssetFetchError"
-  },
-  {
-   "getter": "torvik",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "5",
-   "error": "AssetFetchError"
-  },
-  {
-   "getter": "torvik",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "\"x\"",
-   "error": "AssetFetchError"
-  },
-  {
-   "getter": "torvik",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "{\"code\": 404, \"message\": \"x\"}",
-   "error": "NoDataError"
-  },
-  {
-   "getter": "torvik",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "{\"code\": 422, \"message\": \"x\"}",
-   "error": "InvalidParameterError"
-  },
-  {
-   "getter": "torvik",
-   "status": 200,
-   "content_type": "application/json",
-   "body": "{\"code\": 500, \"message\": \"x\"}",
-   "error": "AssetFetchError"
   },
   {
    "getter": "default",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 500, \"message\": \"x\", \"rows\": []}",
+   "ok": {
+    "code": 500,
+    "message": "x",
+    "rows": []
+   }
+  },
+  {
+   "getter": "torvik",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "null",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "torvik",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "5",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "torvik",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "\"x\"",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "torvik",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 404, \"message\": \"x\"}",
+   "error": "NoDataError"
+  },
+  {
+   "getter": "torvik",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 422, \"message\": \"x\"}",
+   "error": "InvalidParameterError"
+  },
+  {
+   "getter": "torvik",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 500, \"message\": \"x\"}",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "torvik",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 404, \"message\": \"x\", \"rows\": []}",
+   "error": "NoDataError"
+  },
+  {
+   "getter": "torvik",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 500, \"message\": \"x\", \"rows\": []}",
+   "ok": {
+    "code": 500,
+    "message": "x",
+    "rows": []
+   }
+  },
+  {
+   "getter": "statcast",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "null",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "statcast",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "5",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "statcast",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "\"x\"",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "statcast",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 404, \"message\": \"x\"}",
+   "error": "NoDataError"
+  },
+  {
+   "getter": "statcast",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 422, \"message\": \"x\"}",
+   "error": "InvalidParameterError"
+  },
+  {
+   "getter": "statcast",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 500, \"message\": \"x\"}",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "statcast",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 404, \"message\": \"x\", \"rows\": []}",
+   "error": "NoDataError"
+  },
+  {
+   "getter": "statcast",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 500, \"message\": \"x\", \"rows\": []}",
+   "ok": {
+    "code": 500,
+    "message": "x",
+    "rows": []
+   }
+  },
+  {
+   "getter": "nba_stats",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "null",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "nba_stats",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "5",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "nba_stats",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "\"x\"",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "nba_stats",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 404, \"message\": \"x\"}",
+   "error": "NoDataError"
+  },
+  {
+   "getter": "nba_stats",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 422, \"message\": \"x\"}",
+   "error": "InvalidParameterError"
+  },
+  {
+   "getter": "nba_stats",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 500, \"message\": \"x\"}",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "nba_stats",
    "status": 200,
    "content_type": "application/json",
    "body": "{\"code\": 404, \"message\": \"x\", \"rows\": []}",
@@ -221,6 +317,84 @@
     "message": "x",
     "rows": []
    }
+  },
+  {
+   "getter": "nba_stats",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 500, \"message\": \"x\", \"rows\": []}",
+   "ok": {
+    "code": 500,
+    "message": "x",
+    "rows": []
+   }
+  },
+  {
+   "getter": "nfl_pro",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "null",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "nfl_pro",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "5",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "nfl_pro",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "\"x\"",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "nfl_pro",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 404, \"message\": \"x\"}",
+   "error": "NoDataError"
+  },
+  {
+   "getter": "nfl_pro",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 422, \"message\": \"x\"}",
+   "error": "InvalidParameterError"
+  },
+  {
+   "getter": "nfl_pro",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 500, \"message\": \"x\"}",
+   "error": "AssetFetchError"
+  },
+  {
+   "getter": "nfl_pro",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 404, \"message\": \"x\", \"rows\": []}",
+   "error": "NoDataError"
+  },
+  {
+   "getter": "nfl_pro",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 500, \"message\": \"x\", \"rows\": []}",
+   "ok": {
+    "code": 500,
+    "message": "x",
+    "rows": []
+   }
+  },
+  {
+   "getter": "default",
+   "status": 200,
+   "content_type": "application/json",
+   "body": "{\"code\": 404}",
+   "error": "NoDataError"
   },
   {
    "getter": "default",

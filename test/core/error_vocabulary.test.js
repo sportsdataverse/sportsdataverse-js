@@ -16,6 +16,8 @@ import { torvikGet } from '../../dist/core/torvik_runtime.js';
 import { statcastGet } from '../../dist/core/statcast_runtime.js';
 import { on3Get, mlsGet, nwslGet } from '../../dist/core/keyless_runtime.js';
 import { pffApiGet } from '../../dist/core/pff_api_runtime.js';
+import { axiosTransport } from '../../dist/core/transport.js';
+import { nflProGet } from '../../dist/core/nfl_pro_runtime.js';
 import { nbaStatsGet } from '../../dist/core/nba_stats_runtime.js';
 
 // The error vocabulary of a final HTTP answer, for every family, through the real
@@ -264,11 +266,16 @@ describe('error vocabulary: py parity (the sdv-py _get on the same wire answer)'
       default: (url) => get(url, { family: 'mlb' }),
       torvik: (url) => torvikGet(url),
       statcast: (url) => statcastGet(url),
+      nba_stats: (url) => nbaStatsGet(url, { family: 'nba_stats' }),
+      nfl_pro: (url) => nflProGet(url, { family: 'nfl_pro', headers: { Authorization: 'Bearer placeholder' } }),
     };
+    configure({ transport: { nba_stats: axiosTransport } }); // its default impersonates a browser
     const got = [];
     const want = [];
     for (const [i, c] of oracle.cases.entries()) {
       const o = await outcome(() => getters[c.getter](`${base}/case/${i}`));
+      // torvikGet hands its parsers the text of a JSON body, sdv-py's getter the decoded one
+      if (c.getter === 'torvik' && c.content_type === 'application/json' && 'ok' in o) o.ok = JSON.parse(o.ok);
       const label = `${c.getter} ${c.status} ${c.content_type} ${JSON.stringify(c.body.slice(0, 24))}`;
       got.push([label, o]);
       want.push([label, 'error' in c ? { error: c.error } : { ok: c.ok }]);

@@ -239,8 +239,14 @@ describe('core/request: retry + classification', () => {
     await answer(body).should.be.rejectedWith(NoDataError);
     for (const code of [400, 422]) await answer({ code, message: 'x' }).should.be.rejectedWith(InvalidParameterError);
     await answer({ code: 503, message: 'x' }).should.be.rejectedWith(AssetFetchError);
-    // a code beside data, a business code and a text code are data (sdv-py `_error_envelope_code`)
-    for (const data of [{ code: 404 }, { code: 404, message: 'x', rows: [] }, { code: 1001, message: 'x' }, { code: '404', message: 'x' }]) {
+    // code 404 is "no data" beside other keys too (sdv-py `no_espn_data`), but not where py has its own transport
+    for (const data of [{ code: 404 }, { code: 404, message: 'x', rows: [] }]) {
+      await answer(data).should.be.rejectedWith(NoDataError);
+      configure({ transport: { sports247: fakeTransport({ status: 200, data }) } });
+      (await request('sports247', GET())).should.eql(data);
+    }
+    // another code beside data, a business code and a text code are data
+    for (const data of [{ code: 500, message: 'x', rows: [] }, { code: 1001, message: 'x' }, { code: '404', message: 'x' }]) {
       (await answer(data)).should.eql(data);
     }
   });
@@ -263,6 +269,7 @@ describe('core/request: retry + classification', () => {
     for (const status of [400, 200]) {
       await at(ESPN, 'getLeadersAllTime not supported for x', status).should.be.rejectedWith(NoDataError);
       await at(ESPN, "'active' query param not supported for sport/league", status).should.be.rejectedWith(InvalidParameterError);
+      await at(ESPN, { detail: 'x not supported' }, status).should.be.rejectedWith(NoDataError);
       await at('https://notespn.com/v2/x', 'x not supported', status).should.be.rejectedWith(InvalidParameterError);
     }
   });

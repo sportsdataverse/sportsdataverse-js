@@ -187,8 +187,8 @@ throws one vocabulary (`src/core/errors.ts`, all under `SdvError`):
 
 | Error | Meaning |
 |---|---|
-| `NoDataError` | the fetch worked and there is nothing there (HTTP 404, ESPN `{ code: 404 }`) |
-| `AssetFetchError` | the fetch failed — 403 / 429 / 5xx after retries, a network error, an empty or non-JSON 2xx body; the answer is unknown |
+| `NoDataError` | the fetch worked and there is nothing there (HTTP 404, a 2xx body with `code: 404`, an ESPN 400 that says "not supported") |
+| `AssetFetchError` | the fetch failed — 403 / 429 / 5xx after retries, a network error, an empty, non-JSON or bare-scalar 2xx body; the answer is unknown |
 | `InvalidParameterError` | HTTP 400 / 422: the call as made can never succeed; never retried |
 | `SeasonNotFoundError` | a season outside what the source supports |
 | `TransportUnavailableError` | an optional peer (`impit`, `playwright`) is missing |

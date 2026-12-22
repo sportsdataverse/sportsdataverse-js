@@ -10,7 +10,7 @@
 
 import { registerFamilyDefaults, DEFAULT_RETRY_STATUSES } from "./config.js";
 import { AssetFetchError, TransportUnavailableError } from "./errors.js";
-import { request } from "./request.js";
+import { checkJsonData, request } from "./request.js";
 import { createImpersonatingTransport, mergeHeaders, type Transport } from "./transport.js";
 
 const IMPIT_HINT =
@@ -95,6 +95,7 @@ export async function nbaStatsGet(
   } catch {
     payload = undefined;
   }
+  if (payload !== undefined) checkJsonData(config.family, url, 200, payload);
   if (!payload || typeof payload !== "object" || Object.keys(payload as object).length === 0) {
     throw new AssetFetchError(
       `${config.family}: blank, undecodable or empty body (likely a throttled reply, not "no data"): ${url}`,

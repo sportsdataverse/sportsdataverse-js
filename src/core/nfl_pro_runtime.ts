@@ -26,7 +26,7 @@ import { isDeepStrictEqual } from "node:util";
 import { bearerAuth, credentialKey } from "./auth.js";
 import { registerFamilyDefaults, resolveFamily } from "./config.js";
 import { AssetFetchError, InvalidParameterError, SdvError, TransportUnavailableError, redactSecrets } from "./errors.js";
-import { request } from "./request.js";
+import { checkJsonData, request } from "./request.js";
 import { headerValue, mergeHeaders } from "./transport.js";
 import { NFL_PRO_COLLECTION_KEYS } from "../parsers/nfl_pro.js";
 
@@ -480,11 +480,14 @@ export async function nflProGet(
     const s = typeof text === "string" ? text : "";
     // request() hands an empty 200 to classifyError; a 204 / 205 arrives here as "" (sdv-py: both raise)
     if (!s.trim()) throw rejectedParams(url, 204);
+    let body: unknown;
     try {
-      return JSON.parse(s);
+      body = JSON.parse(s);
     } catch (err) {
       throw new AssetFetchError(`${FAMILY}: HTTP 200 with a non-JSON body: ${url}`, { url, status: 200, cause: err });
     }
+    checkJsonData(config.family, url, 200, body);
+    return body;
   };
 
   const first = await fetchPage(clean);

@@ -222,6 +222,35 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
     parse_draft_rounds({ items: [{ number: 1, picks: [{ pick: 1, traded: false }] }] })[0].should.containEql({ traded: false, 'athlete_$ref': null });
   });
 
+  it('every text column of the typed parsers is text or null, whatever ESPN sends', () => {
+    const typed = ['core_leaders', 'statistics_league', 'site_draft', 'draft_rounds', 'event_play_personnel', 'league_calendar', 'athlete_career_stats', 'athlete_vs_athlete', 'season_qbr', 'team_depthcharts'];
+    // the payload with every text cell a number (links and ids aside)
+    const numbered = (v, k) =>
+      Array.isArray(v) ? v.map((x) => numbered(x, k))
+        : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([key, x]) => [key, numbered(x, key)]))
+          : typeof v === 'string' && !/^http|~a:/.test(v) && !/^id$|Id$/.test(k ?? '') ? 5 : v;
+    let checked = 0;
+    for (const stem of typed) {
+      const fn = `parse_${stem}`;
+      const doc = parseYaml(readFileSync(new URL(`../../tools/codegen/schemas/espn/${stem}.yaml`, import.meta.url), 'utf8'));
+      const frames = doc.frames ?? [{ section: '', columns: doc.columns }];
+      for (const file of captures.filter((f) => oracle[f].parser === fn)) {
+        const [before, after] = [load(file), numbered(load(file))].map((p) => withWarnings(() => tablesOf(PARSERS[fn](p)))[0]);
+        for (const { section, columns } of frames) {
+          for (const { name } of columns.filter((c) => c.type === 'character')) {
+            const cells = after[section].map((r) => r[name]);
+            cells.filter((c) => c !== null && typeof c !== 'string').should.eql([], `${file} ${section} ${name}`);
+            if (before[section].some((r) => r[name] !== null)) cells.some((c) => c !== null).should.be.true(`${file} ${section} ${name} emptied`);
+            checked++;
+          }
+        }
+      }
+    }
+    checked.should.be.above(80);
+    // an object is JSON, never "[object Object]"
+    parse_site_draft({ picks: [{ status: { id: 1 } }] })[0].pick_status.should.equal('{"id":1}');
+  });
+
   it('parse_team_depthcharts recovers a missing athlete id and keeps the depth of a malformed slot', () => {
     const chart = (athletes, group = {}) => parse_team_depthcharts({ depthchart: [{ ...group, positions: { wr1: { position: {}, athletes } } }] });
     // a team id is ESPN's own spelling or null, never a blank

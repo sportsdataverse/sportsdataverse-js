@@ -391,6 +391,16 @@ describe('recruiting (api.247sports.com): deprecated', () => {
     seen[0].should.match(/^recruiting_teams\(\) is deprecated: use sdv\.sports247\.sports247_teams\(\)/);
     seen[1].should.match(/^recruiting_coaches\(\) is deprecated/);
   });
+
+  it('the warning of a renamed wrapper names the function the caller used', async () => {
+    configure({ transport: async (req) => ({ status: 200, headers: {}, data: {}, url: req.url }) });
+    try {
+      const seen = await captureWarnings(() => sdv.nhl.nhl_where_to_watch());
+      seen[0].message.should.startWith('nhl_where_to_watch() is deprecated: use nhl_postal_lookup() instead.');
+    } finally {
+      resetConfig();
+    }
+  });
 });
 
 describe('sports247: kept off the docs playground', () => {

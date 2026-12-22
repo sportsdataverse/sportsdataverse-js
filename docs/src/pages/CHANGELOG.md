@@ -68,7 +68,7 @@ _Mirrors sdv-py #1677_
 
 #### An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`
 
-- **All JSON APIs:** a 2xx answer whose body is exactly `{ code, message }` with a 4xx / 5xx `code` is an error and rejects as that status would: `NoDataError` for 404, `InvalidParameterError` for 400 / 422, `AssetFetchError` otherwise. A bare `null`, number, string or boolean rejects with `AssetFetchError`. Outside ESPN both came back as data (ESPN's `code: 404` body already rejected). Mirrors sdv-py's `_json_data`.
+- **All JSON APIs:** a 2xx answer whose body is exactly `{ code, message }` with a 4xx / 5xx `code` is an error and rejects as that status would: `NoDataError` for 404, `InvalidParameterError` for 400 / 422, `AssetFetchError` otherwise. A bare `null`, number, string or boolean rejects with `AssetFetchError`. Any other object with `code: 404` is `NoDataError` too, except on `nba_stats`, `wnba_stats` and `sports247`. An error body used to come back as data (except ESPN's `code: 404`), and so did a bare `null`, number or boolean outside ESPN. Mirrors sdv-py's `_json_data` and `no_espn_data`. HockeyTech, whose errors have their own shape, takes the bare-scalar rule only.
 - **ESPN:** an HTTP 400 that says the resource is "not supported" (all-time leaders in a sport that has none) rejects with `NoDataError`, not `InvalidParameterError`. A 400 about a query param stays `InvalidParameterError`.
 
 ### Changed
