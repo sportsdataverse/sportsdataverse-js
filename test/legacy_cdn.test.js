@@ -152,6 +152,15 @@ describe('legacy getPlayByPlay / getBoxScore / getRankings: via the vendored CDN
       ['https://cdn.espn.com/core/college-football/rankings', { xhr: 1 }],
     ]);
   });
+
+  it('cfb.getRankings rejects week 0, which ESPN would answer with its latest poll', async () => {
+    const calls = cdn(answer(capture('rankings_cfb')));
+    for (const week of [0, '0']) {
+      const err = await sdv.cfb.getRankings({ year: 2024, week }).then(() => null, (e) => e);
+      (err instanceof RangeError).should.equal(true);
+    }
+    calls.length.should.equal(0);
+  });
 });
 
 describe('CDN: a 2xx non-JSON body (the HTTP 202 HTML bot challenge) is a failed fetch, never "no data"', () => {

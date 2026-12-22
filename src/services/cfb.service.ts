@@ -314,11 +314,13 @@ export default {
      * instead of data when a year or week comes without it). Pass `week` with `year`: without it ESPN picks the week.
      * The postseason poll needs `week: 1`.
      * @returns json
+     * @throws {RangeError} When `week` is 0: polls start at week 1, and ESPN answers week 0 with its latest poll.
      * @example
      * const result = await sdv.cfb.getRankings({ year: 2020, week: 4 })
      */
     getRankings: async function ({ year, week, seasontype = 2 }: { year?: number | string | null; week?: number | string | null; seasontype?: number }) {
         // via espn_cfb_cdn_rankings (https; core request layer + error vocabulary)
+        if (week === 0 || week === '0') throw new RangeError("getRankings: week must be 1 or higher (ESPN answers week 0 with its latest poll)");
         const season_type = year || week ? seasontype : undefined;
         const res = { data: (await espnCfbCdnRankings({ season: year || undefined, week: week || undefined, season_type })) };
         return res.data;
