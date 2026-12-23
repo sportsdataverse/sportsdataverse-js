@@ -109,6 +109,25 @@ function selectDef(league, id) {
   return def ? { kind: 'espn', def, short } : null;
 }
 
+/**
+ * Why the selected endpoint is deprecated here, or null: the text the wrapper warns with
+ * (a flat def's `deprecated`; for ESPN, `deprecationReason` in src/core/espn.ts).
+ */
+function noticeFor(league, sel) {
+  if (!sel) return null;
+  if (sel.kind === 'flat') return sel.def.deprecated || null;
+  const leagueNote = league.deprecatedApis?.[sel.def.family];
+  const ep = sel.def.deprecation;
+  if (!ep) return leagueNote || null;
+  const target = espnEndpointsFor(league).find((e) => e.short === ep.replacement);
+  const current = target && !league.deprecatedApis?.[target.family];
+  return [
+    current && `Use ${espnMethodName(league.prefix, target.short)}() instead.`,
+    leagueNote,
+    ep.note,
+  ].filter(Boolean).join(' ') || null;
+}
+
 /** Does this selection's parse take `section` (the summary dispatcher, or a flat multi-table parser)? */
 function selHasSections(sel) {
   if (!sel) return false;
@@ -248,6 +267,7 @@ export default function Playground() {
   const [selId, setSelId] = useState(init?.selId || espnId('scoreboard'));
   const sel = useMemo(() => selectDef(league, selId), [league, selId]);
   const hasParser = useMemo(() => selHasParser(sel), [sel]);
+  const notice = useMemo(() => noticeFor(league, sel), [league, sel]);
 
   const fields = useMemo(() => fieldsFor(league, sel), [league, sel]);
   const [params, setParams] = useState(
@@ -533,6 +553,12 @@ export default function Playground() {
               />
             </label>
           ))}
+        </div>
+      )}
+
+      {notice && (
+        <div className={clsx('alert alert--warning', styles.notice)} role="note">
+          <strong>Deprecated.</strong> {notice}
         </div>
       )}
 

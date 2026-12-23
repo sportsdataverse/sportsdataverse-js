@@ -50,8 +50,8 @@ Flat (non-ESPN) wrappers for the Yahoo Sports scoreboard/boxscore feed. Host: `h
 
 | Method | HTTP | Path params | Query params | Parser | Auth |
 |---|---|---|---|---|---|
-| `yahoo_scores_boxscore` / `yahooScoresBoxscore` | `https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` | `game_id`\* | `lang`, `region`, `tz`, `v`, `polling` | `parse_yahoo_scores_boxscore` | — |
-| `yahoo_scores_scoreboard` / `yahooScoresScoreboard` | `https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` | — | `lang`, `region`, `tz`, `leagues`, `week`, `season`, `conferences`, `count`, `v` | `parse_yahoo_scores_scoreboard` | — |
+| `yahoo_scores_boxscore` / `yahooScoresBoxscore` — **deprecated:** Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player in its raw payload (data.games[].awayTeamLineup / homeTeamLineup; its parsed rows are the position list), not the full box. | `https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` | `game_id`\* | `lang`, `region`, `tz`, `v`, `polling` | `parse_yahoo_scores_boxscore` | — |
+| `yahoo_scores_scoreboard` / `yahooScoresScoreboard` — **deprecated:** use sdv.yahoo.yahoo_scoreboard_game() instead, one game_id a call; sdv.yahoo.yahoo_league_game_ids_by_date() lists a league's game ids. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. | `https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` | — | `lang`, `region`, `tz`, `leagues`, `week`, `season`, `conferences`, `count`, `v` | `parse_yahoo_scores_scoreboard` | — |
 
 ### Returns — `yahoo_scores_boxscore` / `yahooScoresBoxscore`
 

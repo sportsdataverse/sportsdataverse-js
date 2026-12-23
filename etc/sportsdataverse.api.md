@@ -85223,7 +85223,9 @@ export interface YahooWrappers {
     yahoo_polymarket_game: Wrapper<Row[], YahooPolymarketGameParams>;
     yahoo_racing_schedule: Wrapper<Row[], YahooRacingScheduleParams>;
     yahoo_scoreboard_game: Wrapper<Row[], YahooScoreboardGameParams>;
+    // @deprecated
     yahoo_scores_boxscore: Wrapper<Row[], YahooScoresBoxscoreParams>;
+    // @deprecated
     yahoo_scores_scoreboard: Wrapper<Row[], YahooScoresScoreboardParams>;
     yahoo_season_stats_football_defense_ncaaf: Wrapper<Row[], YahooSeasonStatsFootballDefenseNcaafParams>;
     yahoo_season_stats_football_kicking_ncaaf: Wrapper<Row[], YahooSeasonStatsFootballKickingNcaafParams>;
@@ -85544,7 +85546,9 @@ export interface YahooWrappers {
     yahooPolymarketGame: Wrapper<Row[], YahooPolymarketGameParams>;
     yahooRacingSchedule: Wrapper<Row[], YahooRacingScheduleParams>;
     yahooScoreboardGame: Wrapper<Row[], YahooScoreboardGameParams>;
+    // @deprecated
     yahooScoresBoxscore: Wrapper<Row[], YahooScoresBoxscoreParams>;
+    // @deprecated
     yahooScoresScoreboard: Wrapper<Row[], YahooScoresScoreboardParams>;
     yahooSeasonStatsFootballDefenseNcaaf: Wrapper<Row[], YahooSeasonStatsFootballDefenseNcaafParams>;
     yahooSeasonStatsFootballKickingNcaaf: Wrapper<Row[], YahooSeasonStatsFootballKickingNcaafParams>;

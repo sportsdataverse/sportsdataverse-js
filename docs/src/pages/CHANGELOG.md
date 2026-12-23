@@ -169,6 +169,10 @@ _Mirrors sdv-py #1677_
 
 ### Deprecated
 
+#### The Yahoo scoreboard and box score on the retired feed
+
+- `yahoo_scores_scoreboard` and `yahoo_scores_boxscore` are marked deprecated, like `yahoo_editorial_*` on the same feed: Yahoo switched it off on 2026-11-20 and every league answers 404. Use `yahoo_scoreboard_game` for one game's score, with the ids from `yahoo_league_game_ids_by_date`. The raw `yahoo_playbook_boxscore` payload has up to 12 headline stats a player; Yahoo no longer serves the full box. The playground preset for the feed is gone, and the playground now shows a deprecated endpoint's notice above its call.
+
 #### Dead ESPN, MLB and NHL routes (mirrors sdv-py #1676)
 
 - **ESPN Core v2:** `season_draft_round_picks` (use `season_draft_rounds`), `season_freeagents` (use `transactions`), `game_scoringplays` (use `summary`), `player_records`, `player_notes` and `league_notes`. **ESPN Site v2:** `calendar` (use `league_calendar`) and `player_info` (use `player_core`). ESPN answered each with 404, 400 or no rows in every league sdv-py probed (2026-12-15).

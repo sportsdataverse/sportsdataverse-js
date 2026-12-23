@@ -356,14 +356,15 @@ describe('recruiting (api.247sports.com): deprecated', () => {
     named.length.should.equal(12);
     named.every((n) => sports247.has(n)).should.be.true();
     recruiting.filter((w) => /no sports247 equivalent/.test(w.deprecated)).length.should.equal(13);
-    // fox: the 5 dead routes sdv-py dropped (test/parsers/fox_bifrost.test.js); yahoo: the 2 editorial
-    // routes Yahoo switched off (test/vendor.test.js); mlb / nhl: routes sdv-py measured refused or empty
+    // fox: the 5 dead routes sdv-py dropped (test/parsers/fox_bifrost.test.js); yahoo: both names of the 2
+    // editorial routes Yahoo switched off (test/vendor.test.js); mlb / nhl: routes sdv-py measured refused or empty
     FLAT_WRAPPERS.filter((w) => !['recruiting', 'fox'].includes(w.api) && w.deprecated)
       .map((w) => `${w.api}.${w.short}`)
       .should.eql([
         'mlb.analytics_games', 'mlb.analytics_guids', 'mlb.game_guids', 'mlb.play_analytics', 'mlb.play_context_metrics_averages',
         'mlb.game_color', 'mlb.game_color_diff', 'mlb.game_color_timestamps', 'mlb.umpire_games', 'mlb.stats_metrics',
-        'nhl_api_web.where_to_watch', 'nhl_records.skater_career_leaders', 'yahoo.editorial_boxscore', 'yahoo.editorial_scoreboard',
+        'nhl_api_web.where_to_watch', 'nhl_records.skater_career_leaders',
+        'yahoo_scores.boxscore', 'yahoo_scores.scoreboard', 'yahoo.editorial_boxscore', 'yahoo.editorial_scoreboard',
       ]);
   });
 

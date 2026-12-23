@@ -74,6 +74,12 @@
   box-shadow: 0 0 0 2px var(--ifm-color-primary-lightest);
 }
 
+.notice {
+  margin-top: 1.1rem;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
 .codeBlock {
   display: flex;
   align-items: flex-start;

@@ -137,7 +137,7 @@ npm run pack:check      # npm pack, then attw + publint --strict against that ta
 - **Local docs build gotcha (Windows dev box):** `@swc/html`'s native addon refuses to load
   here, so `cd docs && npx docusaurus build` fails in the HTML minimizer. Build through a
   throwaway wrapper config that spreads the real one and sets `future.faster` to the flag
-  object with every flag `true` except `swcHtmlMinimizer: false`; delete the wrapper before
+  object with `swcHtmlMinimizer: false`; delete the wrapper before
   committing (CI and Vercel build the real config). `npx docusaurus serve --port 3005
   --config <wrapper>` serves the result for screenshots.
 - `prepare` / `prepublishOnly` build `dist/`; only `dist/` is published (`files:

@@ -37,3 +37,10 @@ describe('docs: llms.txt plugin is configured', () => {
     }
   });
 });
+
+describe('docs: the build fits the 8 GB Vercel container', () => {
+  it("keeps Rspack's persistent cache off (it holds over 2 GB; the deploy ran out of memory)", () => {
+    config.should.match(/rspackPersistentCache:\s*false/);
+    config.should.not.match(/faster:\s*true,/);
+  });
+});
