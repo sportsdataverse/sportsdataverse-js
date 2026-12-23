@@ -265,18 +265,6 @@ export const EXAMPLES = [
     params: { league: 'ncaaf' },
     parsed: true,
   },
-  {
-    id: 'yahoo-editorial-scoreboard',
-    sport: 'Yahoo',
-    label: 'Yahoo — editorial scoreboard (NFL)',
-    blurb:
-      "Yahoo's editorial scoreboard feed (api-secure.sports.yahoo.com). Pass a " +
-      '`leagues` slug (nfl / nba / mlb …); region/tz/count default out. Parsed.',
-    league: 'yahoo',
-    endpoint: 'flat:yahoo_scores:scoreboard',
-    params: { leagues: 'nfl' },
-    parsed: true,
-  },
   // No 247Sports preset: `sdv.sports247` needs a browser-impersonating TLS
   // client, which the playground proxy is not, and `recruiting` is deprecated.
 ];

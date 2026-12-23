@@ -51,7 +51,8 @@ const BOXSCORE_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_yahoo_scores_boxscore",
-  "returnsSchema": "native/yahoo_scores/boxscore"
+  "returnsSchema": "native/yahoo_scores/boxscore",
+  "deprecated": "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player, not the full box."
 };
 
 /**
@@ -69,9 +70,13 @@ const BOXSCORE_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooScoresBoxscore({ game_id: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports-scores
+ * @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player, not the full box.
  */
 export const yahooScoresBoxscore: Wrapper<Row[], YahooScoresBoxscoreParams> = (params: WrapperParams = {}) => callFlat(BOXSCORE_DEF, params);
-/** snake_case alias of {@link yahooScoresBoxscore} (py/R parity). */
+/**
+ * snake_case alias of {@link yahooScoresBoxscore} (py/R parity).
+ * @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player, not the full box.
+ */
 export const yahoo_scores_boxscore = yahooScoresBoxscore;
 
 const SCOREBOARD_DEF: WrapperDef = {
@@ -126,7 +131,8 @@ const SCOREBOARD_DEF: WrapperDef = {
     }
   ],
   "parser": "parse_yahoo_scores_scoreboard",
-  "returnsSchema": "native/yahoo_scores/scoreboard"
+  "returnsSchema": "native/yahoo_scores/scoreboard",
+  "deprecated": "use sdv.yahoo.yahoo_scoreboard_game() instead. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears."
 };
 
 /**
@@ -147,7 +153,11 @@ const SCOREBOARD_DEF: WrapperDef = {
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooScoresScoreboard({});
  * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports-scores
+ * @deprecated use sdv.yahoo.yahoo_scoreboard_game() instead. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears.
  */
 export const yahooScoresScoreboard: Wrapper<Row[], YahooScoresScoreboardParams> = (params: WrapperParams = {}) => callFlat(SCOREBOARD_DEF, params);
-/** snake_case alias of {@link yahooScoresScoreboard} (py/R parity). */
+/**
+ * snake_case alias of {@link yahooScoresScoreboard} (py/R parity).
+ * @deprecated use sdv.yahoo.yahoo_scoreboard_game() instead. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears.
+ */
 export const yahoo_scores_scoreboard = yahooScoresScoreboard;

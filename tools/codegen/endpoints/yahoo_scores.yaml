@@ -1,5 +1,9 @@
 # Yahoo Sports scoreboard/boxscore feed (api-secure.sports.yahoo.com/v1/editorial/s).
 #
+# RETIRED: Yahoo switched the feed off on 2026-11-20 and every league answers 404, so both endpoints carry
+# `deprecated:`, like the two `editorial_*` names on the same feed in overlay/yahoo.yaml. Remove them together
+# in the next major. The parsers stay until then: the `editorial_*` names use them.
+#
 # AUTO-EMITTED skeleton from sdv-swagger/yahoo-sports-editorial.openapi.yaml via
 #   node tools/codegen/from-openapi.mjs <spec> --api yahoo_scores
 # then HAND-CLEANED: trimmed the verbose operationId stems
@@ -31,6 +35,7 @@ host: https://api-secure.sports.yahoo.com
 endpoints:
 - short: boxscore
   path: /v1/editorial/s/boxscore/{game_id}
+  deprecated: "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player, not the full box."
   parser: parse_yahoo_scores_boxscore
   returns_schema: native/yahoo_scores/boxscore
   path_params:
@@ -43,6 +48,7 @@ endpoints:
   - {name: polling, query_key: polling}
 - short: scoreboard
   path: /v1/editorial/s/scoreboard
+  deprecated: "use sdv.yahoo.yahoo_scoreboard_game() instead. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears."
   parser: parse_yahoo_scores_scoreboard
   returns_schema: native/yahoo_scores/scoreboard
   extra_params:

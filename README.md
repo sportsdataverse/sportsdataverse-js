@@ -76,7 +76,7 @@ and `playwright` (the NFL Pro email / password login).
 | On3 | `api.on3.com` | `on3` 78 | `sdv.on3` | none |
 | CBS Sports | `api.cbssports.com/napi` | `cbs` 82 | `sdv.cbs` | none |
 | Fox Sports | `api.foxsports.com` | `fox` 38 | `sdv.fox` | public `apikey`, defaulted |
-| Yahoo Sports | `graphite-secure.sports.yahoo.com`, `api-secure.sports.yahoo.com` | `yahoo` 107 · `yahoo_scores` 2 | `sdv.yahoo` | none |
+| Yahoo Sports | `graphite-secure.sports.yahoo.com`, `api-secure.sports.yahoo.com` | `yahoo` 107 (2 deprecated) · `yahoo_scores` 2 (deprecated: the feed is off) | `sdv.yahoo` | none |
 | HockeyTech / LeagueStat | `lscluster.hockeytech.com` | `hockeytech` 16 + shifts / TOI / Corsi analytics | `sdv.hockeytech` (PWHL, AHL, OHL, WHL, QMJHL + 15 more: 20 leagues) | none (per-league public keys) |
 | Release datasets | GitHub release parquet (`sportsdataverse-data`, nflverse) | 441 `load*` loaders | `sdv.cfb` 97 · `nba` 65 · `nfl` 64 · `wnba` 43 · `mlb` 41 · `nhl` 38 · `mbb` 36 · `wbb` 36 · `pwhl` 21 | none |
 

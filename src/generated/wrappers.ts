@@ -14121,7 +14121,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_yahoo_scores_boxscore",
-    "returnsSchema": "native/yahoo_scores/boxscore"
+    "returnsSchema": "native/yahoo_scores/boxscore",
+    "deprecated": "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player, not the full box."
   },
   {
     "short": "scoreboard",
@@ -14175,7 +14176,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_yahoo_scores_scoreboard",
-    "returnsSchema": "native/yahoo_scores/scoreboard"
+    "returnsSchema": "native/yahoo_scores/scoreboard",
+    "deprecated": "use sdv.yahoo.yahoo_scoreboard_game() instead. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears."
   },
   {
     "short": "oly_medal_count",
