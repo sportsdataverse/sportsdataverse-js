@@ -9,7 +9,7 @@ module.exports = {
   // faster's worker-thread SSG requires: all of `v4: true` would also turn MDX
   // HTML comments in the guides into compile errors.
   // These are every flag `faster: true` sets, with rspackPersistentCache off: the
-  // cache holds over 2 GB of memory (measured peak 8.9 GB with it, 6.4 GB without),
+  // cache holds over 2 GB of memory (measured peak 8.9 GB with it, 6.4 to 7.0 GB without),
   // which put the build back over that ceiling. The pages come out identical.
   future: {
     v4: { removeLegacyPostBuildHeadAttribute: true },
