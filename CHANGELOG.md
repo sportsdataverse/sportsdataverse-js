@@ -175,7 +175,7 @@ _Mirrors sdv-py #1677_
 
 #### The Yahoo scoreboard and box score on the retired feed
 
-- `yahoo_scores_scoreboard` and `yahoo_scores_boxscore` are marked deprecated, like `yahoo_editorial_*` on the same feed: Yahoo switched it off on 2026-11-20 and every league answers 404. Use `yahoo_scoreboard_game` for scores. `yahoo_playbook_boxscore` has up to 12 headline stats a player; Yahoo no longer serves the full box. The playground preset for the feed is gone.
+- `yahoo_scores_scoreboard` and `yahoo_scores_boxscore` are marked deprecated, like `yahoo_editorial_*` on the same feed: Yahoo switched it off on 2026-11-20 and every league answers 404. Use `yahoo_scoreboard_game` for one game's score, with the ids from `yahoo_league_game_ids_by_date`. The raw `yahoo_playbook_boxscore` payload has up to 12 headline stats a player; Yahoo no longer serves the full box. The playground preset for the feed is gone, and the playground now shows a deprecated endpoint's notice above its call.
 
 #### Dead ESPN, MLB and NHL routes (mirrors sdv-py #1676)
 

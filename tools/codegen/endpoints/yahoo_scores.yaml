@@ -35,7 +35,7 @@ host: https://api-secure.sports.yahoo.com
 endpoints:
 - short: boxscore
   path: /v1/editorial/s/boxscore/{game_id}
-  deprecated: "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player, not the full box."
+  deprecated: "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player in its raw payload (data.games[].awayTeamLineup / homeTeamLineup; its parsed rows are the position list), not the full box."
   parser: parse_yahoo_scores_boxscore
   returns_schema: native/yahoo_scores/boxscore
   path_params:
@@ -48,7 +48,7 @@ endpoints:
   - {name: polling, query_key: polling}
 - short: scoreboard
   path: /v1/editorial/s/scoreboard
-  deprecated: "use sdv.yahoo.yahoo_scoreboard_game() instead. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears."
+  deprecated: "use sdv.yahoo.yahoo_scoreboard_game() instead, one game_id a call; sdv.yahoo.yahoo_league_game_ids_by_date() lists a league's game ids. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears."
   parser: parse_yahoo_scores_scoreboard
   returns_schema: native/yahoo_scores/scoreboard
   extra_params:

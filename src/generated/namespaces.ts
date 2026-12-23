@@ -32092,9 +32092,9 @@ export interface YahooWrappers {
   yahoo_racing_schedule: Wrapper<Row[], YahooRacingScheduleParams>;
   /** Yahoo Sports — scoreboard game. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/scoreboardGame` */
   yahoo_scoreboard_game: Wrapper<Row[], YahooScoreboardGameParams>;
-  /** Yahoo Sports (scores) — boxscore. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player, not the full box. */
+  /** Yahoo Sports (scores) — boxscore. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player in its raw payload (data.games[].awayTeamLineup / homeTeamLineup; its parsed rows are the position list), not the full box. */
   yahoo_scores_boxscore: Wrapper<Row[], YahooScoresBoxscoreParams>;
-  /** Yahoo Sports (scores) — scoreboard. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` @deprecated use sdv.yahoo.yahoo_scoreboard_game() instead. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. */
+  /** Yahoo Sports (scores) — scoreboard. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` @deprecated use sdv.yahoo.yahoo_scoreboard_game() instead, one game_id a call; sdv.yahoo.yahoo_league_game_ids_by_date() lists a league's game ids. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. */
   yahoo_scores_scoreboard: Wrapper<Row[], YahooScoresScoreboardParams>;
   /** Yahoo Sports — season stats football defense ncaaf. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/seasonStatsFootballDefenseNcaaf` */
   yahoo_season_stats_football_defense_ncaaf: Wrapper<Row[], YahooSeasonStatsFootballDefenseNcaafParams>;
@@ -32520,9 +32520,9 @@ export interface YahooWrappers {
   yahooRacingSchedule: Wrapper<Row[], YahooRacingScheduleParams>;
   /** Yahoo Sports — scoreboard game. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/scoreboardGame` */
   yahooScoreboardGame: Wrapper<Row[], YahooScoreboardGameParams>;
-  /** Yahoo Sports (scores) — boxscore. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player, not the full box. */
+  /** Yahoo Sports (scores) — boxscore. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. sdv.yahoo.yahoo_playbook_boxscore() has up to 12 headline stats a player in its raw payload (data.games[].awayTeamLineup / homeTeamLineup; its parsed rows are the position list), not the full box. */
   yahooScoresBoxscore: Wrapper<Row[], YahooScoresBoxscoreParams>;
-  /** Yahoo Sports (scores) — scoreboard. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` @deprecated use sdv.yahoo.yahoo_scoreboard_game() instead. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. */
+  /** Yahoo Sports (scores) — scoreboard. `GET https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` @deprecated use sdv.yahoo.yahoo_scoreboard_game() instead, one game_id a call; sdv.yahoo.yahoo_league_game_ids_by_date() lists a league's game ids. Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears. */
   yahooScoresScoreboard: Wrapper<Row[], YahooScoresScoreboardParams>;
   /** Yahoo Sports — season stats football defense ncaaf. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/seasonStatsFootballDefenseNcaaf` */
   yahooSeasonStatsFootballDefenseNcaaf: Wrapper<Row[], YahooSeasonStatsFootballDefenseNcaafParams>;
