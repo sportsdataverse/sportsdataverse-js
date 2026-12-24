@@ -8,8 +8,8 @@ import { dirname, join } from 'node:path';
 // to a committed fixture; an unrouted URL throws) and must exit 0 having printed
 // at least one table. The `--import ./_resolve.mjs` preload resolves the package
 // to this worktree's dist/ (built by `pretest`), so no `npm install` in
-// examples/ is needed. The 9x_sdvplot_* scripts also need the unpublished
-// @sportsdataverse/{sdvplot,sporty} build from a sibling sdvplot-js checkout
+// examples/ is needed. The 9x_* scripts also need the unpublished
+// @sportsdataverse/{sdvplot,sporty,sdvtables} builds from a sibling sdvplot-js checkout
 // (SDVPLOT_JS_DIR); without it the preload prints `skipped:` and exits 0, and
 // the case is skipped here (CI has no sibling checkout). That opt-in local run is
 // not network-free: 96 and 97 render PNGs whose images (32 NFL logos from
