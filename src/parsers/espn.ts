@@ -1139,16 +1139,25 @@ export function parse_event_competitor_linescores(payload: any): ParserRow[] {
 // 15. Event plays
 // ===========================================================================
 
-/** Parse an event plays response into one row per play (from `items[]`). */
+/**
+ * Parse an event plays response into one row per play (from `items[]`).
+ *
+ * `team_id`, `athlete_id` and `athlete2_id` come from the play's ESPN links: its team and the first two
+ * entries of `participants`, in ESPN's order, which differs by sport (shooter then assister in basketball,
+ * pitcher then batter in baseball); the entry's role is left out. They are decimal strings, null when the
+ * play has no such link, and a play that carries one of these columns itself keeps its own.
+ */
 export function parse_event_plays(payload: any): ParserRow[] {
   if (!payload) return [];
-  const items = payload.items || payload.plays || [];
+  const listed = payload.items || payload.plays;
+  const items = Array.isArray(listed) ? listed.filter(isPlainObject) : [];
   if (!items.length) return [];
 
   // Drop keys that are too deeply nested or too large for a flat frame.
   const skip = new Set(["participants", "athletesInvolved", "drive"]);
 
   const rows: Record<string, any>[] = [];
+  const links: Record<string, string | null>[] = [];
   for (const play of items) {
     const row: Record<string, any> = {};
     for (const [k, v] of Object.entries(play)) {
@@ -1170,12 +1179,21 @@ export function parse_event_plays(payload: any): ParserRow[] {
       }
     }
     rows.push(row);
+    const people = Array.isArray(play.participants) ? play.participants.filter(isPlainObject) : [];
+    links.push({
+      team_id: refId(play.team, "teams"),
+      athlete_id: refId(people[0]?.athlete, "athletes"),
+      athlete2_id: refId(people[1]?.athlete, "athletes"),
+    });
   }
 
-  if (!rows.length) {
-    return normalize(items);
+  const out = normalize(rows);
+  for (const col of ["team_id", "athlete_id", "athlete2_id"]) {
+    out.forEach((row, i) => {
+      if (!(col in row)) row[col] = links[i][col];
+    });
   }
-  return normalize(rows);
+  return out;
 }
 
 // ===========================================================================

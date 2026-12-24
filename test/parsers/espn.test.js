@@ -201,9 +201,45 @@ describe('parsers/espn: parse_leaders + parse_event_plays (inline payloads)', ()
     rows[1].should.have.property('scoring_play', true);
   });
 
+  it('parse_event_plays reads the team and the first two players from the ESPN links (sdv-py #1891)', () => {
+    const base = 'http://sports.core.api.espn.com/v2/sports/australian-football/leagues/afl';
+    const athlete = (id) => ({ athlete: { $ref: `${base}/seasons/2025/athletes/${id}?lang=en&region=us` } });
+    const team = { $ref: `${base}/seasons/2025/teams/11?lang=en&region=us` };
+    const rows = parse_event_plays({
+      items: [
+        { id: '1', text: 'Kick', team, participants: [athlete('4687'), athlete('9007199254740993'), athlete('3')] },
+        { id: '2', text: 'Ball up', participants: [] },
+        { id: '3', text: 'Mark', team, participants: [null, { type: 'x' }, athlete('5')] },
+        { id: '4', text: 'Odd', team: 'x', participants: 'x' },
+      ],
+    });
+    rows.map((r) => [r.team_id, r.athlete_id, r.athlete2_id]).should.eql([
+      ['11', '4687', '9007199254740993'], // past 2^53: exact
+      [null, null, null],
+      ['11', null, '5'], // an entry with no athlete keeps its place; a null entry has none
+      [null, null, null],
+    ]);
+    Object.keys(rows[0]).slice(-3).should.eql(['team_id', 'athlete_id', 'athlete2_id']); // after the old columns
+  });
+
+  it('parse_event_plays keeps an id the play carries itself, and reads the link of a play that has none', () => {
+    const ref = { $ref: 'http://x/teams/7?lang=en' };
+    const rows = parse_event_plays({ items: [{ id: '1', team: { id: '9', ...ref } }, { id: '2', team: ref }] });
+    rows[0].team_id.should.equal('9');
+    rows[1].team_id.should.equal('7');
+    (rows[1].athlete_id === null).should.equal(true);
+  });
+
   it('parse_event_plays returns [] when no items/plays list', () => {
     parse_event_plays({}).should.eql([]);
     parse_event_plays(null).should.eql([]);
+    parse_event_plays({ items: 'x' }).should.eql([]);
+  });
+
+  it('parse_event_plays drops an entry that is not a play', () => {
+    const team = { $ref: 'http://x/teams/7?lang=en' };
+    const rows = parse_event_plays({ items: [null, { id: '1', team }, 'x', { id: '2' }] });
+    rows.map((r) => [r.id, r.team_id]).should.eql([['1', '7'], ['2', null]]);
   });
 });
 
