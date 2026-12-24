@@ -1139,7 +1139,14 @@ export function parse_event_competitor_linescores(payload: any): ParserRow[] {
 // 15. Event plays
 // ===========================================================================
 
-/** Parse an event plays response into one row per play (from `items[]`). */
+/**
+ * Parse an event plays response into one row per play (from `items[]`).
+ *
+ * `team_id`, `athlete_id` and `athlete2_id` come from the play's ESPN links: its team and the first two
+ * entries of `participants`, in ESPN's order (ESPN does not say here what each player did). They are
+ * decimal strings, null when the play has no such link, and a payload that carries one of these columns
+ * itself keeps its own.
+ */
 export function parse_event_plays(payload: any): ParserRow[] {
   if (!payload) return [];
   const items = payload.items || payload.plays || [];
@@ -1149,6 +1156,7 @@ export function parse_event_plays(payload: any): ParserRow[] {
   const skip = new Set(["participants", "athletesInvolved", "drive"]);
 
   const rows: Record<string, any>[] = [];
+  const links: Record<string, string | null>[] = [];
   for (const play of items) {
     const row: Record<string, any> = {};
     for (const [k, v] of Object.entries(play)) {
@@ -1170,12 +1178,23 @@ export function parse_event_plays(payload: any): ParserRow[] {
       }
     }
     rows.push(row);
+    const people = Array.isArray(play.participants) ? play.participants.filter(isPlainObject) : [];
+    links.push({
+      team_id: refId(play.team, "teams"),
+      athlete_id: refId(people[0]?.athlete, "athletes"),
+      athlete2_id: refId(people[1]?.athlete, "athletes"),
+    });
   }
 
   if (!rows.length) {
     return normalize(items);
   }
-  return normalize(rows);
+  const out = normalize(rows);
+  for (const col of ["team_id", "athlete_id", "athlete2_id"]) {
+    if (out.some((row) => col in row)) continue;
+    out.forEach((row, i) => (row[col] = links[i][col]));
+  }
+  return out;
 }
 
 // ===========================================================================

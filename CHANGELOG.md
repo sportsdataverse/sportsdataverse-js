@@ -198,6 +198,7 @@ _Mirrors sdv-py #1677_
 
 ### Fixed
 
+- **ESPN plays:** `espn_<league>_game_plays({ parsed: true })` rows carry `team_id`, `athlete_id` and `athlete2_id` (mirrors sdv-py #1891), read from the ESPN links: the play's team and the first two players it lists, in ESPN's order. The parser dropped the players and kept no team id. A payload that has one of these columns itself keeps its own.
 - **Baseball Savant:** `year` and `type` now reach every leaderboard (mirrors sdv-py #1677). 18 boards name those params differently, and Savant ignored ours and answered with the current season or its default group. A list for a renamed param now throws (see BREAKING). The docs playground sends the same names.
 - **Baseball Savant and Torvik:** an HTML page from an endpoint that serves CSV or JSON is the site's error or outage page: it now rejects with `AssetFetchError`, as in sdv-py, instead of parsing to `[]` or coming back as text.
 - **NBA Stats:** `{ parsed: true }` on `playbyplayv3` and the Inside the Game endpoints reads their payloads; it returned `[]`. `nba_stats_cumestatsteam` sends its default `GameIDs` with the leading zeros (`0022201094`).

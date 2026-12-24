@@ -4637,6 +4637,7 @@ function parse_event_plays(payload) {
   if (!items.length) return [];
   const skip = /* @__PURE__ */ new Set(["participants", "athletesInvolved", "drive"]);
   const rows = [];
+  const links = [];
   for (const play of items) {
     const row = {};
     for (const [k, v] of Object.entries(play)) {
@@ -4658,11 +4659,22 @@ function parse_event_plays(payload) {
       }
     }
     rows.push(row);
+    const people = Array.isArray(play.participants) ? play.participants.filter(isPlainObject14) : [];
+    links.push({
+      team_id: refId(play.team, "teams"),
+      athlete_id: refId(people[0]?.athlete, "athletes"),
+      athlete2_id: refId(people[1]?.athlete, "athletes")
+    });
   }
   if (!rows.length) {
     return normalize(items);
   }
-  return normalize(rows);
+  const out = normalize(rows);
+  for (const col of ["team_id", "athlete_id", "athlete2_id"]) {
+    if (out.some((row) => col in row)) continue;
+    out.forEach((row, i) => row[col] = links[i][col]);
+  }
+  return out;
 }
 var LIST_PAYLOAD_KEYS = ["items", "entries", "events", "athletes"];
 function parse_items(payload) {
