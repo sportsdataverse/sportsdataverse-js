@@ -233,6 +233,13 @@ describe('parsers/espn: parse_leaders + parse_event_plays (inline payloads)', ()
   it('parse_event_plays returns [] when no items/plays list', () => {
     parse_event_plays({}).should.eql([]);
     parse_event_plays(null).should.eql([]);
+    parse_event_plays({ items: 'x' }).should.eql([]);
+  });
+
+  it('parse_event_plays drops an entry that is not a play', () => {
+    const team = { $ref: 'http://x/teams/7?lang=en' };
+    const rows = parse_event_plays({ items: [null, { id: '1', team }, 'x', { id: '2' }] });
+    rows.map((r) => [r.id, r.team_id]).should.eql([['1', '7'], ['2', null]]);
   });
 });
 

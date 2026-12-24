@@ -4633,7 +4633,8 @@ function parse_event_competitor_linescores(payload) {
 }
 function parse_event_plays(payload) {
   if (!payload) return [];
-  const items = payload.items || payload.plays || [];
+  const listed = payload.items || payload.plays;
+  const items = Array.isArray(listed) ? listed.filter(isPlainObject14) : [];
   if (!items.length) return [];
   const skip = /* @__PURE__ */ new Set(["participants", "athletesInvolved", "drive"]);
   const rows = [];
@@ -4665,9 +4666,6 @@ function parse_event_plays(payload) {
       athlete_id: refId(people[0]?.athlete, "athletes"),
       athlete2_id: refId(people[1]?.athlete, "athletes")
     });
-  }
-  if (!rows.length) {
-    return normalize(items);
   }
   const out = normalize(rows);
   for (const col of ["team_id", "athlete_id", "athlete2_id"]) {

@@ -1143,13 +1143,14 @@ export function parse_event_competitor_linescores(payload: any): ParserRow[] {
  * Parse an event plays response into one row per play (from `items[]`).
  *
  * `team_id`, `athlete_id` and `athlete2_id` come from the play's ESPN links: its team and the first two
- * entries of `participants`, in ESPN's order (ESPN does not say here what each player did). They are
- * decimal strings, null when the play has no such link, and a payload that carries one of these columns
- * itself keeps its own.
+ * entries of `participants`, in ESPN's order, which differs by sport (shooter then assister in basketball,
+ * pitcher then batter in baseball); the entry's role is left out. They are decimal strings, null when the
+ * play has no such link, and a payload that carries one of these columns itself keeps its own.
  */
 export function parse_event_plays(payload: any): ParserRow[] {
   if (!payload) return [];
-  const items = payload.items || payload.plays || [];
+  const listed = payload.items || payload.plays;
+  const items = Array.isArray(listed) ? listed.filter(isPlainObject) : [];
   if (!items.length) return [];
 
   // Drop keys that are too deeply nested or too large for a flat frame.
@@ -1186,9 +1187,6 @@ export function parse_event_plays(payload: any): ParserRow[] {
     });
   }
 
-  if (!rows.length) {
-    return normalize(items);
-  }
   const out = normalize(rows);
   for (const col of ["team_id", "athlete_id", "athlete2_id"]) {
     if (out.some((row) => col in row)) continue;
