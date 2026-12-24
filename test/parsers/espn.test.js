@@ -222,11 +222,11 @@ describe('parsers/espn: parse_leaders + parse_event_plays (inline payloads)', ()
     Object.keys(rows[0]).slice(-3).should.eql(['team_id', 'athlete_id', 'athlete2_id']); // after the old columns
   });
 
-  it('parse_event_plays keeps an id column the payload carries itself', () => {
+  it('parse_event_plays keeps an id the play carries itself, and reads the link of a play that has none', () => {
     const ref = { $ref: 'http://x/teams/7?lang=en' };
     const rows = parse_event_plays({ items: [{ id: '1', team: { id: '9', ...ref } }, { id: '2', team: ref }] });
     rows[0].team_id.should.equal('9');
-    rows[1].should.not.have.property('team_id');
+    rows[1].team_id.should.equal('7');
     (rows[1].athlete_id === null).should.equal(true);
   });
 

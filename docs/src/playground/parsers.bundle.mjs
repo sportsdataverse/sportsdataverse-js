@@ -4669,8 +4669,9 @@ function parse_event_plays(payload) {
   }
   const out = normalize(rows);
   for (const col of ["team_id", "athlete_id", "athlete2_id"]) {
-    if (out.some((row) => col in row)) continue;
-    out.forEach((row, i) => row[col] = links[i][col]);
+    out.forEach((row, i) => {
+      if (!(col in row)) row[col] = links[i][col];
+    });
   }
   return out;
 }
