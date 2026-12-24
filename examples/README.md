@@ -64,6 +64,9 @@ node --import ./_resolve.mjs 90_sdvplot_shot_chart.mjs   # writes out/shot_chart
 SDVPLOT_JS_DIR=/path/to/sdvplot-js node --import ./_resolve.mjs 90_sdvplot_shot_chart.mjs  # elsewhere
 ```
 
+Example 96 also imports `@sportsdataverse/sdvtables`, so it needs `packages/sdvtables` built too. Without it
+the script is skipped.
+
 Give `SDVPLOT_JS_DIR` an **absolute** path when going through `npm run docs:examples` or
 `npm test`: a relative one resolves against each spawned script's cwd (`examples/`), the
 preload then finds no dist and the `9x_*` scripts are skipped (the injector keeps their
