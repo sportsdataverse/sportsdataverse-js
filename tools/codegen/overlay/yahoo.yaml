@@ -4,7 +4,9 @@
 # JS's Yahoo parsers were written independently of sdv-py's, so sdv-py's returns
 # schemas don't describe their output (vendor.yaml declares the parser mappings
 # schema_compatible: false). Each endpoint keeps the JS-owned schema it had
-# before vendoring (tools/codegen/schemas/native/yahoo/, not vendored); the two
+# before vendoring (tools/codegen/schemas/native/yahoo/, not vendored), except the three
+# tennis match queries: parse_yahoo_tennis_matches is a faithful port, so they take
+# sdv-py's native/yahoo/tennis_matches. The two
 # editorial routes run through the yahoo_scores parsers, so they take those
 # parsers' schemas. sdv-py retired the two editorial routes (#1250: Yahoo switched the
 # editorial API off on 2026-11-20), so they are JS-owned additions at the end of this
@@ -208,14 +210,8 @@ endpoints:
   returns_schema: native/yahoo/team_transactions
 - short: teams_basic
   returns_schema: native/yahoo/teams_basic
-- short: tennis_matches_by_date
-  returns_schema: native/yahoo/tennis_matches_by_date
-- short: tennis_tournament
-  returns_schema: native/yahoo/tennis_tournament
 - short: tennis_tournaments
   returns_schema: native/yahoo/tennis_tournaments
-- short: tennis_tournaments_by_date
-  returns_schema: native/yahoo/tennis_tournaments_by_date
 - short: trending_event_ids
   returns_schema: native/yahoo/trending_event_ids
 - short: trending_game_ids

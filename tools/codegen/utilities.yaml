@@ -687,6 +687,9 @@ modules:
       - name: SeasonLoaderOptions
         kind: type
         summary: The options of a per-season loader — `seasons` plus `ReleaseLoaderOptions`.
+      - name: LeagueSeasonLoaderOptions
+        kind: type
+        summary: The options of a per-season loader with one file per league — `league` plus `SeasonLoaderOptions`.
       - name: SeasonLoader
         kind: type
         summary: "A per-season loader of rows `R` (rows by default, column arrays with `format: \"columns\"`)."

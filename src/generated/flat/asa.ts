@@ -10,11 +10,15 @@ import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperP
 import type {
   AsaGamesRow,
   AsaPlayersRow,
-  AsaPlayersGoalsAddedRow,
+  AsaPlayersGoalsAddedTables,
+  AsaPlayersGoalsAddedSummaryRow,
+  AsaPlayersGoalsAddedActionsRow,
   AsaPlayersSalariesRow,
   AsaPlayersXgoalsRow,
   AsaTeamsRow,
-  AsaTeamsGoalsAddedRow,
+  AsaTeamsGoalsAddedTables,
+  AsaTeamsGoalsAddedSummaryRow,
+  AsaTeamsGoalsAddedActionsRow,
 } from "../rows/asa.js";
 import type {
   AsaGamesParams,
@@ -437,11 +441,11 @@ const PLAYERS_GOALS_ADDED_DEF: WrapperDef = {
  * @param params.end_date - `number | string` — Upper date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `summary`, `actions`. Default: `summary`; an unknown name throws, listing the valid ones.
- * @returns `Promise<AsaPlayersGoalsAddedRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaPlayersGoalsAddedSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaPlayersGoalsAdded({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaPlayersGoalsAdded: SectionedWrapper<AsaPlayersGoalsAddedRow[], { summary: AsaPlayersGoalsAddedRow[] }, AsaPlayersGoalsAddedParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_GOALS_ADDED_DEF, params);
+export const asaPlayersGoalsAdded: SectionedWrapper<AsaPlayersGoalsAddedSummaryRow[], AsaPlayersGoalsAddedTables, AsaPlayersGoalsAddedParams> = (params: WrapperParams = {}) => callFlat(PLAYERS_GOALS_ADDED_DEF, params);
 /** snake_case alias of {@link asaPlayersGoalsAdded} (py/R parity). */
 export const asa_players_goals_added = asaPlayersGoalsAdded;
 
@@ -846,11 +850,11 @@ const TEAMS_GOALS_ADDED_DEF: WrapperDef = {
  * @param params.end_date - `number | string` — Upper date bound (`YYYY-MM-DD`), where the route supports date windows.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `summary`, `actions`. Default: `summary`; an unknown name throws, listing the valid ones.
- * @returns `Promise<AsaTeamsGoalsAddedRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
+ * @returns `Promise<AsaTeamsGoalsAddedSummaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.asa.asaTeamsGoalsAdded({ league_slug: '…' });
  * @see https://js.sportsdataverse.org/docs/reference/asa#native-api--american-soccer-analysis
  */
-export const asaTeamsGoalsAdded: SectionedWrapper<AsaTeamsGoalsAddedRow[], { summary: AsaTeamsGoalsAddedRow[] }, AsaTeamsGoalsAddedParams> = (params: WrapperParams = {}) => callFlat(TEAMS_GOALS_ADDED_DEF, params);
+export const asaTeamsGoalsAdded: SectionedWrapper<AsaTeamsGoalsAddedSummaryRow[], AsaTeamsGoalsAddedTables, AsaTeamsGoalsAddedParams> = (params: WrapperParams = {}) => callFlat(TEAMS_GOALS_ADDED_DEF, params);
 /** snake_case alias of {@link asaTeamsGoalsAdded} (py/R parity). */
 export const asa_teams_goals_added = asaTeamsGoalsAdded;
 

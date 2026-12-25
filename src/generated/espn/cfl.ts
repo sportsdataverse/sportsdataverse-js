@@ -1557,6 +1557,11 @@ const EVENT_PLAYS_DEF: WrapperDef = {
       "name": "limit",
       "queryKey": "limit",
       "default": 1000
+    },
+    {
+      "name": "page",
+      "queryKey": "page",
+      "default": 1
     }
   ]
 };
@@ -1568,6 +1573,7 @@ const EVENT_PLAYS_DEF: WrapperDef = {
  * @param params.event_id - `number | string` — the ESPN event (game) id.
  * @param params.cid - `number | string` — the `{cid}` path segment; optional; default from `event_id`.
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
+ * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.cfl.espnCflGamePlays({ event_id: '…' });
@@ -2288,7 +2294,7 @@ const SCOREBOARD_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/football/cfl/scoreboard`
  *
- * @param params.dates - `number | string` — One day (YYYYMMDD) or one calendar year (YYYY). A range (YYYYMMDD-YYYYMMDD) is rejected with HTTP 400; request each day, or use the Core v2 `events` wrapper.
+ * @param params.dates - `number | string` — One day (YYYYMMDD) or one calendar year (YYYY). ESPN stopped covering the CFL after 2022: 2021 has 70 games and 2022 has 86, while 2019 and 2023 on are empty.
  * @param params.week - `number | string` — the week of the season (football).
  * @param params.season_type - `number | string` — the season type: `1` preseason, `2` regular season, `3` postseason.
  * @param params.groups - `number | string` — an ESPN group (conference / division) id, e.g. `50` for all of Division I college basketball.
@@ -3247,7 +3253,7 @@ const STANDINGS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://site.api.espn.com/apis/v2/sports/football/cfl/standings`
  *
- * @param params.season - `number | string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25).
+ * @param params.season - `number | string` — Season (YYYY). ESPN has no CFL standings: every season gives a zero-row frame.
  * @param params.group - `number | string` — an ESPN group (conference / division) id.
  * @param params.standings_type - `number | string` — the `type` ESPN query parameter.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.

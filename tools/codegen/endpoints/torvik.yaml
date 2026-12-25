@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@3fa88e8fe803ecd8bad145dc05a7e02247d70789
+# VENDORED from sportsdataverse/sportsdataverse-py@4a8bc29cd5ca9ee38d16bfec758a5428505e203d
 # tools/codegen/endpoints/torvik.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/torvik.yaml; shared changes land in sdv-py first.

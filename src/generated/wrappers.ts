@@ -389,6 +389,19 @@ export const WRAPPERS: WrapperDef[] = [
     "queryParams": []
   },
   {
+    "short": "tourschedule",
+    "family": "site_v2",
+    "scope": "tennis",
+    "path": "/{sport}/{league}/tourschedule",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "season",
+        "queryKey": "season"
+      }
+    ]
+  },
+  {
     "short": "league_root",
     "family": "core_v2",
     "scope": "universal",
@@ -1088,6 +1101,19 @@ export const WRAPPERS: WrapperDef[] = [
     }
   },
   {
+    "short": "athlete_record",
+    "publicShort": "player_record",
+    "family": "core_v2",
+    "scope": "mma",
+    "path": "/{sport}/leagues/{league}/athletes/{athlete_id}/records",
+    "pathParams": [
+      {
+        "name": "athlete_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
     "short": "athlete_injuries",
     "publicShort": "player_injuries",
     "family": "core_v2",
@@ -1415,6 +1441,11 @@ export const WRAPPERS: WrapperDef[] = [
         "name": "limit",
         "queryKey": "limit",
         "default": 1000
+      },
+      {
+        "name": "page",
+        "queryKey": "page",
+        "default": 1
       }
     ]
   },
@@ -2069,6 +2100,283 @@ export const WRAPPERS: WrapperDef[] = [
     "queryParams": []
   },
   {
+    "short": "event_competitions",
+    "publicShort": "game_competitions",
+    "family": "core_v2",
+    "scope": "individual",
+    "path": "/{sport}/leagues/{league}/events/{event_id}/competitions",
+    "pathParams": [
+      {
+        "name": "event_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": 1000
+      },
+      {
+        "name": "page",
+        "queryKey": "page",
+        "default": 1
+      }
+    ]
+  },
+  {
+    "short": "tournament",
+    "family": "core_v2",
+    "scope": "tennis",
+    "path": "/{sport}/leagues/{league}/tournaments/{tournament_id}",
+    "pathParams": [
+      {
+        "name": "tournament_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "tournament_seasons",
+    "family": "core_v2",
+    "scope": "tennis",
+    "path": "/{sport}/leagues/{league}/tournaments/{tournament_id}/seasons",
+    "pathParams": [
+      {
+        "name": "tournament_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": 200
+      }
+    ]
+  },
+  {
+    "short": "tournament_season",
+    "family": "core_v2",
+    "scope": "tennis",
+    "path": "/{sport}/leagues/{league}/tournaments/{tournament_id}/seasons/{season}",
+    "pathParams": [
+      {
+        "name": "tournament_id"
+      },
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "season_week_ranking",
+    "family": "core_v2",
+    "scope": "tennis",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings/{ranking_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "season_type"
+      },
+      {
+        "name": "week"
+      },
+      {
+        "name": "ranking_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "season_athlete",
+    "publicShort": "season_player",
+    "family": "core_v2",
+    "scope": "individual",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/athletes/{athlete_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "athlete_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "season_athlete_eventlog",
+    "publicShort": "season_player_eventlog",
+    "family": "core_v2",
+    "scope": "individual",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "athlete_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "page",
+        "queryKey": "page"
+      }
+    ]
+  },
+  {
+    "short": "season_athlete_statistics",
+    "publicShort": "season_player_statistics",
+    "family": "core_v2",
+    "scope": "tennis",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/types/{season_type}/athletes/{athlete_id}/statistics",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "season_type"
+      },
+      {
+        "name": "athlete_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "circuits",
+    "family": "core_v2",
+    "scope": "racing",
+    "path": "/{sport}/leagues/{league}/circuits",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": 1000
+      }
+    ]
+  },
+  {
+    "short": "circuit",
+    "family": "core_v2",
+    "scope": "racing",
+    "path": "/{sport}/leagues/{league}/circuits/{circuit_id}",
+    "pathParams": [
+      {
+        "name": "circuit_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "season_manufacturers",
+    "family": "core_v2",
+    "scope": "racing",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/manufacturers",
+    "pathParams": [
+      {
+        "name": "season"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "limit",
+        "queryKey": "limit",
+        "default": 1000
+      }
+    ]
+  },
+  {
+    "short": "season_manufacturer",
+    "family": "core_v2",
+    "scope": "racing",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/manufacturers/{manufacturer_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "manufacturer_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "season_type_standings",
+    "family": "core_v2",
+    "scope": "racing",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/types/{season_type}/standings",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "season_type"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "season_type_standing",
+    "family": "core_v2",
+    "scope": "racing",
+    "path": "/{sport}/leagues/{league}/seasons/{season}/types/{season_type}/standings/{standings_id}",
+    "pathParams": [
+      {
+        "name": "season"
+      },
+      {
+        "name": "season_type"
+      },
+      {
+        "name": "standings_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "event_statistics",
+    "publicShort": "game_statistics",
+    "family": "core_v2",
+    "scope": "racing",
+    "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/statistics",
+    "pathParams": [
+      {
+        "name": "event_id"
+      },
+      {
+        "name": "cid",
+        "required": false,
+        "defaultFrom": "event_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "short": "event_competitor_status",
+    "publicShort": "game_team_status",
+    "family": "core_v2",
+    "scope": "racing",
+    "path": "/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/status",
+    "pathParams": [
+      {
+        "name": "event_id"
+      },
+      {
+        "name": "team_id"
+      },
+      {
+        "name": "cid",
+        "required": false,
+        "defaultFrom": "event_id"
+      }
+    ],
+    "queryParams": []
+  },
+  {
     "short": "athlete_bio",
     "publicShort": "player_bio",
     "family": "web_v3",
@@ -2182,6 +2490,19 @@ export const WRAPPERS: WrapperDef[] = [
         "queryKey": "sort"
       }
     ]
+  },
+  {
+    "short": "athlete_fights",
+    "publicShort": "player_fights",
+    "family": "web_v3",
+    "scope": "mma",
+    "path": "/{sport}/{league}/athletes/{athlete_id}",
+    "pathParams": [
+      {
+        "name": "athlete_id"
+      }
+    ],
+    "queryParams": []
   },
   {
     "short": "fpi",
@@ -16216,7 +16537,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "queryKey": "showHoleResults"
       }
     ],
-    "parser": "parse_yahoo_list",
+    "parser": "parse_yahoo_stats",
     "returnsSchema": "native/yahoo/playbook_golf_tournament"
   },
   {
@@ -17631,8 +17952,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "queryKey": "date"
       }
     ],
-    "parser": "parse_yahoo_list",
-    "returnsSchema": "native/yahoo/tennis_matches_by_date"
+    "parser": "parse_yahoo_tennis_matches",
+    "returnsSchema": "native/yahoo/tennis_matches"
   },
   {
     "short": "tennis_tournament",
@@ -17652,8 +17973,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "queryKey": "season"
       }
     ],
-    "parser": "parse_yahoo_list",
-    "returnsSchema": "native/yahoo/tennis_tournament"
+    "parser": "parse_yahoo_tennis_matches",
+    "returnsSchema": "native/yahoo/tennis_matches"
   },
   {
     "short": "tennis_tournaments",
@@ -17698,8 +18019,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "queryKey": "date"
       }
     ],
-    "parser": "parse_yahoo_list",
-    "returnsSchema": "native/yahoo/tennis_tournaments_by_date"
+    "parser": "parse_yahoo_tennis_matches",
+    "returnsSchema": "native/yahoo/tennis_matches"
   },
   {
     "short": "trending_event_ids",
@@ -26738,6 +27059,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -27051,6 +27377,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "weight_nullable",
         "queryKey": "Weight",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -27255,6 +27586,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "weight_nullable",
         "queryKey": "Weight",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -27443,6 +27779,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "weight_nullable",
         "queryKey": "Weight",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -27638,6 +27979,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "weight_nullable",
         "queryKey": "Weight",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -27832,6 +28178,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "weight_nullable",
         "queryKey": "Weight",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -28001,6 +28352,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "weight_nullable",
         "queryKey": "Weight",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -28165,6 +28521,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "weight_nullable",
         "queryKey": "Weight",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets"
@@ -28282,6 +28643,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -28457,6 +28823,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -28600,6 +28971,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -28765,6 +29141,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -28928,6 +29309,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -29581,6 +29967,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "weight_nullable",
         "queryKey": "Weight",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -29719,6 +30110,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "weight_nullable",
         "queryKey": "Weight",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -30036,6 +30432,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -30880,6 +31281,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -31138,6 +31544,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -31266,6 +31677,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -31619,6 +32035,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -31722,6 +32143,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -31930,6 +32356,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -32153,7 +32584,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       },
       {
         "name": "oppteamid",
-        "queryKey": "OppTeamID",
+        "queryKey": "OpponentTeamID",
         "default": null
       },
       {
@@ -32215,6 +32646,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -32760,6 +33196,45 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "returnsSchema": "native/nba_stats/playerindex"
   },
   {
+    "short": "playernextngames",
+    "flat": true,
+    "api": "nba_stats",
+    "host": "https://stats.nba.com",
+    "scope": "universal",
+    "path": "/stats/playernextngames",
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "league_id",
+        "queryKey": "LeagueID",
+        "default": "00"
+      },
+      {
+        "name": "number_of_games",
+        "queryKey": "NumberOfGames",
+        "default": "2147483647"
+      },
+      {
+        "name": "player_id",
+        "queryKey": "PlayerID",
+        "default": "1628378"
+      },
+      {
+        "name": "season_all",
+        "queryKey": "Season",
+        "default": null,
+        "transform": "season_latest_with_data"
+      },
+      {
+        "name": "season_type_all_star",
+        "queryKey": "SeasonType",
+        "default": "Regular Season"
+      }
+    ],
+    "parser": "parse_nba_stats_result_sets",
+    "returnsSchema": "native/nba_stats/playernextngames"
+  },
+  {
     "short": "playerprofilev2",
     "flat": true,
     "api": "nba_stats",
@@ -33197,6 +33672,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -33547,6 +34027,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -33675,6 +34160,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -33805,6 +34295,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -33933,6 +34428,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -34063,6 +34563,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -34191,6 +34696,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -34321,6 +34831,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -34449,6 +34964,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -34589,6 +35109,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -34677,6 +35202,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -34777,6 +35307,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -34875,6 +35410,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -35023,7 +35563,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       },
       {
         "name": "opp_team_id_nullable",
-        "queryKey": "OppTeamID",
+        "queryKey": "OpponentTeamID",
         "default": "0"
       },
       {
@@ -35085,6 +35625,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -35249,6 +35794,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -35368,6 +35918,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
         "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
+        "default": ""
       }
     ],
     "parser": "parse_nba_stats_result_sets",
@@ -35486,6 +36041,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "vs_division_nullable",
         "queryKey": "VsDivision",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -35812,6 +36372,11 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "ahead_behind_nullable",
         "queryKey": "AheadBehind",
+        "default": ""
+      },
+      {
+        "name": "ist_round_nullable",
+        "queryKey": "ISTRound",
         "default": ""
       }
     ],
@@ -41752,7 +42317,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       },
       {
         "name": "oppteamid",
-        "queryKey": "OppTeamID",
+        "queryKey": "OpponentTeamID",
         "default": null
       },
       {
@@ -44302,7 +44867,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       },
       {
         "name": "opp_team_id_nullable",
-        "queryKey": "OppTeamID",
+        "queryKey": "OpponentTeamID",
         "default": "0"
       },
       {

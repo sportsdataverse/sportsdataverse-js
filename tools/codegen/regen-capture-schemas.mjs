@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parse, stringify } from "yaml";
+import { loadManifest } from "./vendor.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..");
@@ -129,6 +130,10 @@ async function main() {
   const { parserFor } = await import(pathToFileURL(join(repoRoot, "dist", "parsers", "_registry.js")).href);
   const { MULTI_TABLE_SECTIONS } = await import(pathToFileURL(join(repoRoot, "dist", "parsers", "_frames.js")).href);
   const map = captureMap();
+  const families = loadManifest().families;
+  // sdv-py's own schema, vendored for a parser declared schema-compatible: not ours to write
+  const vendored = (family, parser) =>
+    Object.values(families[family]?.parsers ?? {}).some((p) => p.js === parser && p.schema_compatible);
   let drift = 0;
   let written = 0;
   // A schema file shared by two endpoints (yahoo.editorial_boxscore and
@@ -137,7 +142,7 @@ async function main() {
   const done = new Set();
   for (const family of CAPTURE_FAMILIES) {
     for (const ep of familyEndpoints(family)) {
-      if (!ep.ref || !ep.parser || done.has(ep.ref)) continue;
+      if (!ep.ref || !ep.parser || done.has(ep.ref) || vendored(family, ep.parser)) continue;
       done.add(ep.ref);
       const file = join(schemasDir, `${ep.ref}.yaml`);
       const old = existsSync(file) ? parse(readFileSync(file, "utf8")) ?? {} : {};

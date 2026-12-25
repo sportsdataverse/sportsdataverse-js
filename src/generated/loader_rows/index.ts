@@ -106,11 +106,14 @@ export type {
 
 export type {
   LoadMbbPbpRow,
+  LoadMbbPercentilesRow,
   LoadMbbPlayerBoxscoreRow,
   LoadMbbScheduleRow,
   LoadMbbTeamBoxscoreRow,
   LoadMbbRatingsRow,
+  LoadMbbTeamAdjustmentLedgerRow,
   LoadMbbPlayerValueRow,
+  LoadMbbRollingWindowsRow,
   LoadMbbShotsRow,
   LoadMbbStandingsRow,
   LoadMbbPlayerSeasonStatsRow,
@@ -120,6 +123,7 @@ export type {
   LoadMbbTeamSeasonStatsRow,
   LoadMbbPlayerCrosswalkRow,
   LoadMbbScheduleCrosswalkRow,
+  LoadMbbTeamPowerIndexRow,
   LoadMbbTeamCrosswalkRow,
   LoadMbbPlayerCoreRow,
   LoadNcaaMbbPbpRow,
@@ -132,6 +136,7 @@ export type {
   LoadNcaaMbbPossessionsRow,
   LoadNcaaMbbLineupsRow,
   LoadNcaaMbbMatchupStintsRow,
+  LoadNcaaMbbMetricCurvesRow,
   LoadNcaaMbbShotsRow,
   LoadNcaaMbbRapmWithinTeamRow,
   LoadNcaaMbbRapmRow,
@@ -170,6 +175,7 @@ export type {
   LoadNcaaBaseballLinescoreRow,
   LoadNcaaBaseballTeamStatsRow,
   LoadNcaaBaseballPlayerStatsRow,
+  LoadNcaaBaseballPlayerBattingFromPbpRow,
   LoadNcaaBaseballSituationalStatsRow,
   LoadNcaaBaseballGamesRow,
   LoadMlbGroupsRow,
@@ -185,10 +191,38 @@ export type {
   LoadMlbDepthChartsRow,
   LoadNcaaSoftballEspnTeamCrosswalkRow,
   LoadNcaaSoftballEspnSchoolsRow,
+  LoadMlbLahmanPeopleRow,
+  LoadMlbLahmanTeamsRow,
+  LoadMlbLahmanTeamsFranchisesRow,
+  LoadMlbLahmanTeamsHalfRow,
+  LoadMlbLahmanParksRow,
+  LoadMlbLahmanHomeGamesRow,
+  LoadMlbLahmanBattingRow,
+  LoadMlbLahmanPitchingRow,
+  LoadMlbLahmanFieldingRow,
+  LoadMlbLahmanFieldingOfRow,
+  LoadMlbLahmanFieldingOfSplitRow,
+  LoadMlbLahmanAppearancesRow,
+  LoadMlbLahmanManagersRow,
+  LoadMlbLahmanManagersHalfRow,
+  LoadMlbLahmanBattingPostRow,
+  LoadMlbLahmanPitchingPostRow,
+  LoadMlbLahmanFieldingPostRow,
+  LoadMlbLahmanSeriesPostRow,
+  LoadMlbLahmanAllStarRow,
+  LoadMlbLahmanAwardsPlayersRow,
+  LoadMlbLahmanAwardsManagersRow,
+  LoadMlbLahmanAwardsSharePlayersRow,
+  LoadMlbLahmanAwardsShareManagersRow,
+  LoadMlbLahmanHallOfFameRow,
+  LoadMlbLahmanCollegePlayingRow,
+  LoadMlbLahmanSchoolsRow,
+  LoadMlbLahmanSalariesRow,
 } from "./mlb.js";
 
 export type {
   LoadNbaPbpRow,
+  LoadNbaPercentilesRow,
   LoadNbaPlayerBoxscoreRow,
   LoadNbaScheduleRow,
   LoadNbaTeamBoxscoreRow,
@@ -231,6 +265,7 @@ export type {
   LoadNbaCurrentImpactRow,
   LoadNbaShotValueRow,
   LoadNbaShotXfgRow,
+  LoadNbaTeamPowerIndexRow,
   LoadNbaTrackingValueRow,
   LoadNbaPlaytypeRow,
   LoadNbaPlayContextTeamRow,
@@ -249,6 +284,7 @@ export type {
   LoadNbaStatsGameReportSpotlightsRow,
   LoadNbaStatsHandleScoresRow,
   LoadNbaStatsShotQualityRow,
+  LoadNbaStatsTeamStrengthRow,
   LoadNbaStatsZoneDefenseRow,
 } from "./nba.js";
 
@@ -276,6 +312,7 @@ export type {
   LoadNflUsageStReturnersRow,
   LoadNflUsageStBlocksRow,
   LoadNflUsageStTeamRow,
+  LoadNflTeamPowerIndexRow,
   LoadNflTeamTendenciesRow,
   LoadNflCoachTendenciesRow,
   LoadNflCoachCareersRow,
@@ -385,12 +422,31 @@ export type {
 } from "./pwhl.js";
 
 export type {
+  LoadSoccerWorldCupMatchesRow,
+  LoadSoccerWorldCupGoalsRow,
+  LoadSoccerWorldCupLineupsRow,
+  LoadSoccerWorldCupBookingsRow,
+  LoadSoccerWorldCupShootoutsRow,
+  LoadSoccerWorldCupRefereesRow,
+  LoadSoccerWorldCupSquadsRow,
+  LoadSoccerWorldCupStadiumsRow,
+} from "./soccer.js";
+
+export type {
+  LoadEspnVenuesRow,
+  LoadGameLocationsRow,
+} from "./venues.js";
+
+export type {
   LoadWbbPbpRow,
+  LoadWbbPercentilesRow,
   LoadWbbPlayerBoxscoreRow,
   LoadWbbScheduleRow,
   LoadWbbTeamBoxscoreRow,
   LoadWbbRatingsRow,
+  LoadWbbTeamAdjustmentLedgerRow,
   LoadWbbPlayerValueRow,
+  LoadWbbRollingWindowsRow,
   LoadWbbGameRostersRow,
   LoadWbbOfficialsRow,
   LoadWbbPlayerSeasonStatsRow,
@@ -413,6 +469,7 @@ export type {
   LoadNcaaWbbPossessionsRow,
   LoadNcaaWbbLineupsRow,
   LoadNcaaWbbMatchupStintsRow,
+  LoadNcaaWbbMetricCurvesRow,
   LoadNcaaWbbShotsRow,
   LoadNcaaWbbRapmWithinTeamRow,
   LoadWbbGroupsRow,
@@ -425,6 +482,7 @@ export type {
 
 export type {
   LoadWnbaPbpRow,
+  LoadWnbaPercentilesRow,
   LoadWnbaPlayerBoxscoreRow,
   LoadWnbaScheduleRow,
   LoadWnbaTeamBoxscoreRow,
@@ -438,6 +496,7 @@ export type {
   LoadWnbaTeamSeasonStatsRow,
   LoadWnbaPlayerCrosswalkRow,
   LoadWnbaScheduleCrosswalkRow,
+  LoadWnbaTeamPowerIndexRow,
   LoadWnbaTeamCrosswalkRow,
   LoadWnbaPlayerCoreRow,
   LoadWnbaPlayerImpactRow,
@@ -467,4 +526,5 @@ export type {
   LoadWnbaTeamAliasesRow,
   LoadWnbaPlayerAliasesRow,
   LoadWnbaStatsShotQualityRow,
+  LoadWnbaStatsTeamStrengthRow,
 } from "./wnba.js";

@@ -1,7 +1,7 @@
 {
   "_generated": "tools/codegen/generate.mjs — do not edit by hand",
-  "leagueCount": 42,
-  "sportCount": 8,
+  "leagueCount": 52,
+  "sportCount": 17,
   "sports": [
     {
       "sport": "basketball",
@@ -53,6 +53,7 @@
         "hockeytech",
         "mch",
         "nhl",
+        "pwhl",
         "wch"
       ],
       "providers": [
@@ -89,6 +90,20 @@
       "providers": []
     },
     {
+      "sport": "australian-football",
+      "prefixes": [
+        "australian_football"
+      ],
+      "providers": []
+    },
+    {
+      "sport": "field-hockey",
+      "prefixes": [
+        "field_hockey"
+      ],
+      "providers": []
+    },
+    {
       "sport": "golf",
       "prefixes": [
         "golf"
@@ -99,6 +114,55 @@
       "sport": "lacrosse",
       "prefixes": [
         "lacrosse"
+      ],
+      "providers": []
+    },
+    {
+      "sport": "mma",
+      "prefixes": [
+        "mma"
+      ],
+      "providers": []
+    },
+    {
+      "sport": "racing",
+      "prefixes": [
+        "racing"
+      ],
+      "providers": []
+    },
+    {
+      "sport": "rugby",
+      "prefixes": [
+        "rugby"
+      ],
+      "providers": []
+    },
+    {
+      "sport": "rugby-league",
+      "prefixes": [
+        "rugby_league"
+      ],
+      "providers": []
+    },
+    {
+      "sport": "tennis",
+      "prefixes": [
+        "tennis"
+      ],
+      "providers": []
+    },
+    {
+      "sport": "volleyball",
+      "prefixes": [
+        "volleyball"
+      ],
+      "providers": []
+    },
+    {
+      "sport": "water-polo",
+      "prefixes": [
+        "water_polo"
       ],
       "providers": []
     }
@@ -135,7 +199,7 @@
   ],
   "utilities": {
     "modules": 20,
-    "exports": 209,
+    "exports": 210,
     "categories": {
       "parsers": {
         "modules": 1,
@@ -167,7 +231,7 @@
       },
       "http-core": {
         "modules": 8,
-        "exports": 62
+        "exports": 63
       },
       "errors": {
         "modules": 1,

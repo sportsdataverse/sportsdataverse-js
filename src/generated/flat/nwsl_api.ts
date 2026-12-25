@@ -9,7 +9,10 @@ import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
   NwslApiCompetitionsRow,
-  NwslApiMatchLineupsRow,
+  NwslApiMatchLineupsTables,
+  NwslApiMatchLineupsTeamsRow,
+  NwslApiMatchLineupsPlayersRow,
+  NwslApiMatchLineupsStaffRow,
   NwslApiPlayerStatsRow,
   NwslApiSeasonMatchesRow,
   NwslApiTeamStatsRow,
@@ -99,11 +102,11 @@ const MATCH_LINEUPS_DEF: WrapperDef = {
  * @param params.locale - `number | string` — UI locale, always `en-US`; default `en-US`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `teams`, `players`, `staff`. Default: `players`; an unknown name throws, listing the valid ones.
- * @returns `Promise<NwslApiMatchLineupsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
+ * @returns `Promise<NwslApiMatchLineupsPlayersRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.nwsl.nwslMatchLineups({ season_id: '…', match_id: '…' });
  * @see https://js.sportsdataverse.org/docs/nwsl/reference/native#native-api--nwsl-statsperform-sdp
  */
-export const nwslMatchLineups: SectionedWrapper<NwslApiMatchLineupsRow[], { players: NwslApiMatchLineupsRow[] }, NwslMatchLineupsParams> = (params: WrapperParams = {}) => callFlat(MATCH_LINEUPS_DEF, params);
+export const nwslMatchLineups: SectionedWrapper<NwslApiMatchLineupsPlayersRow[], NwslApiMatchLineupsTables, NwslMatchLineupsParams> = (params: WrapperParams = {}) => callFlat(MATCH_LINEUPS_DEF, params);
 /** snake_case alias of {@link nwslMatchLineups} (py/R parity). */
 export const nwsl_match_lineups = nwslMatchLineups;
 

@@ -8,6 +8,11 @@
 import { callFlat } from "../../leagues/_make_flat.js";
 import type { ParsedTables, Row, SectionedWrapper, Wrapper, WrapperDef, WrapperParams } from "../../core/types.js";
 import type {
+  YahooTennisMatchesByDateRow,
+  YahooTennisTournamentRow,
+  YahooTennisTournamentsByDateRow,
+} from "../rows/yahoo.js";
+import type {
   YahooAliasParams,
   YahooArticleListCardPlayersParams,
   YahooArticleListCardTeamsParams,
@@ -3378,7 +3383,7 @@ const PLAYBOOK_GOLF_TOURNAMENT_DEF: WrapperDef = {
       "queryKey": "showHoleResults"
     }
   ],
-  "parser": "parse_yahoo_list",
+  "parser": "parse_yahoo_stats",
   "returnsSchema": "native/yahoo/playbook_golf_tournament"
 };
 
@@ -3730,7 +3735,7 @@ const PLAYBOOK_TENNIS_MATCH_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookTennisMatch`
  *
- * @param params.game_id - `number | string` — the `gameId` query parameter.
+ * @param params.game_id - `number | string` — Yahoo match id (e.g. `ten.g.15753055`), the `match_id` column of the match rows.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooPlaybookTennisMatch({});
@@ -5701,8 +5706,8 @@ const TENNIS_MATCHES_BY_DATE_DEF: WrapperDef = {
       "queryKey": "date"
     }
   ],
-  "parser": "parse_yahoo_list",
-  "returnsSchema": "native/yahoo/tennis_matches_by_date"
+  "parser": "parse_yahoo_tennis_matches",
+  "returnsSchema": "native/yahoo/tennis_matches"
 };
 
 /**
@@ -5710,15 +5715,15 @@ const TENNIS_MATCHES_BY_DATE_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisMatchesByDate`
  *
- * @param params.tournament_id - `number | string` — the `tournamentId` query parameter.
- * @param params.season - `number | string` — the `season` query parameter.
- * @param params.date - `number | string` — the `date` query parameter.
+ * @param params.tournament_id - `number | string` — Yahoo tournament id (e.g. `65` for Wimbledon), the `tournament_id` column of the match rows. Without it there are no matches.
+ * @param params.season - `number | string` — Season year (e.g. `2026`).
+ * @param params.date - `number | string` — Day to read (`YYYY-MM-DD`). Without it there are no matches.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<YahooTennisMatchesByDateRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooTennisMatchesByDate({});
  * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports
  */
-export const yahooTennisMatchesByDate: Wrapper<Row[], YahooTennisMatchesByDateParams> = (params: WrapperParams = {}) => callFlat(TENNIS_MATCHES_BY_DATE_DEF, params);
+export const yahooTennisMatchesByDate: Wrapper<YahooTennisMatchesByDateRow[], YahooTennisMatchesByDateParams> = (params: WrapperParams = {}) => callFlat(TENNIS_MATCHES_BY_DATE_DEF, params);
 /** snake_case alias of {@link yahooTennisMatchesByDate} (py/R parity). */
 export const yahoo_tennis_matches_by_date = yahooTennisMatchesByDate;
 
@@ -5740,8 +5745,8 @@ const TENNIS_TOURNAMENT_DEF: WrapperDef = {
       "queryKey": "season"
     }
   ],
-  "parser": "parse_yahoo_list",
-  "returnsSchema": "native/yahoo/tennis_tournament"
+  "parser": "parse_yahoo_tennis_matches",
+  "returnsSchema": "native/yahoo/tennis_matches"
 };
 
 /**
@@ -5749,14 +5754,14 @@ const TENNIS_TOURNAMENT_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournament`
  *
- * @param params.tournament_id - `number | string` — the `tournamentId` query parameter.
- * @param params.season - `number | string` — the `season` query parameter.
+ * @param params.tournament_id - `number | string` — Yahoo tournament id (e.g. `65` for Wimbledon), the `tournament_id` column of the match rows.
+ * @param params.season - `number | string` — Season year (e.g. `2026`). Pass it: without one Yahoo picks an edition itself, not always the latest. Full Wimbledon draws were there from 2021, none for 2020 or before.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<YahooTennisTournamentRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooTennisTournament({});
  * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports
  */
-export const yahooTennisTournament: Wrapper<Row[], YahooTennisTournamentParams> = (params: WrapperParams = {}) => callFlat(TENNIS_TOURNAMENT_DEF, params);
+export const yahooTennisTournament: Wrapper<YahooTennisTournamentRow[], YahooTennisTournamentParams> = (params: WrapperParams = {}) => callFlat(TENNIS_TOURNAMENT_DEF, params);
 /** snake_case alias of {@link yahooTennisTournament} (py/R parity). */
 export const yahoo_tennis_tournament = yahooTennisTournament;
 
@@ -5791,9 +5796,9 @@ const TENNIS_TOURNAMENTS_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournaments`
  *
- * @param params.league_id - `number | string` — the `leagueId` query parameter.
- * @param params.match_type - `number | string` — the `matchType` query parameter.
- * @param params.season - `number | string` — the `season` query parameter.
+ * @param params.league_id - `number | string` — `atp` (men's and mixed) or `wta`, in lower case (`ATP` answers no rows). Pass one: the list without a league leaves out events that the two leagues' own lists hold.
+ * @param params.match_type - `number | string` — `SINGLES` or `DOUBLES`; both by default.
+ * @param params.season - `number | string` — Season year (e.g. `2026`). The lists start after 2016.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooTennisTournaments({});
@@ -5821,8 +5826,8 @@ const TENNIS_TOURNAMENTS_BY_DATE_DEF: WrapperDef = {
       "queryKey": "date"
     }
   ],
-  "parser": "parse_yahoo_list",
-  "returnsSchema": "native/yahoo/tennis_tournaments_by_date"
+  "parser": "parse_yahoo_tennis_matches",
+  "returnsSchema": "native/yahoo/tennis_matches"
 };
 
 /**
@@ -5830,14 +5835,14 @@ const TENNIS_TOURNAMENTS_BY_DATE_DEF: WrapperDef = {
  *
  * **Endpoint:** `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournamentsByDate`
  *
- * @param params.season - `number | string` — the `season` query parameter.
- * @param params.date - `number | string` — the `date` query parameter.
+ * @param params.season - `number | string` — Season year (e.g. `2026`). Optional; one that is not the date's own year answers nothing.
+ * @param params.date - `number | string` — Day to read (`YYYY-MM-DD`). Without it there are no matches.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @returns `Promise<YahooTennisTournamentsByDateRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.yahoo.yahooTennisTournamentsByDate({});
  * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports
  */
-export const yahooTennisTournamentsByDate: Wrapper<Row[], YahooTennisTournamentsByDateParams> = (params: WrapperParams = {}) => callFlat(TENNIS_TOURNAMENTS_BY_DATE_DEF, params);
+export const yahooTennisTournamentsByDate: Wrapper<YahooTennisTournamentsByDateRow[], YahooTennisTournamentsByDateParams> = (params: WrapperParams = {}) => callFlat(TENNIS_TOURNAMENTS_BY_DATE_DEF, params);
 /** snake_case alias of {@link yahooTennisTournamentsByDate} (py/R parity). */
 export const yahoo_tennis_tournaments_by_date = yahooTennisTournamentsByDate;
 

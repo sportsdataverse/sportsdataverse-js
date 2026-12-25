@@ -25,8 +25,8 @@ from sdv_py_pin import pinned_checkout, vendor_pin  # noqa: E402
 
 YEARS = (1999, 2008, 2026)
 LEAGUES = ("00", "20", "15", "10")
-# One endpoint per rule class: regular, playoffs, combine, draft.
-ENDPOINTS = ("leaguedashplayerstats", "commonplayoffseries", "draftcombinestats", "drafthistory")
+# One endpoint per rule class: regular, playoffs, combine, draft, games to come.
+ENDPOINTS = ("leaguedashplayerstats", "commonplayoffseries", "draftcombinestats", "drafthistory", "playernextngames")
 SEASON_TYPES = (None, "Regular Season", "Playoffs", "PlayIn", "All Star")
 
 

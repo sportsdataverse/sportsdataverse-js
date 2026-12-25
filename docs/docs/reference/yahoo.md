@@ -1,13 +1,14 @@
 ---
 title: yahoo
 sidebar_label: yahoo
-sidebar_position: 49
+sidebar_position: 59
 toc_max_heading_level: 2
 ---
 
 :::danger Breaking in Unreleased
 
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
+- **Yahoo tennis and golf tournament calls parsed: matches and events, not wrapper rows** — One row per match for `yahoo_tennis_matches_by_date`, `yahoo_tennis_tournament` and `yahoo_tennis_tournaments_by_date` (they gave one row per tournament, matches as JSON text), and the tournament itself for `yahoo_playbook_golf_tournament` (it gave a stat definition). Mirrors sdv-py #1879 and #1881. Raw mode is unchanged. ([changelog](/CHANGELOG#yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows))
 
 :::
 
@@ -150,7 +151,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `seatgeek_id` | character | SeatGeek performer or event identifier used to build the ticket-purchase link. |
 | `last_updated` | logical |  |
 | `teams` | character |  |
-| `play_by_play` | character | JSON-encoded data-island pointer to the game's play-by-play collection in the same editorial payload. |
+| `play_by_play` | character | JSON-encoded list of the game's plays. |
 | `pitches` | character | JSON-encoded data-island pointer to the game's pitch-level feed; baseball only. |
 | `at_bat` | character | JSON-encoded data-island pointer to the game's current at-bat feed; baseball only. |
 | `penalty_summary` | character |  |
@@ -169,7 +170,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `live_video` | character | JSON-encoded data-island pointer to the live video stream for the game. |
 | `odds` | character | JSON-encoded data-island pointer to the game's odds collection. |
 | `current_players` | character | JSON-encoded data-island pointer to the players currently on the field, ice or court. |
-| `last_play` | character |  |
+| `last_play` | character | JSON-encoded last play of the game. |
 | `series_type` | character | JSON-encoded data-island pointer to the kind of series the game belongs to. |
 | `series_status` | character | JSON-encoded data-island pointer to the current state of the series the game belongs to. |
 | `games` | character |  |
@@ -264,7 +265,7 @@ Flat (non-ESPN) wrappers for the Yahoo Sports stats API. Host: `https://graphite
 | `yahoo_playbook_combat_match` / `yahooPlaybookCombatMatch` *(was `yahoo_shangrila_playbook_combat_match`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookCombatMatch` | — | `game_id` → `gameId`, `image_height` → `imageHeight`, `image_width` → `imageWidth`, `headshot_height` → `headshotHeight`, `headshot_width` → `headshotWidth` | `parse_yahoo_list` | — |
 | `yahoo_playbook_game` / `yahooPlaybookGame` *(was `yahoo_shangrila_playbook_game`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGame` | — | `game_id` → `gameId`, `image_height` → `imageHeight`, `image_width` → `imageWidth` | `parse_yahoo_list` | — |
 | `yahoo_playbook_game_odds_poll` / `yahooPlaybookGameOddsPoll` *(was `yahoo_shangrila_playbook_game_odds_poll`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGameOddsPoll` | — | `game_id` → `gameId`, `event_state` → `eventState` | `parse_yahoo_list` | — |
-| `yahoo_playbook_golf_tournament` / `yahooPlaybookGolfTournament` *(was `yahoo_shangrila_playbook_golf_tournament`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGolfTournament` | — | `game_id` → `gameId`, `season`, `count`, `stat_ids` → `statIds`, `show_hole_results` → `showHoleResults` | `parse_yahoo_list` | — |
+| `yahoo_playbook_golf_tournament` / `yahooPlaybookGolfTournament` *(was `yahoo_shangrila_playbook_golf_tournament`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGolfTournament` | — | `game_id` → `gameId`, `season`, `count`, `stat_ids` → `statIds`, `show_hole_results` → `showHoleResults` | `parse_yahoo_stats` | — |
 | `yahoo_playbook_league_odds` / `yahooPlaybookLeagueOdds` *(was `yahoo_shangrila_playbook_league_odds`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookLeagueOdds` | — | `league`, `dates`, `count`, `start_time_filter` → `startTimeFilter`, `range_start_date` → `rangeStartDate`, `range_end_date` → `rangeEndDate` | `parse_yahoo_list` | — |
 | `yahoo_playbook_player` / `yahooPlaybookPlayer` *(was `yahoo_shangrila_playbook_player`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookPlayer` | — | `player_id` → `playerId`, `season_phases` → `seasonPhases` | `parse_yahoo_list` | — |
 | `yahoo_playbook_player_social_share` / `yahooPlaybookPlayerSocialShare` *(was `yahoo_shangrila_playbook_player_social_share`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookPlayerSocialShare` | — | `player_id` → `playerId` | `parse_yahoo_list` | — |
@@ -311,10 +312,10 @@ Flat (non-ESPN) wrappers for the Yahoo Sports stats API. Host: `https://graphite
 | `yahoo_team_stats_leaders_v2` / `yahooTeamStatsLeadersV2` *(was `yahoo_shangrila_team_stats_leaders_v2`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/teamStatsLeadersV2` | — | `league`, `team_id` → `teamId`, `count`, `season`, `baseball_cut_type` → `baseballCutType`, `qualified`, `include_team_stats` → `includeTeamStats`, `include_player_stats` → `includePlayerStats`, `is_baseball` → `isBaseball` | `parse_yahoo_stats` | — |
 | `yahoo_team_transactions` / `yahooTeamTransactions` *(was `yahoo_shangrila_team_transactions`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/teamTransactions` | — | `team_id` → `teamId` | `parse_yahoo_list` | — |
 | `yahoo_teams_basic` / `yahooTeamsBasic` *(was `yahoo_shangrila_teams_basic`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/teamsBasic` | — | `team_ids` → `teamIds`, `image_height` → `imageHeight`, `image_width` → `imageWidth` | `parse_yahoo_list` | — |
-| `yahoo_tennis_matches_by_date` / `yahooTennisMatchesByDate` *(was `yahoo_shangrila_tennis_matches_by_date`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisMatchesByDate` | — | `tournament_id` → `tournamentId`, `season`, `date` | `parse_yahoo_list` | — |
-| `yahoo_tennis_tournament` / `yahooTennisTournament` *(was `yahoo_shangrila_tennis_tournament`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournament` | — | `tournament_id` → `tournamentId`, `season` | `parse_yahoo_list` | — |
+| `yahoo_tennis_matches_by_date` / `yahooTennisMatchesByDate` *(was `yahoo_shangrila_tennis_matches_by_date`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisMatchesByDate` | — | `tournament_id` → `tournamentId`, `season`, `date` | `parse_yahoo_tennis_matches` | — |
+| `yahoo_tennis_tournament` / `yahooTennisTournament` *(was `yahoo_shangrila_tennis_tournament`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournament` | — | `tournament_id` → `tournamentId`, `season` | `parse_yahoo_tennis_matches` | — |
 | `yahoo_tennis_tournaments` / `yahooTennisTournaments` *(was `yahoo_shangrila_tennis_tournaments`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournaments` | — | `league_id` → `leagueId`, `match_type` → `matchType`, `season` | `parse_yahoo_list` | — |
-| `yahoo_tennis_tournaments_by_date` / `yahooTennisTournamentsByDate` *(was `yahoo_shangrila_tennis_tournaments_by_date`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournamentsByDate` | — | `season`, `date` | `parse_yahoo_list` | — |
+| `yahoo_tennis_tournaments_by_date` / `yahooTennisTournamentsByDate` *(was `yahoo_shangrila_tennis_tournaments_by_date`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournamentsByDate` | — | `season`, `date` | `parse_yahoo_tennis_matches` | — |
 | `yahoo_trending_event_ids` / `yahooTrendingEventIds` *(was `yahoo_shangrila_trending_event_ids`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/trendingEventIds` | — | `count`, `league`, `date_flip_offset` → `dateFlipOffset` | `parse_yahoo_list` | — |
 | `yahoo_trending_game_ids` / `yahooTrendingGameIds` *(was `yahoo_shangrila_trending_game_ids`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/trendingGameIds` | — | `count`, `league`, `date_flip_offset` → `dateFlipOffset`, `dates` | `parse_yahoo_list` | — |
 
@@ -329,14 +330,14 @@ Flat (non-ESPN) wrappers for the Yahoo Sports stats API. Host: `https://graphite
 | `player_id` | character |  |
 | `display_name` | character |  |
 | `short_display_name` | character |  |
-| `player_cutout` | character | JSON-encoded image node for the player's transparent cut-out portrait. |
+| `player_cutout` | character |  |
 | `team_alias` | character | JSON-encoded alias object for the entity's team, carrying its Yahoo page URL and path. |
 | `team_display_name` | character |  |
 | `team_primary_color` | character | Primary brand color of the entity's team, as a hex RGB string without the leading hash. |
 | `team_secondary_color` | character | Secondary brand color of the entity's team, as a hex RGB string without the leading hash. |
 | `team_team_id` | character |  |
-| `team_team_logo_white` | character | JSON-encoded image node for the team's white knockout logo. |
-| `team_team_logo` | character | JSON-encoded image node for the team's standard logo. |
+| `team_team_logo_white` | character |  |
+| `team_team_logo` | character |  |
 | `team_gametime_ticket_url` | character | Gametime affiliate ticket-purchase URL for the team's home games. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -356,13 +357,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_id` | character |  |
 | `team_logo_white_width` | character | Pixel width of the team's white knockout logo image. |
 | `team_logo_white_last_updated` | character | Timestamp at which the team's white knockout logo asset was last refreshed. |
-| `team_logo_white_image_type` | character | File format of the team's white knockout logo asset (e.g., "png"). |
+| `team_logo_white_image_type` | character | Yahoo's image type of the team's white logo, `TEAM_LOGO_WHITE`. |
 | `team_logo_white_url` | character | Absolute URL of the team's white knockout logo, the variant used on dark backgrounds. |
 | `team_logo_white_height` | character | Pixel height of the team's white knockout logo image. |
 | `team_logo_white_team_id` | character | Yahoo composite team id the white knockout logo asset belongs to. |
 | `team_logo_width` | character | Pixel width of the team's standard logo image. |
 | `team_logo_last_updated` | character | Timestamp at which the team's standard logo asset was last refreshed. |
-| `team_logo_image_type` | character | File format of the team's standard logo asset (e.g., "png"). |
+| `team_logo_image_type` | character | Yahoo's image type of the team's standard logo, `TEAM_LOGO`. |
 | `team_logo_url` | character | Absolute URL of the team's standard logo image on Yahoo's image CDN. |
 | `team_logo_height` | character | Pixel height of the team's standard logo image. |
 | `team_logo_team_id` | character | Yahoo composite team id the standard logo asset belongs to. |
@@ -376,7 +377,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `player_id` | character |  |
 | `display_name` | character |  |
-| `suggested_headshot` | character | JSON-encoded image node for the headshot Yahoo recommends for this player. |
+| `suggested_headshot` | character |  |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -394,8 +395,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `short_name` | character |  |
-| `full_name` | character |  |
+| `short_name` | character | Short name of the promotion, such as `UFC`. |
+| `full_name` | character | Yahoo's key for the league, such as `combat.l.ufc`. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -403,8 +404,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `short_name` | character |  |
-| `full_name` | character |  |
+| `short_name` | character | Short name of the promotion, such as `UFC`. |
+| `full_name` | character | Yahoo's key for the league, such as `combat.l.ufc`. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -505,7 +506,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `seatgeek_id` | character | SeatGeek performer or event identifier used to build the ticket-purchase link. |
 | `last_updated` | logical |  |
 | `teams` | character |  |
-| `play_by_play` | character | JSON-encoded data-island pointer to the game's play-by-play collection in the same editorial payload. |
+| `play_by_play` | character | JSON-encoded list of the game's plays. |
 | `pitches` | character | JSON-encoded data-island pointer to the game's pitch-level feed; baseball only. |
 | `at_bat` | character | JSON-encoded data-island pointer to the game's current at-bat feed; baseball only. |
 | `penalty_summary` | character |  |
@@ -524,7 +525,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `live_video` | character | JSON-encoded data-island pointer to the live video stream for the game. |
 | `odds` | character | JSON-encoded data-island pointer to the game's odds collection. |
 | `current_players` | character | JSON-encoded data-island pointer to the players currently on the field, ice or court. |
-| `last_play` | character |  |
+| `last_play` | character | JSON-encoded last play of the game. |
 | `series_type` | character | JSON-encoded data-island pointer to the kind of series the game belongs to. |
 | `series_status` | character | JSON-encoded data-island pointer to the current state of the series the game belongs to. |
 | `games` | character |  |
@@ -579,10 +580,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `status` | character |  |
 | `away_team_team_id` | character | Yahoo composite team id of the away team (e.g., "ncaaf.t.29"). |
 | `away_team_primary_color` | character | Primary brand color of the away team, as a hex RGB string without the leading hash. |
-| `away_team_display_name` | character |  |
+| `away_team_display_name` | character | Short name of the away team, such as `Chi Cubs`. |
 | `home_team_team_id` | character | Yahoo composite team id of the home team (e.g., "ncaaf.t.29"). |
 | `home_team_primary_color` | character | Primary brand color of the home team, as a hex RGB string without the leading hash. |
-| `home_team_display_name` | character |  |
+| `home_team_display_name` | character | Short name of the home team, such as `Chi Cubs`. |
 | `active_prop_bets` | list | JSON-encoded list of the prop-bet markets currently open for the game. |
 | `game_props` | list | JSON-encoded list of player and game prop markets offered on the game. |
 
@@ -619,9 +620,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 | `alias_path` | character | Site-relative path portion of the entity's Yahoo alias (e.g., "/ncaaf/teams/tcu/"). |
-| `event_group_id` | character | Yahoo identifier that groups the rounds or legs making up a single tournament. |
-| `name` | character |  |
-| `display_name` | character |  |
+| `event_group_id` | character | Yahoo event id shared by the editions of one event, such as `golf.e.792`, `ten.e.2041` or `combat.e.2144`. |
+| `name` | character | Name of the golf event. |
+| `display_name` | character | Display name of the golf event; null where `name` holds it. |
 | `start_time` | character |  |
 | `start_date` | character |  |
 | `end_date` | character |  |
@@ -643,20 +644,20 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `event_group_id` | character | Yahoo identifier that groups the rounds or legs making up a single tournament. |
+| `event_group_id` | character | Yahoo event id shared by the editions of one event, such as `golf.e.792`, `ten.e.2041` or `combat.e.2144`. |
 | `start_time` | character |  |
 | `start_date` | character |  |
 | `end_date` | character |  |
-| `season` | numeric |  |
+| `season` | numeric | Season the event counts for; an event played in November 2026 can belong to season 2027. |
 | `clubs` | list | JSON-encoded list of the golf clubs hosting the tournament. |
 | `courses` | list | JSON-encoded list of the courses in play at the tournament, with their par and yardage. |
-| `name` | character |  |
+| `name` | character | Name of the golf event. |
 | `status` | character |  |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 | `alias_path` | character | Site-relative path portion of the entity's Yahoo alias (e.g., "/ncaaf/teams/tcu/"). |
 | `association` | character | Governing tour that sanctions the event (e.g., "pga"). |
-| `league_short_name` | character |  |
-| `league_full_name` | character | Full league name (e.g., "NCAA Football"). |
+| `league_short_name` | character | Short name of the tour, such as `EURO`. |
+| `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
 | `league_alias` | character | JSON-encoded Yahoo alias object for the league, carrying its site URL and path. |
 | `purse` | character | Total prize money on offer at the tournament, in US dollars. |
 
@@ -678,15 +679,15 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `sport_sport_id` | character | Yahoo identifier of the sport the league belongs to. |
 | `sport_name` | character |  |
 | `short_name` | character |  |
-| `full_name` | character |  |
+| `full_name` | character | Yahoo's key for the league, such as `nfl`. |
 | `name` | character |  |
-| `current_league_day` | list | Calendar date the league's live scoreboard is anchored on, in YYYY-MM-DD form. |
+| `current_league_day` | list | JSON-encoded list of the league's current days, each with its `date` and its `games`. |
 | `teams` | list |  |
 | `current_week` | numeric | Week number within the league's current season phase, counting from 1. |
 | `current_season_phase` | character | Phase of the season currently in effect (e.g., "season.phase.season", "season.phase.offseason"). |
 | `current_game_season_phase` | character | Season phase of the games the league feed is currently serving. |
 | `current_season` | numeric | Season the league is currently playing, as the four-digit starting year. |
-| `current_league_season` | list | Yahoo league-season identifier for the season currently in progress. |
+| `current_league_season` | list | JSON-encoded list of the league's current season, with its name, its season and sometimes its start and end dates. |
 | `league_seasons` | list | JSON-encoded list of the seasons for which Yahoo carries data for this league. |
 | `league_weeks` | list | JSON-encoded list of the league's week nodes for the season. |
 | `current_season_league_weeks` | list | JSON-encoded list of the week nodes making up the current league season. |
@@ -700,7 +701,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `bets` | list | JSON-encoded list of the betting markets offered on the event (spread, moneyline and total). |
-| `league` | character |  |
+| `league` | character | Short name of the league, such as `NCAAF`; null for soccer. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -720,11 +721,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
-| `full_name` | character |  |
+| `full_name` | character | Yahoo's key for the league, such as `nfl`. |
 | `name` | character |  |
 | `current_week` | numeric | Week number within the league's current season phase, counting from 1. |
 | `current_game_season_phase` | character | Season phase of the games the league feed is currently serving. |
-| `current_league_season` | list | Yahoo league-season identifier for the season currently in progress. |
+| `current_league_season` | list | JSON-encoded list of the league's current season, with its name, its season and sometimes its start and end dates. |
 | `games` | list |  |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -735,7 +736,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `name` | character |  |
-| `full_name` | character |  |
+| `full_name` | character | Yahoo's key for the league, such as `nfl`. |
 | `short_name` | character |  |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -754,7 +755,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `league_id` | numeric |  |
 | `short_name` | character |  |
-| `full_name` | character |  |
+| `full_name` | character | Yahoo's key for the league, such as `nfl`. |
 | `name` | character |  |
 | `display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `display_abbr` | character | Compact league abbreviation used in dense UI (e.g., "NCAAF"). |
@@ -772,7 +773,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `sport_name` | character |  |
 | `current_season_phase` | character | Phase of the season currently in effect (e.g., "season.phase.season", "season.phase.offseason"). |
-| `current_league_season` | list | Yahoo league-season identifier for the season currently in progress. |
+| `current_league_season` | list | JSON-encoded list of the league's current season, with its name, its season and sometimes its start and end dates. |
 | `divisions` | list | JSON-encoded list of the league's division nodes, each carrying its member conferences and teams. |
 | `teams` | list |  |
 | `conferences` | list | JSON-encoded list of the league's conference nodes, each carrying an id, a name and its member teams. |
@@ -816,8 +817,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `short_name` | character |  |
-| `teams` | list |  |
+| `short_name` | character | Short name of the league, such as NCAAF. |
+| `teams` | list | Teams in the league as a JSON-style text array, with fields for each team including `teamId`, `displayName` and `fullName`. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -827,12 +828,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `name` | character |  |
 | `short_name` | character |  |
-| `full_name` | character |  |
+| `full_name` | character | Yahoo's key for the league, such as `nfl`. |
 | `display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `current_season_phase` | character | Phase of the season currently in effect (e.g., "season.phase.season", "season.phase.offseason"). |
 | `current_week` | numeric | Week number within the league's current season phase, counting from 1. |
 | `current_season` | numeric | Season the league is currently playing, as the four-digit starting year. |
-| `stats_season` | list | Season the returned statistics cover, as a four-digit year. |
+| `stats_season` | list | JSON-encoded list of the season the statistics cover, with its name and season. |
 | `sport_name` | character |  |
 | `league_weeks` | list | JSON-encoded list of the league's week nodes for the season. |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
@@ -848,9 +849,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `game_id` | character |  |
-| `display_name` | character |  |
+| `display_name` | character | Name of the game, such as `Baltimore @ Texas`. |
 | `league_name` | character |  |
-| `league_full_name` | character | Full league name (e.g., "NCAA Football"). |
+| `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
 | `league_display_abbr` | character | Compact league abbreviation used in dense UI alongside the game. |
 | `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `league_short_name` | character |  |
@@ -863,12 +864,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_team_team_id` | character | Yahoo composite team id of the away team (e.g., "ncaaf.t.29"). |
 | `away_team_primary_color` | character | Primary brand color of the away team, as a hex RGB string without the leading hash. |
 | `away_team_secondary_color` | character | Secondary brand color of the away team, as a hex RGB string without the leading hash. |
-| `away_team_display_name` | character |  |
+| `away_team_display_name` | character | Short name of the away team, such as `Chi Cubs`. |
 | `away_team_abbreviation` | character |  |
 | `away_team_location` | character |  |
 | `away_team_gametime_ticket_url` | character | Gametime affiliate ticket-purchase URL for the away team's games. |
 | `away_team_alias` | character | JSON-encoded Yahoo alias object for the away team, carrying its site URL and path. |
-| `away_team_nickname` | character |  |
+| `away_team_nickname` | character | Nickname of the away team, such as `Dodgers`. |
 | `away_team_last_games` | character | JSON-encoded list of the away team's most recently completed games. |
 | `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
 | `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
@@ -881,7 +882,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_team_team_id` | character | Yahoo composite team id of the home team (e.g., "ncaaf.t.29"). |
 | `home_team_primary_color` | character | Primary brand color of the home team, as a hex RGB string without the leading hash. |
 | `home_team_secondary_color` | character | Secondary brand color of the home team, as a hex RGB string without the leading hash. |
-| `home_team_display_name` | character |  |
+| `home_team_display_name` | character | Short name of the home team, such as `Chi Cubs`. |
 | `home_team_abbreviation` | character |  |
 | `home_team_location` | character |  |
 | `home_team_gametime_ticket_url` | character | Gametime affiliate ticket-purchase URL for the home team's games. |
@@ -931,8 +932,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_line_score` | list | JSON-encoded per-period scoring line for the home team. |
 | `home_timeouts_remaining` | numeric |  |
 | `away_timeouts_remaining` | numeric |  |
-| `last_play` | list |  |
-| `game_stat_leaders` | list | JSON-encoded pointer to the per-category statistical leaders for the game. |
+| `last_play` | list | JSON-encoded last play of the game. |
+| `game_stat_leaders` | list |  |
 | `team_possessing_ball` | character | Yahoo team id of the side currently possessing the ball. |
 | `recap_videos` | list | JSON-encoded list of recap videos published for the game. |
 | `week` | numeric |  |
@@ -943,9 +944,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `name` | character |  |
-| `full_name` | character |  |
-| `current_league_season` | list | Yahoo league-season identifier for the season currently in progress. |
+| `name` | character | Full name of the racing series, such as `NASCAR Cup Series`. |
+| `full_name` | character | Yahoo's key for the league, such as `motorsports.l.nascar`. |
+| `current_league_season` | list | JSON-encoded list of the league's current season, with its name, its season and sometimes its start and end dates. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -953,8 +954,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `short_name` | character |  |
-| `players` | list |  |
+| `short_name` | character | Short name of the racing series, `NASCAR`. |
+| `players` | list | JSON-encoded list of the series' drivers, each with a Yahoo player id. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -971,11 +972,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `display_name` | character |  |
-| `short_display_name` | character |  |
-| `start_date` | character |  |
-| `end_date` | character |  |
-| `season` | numeric |  |
+| `display_name` | character | Name of the Games, such as `Paris 2024 Summer Olympics`. |
+| `short_display_name` | character | Short name of the Games, such as `Paris`. |
+| `start_date` | character | When the Games start, with its UTC offset. |
+| `end_date` | character | When the Games end, with its UTC offset. |
+| `season` | numeric | Year of the Games. |
 | `alias` | character | JSON-encoded Yahoo alias object for the entity, carrying the site URL, path and subpage routing used to build links to its page. |
 | `olympic_team` | list | JSON-encoded national team node whose medal count this row reports. |
 
@@ -985,9 +986,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `season` | numeric |  |
-| `display_name` | character |  |
-| `type` | character |  |
+| `season` | numeric | Year of the Games. |
+| `display_name` | character | Name of the Games, such as `Paris 2024 Summer Olympics`. |
+| `type` | character | Summer or winter Games, such as `SUMMER_OLYMPICS`. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1025,12 +1026,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `game_id` | character |  |
-| `away_team_active` | character |  |
+| `away_team_active` | character | True when Yahoo lists the away team as an active franchise. |
 | `away_team_primary_color` | character | Primary brand color of the away team, as a hex RGB string without the leading hash. |
 | `away_team_secondary_color` | character | Secondary brand color of the away team, as a hex RGB string without the leading hash. |
 | `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
 | `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
-| `home_team_active` | character |  |
+| `home_team_active` | character | True when Yahoo lists the home team as an active franchise. |
 | `home_team_primary_color` | character | Primary brand color of the home team, as a hex RGB string without the leading hash. |
 | `home_team_secondary_color` | character | Secondary brand color of the home team, as a hex RGB string without the leading hash. |
 | `home_team_team_logo_white` | character | JSON-encoded image node for the home team's white knockout logo, used on dark backgrounds. |
@@ -1046,9 +1047,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `game_id` | character |  |
-| `display_name` | character |  |
+| `display_name` | character | Name of the game, such as `Baltimore @ Texas`. |
 | `league_name` | character |  |
-| `league_full_name` | character | Full league name (e.g., "NCAA Football"). |
+| `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
 | `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `league_short_name` | character |  |
 | `league_sport` | character | Sport the league belongs to (e.g., "football"). |
@@ -1059,11 +1060,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_team_team_id` | character | Yahoo composite team id of the away team (e.g., "ncaaf.t.29"). |
 | `away_team_primary_color` | character | Primary brand color of the away team, as a hex RGB string without the leading hash. |
 | `away_team_secondary_color` | character | Secondary brand color of the away team, as a hex RGB string without the leading hash. |
-| `away_team_display_name` | character |  |
+| `away_team_display_name` | character | Short name of the away team, such as `Chi Cubs`. |
 | `away_team_abbreviation` | character |  |
 | `away_team_location` | character |  |
 | `away_team_alias` | character | JSON-encoded Yahoo alias object for the away team, carrying its site URL and path. |
-| `away_team_nickname` | character |  |
+| `away_team_nickname` | character | Nickname of the away team, such as `Dodgers`. |
 | `away_team_last_games` | character | JSON-encoded list of the away team's most recently completed games. |
 | `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
 | `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
@@ -1076,7 +1077,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_team_team_id` | character | Yahoo composite team id of the home team (e.g., "ncaaf.t.29"). |
 | `home_team_primary_color` | character | Primary brand color of the home team, as a hex RGB string without the leading hash. |
 | `home_team_secondary_color` | character | Secondary brand color of the home team, as a hex RGB string without the leading hash. |
-| `home_team_display_name` | character |  |
+| `home_team_display_name` | character | Short name of the home team, such as `Chi Cubs`. |
 | `home_team_abbreviation` | character |  |
 | `home_team_location` | character |  |
 | `home_team_alias` | character | JSON-encoded Yahoo alias object for the home team, carrying its site URL and path. |
@@ -1123,12 +1124,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_line_score` | list | JSON-encoded per-period scoring line for the home team. |
 | `home_timeouts_remaining` | numeric |  |
 | `away_timeouts_remaining` | numeric |  |
-| `last_play` | list |  |
-| `game_stat_leaders` | list | JSON-encoded pointer to the per-category statistical leaders for the game. |
+| `last_play` | list | JSON-encoded last play of the game. |
+| `game_stat_leaders` | list |  |
 | `team_possessing_ball` | character | Yahoo team id of the side currently possessing the ball. |
 | `recap_videos` | list | JSON-encoded list of recap videos published for the game. |
 | `week` | numeric |  |
-| `play_by_play` | list | JSON-encoded data-island pointer to the game's play-by-play collection in the same editorial payload. |
+| `play_by_play` | list | JSON-encoded list of the game's plays. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1139,6 +1140,35 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `game_id` | character |  |
 | `bets` | list | JSON-encoded list of the betting markets offered on the event (spread, moneyline and total). |
 | `partial_game_bets` | list | JSON-encoded list of in-game betting markets covering only part of the game, such as halves or quarters. |
+
+_Rows are untyped `Row[]` (not parity-verified yet)._
+
+### Returns — `yahoo_playbook_golf_tournament` / `yahooPlaybookGolfTournament`
+
+| col_name | type | description |
+|---|---|---|
+| `event_group_id` | character | Yahoo event id shared by the editions of one event, such as `golf.e.792`, `ten.e.2041` or `combat.e.2144`. |
+| `current_round` | integer |  |
+| `start_time` | character |  |
+| `start_date` | character |  |
+| `end_date` | character |  |
+| `clubs` | character | JSON-encoded list of the golf clubs hosting the tournament. |
+| `courses` | character | JSON-encoded list of the courses in play at the tournament, with their par and yardage. |
+| `par` | integer | Par of the golf course in play for the tournament. |
+| `yardage` | integer | Total yardage of the golf course in play for the tournament. |
+| `rounds` | integer |  |
+| `name` | character | Name of the golf event. |
+| `status` | character |  |
+| `season` | integer | Season the event counts for; an event played in November 2026 can belong to season 2027. |
+| `broadcast_channels` | character | JSON-encoded list of the channels broadcasting the event. |
+| `association` | character | Governing tour that sanctions the event (e.g., "pga"). |
+| `scoring_system` | character | Scoring system of the golf event, such as `STROKE`. |
+| `purse` | character | Total prize money on offer at the tournament, in US dollars. |
+| `players` | character | JSON-encoded leaderboard, one entry per player. |
+| `player_tournament_stats` | character | JSON-encoded per-player statistics recorded at the golf tournament. |
+| `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
+| `league_short_name` | character | Short name of the tour, such as `EURO`. |
+| `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1172,7 +1202,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `weight` | numeric |  |
 | `status` | character |  |
 | `active` | logical |  |
-| `suggested_headshot` | character | JSON-encoded image node for the headshot Yahoo recommends for this player. |
+| `suggested_headshot` | character |  |
 | `uniform_number` | character | Jersey number the player wears for the team. |
 | `positions` | list |  |
 | `team_id` | character |  |
@@ -1180,25 +1210,25 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_display_name` | character |  |
 | `team_full_name` | character |  |
 | `team_alias` | character | JSON-encoded alias object for the entity's team, carrying its Yahoo page URL and path. |
-| `team_team_logo` | character | JSON-encoded image node for the team's standard logo. |
-| `team_team_logo_white` | character | JSON-encoded image node for the team's white knockout logo. |
+| `team_team_logo` | character |  |
+| `team_team_logo_white` | character |  |
 | `team_primary_color` | character | Primary brand color of the entity's team, as a hex RGB string without the leading hash. |
 | `team_secondary_color` | character | Secondary brand color of the entity's team, as a hex RGB string without the leading hash. |
 | `draft_position` | character | Round and pick at which the player was drafted, left null for undrafted players. |
 | `player_seasons` | list | JSON-encoded list of the seasons for which Yahoo carries data on this player. |
-| `header_stats_passing` | list | JSON-encoded headline passing statistics shown at the top of the player's page. |
-| `season_stats_passing` | list | JSON-encoded full-season passing statistics for the player. |
-| `header_stats_rushing` | list | JSON-encoded headline rushing statistics shown at the top of the player's page. |
-| `season_stats_rushing` | list | JSON-encoded full-season rushing statistics for the player. |
-| `header_stats_receiving` | list | JSON-encoded headline receiving statistics shown at the top of the player's page. |
-| `season_stats_receiving` | list | JSON-encoded full-season receiving statistics for the player. |
-| `header_stats_defense` | list | JSON-encoded headline defensive statistics shown at the top of the player's page. |
-| `season_stats_defense` | list | JSON-encoded full-season defensive statistics for the player. |
-| `header_stats_kicking` | list | JSON-encoded headline kicking statistics shown at the top of the player's page. |
-| `season_stats_kicking` | list | JSON-encoded full-season kicking statistics for the player. |
-| `header_stats_punting` | list | JSON-encoded headline punting statistics shown at the top of the player's page. |
-| `season_stats_punting` | list | JSON-encoded full-season punting statistics for the player. |
-| `earnings` | list | Prize money the player has earned over the covered period, in US dollars. |
+| `header_stats_passing` | list |  |
+| `season_stats_passing` | list |  |
+| `header_stats_rushing` | list |  |
+| `season_stats_rushing` | list |  |
+| `header_stats_receiving` | list |  |
+| `season_stats_receiving` | list |  |
+| `header_stats_defense` | list |  |
+| `season_stats_defense` | list |  |
+| `header_stats_kicking` | list |  |
+| `season_stats_kicking` | list |  |
+| `header_stats_punting` | list |  |
+| `season_stats_punting` | list |  |
+| `earnings` | list | JSON-encoded list of the player's prize money by season, each with an `amount`, a `season` and a `currencySymbol`. |
 | `first_year` | character | First season in which the player appeared in this league. |
 | `last_year` | numeric | Most recent season in which the player appeared in this league. |
 | `injury` | character |  |
@@ -1211,7 +1241,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `sport_name` | character |  |
 | `short_display_name` | character |  |
-| `suggested_headshot` | character | JSON-encoded image node for the headshot Yahoo recommends for this player. |
+| `suggested_headshot` | character |  |
 | `team_primary_color` | character | Primary brand color of the entity's team, as a hex RGB string without the leading hash. |
 | `team_secondary_color` | character | Secondary brand color of the entity's team, as a hex RGB string without the leading hash. |
 | `team_league` | character | JSON-encoded league node for the entity's team. |
@@ -1243,29 +1273,29 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `last_games` | list | JSON-encoded list of the team's most recently completed games, used for form and streak displays. |
 | `next_games` | list | JSON-encoded list of the team's next scheduled games. |
 | `division_name` | character |  |
-| `division_teams` | character | JSON-encoded list of the teams that make up the division. |
+| `division_teams` | character |  |
 | `conference_short_name` | character |  |
 | `conference_name` | character |  |
 | `conference_conference_id` | character | Yahoo numeric identifier of the conference carried on the team's conference node. |
-| `conference_team_standings` | character | JSON-encoded standings rows for every team in the conference. |
+| `conference_team_standings` | character |  |
 | `conference_abbreviation` | character |  |
-| `team_standings_team` | character | JSON-encoded team node the standings row describes. |
+| `team_standings_team` | character |  |
 | `team_standings_conference_id` | character | Yahoo numeric conference id for the team's standings row. |
-| `team_standings_conference` | character | JSON-encoded conference node the standings row sits under. |
-| `team_standings_display_name` | character | Display name of the team on its standings row. |
-| `team_standings_full_name` | character | Full name of the team on its standings row. |
+| `team_standings_conference` | character |  |
+| `team_standings_display_name` | character | The team's place in its division, such as `4th`. |
+| `team_standings_full_name` | character | The team's place and division, such as `4th NFC East`. |
 | `team_standings_position` | character | Rank of the team within the standings grouping it is listed in. |
 | `team_standings_sequence` | character | Tie-break ordering value Yahoo uses to sequence teams holding identical records. |
-| `team_standings_team_record` | character | Formatted overall record for the team (e.g., "8-2"). |
+| `team_standings_team_record` | character |  |
 | `team_standings_conference_position` | character | Rank of the team within its conference standings. |
-| `team_standings_points_for` | character | Points the team has scored over the standings period. |
-| `team_standings_points_against` | character | Points the team has allowed over the standings period. |
+| `team_standings_points_for` | character |  |
+| `team_standings_points_against` | character |  |
 | `team_standings_clinched_playoff` | character | Flag indicating that the team has clinched a playoff berth. |
 | `team_standings_clinched_division` | character | Flag indicating that the team has clinched its division. |
 | `team_standings_streak_display` | character | Formatted current streak for the team (e.g., "W3", "L2"). |
 | `gametime_ticket_url` | character | Gametime affiliate ticket-purchase URL for the event or team. |
-| `football_team_season_stats` | list | JSON-encoded team-level season statistics for the team's football side. |
-| `football_player_season_stats` | list | JSON-encoded per-player season statistics for the team's football roster. |
+| `football_team_season_stats` | list |  |
+| `football_player_season_stats` | list |  |
 | `injured_players` | list | JSON-encoded list of the team's players currently carrying an injury designation. |
 | `transactions` | list | JSON-encoded list of the team's roster transactions over the requested window. |
 
@@ -1300,17 +1330,17 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `conference_name` | character |  |
 | `conference_conference_id` | character | Yahoo numeric identifier of the conference carried on the team's conference node. |
 | `conference_abbreviation` | character |  |
-| `team_standings_team` | character | JSON-encoded team node the standings row describes. |
+| `team_standings_team` | character |  |
 | `team_standings_conference_id` | character | Yahoo numeric conference id for the team's standings row. |
-| `team_standings_conference` | character | JSON-encoded conference node the standings row sits under. |
-| `team_standings_display_name` | character | Display name of the team on its standings row. |
-| `team_standings_full_name` | character | Full name of the team on its standings row. |
+| `team_standings_conference` | character |  |
+| `team_standings_display_name` | character | The team's place in its division, such as `4th`. |
+| `team_standings_full_name` | character | The team's place and division, such as `4th NFC East`. |
 | `team_standings_position` | character | Rank of the team within the standings grouping it is listed in. |
 | `team_standings_sequence` | character | Tie-break ordering value Yahoo uses to sequence teams holding identical records. |
-| `team_standings_team_record` | character | Formatted overall record for the team (e.g., "8-2"). |
+| `team_standings_team_record` | character |  |
 | `team_standings_conference_position` | character | Rank of the team within its conference standings. |
-| `team_standings_points_for` | character | Points the team has scored over the standings period. |
-| `team_standings_points_against` | character | Points the team has allowed over the standings period. |
+| `team_standings_points_for` | character |  |
+| `team_standings_points_against` | character |  |
 | `team_standings_clinched_playoff` | character | Flag indicating that the team has clinched a playoff berth. |
 | `team_standings_clinched_division` | character | Flag indicating that the team has clinched its division. |
 | `team_standings_streak_display` | character | Formatted current streak for the team (e.g., "W3", "L2"). |
@@ -1446,7 +1476,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `game_id` | character | Yahoo composite game id (e.g., "ncaaf.g.202509250099"). |
 | `display_name` | character | Matchup label in "Away @ Home" form (e.g., "Army @ East Carolina"). |
 | `league_name` | character | Display name of the league the game belongs to (e.g., "College Football"). |
-| `league_full_name` | character | Full league name (e.g., "NCAA Football"). |
+| `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
 | `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `league_short_name` | character | Short league code (e.g., "NCAAF"). |
 | `league_sport` | character | Sport the league belongs to (e.g., "football"). |
@@ -1541,13 +1571,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `stats` | character | JSON-encoded list of the entry's season passing stats, each keyed by a stat id (e.g., "PASSING_YARDS") with its value as a string. |
 | `player_display_name` | character | Full display name of the leader-board entry (e.g., "Drew Mestemaker"). |
 | `player_player_id` | character | Yahoo composite player id of the leader-board entry (e.g., "ncaaf.p.464024"); always carried as Utf8. |
-| `player_team_display_name` | character |  |
+| `player_team_display_name` | character | Short name of the player's team, such as `Texas Tech`. |
 | `player_team_abbreviation` | character |  |
-| `player_team_team_logo_url` | character |  |
+| `player_team_team_logo_url` | character | Image URL of the logo of the player's team. |
 | `player_positions` | character | JSON-encoded list of the positions the leader-board entry plays, each with a name, abbreviation and position id (e.g., [\{"name": "Quarterback", "abbreviation": "QB", "positionId": "QUARTERBACK"\}]). |
-| `player_alias_url` | character |  |
+| `player_alias_url` | character | Yahoo page URL of the player. |
 | `player_player_cutout` | character | JSON-encoded image node for the leader-board entry's transparent cut-out portrait. |
-| `player_player_cutout_url` | character |  |
+| `player_player_cutout_url` | character | URL of the player's cutout photo, from the nested player object. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1662,7 +1692,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 | `team_logo_white_url` | character | Absolute URL of the team's white knockout logo, the variant used on dark backgrounds. |
 | `team_logo_url` | character | Absolute URL of the team's standard logo image on Yahoo's image CDN. |
-| `players` | list |  |
+| `players` | list | JSON-encoded list of the team's injured players, each with the injury. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -1700,7 +1730,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `nickname` | character |  |
 | `team_logo_white_url` | character | Absolute URL of the team's white knockout logo, the variant used on dark backgrounds. |
 | `team_logo_url` | character | Absolute URL of the team's standard logo image on Yahoo's image CDN. |
-| `team_standings_team_record` | character | Formatted overall record for the team (e.g., "8-2"). |
+| `team_standings_team_record` | character |  |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -1776,43 +1806,137 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `display_name` | character |  |
-| `tournament_status` | character | State of the tournament, distinguishing scheduled, in-progress and completed events. |
-| `start_time` | character |  |
-| `end_time` | character |  |
-| `events` | list |  |
-| `champions` | list | JSON-encoded list of the current champions of the tennis event, one entry per draw. |
-| `previous_champions` | list | JSON-encoded list of the champions of the previous edition of the tennis event. |
-| `venue_country` | character | Country the venue is located in. |
-| `venue_city` | character |  |
-| `venue_state` | character |  |
+| `tournament_id` | character | Yahoo tournament id, the same every season (e.g. "65", Wimbledon). |
+| `tournament_name` | character | Tournament name, sponsor included (e.g. "Rolex Shanghai Masters"). |
+| `tournament_status` | character | Status Yahoo gives the tournament (e.g. "FINAL"). |
+| `tournament_start` | character | Start of the tournament as Yahoo sends it (ISO 8601, US Central offset). yahoo_tennis_tournaments_by_date does not send it: null there. |
+| `tournament_end` | character | End of the tournament as Yahoo sends it (ISO 8601, US Central offset). Null from yahoo_tennis_tournaments_by_date. |
+| `venue_city` | character | City of the tournament (e.g. "London"). Null from yahoo_tennis_tournaments_by_date. |
+| `venue_state` | character | State of the tournament, where Yahoo names one. Null from yahoo_tennis_tournaments_by_date. |
+| `venue_country` | character | Country of the tournament (e.g. "England"). Null from yahoo_tennis_tournaments_by_date. |
+| `season` | integer | Season year (e.g. 2026). Null from yahoo_tennis_tournaments_by_date. |
+| `level` | character | Tier Yahoo gives the tournament (e.g. "GRAND_SLAM"); null when it gives none, 2021 included. Null from yahoo_tennis_tournaments_by_date. |
+| `event_id` | character | Yahoo id of the draw the match belongs to, in one season (e.g. "ten.e.1853"). |
+| `event_name` | character | Draw the match belongs to (e.g. "Men's Singles", "Mixed Doubles"). Null from yahoo_tennis_tournaments_by_date; gender and match_type name the draw there. |
+| `gender` | character | "MEN", "WOMEN" or "MIXED". |
+| `match_type` | character | "SINGLES" or "DOUBLES". |
+| `match_id` | character | Yahoo match id (e.g. "ten.g.15753055"); the game_id argument of yahoo_playbook_tennis_match. |
+| `match_date` | character | Day of the match (YYYY-MM-DD). |
+| `start_time` | character | Start of the match as Yahoo sends it (ISO 8601, US Central offset). |
+| `match_status` | character | "FINAL", "FORFEITED" (a retirement, with the scores up to it, or a walkover, with none) or "CANCELLED" on past matches. A few 2021 "FINAL" matches have no set scores. |
+| `round` | character | Round name (e.g. "Round of 128", "Quarterfinals", "Finals"). |
+| `winner` | integer | Side that won: 1 for the player_1 columns, 2 for player_2. Null when nobody won. |
+| `url` | character | The match on sports.yahoo.com; null for 2021. |
+| `player_1_id` | character | Yahoo player id of the first side's player (the first of a doubles pair), e.g. "ten.p.1068". |
+| `player_1_name` | character | Name of the first side's player (the first of a doubles pair). |
+| `player_1_country` | character | Country of the first side's player; null when Yahoo names none. |
+| `player_1_partner_id` | character | Yahoo player id of the first side's second player in doubles; null in singles. |
+| `player_1_partner_name` | character | Name of the first side's second player in doubles; null in singles. |
+| `player_1_partner_country` | character | Country of the first side's second player; null in singles, and when Yahoo names none. |
+| `player_1_seed` | integer | Seed of the first side in this draw; null when unseeded. |
+| `player_1_sets_won` | integer | Sets the first side won: Yahoo's own count, else counted from the set scores of a finished match. Null when there is neither. |
+| `player_1_set_1` | integer | Games the first side won in set 1; null when the set was not played. |
+| `player_1_set_2` | integer | Games the first side won in set 2; null when the set was not played. |
+| `player_1_set_3` | integer | Games the first side won in set 3; null when the set was not played. |
+| `player_1_set_4` | integer | Games the first side won in set 4; null when the set was not played. |
+| `player_1_set_5` | integer | Games the first side won in set 5; null when the set was not played. |
+| `player_1_set_1_tiebreak` | integer | Points the first side won in the set 1 tiebreak; null when the set had none. |
+| `player_1_set_2_tiebreak` | integer | Points the first side won in the set 2 tiebreak; null when the set had none. |
+| `player_1_set_3_tiebreak` | integer | Points the first side won in the set 3 tiebreak; null when the set had none. |
+| `player_1_set_4_tiebreak` | integer | Points the first side won in the set 4 tiebreak; null when the set had none. |
+| `player_1_set_5_tiebreak` | integer | Points the first side won in the set 5 tiebreak; null when the set had none. |
+| `player_2_id` | character | Yahoo player id of the second side's player (the first of a doubles pair), e.g. "ten.p.1068". |
+| `player_2_name` | character | Name of the second side's player (the first of a doubles pair). |
+| `player_2_country` | character | Country of the second side's player; null when Yahoo names none. |
+| `player_2_partner_id` | character | Yahoo player id of the second side's second player in doubles; null in singles. |
+| `player_2_partner_name` | character | Name of the second side's second player in doubles; null in singles. |
+| `player_2_partner_country` | character | Country of the second side's second player; null in singles, and when Yahoo names none. |
+| `player_2_seed` | integer | Seed of the second side in this draw; null when unseeded. |
+| `player_2_sets_won` | integer | Sets the second side won: Yahoo's own count, else counted from the set scores of a finished match. Null when there is neither. |
+| `player_2_set_1` | integer | Games the second side won in set 1; null when the set was not played. |
+| `player_2_set_2` | integer | Games the second side won in set 2; null when the set was not played. |
+| `player_2_set_3` | integer | Games the second side won in set 3; null when the set was not played. |
+| `player_2_set_4` | integer | Games the second side won in set 4; null when the set was not played. |
+| `player_2_set_5` | integer | Games the second side won in set 5; null when the set was not played. |
+| `player_2_set_1_tiebreak` | integer | Points the second side won in the set 1 tiebreak; null when the set had none. |
+| `player_2_set_2_tiebreak` | integer | Points the second side won in the set 2 tiebreak; null when the set had none. |
+| `player_2_set_3_tiebreak` | integer | Points the second side won in the set 3 tiebreak; null when the set had none. |
+| `player_2_set_4_tiebreak` | integer | Points the second side won in the set 4 tiebreak; null when the set had none. |
+| `player_2_set_5_tiebreak` | integer | Points the second side won in the set 5 tiebreak; null when the set had none. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `YahooTennisMatchesByDateRow` (exported from the package root).
 
 ### Returns — `yahoo_tennis_tournament` / `yahooTennisTournament`
 
 | col_name | type | description |
 |---|---|---|
-| `display_name` | character |  |
-| `tournament_status` | character | State of the tournament, distinguishing scheduled, in-progress and completed events. |
-| `start_time` | character |  |
-| `end_time` | character |  |
-| `events` | list |  |
-| `champions` | list | JSON-encoded list of the current champions of the tennis event, one entry per draw. |
-| `previous_champions` | list | JSON-encoded list of the champions of the previous edition of the tennis event. |
-| `venue_country` | character | Country the venue is located in. |
-| `venue_city` | character |  |
-| `venue_state` | character |  |
+| `tournament_id` | character | Yahoo tournament id, the same every season (e.g. "65", Wimbledon). |
+| `tournament_name` | character | Tournament name, sponsor included (e.g. "Rolex Shanghai Masters"). |
+| `tournament_status` | character | Status Yahoo gives the tournament (e.g. "FINAL"). |
+| `tournament_start` | character | Start of the tournament as Yahoo sends it (ISO 8601, US Central offset). yahoo_tennis_tournaments_by_date does not send it: null there. |
+| `tournament_end` | character | End of the tournament as Yahoo sends it (ISO 8601, US Central offset). Null from yahoo_tennis_tournaments_by_date. |
+| `venue_city` | character | City of the tournament (e.g. "London"). Null from yahoo_tennis_tournaments_by_date. |
+| `venue_state` | character | State of the tournament, where Yahoo names one. Null from yahoo_tennis_tournaments_by_date. |
+| `venue_country` | character | Country of the tournament (e.g. "England"). Null from yahoo_tennis_tournaments_by_date. |
+| `season` | integer | Season year (e.g. 2026). Null from yahoo_tennis_tournaments_by_date. |
+| `level` | character | Tier Yahoo gives the tournament (e.g. "GRAND_SLAM"); null when it gives none, 2021 included. Null from yahoo_tennis_tournaments_by_date. |
+| `event_id` | character | Yahoo id of the draw the match belongs to, in one season (e.g. "ten.e.1853"). |
+| `event_name` | character | Draw the match belongs to (e.g. "Men's Singles", "Mixed Doubles"). Null from yahoo_tennis_tournaments_by_date; gender and match_type name the draw there. |
+| `gender` | character | "MEN", "WOMEN" or "MIXED". |
+| `match_type` | character | "SINGLES" or "DOUBLES". |
+| `match_id` | character | Yahoo match id (e.g. "ten.g.15753055"); the game_id argument of yahoo_playbook_tennis_match. |
+| `match_date` | character | Day of the match (YYYY-MM-DD). |
+| `start_time` | character | Start of the match as Yahoo sends it (ISO 8601, US Central offset). |
+| `match_status` | character | "FINAL", "FORFEITED" (a retirement, with the scores up to it, or a walkover, with none) or "CANCELLED" on past matches. A few 2021 "FINAL" matches have no set scores. |
+| `round` | character | Round name (e.g. "Round of 128", "Quarterfinals", "Finals"). |
+| `winner` | integer | Side that won: 1 for the player_1 columns, 2 for player_2. Null when nobody won. |
+| `url` | character | The match on sports.yahoo.com; null for 2021. |
+| `player_1_id` | character | Yahoo player id of the first side's player (the first of a doubles pair), e.g. "ten.p.1068". |
+| `player_1_name` | character | Name of the first side's player (the first of a doubles pair). |
+| `player_1_country` | character | Country of the first side's player; null when Yahoo names none. |
+| `player_1_partner_id` | character | Yahoo player id of the first side's second player in doubles; null in singles. |
+| `player_1_partner_name` | character | Name of the first side's second player in doubles; null in singles. |
+| `player_1_partner_country` | character | Country of the first side's second player; null in singles, and when Yahoo names none. |
+| `player_1_seed` | integer | Seed of the first side in this draw; null when unseeded. |
+| `player_1_sets_won` | integer | Sets the first side won: Yahoo's own count, else counted from the set scores of a finished match. Null when there is neither. |
+| `player_1_set_1` | integer | Games the first side won in set 1; null when the set was not played. |
+| `player_1_set_2` | integer | Games the first side won in set 2; null when the set was not played. |
+| `player_1_set_3` | integer | Games the first side won in set 3; null when the set was not played. |
+| `player_1_set_4` | integer | Games the first side won in set 4; null when the set was not played. |
+| `player_1_set_5` | integer | Games the first side won in set 5; null when the set was not played. |
+| `player_1_set_1_tiebreak` | integer | Points the first side won in the set 1 tiebreak; null when the set had none. |
+| `player_1_set_2_tiebreak` | integer | Points the first side won in the set 2 tiebreak; null when the set had none. |
+| `player_1_set_3_tiebreak` | integer | Points the first side won in the set 3 tiebreak; null when the set had none. |
+| `player_1_set_4_tiebreak` | integer | Points the first side won in the set 4 tiebreak; null when the set had none. |
+| `player_1_set_5_tiebreak` | integer | Points the first side won in the set 5 tiebreak; null when the set had none. |
+| `player_2_id` | character | Yahoo player id of the second side's player (the first of a doubles pair), e.g. "ten.p.1068". |
+| `player_2_name` | character | Name of the second side's player (the first of a doubles pair). |
+| `player_2_country` | character | Country of the second side's player; null when Yahoo names none. |
+| `player_2_partner_id` | character | Yahoo player id of the second side's second player in doubles; null in singles. |
+| `player_2_partner_name` | character | Name of the second side's second player in doubles; null in singles. |
+| `player_2_partner_country` | character | Country of the second side's second player; null in singles, and when Yahoo names none. |
+| `player_2_seed` | integer | Seed of the second side in this draw; null when unseeded. |
+| `player_2_sets_won` | integer | Sets the second side won: Yahoo's own count, else counted from the set scores of a finished match. Null when there is neither. |
+| `player_2_set_1` | integer | Games the second side won in set 1; null when the set was not played. |
+| `player_2_set_2` | integer | Games the second side won in set 2; null when the set was not played. |
+| `player_2_set_3` | integer | Games the second side won in set 3; null when the set was not played. |
+| `player_2_set_4` | integer | Games the second side won in set 4; null when the set was not played. |
+| `player_2_set_5` | integer | Games the second side won in set 5; null when the set was not played. |
+| `player_2_set_1_tiebreak` | integer | Points the second side won in the set 1 tiebreak; null when the set had none. |
+| `player_2_set_2_tiebreak` | integer | Points the second side won in the set 2 tiebreak; null when the set had none. |
+| `player_2_set_3_tiebreak` | integer | Points the second side won in the set 3 tiebreak; null when the set had none. |
+| `player_2_set_4_tiebreak` | integer | Points the second side won in the set 4 tiebreak; null when the set had none. |
+| `player_2_set_5_tiebreak` | integer | Points the second side won in the set 5 tiebreak; null when the set had none. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `YahooTennisTournamentRow` (exported from the package root).
 
 ### Returns — `yahoo_tennis_tournaments` / `yahooTennisTournaments`
 
 | col_name | type | description |
 |---|---|---|
 | `gender` | character |  |
-| `event_group_id` | character | Yahoo identifier that groups the rounds or legs making up a single tournament. |
-| `display_name` | character |  |
+| `event_group_id` | character | Yahoo event id shared by the editions of one event, such as `golf.e.792`, `ten.e.2041` or `combat.e.2144`. |
+| `display_name` | character | Name of the tournament, such as `Wimbledon`. |
 | `match_type` | character | Format of the matches in the tennis draw (e.g., "SINGLES", "DOUBLES"). |
 | `surface` | character |  |
 | `start_time` | character |  |
@@ -1829,5 +1953,69 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `venue_state` | character |  |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
+
+### Returns — `yahoo_tennis_tournaments_by_date` / `yahooTennisTournamentsByDate`
+
+| col_name | type | description |
+|---|---|---|
+| `tournament_id` | character | Yahoo tournament id, the same every season (e.g. "65", Wimbledon). |
+| `tournament_name` | character | Tournament name, sponsor included (e.g. "Rolex Shanghai Masters"). |
+| `tournament_status` | character | Status Yahoo gives the tournament (e.g. "FINAL"). |
+| `tournament_start` | character | Start of the tournament as Yahoo sends it (ISO 8601, US Central offset). yahoo_tennis_tournaments_by_date does not send it: null there. |
+| `tournament_end` | character | End of the tournament as Yahoo sends it (ISO 8601, US Central offset). Null from yahoo_tennis_tournaments_by_date. |
+| `venue_city` | character | City of the tournament (e.g. "London"). Null from yahoo_tennis_tournaments_by_date. |
+| `venue_state` | character | State of the tournament, where Yahoo names one. Null from yahoo_tennis_tournaments_by_date. |
+| `venue_country` | character | Country of the tournament (e.g. "England"). Null from yahoo_tennis_tournaments_by_date. |
+| `season` | integer | Season year (e.g. 2026). Null from yahoo_tennis_tournaments_by_date. |
+| `level` | character | Tier Yahoo gives the tournament (e.g. "GRAND_SLAM"); null when it gives none, 2021 included. Null from yahoo_tennis_tournaments_by_date. |
+| `event_id` | character | Yahoo id of the draw the match belongs to, in one season (e.g. "ten.e.1853"). |
+| `event_name` | character | Draw the match belongs to (e.g. "Men's Singles", "Mixed Doubles"). Null from yahoo_tennis_tournaments_by_date; gender and match_type name the draw there. |
+| `gender` | character | "MEN", "WOMEN" or "MIXED". |
+| `match_type` | character | "SINGLES" or "DOUBLES". |
+| `match_id` | character | Yahoo match id (e.g. "ten.g.15753055"); the game_id argument of yahoo_playbook_tennis_match. |
+| `match_date` | character | Day of the match (YYYY-MM-DD). |
+| `start_time` | character | Start of the match as Yahoo sends it (ISO 8601, US Central offset). |
+| `match_status` | character | "FINAL", "FORFEITED" (a retirement, with the scores up to it, or a walkover, with none) or "CANCELLED" on past matches. A few 2021 "FINAL" matches have no set scores. |
+| `round` | character | Round name (e.g. "Round of 128", "Quarterfinals", "Finals"). |
+| `winner` | integer | Side that won: 1 for the player_1 columns, 2 for player_2. Null when nobody won. |
+| `url` | character | The match on sports.yahoo.com; null for 2021. |
+| `player_1_id` | character | Yahoo player id of the first side's player (the first of a doubles pair), e.g. "ten.p.1068". |
+| `player_1_name` | character | Name of the first side's player (the first of a doubles pair). |
+| `player_1_country` | character | Country of the first side's player; null when Yahoo names none. |
+| `player_1_partner_id` | character | Yahoo player id of the first side's second player in doubles; null in singles. |
+| `player_1_partner_name` | character | Name of the first side's second player in doubles; null in singles. |
+| `player_1_partner_country` | character | Country of the first side's second player; null in singles, and when Yahoo names none. |
+| `player_1_seed` | integer | Seed of the first side in this draw; null when unseeded. |
+| `player_1_sets_won` | integer | Sets the first side won: Yahoo's own count, else counted from the set scores of a finished match. Null when there is neither. |
+| `player_1_set_1` | integer | Games the first side won in set 1; null when the set was not played. |
+| `player_1_set_2` | integer | Games the first side won in set 2; null when the set was not played. |
+| `player_1_set_3` | integer | Games the first side won in set 3; null when the set was not played. |
+| `player_1_set_4` | integer | Games the first side won in set 4; null when the set was not played. |
+| `player_1_set_5` | integer | Games the first side won in set 5; null when the set was not played. |
+| `player_1_set_1_tiebreak` | integer | Points the first side won in the set 1 tiebreak; null when the set had none. |
+| `player_1_set_2_tiebreak` | integer | Points the first side won in the set 2 tiebreak; null when the set had none. |
+| `player_1_set_3_tiebreak` | integer | Points the first side won in the set 3 tiebreak; null when the set had none. |
+| `player_1_set_4_tiebreak` | integer | Points the first side won in the set 4 tiebreak; null when the set had none. |
+| `player_1_set_5_tiebreak` | integer | Points the first side won in the set 5 tiebreak; null when the set had none. |
+| `player_2_id` | character | Yahoo player id of the second side's player (the first of a doubles pair), e.g. "ten.p.1068". |
+| `player_2_name` | character | Name of the second side's player (the first of a doubles pair). |
+| `player_2_country` | character | Country of the second side's player; null when Yahoo names none. |
+| `player_2_partner_id` | character | Yahoo player id of the second side's second player in doubles; null in singles. |
+| `player_2_partner_name` | character | Name of the second side's second player in doubles; null in singles. |
+| `player_2_partner_country` | character | Country of the second side's second player; null in singles, and when Yahoo names none. |
+| `player_2_seed` | integer | Seed of the second side in this draw; null when unseeded. |
+| `player_2_sets_won` | integer | Sets the second side won: Yahoo's own count, else counted from the set scores of a finished match. Null when there is neither. |
+| `player_2_set_1` | integer | Games the second side won in set 1; null when the set was not played. |
+| `player_2_set_2` | integer | Games the second side won in set 2; null when the set was not played. |
+| `player_2_set_3` | integer | Games the second side won in set 3; null when the set was not played. |
+| `player_2_set_4` | integer | Games the second side won in set 4; null when the set was not played. |
+| `player_2_set_5` | integer | Games the second side won in set 5; null when the set was not played. |
+| `player_2_set_1_tiebreak` | integer | Points the second side won in the set 1 tiebreak; null when the set had none. |
+| `player_2_set_2_tiebreak` | integer | Points the second side won in the set 2 tiebreak; null when the set had none. |
+| `player_2_set_3_tiebreak` | integer | Points the second side won in the set 3 tiebreak; null when the set had none. |
+| `player_2_set_4_tiebreak` | integer | Points the second side won in the set 4 tiebreak; null when the set had none. |
+| `player_2_set_5_tiebreak` | integer | Points the second side won in the set 5 tiebreak; null when the set had none. |
+
+**Row type:** `YahooTennisTournamentsByDateRow` (exported from the package root).
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/yahoo_scores.yaml (JS-owned) + tools/codegen/endpoints/yahoo.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/flat-vendored)._

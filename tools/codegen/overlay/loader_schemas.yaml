@@ -15,5 +15,12 @@
 #       reason: >-
 #         why the published release still holds the old dtype, and what republish ends it.
 #
-# No entries: load_cfb_pbp.yds_penalty (sdv-py #1544) was dropped once every espn_cfb_pbp
-# season was republished as Int64 (2026-12-14).
+# load_cfb_pbp.yds_penalty (sdv-py #1544) was dropped once every espn_cfb_pbp season was
+# republished as Int64 (2026-12-14).
+load_cfb_pbp_r:
+  id_play:
+    also: Float64
+    reason: >-
+      sdv-py casts id_play to Int64 as it loads (season_hook _id_play_int64); the release still
+      holds a DOUBLE rounded past 2^53 in the seasons not rebuilt with text ids, which JS leaves a
+      number. Drop it once every cfbfastR_cfb_pbp season is rebuilt.

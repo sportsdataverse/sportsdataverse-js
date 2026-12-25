@@ -188,7 +188,7 @@ def espn_cfl_scoreboard(
     Example URL: https://site.api.espn.com/apis/site/v2/sports/football/cfl/scoreboard?dates=20240115&limit=500
 
     Args:
-        dates: One day (YYYYMMDD) or one calendar year (YYYY). A range (YYYYMMDD-YYYYMMDD) is rejected with HTTP 400; request each day, or use the Core v2 ``events`` wrapper.
+        dates: One day (YYYYMMDD) or one calendar year (YYYY). ESPN stopped covering the CFL after 2022: 2021 has 70 games and 2022 has 86, while 2019 and 2023 on are empty.
         week: Week number within the season.
         season_type: Season phase: 1=preseason, 2=regular season, 3=postseason.
         groups: Conference or group id filter (e.g. an ESPN conference id).
@@ -1367,7 +1367,7 @@ def espn_cfl_standings(
     Example URL: https://site.api.espn.com/apis/v2/sports/football/cfl/standings
 
     Args:
-        season: Season year (e.g. 2024).
+        season: Season (YYYY). ESPN has no CFL standings: every season gives a zero-row frame.
         group: Conference or group id filter (e.g. an ESPN conference id).
         standings_type: Standings variant (e.g. 'by-division' or 'by-conference').
         return_parsed: parse the payload through parse_standings -> polars DataFrame (default True). Pass return_parsed=False for the raw JSON Dict.
@@ -4351,6 +4351,7 @@ def espn_cfl_game_plays(
     event_id: Union[int, str],
     cid: Optional[Union[int, str]] = None,
     limit: Optional[int] = 1000,
+    page: Optional[int] = 1,
     *,
     return_parsed: bool = True,
     return_as_pandas: bool = False,
@@ -4361,12 +4362,13 @@ def espn_cfl_game_plays(
     Bound to sport='football', league='cfl'.
 
     Endpoint: ``GET https://sports.core.api.espn.com/v2/sports/{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/plays``
-    Example URL: https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/events/401584793/competitions/401584793/plays?limit=1000
+    Example URL: https://sports.core.api.espn.com/v2/sports/football/leagues/cfl/events/401584793/competitions/401584793/plays?limit=1000&page=1
 
     Args:
         event_id: event_id path parameter.
         cid: cid path parameter.
         limit: Maximum number of items to return.
+        page: page query parameter.
         return_parsed: parse the payload through parse_event_plays -> polars DataFrame (default True). Pass return_parsed=False for the raw JSON Dict.
         return_as_pandas: with return_parsed, return a pandas DataFrame instead of polars.
 
@@ -4388,6 +4390,7 @@ def espn_cfl_game_plays(
     _check_kwargs("espn_cfl_game_plays", kwargs)
     _params = {
         "limit": limit,
+        "page": page,
     }
     _params.update(_caller_params)
     cid = cid if cid is not None else event_id

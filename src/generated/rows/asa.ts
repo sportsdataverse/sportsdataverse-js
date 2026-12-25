@@ -75,9 +75,9 @@ export interface AsaPlayersRow {
 }
 
 /**
- * One row of `sdv.asa.asa_players_goals_added({ parsed: true })` (returns schema `native/asa/players_goals_added`, verified on a real sdv-py capture).
+ * One row of the `summary` table of `sdv.asa.asa_players_goals_added({ parsed: true })` (returns schema `native/asa/players_goals_added`, verified on a real sdv-py capture).
  */
-export interface AsaPlayersGoalsAddedRow {
+export interface AsaPlayersGoalsAddedSummaryRow {
   /** ASA player id (base62 string; Utf8 join key). Schema `character` (an id). */
   player_id?: string | null;
   /** ASA team id (base62 string; Utf8 join key, never numeric). Schema `character` (an id). */
@@ -86,6 +86,39 @@ export interface AsaPlayersGoalsAddedRow {
   general_position?: string | null;
   /** Minutes played in the filtered window. Schema `integer`. */
   minutes_played?: number | null;
+}
+
+/**
+ * One row of the `actions` table of `sdv.asa.asa_players_goals_added({ parsed: true })` (returns schema `native/asa/players_goals_added`, verified on a real sdv-py capture).
+ */
+export interface AsaPlayersGoalsAddedActionsRow {
+  /** ASA player id (base62 string; Utf8 join key). Schema `character` (an id). */
+  player_id?: string | null;
+  /** ASA team id (base62 string; Utf8 join key, never numeric). Schema `character` (an id). */
+  team_id?: string | null;
+  /** General position code (GK/CB/FB/DM/CM/AM/W/ST). Schema `character`. */
+  general_position?: string | null;
+  /** Minutes played in the filtered window. Schema `integer`. */
+  minutes_played?: number | null;
+  /** Action category (Dribbling/Passing/Receiving/Shooting/Interrupting/Fouling, etc.). Schema `character`. */
+  action_type?: string | null;
+  /** Raw goals added credited for this action type. Schema `numeric`. */
+  goals_added_raw?: number | null;
+  /** Goals added above the positional average. Schema `numeric`. */
+  goals_added_above_avg?: number | null;
+  /** Number of actions of this type. Schema `integer`. */
+  count_actions?: number | null;
+}
+
+/**
+ * The tables of `sdv.asa.asa_players_goals_added({ parsed: true })`, keyed by section (returns schema `native/asa/players_goals_added`, verified on a real sdv-py capture). Without `section` it returns the
+ * `summary` table; `section` picks one table.
+ */
+export interface AsaPlayersGoalsAddedTables {
+  /** The `summary` table. */
+  summary: AsaPlayersGoalsAddedSummaryRow[];
+  /** The `actions` table. */
+  actions: AsaPlayersGoalsAddedActionsRow[];
 }
 
 /**
@@ -165,11 +198,42 @@ export interface AsaTeamsRow {
 }
 
 /**
- * One row of `sdv.asa.asa_teams_goals_added({ parsed: true })` (returns schema `native/asa/teams_goals_added`, verified on a real sdv-py capture).
+ * One row of the `summary` table of `sdv.asa.asa_teams_goals_added({ parsed: true })` (returns schema `native/asa/teams_goals_added`, verified on a real sdv-py capture).
  */
-export interface AsaTeamsGoalsAddedRow {
+export interface AsaTeamsGoalsAddedSummaryRow {
   /** ASA team id (base62 string; Utf8 join key, never numeric). Schema `character` (an id). */
   team_id?: string | null;
   /** Team minutes in the window. Schema `integer`. */
   minutes?: number | null;
+}
+
+/**
+ * One row of the `actions` table of `sdv.asa.asa_teams_goals_added({ parsed: true })` (returns schema `native/asa/teams_goals_added`, verified on a real sdv-py capture).
+ */
+export interface AsaTeamsGoalsAddedActionsRow {
+  /** ASA team id (base62 string; Utf8 join key, never numeric). Schema `character` (an id). */
+  team_id?: string | null;
+  /** Team minutes in the window. Schema `integer`. */
+  minutes?: number | null;
+  /** Action category (Dribbling/Passing/Receiving/Shooting/Interrupting/Fouling, etc.). Schema `character`. */
+  action_type?: string | null;
+  /** Team actions of this type. Schema `integer`. */
+  num_actions_for?: number | null;
+  /** Goals added for the team on this action type. Schema `numeric`. */
+  goals_added_for?: number | null;
+  /** Opponent actions of this type. Schema `integer`. */
+  num_actions_against?: number | null;
+  /** Goals added conceded on this action type. Schema `numeric`. */
+  goals_added_against?: number | null;
+}
+
+/**
+ * The tables of `sdv.asa.asa_teams_goals_added({ parsed: true })`, keyed by section (returns schema `native/asa/teams_goals_added`, verified on a real sdv-py capture). Without `section` it returns the
+ * `summary` table; `section` picks one table.
+ */
+export interface AsaTeamsGoalsAddedTables {
+  /** The `summary` table. */
+  summary: AsaTeamsGoalsAddedSummaryRow[];
+  /** The `actions` table. */
+  actions: AsaTeamsGoalsAddedActionsRow[];
 }

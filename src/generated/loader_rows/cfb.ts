@@ -1329,6 +1329,8 @@ export interface LoadCfbRatingsRow {
   fei_def_rank?: number | bigint | null;
   /** Dense rank of fei_net in descending order, so rank 1 is the season's strongest overall drive-efficiency team. `Int64` */
   fei_net_rank?: number | bigint | null;
+  /** Identifier of the efficiency model used for this snapshot. Older releases may omit this column. `String` */
+  ratings_engine?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -2771,7 +2773,7 @@ export interface LoadCfbBettingRow {
   season?: number | bigint | null;
   /** Game week of the season. `Int64` */
   week?: number | bigint | null;
-  /** `Float64` */
+  /** Point spread for the game in points, signed from the home team's side, so a positive value means the home team is the underdog. `Float64` */
   game_spread?: number | null;
   /** Pre-game over/under total from the selected provider. `Float64` */
   over_under?: number | null;
@@ -2779,10 +2781,16 @@ export interface LoadCfbBettingRow {
   home_favorite?: boolean | null;
   /** Point spread for the game expressed from the home team's side, in points (e.g., -13.5). `Float64` */
   home_team_spread?: number | null;
-  /** `Boolean` */
+  /** True when a point spread was available for the game from an odds source. `Boolean` */
   game_spread_available?: boolean | null;
+  /** True for a market total and false for a defaulted or missing total. `Boolean` */
+  over_under_available?: boolean | null;
   /** Provenance of the spread and over/under used for the game: summary_pickcenter when ESPN's own pickcenter carried them, core_odds_api when they came from the live odds endpoint, default when neither resolved, injected when supplied by an offline rebuild. `String` */
   odds_source?: string | null;
+  /** Pregame book selected from ESPN core odds. Older releases may omit this column. `String` */
+  odds_provider?: string | null;
+  /** Selected core quote period (close, current or open). Older releases may omit this column. `String` */
+  odds_line_type?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -3115,7 +3123,7 @@ export interface LoadCfbAdvPassingRow {
   EPA?: number | null;
   /** EPA per play on the passer's plays. `Float64` */
   EPA_per_Play?: number | null;
-  /** `Float64` */
+  /** Win Probability Added summed over the passer's plays in the game, on a scale where 1 is a full win; negative values mean the plays lowered the team's chance of winning. `Float64` */
   WPA?: number | null;
   /** Success rate on the passer's plays. `Float64` */
   SR?: number | null;
@@ -3229,7 +3237,7 @@ export interface LoadCfbAdvReceivingRow {
   EPA?: number | null;
   /** EPA per play on the passer's plays. `Float64` */
   EPA_per_Play?: number | null;
-  /** `Float64` */
+  /** Win Probability Added summed over the plays on which the player was the targeted receiver; positive values mean the team's chance of winning rose. `Float64` */
   WPA?: number | null;
   /** Success rate on the passer's plays. `Float64` */
   SR?: number | null;
@@ -3703,7 +3711,7 @@ export interface LoadCfbModelPbpRow {
   wpa?: number | null;
   /** Modeled probability the pass is completed. `Float64` */
   completion_prob?: number | null;
-  /** `Float64` */
+  /** Completion percentage over expected on the pass, the completion result (1 or 0) minus the modeled completion probability, as a fraction where higher is better. `Float64` */
   cpoe?: number | null;
   /** Version of the model-scored play-by-play build. `String` */
   model_pbp_version?: string | null;
@@ -6159,6 +6167,8 @@ export interface LoadCfbRatingsWeeklyRow {
   fei_def_rank?: number | bigint | null;
   /** National rank of fei_net at the snapshot week: dense rank, descending, 1 = highest net drive-efficiency rating. `Int64` */
   fei_net_rank?: number | bigint | null;
+  /** Identifier of the efficiency model used for this snapshot. Older releases may omit this column. `String` */
+  ratings_engine?: string | null;
   /** Regular-season week the snapshot runs through; the ratings were refit using only games kicking off on or before that week's final kickoff date. `Int32` */
   through_week?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
@@ -12523,7 +12533,7 @@ export interface LoadCfbPbpRRow {
   year?: number | null;
   /** Game week of the season. `Int32` */
   week?: number | null;
-  /** Unique CFBD play identifier (concatenates game_id and play index). `Float64` (an id) */
+  /** Unique CFBD play identifier (concatenates game_id and play index). `Int64` (published seasons may still hold `Float64`) (an id) */
   id_play?: string | number | null;
   /** ESPN game identifier. `Int32` (an id) */
   game_id?: string | null;
@@ -12765,7 +12775,7 @@ export interface LoadCfbPbpRRow {
   home_team_id?: string | null;
   /** Home team name. `String` */
   home_team?: string | null;
-  /** `String` */
+  /** NCAA football division of the home team, such as `fbs` or `fcs`. `String` */
   home_team_division?: string | null;
   /** Conference name of the home team. `String` */
   home_team_conference?: string | null;
@@ -12775,7 +12785,7 @@ export interface LoadCfbPbpRRow {
   away_team_id?: string | null;
   /** Away team name. `String` */
   away_team?: string | null;
-  /** `String` */
+  /** NCAA football division of the away team: `fbs`, `fcs`, `ii` (Division II) or `iii` (Division III). `String` */
   away_team_division?: string | null;
   /** Conference name of the away team. `String` */
   away_team_conference?: string | null;
@@ -13251,21 +13261,21 @@ export interface LoadCfbPbpRRow {
 export interface LoadNcaaMfbPbpRow {
   /** NCAA contest identifier for the game, as a numeric string (e.g., "5336664"). `String` (an id) */
   contest_id?: string | null;
-  /** Sequential drive number within the game (1-indexed). `Int64` */
+  /** Sequence number of the drive within the game, starting at 1 and counting both teams' possessions. `Int64` */
   drive_number?: number | bigint | null;
-  /** Sequential play number within the game (1-indexed). `Int64` */
+  /** Sequence number of the play within its drive, starting at 1. `Int64` */
   play_number?: number | bigint | null;
-  /** Full name of the offense (team in possession) on the play. `String` */
+  /** Name of the team in possession on the drive, such as Boise St. `String` */
   offense?: string | null;
-  /** Drive result code (`drive_`-prefixed; every drive-level column is carried with this prefix). `String` */
+  /** Short code for how the drive containing the play ended, such as TD, PUNT or DOWNS. `String` */
   drive_result?: string | null;
   /** Whether the possession containing this play ended in points for the offense. `Boolean` */
   drive_scored?: boolean | null;
-  /** Down of the play (1-4). `Int64` */
+  /** Down on which the play was run, from 1 to 4. `Int64` */
   down?: number | bigint | null;
   /** Yards to gain for a first down (or to the goal line in goal-to-go situations). `Int64` */
   distance?: number | bigint | null;
-  /** Field-position yard line at the start of the play (0-50 scale from the offense's side). `String` */
+  /** Ball position at the snap, written as the abbreviation of the team whose side it is on plus the yard line, such as BSU42. `String` */
   yard_line?: string | null;
   /** Which team's territory the ball was on at the snap ('OFF' own side, 'DEF' opponent side); pairs with yard_line_number for absolute field position. `String` */
   yard_line_side?: string | null;
@@ -13275,7 +13285,7 @@ export interface LoadNcaaMfbPbpRow {
   play_type?: string | null;
   /** Game clock display value at the play (`MM:SS`). `String` */
   clock?: string | null;
-  /** Net yards gained by the offense on the play. `Int64` */
+  /** Yards gained by the offense on the play, negative for a loss. `Int64` */
   yards_gained?: number | bigint | null;
   /** Offensive formation or personnel grouping reported for the play (e.g. 'Shotgun', 'I-Formation'), when the source narrative names it. `String` */
   formation?: string | null;
@@ -13325,7 +13335,7 @@ export interface LoadNcaaMfbPbpRow {
   punt_yards?: number | bigint | null;
   /** Distance in yards of a field goal attempt. `Int64` */
   fg_distance?: number | bigint | null;
-  /** TRUE when the field goal attempt was successful. `Boolean` */
+  /** True when the play was a successful field goal. `Boolean` */
   fg_made?: boolean | null;
   /** Whether the play resulted in a first down for the offense. `Boolean` */
   is_first_down?: boolean | null;
@@ -13335,7 +13345,7 @@ export interface LoadNcaaMfbPbpRow {
   is_safety?: boolean | null;
   /** Whether a fumble occurred on the play, regardless of which team recovered it. `Boolean` */
   is_fumble?: boolean | null;
-  /** `TRUE` if the play was a turnover. `Boolean` */
+  /** True when the play resulted in a turnover. `Boolean` */
   is_turnover?: boolean | null;
   /** Kind of turnover on the play, if any (e.g. 'interception', 'fumble lost'); null when no turnover occurred. `String` */
   turnover_type?: string | null;
@@ -13345,7 +13355,7 @@ export interface LoadNcaaMfbPbpRow {
   no_play?: boolean | null;
   /** Whether the returner called a fair catch on a kickoff or punt. `Boolean` */
   fair_catch?: boolean | null;
-  /** TRUE when a penalty was flagged on the play. `Boolean` */
+  /** True when a penalty was called on the play. `Boolean` */
   penalty_flag?: boolean | null;
   /** Abbreviation of the penalized team (e.g., "IND"); null when no penalty was recorded. `String` */
   penalty_team?: string | null;
@@ -13355,7 +13365,7 @@ export interface LoadNcaaMfbPbpRow {
   penalty_player?: string | null;
   /** Yards assessed for the penalty on the play; null when no penalty occurred. `Int64` */
   penalty_yards?: number | bigint | null;
-  /** Yard line at the end of the play. `String` */
+  /** Ball position at the end of the play, written as the abbreviation of the team whose side it is on plus the yard line, such as BSU34. `String` */
   end_yard_line?: string | null;
   /** Free-form text description of the play from the CFBD feed. `String` */
   play_text?: string | null;
@@ -13371,17 +13381,17 @@ export interface LoadNcaaMfbPbpRow {
 export interface LoadNcaaMfbPbpCfbfastrRow {
   /** ESPN game identifier. `Int64` (an id) */
   game_id?: string | null;
-  /** Unique CFBD play identifier (concatenates game_id and play index). `Int64` (an id) */
+  /** Unique play identifier, made of the `game_id` followed by the `game_play_number` padded to four digits. `Int64` (an id) */
   id_play?: string | null;
-  /** CFBD drive identifier the play belongs to. `Int64` (an id) */
+  /** Unique drive identifier, made of the `game_id` followed by the `drive_number` padded to two digits. `Int64` (an id) */
   drive_id?: string | null;
   /** Sequential play number within the game (excludes timeouts/end markers). `Int64` */
   game_play_number?: number | bigint | null;
-  /** Sequential play number within the current half. `Int64` */
+  /** Sequential play number within the half. `Int64` */
   half_play_number?: number | bigint | null;
-  /** Sequential play number within the current drive. `Int64` */
+  /** Sequential play number within the drive. `Int64` */
   drive_play_number?: number | bigint | null;
-  /** Sequential drive number within the game (1-indexed). `Int64` */
+  /** Sequential drive number within the game, counting both teams' drives. `Int64` */
   drive_number?: number | bigint | null;
   /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
   season?: number | bigint | null;
@@ -13397,143 +13407,143 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
   "clock.minutes"?: number | bigint | null;
   /** Seconds remaining within the current minute on the game clock at the start of the play (cfbfastR schema column). `Int64` */
   "clock.seconds"?: number | bigint | null;
-  /** Seconds remaining in the half at the start of the play. `Int64` */
+  /** Seconds remaining in regulation at the start of the play, counting down from 3600 across all four quarters. `Int64` */
   TimeSecsRem?: number | bigint | null;
   /** TRUE when under two minutes remain in the half. `Boolean` */
   Under_two?: boolean | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team with possession on the play. `String` */
   pos_team?: string | null;
-  /** Team name on defense at the start of the play. `String` */
+  /** Name of the team defending against the team with possession (`pos_team`). `String` */
   def_pos_team?: string | null;
-  /** Offensive team name as labeled by CFBD on the play. `String` */
+  /** Name of the team on offense for the play. `String` */
   offense_play?: string | null;
-  /** Defensive team name as labeled by CFBD on the play. `String` */
+  /** Name of the team on defense for the play. `String` */
   defense_play?: string | null;
   /** Home team name. `String` */
   home?: string | null;
   /** Away team name. `String` */
   away?: string | null;
-  /** Score for the team in possession at the start of the play. `Int64` */
+  /** Game score of the team with possession (`pos_team`). `Int64` */
   pos_team_score?: number | bigint | null;
-  /** Score for the defensive team at the start of the play. `Int64` */
+  /** Game score of the team defending against the team with possession (`def_pos_team`). `Int64` */
   def_pos_team_score?: number | bigint | null;
-  /** Offense team score at the start of the play. `Int64` */
+  /** Game score of the team on offense (`offense_play`). `Int64` */
   offense_score?: number | bigint | null;
-  /** Defense team score at the start of the play. `Int64` */
+  /** Game score of the team on defense (`defense_play`). `Int64` */
   defense_score?: number | bigint | null;
-  /** Score differential from the possession team's perspective. `Int64` */
+  /** Score margin for the team with possession, `pos_team_score` minus `def_pos_team_score`, negative when it trails. `Int64` */
   pos_score_diff?: number | bigint | null;
-  /** Points scored on the play. `Int64` */
+  /** Net points on the play for the team in `pos_team`, its points minus the opponent's, such as 6, 3 or 1. Negative when the opponent scores, as on a defensive touchdown or a safety, and 0 when neither team scores. `Int64` */
   score_pts?: number | bigint | null;
   /** `TRUE` if the play resulted in a score. `Boolean` */
   scoring_play?: boolean | null;
   /** TRUE when the play results in a score (TD, FG, safety, two-point conversion). `Boolean` */
   scoring?: boolean | null;
-  /** Down of the play (1-4). `Int64` */
+  /** Down of the play, from 1 to 4. `Int64` */
   down?: number | bigint | null;
   /** Yards to gain for a first down (or to the goal line in goal-to-go situations). `Int64` */
   distance?: number | bigint | null;
-  /** Field-position yard line at the start of the play (0-50 scale from the offense's side). `String` */
+  /** Field position at the start of the play, as the abbreviation of the team whose side of the field it is on plus the yard line, such as ISU35. `String` */
   yard_line?: string | null;
-  /** Distance in yards from the offense's spot to the opponent's goal line (0-100). `Int64` */
+  /** Yards from the line of scrimmage to the opponent's goal line at the start of the play. `Int64` */
   yards_to_goal?: number | bigint | null;
-  /** Yards to opponent end zone at the end of the play. `Int64` */
+  /** Yards remaining to the goal line at the end of the play. `Int64` */
   yards_to_goal_end?: number | bigint | null;
-  /** TRUE when the offense is in a goal-to-go situation. `Boolean` */
+  /** True when the play is a goal-to-go situation. `Boolean` */
   Goal_To_Go?: boolean | null;
-  /** Natural log of distance-to-go (model feature). `Float64` */
+  /** Natural logarithm of the yards to go, so 0.0 means 1 yard to go. `Float64` */
   log_ydstogo?: number | null;
-  /** Net yards gained by the offense on the play. `Int64` */
+  /** Yards gained on the play, negative for a loss. `Int64` */
   yards_gained?: number | bigint | null;
   /** CFBD play type label (e.g. "Rush", "Pass Reception", "Field Goal Good"). `String` */
   play_type?: string | null;
-  /** Original CFBD play type label before cfbfastR cleaning. `String` */
+  /** Play type as a lowercase category label, such as `rush`, `extra_point` or `period_marker`. `String` */
   orig_play_type?: string | null;
   /** Free-form text description of the play from the CFBD feed. `String` */
   play_text?: string | null;
-  /** Binary flag for a rushing play. `Boolean` */
+  /** True when the play is a rush. `Boolean` */
   rush?: boolean | null;
-  /** Binary flag for a rushing touchdown. `Boolean` */
+  /** True when the play is a rushing touchdown. `Boolean` */
   rush_td?: boolean | null;
-  /** Binary flag for a passing play (includes sacks). `Boolean` */
+  /** True when the play is a pass play. `Boolean` */
   pass?: boolean | null;
-  /** Binary flag for a passing touchdown. `Boolean` */
+  /** True when the play is a passing touchdown. `Boolean` */
   pass_td?: boolean | null;
-  /** Binary flag for a pass attempt. `Boolean` */
+  /** True when the play counts as a pass attempt. `Boolean` */
   pass_attempt?: boolean | null;
-  /** Binary flag for a completed pass. `Boolean` */
+  /** True when the play is a completed pass. `Boolean` */
   completion?: boolean | null;
-  /** Binary flag for a targeted receiver on the play. `Boolean` */
+  /** True when the play has a pass target, meaning a pass thrown to a receiver. `Boolean` */
   target?: boolean | null;
-  /** Binary flag for a sack (duplicate of sack_vec for downstream use). `Boolean` */
+  /** True when the quarterback was sacked on the play. `Boolean` */
   sack?: boolean | null;
   /** Binary flag for a sack play. `Boolean` */
   sack_vec?: boolean | null;
-  /** Binary flag for an interception. `Boolean` */
+  /** True when a pass was intercepted on the play. `Boolean` */
   int?: boolean | null;
-  /** Binary flag for an interception returned for a touchdown. `Boolean` */
+  /** True when the play had both an interception and a touchdown. Which team scored is not checked. `Boolean` */
   int_td?: boolean | null;
-  /** Binary flag for any play classified as a turnover. `Boolean` */
+  /** True when the play is flagged as a turnover. `Boolean` */
   turnover_vec?: boolean | null;
-  /** Binary flag for a turnover on downs. `Boolean` */
+  /** True when the play ended in a turnover on downs. `Boolean` */
   downs_turnover?: boolean | null;
-  /** Binary flag for a touchdown (duplicate of td_play for downstream use). `Boolean` */
+  /** True when a touchdown was scored on the play. `Boolean` */
   touchdown?: boolean | null;
-  /** Binary flag for a touchdown play. `Boolean` */
+  /** True when a touchdown was scored on the play. `Boolean` */
   td_play?: boolean | null;
-  /** Binary flag for a safety. `Boolean` */
+  /** True when the play resulted in a safety. `Boolean` */
   safety?: boolean | null;
-  /** Binary flag for a play involving a fumble. `Boolean` */
+  /** True when there was a fumble on the play. `Boolean` */
   fumble_vec?: boolean | null;
-  /** Binary flag for a punt play. `Boolean` */
+  /** True when the play was a punt. `Boolean` */
   punt?: boolean | null;
-  /** Binary flag for any punt-related play (includes blocks/returns). `Boolean` */
+  /** True when the play was a punting play. `Boolean` */
   punt_play?: boolean | null;
-  /** Binary flag for a kickoff play. `Boolean` */
+  /** True when the play was a kickoff. `Boolean` */
   kickoff_play?: boolean | null;
   /** Binary flag for any kicking play (kickoff or field goal). `Boolean` */
   kick_play?: boolean | null;
-  /** Binary flag for a field goal attempt. `Boolean` */
+  /** True when the play was a field goal attempt. `Boolean` */
   fg_inds?: boolean | null;
-  /** TRUE when the field goal attempt was successful. `Boolean` */
+  /** True when the field goal attempt was good, and False when it was not. `Boolean` */
   fg_made?: boolean | null;
-  /** Binary flag for a blocked punt. `Boolean` */
+  /** True when the punt was blocked. `Boolean` */
   punt_blocked?: boolean | null;
-  /** Binary flag for a punt fair catch. `Boolean` */
+  /** True when the punt was fielded with a fair catch. `Boolean` */
   punt_fair_catch?: boolean | null;
-  /** Binary flag for a new first down via yards gained. `Boolean` */
+  /** True when the play was a first down and no penalty was flagged on it. `Boolean` */
   firstD_by_yards?: boolean | null;
-  /** Binary flag for a new first down via penalty. `Boolean` */
+  /** True when the play was a first down and a penalty was flagged on it. Whether the penalty caused the first down is not checked. `Boolean` */
   firstD_by_penalty?: boolean | null;
-  /** TRUE when a penalty was flagged on the play. `Boolean` */
+  /** True when a penalty was called on the play. `Boolean` */
   penalty_flag?: boolean | null;
-  /** TRUE when the penalty nullified the play (no play counted). `Boolean` */
+  /** True when a penalty caused the down to be ruled no play. `Boolean` */
   penalty_no_play?: boolean | null;
-  /** TRUE when the penalty was declined. `Boolean` */
+  /** True when a penalty on the play was declined. `Boolean` */
   penalty_declined?: boolean | null;
-  /** TRUE when offsetting penalties were called. `Boolean` */
+  /** True when penalties on the play offset each other. `Boolean` */
   penalty_offset?: boolean | null;
-  /** TRUE when penalty information is detectable in the play text. `String` */
+  /** Name of the penalty called on the play, such as Pass Interference. `String` */
   penalty_text?: string | null;
-  /** Yardage assessed on the penalty. `Int64` */
+  /** Length of the penalty on the play, in yards. `Int64` */
   yds_penalty?: number | bigint | null;
-  /** Name of the rusher on a rushing play. `String` */
+  /** Player who ran the ball on the play, as First Last. `String` */
   rusher_player_name?: string | null;
-  /** Name of the passer on a passing play. `String` */
+  /** Player who threw the pass on the play, as First Last. `String` */
   passer_player_name?: string | null;
-  /** Name of the receiver on a passing play. `String` */
+  /** Receiver the play text names on a pass play, as First Last. `String` */
   receiver_player_name?: string | null;
-  /** Name of the defender credited with the interception. `String` */
+  /** Defender who intercepted the pass, as First Last. `String` */
   interception_player_name?: string | null;
-  /** Name of the punter. `String` */
+  /** Player who punted the ball, as First Last. `String` */
   punter_player_name?: string | null;
-  /** Name of the punt returner. `String` */
+  /** Player named as the returner on a punt, as First Last; can be filled when `yds_punt_return` is null. `String` */
   punt_returner_player_name?: string | null;
-  /** Name of the field goal kicker. `String` */
+  /** Kicker on a field goal attempt, as First Last; can also be filled on rows where `yds_fg` is null. `String` */
   fg_kicker_player_name?: string | null;
-  /** Name of the kickoff specialist. `String` */
+  /** Player who kicked off, as First Last. `String` */
   kickoff_player_name?: string | null;
-  /** Name of the kickoff returner. `String` */
+  /** Player named as the returner on a kickoff, as First Last. `String` */
   kickoff_returner_player_name?: string | null;
   /** The tackler, when the text names exactly one on a non-sack play, as "First Last" (ESPN's CFB encoding of a solo tackle). `String` */
   solo_tackle_1_player_name?: string | null;
@@ -13563,47 +13573,47 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
   formation?: string | null;
   /** Whether the play text says the ball carrier went out of bounds. `Boolean` */
   out_of_bounds?: boolean | null;
-  /** Rushing yards gained on the play. `Int64` */
+  /** Yards gained on the rush, negative when the play lost yardage. `Int64` */
   yds_rushed?: number | bigint | null;
-  /** Receiving yards gained on the play. `Int64` */
+  /** Receiving yards gained on the play, negative when the catch lost yardage. `Int64` */
   yds_receiving?: number | bigint | null;
-  /** Yards lost on the sack. `Int64` */
+  /** Yards lost on the sack, given as a positive number. `Int64` */
   yds_sacked?: number | bigint | null;
-  /** Yards the ball traveled on the punt. `Int64` */
+  /** Distance of the punt in yards, separate from any return yardage in `yds_punt_return`. `Int64` */
   yds_punted?: number | bigint | null;
   /** Yards gained on the punt return. `Int64` */
   yds_punt_return?: number | bigint | null;
-  /** Yards the ball traveled on the kickoff. `Int64` */
+  /** Distance of the kickoff in yards, separate from any return yardage in `yds_kickoff_return`. `Int64` */
   yds_kickoff?: number | bigint | null;
   /** Yards gained on the kickoff return. `Int64` */
   yds_kickoff_return?: number | bigint | null;
-  /** Yards gained on an interception return. `Int64` */
+  /** Yards gained on the interception return. `Int64` */
   yds_int_return?: number | bigint | null;
   /** Distance of the field goal attempt in yards. `Int64` */
   yds_fg?: number | bigint | null;
-  /** Drive result code (`drive_`-prefixed; every drive-level column is carried with this prefix). `String` */
+  /** Short code for how the drive ended, such as PUNT, TD or DOWNS. `String` */
   drive_result?: string | null;
-  /** Binary flag for a scoring drive. `Boolean` */
+  /** True when the drive ended in a score. `Boolean` */
   drive_scoring?: boolean | null;
   /** Whether this row's overtime clock/period fields were synthesized rather than sourced directly -- stats.ncaa.org reports no running clock in overtime, so OT plays are assigned a synthetic countdown. `Boolean` */
   ot_synthesized?: boolean | null;
   /** Whether the game is over, repeated on every row - the score is not tied and the page printed "End of game" in the fourth quarter or later (pages from 2021 also print it at halftime, which does not count) or, without that line, its last printed clock reads 0:00 in the fourth quarter or later with no touchdown waiting on its try. In overtime the line that ended regulation makes it true as soon as the overtime score is untied, even while overtime goes on. add_ep_wp reads it. `Boolean` */
   game_completed?: boolean | null;
-  /** Possession team on the previous play (lag value). `String` */
+  /** Team in possession on the previous play, the prior row's `pos_team`. `String` */
   lag_pos_team?: string | null;
-  /** Possession team on the next play (lead value). `String` */
+  /** Name of the team in `pos_team` on the next play. `String` */
   lead_pos_team?: string | null;
-  /** Play type on the previous play (lag value). `String` */
+  /** Play type description of the previous play, such as Pass Reception. `String` */
   lag_play_type?: string | null;
-  /** Play type on the next play (lead value). `String` */
+  /** Play type description of the next play, such as Pass Incompletion. `String` */
   lead_play_type?: string | null;
-  /** Play text from the previous play (lag value). `String` */
+  /** Play description text of the previous play. `String` */
   lag_play_text?: string | null;
-  /** Play text from the next play (lead value). `String` */
+  /** Play description text of the next play. `String` */
   lead_play_text?: string | null;
   /** Binary flag for change of possession-team on the play. `Boolean` */
   change_of_pos_team?: boolean | null;
-  /** Binary flag indicating the play immediately following a turnover. `Boolean` */
+  /** True when the play comes right after a turnover. `Boolean` */
   play_after_turnover?: boolean | null;
   /** Total number of plays in the game this row belongs to, repeated on every row for convenience. `UInt32` */
   n_plays_in_game?: number | null;
@@ -13617,7 +13627,7 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
 export interface LoadNcaaMfbDrivesRow {
   /** NCAA contest identifier of the game the drive belongs to, stored as a string (e.g., "5336664"). `String` (an id) */
   contest_id?: string | null;
-  /** Sequential drive number within the game (1-indexed). `Int64` */
+  /** Sequence number of the drive within the game, counted across both teams and starting at 1. `Int64` */
   drive_number?: number | bigint | null;
   /** Quarter in which the drive started (1-4 for regulation, 5+ for overtime periods). `Int64` */
   quarter?: number | bigint | null;
@@ -13625,25 +13635,25 @@ export interface LoadNcaaMfbDrivesRow {
   period?: number | bigint | null;
   /** Team name. `String` */
   team?: string | null;
-  /** Period (quarter) in which the drive starts. `Int64` */
+  /** Period of the game in which the drive started, with 1-4 for the four quarters. `Int64` */
   start_period?: number | bigint | null;
   /** How the drive began (e.g. 'Kickoff', 'Interception', 'Fumble', 'Downs', 'Punt'). `String` */
   start_how?: string | null;
-  /** Game clock display value at the start of the drive. `String` */
+  /** Game clock when the drive started, as time remaining in the period in MM:SS format. `String` */
   start_clock?: string | null;
-  /** Yard line at the start of the play. `String` */
+  /** Field position where the drive started, as a team abbreviation for the side of the field followed by the yard line, such as MSU25. `String` */
   start_yard_line?: string | null;
-  /** Period (quarter) in which the drive ends. `Int64` */
+  /** Period of the game in which the drive ended, with 1-4 for the four quarters. `Int64` */
   end_period?: number | bigint | null;
   /** How the drive ended (e.g. 'Touchdown', 'Punt', 'Interception', 'Fumble', 'End of Half'). `String` */
   end_how?: string | null;
-  /** Game clock display value at the end of the drive. `String` */
+  /** Game clock when the drive ended, as time remaining in the period in MM:SS format. `String` */
   end_clock?: string | null;
-  /** Yard line at the end of the play. `String` */
+  /** Field position where the drive ended, as a team abbreviation for the side of the field followed by the yard line, such as DUQ31. `String` */
   end_yard_line?: string | null;
   /** Number of plays run during the drive. `Int64` */
   n_plays?: number | bigint | null;
-  /** Total yards gained on the drive. `Int64` */
+  /** Net yards gained on the drive, negative when the team lost ground. `Int64` */
   yards?: number | bigint | null;
   /** `String` (an id) */
   espn_game_id?: string | null;
@@ -13845,13 +13855,13 @@ export interface LoadNcaaMfbPlayerStatsRow {
   kick_ret_tds?: string | null;
   /** Longest kickoff return, in yards. `String` */
   long_kor?: string | null;
-  /** Team sacks. `String` */
+  /** Sacks credited on defense in the game, with half sacks counted as 0.5. `String` */
   sacks?: string | null;
   /** Solo (unassisted) tackles. `String` */
   solo_tack?: string | null;
   /** Assisted tackles. `String` */
   asst_tack?: string | null;
-  /** Team tackles. `String` */
+  /** Tackles recorded in the game, with solo and assisted tackles also listed separately in `solo_tack` and `asst_tack`. `String` */
   tackles?: string | null;
   /** `String` */
   fgm?: string | null;

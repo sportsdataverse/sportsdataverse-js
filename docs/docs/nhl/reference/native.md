@@ -82,32 +82,32 @@ Flat (non-ESPN) wrappers for the modern NHL game-feed API. Host: `https://api-we
 | `player_id` | integer | Unique player identifier. |
 | `sweater_number` | integer | Jersey number. |
 | `position` | character | Player position. |
-| `goals` | double | Goals scored. |
-| `assists` | double | Assists. |
-| `points` | double | Total points (goals + assists). |
-| `plus_minus` | double | Plus/minus rating. |
+| `goals` | integer | Goals scored. |
+| `assists` | integer | Assists. |
+| `points` | integer | Total points (goals + assists). |
+| `plus_minus` | integer | Plus/minus rating. |
 | `pim` | integer | Penalty minutes. |
-| `hits` | double | Hits. |
-| `power_play_goals` | double | Power-play goals. |
-| `sog` | double | Shots on goal from the area. |
+| `hits` | integer | Hits. |
+| `power_play_goals` | integer | Power-play goals. |
+| `sog` | integer | Shots on goal from the area. |
 | `faceoff_winning_pctg` | double | Faceoff win percentage. |
 | `toi` | character | Time on ice. |
-| `blocked_shots` | double | Blocked shots. |
-| `shifts` | double | Number of shifts. |
-| `giveaways` | double | Giveaways. |
-| `takeaways` | double | Takeaways. |
+| `blocked_shots` | integer | Blocked shots. |
+| `shifts` | integer | Number of shifts. |
+| `giveaways` | integer | Giveaways. |
+| `takeaways` | integer | Takeaways. |
 | `name_default` | character | Player name (default localization). |
 | `even_strength_shots_against` | character | Even-strength shots against (saves/total). |
 | `power_play_shots_against` | character | Power-play shots against (saves/total). |
 | `shorthanded_shots_against` | character | Shorthanded shots against (saves/total). |
 | `save_shots_against` | character | Total shots against (saves/total). |
-| `even_strength_goals_against` | double | Even-strength goals against. |
-| `power_play_goals_against` | double | Power-play goals against. |
-| `shorthanded_goals_against` | double | Shorthanded goals against. |
-| `goals_against` | double | Goals against. |
+| `even_strength_goals_against` | integer | Even-strength goals against. |
+| `power_play_goals_against` | integer | Power-play goals against. |
+| `shorthanded_goals_against` | integer | Shorthanded goals against. |
+| `goals_against` | integer | Goals against. |
 | `starter` | logical | Whether the goalie started the game. |
-| `shots_against` | double | Shots faced. |
-| `saves` | double | Saves made. |
+| `shots_against` | integer | Shots faced. |
+| `saves` | integer | Saves made. |
 | `save_pctg` | double | Save percentage. |
 | `decision` | character | Goalie decision (W/L/O). |
 | `name_cs` | character | Player name (Czech localization). |
@@ -191,14 +191,14 @@ Flat (non-ESPN) wrappers for the modern NHL game-feed API. Host: `https://api-we
 | `away_team_common_name_fr` | character | Away team common name (French). |
 | `home_team_common_name_fr` | character | Home team common name (French). |
 | `series_url` | character | NHL api-web URL path to the dedicated page for the current playoff series associated with this scheduled game. |
-| `series_status_round` | double | Playoff round number to which the current series belongs (1 = first round, 4 = Stanley Cup Final). |
+| `series_status_round` | integer | Playoff round number to which the current series belongs (1 = first round, 4 = Stanley Cup Final). |
 | `series_status_series_abbrev` | character | Short abbreviation identifying the specific playoff series slot (e.g., 'A', 'B') within the bracket for this game. |
 | `series_status_series_title` | character | Human-readable display title for the playoff series (e.g., 'Eastern Conference First Round'). |
 | `series_status_series_letter` | character | Single-letter label assigned to the playoff series in the bracket structure, used to pair teams across rounds. |
-| `series_status_needed_to_win` | double | Wins still required by the leading team to clinch and advance in the current playoff series. |
-| `series_status_top_seed_wins` | double | Number of wins accumulated by the higher-seeded team in the current playoff series as of this scheduled game. |
-| `series_status_bottom_seed_wins` | double | Number of wins accumulated by the lower-seeded team in the current playoff series as of this scheduled game. |
-| `series_status_game_number_of_series` | double | Sequential game number within the playoff series (e.g., 1 through 7 for a best-of-seven). |
+| `series_status_needed_to_win` | integer | Wins still required by the leading team to clinch and advance in the current playoff series. |
+| `series_status_top_seed_wins` | integer | Number of wins accumulated by the higher-seeded team in the current playoff series as of this scheduled game. |
+| `series_status_bottom_seed_wins` | integer | Number of wins accumulated by the lower-seeded team in the current playoff series as of this scheduled game. |
+| `series_status_game_number_of_series` | integer | Sequential game number within the playoff series (e.g., 1 through 7 for a best-of-seven). |
 
 **Row type:** `NhlApiWebClubScheduleSeasonRow` (exported from the package root).
 
@@ -336,8 +336,8 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `birth_city` | character | Birth city. |
 | `birth_state_province` | character | Birth state or province of the player. |
 | `birth_country` | character | Player birth country. |
-| `midterm_rank` | double | Prospect's midterm draft ranking. |
-| `final_rank` | double | Prospect's final draft ranking. |
+| `midterm_rank` | integer | Prospect's midterm draft ranking. |
+| `final_rank` | integer | Prospect's final draft ranking. |
 
 **Row type:** `NhlApiWebDraftRankingsRow` (exported from the package root).
 
@@ -360,8 +360,8 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `birth_city` | character | Birth city. |
 | `birth_state_province` | character | Birth state or province of the player. |
 | `birth_country` | character | Player birth country. |
-| `midterm_rank` | double | Prospect's midterm draft ranking. |
-| `final_rank` | double | Prospect's final draft ranking. |
+| `midterm_rank` | integer | Prospect's midterm draft ranking. |
+| `final_rank` | integer | Prospect's final draft ranking. |
 
 **Row type:** `NhlApiWebDraftRankingsNowRow` (exported from the package root).
 
@@ -509,26 +509,26 @@ With `{ parsed: true }`: an object of tables, one per key below.
 |---|---|---|
 | `event_id` | integer | ESPN event id (echoed from arg). |
 | `time_in_period` | character | Time elapsed in the period when the shot occurred. |
-| `time_remaining` | character |  |
+| `time_remaining` | character | Time left in the current period when the play event occurred, as MM:SS counting down, such as 14:15. |
 | `situation_code` | character |  |
 | `home_team_defending_side` | character | Ice end ('left' or 'right') that the home team is defending in the current period, used to orient x/y coordinates in the NHL api-web play-by-play feed. |
 | `type_code` | integer | Numeric event-type code identifying the category of play (e.g., goal, shot, hit, penalty, faceoff) in the NHL api-web play-by-play feed. |
 | `type_desc_key` | character | String key describing the event type category (e.g., 'goal', 'shot-on-goal', 'hit', 'faceoff') in the NHL api-web play-by-play feed. |
-| `sort_order` | integer |  |
+| `sort_order` | integer | Integer that orders the play events within the game, with lower values earlier; values are not necessarily consecutive. |
 | `period_descriptor_number` | integer | Period number. |
 | `period_descriptor_period_type` | character | Period type (e.g., REG, OT). |
 | `period_descriptor_max_regulation_periods` | integer | Maximum number of regulation periods. |
 | `details_event_owner_team_id` | integer | NHL api-web team identifier for the team credited with or responsible for the play event in the play-by-play feed. |
 | `details_losing_player_id` | integer | NHL api-web player identifier for the skater who lost the faceoff on a faceoff event in the play-by-play feed. |
 | `details_winning_player_id` | integer | NHL api-web player identifier for the skater who won the faceoff on a faceoff event in the play-by-play feed. |
-| `details_x_coord` | double | Horizontal rink coordinate (feet from center ice, positive toward right side) of the play event location in the NHL api-web play-by-play feed. |
-| `details_y_coord` | double | Vertical rink coordinate (feet from center ice, positive toward one end) of the play event location in the NHL api-web play-by-play feed. |
+| `details_x_coord` | integer | Horizontal rink coordinate (feet from center ice, positive toward right side) of the play event location in the NHL api-web play-by-play feed. |
+| `details_y_coord` | integer | Vertical rink coordinate (feet from center ice, positive toward one end) of the play event location in the NHL api-web play-by-play feed. |
 | `details_zone_code` | character | Ice zone where the play event occurred, coded as 'O' (offensive), 'D' (defensive), or 'N' (neutral) relative to the event owner team in the play-by-play feed. |
 | `details_shot_type` | character | Classification of the shot attempt (e.g., wrist shot, slap shot, backhand, deflection) as provided in the NHL api-web play-by-play details. |
 | `details_shooting_player_id` | integer | NHL api-web player identifier for the skater who took the shot on a shot-on-goal, missed-shot, or blocked-shot event in the play-by-play feed. |
 | `details_goalie_in_net_id` | integer | NHL api-web player identifier for the goaltender who was in the net at the time of the shot, goal, or missed-shot event in the play-by-play feed. |
-| `details_away_sog` | double | Cumulative shots on goal by the away team at the moment of the play event in the NHL api-web play-by-play feed. |
-| `details_home_sog` | double | Cumulative shots on goal by the home team at the moment of the play event in the NHL api-web play-by-play feed. |
+| `details_away_sog` | integer | Cumulative shots on goal by the away team at the moment of the play event in the NHL api-web play-by-play feed. |
+| `details_home_sog` | integer | Cumulative shots on goal by the home team at the moment of the play event in the NHL api-web play-by-play feed. |
 | `details_reason` | character | Primary reason or description for the play event (e.g., specific penalty infraction name) as provided in the NHL api-web play-by-play details. |
 | `details_blocking_player_id` | integer | NHL api-web player identifier for the skater who blocked a shot on the blocked-shot event in the play-by-play feed. |
 | `details_hitting_player_id` | integer | NHL api-web player identifier for the skater who delivered the body check on a hit event in the play-by-play feed. |
@@ -536,24 +536,24 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `details_player_id` | integer | NHL api-web player identifier for the primary player involved in the play event (used on giveaway, takeaway, and similar single-player events). |
 | `details_type_code` | character | Structured sub-type code providing additional classification within the play event category in the NHL api-web play-by-play feed. |
 | `details_desc_key` | character | Short descriptor key providing additional classification of the play event (e.g., penalty type or shot outcome) in the NHL api-web play-by-play feed. |
-| `details_duration` | double | Duration of the penalty in minutes as specified in the play event details of the NHL api-web play-by-play feed. |
+| `details_duration` | integer | Duration of the penalty in minutes as specified in the play event details of the NHL api-web play-by-play feed. |
 | `details_committed_by_player_id` | integer | NHL api-web player identifier for the player who committed the infraction on a penalty event in the play-by-play feed. |
 | `details_drawn_by_player_id` | integer | NHL api-web player identifier for the player who drew (was the victim of) the penalty on a penalty event in the play-by-play feed. |
 | `ppt_replay_url` | character | URL to the power-play tracking replay video associated with this play event in the NHL api-web play-by-play feed. |
 | `details_scoring_player_id` | integer | NHL api-web player identifier for the skater who scored the goal on a goal event in the play-by-play feed. |
-| `details_scoring_player_total` | double | Running season goal total for the scoring player at the time of the goal event in the NHL api-web play-by-play feed. |
+| `details_scoring_player_total` | integer | Running season goal total for the scoring player at the time of the goal event in the NHL api-web play-by-play feed. |
 | `details_assist1_player_id` | integer | NHL api-web player identifier for the primary (first) assist credited on a goal event in the play-by-play feed. |
-| `details_assist1_player_total` | double | Running season assist total for the primary assist player at the time of the goal event in the play-by-play feed. |
+| `details_assist1_player_total` | integer | Running season assist total for the primary assist player at the time of the goal event in the play-by-play feed. |
 | `details_assist2_player_id` | integer | NHL api-web player identifier for the secondary (second) assist credited on a goal event in the play-by-play feed. |
-| `details_assist2_player_total` | double | Running season assist total for the secondary assist player at the time of the goal event in the play-by-play feed. |
-| `details_away_score` | double | Cumulative away-team score at the moment of the play event in the NHL api-web play-by-play feed. |
-| `details_home_score` | double | Cumulative home-team score at the moment of the play event in the NHL api-web play-by-play feed. |
+| `details_assist2_player_total` | integer | Running season assist total for the secondary assist player at the time of the goal event in the play-by-play feed. |
+| `details_away_score` | integer | Cumulative away-team score at the moment of the play event in the NHL api-web play-by-play feed. |
+| `details_home_score` | integer | Cumulative home-team score at the moment of the play event in the NHL api-web play-by-play feed. |
 | `details_highlight_clip_sharing_url` | character | Public sharing URL for the English-language broadcast highlight clip of this play event from the NHL api-web play-by-play feed. |
-| `details_highlight_clip` | double | NHL api-web identifier for the broadcast highlight clip associated with this play event in the play-by-play feed (English feed). |
-| `details_discrete_clip` | double | NHL api-web clip identifier for the discrete video clip of this play event in the play-by-play feed (English feed). |
-| `details_discrete_clip_fr` | double | NHL api-web clip identifier for the discrete video clip of this play event in the play-by-play feed (French feed). |
+| `details_highlight_clip` | integer | NHL api-web identifier for the broadcast highlight clip associated with this play event in the play-by-play feed (English feed). |
+| `details_discrete_clip` | integer | NHL api-web clip identifier for the discrete video clip of this play event in the play-by-play feed (English feed). |
+| `details_discrete_clip_fr` | integer | NHL api-web clip identifier for the discrete video clip of this play event in the play-by-play feed (French feed). |
 | `details_highlight_clip_sharing_url_fr` | character | Public sharing URL for the French-language broadcast highlight clip of this play event from the NHL api-web play-by-play feed. |
-| `details_highlight_clip_fr` | double | NHL api-web identifier for the broadcast highlight clip associated with this play event in the play-by-play feed (French feed). |
+| `details_highlight_clip_fr` | integer | NHL api-web identifier for the broadcast highlight clip associated with this play event in the play-by-play feed (French feed). |
 | `details_secondary_reason` | character | Secondary descriptive reason or sub-classification for the play event as provided in the NHL api-web play-by-play details (e.g., penalty sub-type). |
 
 **Row type:** `NhlApiWebPbpRow` (exported from the package root).
@@ -829,7 +829,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `season` | integer | Season year (echoed from arg). |
 | `game_type` | integer | Game type the row belongs to. |
 | `game_number` | integer | Game number within the schedule. |
-| `if_necessary` | logical |  |
+| `if_necessary` | logical | True when the game is an if-necessary playoff game, played only if the series has not already been decided. |
 | `neutral_site` | logical | Whether the game is at a neutral site. |
 | `start_time_utc` | character | Scheduled start time in UTC. |
 | `eastern_utc_offset` | character | Eastern time UTC offset. |
@@ -861,7 +861,7 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `series_status_top_seed_wins` | integer | Number of wins accumulated by the higher-seeded team in this NHL playoff series to date. |
 | `series_status_bottom_seed_wins` | integer | Number of wins accumulated by the lower-seeded team in this NHL playoff series to date. |
 | `game_outcome_last_period_type` | character | Period type in which the game ended. |
-| `game_outcome_ot_periods` | double | Number of overtime periods played in the game that concluded this series or scheduled game, where applicable. |
+| `game_outcome_ot_periods` | integer | Number of overtime periods played in the game that concluded this series or scheduled game, where applicable. |
 | `away_team_place_name_fr` | character | Away team place name (French). |
 
 **Row type:** `NhlApiWebPlayoffSeriesRow` (exported from the package root).
@@ -1260,7 +1260,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `clinch_indicator` | character |  |
+| `clinch_indicator` | character | Letter code for the team's clinching status: x for a playoff berth, y for the division, z for the conference, p for the Presidents' Trophy and e for eliminated from the playoffs. |
 | `conference_abbrev` | character | Conference abbreviation. |
 | `conference_home_sequence` | integer | Team's rank within its conference based solely on home-game results in the NHL api-web standings. |
 | `conference_l10_sequence` | integer | Team's rank within its conference based on performance in the last 10 games played, as reported by the NHL api-web standings endpoint. |
@@ -1287,7 +1287,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_goals_for` | integer | Total number of goals scored by the team in home games during the current season. |
 | `home_losses` | integer | Number of home games the team has lost. |
 | `home_ot_losses` | integer | Home overtime losses. |
-| `home_points` | integer |  |
+| `home_points` | integer | Standings points the team earned in home games, with two for each win and one for each overtime or shootout loss. |
 | `home_regulation_plus_ot_wins` | integer | Number of home wins achieved in regulation or overtime (excluding shootout decisions) in the current season. |
 | `home_regulation_wins` | integer | Number of home wins achieved in regulation time (within 60 minutes) in the current season. |
 | `home_ties` | integer | Number of home games the team has tied. |
@@ -1382,7 +1382,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `birth_city_default` | character | Birth city (default localization). |
 | `first_name_default` | character | Player first name (default language). |
 | `last_name_default` | character | Player last name (default language). |
-| `sweater_number` | double | Jersey number. |
+| `sweater_number` | integer | Jersey number. |
 | `birth_state_province_default` | character | Birth state/province (default localization). |
 | `birth_city_cs` | character | Birth city (Czech localization). |
 | `birth_city_fi` | character | Birth city (Finnish localization). |
@@ -1466,7 +1466,7 @@ Flat (non-ESPN) wrappers for NHL EDGE player/team tracking. Host: `https://api-w
 | `player_id` | integer | Unique player identifier. |
 | `player_first_name_default` | character | Player first name (default language). |
 | `player_last_name_default` | character | Player last name (default language). |
-| `player_birth_date` | character |  |
+| `player_birth_date` | character | Goalie's date of birth, in YYYY-MM-DD format. |
 | `player_shoots_catches` | character | Side on which the goalie catches — L (left) or R (right). |
 | `player_sweater_number` | integer | Player jersey number. |
 | `player_slug` | character | URL slug for the player. |
@@ -1511,7 +1511,7 @@ Flat (non-ESPN) wrappers for NHL EDGE player/team tracking. Host: `https://api-w
 | `player_id` | integer | Unique player identifier. |
 | `player_first_name_default` | character | Player first name (default language). |
 | `player_last_name_default` | character | Player last name (default language). |
-| `player_birth_date` | character |  |
+| `player_birth_date` | character | Player date of birth (YYYY-MM-DD). |
 | `player_shoots_catches` | character | Side on which the skater shoots — L (left) or R (right). |
 | `player_sweater_number` | integer | Player jersey number. |
 | `player_position` | character | Primary player position. |
@@ -1519,7 +1519,7 @@ Flat (non-ESPN) wrappers for NHL EDGE player/team tracking. Host: `https://api-w
 | `player_headshot` | character | URL to the player headshot image. |
 | `player_goals` | integer | Number of goals scored by the skater during the relevant tracking period. |
 | `player_assists` | integer | Number of assists credited to the skater during the relevant tracking period. |
-| `player_points` | integer |  |
+| `player_points` | integer | Number of points (goals plus assists) credited to the skater during the relevant tracking period. |
 | `player_games_played` | integer | Number of games in which the skater appeared during the relevant tracking period. |
 | `player_team_common_name_default` | character | Player team common name (default locale). |
 | `player_team_place_name_with_preposition_default` | character | Player team place name with preposition (default locale). |
@@ -1585,9 +1585,9 @@ Flat (non-ESPN) wrappers for NHL EDGE player/team tracking. Host: `https://api-w
 | col_name | type | description |
 |---|---|---|
 | `save_pctg` | double | Save percentage. |
-| `save_pctg_close` | double |  |
+| `save_pctg_close` | double | Goalie's save percentage at 5-on-5 while the score is close, as a fraction from 0 to 1. |
 | `shots` | integer | Shots on goal. |
-| `shots_per60` | double |  |
+| `shots_per60` | double | Shots on goal the goalie faced per 60 minutes of 5-on-5 play. |
 | `player_first_name_default` | character | Player first name (default language). |
 | `player_headshot` | character | URL to the player headshot image. |
 | `player_last_name_default` | character | Player last name (default language). |
@@ -1621,7 +1621,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_id` | integer | Unique player identifier. |
 | `player_first_name_default` | character | Player first name (default language). |
 | `player_last_name_default` | character | Player last name (default language). |
-| `player_birth_date` | character |  |
+| `player_birth_date` | character | Goalie's date of birth in YYYY-MM-DD format, such as 1997-02-25. |
 | `player_shoots_catches` | character | Handedness indicator showing which side the goalie catches (L = left-catch, R = right-catch). |
 | `player_sweater_number` | integer | Player jersey number. |
 | `player_slug` | character | URL slug for the player. |
@@ -1660,7 +1660,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_id` | integer | Unique player identifier. |
 | `player_first_name_default` | character | Player first name (default language). |
 | `player_last_name_default` | character | Player last name (default language). |
-| `player_birth_date` | character |  |
+| `player_birth_date` | character | Player date of birth in YYYY-MM-DD format. |
 | `player_shoots_catches` | character | Hand on which the goalie catches (glove side), typically 'L' for left or 'R' for right. |
 | `player_sweater_number` | integer | Player jersey number. |
 | `player_slug` | character | URL slug for the player. |
@@ -1879,7 +1879,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_id` | integer | Unique player identifier. |
 | `player_first_name_default` | character | Player first name (default language). |
 | `player_last_name_default` | character | Player last name (default language). |
-| `player_birth_date` | character |  |
+| `player_birth_date` | character | Player date of birth in YYYY-MM-DD format. |
 | `player_shoots_catches` | character | Handedness of the skater's shot or, for goalies, their catching hand (L or R). |
 | `player_sweater_number` | integer | Player jersey number. |
 | `player_position` | character | Primary player position. |
@@ -1887,7 +1887,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_headshot` | character | URL to the player headshot image. |
 | `player_goals` | integer | Total regular-season goals scored by the skater in the current season. |
 | `player_assists` | integer | Total regular-season assists recorded by the skater in the current season. |
-| `player_points` | integer |  |
+| `player_points` | integer | Total regular-season points (goals plus assists) recorded by the skater in the current season. |
 | `player_games_played` | integer | Number of regular-season games the skater appeared in during the current season. |
 | `player_team_common_name_default` | character | Player team common name (default locale). |
 | `player_team_place_name_with_preposition_default` | character | Player team place name with preposition (default locale). |
@@ -1990,7 +1990,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_id` | integer | Unique player identifier. |
 | `player_first_name_default` | character | Player first name (default language). |
 | `player_last_name_default` | character | Player last name (default language). |
-| `player_birth_date` | character |  |
+| `player_birth_date` | character | Player date of birth (YYYY-MM-DD). |
 | `player_shoots_catches` | character | Handedness indicator for the skater showing the side they shoot from ('L' for left, 'R' for right). |
 | `player_sweater_number` | integer | Player jersey number. |
 | `player_position` | character | Primary player position. |
@@ -1998,7 +1998,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_headshot` | character | URL to the player headshot image. |
 | `player_goals` | integer | Total regular-season goals scored by the skater in the current NHL season, as returned in the EDGE skater detail. |
 | `player_assists` | integer | Total regular-season assists recorded by the skater in the current NHL season, as returned in the EDGE skater detail. |
-| `player_points` | integer |  |
+| `player_points` | integer | Total points (goals plus assists) recorded by the skater, as returned in the EDGE skater detail. |
 | `player_games_played` | integer | Total number of regular-season games played by the skater in the current NHL season, as returned in the EDGE skater detail. |
 | `player_team_common_name_default` | character | Player team common name (default locale). |
 | `player_team_place_name_with_preposition_default` | character | Player team place name with preposition (default locale). |
@@ -2132,7 +2132,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_team_slug` | character | Player team URL-friendly slug. |
 | `player_team_team_logo_dark` | character | Player team dark-mode logo URL. |
 | `player_team_team_logo_light` | character | Player team light-mode logo URL. |
-| `distance_max_per_game_overlay_game_outcome_ot_periods` | double | Number of overtime periods in the max-per-game game. |
+| `distance_max_per_game_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the max-per-game game. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2373,26 +2373,26 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `shot_attempts70_to80` | integer |  |
-| `shot_attempts80_to90` | integer |  |
-| `shot_attempts90_to100` | integer |  |
-| `shot_attempts_over100` | integer |  |
-| `hardest_shot_imperial` | double |  |
-| `hardest_shot_metric` | double |  |
-| `hardest_shot_overlay_away_team_abbrev` | character |  |
-| `hardest_shot_overlay_away_team_score` | integer |  |
-| `hardest_shot_overlay_game_date` | character |  |
-| `hardest_shot_overlay_game_outcome_last_period_type` | character |  |
-| `hardest_shot_overlay_game_outcome_ot_periods` | double |  |
-| `hardest_shot_overlay_game_type` | integer |  |
-| `hardest_shot_overlay_home_team_abbrev` | character |  |
-| `hardest_shot_overlay_home_team_score` | integer |  |
-| `hardest_shot_overlay_period_descriptor_max_regulation_periods` | integer |  |
-| `hardest_shot_overlay_period_descriptor_number` | integer |  |
-| `hardest_shot_overlay_period_descriptor_period_type` | character |  |
-| `hardest_shot_overlay_player_first_name_default` | character |  |
-| `hardest_shot_overlay_player_last_name_default` | character |  |
-| `hardest_shot_overlay_time_in_period` | character |  |
+| `shot_attempts70_to80` | integer | Number of the player's shot attempts recorded at 70 to 80 mph. |
+| `shot_attempts80_to90` | integer | Number of the player's shot attempts recorded at 80 to 90 mph. |
+| `shot_attempts90_to100` | integer | Number of the player's shot attempts recorded at 90 to 100 mph. |
+| `shot_attempts_over100` | integer | Number of the player's shot attempts recorded at over 100 mph. |
+| `hardest_shot_imperial` | double | Speed of the player's hardest shot, in miles per hour. |
+| `hardest_shot_metric` | double | Speed of the player's hardest shot, in kilometers per hour. |
+| `hardest_shot_overlay_away_team_abbrev` | character | Abbreviation of the away team in the game where the player's hardest shot was recorded. |
+| `hardest_shot_overlay_away_team_score` | integer | Away team score in the game where the player's hardest shot was recorded. |
+| `hardest_shot_overlay_game_date` | character | Date of the game where the player's hardest shot was recorded, in YYYY-MM-DD format. |
+| `hardest_shot_overlay_game_outcome_last_period_type` | character | Type of the last period in the game where the player's hardest shot was recorded: `REG` for regulation, `OT` for overtime or `SO` for shootout. |
+| `hardest_shot_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the game where the player's hardest shot was recorded, null when the game ended in regulation. |
+| `hardest_shot_overlay_game_type` | integer | NHL game type code of the game where the player's hardest shot was recorded, where 2 is the regular season. |
+| `hardest_shot_overlay_home_team_abbrev` | character | Abbreviation of the home team in the game where the player's hardest shot was recorded. |
+| `hardest_shot_overlay_home_team_score` | integer | Home team score in the game where the player's hardest shot was recorded. |
+| `hardest_shot_overlay_period_descriptor_max_regulation_periods` | integer | Maximum number of regulation periods in the game where the player's hardest shot was recorded. |
+| `hardest_shot_overlay_period_descriptor_number` | integer | Number of the period in which the player's hardest shot was recorded, such as 1 for the first period. |
+| `hardest_shot_overlay_period_descriptor_period_type` | character | Type of the period in which the player's hardest shot was recorded, such as `REG` for regulation. |
+| `hardest_shot_overlay_player_first_name_default` | character | First name of the player who took the hardest shot (default language). |
+| `hardest_shot_overlay_player_last_name_default` | character | Last name of the player who took the hardest shot (default language). |
+| `hardest_shot_overlay_time_in_period` | character | Time in the period at which the player's hardest shot was recorded, in MM:SS format. |
 | `player_first_name_default` | character | Player first name (default language). |
 | `player_headshot` | character | URL to the player headshot image. |
 | `player_last_name_default` | character | Player last name (default language). |
@@ -2406,7 +2406,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_team_slug` | character | Player team URL-friendly slug. |
 | `player_team_team_logo_dark` | character | Player team dark-mode logo URL. |
 | `player_team_team_logo_light` | character | Player team light-mode logo URL. |
-| `player_team_common_name_fr` | character |  |
+| `player_team_common_name_fr` | character | Player team common name (French locale). |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2458,24 +2458,24 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `bursts18_to20` | integer |  |
-| `bursts20_to22` | integer |  |
-| `bursts_over22` | integer |  |
-| `max_speed_imperial` | double |  |
-| `max_speed_metric` | double |  |
-| `max_speed_overlay_away_team_abbrev` | character |  |
-| `max_speed_overlay_away_team_score` | integer |  |
-| `max_speed_overlay_game_date` | character |  |
-| `max_speed_overlay_game_outcome_last_period_type` | character |  |
-| `max_speed_overlay_game_type` | integer |  |
-| `max_speed_overlay_home_team_abbrev` | character |  |
-| `max_speed_overlay_home_team_score` | integer |  |
-| `max_speed_overlay_period_descriptor_max_regulation_periods` | integer |  |
-| `max_speed_overlay_period_descriptor_number` | integer |  |
-| `max_speed_overlay_period_descriptor_period_type` | character |  |
-| `max_speed_overlay_player_first_name_default` | character |  |
-| `max_speed_overlay_player_last_name_default` | character |  |
-| `max_speed_overlay_time_in_period` | character |  |
+| `bursts18_to20` | integer | Number of skating bursts by the player at speeds from 18 to 20 miles per hour. |
+| `bursts20_to22` | integer | Number of skating bursts by the player at speeds from 20 to 22 miles per hour. |
+| `bursts_over22` | integer | Number of skating bursts by the player at speeds over 22 miles per hour. |
+| `max_speed_imperial` | double | Player's top skating speed, in miles per hour. |
+| `max_speed_metric` | double | Player's top skating speed, in kilometers per hour. |
+| `max_speed_overlay_away_team_abbrev` | character | Abbreviation of the away team in the game where the player reached top speed, such as VAN. |
+| `max_speed_overlay_away_team_score` | integer | Goals credited to the away team in the game where the player reached top speed. |
+| `max_speed_overlay_game_date` | character | Date of the game where the player reached top speed, in YYYY-MM-DD format. |
+| `max_speed_overlay_game_outcome_last_period_type` | character | Type of the last period of the game where the player reached top speed: REG for regulation, OT for overtime or SO for shootout. |
+| `max_speed_overlay_game_type` | integer | NHL game type code for the game where the player reached top speed, where 2 is the regular season. |
+| `max_speed_overlay_home_team_abbrev` | character | Abbreviation of the home team in the game where the player reached top speed, such as NYR. |
+| `max_speed_overlay_home_team_score` | integer | Goals credited to the home team in the game where the player reached top speed. |
+| `max_speed_overlay_period_descriptor_max_regulation_periods` | integer | Number of regulation periods in the format of the game where the player reached top speed. |
+| `max_speed_overlay_period_descriptor_number` | integer | Number of the period in which the player reached top speed, with 4 being the first overtime period. |
+| `max_speed_overlay_period_descriptor_period_type` | character | Type of the period in which the player reached top speed: REG for regulation or OT for overtime. |
+| `max_speed_overlay_player_first_name_default` | character | First name of the player who reached the top speed (default language). |
+| `max_speed_overlay_player_last_name_default` | character | Last name of the player who reached the top speed (default language). |
+| `max_speed_overlay_time_in_period` | character | Time elapsed within the period when the player reached top speed, in MM:SS format. |
 | `player_first_name_default` | character | Player first name (default language). |
 | `player_headshot` | character | URL to the player headshot image. |
 | `player_last_name_default` | character | Player last name (default language). |
@@ -2489,8 +2489,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_team_slug` | character | Player team URL-friendly slug. |
 | `player_team_team_logo_dark` | character | Player team dark-mode logo URL. |
 | `player_team_team_logo_light` | character | Player team light-mode logo URL. |
-| `max_speed_overlay_game_outcome_ot_periods` | double |  |
-| `player_team_common_name_fr` | character |  |
+| `max_speed_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the game where the player reached top speed. |
+| `player_team_common_name_fr` | character | Player team common name (French locale). |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2551,11 +2551,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_slug` | character | Team URL slug. |
 | `team_conference` | character | Name of the NHL conference (e.g., Eastern, Western) to which this team belongs, as returned by the NHL api-web team detail endpoint. |
 | `team_division` | character | Name of the NHL division (e.g., Atlantic, Metro, Central, Pacific) to which this team belongs, as returned by the NHL api-web team detail endpoint. |
-| `team_wins` | integer |  |
-| `team_losses` | integer |  |
+| `team_wins` | integer | Games the team won in the season and game type requested. |
+| `team_losses` | integer | Games the team lost in regulation in the season and game type requested, with overtime and shootout losses counted separately in `team_ot_losses`. |
 | `team_ot_losses` | integer | Total number of games this team has lost in overtime or a shootout (earning one standings point each) in the current season. |
 | `team_games_played` | integer | Total number of regular-season or playoff games this team has played in the current season, from the NHL api-web team detail endpoint. |
-| `team_points` | integer |  |
+| `team_points` | integer | Standings points the team earned in the season and game type requested, with two for each win and one for each overtime or shootout loss. |
 | `shot_speed_shot_attempts_over90_value` | integer | Total count of shot attempts recorded at a speed exceeding 90 mph by this team's players during the season, from NHL EDGE tracking data. |
 | `shot_speed_shot_attempts_over90_rank` | integer | Team's league rank by number of shot attempts exceeding 90 mph in shot speed, with rank 1 indicating the highest count, from NHL EDGE tracking data. |
 | `shot_speed_top_shot_speed_imperial` | double | Fastest recorded shot speed by any player on this team during the season, expressed in miles per hour, from NHL EDGE tracking data. |
@@ -2794,8 +2794,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_slug` | character | Team URL slug. |
 | `team_team_logo_dark` | character | URL to the team dark logo. |
 | `team_team_logo_light` | character | URL to the team light logo. |
-| `distance_max_per_game_overlay_game_outcome_ot_periods` | double | Number of overtime periods in the max-per-game game. |
-| `distance_max_per_period_overlay_game_outcome_ot_periods` | double | Number of overtime periods in the max-per-period game. |
+| `distance_max_per_game_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the max-per-game game. |
+| `distance_max_per_period_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the max-per-period game. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2803,24 +2803,24 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `bursts18_to20` | integer |  |
-| `bursts20_to22` | integer |  |
-| `bursts_over22` | integer |  |
-| `max_skating_speed_imperial` | double |  |
-| `max_skating_speed_metric` | double |  |
-| `max_skating_speed_overlay_away_team_abbrev` | character |  |
-| `max_skating_speed_overlay_away_team_score` | integer |  |
-| `max_skating_speed_overlay_game_date` | character |  |
-| `max_skating_speed_overlay_game_outcome_last_period_type` | character |  |
-| `max_skating_speed_overlay_game_type` | integer |  |
-| `max_skating_speed_overlay_home_team_abbrev` | character |  |
-| `max_skating_speed_overlay_home_team_score` | integer |  |
-| `max_skating_speed_overlay_period_descriptor_max_regulation_periods` | integer |  |
-| `max_skating_speed_overlay_period_descriptor_number` | integer |  |
-| `max_skating_speed_overlay_period_descriptor_period_type` | character |  |
-| `max_skating_speed_overlay_player_first_name_default` | character |  |
-| `max_skating_speed_overlay_player_last_name_default` | character |  |
-| `max_skating_speed_overlay_time_in_period` | character |  |
+| `bursts18_to20` | integer | Number of skating bursts by the team at speeds from 18 to 20 miles per hour. |
+| `bursts20_to22` | integer | Number of skating bursts by the team at speeds from 20 to 22 miles per hour. |
+| `bursts_over22` | integer | Number of skating bursts by the team at speeds over 22 miles per hour. |
+| `max_skating_speed_imperial` | double | Fastest skating speed reached by a player on the team, in miles per hour. |
+| `max_skating_speed_metric` | double | Fastest skating speed reached by a player on the team, in kilometers per hour. |
+| `max_skating_speed_overlay_away_team_abbrev` | character | Abbreviation of the away team in the game where the team's fastest skating speed was recorded. |
+| `max_skating_speed_overlay_away_team_score` | integer | Goals credited to the away team in the game where the team's fastest skating speed was recorded. |
+| `max_skating_speed_overlay_game_date` | character | Date of the game where the team's fastest skating speed was recorded, as YYYY-MM-DD. |
+| `max_skating_speed_overlay_game_outcome_last_period_type` | character | Type of the last period in the game where the team's fastest skating speed was recorded: `REG` for regulation, `OT` for overtime or `SO` for shootout. |
+| `max_skating_speed_overlay_game_type` | integer | NHL numeric game type code for the game where the team's fastest skating speed was recorded, such as 2. |
+| `max_skating_speed_overlay_home_team_abbrev` | character | Abbreviation of the home team in the game where the team's fastest skating speed was recorded. |
+| `max_skating_speed_overlay_home_team_score` | integer | Goals credited to the home team in the game where the team's fastest skating speed was recorded. |
+| `max_skating_speed_overlay_period_descriptor_max_regulation_periods` | integer | Number of regulation periods in the game format for the game where the team's fastest skating speed was recorded. |
+| `max_skating_speed_overlay_period_descriptor_number` | integer | Number of the period in which the team's fastest skating speed was recorded, with 4 being the first overtime. |
+| `max_skating_speed_overlay_period_descriptor_period_type` | character | Type of period in which the team's fastest skating speed was recorded: `REG` for regulation or `OT` for overtime. |
+| `max_skating_speed_overlay_player_first_name_default` | character | First name of the player who reached the team's fastest skating speed (default language). |
+| `max_skating_speed_overlay_player_last_name_default` | character | Last name of the player who reached the team's fastest skating speed (default language). |
+| `max_skating_speed_overlay_time_in_period` | character | Time in the period when the team's fastest skating speed was recorded, as MM:SS. |
 | `team_abbrev` | character | Team abbreviation. |
 | `team_common_name_default` | character | Team common name (default language). |
 | `team_id` | integer | Unique team identifier. |
@@ -2829,7 +2829,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_slug` | character | Team URL slug. |
 | `team_team_logo_dark` | character | URL to the team dark logo. |
 | `team_team_logo_light` | character | URL to the team light logo. |
-| `max_skating_speed_overlay_game_outcome_ot_periods` | double |  |
+| `max_skating_speed_overlay_game_outcome_ot_periods` | integer | Number of overtime periods in the game where the team's fastest skating speed was recorded. |
 | `team_common_name_fr` | character | Team common name (French localization). |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -2963,7 +2963,7 @@ Flat (non-ESPN) wrappers for the NHL Stats REST API. Host: `https://api.nhle.com
 | `id` | integer | Unique player identifier. |
 | `abbreviation` | character | Team abbreviation. |
 | `definition` | character | Definition of the stat or term. |
-| `first_season_for_stat` | double | First season the stat was tracked (YYYYYYYY). |
+| `first_season_for_stat` | integer | First season the stat was tracked (YYYYYYYY). |
 | `full_name` | character | Player full name. |
 | `language_code` | character | Language code of the entry. |
 | `last_updated` | character | Timestamp the entry was last updated. |
@@ -3011,7 +3011,7 @@ Flat (non-ESPN) wrappers for the NHL Stats REST API. Host: `https://api.nhle.com
 | `player_full_name` | character | Player full name. |
 | `player_last_name` | character | Player last name. |
 | `player_position_code` | character | Player position code. |
-| `player_sweater_number` | double | Player jersey number. |
+| `player_sweater_number` | integer | Player jersey number. |
 | `team_id` | integer | Unique team identifier. |
 | `team_franchise_id` | integer | Team franchise identifier. |
 | `team_full_name` | character | Full team name. |
@@ -3300,12 +3300,12 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `franchise_name` | character | Franchise name. |
 | `game_type_id` | integer | Game type identifier (regular/playoffs). |
 | `home_games_played` | integer | Total number of home games the franchise has played all-time against this opponent franchise. |
-| `home_goals_against` | double | Total goals allowed by the franchise in all-time home games against this opponent. |
-| `home_goals_for` | double | Total goals scored by the franchise in all-time home games against this opponent. |
+| `home_goals_against` | integer | Total goals allowed by the franchise in all-time home games against this opponent. |
+| `home_goals_for` | integer | Total goals scored by the franchise in all-time home games against this opponent. |
 | `home_last_meeting_season_id` | integer | NHL season identifier for the most recent home game played against this opponent franchise. |
 | `home_losses` | integer | Losses at home. |
 | `home_ot_losses` | integer | Home overtime losses. |
-| `home_points` | integer |  |
+| `home_points` | integer | Total standings points earned by the franchise in all-time home games against this opponent. |
 | `home_ties` | integer | Ties at home. |
 | `home_wins` | integer | Wins at home. |
 | `opponent_franchise_id` | integer | NHL records identifier for the opposing franchise in this all-time head-to-head record. |
@@ -3329,8 +3329,8 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `total_losses` | integer | Total losses to date (goalie). |
 | `total_ot_losses` | integer | Total number of overtime losses accumulated by the franchise all-time against this opponent. |
 | `total_points` | integer | Total standings points earned by the franchise across all all-time games against this opponent. |
-| `total_ties` | integer |  |
-| `total_wins` | integer |  |
+| `total_ties` | integer | Total number of ties between the franchise and this opponent in all-time games across home and road. |
+| `total_wins` | integer | Total number of wins by the franchise in all-time games against this opponent across home and road. |
 
 **Row type:** `NhlRecordsAllTimeRecordVsFranchiseRow` (exported from the package root).
 
@@ -3375,8 +3375,8 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `save_percentage` | double | Save percentage (goalies). |
 | `season_id` | integer | Season identifier. |
 | `shots_against` | integer | Shots faced. |
-| `team_losses` | integer |  |
-| `team_wins` | integer |  |
+| `team_losses` | integer | All-Star Game losses by the goalie's team, counted separately from the goalie's own `losses`. |
+| `team_wins` | integer | All-Star Game wins by the goalie's team, counted separately from the goalie's own `wins`. |
 | `ties` | integer | Total ties. |
 | `time_on_ice` | integer | Time on ice in seconds. |
 | `wins` | integer | Wins. |
@@ -3390,7 +3390,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `id` | integer | Unique player identifier. |
 | `all_star_team_id` | integer | NHL identifier for the All-Star team the goalie was assigned to in the game. |
 | `all_star_team_score` | integer | Goals scored by the goalie's All-Star team in that game. |
-| `arena_name` | character |  |
+| `arena_name` | character | Name of the arena where the All-Star game was played, such as Pacific Coliseum. |
 | `city` | character | City where the venue is located. |
 | `first_name` | character | Player first name. |
 | `full_name` | character | Player full name. |
@@ -3402,9 +3402,9 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `is_active` | logical | Whether the team is active. |
 | `is_rookie` | logical | Whether the player is a rookie. |
 | `last_name` | character | Player last name. |
-| `mvp` | character |  |
+| `mvp` | character | Whether the goalie was named most valuable player of the All-Star game, with `N` for no. |
 | `nhl_team_id` | integer | NHL identifier for the goalie's regular-season franchise at the time of the All-Star game. |
-| `opponent_score` | integer |  |
+| `opponent_score` | integer | Goals scored by the opposing All-Star team in that game. |
 | `opponent_team_id` | integer | Opponent team identifier. |
 | `player_id` | integer | Unique player identifier. |
 | `save_percentage` | double | Save percentage (goalies). |
@@ -3432,8 +3432,8 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `last_name` | character | Player last name. |
 | `losses` | integer | Losses. |
 | `nhl_team_id` | integer | NHL identifier for the skater's regular-season team at the time of All-Star selection. |
-| `penalties` | double | Penalty count. |
-| `penalty_minutes` | double | Penalty minutes. |
+| `penalties` | integer | Penalty count. |
+| `penalty_minutes` | integer | Penalty minutes. |
 | `player_id` | integer | Unique player identifier. |
 | `points` | integer | Total points (goals + assists). |
 | `position` | character | Player position. |
@@ -3451,25 +3451,25 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `id` | integer | Unique player identifier. |
 | `all_star_team_id` | integer | Identifier for the All-Star team roster to which the skater was assigned for this game. |
 | `all_star_team_score` | integer | Goals scored by the skater's All-Star team in this specific All-Star game. |
-| `arena_name` | character |  |
+| `arena_name` | character | Name of the arena where the All-Star game was played, such as `Enterprise Center`. |
 | `assists` | integer | Assists. |
 | `city` | character | City where the venue is located. |
 | `first_name` | character | Player first name. |
 | `full_name` | character | Player full name. |
 | `game_date` | character | Game date. |
 | `game_id` | integer | Unique game identifier. |
-| `game_name` | character |  |
+| `game_name` | character | Code for the All-Star game's round, `SF` for a semifinal or `F` for the final. |
 | `goals` | integer | Goals scored. |
 | `home_road` | character | Designation indicating whether the skater's All-Star team was the home or road side for this game. |
 | `is_active` | logical | Whether the team is active. |
 | `is_rookie` | logical | Whether the player is a rookie. |
 | `last_name` | character | Player last name. |
-| `mvp` | character |  |
+| `mvp` | character | Flag for whether the skater was named most valuable player of the All-Star Game, with `N` meaning no. |
 | `nhl_team_id` | integer | NHL identifier for the skater's regular-season team at the time this All-Star game was played. |
-| `opponent_score` | integer |  |
+| `opponent_score` | integer | Goals scored by the opposing All-Star team in this specific All-Star game. |
 | `opponent_team_id` | integer | Opponent team identifier. |
-| `penalties` | double | Penalty count. |
-| `penalty_minutes` | double | Penalty minutes. |
+| `penalties` | integer | Penalty count. |
+| `penalty_minutes` | integer | Penalty minutes. |
 | `player_id` | integer | Unique player identifier. |
 | `points` | integer | Total points (goals + assists). |
 | `position` | character | Player position. |
@@ -3485,10 +3485,10 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | col_name | type | description |
 |---|---|---|
 | `id` | integer | Unique player identifier. |
-| `playoff_attendance` | double | Total playoff attendance. |
-| `regular_attendance` | double | Total regular-season attendance. |
+| `playoff_attendance` | integer | Total playoff attendance. |
+| `regular_attendance` | integer | Total regular-season attendance. |
 | `season_id` | integer | Season identifier. |
-| `total_attendance` | double | Total attendance for the season. |
+| `total_attendance` | integer | Total attendance for the season. |
 
 **Row type:** `NhlRecordsAttendanceRow` (exported from the package root).
 
@@ -3515,7 +3515,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `trophy_category_id` | integer | Trophy category identifier. |
 | `trophy_id` | integer | Trophy identifier. |
 | `value` | character | Leader stat numeric value. |
-| `vote_count` | double | Number of votes received. |
+| `vote_count` | integer | Number of votes received. |
 
 **Row type:** `NhlRecordsAwardsRow` (exported from the package root).
 
@@ -3559,13 +3559,13 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `goals_against_per_game` | double | Goals against per game. |
 | `goals_per_game` | double | Average number of goals the team scored per road game over the recorded period. |
 | `losses` | integer | Losses. |
-| `overtime_losses` | double | Total overtime losses. |
+| `overtime_losses` | integer | Total overtime losses. |
 | `point_pctg` | double | Points percentage. |
 | `points` | integer | Total points (goals + assists). |
 | `season_id` | integer | Season identifier. |
 | `team_id` | integer | Unique team identifier. |
 | `team_name` | character | Team name. |
-| `ties` | double | Total ties. |
+| `ties` | integer | Total ties. |
 | `wins` | integer | Wins. |
 
 **Row type:** `NhlRecordsAwayTeamRecordRow` (exported from the package root).
@@ -3587,7 +3587,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `featured_image` | character | URL of the featured promotional image associated with the coach's NHL profile. |
 | `first_name` | character | Coach's given name. |
 | `full_name` | character | Player full name. |
-| `history` | character |  |
+| `history` | character | Free-text narrative of the coach's career history, which may contain HTML markup. |
 | `hockey_hof_link` | character | URL to the coach's page on the Hockey Hall of Fame website, if inducted. |
 | `in_hockey_hof` | logical | Whether the player is in the Hockey Hall of Fame. |
 | `in_iihf_hockey_hof` | logical | Boolean flag indicating whether the coach is inducted into the IIHF Hockey Hall of Fame. |
@@ -3615,10 +3615,10 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `first_name` | character | Player first name. |
 | `game_type_id` | integer | Game type identifier (regular/playoffs). |
 | `games` | integer | Games played. |
-| `home_games` | integer |  |
+| `home_games` | integer | Total home games coached across the coach's career for the game type in `game_type_id`. |
 | `home_losses` | integer | Losses at home. |
-| `home_ot_losses` | double | Home overtime losses. |
-| `home_ties` | double | Ties at home. |
+| `home_ot_losses` | integer | Home overtime losses. |
+| `home_ties` | integer | Ties at home. |
 | `home_win_pctg` | double | Win percentage for all regular-season home games coached. |
 | `home_wins` | integer | Wins at home. |
 | `jack_adams` | integer | Number of Jack Adams Award trophies won by the coach as NHL coach of the year. |
@@ -3627,12 +3627,12 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `losses` | integer | Losses. |
 | `losses_in_ot` | integer | Total regular-season games the coach's team lost in overtime. |
 | `losses_in_ot_plus_shootout` | integer | Total regular-season games the coach's team lost in overtime or a shootout combined. |
-| `losses_in_shootout` | double | Total regular-season games the coach's team lost via shootout. |
-| `ot_losses` | double | Overtime losses. |
+| `losses_in_shootout` | integer | Total regular-season games the coach's team lost via shootout. |
+| `ot_losses` | integer | Overtime losses. |
 | `road_games` | integer | Total regular-season road games coached. |
 | `road_losses` | integer | Losses on the road. |
-| `road_ot_losses` | double | Road overtime losses. |
-| `road_ties` | double | Ties on the road. |
+| `road_ot_losses` | integer | Road overtime losses. |
+| `road_ties` | integer | Ties on the road. |
 | `road_win_pctg` | double | Win percentage for all regular-season road games coached. |
 | `road_wins` | integer | Wins on the road. |
 | `seasons` | integer | Number of NHL seasons the coach has served as a head coach. |
@@ -3640,13 +3640,13 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `stanley_cups` | integer | Number of Stanley Cup championships won as head coach. |
 | `start_season` | integer | The first season the coach served as an NHL head coach, encoded as an eight-digit season ID. |
 | `team_abbrevs` | character | Team abbreviation(s). |
-| `ties` | double | Total ties. |
+| `ties` | integer | Total ties. |
 | `ties_in_ot` | integer | Total regular-season overtime-period ties recorded under pre-shootout rules. |
 | `win_pctg` | double | Overall regular-season win percentage across the coach's entire career. |
 | `wins` | integer | Wins. |
 | `wins_in_ot` | integer | Total regular-season games the coach's team won in overtime. |
 | `wins_in_ot_plus_shootout` | integer | Total regular-season games the coach's team won in overtime or a shootout combined. |
-| `wins_in_shootout` | double | Wins in shootout. |
+| `wins_in_shootout` | integer | Wins in shootout. |
 
 **Row type:** `NhlRecordsCoachCareerRow` (exported from the package root).
 
@@ -3661,11 +3661,11 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `end_season` | integer | The most recent season the coach held a head-coaching position, encoded as an eight-digit season ID. |
 | `games` | integer | Games played. |
 | `losses` | integer | Losses. |
-| `ot_losses` | double | Overtime losses. |
+| `ot_losses` | integer | Overtime losses. |
 | `seasons` | integer | Number of NHL seasons the coach has served as a head coach, including playoff appearances. |
 | `start_season` | integer | The first season the coach served as an NHL head coach, encoded as an eight-digit season ID. |
 | `team_abbrevs` | character | Team abbreviation(s). |
-| `ties` | double | Total ties. |
+| `ties` | integer | Total ties. |
 | `wins` | integer | Wins. |
 
 **Row type:** `NhlRecordsCoachCareerWithPlayoffsRow` (exported from the package root).
@@ -3684,10 +3684,10 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `franchise_name` | character | Franchise name. |
 | `game_type_id` | integer | Game type identifier (regular/playoffs). |
 | `games` | integer | Games played. |
-| `home_games` | integer |  |
+| `home_games` | integer | Number of home games coached with this franchise in the given game type (`game_type_id`). |
 | `home_losses` | integer | Losses at home. |
-| `home_ot_losses` | double | Home overtime losses. |
-| `home_ties` | double | Ties at home. |
+| `home_ot_losses` | integer | Home overtime losses. |
+| `home_ties` | integer | Ties at home. |
 | `home_win_pctg` | double | Fraction of home games the coach's franchise won during their tenure. |
 | `home_wins` | integer | Wins at home. |
 | `jack_adams` | integer | Number of Jack Adams Awards (NHL coach of the year) won by the coach during this franchise tenure. |
@@ -3696,14 +3696,14 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `losses` | integer | Losses. |
 | `losses_in_ot` | integer | Number of games the coach's franchise lost in overtime during the tenure. |
 | `losses_in_ot_plus_shootout` | integer | Combined losses in overtime and shootout during the coach's franchise tenure. |
-| `losses_in_shootout` | double | Number of games the coach's franchise lost in a shootout during the tenure. |
-| `ot_losses` | double | Overtime losses. |
+| `losses_in_shootout` | integer | Number of games the coach's franchise lost in a shootout during the tenure. |
+| `ot_losses` | integer | Overtime losses. |
 | `point_pctg` | double | Points percentage. |
 | `points` | integer | Total points (goals + assists). |
 | `road_games` | integer | Total regular-season road games coached with this franchise. |
 | `road_losses` | integer | Losses on the road. |
-| `road_ot_losses` | double | Road overtime losses. |
-| `road_ties` | double | Ties on the road. |
+| `road_ot_losses` | integer | Road overtime losses. |
+| `road_ties` | integer | Ties on the road. |
 | `road_win_pctg` | double | Fraction of away games the coach's franchise won during their tenure. |
 | `road_wins` | integer | Wins on the road. |
 | `seasons` | integer | Number of NHL seasons the coach spent with this franchise. |
@@ -3712,13 +3712,13 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `start_season` | integer | First season (in YYYYYYYY format) the coach served with this franchise. |
 | `team_abbrev` | character | Team abbreviation. |
 | `team_name` | character | Team name. |
-| `ties` | double | Total ties. |
+| `ties` | integer | Total ties. |
 | `ties_in_ot` | integer | Number of overtime ties recorded under this coach for this franchise (pre-shootout era). |
 | `win_pctg` | double | Overall win percentage across all regular-season games coached with this franchise. |
 | `wins` | integer | Wins. |
 | `wins_in_ot` | integer | Number of games the coach's franchise won in overtime during the tenure. |
 | `wins_in_ot_plus_shootout` | integer | Combined wins in overtime and shootout during the coach's franchise tenure. |
-| `wins_in_shootout` | double | Wins in shootout. |
+| `wins_in_shootout` | integer | Wins in shootout. |
 
 **Row type:** `NhlRecordsCoachFranchiseRow` (exported from the package root).
 
@@ -3757,7 +3757,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `featured_image` | character | URL of the coach's featured promotional or profile image on the NHL platform. |
 | `first_name` | character | Player first name. |
 | `full_name` | character | Player full name. |
-| `history` | character |  |
+| `history` | character | Free-text narrative of the coach's career history, which may contain HTML markup; null for many coaches. |
 | `hockey_hof_link` | character | URL to the coach's Hockey Hall of Fame profile page, if they are an inductee. |
 | `in_hockey_hof` | logical | Whether the player is in the Hockey Hall of Fame. |
 | `in_iihf_hockey_hof` | logical | Boolean flag indicating whether the coach is inducted into the IIHF Hockey Hall of Fame. |
@@ -3767,7 +3767,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `last_name` | character | Player last name. |
 | `nationality_code` | character | Nationality code of the official. |
 | `player_id` | integer | Unique player identifier. |
-| `stanley_cup` | double | Number of Stanley Cup championships won by the coach as a head coach or assistant coach. |
+| `stanley_cup` | integer | Number of Stanley Cup championships won by the coach as a head coach or assistant coach. |
 | `team_id` | integer | Unique team identifier. |
 | `top100_player_link` | character | URL to the coach's NHL Top 100 players recognition page, if applicable. |
 | `twitter` | character | Twitter/X handle or profile URL for the coach's official social media presence. |
@@ -3852,7 +3852,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `draft_year` | integer | Draft year the lottery applies to. |
 | `drafted_by_team_id` | integer | Identifier of the drafting team. |
 | `first_name` | character | Player first name. |
-| `height` | double | Player height in inches. |
+| `height` | integer | Player height in inches. |
 | `last_name` | character | Player last name. |
 | `notes` | character | Notes flag for the pick. |
 | `overall_pick_number` | integer | Overall pick number in the draft. |
@@ -3867,7 +3867,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `supplemental_draft` | character | Supplemental draft indicator. |
 | `team_pick_history` | character | History of the team's picks at this slot. |
 | `tri_code` | character | Team three-letter code. |
-| `weight` | double | Player weight in pounds. |
+| `weight` | integer | Player weight in pounds. |
 
 **Row type:** `NhlRecordsDraftByTeamRow` (exported from the package root).
 
@@ -3992,7 +3992,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `losses` | integer | Losses. |
 | `overtime_losses` | character | Total overtime losses. |
 | `penalty_minutes` | integer | Penalty minutes. |
-| `playoff_round` | double | Playoff round identifier. |
+| `playoff_round` | integer | Playoff round identifier. |
 | `points` | integer | Total points (goals + assists). |
 | `road_losses` | integer | Losses on the road. |
 | `road_overtime_losses` | character | Overtime losses on the road. |
@@ -4022,36 +4022,36 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `franchise_id` | integer | Unique franchise identifier. |
 | `game_type_id` | integer | Game type identifier (regular/playoffs). |
 | `game_win_pctg` | double | Game-winning percentage. |
-| `games_played` | double | Games played. |
-| `goals_against` | double | Goals against. |
-| `goals_for` | double | Goals for. |
-| `home_losses` | double | Losses at home. |
-| `home_overtime_losses` | double | Overtime losses at home. |
-| `home_ties` | double | Ties at home. |
-| `home_wins` | double | Wins at home. |
+| `games_played` | integer | Games played. |
+| `goals_against` | integer | Goals against. |
+| `goals_for` | integer | Goals for. |
+| `home_losses` | integer | Losses at home. |
+| `home_overtime_losses` | integer | Overtime losses at home. |
+| `home_ties` | integer | Ties at home. |
+| `home_wins` | integer | Wins at home. |
 | `last_season_id` | integer | Season ID of the franchise's last season. |
-| `losses` | double | Losses. |
-| `overtime_losses` | double | Total overtime losses. |
-| `penalty_minutes` | double | Penalty minutes. |
-| `playoff_seasons` | double | Number of playoff seasons. |
+| `losses` | integer | Losses. |
+| `overtime_losses` | integer | Total overtime losses. |
+| `penalty_minutes` | integer | Penalty minutes. |
+| `playoff_seasons` | integer | Number of playoff seasons. |
 | `point_pctg` | double | Points percentage. |
-| `points` | double | Total points (goals + assists). |
-| `road_losses` | double | Losses on the road. |
-| `road_overtime_losses` | double | Overtime losses on the road. |
-| `road_ties` | double | Ties on the road. |
-| `road_wins` | double | Wins on the road. |
+| `points` | integer | Total points (goals + assists). |
+| `road_losses` | integer | Losses on the road. |
+| `road_overtime_losses` | integer | Overtime losses on the road. |
+| `road_ties` | integer | Ties on the road. |
+| `road_wins` | integer | Wins on the road. |
 | `series_losses` | integer | Playoff series losses. |
-| `series_played` | double | Playoff series played. |
+| `series_played` | integer | Playoff series played. |
 | `series_win_pctg` | double | Playoff series win percentage. |
 | `series_wins` | integer | Playoff series wins. |
-| `shootout_losses` | double | Shootout losses. |
-| `shootout_wins` | double | Shootout wins. |
-| `shutouts` | double | Shutouts recorded. |
+| `shootout_losses` | integer | Shootout losses. |
+| `shootout_wins` | integer | Shootout wins. |
+| `shutouts` | integer | Shutouts recorded. |
 | `team_id` | integer | Unique team identifier. |
 | `team_name` | character | Team name. |
-| `ties` | double | Total ties. |
+| `ties` | integer | Total ties. |
 | `tri_code` | character | Team three-letter code. |
-| `wins` | double | Wins. |
+| `wins` | integer | Wins. |
 
 **Row type:** `NhlRecordsFranchiseTeamTotalsRow` (exported from the package root).
 
@@ -4070,31 +4070,31 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `goals_against` | integer | Goals against. |
 | `goals_for` | integer | Goals for. |
 | `home_losses` | integer | Losses at home. |
-| `home_overtime_losses` | double | Overtime losses at home. |
-| `home_ties` | double | Ties at home. |
+| `home_overtime_losses` | integer | Overtime losses at home. |
+| `home_ties` | integer | Ties at home. |
 | `home_wins` | integer | Wins at home. |
 | `last_season_id` | integer | Season ID of the franchise's last season. |
 | `losses` | integer | Losses. |
-| `overtime_losses` | double | Total overtime losses. |
+| `overtime_losses` | integer | Total overtime losses. |
 | `penalty_minutes` | integer | Penalty minutes. |
-| `playoff_seasons` | double | Number of playoff seasons. |
+| `playoff_seasons` | integer | Number of playoff seasons. |
 | `point_pctg` | double | Points percentage. |
 | `points` | integer | Total points (goals + assists). |
 | `road_losses` | integer | Losses on the road. |
-| `road_overtime_losses` | double | Overtime losses on the road. |
-| `road_ties` | double | Ties on the road. |
+| `road_overtime_losses` | integer | Overtime losses on the road. |
+| `road_ties` | integer | Ties on the road. |
 | `road_wins` | integer | Wins on the road. |
-| `series_losses` | double | Playoff series losses. |
-| `series_played` | double | Playoff series played. |
+| `series_losses` | integer | Playoff series losses. |
+| `series_played` | integer | Playoff series played. |
 | `series_win_pctg` | double | Playoff series win percentage. |
-| `series_wins` | double | Playoff series wins. |
+| `series_wins` | integer | Playoff series wins. |
 | `shootout_losses` | integer | Shootout losses. |
 | `shootout_wins` | integer | Shootout wins. |
 | `shutouts` | integer | Shutouts recorded. |
 | `team_abbrev` | character | Team abbreviation. |
 | `team_id` | integer | Unique team identifier. |
 | `team_name` | character | Team name. |
-| `ties` | double | Total ties. |
+| `ties` | integer | Total ties. |
 | `wins` | integer | Wins. |
 
 **Row type:** `NhlRecordsFranchiseTotalsRow` (exported from the package root).
@@ -4127,23 +4127,23 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `game_type_id` | integer | Game type identifier (regular/playoffs). |
 | `games` | integer | Games played. |
 | `gm_of_the_year` | integer | Number of times the general manager won the NHL GM of the Year Award during their career. |
-| `home_games` | integer |  |
+| `home_games` | integer | Total number of home games played by the GM's team across their tenure. |
 | `home_losses` | integer | Losses at home. |
-| `home_ot_losses` | double | Home overtime losses. |
-| `home_ties` | double | Ties at home. |
+| `home_ot_losses` | integer | Home overtime losses. |
+| `home_ties` | integer | Ties at home. |
 | `home_wins` | integer | Wins at home. |
 | `last_name` | character | Player last name. |
 | `losses` | integer | Losses. |
 | `losses_in_ot` | integer | Number of games the GM's team lost in overtime during their tenure. |
 | `losses_in_ot_plus_shootout` | integer | Combined total of overtime and shootout losses recorded during the GM's tenure. |
-| `losses_in_shootout` | double | Number of games the GM's team lost in the shootout portion of a tied game. |
+| `losses_in_shootout` | integer | Number of games the GM's team lost in the shootout portion of a tied game. |
 | `overtime_losses` | integer | Total overtime losses. |
 | `point_pctg` | double | Points percentage. |
 | `points` | integer | Total points (goals + assists). |
 | `road_games` | integer | Total number of away games played by the GM's team across their tenure. |
 | `road_losses` | integer | Losses on the road. |
-| `road_ot_losses` | double | Road overtime losses. |
-| `road_ties` | double | Ties on the road. |
+| `road_ot_losses` | integer | Road overtime losses. |
+| `road_ties` | integer | Ties on the road. |
 | `road_wins` | integer | Wins on the road. |
 | `seasons` | integer | Total number of NHL seasons the general manager has served in the role. |
 | `stanley_cup_final_appearances` | integer | Number of times the GM's team reached the Stanley Cup Final during their tenure. |
@@ -4157,7 +4157,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `wins` | integer | Wins. |
 | `wins_in_ot` | integer | Number of games the GM's team won in overtime during their tenure. |
 | `wins_in_ot_plus_shootout` | integer | Combined total of overtime and shootout wins recorded during the GM's tenure. |
-| `wins_in_shootout` | double | Wins in shootout. |
+| `wins_in_shootout` | integer | Wins in shootout. |
 
 **Row type:** `NhlRecordsGmCareerRow` (exported from the package root).
 
@@ -4176,23 +4176,23 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `game_type_id` | integer | Game type identifier (regular/playoffs). |
 | `games` | integer | Games played. |
 | `gm_of_the_year` | integer | Number of NHL General Manager of the Year awards won during this franchise tenure. |
-| `home_games` | integer |  |
+| `home_games` | integer | Total home games played by the franchise during this GM's tenure. |
 | `home_losses` | integer | Losses at home. |
-| `home_ot_losses` | double | Home overtime losses. |
-| `home_ties` | double | Ties at home. |
+| `home_ot_losses` | integer | Home overtime losses. |
+| `home_ties` | integer | Ties at home. |
 | `home_wins` | integer | Wins at home. |
 | `last_name` | character | Player last name. |
 | `losses` | integer | Losses. |
 | `losses_in_ot` | integer | Number of regular-season overtime losses recorded by the franchise under this GM. |
 | `losses_in_ot_plus_shootout` | integer | Combined overtime and shootout losses for the franchise during this GM's tenure. |
-| `losses_in_shootout` | double | Number of regular-season shootout losses recorded by the franchise under this GM. |
+| `losses_in_shootout` | integer | Number of regular-season shootout losses recorded by the franchise under this GM. |
 | `overtime_losses` | integer | Total overtime losses. |
 | `point_pctg` | double | Points percentage. |
 | `points` | integer | Total points (goals + assists). |
 | `road_games` | integer | Total regular-season away games played by the franchise during this GM's tenure. |
 | `road_losses` | integer | Losses on the road. |
-| `road_ot_losses` | double | Road overtime losses. |
-| `road_ties` | double | Ties on the road. |
+| `road_ot_losses` | integer | Road overtime losses. |
+| `road_ties` | integer | Ties on the road. |
 | `road_wins` | integer | Wins on the road. |
 | `seasons` | integer | Number of NHL seasons the GM held the role with this franchise. |
 | `stanley_cup_final_appearances` | integer | Number of Stanley Cup Final appearances by the franchise during this GM's tenure. |
@@ -4207,7 +4207,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `wins` | integer | Wins. |
 | `wins_in_ot` | integer | Number of regular-season overtime wins recorded by the franchise under this GM. |
 | `wins_in_ot_plus_shootout` | integer | Combined overtime and shootout wins for the franchise during this GM's tenure. |
-| `wins_in_shootout` | double | Wins in shootout. |
+| `wins_in_shootout` | integer | Wins in shootout. |
 
 **Row type:** `NhlRecordsGmFranchiseRow` (exported from the package root).
 
@@ -4237,7 +4237,7 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `overtime_save_pctg` | double | Overtime save percentage. |
 | `overtime_shots_against` | integer | Overtime shots against. |
 | `overtime_ties` | integer | Overtime ties. |
-| `overtime_time_on_ice` | double | Overtime time on ice (seconds). |
+| `overtime_time_on_ice` | integer | Overtime time on ice (seconds). |
 | `overtime_wins` | integer | Overtime wins. |
 | `player_id` | integer | Unique player identifier. |
 | `position_code` | character | Player position code. |
@@ -4474,13 +4474,13 @@ Flat (non-ESPN) wrappers for the NHL Records site API. Host: `https://records.nh
 | `goals_against_per_game` | double | Goals against per game. |
 | `goals_per_game` | double | Average number of goals the team scored per home game over the recorded period. |
 | `losses` | integer | Losses. |
-| `overtime_losses` | double | Total overtime losses. |
+| `overtime_losses` | integer | Total overtime losses. |
 | `point_pctg` | double | Points percentage. |
 | `points` | integer | Total points (goals + assists). |
 | `season_id` | integer | Season identifier. |
 | `team_id` | integer | Unique team identifier. |
 | `team_name` | character | Team name. |
-| `ties` | double | Total ties. |
+| `ties` | integer | Total ties. |
 | `wins` | integer | Wins. |
 
 **Row type:** `NhlRecordsHomeTeamRecordRow` (exported from the package root).

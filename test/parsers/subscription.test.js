@@ -123,7 +123,7 @@ describe('kenpom parser — parity with sdv-py (pandas.read_html rules)', () => 
     for (const key of Object.keys(py)) sameAsPy(got[key], py[key]);
   });
 
-  for (const page of ['box', 'team']) {
+  for (const page of ['box', 'team', 'game_plan']) {
     it(`parse_kenpom_page(${page}.json) matches sdv-py`, () => {
       const got = parse_kenpom_page(json('kenpom', `${page}.json`));
       const py = json('kenpom', `${page}.py.json`);

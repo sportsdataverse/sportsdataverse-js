@@ -2957,6 +2957,96 @@ export interface LoadNflUsageStTeamRow {
   [column: string]: unknown;
 }
 
+/** One row of `sdv.nfl.loadNflTeamPowerIndex` (`espn_nfl_team_power_index`; sdv-py loader schema `load_nfl_team_power_index`). */
+export interface LoadNflTeamPowerIndexRow {
+  /** UTC date the table was read from ESPN. The current season has one read a day; a season finished before daily reads began has one. Use `last_updated` for the age of the ratings. `Date` */
+  as_of_date?: Date | null;
+  /** League of the table, always `nfl` here. `String` */
+  league?: string | null;
+  /** Season, named by the year it starts. `Int64` */
+  season?: number | bigint | null;
+  /** UTC time ESPN stamps on the table. It can predate the rest of the row: NFL 2022 and NBA 2022 say December 2022 beside a full-season record. `Datetime(time_unit='us', time_zone='UTC')` */
+  last_updated?: Date | null;
+  /** ESPN team identifier, the same id as the league's ESPN schedule and roster loaders. `Int64` (an id) */
+  team_id?: string | null;
+  /** ESPN composite unique identifier for the team, combining the sport, league and team ids. `String` */
+  team_uid?: string | null;
+  /** ESPN's team abbreviation. `String` */
+  team_abbreviation?: string | null;
+  /** Full team name including location. `String` */
+  team_display_name?: string | null;
+  /** Shortened team name ESPN uses where space is tight. `String` */
+  team_short_display_name?: string | null;
+  /** Nickname label ESPN carries for the team. `String` */
+  team_nickname?: string | null;
+  /** Football Power Index: expected point margin against an average opponent on a neutral field. `Float64` */
+  fpi?: number | null;
+  /** Offensive part of `fpi`, in points. `Float64` */
+  epaoffense?: number | null;
+  /** Defensive part of `fpi`, in points, where a higher value is a better defense. `Float64` */
+  epadefense?: number | null;
+  /** Special teams part of `fpi`, in points. `Float64` */
+  epaspecialteams?: number | null;
+  /** Rank by `fpi` among the 32 teams, 1 the strongest. `Float64` */
+  fpirank?: number | null;
+  /** Strength of record rank: how hard the team's record would be for a strong team to match against the same schedule. `Float64` */
+  accomplishmentrank?: number | null;
+  /** Rank of the schedule played so far by difficulty, 1 the hardest. `Float64` */
+  avgsosrank?: number | null;
+  /** Rank of the schedule still to play by difficulty, 1 the hardest. Null in every finished season but 2022. `Float64` */
+  sosremainingrank?: number | null;
+  /** Game control rank: how hard it would be for a strong team to control games from start to end the way this one did. `Float64` */
+  gamecontrolrank?: number | null;
+  /** Rank by average in-game win probability. `Float64` */
+  avgingamewprank?: number | null;
+  /** Change in FPI rank from the previous week. `Float64` */
+  rankchange7days?: number | null;
+  /** Wins in the team's record, playoffs included. `Float64` */
+  numwins?: number | null;
+  /** Losses in the team's record, playoffs included. `Float64` */
+  numlosses?: number | null;
+  /** Ties in the team's record. `Float64` */
+  numties?: number | null;
+  /** Projected overall wins: results to date plus FPI projections of the games left. `Float64` */
+  projectedw?: number | null;
+  /** Projected overall losses: results to date plus FPI projections of the games left. `Float64` */
+  projectedl?: number | null;
+  /** Chance to win every remaining game, as a percentage. `Float64` */
+  probwinout?: number | null;
+  /** Chance to win the conference, as a percentage. Null from 2021 on and 0 before; use `probmaketitlegame`. `Float64` */
+  probwinconf?: number | null;
+  /** Chance to win the division, as a percentage. `Float64` */
+  probwindiv?: number | null;
+  /** Chance to make the playoffs, as a percentage. `Float64` */
+  probmakeplayoffs?: number | null;
+  /** Chance to reach the divisional round, as a percentage. `Float64` */
+  probmakedivplayoffs?: number | null;
+  /** Chance to reach the Super Bowl, as a percentage. `Float64` */
+  probmaketitlegame?: number | null;
+  /** Chance to win the Super Bowl, as a percentage. `Float64` */
+  probwintitle?: number | null;
+  /** Chance to reach the conference championship game, as a percentage. `Float64` */
+  probmakeconfchamp?: number | null;
+  /** Overall efficiency, 0 to 100: offense, defense and special teams per play, adjusted for opponents. `Float64` */
+  totefficiency?: number | null;
+  /** Rank by `totefficiency` among the 32 teams. `Float64` */
+  totefficiencyrank?: number | null;
+  /** Offensive efficiency per play, 0 to 100, adjusted for the defenses faced. `Float64` */
+  offefficiency?: number | null;
+  /** Rank by `offefficiency` among the 32 teams. `Float64` */
+  offefficiencyrank?: number | null;
+  /** Defensive efficiency per play, 0 to 100, adjusted for the offenses faced; higher is better. `Float64` */
+  defefficiency?: number | null;
+  /** Rank by `defefficiency` among the 32 teams. `Float64` */
+  defefficiencyrank?: number | null;
+  /** Special teams efficiency per play, 0 to 100, adjusted for the units faced. `Float64` */
+  stefficiency?: number | null;
+  /** Rank by `stefficiency` among the 32 teams. `Float64` */
+  stefficiencyrank?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
 /** One row of `sdv.nfl.loadNflTeamTendencies` (`espn_nfl_team_tendencies`; sdv-py loader schema `load_nfl_team_tendencies`). */
 export interface LoadNflTeamTendenciesRow {
   /** Season the rows were summed over, keyed by the season's starting calendar year -- the same season stamp the released play-by-play carries. `Int64` */

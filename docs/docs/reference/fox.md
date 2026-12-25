@@ -1,7 +1,7 @@
 ---
 title: fox
 sidebar_label: fox
-sidebar_position: 48
+sidebar_position: 58
 toc_max_heading_level: 2
 ---
 
@@ -102,20 +102,20 @@ Flat (non-ESPN) wrappers for the Fox Sports API. Host: `https://api.foxsports.co
 | `right_team_score` | character | Right-hand team's score after the play, as a string. |
 | `left_team_abbr` | character | Left-hand team's abbreviation. |
 | `right_team_abbr` | character | Right-hand team's abbreviation. |
-| `entity_link_title` | character | Display title of the entity (player or team) Fox links the play to. |
-| `entity_link_web_url` | character | Site-relative foxsports.com path of the linked entity's page. |
+| `entity_link_title` | character | Full name of the linked player in capital letters, used as the link title. |
+| `entity_link_web_url` | character | Relative Fox Sports web path to the linked player's page, such as `/nfl/cj-henderson-player`. |
 | `entity_link_color` | character | Fox color token of the linked entity ('\<alpha\>, \<r\>, \<g\>, \<b\>' as decimal components). |
-| `entity_link_image_url` | character | Image URL of the linked entity (headshot or logo). |
-| `entity_link_image_type` | character | Fox image-type label of entity_link_image_url. |
-| `entity_link_image_alt_text` | character | Alt text of entity_link_image_url. |
-| `entity_link_content_uri` | character | Fox Bifrost content URI of the linked entity (e.g. 'basketball/cbk/athletes/12345'); its trailing number is the Fox id. |
-| `entity_link_content_type` | character | Fox entity type of the linked entity (e.g. 'player', 'team'). |
-| `entity_link_layout_path` | character | Fox app layout path used to render the linked entity's page. |
-| `entity_link_layout_tokens_id` | character | Fox id token the layout path is filled with. |
-| `entity_link_layout_tokens_content_uri` | character | Content URI token the layout path is filled with (same as entity_link_content_uri). |
-| `entity_link_analytics_name` | character | Analytics name Fox tags the linked entity with. |
-| `entity_link_analytics_sport` | character | Analytics sport slug Fox tags the linked entity with. |
-| `entity_link_type` | character | Fox link type of the entity link (e.g. 'entity'). |
+| `entity_link_image_url` | character | URL of the linked player's headshot image, hosted by Fox Sports. |
+| `entity_link_image_type` | character | Type of image supplied for the linked player, such as `image-headshot`. |
+| `entity_link_image_alt_text` | character | Alternative text for the linked player's headshot, giving the player's full name. |
+| `entity_link_content_uri` | character | Fox Sports content path for the linked player, made up of sport, league and athlete id, such as `football/nfl/athletes/21475`. |
+| `entity_link_content_type` | character | Kind of Fox Sports content the row links to, such as `athlete`. |
+| `entity_link_layout_path` | character | Relative Fox Sports path, with query parameters, for the page layout used by the linked player's league. |
+| `entity_link_layout_tokens_id` | character | Fox Sports athlete id of the linked player, supplied as a token for the page layout. |
+| `entity_link_layout_tokens_content_uri` | character | Fox Sports content path for the linked player, supplied as a token for the page layout, such as `football/nfl/athletes/21475`. |
+| `entity_link_analytics_name` | character | Lowercase, hyphenated name of the linked player used for analytics, such as `cj-henderson`. |
+| `entity_link_analytics_sport` | character | Lowercase league code for the linked player used for analytics, such as `nfl`. |
+| `entity_link_type` | character | Type of link attached to the row, such as `playermodal`. |
 | `alternate_image_url` | character | Alternate image URL for the play (e.g. the other team's logo), when any. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -124,27 +124,27 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `entity_link_title` | character | Display title of the player or team the insight is about. |
-| `entity_link_web_url` | character | Site-relative foxsports.com path of the linked entity's page. |
-| `entity_link_color` | character | Fox color token of the linked entity ('\<alpha\>, \<r\>, \<g\>, \<b\>' as decimal components). |
-| `entity_link_image_url` | character | Image URL of the linked entity (headshot or logo). |
-| `entity_link_image_type` | character | Fox image-type label of entity_link_image_url. |
-| `entity_link_image_alt_text` | character | Alt text of entity_link_image_url. |
-| `entity_link_content_uri` | character | Fox Bifrost content URI of the linked entity; its trailing number is the Fox id. |
-| `entity_link_content_type` | character | Fox entity type of the linked entity (e.g. 'player', 'team'). |
-| `entity_link_layout_path` | character | Fox app layout path used to render the linked entity's page. |
-| `entity_link_layout_tokens_id` | character | Fox id token the layout path is filled with. |
-| `entity_link_layout_tokens_content_uri` | character | Content URI token the layout path is filled with. |
-| `entity_link_analytics_name` | character | Analytics name Fox tags the linked entity with. |
-| `entity_link_analytics_sport` | character | Analytics sport slug Fox tags the linked entity with. |
-| `entity_link_type` | character | Fox link type of the entity link (e.g. 'entity'). |
-| `entity_link_alternate_image_url` | character | Alternate image URL of the linked entity, when any. |
-| `entity_image_url` | character | Image URL Fox shows for the insight's entity. |
-| `entity_image_alt_url` | character | Alternate image URL for the insight's entity, when any. |
-| `entity_image_type` | character | Fox image-type label of entity_image_url. |
-| `entity_image_alt_text` | character | Alt text of entity_image_url. |
+| `entity_link_title` | character | Title of the player's link, giving the player's full name in capitals, such as DRAKE LONDON. |
+| `entity_link_web_url` | character | Relative URL of the player's page on the Fox Sports website, such as /nfl/drake-london-player. |
+| `entity_link_color` | character | Color attached to the player's link, as comma-separated alpha, red, green and blue values, such as 1, 240, 31, 65. |
+| `entity_link_image_url` | character | URL of the headshot attached to the player's link. |
+| `entity_link_image_type` | character | Kind of image attached to the player's link, such as image-headshot. |
+| `entity_link_image_alt_text` | character | Alternative text for the headshot attached to the player's link, giving the player's full name. |
+| `entity_link_content_uri` | character | Fox Sports content path for the player, made of sport, league and player id, such as football/nfl/athletes/22760. |
+| `entity_link_content_type` | character | Kind of content the link points to, such as athlete. |
+| `entity_link_layout_path` | character | Relative Fox Sports path, with query parameters, for the page layout used by the player's link. |
+| `entity_link_layout_tokens_id` | character | Player id issued by Fox Sports, supplied as a token for the link's page layout. |
+| `entity_link_layout_tokens_content_uri` | character | Fox Sports content path for the player, supplied as a token for the link's page layout, such as football/nfl/athletes/22760. |
+| `entity_link_analytics_name` | character | Player's name as a lowercase hyphenated slug in the link's analytics fields, such as drake-london. |
+| `entity_link_analytics_sport` | character | Lowercase league code in the link's analytics fields, such as nfl. |
+| `entity_link_type` | character | Fox Sports type label for the player's link, such as entity. |
+| `entity_link_alternate_image_url` | character | Alternate URL for the headshot attached to the player's link. |
+| `entity_image_url` | character | URL of the headshot of the player featured in the note. |
+| `entity_image_alt_url` | character | Alternate URL for the headshot of the player featured in the note. |
+| `entity_image_type` | character | Kind of image supplied for the player, such as image-headshot. |
+| `entity_image_alt_text` | character | Alternative text for the player's headshot, giving the player's full name. |
 | `title` | character | Bifrost event_matchup field `title`. |
-| `text` | character | Body text of the matchup insight. |
+| `text` | character | Text of the note on the player's statistical milestone, such as a season high, a career high or a move up a team's all-time list. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -183,14 +183,14 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `group` | character | Title of the conference group the row sits in on Fox's conference picker. |
-| `fox_id` | character | Fox conference id as a string, the trailing number of content_uri; ids are assigned per feed and can differ between the men's and women's feeds. |
-| `abbreviation` | character | Conference abbreviation as Fox displays it. |
-| `name` | character | Conference display name (e.g. 'Atlantic Coast'). |
-| `content_uri` | character | Fox Bifrost content URI identifying the conference (e.g. 'basketball/cbk/groups/11'). |
-| `content_type` | character | Fox entity type of the row; 'group' for a conference. |
-| `web_url` | character | Site-relative foxsports.com path of the conference's page. |
-| `color` | character | Fox color token of the conference ('\<alpha\>, \<r\>, \<g\>, \<b\>' as decimal components), when any. |
-| `logo_url` | character | Conference logo URL on the Fox CDN. |
+| `fox_id` | character | Fox Sports id of the conference, matching the number at the end of `content_uri`. |
+| `abbreviation` | character | Short name of the conference, such as Big Ten or SEC. |
+| `name` | character | Conference name in capitals followed by the sport, such as BIG TEN FOOTBALL. |
+| `content_uri` | character | Fox Sports content path for the conference, made up of sport, league and group id, such as football/cfb/groups/9. |
+| `content_type` | character | Fox Sports content type of the entry, given as league for conferences. |
+| `web_url` | character | Relative path of the conference's page on the Fox Sports website, such as /college-football/big-ten. |
+| `color` | character | Conference color as four comma-separated numbers, an opacity value followed by red, green and blue from 0 to 255, such as 1, 0, 61, 166. |
+| `logo_url` | character | URL of the conference's logo image, hosted by Fox Sports. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -207,7 +207,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `logo_url` | character | Bifrost field `logo_url`: logo URL. |
 | `image_alt_text` | character | Bifrost field `image_alt_text`: image alt text. |
 | `rank` | character | Rank text shown in the header; populated for team headers, null for a league header. |
-| `details` | character | JSON-encoded list of detail strings Fox shows under the title (e.g. the current week and date range). |
+| `details` | character | Header text giving a week of the league schedule and its date range, such as WEEK 5: OCT 8 - OCT 12. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -227,14 +227,14 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `section` | character | Title of the poll the row came from (e.g. 'ASSOCIATED PRESS', 'COACHES POLL'). |
-| `ranking` | character | Team's position in the poll, as a string from the RANKING cell. |
+| `section` | character | Name of the poll the ranking belongs to, such as ASSOCIATED PRESS. |
+| `ranking` | character | Team's rank in the poll named in `section`, stored as text, with 1 the highest. |
 | `v1` | character | Rank-movement magnitude from the unlabeled change cell (e.g. '2'); the direction is in rank_change. Named v1 because the header cell is blank. |
-| `v2` | character | Team name as Fox prints it, with first-place votes in parentheses when it got any (e.g. 'Michigan (57)'). Named v2 because the header cell is blank. |
-| `pts` | character | Poll points as a string from the PTS cell. |
+| `v2` | character | Team name as displayed in the poll table, with any first-place votes in parentheses, such as Texas (61); same text as `team` in the poll row. |
+| `pts` | character | Total voting points the team received in the poll, stored as text; higher is better. |
 | `entity_id` | character | Fox id of the team as a string, the trailing number of the row's entity link. |
-| `team` | character | Team name from the entity cell (same text as v2). |
-| `rank_change` | integer | Signed places moved since the previous poll (positive = up), parsed from the change cell's direction and number; null when unchanged. |
+| `team` | character | Name of the ranked team, followed by its first-place votes in parentheses when shown, such as Texas (61). |
+| `rank_change` | integer | Number of places the team moved in the poll rankings since the previous poll, as a signed integer. |
 | `rpi` | character | RPI value as a decimal string; populated only on RPI-ranking rows, null on poll rows. |
 | `sos` | character | Strength-of-schedule value as a string; populated only on RPI-ranking rows. |
 | `home` | character | Home record as a 'W-L' string; populated only on RPI-ranking rows. |
@@ -260,26 +260,26 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `segment_id` | character | Fox scoreboard segment the game was fetched from (e.g. '\{season\}-\{week\}-1'); null when the segment feed does not echo it. |
-| `section_id` | character | Id of the section within the segment that listed the game. |
-| `section_title` | character | Title of the section that listed the game (e.g. 'WEEK 3'); often null. |
-| `game_id` | character | Fox game id as a string, from the event's layout token or content URI. |
-| `chip_id` | character | Fox score-chip id of the game. |
-| `league` | character | Fox league slug of the game (e.g. 'nfl', 'cfb'). |
-| `date` | character | Scheduled start of the game, an ISO-8601 UTC string. |
-| `event_status` | integer | Fox numeric event-status code (1 = pre-game, 2 = in progress, 3 = final). |
-| `status` | character | Status line as displayed (e.g. 'FINAL', 'SUN 1:00 PM'). |
-| `tv_station` | character | Broadcast network, when listed. |
-| `headline` | character | Event headline Fox attaches to the game, when any. |
-| `odds_line` | character | Point-spread line as displayed (e.g. 'KC -3.5'), when listed. |
-| `over_under_line` | character | Over/under total as displayed (e.g. 'O/U 47.5'), when listed. |
-| `home_team` | character | Home team's full name. |
-| `home_team_id` | character | Fox id of the home team as a string. |
-| `home_score` | integer | Home team's score (integer; null before the game). |
-| `home_record` | character | Home team's record string as displayed. |
-| `away_team` | character | Away team's full name. |
-| `away_team_id` | character | Fox id of the away team as a string. |
-| `away_score` | integer | Away team's score (integer; null before the game). |
-| `away_record` | character | Away team's record string as displayed. |
+| `section_id` | character | Fox Sports identifier for the scores section the game is listed under, built from season, week and day of the week, such as 2026-3-1sun. |
+| `section_title` | character | Display title of the scores section the game is listed under, such as Week 3. |
+| `game_id` | character | Fox Sports identifier for the game. |
+| `chip_id` | character | Fox Sports identifier for the game's score chip, made of the lowercase league code followed by `game_id`, such as nfl11195. |
+| `league` | character | Abbreviation of the league the game belongs to, such as NFL. |
+| `date` | character | Scheduled start date and time of the game in UTC, in ISO 8601 format. |
+| `event_status` | integer | Fox Sports numeric code for the game's status, where 3 goes with a `status` of FINAL. |
+| `status` | character | Display text for the game's status, such as FINAL for a completed game. |
+| `tv_station` | character | TV network or streaming service carrying the game. |
+| `headline` | character | Short news-style headline summing up the game's result and standout performances. |
+| `odds_line` | character | Point spread for the game, given as a team abbreviation and that team's handicap in points, where minus marks the favorite and plus the underdog, such as KC -9.5. |
+| `over_under_line` | character | Over/under result for a finished game: OVER or UNDER, the side the combined score landed on, followed by the betting total, such as OVER 43.5. |
+| `home_team` | character | Full name of the home team, such as Green Bay Packers. |
+| `home_team_id` | character | Fox Sports identifier for the home team. |
+| `home_score` | integer | Points scored by the home team in the game. |
+| `home_record` | character | Home team's season record as wins-losses, including this game once it is final, such as 2-1. |
+| `away_team` | character | Full name of the away team, such as Atlanta Falcons. |
+| `away_team_id` | character | Fox Sports identifier for the away team. |
+| `away_score` | integer | Points scored by the away team in the game. |
+| `away_record` | character | Away team's season record as wins-losses, including this game once it is final, such as 1-2. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -287,28 +287,28 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `section` | character | Title of the standings section the row came from (e.g. 'DIVISION', 'CONFERENCE'). |
-| `afc_east` | character | Team's position in the AFC East table, as a string; null on rows from every other table (each table's first column is named from its header cell). |
-| `v1` | character | Team nickname as Fox displays it (e.g. 'Bills'); named v1 because the header cell is blank. |
-| `w_l_t` | character | Record as a 'W-L-T' string with the tie count shown only when nonzero (e.g. '3-1', '1-1-1'). |
-| `pct` | character | Winning percentage as a decimal string (e.g. '.750'). |
-| `pf` | character | Points for, as a string. |
-| `pa` | character | Points against, as a string. |
-| `home` | character | Home record as a 'W-L' string. |
-| `away` | character | Away record as a 'W-L' string. |
-| `conf` | character | Record against conference opponents as a 'W-L' string. |
-| `div` | character | Record against division opponents as a 'W-L' string. |
-| `strk` | character | Current streak as displayed (e.g. 'W2', 'L1'). |
+| `section` | character | Standings view the row belongs to: `DIVISION`, `CONFERENCE` or `PRESEASON`. |
+| `afc_east` | character | Team's position in the AFC East standings, where 1 is first place; null on rows outside that division's table. |
+| `v1` | character | Team nickname, such as Bills. |
+| `w_l_t` | character | Team's win-loss-tie record, with wins listed first, such as 3-1. |
+| `pct` | character | Team's winning percentage as a decimal from 0 to 1, stored as text such as .750. |
+| `pf` | character | Total points the team has scored (points for). |
+| `pa` | character | Total points the team has allowed (points against). |
+| `home` | character | Team's record in home games, with wins listed first, such as 2-1. |
+| `away` | character | Team's record in away games, with wins listed first, such as 1-0. |
+| `conf` | character | Team's record against opponents in its own conference, with wins listed first, such as 2-1. |
+| `div` | character | Team's record against opponents in its own division, with wins listed first, such as 0-1. |
+| `strk` | character | Team's current streak, given as W for wins or L for losses followed by the number of games, such as W2. |
 | `entity_id` | character | Fox id of the team as a string, the trailing number of the row's entity link. |
-| `afc_north` | character | Team's position in the AFC North table, as a string; null on rows from every other table. |
-| `afc_south` | character | Team's position in the AFC South table, as a string; null on rows from every other table. |
-| `afc_west` | character | Team's position in the AFC West table, as a string; null on rows from every other table. |
-| `nfc_east` | character | Team's position in the NFC East table, as a string; null on rows from every other table. |
-| `nfc_north` | character | Team's position in the NFC North table, as a string; null on rows from every other table. |
-| `nfc_south` | character | Team's position in the NFC South table, as a string; null on rows from every other table. |
-| `nfc_west` | character | Team's position in the NFC West table, as a string; null on rows from every other table. |
-| `american_football_conference` | character | Team's position in the AFC conference table, as a string; null on rows from every other table. |
-| `national_football_conference` | character | Team's position in the NFC conference table, as a string; null on rows from every other table. |
+| `afc_north` | character | Team's position in the AFC North standings, where 1 is first place; null on rows outside that division's table. |
+| `afc_south` | character | Team's position in the AFC South standings, where 1 is first place; null on rows outside that division's table. |
+| `afc_west` | character | Team's position in the AFC West standings, where 1 is first place; null on rows outside that division's table. |
+| `nfc_east` | character | Team's position in the NFC East standings, where 1 is first place; null on rows outside that division's table. |
+| `nfc_north` | character | Team's position in the NFC North standings, where 1 is first place; null on rows outside that division's table. |
+| `nfc_south` | character | Team's position in the NFC South standings, where 1 is first place; null on rows outside that division's table. |
+| `nfc_west` | character | Team's position in the NFC West standings, where 1 is first place; null on rows outside that division's table. |
+| `american_football_conference` | character | Team's position in the American Football Conference standings, where 1 is first place; null on rows outside that conference's table. |
+| `national_football_conference` | character | Team's position in the National Football Conference standings, where 1 is first place; null on rows from other standings groups. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -340,16 +340,16 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `group` | character | Title of the result group the row sits in (e.g. 'ARTICLES', 'VIDEOS'). |
-| `type` | character | Fox result type of the row. |
+| `group` | character | Search results section the item falls under, such as PLAYERS, TEAMS or STORIES. |
+| `type` | character | Broad kind of search result, either `entity`, as used for players, or `content`. |
 | `entity_id` | character | Fox id of the result as a string, the trailing number of content_uri. |
 | `title` | character | Bifrost search_content field `title`. |
-| `subtitle` | character | Secondary line Fox shows under the title (e.g. a date or a player's team and position). |
-| `content_type` | character | Fox content type of the result (e.g. 'article', 'video'). |
-| `content_uri` | character | Fox Bifrost content URI of the result. |
-| `web_url` | character | Site-relative foxsports.com path of the result. |
-| `analytics_name` | character | Analytics name Fox tags the result with. |
-| `image_url` | character | Thumbnail or logo URL of the result. |
+| `subtitle` | character | Secondary display text for the search result, such as the player's team in capitals; null when none is given. |
+| `content_type` | character | Fox Sports label for the specific kind of item returned, such as athlete, team, league or live_blog_entry. |
+| `content_uri` | character | Fox Sports resource path for the league, team or player, ending in its id, such as football/nfl/athletes/13107. |
+| `web_url` | character | Relative path of the result's page on the Fox Sports website, such as /nfl/josh-allen-2-player. |
+| `analytics_name` | character | Lowercase, hyphenated name of the player, team or league, such as patrick-mahomes. |
+| `image_url` | character | URL of the image for the search result, such as a player headshot or team logo. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -357,16 +357,16 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `group` | character | Title of the entity group the row sits in (e.g. 'TEAMS', 'PLAYERS'). |
-| `type` | character | Fox entity type of the row. |
+| `group` | character | Heading of the search results section the row belongs to, in capitals, such as `TEAMS` or `PLAYERS`. |
+| `type` | character | Kind of search result the row holds, given as `entity` for athletes, teams, leagues and topics. |
 | `entity_id` | character | Fox id of the entity as a string, the trailing number of content_uri. |
 | `title` | character | Bifrost search_entities field `title`. |
-| `subtitle` | character | Secondary line Fox shows under the title (e.g. a player's team and position, or a team's league). |
-| `content_type` | character | Fox content type of the entity (e.g. 'team', 'player'). |
-| `content_uri` | character | Fox Bifrost content URI of the entity. |
-| `web_url` | character | Site-relative foxsports.com path of the entity's page. |
-| `analytics_name` | character | Analytics name Fox tags the entity with. |
-| `image_url` | character | Headshot or logo URL of the entity. |
+| `subtitle` | character | Secondary line shown with the result in capitals, giving context such as an athlete's team or a league's sport. |
+| `content_type` | character | Kind of entity the result refers to: `athlete`, `team`, `league` or `topic`. |
+| `content_uri` | character | Fox Sports content path for the entity, made up of segments such as sport, league, entity type and id, such as football/nfl/teams/11. |
+| `web_url` | character | Relative path of the entity's Fox Sports web page, without the domain, such as /nfl/denver-broncos-team. |
+| `analytics_name` | character | Lowercase, hyphenated form of the entity's name, such as kansas-city-chiefs. |
+| `image_url` | character | URL of the image for the entity, such as an athlete's headshot or a team or league logo. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -377,13 +377,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `group` | character | Title of the popular-search group the row sits in. |
 | `type` | character | Fox entity type of the row. |
 | `entity_id` | character | Fox id of the entity as a string, the trailing number of content_uri. |
-| `title` | character | Display title of the popular search entry. |
-| `subtitle` | character | Secondary line Fox shows under the title, when any. |
-| `content_type` | character | Fox content type of the entry (e.g. 'team', 'player', 'league'). |
-| `content_uri` | character | Fox Bifrost content URI of the entry. |
-| `web_url` | character | Site-relative foxsports.com path of the entry's page. |
-| `analytics_name` | character | Analytics name Fox tags the entry with. |
-| `image_url` | character | Headshot or logo URL of the entry. |
+| `title` | character | Display name of the popular search item, a league or team, such as Dallas Cowboys. |
+| `subtitle` | character | Secondary text for the item in capitals, giving the league for a team and the sport for a league. |
+| `content_type` | character | Kind of item the row refers to, such as team or league. |
+| `content_uri` | character | Fox Sports content path for the item, made up of sport, league, item kind and id, such as football/nfl/teams/15. |
+| `web_url` | character | Relative path of the item's Fox Sports web page, without the domain, such as /nfl/dallas-cowboys-team. |
+| `analytics_name` | character | Lowercase, hyphenated form of the item's name, such as dallas-cowboys. |
+| `image_url` | character | URL of the logo image for the league or team. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -404,12 +404,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `position_group` | character | Roster section the athlete is listed under, as the payload labels it (e.g., "Pitchers", "offense", "OFFENSE"). |
-| `player` | character | Player's display name from the first column. |
-| `pos` | character | Position abbreviation from the POS column (e.g. 'WR'). |
+| `player` | character | Athlete full name, including any suffix such as Jr. or II. |
+| `pos` | character | Abbreviation of the athlete's playing position, such as `WR`. |
 | `age` | character | Athlete age in years. |
-| `ht` | character | Height as displayed in the HT column (feet-inches, e.g. 6'0"). |
-| `wt` | character | Weight as displayed in the WT column (e.g. '190 lbs'). |
-| `college` | character | College from the COLLEGE column. |
+| `ht` | character | Athlete height as text in feet and inches, with foot and inch marks. |
+| `wt` | character | Athlete weight in pounds, stored as text with the unit, such as `190 lbs`. |
+| `college` | character | College listed for the athlete, such as `Ohio State`. |
 | `athlete_id` | character | ESPN numeric identifier for the athlete. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -431,26 +431,26 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `segment_id` | character | Fox scoreboard segment the game was fetched from; null when the segment feed does not echo it. |
-| `section_id` | character | Id of the section within the segment that listed the game. |
-| `section_title` | character | Title of the section that listed the game; often null. |
-| `game_id` | character | Fox game id as a string, from the event's layout token or content URI. |
-| `chip_id` | character | Fox score-chip id of the game. |
-| `league` | character | Fox league slug of the game (e.g. 'nfl', 'cbk'). |
-| `date` | character | Scheduled start of the game, an ISO-8601 UTC string. |
-| `event_status` | integer | Fox numeric event-status code (1 = pre-game, 2 = in progress, 3 = final). |
-| `status` | character | Status line as displayed (e.g. 'FINAL', 'SUN 1:00 PM'). |
-| `tv_station` | character | Broadcast network, when listed. |
-| `headline` | character | Event headline Fox attaches to the game, when any. |
-| `odds_line` | character | Point-spread line as displayed, when listed. |
-| `over_under_line` | character | Over/under total as displayed, when listed. |
-| `home_team` | character | Home team's full name. |
-| `home_team_id` | character | Fox id of the home team as a string. |
-| `home_score` | character | Home team's score as a string; null before the game. |
-| `home_record` | character | Home team's record string as displayed. |
-| `away_team` | character | Away team's full name. |
-| `away_team_id` | character | Fox id of the away team as a string. |
-| `away_score` | character | Away team's score as a string; null before the game. |
-| `away_record` | character | Away team's record string as displayed. |
+| `section_id` | character | Fox Sports identifier of the scoreboard section the game is listed under, made of `sport_` and the section title, such as sport_MLB. |
+| `section_title` | character | Title of the scoreboard section the game is listed under, naming the league or sport, such as COLLEGE FOOTBALL. |
+| `game_id` | character | Fox Sports identifier for the game, without the league prefix used in `chip_id`. |
+| `chip_id` | character | Fox Sports identifier for the game's scoreboard chip, made of the lowercase league code and `game_id`, such as cfb43536. |
+| `league` | character | Abbreviation of the league the game belongs to, such as MLB or CFB for college football. |
+| `date` | character | Scheduled start date and time of the game in UTC, in ISO 8601 format. |
+| `event_status` | integer | Fox Sports code for the state of the game, where 1 is a game in progress and 2 is a game that has not started. |
+| `status` | character | Live progress text for a game under way, giving the period and clock or the inning and outs, such as 1ST 8:02. |
+| `tv_station` | character | TV network or streaming service carrying the game, such as ESPN2 or Peacock. |
+| `headline` | character | Short preview headline for the game, describing the matchup or a player to watch. |
+| `odds_line` | character | First betting line shown for the game, a team abbreviation with its point spread or its American moneyline odds, such as FIU -6.5 or TB +143. |
+| `over_under_line` | character | Second betting line shown for the game, either the over/under total, such as TOTAL 46.5, or a team's American moneyline odds, such as NYY -176. |
+| `home_team` | character | Full name of the home team, such as Atlanta Braves. |
+| `home_team_id` | character | Fox Sports identifier for the home team. |
+| `home_score` | character | Points, runs or goals scored so far by the home team, null when the game has not started. |
+| `home_record` | character | Home team's win-loss record, written as wins-losses, with overtime losses as a third number for NHL teams. |
+| `away_team` | character | Full name of the away team, such as Cleveland Guardians. |
+| `away_team_id` | character | Fox Sports identifier for the away team. |
+| `away_score` | character | Points, runs or goals scored so far by the away team, null when the game has not started. |
+| `away_record` | character | Away team's win-loss record, written as wins-losses, with overtime losses as a third number for NHL teams. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -464,17 +464,17 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `id` | character | Fox CMS id of the video. |
-| `spark_id` | character | Fox Spark (video platform) id of the video. |
-| `title` | character | Headline title of the video as published by Fox. |
-| `description` | character | Video description, falling back to the dek or meta description. |
-| `content_type` | character | Fox CMS content type of the item (e.g. 'video'). |
-| `component_type` | character | Fox CMS component type the item renders as. |
-| `publication_date` | character | First publication timestamp (ISO-8601). |
-| `last_published_date` | character | Most recent publication timestamp (ISO-8601). |
-| `canonical_url` | character | Canonical foxsports.com URL of the video. |
-| `thumbnail_url` | character | Thumbnail image URL of the video. |
-| `playback_url` | character | Playback (stream) URL of the video. |
+| `id` | character | Fox Sports unique identifier for the video, in UUID format. |
+| `spark_id` | character | Fox Sports Spark identifier for the video, a UUID matching `id`. |
+| `title` | character | Headline of the video, summarizing the play or topic it covers. |
+| `description` | character | Short text summary of what the video shows. |
+| `content_type` | character | Fox Sports content category label for the item, such as external_media_cloud. |
+| `component_type` | character | Type of content component the item is, such as video. |
+| `publication_date` | character | Date and time the video was published, in UTC as an ISO 8601 string ending in Z. |
+| `last_published_date` | character | Date and time the video was most recently published, in UTC as an ISO 8601 string with a +00:00 offset. |
+| `canonical_url` | character | Address of the video's watch page on foxsports.com, given without the https:// prefix. |
+| `thumbnail_url` | character | URL of the video's thumbnail image, hosted on Fox's static media server. |
+| `playback_url` | character | URL of the media used to play the video, hosted on a CloudFront address. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 

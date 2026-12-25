@@ -16,6 +16,7 @@ const PIN = {
   'parity/keyless_oracle.py': 'PORT_PIN',
   'parity/py_oracle.py': 'vendor_pin()',
   'parity/season_oracle.py': 'vendor_pin()', // the season transform rides in with the vendored YAML
+  'parity/tennis_oracle.py': 'vendor_pin()', // parse_tourschedule rides in with the vendored YAML
   'oracle/gen_cricket_wp_oracle.py': 'CRICKET_WP_PIN',
   'oracle/hockeytech_analytics_oracle.py': 'HOCKEYTECH_PIN',
   'oracle/odds_math_oracle.py': 'PORT_PIN',

@@ -46,13 +46,14 @@ const FIRST_ROWS = new Map([
   ['00 drafthistory', [7, 0]], ['10 drafthistory', [5, 0]],
   ['00 playoffs', [5, 1]], ['20 playoffs', [5, 1]], ['10 playoffs', [10, 0]],
   ['00 allstar', [3, 1]], ['10 allstar', [8, 0]],
+  ['playernextngames', [8, 0]], ['10 playernextngames', [1, 0]],
 ]);
 export function latestSeason(leagueId = '00', endpoint = '', today = new Date(), seasonType) {
   if (endpoint === 'commonplayoffseries' || seasonType === 'Playoffs' || seasonType === 'PlayIn') endpoint = 'playoffs';
   else if (seasonType === 'All Star') endpoint = 'allstar';
   else if (endpoint.startsWith('draftcombine')) endpoint = 'draftcombine';
   const [month, lag] =
-    FIRST_ROWS.get(endpoint) ?? FIRST_ROWS.get(`${leagueId} ${endpoint}`) ?? FIRST_ROWS.get(leagueId) ?? FIRST_ROWS.get('00');
+    FIRST_ROWS.get(`${leagueId} ${endpoint}`) ?? FIRST_ROWS.get(endpoint) ?? FIRST_ROWS.get(leagueId) ?? FIRST_ROWS.get('00');
   const start = today.getFullYear() - lag - (today.getMonth() + 1 < month ? 1 : 0);
   return leagueId === '10' || endpoint === 'drafthistory' ? String(start) : `${start}-${String(start + 1).slice(2)}`;
 }

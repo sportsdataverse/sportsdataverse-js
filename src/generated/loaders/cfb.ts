@@ -1509,12 +1509,14 @@ export const loadCfbCoachCareers = assetLoader<LoadCfbCoachCareersRow>(LOAD_CFB_
 /** snake_case alias of {@link loadCfbCoachCareers} (py/R parity). */
 export const load_cfb_coach_careers = loadCfbCoachCareers;
 
-const LOAD_CFB_PBP_R: ReleaseLoaderDef = {"fn":"load_cfb_pbp_r","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfbfastR_cfb_pbp/play_by_play_{season}.parquet","minSeason":2014};
+const LOAD_CFB_PBP_R: ReleaseLoaderDef = {"fn":"load_cfb_pbp_r","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfbfastR_cfb_pbp/play_by_play_{season}.parquet","minSeason":2014,"idInt64":["id_play"]};
 
 /**
  * Load `cfbfastR_cfb_pbp` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfbfastR_cfb_pbp
+ *
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_id_play_int64`).
  *
  * @param opts.seasons - a season or a list of seasons (>= 2014); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).

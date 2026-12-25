@@ -2,11 +2,11 @@
   "_generated": "tools/codegen/generate.mjs (tools/codegen/sources.mjs) — do not edit by hand",
   "totals": {
     "sources": 23,
-    "espnShorts": 129,
-    "espnLeagues": 42,
-    "flatWrappers": 1080,
+    "espnShorts": 148,
+    "espnLeagues": 52,
+    "flatWrappers": 1081,
     "flatFamilies": 27,
-    "loaders": 441
+    "loaders": 495
   },
   "sources": [
     {
@@ -18,21 +18,21 @@
           "api": "espn_site_v2",
           "label": "ESPN site v2",
           "host": "site.api.espn.com",
-          "count": 25,
+          "count": 26,
           "ownership": "vendored"
         },
         {
           "api": "espn_core_v2",
           "label": "ESPN core v2",
           "host": "sports.core.api.espn.com",
-          "count": 92,
+          "count": 109,
           "ownership": "vendored"
         },
         {
           "api": "espn_web_v3",
           "label": "ESPN web v3",
           "host": "site.web.api.espn.com",
-          "count": 6,
+          "count": 7,
           "ownership": "vendored"
         },
         {
@@ -92,18 +92,28 @@
         "wc",
         "cricket",
         "lacrosse",
-        "golf"
+        "golf",
+        "tennis",
+        "racing",
+        "mma",
+        "rugby",
+        "rugby_league",
+        "australian_football",
+        "volleyball",
+        "water_polo",
+        "field_hockey",
+        "pwhl"
       ],
       "namespaces": [
         "<league>"
       ],
-      "wrapperCount": 129,
+      "wrapperCount": 148,
       "auth": "none",
       "ownership": "vendored",
       "parity": null,
       "descriptionFill": {
-        "filled": 14190,
-        "total": 16532
+        "filled": 15126,
+        "total": 17595
       },
       "docsPath": "/docs/reference/",
       "note": "Site v2 / Core v2 / Web v3 / FPI / CDN, one wrapper set bound on every league."
@@ -117,7 +127,7 @@
           "api": "nba_stats",
           "label": "NBA Stats API (stats.nba.com)",
           "host": "stats.nba.com",
-          "count": 135,
+          "count": 136,
           "ownership": "vendored"
         }
       ],
@@ -127,16 +137,16 @@
       "namespaces": [
         "nba"
       ],
-      "wrapperCount": 135,
+      "wrapperCount": 136,
       "auth": "impersonation",
       "ownership": "vendored",
       "parity": {
         "verified": 134,
-        "total": 134
+        "total": 135
       },
       "descriptionFill": {
-        "filled": 11018,
-        "total": 11225
+        "filled": 11032,
+        "total": 11238
       },
       "docsPath": "/docs/nba/reference/native",
       "note": "NBA, G League and Summer League by `league_id`; TLS-impersonating transport, residential IP."
@@ -201,7 +211,7 @@
         "total": 46
       },
       "descriptionFill": {
-        "filled": 1605,
+        "filled": 1615,
         "total": 1615
       },
       "docsPath": "/docs/mlb/reference/native"
@@ -229,12 +239,12 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 1,
+        "verified": 3,
         "total": 37
       },
       "descriptionFill": {
-        "filled": 1481,
-        "total": 1481
+        "filled": 1486,
+        "total": 1486
       },
       "docsPath": "/docs/mlb/reference/native",
       "note": "CSV / JSON / HTML leaderboards, search and game feeds."
@@ -287,7 +297,7 @@
         "total": 122
       },
       "descriptionFill": {
-        "filled": 3310,
+        "filled": 3407,
         "total": 3421
       },
       "docsPath": "/docs/nhl/reference/native",
@@ -320,8 +330,8 @@
         "total": 11
       },
       "descriptionFill": {
-        "filled": 304,
-        "total": 304
+        "filled": 305,
+        "total": 305
       },
       "docsPath": "/docs/nfl/reference/native",
       "note": "Bearer token minted by the runtime; nothing to configure."
@@ -353,7 +363,7 @@
         "total": 16
       },
       "descriptionFill": {
-        "filled": 1006,
+        "filled": 1012,
         "total": 1036
       },
       "docsPath": "/docs/nfl/reference/native"
@@ -600,10 +610,13 @@
       "wrapperCount": 109,
       "auth": "none",
       "ownership": "mixed",
-      "parity": null,
+      "parity": {
+        "verified": 3,
+        "total": 3
+      },
       "descriptionFill": {
-        "filled": 686,
-        "total": 1043
+        "filled": 765,
+        "total": 1102
       },
       "docsPath": "/docs/reference/yahoo",
       "note": "Stats graph + scores."
@@ -688,8 +701,8 @@
         "total": 16
       },
       "descriptionFill": {
-        "filled": 156,
-        "total": 156
+        "filled": 178,
+        "total": 178
       },
       "docsPath": "/docs/reference/asa"
     },
@@ -720,8 +733,8 @@
         "total": 12
       },
       "descriptionFill": {
-        "filled": 386,
-        "total": 392
+        "filled": 479,
+        "total": 480
       },
       "docsPath": "/docs/mls/reference/native"
     },
@@ -752,8 +765,8 @@
         "total": 8
       },
       "descriptionFill": {
-        "filled": 267,
-        "total": 272
+        "filled": 295,
+        "total": 298
       },
       "docsPath": "/docs/nwsl/reference/native"
     },
@@ -802,28 +815,28 @@
           "api": "loaders:mbb",
           "label": "sdv.mbb loaders",
           "host": "github.com",
-          "count": 36,
+          "count": 41,
           "ownership": "loaders"
         },
         {
           "api": "loaders:mlb",
           "label": "sdv.mlb loaders",
           "host": "github.com",
-          "count": 41,
+          "count": 69,
           "ownership": "loaders"
         },
         {
           "api": "loaders:nba",
           "label": "sdv.nba loaders",
           "host": "github.com",
-          "count": 65,
+          "count": 68,
           "ownership": "loaders"
         },
         {
           "api": "loaders:nfl",
           "label": "sdv.nfl loaders",
           "host": "github.com",
-          "count": 64,
+          "count": 65,
           "ownership": "loaders"
         },
         {
@@ -841,17 +854,31 @@
           "ownership": "loaders"
         },
         {
+          "api": "loaders:soccer",
+          "label": "sdv.soccer loaders",
+          "host": "github.com",
+          "count": 8,
+          "ownership": "loaders"
+        },
+        {
+          "api": "loaders:venues",
+          "label": "sdv.venues loaders",
+          "host": "github.com",
+          "count": 2,
+          "ownership": "loaders"
+        },
+        {
           "api": "loaders:wbb",
           "label": "sdv.wbb loaders",
           "host": "github.com",
-          "count": 36,
+          "count": 40,
           "ownership": "loaders"
         },
         {
           "api": "loaders:wnba",
           "label": "sdv.wnba loaders",
           "host": "github.com",
-          "count": 43,
+          "count": 46,
           "ownership": "loaders"
         }
       ],
@@ -863,6 +890,8 @@
         "nfl",
         "nhl",
         "pwhl",
+        "soccer",
+        "venues",
         "wbb",
         "wnba"
       ],
@@ -874,16 +903,18 @@
         "nfl",
         "nhl",
         "pwhl",
+        "soccer",
+        "venues",
         "wbb",
         "wnba"
       ],
-      "wrapperCount": 441,
+      "wrapperCount": 495,
       "auth": "none",
       "ownership": "loaders",
       "parity": null,
       "descriptionFill": {
-        "filled": 19188,
-        "total": 19302
+        "filled": 20712,
+        "total": 20804
       },
       "docsPath": "/docs/reference/#dataset-loaders",
       "note": "Pre-built parquet datasets (`load*`) published as GitHub release assets."

@@ -4,7 +4,8 @@ Real API response bodies copied from sportsdataverse-py: the first batch at
 `719de79edb685b89c524f8b4c0c146fea0b53855`, the stats.nba.com / stats.wnba.com / On3
 batch (the captures sdv-py #683 derives those returns tables from, trimmed by its
 `tools/codegen/vendor_captures.py`) at `81eb7e7060de58ec79b6bdf8bbc1a797f9eb537f`, and
-ten later stats captures at `3fa88e8fe803ecd8bad145dc05a7e02247d70789`.
+ten later stats captures at `3fa88e8fe803ecd8bad145dc05a7e02247d70789`, and two Baseball
+Savant pages at `4a8bc29cd5ca9ee38d16bfec758a5428505e203d`.
 No synthetic payloads: each file is the sdv-py capture byte for byte, and a
 `*.gz` file is that capture gzipped (`gzip -9 -n`; byte-identical after
 gunzip) to keep the repo small. Capture dates, request URLs and any trimming are
@@ -501,3 +502,10 @@ At `@3fa88e8fe8`:
 | `nba_stats/endpoints/zonedefenseteamleaders.json` | `tests/nba/fixtures/cap_zonedefenseteamleaders_nba.json` |  |
 | `wnba_stats/endpoints/gravityleaders.json` | `tests/nba/fixtures/cap_gravityleaders_wnba.json` |  |
 | `wnba_stats/endpoints/shotqualityleaders.json` | `tests/nba/fixtures/cap_shotqualityleaders_wnba.json` |  |
+
+At `@4a8bc29cd5`:
+
+| file (under `py/`) | sdv-py source (`@4a8bc29cd5`) | |
+|---|---|---|
+| `mlb_statcast/leaderboard_fielding_run_value.html` | `tests/fixtures/mlb_statcast/leaderboard_fielding_run_value.html` |  |
+| `mlb_statcast/leaderboard_park_factors.html` | `tests/fixtures/mlb_statcast/leaderboard_park_factors.html` |  |

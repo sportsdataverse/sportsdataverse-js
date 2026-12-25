@@ -20,7 +20,7 @@ sidebar_position: 50
 
 # `sdv.mbb` — dataset loaders
 
-36 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+41 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -30,11 +30,14 @@ sidebar_position: 50
 | Loader | Release | Seasons |
 |---|---|---|
 | [`loadMbbPbp`](#loadmbbpbp) | [espn_mens_college_basketball_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_pbp) | 2003+ |
+| [`loadMbbPercentiles`](#loadmbbpercentiles) | [espn_mens_college_basketball_percentiles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_percentiles) | 2005+ |
 | [`loadMbbPlayerBoxscore`](#loadmbbplayerboxscore) | [espn_mens_college_basketball_player_boxscores](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_player_boxscores) | 2003+ |
 | [`loadMbbSchedule`](#loadmbbschedule) | [espn_mens_college_basketball_schedules](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_schedules) | 2002+ |
 | [`loadMbbTeamBoxscore`](#loadmbbteamboxscore) | [espn_mens_college_basketball_team_boxscores](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_team_boxscores) | 2003+ |
 | [`loadMbbRatings`](#loadmbbratings) | [mbb_ratings](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_ratings) | 2006+ |
+| [`loadMbbTeamAdjustmentLedger`](#loadmbbteamadjustmentledger) | [mbb_team_adjustment_ledger](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_team_adjustment_ledger) | 2005+ |
 | [`loadMbbPlayerValue`](#loadmbbplayervalue) | [mbb_player_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_player_value) | 2006+ |
+| [`loadMbbRollingWindows`](#loadmbbrollingwindows) | [espn_mens_college_basketball_rolling_windows](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_rolling_windows) | 2006+ |
 | [`loadMbbShots`](#loadmbbshots) | [espn_mens_college_basketball_shots](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_shots) | 2003+ |
 | [`loadMbbStandings`](#loadmbbstandings) | [espn_mens_college_basketball_standings](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_standings) | 2003+ |
 | [`loadMbbPlayerSeasonStats`](#loadmbbplayerseasonstats) | [espn_mens_college_basketball_player_season_stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_player_season_stats) | 2003+ |
@@ -44,6 +47,7 @@ sidebar_position: 50
 | [`loadMbbTeamSeasonStats`](#loadmbbteamseasonstats) | [espn_mens_college_basketball_team_season_stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_team_season_stats) | 2003+ |
 | [`loadMbbPlayerCrosswalk`](#loadmbbplayercrosswalk) | [mbb_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_crosswalk) | 2004+ |
 | [`loadMbbScheduleCrosswalk`](#loadmbbschedulecrosswalk) | [mbb_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_crosswalk) | 2008+ |
+| [`loadMbbTeamPowerIndex`](#loadmbbteampowerindex) | [espn_mbb_team_power_index](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mbb_team_power_index) | 2008+ |
 | [`loadMbbTeamCrosswalk`](#loadmbbteamcrosswalk) | [mbb_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_crosswalk) | 2002+ |
 | [`loadMbbPlayerCore`](#loadmbbplayercore) | [espn_mens_college_basketball_player_core](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_player_core) | 2003+ |
 | [`loadNcaaMbbPbp`](#loadncaambbpbp) | [ncaa_mbb_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_pbp) | 2010+ |
@@ -56,6 +60,7 @@ sidebar_position: 50
 | [`loadNcaaMbbPossessions`](#loadncaambbpossessions) | [ncaa_mbb_possessions](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_possessions) | 2010+ |
 | [`loadNcaaMbbLineups`](#loadncaambblineups) | [ncaa_mbb_lineups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_lineups) | 2010+ |
 | [`loadNcaaMbbMatchupStints`](#loadncaambbmatchupstints) | [ncaa_mbb_matchup_stints](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_matchup_stints) | 2010+ |
+| [`loadNcaaMbbMetricCurves`](#loadncaambbmetriccurves) | [ncaa_mbb_metric_curves](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_metric_curves) | 2019+ |
 | [`loadNcaaMbbShots`](#loadncaambbshots) | [ncaa_mbb_shots](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_shots) | 2019+ |
 | [`loadNcaaMbbRapmWithinTeam`](#loadncaambbrapmwithinteam) | [ncaa_mbb_rapm_within_team](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_rapm_within_team) | 2010+ |
 | [`loadNcaaMbbRapm`](#loadncaambbrapm) | [ncaa_mbb_rapm](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_rapm) | 2011+ |
@@ -71,7 +76,7 @@ sidebar_position: 50
 Release: [espn_mens_college_basketball_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_pbp) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_pbp/play_by_play_{season}.parquet`
 
 :::caution[Coverage]
-Published seasons: every season from the floor except 2004 and 2005, which the release has no asset for; a request for one is skipped with a warning.
+Published seasons: every season from the floor except 2004 and 2005, which the release has no asset for; a request for one is skipped with a warning. ESPN left some baskets and free throws out of its feed, so the plays can stop short of the final score: in 7 (2015), 12 (2021), 13 (2022) and 11 (2023) of 40 sampled games. Through 2013 the published possession_number counts fouls as possessions, about 24% to 40% too many, until those files are next rebuilt. In 2025, 12,317 free throws have no shooter_player_id; athlete_id_1 names the shooter on nearly all of them.
 :::
 
 | option | type | required | description |
@@ -157,7 +162,163 @@ const rows = await sdv.mbb.loadMbbPbp({ seasons: 2024, columns: ['game_id', 'seq
 | `media_id` | `string` | Media identifier (video / image). |
 | `score_source` | `string` | Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play) or 'espn' (ESPN's per-play values, kept when the rebuild misses the final or the game has no final). Absent from seasons published before the repair. Select it by name: it is the play-by-play builder's last column, but a release can carry columns after it. |
 | `pregame_home_prob` | `number` | Model's pre-game win probability for the home team (0-1), constant within a game. Present only on assets published with the WP model (2003, 2006-07 to 2019-20 and the 2021+ republishes); absent on other seasons (rules/mbb.yaml#mbb-2003-pbp-wp-columns). |
-| `home_win_prob` | `number` |  |
+| `home_win_prob` | `number` | Estimated probability that the home team wins the game, given at each play, on a 0 to 1 scale where higher favors the home team. |
+| `order_index` | `number \| bigint` | 0-based position of the play in the repaired order within its game (Int64); game_play_number keeps ESPN's array position. |
+| `order_repair` | `string` | The repair that moved this row: "andone_ft_after_basket" (R1, a made basket moved ahead of the foul and free throw of its own trip) or "putback_rebound_before_basket" (R2, a rebound moved ahead of its putback); null for a row that did not move. |
+| `order_source` | `string` | Per game: "espn_array+R1/R2" when the repairs moved any row, else "espn_array" (ESPN's array order kept). The helper_\<lg\>_play_by_play builders give "espn_array+scores_kept" to a game they leave in array order because it keeps ESPN's posted scores although a repair applies. |
+| `shooter_player_id` | `string` | ESPN athlete id of the player who took the shot, field goal or free throw: ``athlete_id_1`` on a shooting play; null on a make the text credits to no shooter (``team makes ... (X assists)``). The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `shooter_player_name` | `string` | Box-score display name of ``shooter_player_id``; for a player the box score leaves out, the name the play text gives. |
+| `assist_player_id` | `string` | ESPN athlete id of the passer credited with the assist on a made field goal: ``athlete_id_2`` (the text's ``(X assists)`` / ``Assisted by X.``). The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `assist_player_name` | `string` | Box-score display name of ``assist_player_id``; for a player the box score leaves out, the name the play text gives. |
+| `block_player_id` | `string` | ESPN athlete id of the player who blocked the shot: ``athlete_id_2`` on a missed NBA / WNBA field goal (``X blocks Y's ...``), ``athlete_id_1`` on a college ``Block Shot`` row (``X Block.``). The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `block_player_name` | `string` | Box-score display name of ``block_player_id``; for a player the box score leaves out, the name the play text gives. |
+| `steal_player_id` | `string` | ESPN athlete id of the player credited with the steal: ``athlete_id_2`` on an NBA / WNBA turnover (``(X steals)``), ``athlete_id_1`` on a college ``Steal`` row (``X Steal.``) and on an older turnover that lists the stealer first. The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `steal_player_name` | `string` | Box-score display name of ``steal_player_id``; for a player the box score leaves out, the name the play text gives. |
+| `turnover_player_id` | `string` | ESPN athlete id of the player charged with the turnover: ``athlete_id_1`` on a turnover play (``athlete_id_2`` when an older play lists the stealer first). The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `turnover_player_name` | `string` | Box-score display name of ``turnover_player_id``; for a player the box score leaves out, the name the play text gives. |
+| `foul_player_id` | `string` | ESPN athlete id of the player charged with the foul (personal, shooting, offensive, loose ball, blocking, take, technical, flagrant): ``athlete_id_1`` on a foul play (``X personal foul`` / ``Foul on X.``); ESPN does not name the player fouled. The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `foul_player_name` | `string` | Box-score display name of ``foul_player_id``; for a player the box score leaves out, the name the play text gives. |
+| `rebound_player_id` | `string` | ESPN athlete id of the rebounder: ``athlete_id_1`` on an offensive or defensive rebound; null on a team rebound. The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `rebound_player_name` | `string` | Box-score display name of ``rebound_player_id``; for a player the box score leaves out, the name the play text gives. |
+| `sub_in_player_id` | `string` | ESPN athlete id of the player entering the game: ``athlete_id_1`` on an NBA / WNBA substitution (``X enters the game for Y``); the player of a college ``X subbing in for TEAM`` row. The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `sub_in_player_name` | `string` | Box-score display name of ``sub_in_player_id``; for a player the box score leaves out, the name the play text gives. |
+| `sub_out_player_id` | `string` | ESPN athlete id of the player leaving the game: ``athlete_id_2`` on an NBA / WNBA substitution; the player of a college ``X subbing out for TEAM`` row. The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `sub_out_player_name` | `string` | Box-score display name of ``sub_out_player_id``; for a player the box score leaves out, the name the play text gives. |
+| `jump_ball_winner_player_id` | `string` | ESPN athlete id of the jumper who won the jump ball: on an NBA / WNBA jump ball (``A vs. B (C gains possession)``), the jumper (``athlete_id_1`` or ``athlete_id_2``) on the box-score team of the recoverer C, null when no player gains possession; the player of a college ``Jump Ball won by TEAM`` row. The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `jump_ball_winner_player_name` | `string` | Box-score display name of ``jump_ball_winner_player_id``. |
+| `jump_ball_loser_player_id` | `string` | ESPN athlete id of the jumper who lost the jump ball: on an NBA / WNBA jump ball, the other jumper (not on the recoverer's team), null when no player gains possession; the player of a college ``Jump Ball lost by TEAM`` row. The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `jump_ball_loser_player_name` | `string` | Box-score display name of ``jump_ball_loser_player_id``. |
+| `jump_ball_recoverer_player_id` | `string` | ESPN athlete id of the player who gained possession off the jump ball (the winner's teammate): ``athlete_id_3`` (``(C gains possession)``); NBA / WNBA only. The play text decides it where the slot is empty or the row is typed as another event, and only with a player in the game's box score. |
+| `jump_ball_recoverer_player_name` | `string` | Box-score display name of ``jump_ball_recoverer_player_id``; for a player the box score leaves out, the name the play text gives. |
+| `shot_distance` | `number` | Field-goal distance in feet: the play text's ``N-foot``, else the distance from the hoop by ESPN's shot coordinates, truncated to whole feet (within a foot of the text where both exist); null on free throws, non-shots and unlocated shots. |
+| `is_field_goal` | `boolean` | True on a field-goal attempt: a play ESPN marks ``shooting_play`` that is not a free throw. False otherwise. Files rebuilt after December 23, 2026 let the play text decide first and use this rule when the text names no event. |
+| `is_made_shot` | `boolean` | True on a made field goal (a field-goal attempt ESPN marks ``scoring_play``); False otherwise, free throws included. In files rebuilt after December 23, 2026, when the play text names the shot, its makes or made decides instead. |
+| `is_missed_shot` | `boolean` | True on a missed field goal (a field-goal attempt that is not a ``scoring_play``); False otherwise, free throws included. In files rebuilt after December 23, 2026, when the play text names the shot, its makes or made decides instead. |
+| `is_free_throw` | `boolean` | True on a free-throw attempt (``type_text`` names a free throw); False otherwise. Files rebuilt after December 23, 2026 let the play text decide first and use this rule when the text names no event. |
+| `is_rebound` | `boolean` | True on a rebound row (``type_text`` contains rebound: offensive, defensive, team or dead-ball); False otherwise. Files rebuilt after December 23, 2026 let the play text decide first and use this rule when the text names no event. |
+| `is_turnover` | `boolean` | True on a turnover row (``type_text`` names a turnover, or ``Traveling``), but not an older WBB steal row typed ``Lost Ball Turnover`` (text ``X Steal.``) and not the foul half of a pre-2014 ``Foul Turnover`` row; False otherwise. Files rebuilt after December 23, 2026 let the play text decide first and use this rule when the text names no event. |
+| `is_foul` | `boolean` | True on a committed foul: ``type_text`` names a foul, charge, technical, flagrant, take or blocking foul, and the row is no free throw, turnover or blocked-shot row (a pre-2014 ``Foul Turnover`` row is the foul when its text reads as one, ``Foul on X``); False otherwise. Files rebuilt after December 23, 2026 let the play text decide first and use this rule when the text names no event. |
+| `is_substitution` | `boolean` | True on a substitution row; False otherwise. |
+| `is_jump_ball` | `boolean` | True on a jump-ball row (``type_text`` ``Jump Ball``), not a jump-ball violation; False otherwise. |
+| `is_timeout` | `boolean` | True on a timeout row (``type_text`` names a timeout, official and TV timeouts included) that is no turnover; False otherwise. |
+| `is_steal` | `boolean` | True on a steal: a college row whose text reads ``X Steal.``, whatever its type (older WBB types it ``Lost Ball Turnover``), a ``Steal`` row whose text names no other play, or an NBA / WNBA turnover whose text names the stealer (``X steals``, ``Stolen by X``, ``Y lost ball turnover X``). False otherwise. |
+| `is_block` | `boolean` | True on a block: a college row whose text reads ``X Block.``, whatever its type (WBB 2010-13 types it ``PersonalBlock``), a ``Block Shot`` row whose text names no other play, or an NBA / WNBA field-goal attempt whose text names the blocker (``X blocks``, ``Blocked by X``). False otherwise. |
+| `shot_family` | `string` | Family of the field-goal attempt, read from ``type_text`` and ``text`` (the shooter's name and the assist clause cut), first match wins: heave, dunk, tip, hook, layup (a finger roll too), else jump_shot; a tip dunk is a dunk with is_tip. Null off field goals. |
+| `is_driving` | `boolean` | True when the field-goal attempt's ``type_text`` or text says driving (``Driving Layup Shot``); False otherwise, and off field goals. |
+| `is_pullup` | `boolean` | True when the field-goal attempt's ``type_text`` or text says pull-up (``Pullup Jump Shot``); False otherwise, and off field goals. |
+| `is_step_back` | `boolean` | True when the field-goal attempt's ``type_text`` or text says step-back (``Step Back Jump Shot``); False otherwise, and off field goals. |
+| `is_floater` | `boolean` | True when the field-goal attempt's ``type_text`` or text says floater (``Floating Jump Shot``); False otherwise, and off field goals. |
+| `is_turnaround` | `boolean` | True when the field-goal attempt's ``type_text`` or text says turnaround (``Turnaround Jump Shot``); False otherwise, and off field goals. |
+| `is_fadeaway` | `boolean` | True when the field-goal attempt's ``type_text`` or text says fadeaway (``Fade Away Jump Shot``); False otherwise, and off field goals. |
+| `is_running` | `boolean` | True when the field-goal attempt's ``type_text`` or text says running (``Running Layup Shot``); False otherwise, and off field goals. |
+| `is_cutting` | `boolean` | True when the field-goal attempt's ``type_text`` or text says cutting (``Cutting Dunk Shot``); False otherwise, and off field goals. |
+| `is_alley_oop` | `boolean` | True when the field-goal attempt's ``type_text`` or text says alley-oop (``Alley Oop Dunk Shot``); False otherwise, and off field goals. |
+| `is_putback_type` | `boolean` | True when the field-goal attempt's ``type_text`` or text says putback (``Putback Layup Shot``; the shot's type, not is_putback's timing); False otherwise, and off field goals. |
+| `is_tip` | `boolean` | True when the field-goal attempt's ``type_text`` or text says tip (tip, tip-in, tipped) (``Tip Dunk Shot``, college ``TipShot``); False otherwise, and off field goals. |
+| `is_bank` | `boolean` | True when the field-goal attempt's ``type_text`` or text says bank (``Driving Floating Bank Jump Shot``); False otherwise, and off field goals. |
+| `is_reverse` | `boolean` | True when the field-goal attempt's ``type_text`` or text says reverse (``Reverse Layup Shot``); False otherwise, and off field goals. |
+| `is_finger_roll` | `boolean` | True when the field-goal attempt's ``type_text`` or text says finger roll (``Finger Roll Layup Shot``); False otherwise, and off field goals. |
+| `is_assisted` | `boolean` | True on a made field goal whose text credits an assist (``X assists``, ``Assisted by X``); False otherwise. |
+| `is_blocked` | `boolean` | True on a missed field goal that was blocked: its text names the blocker (NBA / WNBA), or a college block row follows it in the game's play order (the next row, or the row after a rebound when the block is at the shot's clock, as ESPN sometimes orders shot, rebound, block). False otherwise. |
+| `ft_number` | `number` | Attempt number of a free throw, the N of its ``N of M``, Int32; null off free throws and on a free throw that names none (a technical). |
+| `ft_attempts` | `number` | Free throws in the trip, the M of ``N of M``, Int32; null where ft_number is. |
+| `ft_kind` | `string` | Kind of free throw: technical or flagrant when its type or text says so, else regular; null off free throws. |
+| `foul_class` | `string` | Canonical class of a committed foul from ``type_text`` and ``text``, first match wins: double_technical, defensive_three_seconds, flagrant_2, flagrant_1, transition_take, take, shooting_block, blocking, technical (flopping, hanging and bench technicals included), shooting, charge, offensive, loose_ball, away_from_play, clear_path, double_personal, inbound or personal; null off fouls. A college foul (``PersonalFoul``, ``Foul on X.``) names no class, so the possession context infers one: offensive when the fouler turns the ball over at its clock, shooting when the other team's regular free throws follow within 5 seconds and its field-goal attempt at that clock came first or the fouling team is short of the bonus, else personal. |
+| `is_shooting_foul` | `boolean` | True on a shooting foul (foul_class shooting or shooting_block, an inferred college class included); False on other fouls and off fouls. |
+| `is_offensive_foul` | `boolean` | True on an offensive foul or charge (an inferred college class included); False on other fouls and off fouls. |
+| `is_flagrant` | `boolean` | True on a flagrant 1 or 2 foul; False on other fouls and off fouls; null on a college foul whose text names no class. |
+| `is_technical` | `boolean` | True on a technical foul (technical, double technical or defensive three seconds); False on other fouls and off fouls; null on a college foul whose text names no class. |
+| `is_take_foul` | `boolean` | True on a take or transition-take foul; False on other fouls and off fouls; null on a college foul whose text names no class. |
+| `is_looseball_foul` | `boolean` | True on a loose-ball foul; False on other fouls and off fouls; null on a college foul whose text names no class. |
+| `turnover_type_std` | `string` | Canonical turnover type, read from the text first, then from ``type_text`` (not the college catch-all ``Lost Ball Turnover``): offensive_goaltending, out_of_bounds_bad_pass, out_of_bounds_lost_ball, out_of_bounds_step, bad_pass, lost_ball, offensive_foul, shot_clock, traveling, backcourt, three_seconds, five_seconds, eight_seconds, ten_seconds, palming, double_dribble, discontinued_dribble, kicked_ball, inbound, lane_violation, jump_ball_violation, illegal_assist, illegal_screen, basket_from_below, too_many_players, excess_timeout or out_of_bounds; unspecified when neither names one; null off turnovers. |
+| `is_live_ball_turnover` | `boolean` | True on a turnover the other team stole: its text names the stealer (NBA / WNBA), or the next row in the game's play order is a college steal row. False otherwise. The 2003-08 seasons log no turnover rows, so their steals link to none. |
+| `is_team_turnover` | `boolean` | True on a turnover charged to the team: no athlete_id_1 in a game whose plays name athletes, or text that starts ``Team``; False otherwise. |
+| `violation_type` | `string` | Violation kind, from the text first, then from ``type_text``: kicked_ball, delay_of_game, defensive_goaltending, illegal_defense, jump_ball, lane, double_lane or no_violation; null on any other row, a violation scored as a turnover included. |
+| `timeout_type` | `string` | Timeout kind: official (an official or TV timeout), short, or full (full or regular); null off timeouts and on a timeout that names no kind. |
+| `challenge_outcome` | `string` | Ruling on a challenge or review row: overturned, stands (upheld) or supported, read from the text first (ESPN's college challenge types are swapped), then the type; null off those rows and on a review that names no ruling. |
+| `is_ref_review` | `boolean` | True on a referee-initiated review (``ref-initiated`` in the type or text); False otherwise. |
+| `challenge_timeout_retained` | `boolean` | On a challenge or review row, True when the text says the team retains its timeout and False when it names the timeout otherwise; null when the text names no timeout. False off those rows. |
+| `is_offensive_rebound` | `boolean` | True on a rebound whose type or text says offensive; False otherwise. ESPN's ``Deadball Team Rebound`` never says offensive, so it is False there. |
+| `is_deadball_rebound` | `boolean` | True on a rebound whose type or text says dead ball; False otherwise. |
+| `is_team_play` | `boolean` | True on a rebound or turnover credited to the team (no athlete_id_1, in a game whose plays name athletes), or a rebound, turnover, field goal or free throw whose text says team (``team rebound``, a text starting ``Team``); False otherwise. |
+| `possession_start_type` | `string` | How the row's possession began: period_start for a period's first possession; otherwise the last hand-over since the previous possession began: after_made_fg, after_made_ft (not a technical or flagrant free throw, after which the ball stays), after_live_ball_turnover, after_dead_ball_turnover, after_jump_ball, or after_def_rebound for a missed shot or free throw that a player's rebound won (ESPN keys that rebound on the new possession); after_other_dead_ball when a team rebound won the miss (out of bounds, an inbound) or no hand-over came, unless a held ball opens the possession at the team rebound's clock (a tie-up on the rebound) or after no hand-over (after_jump_ball). Null on a row in no possession. |
+| `is_ato` | `boolean` | True on every row of a possession that begins after a team timeout (not an official one) called between the hand-over (or the possession's first-row rebound, or a held ball that opens it as after_jump_ball) and its first field-goal attempt, free throw or turnover; False otherwise; null on a row in no possession. |
+| `seconds_into_possession` | `number` | Period-clock seconds since the possession began, Float64: since the hand-over, the period's start for period_start (12:00 for an NBA quarter, 10:00 for a WNBA or women's college quarter, 20:00 for a half, 5:00 for an overtime), the rebound when the possession's first row is a rebound that won a miss, or the held ball that opens an after_jump_ball possession; never negative. Null on a row in no possession. |
+| `is_putback` | `boolean` | True on an unassisted field-goal attempt whose previous attempt, rebound, free throw or timeout is a live (not dead-ball) offensive rebound in the same possession at most 3 seconds earlier (a dead ball since means an inbound came first); False otherwise. |
+| `is_and_one` | `boolean` | True on a made field goal with a foul by the other team at its clock whose team then shoots the next free throw alone and regular (1 of 1) within 5 seconds, or listed that lone free throw just before the make at the same clock; False when that free throw is a technical or flagrant one, and on other rows; null where the next free throw names no n of m (older ESPN college finals: ``missed Free Throw.``). |
+| `ft_trip_id` | `string` | On free-throw rows, the trip, numbered 1, 2, ... in the game by its first row, Int32: a run of one team's free throws, each within 5 seconds of the last, in which the j-th 1 of m, 2 of m, ... of one kind and length make trip j (so rows out of order, two trips run together or a technical keyed inside a trip read right). Null off free throws. |
+| `ft_trip_kind` | `string` | The trip's kind, on its free-throw rows: technical or flagrant (the free throw, or the last foul within 5 seconds, says so), and_one, away_from_play, shooting (the other team's foul at that clock, or the last one within 5 seconds, is a shooting foul) or bonus (a classed non-shooting foul); null off free throws and when no foul tells the kind. |
+| `is_end_period_heave` | `boolean` | True on a field-goal attempt with 4 seconds or less left in the period that is typed a heave or comes from 40 feet or more (shot_distance); False on other attempts and off field goals; null on an attempt with no period clock. |
+| `is_clutch` | `boolean` | True in the last 5:00 of regulation's last period (the fourth quarter, or the second half of a halves game) or of an overtime, with the score within 5 points before the play; False otherwise. |
+| `team_fouls_period` | `number` | On a foul row, the fouling team's counted fouls in the foul period so far, this one included, Int32. A pro (NBA, WNBA) foul period is the period, and every foul counts but an offensive foul, a charge, a technical or a defensive three seconds; a college one is the half (the quarter in a quarters game, and an overtime continues the last regulation period's count), and every foul counts but a technical (ESPN names no technical's class). A technical row reads the count so far. Null off fouls and in a game whose first period has no clock. |
+| `in_penalty` | `boolean` | On a foul row, True when team_fouls_period has reached the penalty: a pro team's fifth foul of a quarter, fourth of an overtime, or second in the period's last two minutes; a college team's seventh of a half (the one-and-one; the tenth is the double bonus) or fifth of a quarter. A pro game in halves (the WNBA through 2005) applies the pro rule per half, with no fourth-foul rule in overtime. Null off fouls and on a foul with no clock. |
+| `is_foul_to_give` | `boolean` | True on a non-shooting defensive foul (personal, take, loose ball, blocking or inbound; never a transition take or clear-path foul, which give free throws and the ball at any count) that leaves the fouling team short of the penalty, with a shot clock (30 seconds; 35 from 1993-94 through 2014-15, the 2015 NIT, CBI and CIT included though they tried 30) or less left in the period; False otherwise. Null on a row with no clock. |
+| `is_intentional_foul` | `boolean` | True on a non-shooting defensive foul by the trailing team, down 1 to 10 points before the play, in the last 60 seconds of regulation's last period or of an overtime (the foul to stop the clock, not the officials' intentional-foul call); False otherwise. Null on a row with no clock and in a game where no made shot moves the home score (a truncated frame). |
+| `two_for_one` | `string` | Pro quarters games only, on every row of the possession: the 2-for-1 choice when the change clock (the previous possession's last row in the period; a period's first possession, its own first row) falls in (33, 46] seconds: went when the first field-goal attempt leaves at least 27 seconds, held when not and the possession ends with 24 or fewer left, other otherwise. Null outside the window, on a row in no possession, and in college and halves games (so always null here). |
+| `is_transition` | `boolean` | On every row of the possession: True when it starts after a made field goal or free throw, a defensive rebound or a live-ball turnover, has no team timeout before its first shot (is_ato), and gets that first field-goal attempt within 8 seconds (pro) or 10 (college) of the change clock; False otherwise; null on a row in no possession. |
+| `is_garbage_time` | `boolean` | On every row of the possession: True when some row of it, in regulation's last period, has a margin of 25 or more with 10:00 or less left, 20 with 5:00, or 15 with 2:00 (bigballR's bands), or comes in an overtime with a margin of 15 or more. ESPN names no on-floor players, so bigballR's starters clause is not applied. False otherwise; null on a row in no possession. |
+| `possession_number` | `number \| bigint` | The play's possession, 1-based within the game, Int64: a field-goal attempt, a free throw that is not a technical, a turnover or a rebound names the offense, and a possession runs until such a play is the other team's or the period ends. Null on a play before its period's first play that names an offense. |
+| `offense_team_id` | `string` | ESPN team id of the possession's offense, Int32; null where possession_number is. |
+| `chance_number` | `number \| bigint` | 1 + the possession's offensive rebounds before this play (team rebounds included; not the dead-ball one between two free throws, one after a technical free throw or one with no time left). Null where possession_number is null. |
+| `is_second_chance_possession` | `boolean` | The play's possession has an offensive rebound (true on every play of it, before the rebound too). Null where possession_number is null. |
+| `is_second_chance_play` | `boolean` | The play is after the possession's first offensive rebound, to the end of the possession (chance_number \>= 2); the rebound itself is not. Defensive plays in the window are flagged but count nothing. Null where possession_number is null. |
+| `sc_play_pts` | `number \| bigint` | Points the offense scored on this play as a counted second-chance make: 2, 3 or 1 (a free throw), else 0. |
+| `wp_pace_prior` | `boolean` | True on every play of a game whose pregame_home_prob comes from ratings built at the league's usual pace, because the season's box carries no turnovers (WBB 2004-2008); False otherwise. |
+
+## `loadMbbPercentiles`
+
+Release: [espn_mens_college_basketball_percentiles](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_percentiles) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_percentiles/percentiles_{season}.parquet`
+
+:::caution[Coverage]
+The 1st to 99th percentile of a season's Division I men's team-games: 99 rows a season, one per percentile, one column per team-game rate, built by sportsdataverse.analytics.basketball_percentiles.basketball_percentiles. Each column is ranked on its own, so a row is not one team's game, and a high rung of tov_pct is a turnover-prone game. The rates are the game page's own. Season is the ending year, so 2026 is 2025-26.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2005) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mbb.loadMbbPercentiles({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.mbb.load_mbb_percentiles(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMbbPercentilesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `pctile` | `number` | Rung of the ladder, 0.01 to 0.99. Every other cell is the value at that quantile of the season's team-games. |
+| `pts` | `number` | Points scored by a team in a game. |
+| `possessions` | `number` | Estimated possessions in the game. |
+| `pace` | `number` | Possessions per 40 minutes. |
+| `off_rtg` | `number` | Points scored per 100 possessions. |
+| `net_rtg` | `number` | Points scored minus points allowed, per 100 possessions. |
+| `efg_pct` | `number` | Effective field-goal percentage as a fraction, (FGM + 0.5 * 3PM) / FGA. |
+| `ts_pct` | `number` | True-shooting percentage as a fraction, points / (2 * (FGA + 0.44 * FTA)). |
+| `fg_pct` | `number` | Field-goal percentage as a fraction. |
+| `fg2_pct` | `number` | Two-point field-goal percentage as a fraction. |
+| `fg3_pct` | `number` | Three-point field-goal percentage as a fraction. |
+| `ft_pct` | `number` | Free-throw percentage as a fraction. |
+| `fg3a_rate` | `number` | Share of field-goal attempts that were threes. |
+| `ft_rate` | `number` | Free-throw attempts per field-goal attempt. |
+| `tov_pct` | `number` | Share of plays ending in a turnover. A high rung is a turnover-prone game, not a good one. |
+| `orb_pct` | `number` | Share of available offensive rebounds the team took. |
+| `drb_pct` | `number` | Share of available defensive rebounds the team took. |
+| `ast_pct` | `number` | Assists per made field goal. |
+| `stl_pct` | `number` | Steals per opponent possession. |
+| `blk_pct` | `number` | Blocks per opponent two-point attempt. |
+| `reb` | `number` | Total rebounds by a team in a game. |
+| `ast` | `number` | Assists by a team in a game. |
+| `stl` | `number` | Steals by a team in a game. |
+| `blk` | `number` | Blocks by a team in a game. |
+| `tov` | `number` | Turnovers by a team in a game. |
+| `season` | `number \| bigint` | Season end-year (2026 = the 2025-26 season). |
+| `team_games` | `number \| bigint` | Team-games between Division I teams the ladder ranks. ESPN's box scores cover 88% of them in 2004-05, 96% in the next two seasons and 99% or more from 2007-08. |
 
 ## `loadMbbPlayerBoxscore`
 
@@ -272,7 +433,7 @@ const rows = await sdv.mbb.loadMbbSchedule({ seasons: 2024 });
 | `recent` | `boolean` | Recent. |
 | `start_date` | `string` | Start date (YYYY-MM-DD). |
 | `broadcast` | `string` | Broadcast information string. |
-| `highlights` | `string` |  |
+| `highlights` | `string` | ESPN highlight clips for the game, stored as a stringified list of dictionaries with fields such as `cerebroId` and `ad`; `[]` when the list is empty. |
 | `notes_type` | `string` | Notes type. |
 | `notes_headline` | `string` | Notes headline. |
 | `broadcast_market` | `string` | Broadcast market label (e.g. 'national', 'home'). |
@@ -472,6 +633,63 @@ const rows = await sdv.mbb.loadMbbRatings({ seasons: 2025 });
 | `rank_blend` | `number \| bigint` | Dense rank of adj_em_blend within the season (1 = best). |
 | `prior_games` | `number` | The preseason prior's weight in games (4 men, 3 women, fit by tools/fit_preseason_prior.py); 0 when the previous season is not released, and the blend then equals the raw rating. The five blend columns are in season assets built after 2026-11-13 (#1193); an asset published before then lacks them until the producer rebuilds it. |
 
+## `loadMbbTeamAdjustmentLedger`
+
+Release: [mbb_team_adjustment_ledger](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_team_adjustment_ledger) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_team_adjustment_ledger/mbb_team_adjustment_ledger_{season}.parquet`
+
+:::caution[Coverage]
+How each game adds up to a men's college team's season rating: one row per (season, game_id, team_id) with the game's opponent-adjusted offense, defense and margin, built by mbb_adjustment_ledger. contribution_em is the game's share of adj_em (the shares add up to it), not how far the game moved it: loo_influence is that. Seasons start in 2005, the first with team boxes for most games. A team with no schedule link to the rest is left out of its season. adj_em is the season rating without the preseason prior, as in load_mbb_ratings; the two can differ by a few points for a team with a game that had no ESPN team box, until that season's ratings are rebuilt. Season is the ending year, so 2025 is 2024-25.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2005) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mbb.loadMbbTeamAdjustmentLedger({ seasons: 2025 });
+// snake_case alias (py/R parity): sdv.mbb.load_mbb_team_adjustment_ledger(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMbbTeamAdjustmentLedgerRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season, named by the year it ends (2025 = 2024-25). |
+| `game_id` | `string` | ESPN game id (text). |
+| `date` | `Date` | Calendar day the game was played (ESPN's game_date), the key an as-of cutoff compares against. |
+| `team_id` | `string` | ESPN team id (text) of the team this row describes. |
+| `opp_team_id` | `string` | ESPN team id (text) of its opponent. |
+| `is_home` | `boolean` | True when the team is the home side. |
+| `neutral_site` | `boolean` | True for a neutral-site game (no home edge). |
+| `poss` | `number` | Possessions in the game (box estimate averaged over both teams). |
+| `off_eff` | `number` | Points scored per 100 possessions in the game. |
+| `def_eff` | `number` | Points allowed per 100 possessions in the game. |
+| `league_avg` | `number` | The season's mean off_eff over every game row: the solver's baseline. |
+| `home_term` | `number` | Home edge on the net rating for this row: +hfa at home, -hfa away, 0 neutral (split +-hfa/2 between the offense and defense terms). |
+| `opp_adj_o` | `number` | The opponent's season adjusted offensive efficiency (adj_o) at the fixed point. |
+| `opp_adj_d` | `number` | The opponent's season adjusted defensive efficiency (adj_d) at the fixed point. |
+| `opp_adj_em` | `number` | The opponent's season adjusted efficiency margin (adj_em). |
+| `game_adj_o` | `number` | The game's offensive term: off_eff - (opp_adj_d - league_avg) - home_term / 2. The team's adj_o is the mean of these over its games. |
+| `game_adj_d` | `number` | The game's defensive term: def_eff - (opp_adj_o - league_avg) + home_term / 2. The team's adj_d is the mean over its games. |
+| `game_adj_em` | `number` | game_adj_o - game_adj_d = (off_eff - def_eff) + opp_adj_em - home_term: the game's term in the season adj_em. |
+| `games` | `number \| bigint` | The team's games in the season (the solver's count). |
+| `weight` | `number` | The game's weight in the team's season rating: 1 / games. |
+| `contribution_o` | `number` | game_adj_o * weight: per team these sum to adj_o (to 1e-6). |
+| `contribution_d` | `number` | game_adj_d * weight: per team these sum to adj_d (to 1e-6). |
+| `contribution_em` | `number` | game_adj_em * weight: per team these sum to adj_em (to 1e-6). |
+| `adj_o` | `number` | The team's season adjusted offensive efficiency (no preseason prior), solved to 1e-12; mbb_team_ratings stops at 1e-4, so it can differ by about 4e-4. |
+| `adj_d` | `number` | The team's season adjusted defensive efficiency (no preseason prior), on the same basis as adj_o (lower is better). |
+| `adj_em` | `number` | adj_o - adj_d: the team's season adjusted efficiency margin. |
+| `loo_influence` | `number` | How far the team's adj_em would move without this game: adj_em minus the adj_em of a rerun without it (exact, from the graph-Laplacian form). Null for a team whose only game it is. |
+| `team` | `string` | The rated team's display name, from the schedule. |
+| `opponent` | `string` | The opponent's display name, from the schedule. |
+
 ## `loadMbbPlayerValue`
 
 Release: [mbb_player_value](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_player_value) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_player_value/mbb_player_value_{season}.parquet`
@@ -505,12 +723,61 @@ const rows = await sdv.mbb.loadMbbPlayerValue({ seasons: 2025 });
 | `box_bpm` | `number` | Total box plus/minus in points per 100 possessions above an average player, exactly box_obpm plus box_dbpm (verified to zero residual across all 9,805 rows of 2025). |
 | `qualified` | `boolean` |  |
 
+## `loadMbbRollingWindows`
+
+Release: [espn_mens_college_basketball_rolling_windows](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_rolling_windows) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_rolling_windows/rolling_windows_{season}.parquet`
+
+:::caution[Coverage]
+Shooting form in men's college basketball: one row per (player, metric, window size) with the make rate over the player's last 50 and 200 field-goal attempts (fg_pct) and three-point attempts (fg3_pct), next to the attempts just before them, the form entering the season and the career. Built by sportsdataverse.analytics.rolling_windows.rolling_windows from the ESPN shots, counting attempts from earlier seasons. Division I shooters only. entity_id is the ESPN athlete id and team_id the ESPN team id, both cast to Int64: they join athlete_id and team_id in load_mbb_player_boxscore. Filter on qualified before ranking players. Season is the ending year, so 2026 is 2025-26.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2006) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mbb.loadMbbRollingWindows({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.mbb.load_mbb_rolling_windows(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMbbRollingWindowsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season the windows run through, as the year it ends in (2026 = 2025-26). |
+| `entity_type` | `string` | Always "player". |
+| `entity_id` | `string` | ESPN athlete id of the shooter (Int64). It follows the player across seasons and schools. |
+| `entity_name` | `string` | Shooter's name from the play-by-play; null on the few rows where ESPN left it out (under 2% of shots a season). |
+| `team_id` | `string` | ESPN team id (Int64) of the shooter's latest counted attempt through the season. |
+| `metric` | `string` | What the row measures: "fg_pct" or "fg3_pct". |
+| `window_unit` | `string` | What the window counts: "fga" (every field-goal attempt) or "fg3a" (three-point attempts), regular season and postseason. |
+| `window_n` | `number \| bigint` | Window size in attempts (50 or 200), not games. |
+| `cur` | `number` | Make rate over the player's last n attempts through the season (the current window). |
+| `prev` | `number` | Make rate over the window_n attempts just before the current window; null unless that whole window exists. |
+| `season_start` | `number` | Make rate over the last window_n attempts before the season began; null unless the player had taken that many by then. |
+| `career_baseline` | `number` | Make rate over every recorded attempt (2005-06 on) before the current window; null unless there are at least window_n of them. |
+| `delta_prev` | `number` | cur - prev; null when either side is null. |
+| `delta_season` | `number` | cur - season_start; null when either side is null. |
+| `delta_career` | `number` | cur - career_baseline; null when either side is null. |
+| `delta_prev_rank` | `number \| bigint` | Rank of delta_prev among the season's qualified rows of the same window, 1 = biggest riser; ties share the lowest rank. |
+| `n` | `number \| bigint` | Attempts the current window holds -- window_n, or fewer for a player who has not taken that many. |
+| `qualified` | `boolean` | True when n equals window_n. Filter on it before ranking players. |
+| `last_event_date` | `Date` | Date of the player's latest counted attempt through the season. |
+| `as_of_date` | `Date` | Date of the latest counted attempt in the league that season, the date the windows are current through. |
+| `id_source` | `string` | Whose player ids entity_id holds: always "espn". |
+
 ## `loadMbbShots`
 
 Release: [espn_mens_college_basketball_shots](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_shots) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_shots/shots_{season}.parquet`
 
 :::caution[Coverage]
-Published seasons: 2003 and 2006 onward; the release has no 2004 or 2005 asset (the MBB pbp release has the same gap). A request for either is skipped with a warning, and a request for only those returns the documented columns with zero rows.
+Published seasons: 2003 and 2006 onward; the release has no 2004 or 2005 asset (the MBB pbp release has the same gap). A request for either is skipped with a warning, and a request for only those returns the documented columns with zero rows. Through 2013 ESPN records a missed shot with score_value 0, so filtering on score_value 2 or 3 keeps makes only (every season reads 100% shooting); take a miss's value from type_text there. From 2014 a miss carries 2 or 3, except some JumpShot rows of 2023 to 2025 that still read 0 or 1 and a few dozen Not Available rows a season from 2019.
 :::
 
 | option | type | required | description |
@@ -903,6 +1170,75 @@ const rows = await sdv.mbb.loadMbbScheduleCrosswalk({ seasons: 2026 });
 | `match_method` | `string` | Combination of matched sources, e.g. "fox+bart" / "fox_only" / "bart_only" / "espn_only". |
 | `match_confidence` | `number` | Jaro-Winkler score or 1 for exact (NA if none). |
 
+## `loadMbbTeamPowerIndex`
+
+Release: [espn_mbb_team_power_index](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mbb_team_power_index) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mbb_team_power_index/team_power_index_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's men's college Basketball Power Index table, one row per Division I team and read date (as_of_date): the rating, its offense and defense parts, record, strength of record, schedule ranks and NCAA tournament projections. Season is the ending year, so 2025 is 2024-25. Seasons to 2026 were read once and hold the last table ESPN computed: after the title game in most years, that morning in 2014 to 2016, and 12 March in 2020. From 2027 a row per team is added every day, so keep the last as_of_date for the newest table. last_updated says when ESPN computed it.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2008) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mbb.loadMbbTeamPowerIndex({ seasons: 2025 });
+// snake_case alias (py/R parity): sdv.mbb.load_mbb_team_power_index(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMbbTeamPowerIndexRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | UTC date the table was read from ESPN. The current season has one read a day; a season finished before daily reads began has one. Use `last_updated` for the age of the ratings. |
+| `league` | `string` | League of the table, always `mbb` here. |
+| `season` | `number \| bigint` | Season, named by the year it ends (2024 is 2023-24). |
+| `last_updated` | `Date` | UTC time ESPN stamps on the table. The 2014 to 2016 tables are stamped the morning of the title game, so they leave that game out. |
+| `team_id` | `string` | ESPN team identifier, the same id as the league's ESPN schedule and roster loaders. |
+| `team_uid` | `string` | ESPN composite unique identifier for the team, combining the sport, league and team ids. |
+| `team_abbreviation` | `string` | ESPN's team abbreviation. |
+| `team_display_name` | `string` | Full team name including location. |
+| `team_short_display_name` | `string` | Shortened team name ESPN uses where space is tight. |
+| `team_nickname` | `string` | Short school name, without the mascot. |
+| `bpi` | `number` | Basketball Power Index: expected point margin against an average opponent on a neutral court. |
+| `bpirank` | `number` | Rank by `bpi` in Division I, 1 the strongest. |
+| `bpisevendaychangerank` | `number` | Change in BPI rank over the past seven days. Null before 2017. |
+| `bpioffense` | `number` | Offensive part of `bpi`, in points; the two parts add up to `bpi`. |
+| `bpidefense` | `number` | Defensive part of `bpi`, in points, where a higher value is a better defense. |
+| `chancewinconfortie` | `number` | Chance to win or share the conference regular-season title, as a percentage; 0 or 100 once a season is over. Null for the few teams with no conference play, such as independents. |
+| `sosremrank` | `number` | Rank of the schedule still to play by difficulty, 1 the hardest. Null for a team with no games left, so almost empty in a finished season. |
+| `wins` | `number` | Wins in the team's record, conference and NCAA tournaments included. |
+| `losses` | `number` | Losses in the team's record, conference and NCAA tournaments included. |
+| `projtotalwins` | `number` | Projected overall wins: results to date plus BPI projections of the games left. |
+| `projtotallosses` | `number` | Projected overall losses: results to date plus BPI projections of the games left. |
+| `confwins` | `number` | Conference wins. Null for the few teams with no conference play, such as independents. |
+| `conflosses` | `number` | Conference losses. Null for the few teams with no conference play, such as independents. |
+| `projconfwins` | `number` | Projected conference wins: results to date plus BPI projections of the games left. |
+| `projconflosses` | `number` | Projected conference losses: results to date plus BPI projections of the games left. |
+| `sorrank` | `number` | Strength of record rank: how hard the team's record would be for a strong team to match against the same schedule. Many teams share a rank. |
+| `projectedtournamentseed` | `number` | Projected NCAA tournament seed, 1 to 16. Null for teams outside the projected field. |
+| `projectedtournamentorder` | `number` | Place of the team in ESPN's projected tournament order, 1 the first team in. |
+| `top50bpiwins` | `number` | Wins over teams in the BPI top 50. |
+| `top50bpilosses` | `number` | Losses to teams in the BPI top 50. |
+| `sospastrank` | `number` | Rank of the schedule played so far by difficulty, 1 the hardest. |
+| `sosoutofconfpastrank` | `number` | Rank of the non-conference schedule played so far by difficulty, 1 the hardest. Null in 2021. |
+| `projectedtournamentseed_tournament` | `number` | `projectedtournamentseed` as ESPN repeats it in its tournament block. |
+| `projectedtournamentseedactual` | `number` | Seed the team was given in the NCAA tournament. Null before 2018. In 2020, when no tournament was played, it is an average projected seed with decimals. |
+| `tournamentregion` | `number` | Always null: ESPN sends no region. |
+| `chancencaachampion` | `number` | Chance to win the NCAA tournament, as a percentage; 100 marks the champion of a finished season. Null before 2017. |
+| `chancechampgame` | `number` | Chance to reach the title game, as a percentage. Null before 2017. |
+| `chancefinal4` | `number` | Chance to reach the Final Four, as a percentage. Null before 2017. |
+| `chanceelite8` | `number` | Chance to reach the Elite Eight, as a percentage. Null before 2017. |
+| `chancesweet16` | `number` | Chance to reach the Sweet 16, as a percentage. Null before 2017. |
+| `chanceroundof32` | `number` | Chance to reach the round of 32, as a percentage. Null before 2017. |
+
 ## `loadMbbTeamCrosswalk`
 
 Release: [mbb_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_crosswalk) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_crosswalk/mbb_team_crosswalk_{season}.parquet`
@@ -1012,6 +1348,10 @@ const rows = await sdv.mbb.loadMbbPlayerCore({ seasons: 2025 });
 
 Release: [ncaa_mbb_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_pbp) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mbb_pbp/ncaa_mbb_pbp_{season}.parquet`
 
+:::caution[Coverage]
+stats.ncaa.org did not number free throws ("1 of 2") before 2018-19: none are numbered through 2018, about 31% in 2019 and 61% to 68% since. In the 2010 file event_type holds the whole sentence on most rows and poss_num is wrong, because it was built by an older parser; leave that season out until it is rebuilt.
+:::
+
 | option | type | required | description |
 |---|---|---|---|
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 2010) |
@@ -1037,11 +1377,11 @@ const rows = await sdv.mbb.loadNcaaMbbPbp({ seasons: 2024, columns: ['game_date'
 | `period` | `number \| bigint` | Period of the game (1-4 quarters; 5+ for OT). |
 | `clock` | `string` | Game clock value. |
 | `game_time` | `string` | Game start time. |
-| `game_seconds` | `number \| bigint` |  |
+| `game_seconds` | `number \| bigint` | Seconds of game time elapsed since the opening tip when the event occurred, counting up through halves and any overtime. |
 | `home_score` | `number \| bigint` | Home team score at the time of the play. |
 | `away_score` | `number \| bigint` | Away team score at the time of the play. |
-| `event_team` | `string` |  |
-| `event_description` | `string` |  |
+| `event_team` | `string` | Name of the team credited with the event. |
+| `event_description` | `string` | Play-by-play text for the event, giving the player or team and the action, such as `Gabriel Pozzato, rebound defensive`. |
 | `player_1` | `string` | Name of the primary player credited on the event (shooter, fouler, rebounder, etc.), as scraped from stats.ncaa.org. |
 | `player_2` | `string` | Name of the secondary player on the event (e.g., the assister or the player subbed for), when present. |
 | `event_type` | `string` | Event / play type code (V2 PBP). |
@@ -1065,7 +1405,7 @@ const rows = await sdv.mbb.loadNcaaMbbPbp({ seasons: 2024, columns: ['game_date'
 | `status` | `string` | Status label. |
 | `is_garbage_time` | `boolean` | Flag marking events in garbage time under the score-margin and clock rule of the pbp builder. |
 | `sub_deviate` | `number \| bigint` | Per-game count of substitution-tracking deviations found while walking lineups forward; nonzero flags imperfect substitution data. |
-| `contest_id` | `string` |  |
+| `contest_id` | `string` | Game identifier issued by stats.ncaa.org. |
 | `home_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the home team. |
 | `home_espn_team_id` | `string` | ESPN home team id (NA for bart-only rows). |
 | `away_ncaa_team_id` | `string` | stats.ncaa.org team identifier for the away team. |
@@ -1187,7 +1527,7 @@ const rows = await sdv.mbb.loadNcaaMbbPlayerBox({ seasons: 2024 });
 | `stl` | `number` | Steals. |
 | `blk` | `number` | Blocks. |
 | `tov` | `number` | Turnovers. |
-| `pf` | `number` | Personal fouls. |
+| `pf` | `number` | Personal fouls, added up from the plays. Through 2017-18, in most 2018-19 games and in a few later ones the NCAA writes a technical as a plain foul, so technicals are counted too. |
 | `ts_pct` | `number` | True shooting percentage (0-1). |
 | `efg_pct` | `number` | Effective field-goal percentage, weighting made threes at 1.5. |
 | `fgm` | `number` | Field goals made. |
@@ -1737,6 +2077,48 @@ const rows = await sdv.mbb.loadNcaaMbbMatchupStints({ seasons: 2024 });
 | `away_3` | `string` | Name of the away team's on-floor player in lineup slot 3 for the stint. |
 | `away_4` | `string` | Name of the away team's on-floor player in lineup slot 4 for the stint. |
 | `away_5` | `string` | Name of the away team's on-floor player in lineup slot 5 for the stint. |
+
+## `loadNcaaMbbMetricCurves`
+
+Release: [ncaa_mbb_metric_curves](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_metric_curves) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mbb_metric_curves/metric_curves_{season}.parquet`
+
+:::caution[Coverage]
+Field-goal percentage by shot distance in men's college basketball: one row per (league, team or player; distance bucket), built by sportsdataverse.analytics.metric_curves.metric_curves from the stats.ncaa.org shot charts (load_ncaa_mbb_shots). A team row's entity_id and a player row's team_id are ESPN team ids. A player row's entity_id is the stats.ncaa.org player id, which is new every season: ncaa_player_id in load_mbb_player_crosswalk maps it to ESPN. All ids are cast to Int64. Season is the ending year, so 2026 is 2025-26.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2019) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mbb.loadNcaaMbbMetricCurves({ seasons: 2026 });
+// snake_case alias (py/R parity): sdv.mbb.load_ncaa_mbb_metric_curves(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaMbbMetricCurvesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `season` | `number \| bigint` | Season of the shot charts, as the year it ends in (2026 = 2025-26). |
+| `entity_type` | `string` | Which aggregate the row is: "league", "team" or "player". |
+| `entity_id` | `string` | ESPN team id on a team row, the stats.ncaa.org player id on a player row (a new one every season), both Int64; null on the league row. |
+| `entity_name` | `string` | NCAA team name on a team row, the shooter's name on a player row, null on the league row. |
+| `team_id` | `string` | ESPN team id (Int64) of the player's team; null on league and team rows (a team row's id is entity_id). |
+| `id_source` | `string` | Whose player ids entity_id holds: always "ncaa" (stats.ncaa.org). |
+| `metric` | `string` | Always "fg_pct_by_shot_distance". |
+| `down` | `number \| bigint` | Null on every row; only the football curves of the shared contract use it. |
+| `x_lo` | `number` | Lower edge of the shot-distance bucket in feet, inclusive. |
+| `x_hi` | `number` | Upper edge of the shot-distance bucket in feet, exclusive. |
+| `attempts` | `number \| bigint` | Field-goal attempts in the bucket. An empty bucket has no row. |
+| `successes` | `number \| bigint` | Made field goals in the bucket. |
+| `rate` | `number` | Field-goal percentage in the bucket as a fraction, successes / attempts, with no smoothing. |
+| `epa_per_att` | `number` | Null on every row; only the football curves of the shared contract use it. |
 
 ## `loadNcaaMbbShots`
 

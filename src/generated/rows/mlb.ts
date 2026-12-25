@@ -98,7 +98,7 @@ export interface MlbAllStarBallotRow {
   pitch_hand_description?: string | null;
   /** State or province of birth. Schema `character`. */
   birth_state_province?: string | null;
-  /** Year the player was drafted. Schema `double`. */
+  /** Year the player was drafted. Schema `integer`. */
   draft_year?: number | null;
   /** Name title. Schema `character`. */
   name_title?: string | null;
@@ -200,7 +200,7 @@ export interface MlbAllStarFinalVoteRow {
   name_suffix?: string | null;
   /** Player middle name. Schema `character`. */
   middle_name?: string | null;
-  /** Year the player was drafted. Schema `double`. */
+  /** Year the player was drafted. Schema `integer`. */
   draft_year?: number | null;
   /** Date of last MLB game played. Schema `character`. */
   last_played_date?: string | null;
@@ -282,7 +282,7 @@ export interface MlbAllStarWriteInsRow {
   pitch_hand_description?: string | null;
   /** Player uniform number. Schema `character`. */
   primary_number?: string | null;
-  /** Year the player was drafted. Schema `double`. */
+  /** Year the player was drafted. Schema `integer`. */
   draft_year?: number | null;
   /** Player middle name. Schema `character`. */
   middle_name?: string | null;
@@ -328,7 +328,7 @@ export interface MlbAwardRecipientsRow {
   player_primary_position_abbreviation?: string | null;
   /** Participant name in first-last order. Schema `character`. */
   player_name_first_last?: string | null;
-  /** Number of votes received. Schema `double`. */
+  /** Number of votes received. Schema `integer`. */
   votes?: number | null;
 }
 
@@ -342,16 +342,16 @@ export interface MlbAwardsRow {
   name?: string | null;
   /** Long-form description text. Schema `character`. */
   description?: string | null;
-  /** Display sort order for the sport. Schema `double`. */
+  /** Display sort order for the sport. Schema `integer`. */
   sort_order?: number | null;
   /** Whether the player is currently active. Schema `logical`. */
   active?: boolean | null;
-  /** Sport MLBAM ID. Schema `double` (an id). */
-  sport_id?: string | number | null;
+  /** Sport MLBAM ID. Schema `integer` (an id). */
+  sport_id?: string | null;
   /** API link to the sport. Schema `character`. */
   sport_link?: string | null;
-  /** League MLBAM ID. Schema `double` (an id). */
-  league_id?: string | number | null;
+  /** League MLBAM ID. Schema `integer` (an id). */
+  league_id?: string | null;
   /** API link to the league. Schema `character`. */
   league_link?: string | null;
   /** Notes. Schema `character`. */
@@ -362,7 +362,7 @@ export interface MlbAwardsRow {
  * One row of `sdv.mlb.mlb_boxscore({ parsed: true })` (returns schema `native/mlb/boxscore`, verified on a real sdv-py capture).
  */
 export interface MlbBoxscoreRow {
-  /** Schema `character`. */
+  /** Whether the player's team was the home or away side in the game, given as `home` or `away`. Schema `character`. */
   team_side?: string | null;
   /** Unique ESPN team identifier. Schema `integer` (an id). */
   team_id?: string | null;
@@ -398,87 +398,87 @@ export interface MlbBoxscoreRow {
   status_description?: string | null;
   /** Condensed text summary of the batter's performance line (e.g., '2-4, HR, 2 RBI') for display purposes. Schema `character`. */
   stats_batting_summary?: string | null;
-  /** Number of games played indicator for this batter's boxscore row (typically 1 for a standard game appearance). Schema `double`. */
+  /** Number of games played indicator for this batter's boxscore row (typically 1 for a standard game appearance). Schema `integer`. */
   stats_batting_games_played?: number | null;
-  /** Number of outs recorded by the batter on fly balls in this game. Schema `double`. */
+  /** Number of outs recorded by the batter on fly balls in this game. Schema `integer`. */
   stats_batting_fly_outs?: number | null;
-  /** Number of outs recorded by the batter on ground balls in this game. Schema `double`. */
+  /** Number of outs recorded by the batter on ground balls in this game. Schema `integer`. */
   stats_batting_ground_outs?: number | null;
-  /** Number of outs recorded by the batter on balls hit in the air during this game. Schema `double`. */
+  /** Number of outs recorded by the batter on balls hit in the air during this game. Schema `integer`. */
   stats_batting_air_outs?: number | null;
-  /** Number of runs scored by the batter in this game. Schema `double`. */
+  /** Number of runs scored by the batter in this game. Schema `integer`. */
   stats_batting_runs?: number | null;
-  /** Number of doubles hit by the batter in this game. Schema `double`. */
+  /** Number of doubles hit by the batter in this game. Schema `integer`. */
   stats_batting_doubles?: number | null;
-  /** Number of triples hit by the batter in this game. Schema `double`. */
+  /** Number of triples hit by the batter in this game. Schema `integer`. */
   stats_batting_triples?: number | null;
-  /** Number of home runs hit by the batter in this game. Schema `double`. */
+  /** Number of home runs hit by the batter in this game. Schema `integer`. */
   stats_batting_home_runs?: number | null;
-  /** Number of times the batter struck out in this game. Schema `double`. */
+  /** Number of times the batter struck out in this game. Schema `integer`. */
   stats_batting_strike_outs?: number | null;
-  /** Number of walks (bases on balls) drawn by the batter in this game, including intentional walks. Schema `double`. */
+  /** Number of walks (bases on balls) drawn by the batter in this game, including intentional walks. Schema `integer`. */
   stats_batting_base_on_balls?: number | null;
-  /** Number of intentional walks issued to the batter in this game. Schema `double`. */
+  /** Number of intentional walks issued to the batter in this game. Schema `integer`. */
   stats_batting_intentional_walks?: number | null;
-  /** Total number of hits recorded by the batter in this game. Schema `double`. */
+  /** Total number of hits recorded by the batter in this game. Schema `integer`. */
   stats_batting_hits?: number | null;
-  /** Number of times the batter was hit by a pitch in this game. Schema `double`. */
+  /** Number of times the batter was hit by a pitch in this game. Schema `integer`. */
   stats_batting_hit_by_pitch?: number | null;
-  /** Number of official at-bats for the batter in this game. Schema `double`. */
+  /** Number of official at-bats for the batter in this game. Schema `integer`. */
   stats_batting_at_bats?: number | null;
-  /** Number of times the batter was caught stealing in this game. Schema `double`. */
+  /** Number of times the batter was caught stealing in this game. Schema `integer`. */
   stats_batting_caught_stealing?: number | null;
-  /** Number of stolen bases recorded by the batter in this game. Schema `double`. */
+  /** Number of stolen bases recorded by the batter in this game. Schema `integer`. */
   stats_batting_stolen_bases?: number | null;
   /** Percentage of stolen base attempts that were successful for the batter in this game. Schema `character`. */
   stats_batting_stolen_base_percentage?: string | null;
-  /** Number of times the batter grounded into a double play in this game. Schema `double`. */
+  /** Number of times the batter grounded into a double play in this game. Schema `integer`. */
   stats_batting_ground_into_double_play?: number | null;
-  /** Number of times the batter grounded into a triple play in this game. Schema `double`. */
+  /** Number of times the batter grounded into a triple play in this game. Schema `integer`. */
   stats_batting_ground_into_triple_play?: number | null;
-  /** Total number of plate appearances for the batter in this game. Schema `double`. */
+  /** Total number of plate appearances for the batter in this game. Schema `integer`. */
   stats_batting_plate_appearances?: number | null;
-  /** Total number of bases accumulated by the batter on hits in this game. Schema `double`. */
+  /** Total number of bases accumulated by the batter on hits in this game. Schema `integer`. */
   stats_batting_total_bases?: number | null;
-  /** Number of runs batted in (RBI) credited to the batter in this game. Schema `double`. */
+  /** Number of runs batted in (RBI) credited to the batter in this game. Schema `integer`. */
   stats_batting_rbi?: number | null;
-  /** Number of runners left on base when the batter made an out or the inning ended in this game. Schema `double`. */
+  /** Number of runners left on base when the batter made an out or the inning ended in this game. Schema `integer`. */
   stats_batting_left_on_base?: number | null;
-  /** Number of sacrifice bunts executed by the batter in this game. Schema `double`. */
+  /** Number of sacrifice bunts executed by the batter in this game. Schema `integer`. */
   stats_batting_sac_bunts?: number | null;
-  /** Number of sacrifice flies hit by the batter that scored a run in this game. Schema `double`. */
+  /** Number of sacrifice flies hit by the batter that scored a run in this game. Schema `integer`. */
   stats_batting_sac_flies?: number | null;
-  /** Number of times the batter reached base due to catcher's interference in this game. Schema `double`. */
+  /** Number of times the batter reached base due to catcher's interference in this game. Schema `integer`. */
   stats_batting_catchers_interference?: number | null;
-  /** Number of times the batter was picked off base in this game. Schema `double`. */
+  /** Number of times the batter was picked off base in this game. Schema `integer`. */
   stats_batting_pickoffs?: number | null;
   /** At-bats per home run ratio for the batter in this game. Schema `character`. */
   stats_batting_at_bats_per_home_run?: string | null;
-  /** Number of outs recorded by the batter on infield pop-ups in this game. Schema `double`. */
+  /** Number of outs recorded by the batter on infield pop-ups in this game. Schema `integer`. */
   stats_batting_pop_outs?: number | null;
-  /** Number of outs recorded by the batter on line drives caught in this game. Schema `double`. */
+  /** Number of outs recorded by the batter on line drives caught in this game. Schema `integer`. */
   stats_batting_line_outs?: number | null;
-  /** Number of baserunners caught stealing by the player (typically a catcher) in this game. Schema `double`. */
+  /** Number of baserunners caught stealing by the player (typically a catcher) in this game. Schema `integer`. */
   stats_fielding_caught_stealing?: number | null;
-  /** Number of stolen bases allowed by the player while fielding in this game. Schema `double`. */
+  /** Number of stolen bases allowed by the player while fielding in this game. Schema `integer`. */
   stats_fielding_stolen_bases?: number | null;
   /** Percentage of stolen base attempts against the player (catcher perspective) that were successful in this game. Schema `character`. */
   stats_fielding_stolen_base_percentage?: string | null;
   /** Percentage of stolen base attempts that the player threw out in this game. Schema `character`. */
   stats_fielding_caught_stealing_percentage?: string | null;
-  /** Number of fielding assists recorded by the player in this game. Schema `double`. */
+  /** Number of fielding assists recorded by the player in this game. Schema `integer`. */
   stats_fielding_assists?: number | null;
-  /** Number of putouts recorded by the player in this game. Schema `double`. */
+  /** Number of putouts recorded by the player in this game. Schema `integer`. */
   stats_fielding_put_outs?: number | null;
-  /** Number of fielding errors committed by the player in this game. Schema `double`. */
+  /** Number of fielding errors committed by the player in this game. Schema `integer`. */
   stats_fielding_errors?: number | null;
-  /** Total fielding chances for the player in this game (putouts + assists + errors). Schema `double`. */
+  /** Total fielding chances for the player in this game (putouts + assists + errors). Schema `integer`. */
   stats_fielding_chances?: number | null;
   /** Fielding percentage for the player in this game, calculated as (putouts + assists) / total chances. Schema `character`. */
   stats_fielding_fielding?: string | null;
-  /** Number of passed balls charged to the player (catcher-specific) in this game. Schema `double`. */
+  /** Number of passed balls charged to the player (catcher-specific) in this game. Schema `integer`. */
   stats_fielding_passed_ball?: number | null;
-  /** Number of pickoffs credited to the player as a fielder in this game. Schema `double`. */
+  /** Number of pickoffs credited to the player as a fielder in this game. Schema `integer`. */
   stats_fielding_pickoffs?: number | null;
   /** Season-to-date number of games in which the batter appeared. Schema `integer`. */
   season_stats_batting_games_played?: number | null;
@@ -708,117 +708,117 @@ export interface MlbBoxscoreRow {
   game_status_is_on_bench?: boolean | null;
   /** Indicates whether the player entered the game as a substitute for another player. Schema `logical`. */
   game_status_is_substitute?: boolean | null;
-  /** Indicator of whether the player started at a fielding position in this game. Schema `double`. */
+  /** Indicator of whether the player started at a fielding position in this game. Schema `integer`. */
   stats_fielding_games_started?: number | null;
-  /** Season-to-date number of games in which the player started at a fielding position. Schema `double`. */
+  /** Season-to-date number of games in which the player started at a fielding position. Schema `integer`. */
   season_stats_fielding_games_started?: number | null;
-  /** Season-to-date total pitches thrown by the pitcher (may differ from number_of_pitches if strikes/balls are tracked separately). Schema `double`. */
+  /** Season-to-date total pitches thrown by the pitcher (may differ from number_of_pitches if strikes/balls are tracked separately). Schema `integer`. */
   season_stats_pitching_pitches_thrown?: number | null;
   /** Condensed text summary of the pitcher's performance line (e.g., '6.0 IP, 2 ER, 8 K') for display purposes. Schema `character`. */
   stats_pitching_summary?: string | null;
-  /** Number of games the pitcher appeared in for this boxscore row (typically 1). Schema `double`. */
+  /** Number of games the pitcher appeared in for this boxscore row (typically 1). Schema `integer`. */
   stats_pitching_games_played?: number | null;
-  /** Indicator of whether the pitcher was the starting pitcher in this game. Schema `double`. */
+  /** Indicator of whether the pitcher was the starting pitcher in this game. Schema `integer`. */
   stats_pitching_games_started?: number | null;
-  /** Number of outs recorded by the pitcher on fly balls in this game. Schema `double`. */
+  /** Number of outs recorded by the pitcher on fly balls in this game. Schema `integer`. */
   stats_pitching_fly_outs?: number | null;
-  /** Number of outs recorded by the pitcher on ground balls in this game. Schema `double`. */
+  /** Number of outs recorded by the pitcher on ground balls in this game. Schema `integer`. */
   stats_pitching_ground_outs?: number | null;
-  /** Number of outs recorded by the pitcher on balls hit in the air in this game. Schema `double`. */
+  /** Number of outs recorded by the pitcher on balls hit in the air in this game. Schema `integer`. */
   stats_pitching_air_outs?: number | null;
-  /** Total runs (earned and unearned) allowed by the pitcher in this game. Schema `double`. */
+  /** Total runs (earned and unearned) allowed by the pitcher in this game. Schema `integer`. */
   stats_pitching_runs?: number | null;
-  /** Number of doubles allowed by the pitcher in this game. Schema `double`. */
+  /** Number of doubles allowed by the pitcher in this game. Schema `integer`. */
   stats_pitching_doubles?: number | null;
-  /** Number of triples allowed by the pitcher in this game. Schema `double`. */
+  /** Number of triples allowed by the pitcher in this game. Schema `integer`. */
   stats_pitching_triples?: number | null;
-  /** Number of home runs allowed by the pitcher in this game. Schema `double`. */
+  /** Number of home runs allowed by the pitcher in this game. Schema `integer`. */
   stats_pitching_home_runs?: number | null;
-  /** Number of batters struck out by the pitcher in this game. Schema `double`. */
+  /** Number of batters struck out by the pitcher in this game. Schema `integer`. */
   stats_pitching_strike_outs?: number | null;
-  /** Number of walks (bases on balls) issued by the pitcher in this game, including intentional walks. Schema `double`. */
+  /** Number of walks (bases on balls) issued by the pitcher in this game, including intentional walks. Schema `integer`. */
   stats_pitching_base_on_balls?: number | null;
-  /** Number of intentional walks (IBB) issued by the pitcher in this game. Schema `double`. */
+  /** Number of intentional walks (IBB) issued by the pitcher in this game. Schema `integer`. */
   stats_pitching_intentional_walks?: number | null;
-  /** Number of hits allowed by the pitcher in this game. Schema `double`. */
+  /** Number of hits allowed by the pitcher in this game. Schema `integer`. */
   stats_pitching_hits?: number | null;
-  /** Number of hit-by-pitch events while the pitcher was pitching in this game (alternate field for hit_batsmen). Schema `double`. */
+  /** Number of hit-by-pitch events while the pitcher was pitching in this game (alternate field for hit_batsmen). Schema `integer`. */
   stats_pitching_hit_by_pitch?: number | null;
-  /** Number of at-bats faced by the pitcher (excluding walks, HBP, and sacrifices) in this game. Schema `double`. */
+  /** Number of at-bats faced by the pitcher (excluding walks, HBP, and sacrifices) in this game. Schema `integer`. */
   stats_pitching_at_bats?: number | null;
-  /** Number of baserunners caught stealing while the pitcher was on the mound in this game. Schema `double`. */
+  /** Number of baserunners caught stealing while the pitcher was on the mound in this game. Schema `integer`. */
   stats_pitching_caught_stealing?: number | null;
-  /** Number of stolen bases allowed while the pitcher was pitching in this game. Schema `double`. */
+  /** Number of stolen bases allowed while the pitcher was pitching in this game. Schema `integer`. */
   stats_pitching_stolen_bases?: number | null;
   /** Percentage of stolen base attempts that were successful while the pitcher was on the mound in this game. Schema `character`. */
   stats_pitching_stolen_base_percentage?: string | null;
-  /** Total number of pitches thrown by the pitcher in this game. Schema `double`. */
+  /** Total number of pitches thrown by the pitcher in this game. Schema `integer`. */
   stats_pitching_number_of_pitches?: number | null;
   /** Total innings pitched by the pitcher in this game, expressed as a decimal (each out counts as one-third of an inning). Schema `character`. */
   stats_pitching_innings_pitched?: string | null;
-  /** Indicator of whether the pitcher was credited with the win in this game. Schema `double`. */
+  /** Indicator of whether the pitcher was credited with the win in this game. Schema `integer`. */
   stats_pitching_wins?: number | null;
-  /** Indicator of whether the pitcher was charged with the loss in this game. Schema `double`. */
+  /** Indicator of whether the pitcher was charged with the loss in this game. Schema `integer`. */
   stats_pitching_losses?: number | null;
-  /** Indicator of whether the pitcher recorded a save in this game. Schema `double`. */
+  /** Indicator of whether the pitcher recorded a save in this game. Schema `integer`. */
   stats_pitching_saves?: number | null;
-  /** Number of save opportunities the pitcher entered in this game. Schema `double`. */
+  /** Number of save opportunities the pitcher entered in this game. Schema `integer`. */
   stats_pitching_save_opportunities?: number | null;
-  /** Number of holds recorded by the pitcher in this game. Schema `double`. */
+  /** Number of holds recorded by the pitcher in this game. Schema `integer`. */
   stats_pitching_holds?: number | null;
-  /** Number of blown save opportunities for the pitcher in this game. Schema `double`. */
+  /** Number of blown save opportunities for the pitcher in this game. Schema `integer`. */
   stats_pitching_blown_saves?: number | null;
-  /** Number of earned runs allowed by the pitcher in this game. Schema `double`. */
+  /** Number of earned runs allowed by the pitcher in this game. Schema `integer`. */
   stats_pitching_earned_runs?: number | null;
-  /** Total number of batters faced by the pitcher in this game. Schema `double`. */
+  /** Total number of batters faced by the pitcher in this game. Schema `integer`. */
   stats_pitching_batters_faced?: number | null;
-  /** Total number of outs recorded by the pitcher in this game. Schema `double`. */
+  /** Total number of outs recorded by the pitcher in this game. Schema `integer`. */
   stats_pitching_outs?: number | null;
-  /** Number of pitching appearances for the pitcher in this game (typically 1). Schema `double`. */
+  /** Number of pitching appearances for the pitcher in this game (typically 1). Schema `integer`. */
   stats_pitching_games_pitched?: number | null;
-  /** Indicator of whether the pitcher threw a complete game in this appearance. Schema `double`. */
+  /** Indicator of whether the pitcher threw a complete game in this appearance. Schema `integer`. */
   stats_pitching_complete_games?: number | null;
-  /** Indicator of whether the pitcher recorded a complete-game shutout in this game. Schema `double`. */
+  /** Indicator of whether the pitcher recorded a complete-game shutout in this game. Schema `integer`. */
   stats_pitching_shutouts?: number | null;
-  /** Total pitches thrown by the pitcher in this game (may differ from number_of_pitches depending on tracking method). Schema `double`. */
+  /** Total pitches thrown by the pitcher in this game (may differ from number_of_pitches depending on tracking method). Schema `integer`. */
   stats_pitching_pitches_thrown?: number | null;
-  /** Number of ball calls recorded against the pitcher in this game. Schema `double`. */
+  /** Number of ball calls recorded against the pitcher in this game. Schema `integer`. */
   stats_pitching_balls?: number | null;
-  /** Total number of strikes thrown by the pitcher in this game. Schema `double`. */
+  /** Total number of strikes thrown by the pitcher in this game. Schema `integer`. */
   stats_pitching_strikes?: number | null;
   /** Percentage of all pitches thrown that were strikes in this game. Schema `character`. */
   stats_pitching_strike_percentage?: string | null;
-  /** Number of batters hit by a pitch thrown by the pitcher in this game. Schema `double`. */
+  /** Number of batters hit by a pitch thrown by the pitcher in this game. Schema `integer`. */
   stats_pitching_hit_batsmen?: number | null;
-  /** Number of balks called against the pitcher in this game. Schema `double`. */
+  /** Number of balks called against the pitcher in this game. Schema `integer`. */
   stats_pitching_balks?: number | null;
-  /** Number of wild pitches thrown by the pitcher in this game. Schema `double`. */
+  /** Number of wild pitches thrown by the pitcher in this game. Schema `integer`. */
   stats_pitching_wild_pitches?: number | null;
-  /** Number of pickoffs executed by the pitcher in this game. Schema `double`. */
+  /** Number of pickoffs executed by the pitcher in this game. Schema `integer`. */
   stats_pitching_pickoffs?: number | null;
-  /** Number of RBI allowed (runs batted in by opposing batters off this pitcher) in this game. Schema `double`. */
+  /** Number of RBI allowed (runs batted in by opposing batters off this pitcher) in this game. Schema `integer`. */
   stats_pitching_rbi?: number | null;
-  /** Indicator of whether the pitcher was the last pitcher used by their team in this game. Schema `double`. */
+  /** Indicator of whether the pitcher was the last pitcher used by their team in this game. Schema `integer`. */
   stats_pitching_games_finished?: number | null;
   /** Total runs (including unearned) allowed per nine innings rate for the pitcher in this game. Schema `character`. */
   stats_pitching_runs_scored_per9?: string | null;
   /** Home runs allowed per nine innings rate for the pitcher in this game. Schema `character`. */
   stats_pitching_home_runs_per9?: string | null;
-  /** Number of baserunners already on base when the pitcher entered the game. Schema `double`. */
+  /** Number of baserunners already on base when the pitcher entered the game. Schema `integer`. */
   stats_pitching_inherited_runners?: number | null;
-  /** Number of inherited runners who scored while or after the pitcher was pitching in this game. Schema `double`. */
+  /** Number of inherited runners who scored while or after the pitcher was pitching in this game. Schema `integer`. */
   stats_pitching_inherited_runners_scored?: number | null;
-  /** Number of catcher's interference calls that occurred while the pitcher was pitching in this game. Schema `double`. */
+  /** Number of catcher's interference calls that occurred while the pitcher was pitching in this game. Schema `integer`. */
   stats_pitching_catchers_interference?: number | null;
-  /** Number of sacrifice bunts allowed by the pitcher in this game. Schema `double`. */
+  /** Number of sacrifice bunts allowed by the pitcher in this game. Schema `integer`. */
   stats_pitching_sac_bunts?: number | null;
-  /** Number of sacrifice flies allowed by the pitcher in this game. Schema `double`. */
+  /** Number of sacrifice flies allowed by the pitcher in this game. Schema `integer`. */
   stats_pitching_sac_flies?: number | null;
-  /** Number of passed balls that occurred while the pitcher was pitching in this game. Schema `double`. */
+  /** Number of passed balls that occurred while the pitcher was pitching in this game. Schema `integer`. */
   stats_pitching_passed_ball?: number | null;
-  /** Number of outs recorded by the pitcher on infield pop-ups in this game. Schema `double`. */
+  /** Number of outs recorded by the pitcher on infield pop-ups in this game. Schema `integer`. */
   stats_pitching_pop_outs?: number | null;
-  /** Number of outs recorded by the pitcher on line drives caught in this game. Schema `double`. */
+  /** Number of outs recorded by the pitcher on line drives caught in this game. Schema `integer`. */
   stats_pitching_line_outs?: number | null;
   /** Supplementary note or annotation attached to the pitcher's boxscore line (e.g., indicating a special circumstance). Schema `character`. */
   stats_pitching_note?: string | null;
@@ -840,7 +840,7 @@ export interface MlbConferenceRow {
   abbreviation?: string | null;
   /** Whether the season has a wild card round. Schema `logical`. */
   has_wildcard?: boolean | null;
-  /** Schema `character`. */
+  /** Short name of the conference, such as PCL American. Schema `character`. */
   name_short?: string | null;
   /** League MLBAM ID. Schema `integer` (an id). */
   league_id?: string | null;
@@ -866,7 +866,7 @@ export interface MlbConferencesRow {
   abbreviation?: string | null;
   /** Whether the season has a wild card round. Schema `logical`. */
   has_wildcard?: boolean | null;
-  /** Schema `character`. */
+  /** Short name of the conference, such as PCL American. Schema `character`. */
   name_short?: string | null;
   /** League MLBAM ID. Schema `integer` (an id). */
   league_id?: string | null;
@@ -1106,8 +1106,8 @@ export interface MlbFreeAgentsRow {
   player_full_name?: string | null;
   /** API relative link to the player. Schema `character`. */
   player_link?: string | null;
-  /** Team id the player left. Schema `double` (an id). */
-  original_team_id?: string | number | null;
+  /** Team id the player left. Schema `integer` (an id). */
+  original_team_id?: string | null;
   /** Name of the team the player left. Schema `character`. */
   original_team_name?: string | null;
   /** API relative link to the original team. Schema `character`. */
@@ -1124,11 +1124,11 @@ export interface MlbFreeAgentsRow {
   position_abbreviation?: string | null;
   /** Date the player signed a new contract (YYYY-MM-DD). Schema `character`. */
   date_signed?: string | null;
-  /** Team id the player signed with. Schema `double` (an id). */
-  new_team_id?: string | number | null;
+  /** Team id the player signed with. Schema `integer` (an id). */
+  new_team_id?: string | null;
   /** Name of the team the player signed with. Schema `character`. */
   new_team_name?: string | null;
-  /** Display sort order for the sport. Schema `double`. */
+  /** Display sort order for the sport. Schema `integer`. */
   sort_order?: number | null;
 }
 
@@ -1176,9 +1176,9 @@ export interface MlbGameChangesRow {
   reverse_home_away_status?: boolean | null;
   /** Length of inning breaks in seconds. Schema `integer`. */
   inning_break_length?: number | null;
-  /** Number of games in the series. Schema `double`. */
+  /** Number of games in the series. Schema `integer`. */
   games_in_series?: number | null;
-  /** Game number within the series. Schema `double`. */
+  /** Game number within the series. Schema `integer`. */
   series_game_number?: number | null;
   /** Description of the series. Schema `character`. */
   series_description?: string | null;
@@ -1220,7 +1220,7 @@ export interface MlbGameChangesRow {
   teams_away_is_winner?: boolean | null;
   /** Whether the away team is a split squad. Schema `logical`. */
   teams_away_split_squad?: boolean | null;
-  /** Away team's series number. Schema `double`. */
+  /** Away team's series number. Schema `integer`. */
   teams_away_series_number?: number | null;
   /** Home team MLBAM ID. Schema `integer` (an id). */
   teams_home_team_id?: string | null;
@@ -1242,7 +1242,7 @@ export interface MlbGameChangesRow {
   teams_home_is_winner?: boolean | null;
   /** Whether the home team is a split squad. Schema `logical`. */
   teams_home_split_squad?: boolean | null;
-  /** Home team's series number. Schema `double`. */
+  /** Home team's series number. Schema `integer`. */
   teams_home_series_number?: number | null;
   /** MLBAM venue ID. Schema `integer` (an id). */
   venue_id?: string | null;
@@ -1308,7 +1308,7 @@ export interface MlbGamePaceRow {
   total_games?: number | null;
   /** Total number of seven-inning games played (including doubleheader games). Schema `integer`. */
   total7_inn_games?: number | null;
-  /** Total number of nine-inning games played in the sample period. Schema `double`. */
+  /** Total number of nine-inning games played in the sample period. Schema `integer`. */
   total9_inn_games?: number | null;
   /** Total extra-inning games. Schema `integer`. */
   total_extra_inn_games?: number | null;
@@ -1332,7 +1332,7 @@ export interface MlbGamePaceRow {
   time_per7_inn_game_without_extra_inn?: string | null;
   /** Number of nine-inning games that were called or suspended before completing nine full innings. Schema `integer`. */
   total9_inn_games_completed_early?: number | null;
-  /** Number of nine-inning games completed without requiring extra innings. Schema `double`. */
+  /** Number of nine-inning games completed without requiring extra innings. Schema `integer`. */
   total9_inn_games_without_extra_inn?: number | null;
   /** Total number of nine-inning games that were scheduled in the sample period. Schema `integer`. */
   total9_inn_games_scheduled?: number | null;
@@ -1350,7 +1350,7 @@ export interface MlbGamePaceRow {
   sport_link?: string | null;
   /** Calculated total count of seven-inning games as tallied by the MLB Stats API pace portal. Schema `integer`. */
   pr_portal_calculated_fields_total7_inn_games?: number | null;
-  /** Calculated total count of nine-inning games as tallied by the MLB Stats API pace portal. Schema `double`. */
+  /** Calculated total count of nine-inning games as tallied by the MLB Stats API pace portal. Schema `integer`. */
   pr_portal_calculated_fields_total9_inn_games?: number | null;
   /** Portal-calculated total extra-inning games. Schema `integer`. */
   pr_portal_calculated_fields_total_extra_inn_games?: number | null;
@@ -1362,11 +1362,11 @@ export interface MlbGamePaceRow {
   pr_portal_calculated_fields_time_per_extra_inn_game?: string | null;
   /** Average elapsed clock time per seven-inning game formatted as hours and minutes. Schema `character`. */
   time_per7_inn_game?: string | null;
-  /** Total number of seven-inning games that were scheduled in the sample period. Schema `double`. */
+  /** Total number of seven-inning games that were scheduled in the sample period. Schema `integer`. */
   total7_inn_games_scheduled?: number | null;
-  /** Number of seven-inning games completed without requiring extra innings. Schema `double`. */
+  /** Number of seven-inning games completed without requiring extra innings. Schema `integer`. */
   total7_inn_games_without_extra_inn?: number | null;
-  /** Number of seven-inning games that were called or completed before the full seven innings were played. Schema `double`. */
+  /** Number of seven-inning games that were called or completed before the full seven innings were played. Schema `integer`. */
   total7_inn_games_completed_early?: number | null;
 }
 
@@ -1468,11 +1468,11 @@ export interface MlbHomeRunDerbyRow {
   is_player?: boolean | null;
   /** Whether the player profile is verified. Schema `logical`. */
   is_verified?: boolean | null;
-  /** Year the player was drafted. Schema `double`. */
+  /** Year the player was drafted. Schema `integer`. */
   draft_year?: number | null;
   /** Phonetic name pronunciation. Schema `character`. */
   pronunciation?: string | null;
-  /** Schema `character`. */
+  /** Nested list of the player's stat blocks, each labeled with a stat type and stat group, such as metric averages for hitting. Schema `character`. */
   stats?: string | null;
   /** MLB debut date (YYYY-MM-DD). Schema `character`. */
   mlb_debut_date?: string | null;
@@ -1496,8 +1496,8 @@ export interface MlbHomeRunDerbyRow {
   strike_zone_top?: number | null;
   /** Bottom of the player's strike zone (feet). Schema `double`. */
   strike_zone_bottom?: number | null;
-  /** The MLB Stats API numeric identifier for the spring training league of the player's current team. Schema `double` (an id). */
-  current_team_spring_league_id?: string | number | null;
+  /** The MLB Stats API numeric identifier for the spring training league of the player's current team. Schema `integer` (an id). */
+  current_team_spring_league_id?: string | null;
   /** The full name of the spring training league (e.g., 'Cactus League') for the player's current team. Schema `character`. */
   current_team_spring_league_name?: string | null;
   /** The MLB Stats API relative URL linking to the spring training league resource for the player's current team. Schema `character`. */
@@ -1520,8 +1520,8 @@ export interface MlbHomeRunDerbyRow {
   current_team_venue_name?: string | null;
   /** The MLB Stats API relative URL linking to the regular-season venue resource for the player's current team. Schema `character`. */
   current_team_venue_link?: string | null;
-  /** The MLB Stats API numeric identifier for the spring training ballpark used by the player's current team. Schema `double` (an id). */
-  current_team_spring_venue_id?: string | number | null;
+  /** The MLB Stats API numeric identifier for the spring training ballpark used by the player's current team. Schema `integer` (an id). */
+  current_team_spring_venue_id?: string | null;
   /** The MLB Stats API relative URL linking to the spring training venue resource for the player's current team. Schema `character`. */
   current_team_spring_venue_link?: string | null;
   /** The three-letter internal team code used by MLB in legacy data systems and some API references. Schema `character`. */
@@ -1542,8 +1542,8 @@ export interface MlbHomeRunDerbyRow {
   current_team_league_name?: string | null;
   /** The MLB Stats API relative URL linking to the league resource for the player's current team. Schema `character`. */
   current_team_league_link?: string | null;
-  /** The MLB Stats API numeric identifier for the division in which the player's current team competes. Schema `double` (an id). */
-  current_team_division_id?: string | number | null;
+  /** The MLB Stats API numeric identifier for the division in which the player's current team competes. Schema `integer` (an id). */
+  current_team_division_id?: string | null;
   /** The full name of the division in which the player's current team competes (e.g., 'American League East'). Schema `character`. */
   current_team_division_name?: string | null;
   /** The MLB Stats API relative URL linking to the division resource for the player's current team. Schema `character`. */
@@ -1584,8 +1584,8 @@ export interface MlbHomeRunDerbyRow {
   name_matrilineal?: string | null;
   /** The name of the parent major-league organization for the player's current team. Schema `character`. */
   current_team_parent_org_name?: string | null;
-  /** The MLB Stats API numeric identifier for the parent organization (major-league affiliate) of the player's current team. Schema `double` (an id). */
-  current_team_parent_org_id?: string | number | null;
+  /** The MLB Stats API numeric identifier for the parent organization (major-league affiliate) of the player's current team. Schema `integer` (an id). */
+  current_team_parent_org_id?: string | null;
 }
 
 /**
@@ -1636,11 +1636,11 @@ export interface MlbHomeRunDerbyBracketRow {
   is_player?: boolean | null;
   /** Whether the player profile is verified. Schema `logical`. */
   is_verified?: boolean | null;
-  /** Year the player was drafted. Schema `double`. */
+  /** Year the player was drafted. Schema `integer`. */
   draft_year?: number | null;
   /** Phonetic name pronunciation. Schema `character`. */
   pronunciation?: string | null;
-  /** Schema `character`. */
+  /** Nested list of the player's stat entries, labeled by stat type and stat group, such as type `metricAverages` in group `hitting`. Schema `character`. */
   stats?: string | null;
   /** MLB debut date (YYYY-MM-DD). Schema `character`. */
   mlb_debut_date?: string | null;
@@ -1664,8 +1664,8 @@ export interface MlbHomeRunDerbyBracketRow {
   strike_zone_top?: number | null;
   /** Bottom of the player's strike zone (feet). Schema `double`. */
   strike_zone_bottom?: number | null;
-  /** MLB Stats API identifier for the spring training league of the participant's current team. Schema `double` (an id). */
-  current_team_spring_league_id?: string | number | null;
+  /** MLB Stats API identifier for the spring training league of the participant's current team. Schema `integer` (an id). */
+  current_team_spring_league_id?: string | null;
   /** Full name of the spring training league the participant's team belongs to. Schema `character`. */
   current_team_spring_league_name?: string | null;
   /** Relative URL path to the spring training league resource in the MLB Stats API. Schema `character`. */
@@ -1688,8 +1688,8 @@ export interface MlbHomeRunDerbyBracketRow {
   current_team_venue_name?: string | null;
   /** Relative URL path to the current team's home venue resource in the MLB Stats API. Schema `character`. */
   current_team_venue_link?: string | null;
-  /** MLB Stats API identifier for the spring training ballpark used by the participant's team. Schema `double` (an id). */
-  current_team_spring_venue_id?: string | number | null;
+  /** MLB Stats API identifier for the spring training ballpark used by the participant's team. Schema `integer` (an id). */
+  current_team_spring_venue_id?: string | null;
   /** Relative URL path to the spring training venue resource in the MLB Stats API. Schema `character`. */
   current_team_spring_venue_link?: string | null;
   /** Short internal code used by MLB to identify the participant's current team in system contexts. Schema `character`. */
@@ -1710,8 +1710,8 @@ export interface MlbHomeRunDerbyBracketRow {
   current_team_league_name?: string | null;
   /** Relative URL path to the league resource for the participant's current team in the MLB Stats API. Schema `character`. */
   current_team_league_link?: string | null;
-  /** MLB Stats API identifier for the division the participant's current team belongs to. Schema `double` (an id). */
-  current_team_division_id?: string | number | null;
+  /** MLB Stats API identifier for the division the participant's current team belongs to. Schema `integer` (an id). */
+  current_team_division_id?: string | null;
   /** Full name of the division the participant's current team belongs to (e.g., AL East). Schema `character`. */
   current_team_division_name?: string | null;
   /** Relative URL path to the participant's current team's division resource in the MLB Stats API. Schema `character`. */
@@ -1752,8 +1752,8 @@ export interface MlbHomeRunDerbyBracketRow {
   name_matrilineal?: string | null;
   /** Name of the parent MLB organization for the participant's current team. Schema `character`. */
   current_team_parent_org_name?: string | null;
-  /** MLB Stats API identifier for the parent MLB organization of the participant's current team, relevant for minor league affiliates. Schema `double` (an id). */
-  current_team_parent_org_id?: string | number | null;
+  /** MLB Stats API identifier for the parent MLB organization of the participant's current team, relevant for minor league affiliates. Schema `integer` (an id). */
+  current_team_parent_org_id?: string | null;
 }
 
 /**
@@ -1804,11 +1804,11 @@ export interface MlbHomeRunDerbyPoolRow {
   is_player?: boolean | null;
   /** Whether the player profile is verified. Schema `logical`. */
   is_verified?: boolean | null;
-  /** Year the player was drafted. Schema `double`. */
+  /** Year the player was drafted. Schema `integer`. */
   draft_year?: number | null;
   /** Phonetic name pronunciation. Schema `character`. */
   pronunciation?: string | null;
-  /** Schema `character`. */
+  /** Nested list of the player's stat entries, each labeled with a stat type such as `metricAverages` and a stat group such as `hitting`. Schema `character`. */
   stats?: string | null;
   /** MLB debut date (YYYY-MM-DD). Schema `character`. */
   mlb_debut_date?: string | null;
@@ -1832,8 +1832,8 @@ export interface MlbHomeRunDerbyPoolRow {
   strike_zone_top?: number | null;
   /** Bottom of the player's strike zone (feet). Schema `double`. */
   strike_zone_bottom?: number | null;
-  /** The MLB Stats API numeric identifier for the spring training league of the pool participant's current team. Schema `double` (an id). */
-  current_team_spring_league_id?: string | number | null;
+  /** The MLB Stats API numeric identifier for the spring training league of the pool participant's current team. Schema `integer` (an id). */
+  current_team_spring_league_id?: string | null;
   /** The full name of the spring training league for the pool participant's current team. Schema `character`. */
   current_team_spring_league_name?: string | null;
   /** The MLB Stats API relative URL linking to the spring training league resource for the pool participant's current team. Schema `character`. */
@@ -1856,8 +1856,8 @@ export interface MlbHomeRunDerbyPoolRow {
   current_team_venue_name?: string | null;
   /** The MLB Stats API relative URL linking to the regular-season venue resource for the pool participant's current team. Schema `character`. */
   current_team_venue_link?: string | null;
-  /** The MLB Stats API numeric identifier for the spring training ballpark used by the pool participant's current team. Schema `double` (an id). */
-  current_team_spring_venue_id?: string | number | null;
+  /** The MLB Stats API numeric identifier for the spring training ballpark used by the pool participant's current team. Schema `integer` (an id). */
+  current_team_spring_venue_id?: string | null;
   /** The MLB Stats API relative URL linking to the spring training venue resource for the pool participant's current team. Schema `character`. */
   current_team_spring_venue_link?: string | null;
   /** The three-letter internal team code used by MLB for the pool participant's team in legacy data systems. Schema `character`. */
@@ -1878,8 +1878,8 @@ export interface MlbHomeRunDerbyPoolRow {
   current_team_league_name?: string | null;
   /** The MLB Stats API relative URL linking to the league resource for the pool participant's current team. Schema `character`. */
   current_team_league_link?: string | null;
-  /** The MLB Stats API numeric identifier for the division in which the pool participant's current team competes. Schema `double` (an id). */
-  current_team_division_id?: string | number | null;
+  /** The MLB Stats API numeric identifier for the division in which the pool participant's current team competes. Schema `integer` (an id). */
+  current_team_division_id?: string | null;
   /** The full name of the division in which the pool participant's current team competes (e.g., 'National League West'). Schema `character`. */
   current_team_division_name?: string | null;
   /** The MLB Stats API relative URL linking to the division resource for the pool participant's current team. Schema `character`. */
@@ -1920,8 +1920,8 @@ export interface MlbHomeRunDerbyPoolRow {
   name_matrilineal?: string | null;
   /** The name of the parent major-league organization for the pool participant's current team. Schema `character`. */
   current_team_parent_org_name?: string | null;
-  /** The MLB Stats API numeric identifier for the parent organization of the pool participant's current team. Schema `double` (an id). */
-  current_team_parent_org_id?: string | number | null;
+  /** The MLB Stats API numeric identifier for the parent organization of the pool participant's current team. Schema `integer` (an id). */
+  current_team_parent_org_id?: string | null;
 }
 
 /**
@@ -1956,7 +1956,7 @@ export interface MlbLeaguesRow {
   link?: string | null;
   /** League abbreviation as the source lists it (e.g. NFL). Schema `character`. */
   abbreviation?: string | null;
-  /** Schema `character`. */
+  /** Short form of the league name, such as American. Schema `character`. */
   name_short?: string | null;
   /** A string describing the current phase of the league's season (e.g., 'inProgress', 'offseason', 'preseason'). Schema `character`. */
   season_state?: string | null;
@@ -1964,21 +1964,21 @@ export interface MlbLeaguesRow {
   has_wild_card?: boolean | null;
   /** Boolean flag indicating whether this league divides its season into two halves with separate standings (as used historically in some minor leagues). Schema `logical`. */
   has_split_season?: boolean | null;
-  /** The total number of regular-season games scheduled per team in this league for the given season. Schema `double`. */
+  /** The total number of regular-season games scheduled per team in this league for the given season. Schema `integer`. */
   num_games?: number | null;
   /** Boolean flag indicating whether this league uses a playoff points system to determine postseason seeding. Schema `logical`. */
   has_playoff_points?: boolean | null;
-  /** Number of teams the player appeared for. Schema `double`. */
+  /** Number of teams the player appeared for. Schema `integer`. */
   num_teams?: number | null;
-  /** The number of wild card berths available for postseason entry in this league for the given season. Schema `double`. */
+  /** The number of wild card berths available for postseason entry in this league for the given season. Schema `integer`. */
   num_wildcard_teams?: number | null;
   /** Season year. Schema `character`. */
   season?: string | null;
   /** The organizational code identifying the parent body (e.g., 'MLB') governing this league within the MLB Stats API hierarchy. Schema `character`. */
   org_code?: string | null;
-  /** Schema `logical`. */
+  /** True when the league uses conferences to group its teams. Schema `logical`. */
   conferences_in_use?: boolean | null;
-  /** Schema `logical`. */
+  /** True when the league uses divisions to group its teams. Schema `logical`. */
   divisions_in_use?: boolean | null;
   /** Display sort order for the sport. Schema `integer`. */
   sort_order?: number | null;
@@ -2024,8 +2024,8 @@ export interface MlbLeaguesRow {
   season_date_info_qualifier_plate_appearances?: number | null;
   /** Outs pitched per game needed to qualify. Schema `double`. */
   season_date_info_qualifier_outs_pitched?: number | null;
-  /** Sport MLBAM ID. Schema `double` (an id). */
-  sport_id?: string | number | null;
+  /** Sport MLBAM ID. Schema `integer` (an id). */
+  sport_id?: string | null;
   /** API link to the sport. Schema `character`. */
   sport_link?: string | null;
 }
@@ -2164,7 +2164,7 @@ export interface MlbPeopleRow {
   birth_state_province?: string | null;
   /** Player middle name. Schema `character`. */
   middle_name?: string | null;
-  /** Year the player was drafted. Schema `double`. */
+  /** Year the player was drafted. Schema `integer`. */
   draft_year?: number | null;
 }
 
@@ -2258,7 +2258,7 @@ export interface MlbPersonRow {
  * One row of `sdv.mlb.mlb_person_game_stats({ parsed: true })` (returns schema `native/mlb/person_game_stats`, verified on a real sdv-py capture).
  */
 export interface MlbPersonGameStatsRow {
-  /** Total number of splits in the leaderboard. Schema `double`. */
+  /** Total number of splits in the leaderboard. Schema `integer`. */
   total_splits?: number | null;
   /** Serialized list of statistical exemptions or special-case flags applied to this player's game-log splits. Schema `character`. */
   exemptions?: string | null;
@@ -2352,8 +2352,8 @@ export interface MlbPlayByPlayRow {
   matchup_pitch_hand_code?: string | null;
   /** The human-readable description of the pitcher's throwing arm for this matchup (e.g., 'Left', 'Right'). Schema `character`. */
   matchup_pitch_hand_description?: string | null;
-  /** The MLB Stats API (MLBAM) numeric identifier for the runner on first base after the play concluded. Schema `double` (an id). */
-  matchup_post_on_first_id?: string | number | null;
+  /** The MLB Stats API (MLBAM) numeric identifier for the runner on first base after the play concluded. Schema `integer` (an id). */
+  matchup_post_on_first_id?: string | null;
   /** The full name of the baserunner on first base after the play concluded, if applicable. Schema `character`. */
   matchup_post_on_first_full_name?: string | null;
   /** The MLB Stats API relative URL linking to the player resource of the runner on first base after the play. Schema `character`. */
@@ -2368,14 +2368,14 @@ export interface MlbPlayByPlayRow {
   matchup_splits_pitcher?: string | null;
   /** A string describing the baserunner configuration applicable to the batter's situational split for this plate appearance. Schema `character`. */
   matchup_splits_men_on_base?: string | null;
-  /** The MLB Stats API (MLBAM) numeric identifier for the runner on second base after the play concluded. Schema `double` (an id). */
-  matchup_post_on_second_id?: string | number | null;
+  /** The MLB Stats API (MLBAM) numeric identifier for the runner on second base after the play concluded. Schema `integer` (an id). */
+  matchup_post_on_second_id?: string | null;
   /** The full name of the baserunner on second base after the play concluded, if applicable. Schema `character`. */
   matchup_post_on_second_full_name?: string | null;
   /** The MLB Stats API relative URL linking to the player resource of the runner on second base after the play. Schema `character`. */
   matchup_post_on_second_link?: string | null;
-  /** The MLB Stats API (MLBAM) numeric identifier for the runner on third base after the play concluded. Schema `double` (an id). */
-  matchup_post_on_third_id?: string | number | null;
+  /** The MLB Stats API (MLBAM) numeric identifier for the runner on third base after the play concluded. Schema `integer` (an id). */
+  matchup_post_on_third_id?: string | null;
   /** The full name of the baserunner on third base after the play concluded, if applicable. Schema `character`. */
   matchup_post_on_third_full_name?: string | null;
   /** The MLB Stats API relative URL linking to the player resource of the runner on third base after the play. Schema `character`. */
@@ -2386,8 +2386,8 @@ export interface MlbPlayByPlayRow {
   review_details_in_progress?: boolean | null;
   /** The type of review mechanism applied to this play (e.g., 'managerChallenge', 'umpireReview'). Schema `character`. */
   review_details_review_type?: string | null;
-  /** The MLB Stats API numeric identifier for the team that initiated the manager's challenge review on this play. Schema `double` (an id). */
-  review_details_challenge_team_id?: string | number | null;
+  /** The MLB Stats API numeric identifier for the team that initiated the manager's challenge review on this play. Schema `integer` (an id). */
+  review_details_challenge_team_id?: string | null;
 }
 
 /**
@@ -2526,7 +2526,7 @@ export interface MlbSchedulePostseasonSeriesRow {
   total_games?: number | null;
   /** Games currently in progress on the date. Schema `integer`. */
   total_games_in_progress?: number | null;
-  /** Schema `character`. */
+  /** List of game records in the postseason series, stored as text, each with fields such as `gamePk`, `gameGuid` and `link`. Schema `character`. */
   games?: string | null;
   /** Display sort order for the sport. Schema `integer`. */
   sort_order?: number | null;
@@ -2822,7 +2822,7 @@ export interface MlbSportPlayersRow {
   is_player?: boolean | null;
   /** Whether the player profile is verified. Schema `logical`. */
   is_verified?: boolean | null;
-  /** Year the player was drafted. Schema `double`. */
+  /** Year the player was drafted. Schema `integer`. */
   draft_year?: number | null;
   /** MLB debut date (YYYY-MM-DD). Schema `character`. */
   mlb_debut_date?: string | null;
@@ -3008,8 +3008,8 @@ export interface MlbTeamAffiliatesRow {
   club_name?: string | null;
   /** Whether the player is currently active. Schema `logical`. */
   active?: boolean | null;
-  /** Spring league MLBAM ID. Schema `double` (an id). */
-  spring_league_id?: string | number | null;
+  /** Spring league MLBAM ID. Schema `integer` (an id). */
+  spring_league_id?: string | null;
   /** Spring league name. Schema `character`. */
   spring_league_name?: string | null;
   /** API link to the spring league. Schema `character`. */
@@ -3022,18 +3022,18 @@ export interface MlbTeamAffiliatesRow {
   venue_name?: string | null;
   /** API link to the venue. Schema `character`. */
   venue_link?: string | null;
-  /** Spring training venue MLBAM ID. Schema `double` (an id). */
-  spring_venue_id?: string | number | null;
+  /** Spring training venue MLBAM ID. Schema `integer` (an id). */
+  spring_venue_id?: string | null;
   /** API link to the spring venue. Schema `character`. */
   spring_venue_link?: string | null;
-  /** League MLBAM ID. Schema `double` (an id). */
-  league_id?: string | number | null;
+  /** League MLBAM ID. Schema `integer` (an id). */
+  league_id?: string | null;
   /** League name. Schema `character`. */
   league_name?: string | null;
   /** API link to the league. Schema `character`. */
   league_link?: string | null;
-  /** Division MLBAM ID. Schema `double` (an id). */
-  division_id?: string | number | null;
+  /** Division MLBAM ID. Schema `integer` (an id). */
+  division_id?: string | null;
   /** Division name. Schema `character`. */
   division_name?: string | null;
   /** API link to the division. Schema `character`. */
@@ -3046,8 +3046,8 @@ export interface MlbTeamAffiliatesRow {
   sport_name?: string | null;
   /** Parent organization name. Schema `character`. */
   parent_org_name?: string | null;
-  /** Parent organization MLBAM ID. Schema `double` (an id). */
-  parent_org_id?: string | number | null;
+  /** Parent organization MLBAM ID. Schema `integer` (an id). */
+  parent_org_id?: string | null;
 }
 
 /**
@@ -3140,7 +3140,7 @@ export interface MlbTeamAlumniRow {
   pitch_hand_description?: string | null;
   /** State or province of birth. Schema `character`. */
   birth_state_province?: string | null;
-  /** Year the player was drafted. Schema `double`. */
+  /** Year the player was drafted. Schema `integer`. */
   draft_year?: number | null;
   /** Date of last MLB game played. Schema `character`. */
   last_played_date?: string | null;
@@ -3254,8 +3254,8 @@ export interface MlbTeamsHistoryRow {
   venue_name?: string | null;
   /** API link to the venue. Schema `character`. */
   venue_link?: string | null;
-  /** Spring training venue MLBAM ID. Schema `double` (an id). */
-  spring_venue_id?: string | number | null;
+  /** Spring training venue MLBAM ID. Schema `integer` (an id). */
+  spring_venue_id?: string | null;
   /** API link to the spring venue. Schema `character`. */
   spring_venue_link?: string | null;
   /** League MLBAM ID. Schema `integer` (an id). */
@@ -3436,8 +3436,8 @@ export interface MlbWinProbabilityRow {
   matchup_pitch_hand_code?: string | null;
   /** The human-readable description of the pitcher's throwing arm for this win-probability matchup row. Schema `character`. */
   matchup_pitch_hand_description?: string | null;
-  /** The MLB Stats API (MLBAM) numeric identifier for the runner on first base after the play in this win-probability row. Schema `double` (an id). */
-  matchup_post_on_first_id?: string | number | null;
+  /** The MLB Stats API (MLBAM) numeric identifier for the runner on first base after the play in this win-probability row. Schema `integer` (an id). */
+  matchup_post_on_first_id?: string | null;
   /** The full name of the runner occupying first base at the conclusion of the play in this win-probability row. Schema `character`. */
   matchup_post_on_first_full_name?: string | null;
   /** The MLB Stats API relative URL linking to the player resource of the runner on first base after the play. Schema `character`. */
@@ -3456,14 +3456,14 @@ export interface MlbWinProbabilityRow {
   leverage_index?: number | null;
   /** A numeric score quantifying the dramatic significance of this play within the game, based on win-probability swing and game leverage. Schema `double`. */
   drama_index?: number | null;
-  /** The MLB Stats API (MLBAM) numeric identifier for the runner on second base after the play in this win-probability row. Schema `double` (an id). */
-  matchup_post_on_second_id?: string | number | null;
+  /** The MLB Stats API (MLBAM) numeric identifier for the runner on second base after the play in this win-probability row. Schema `integer` (an id). */
+  matchup_post_on_second_id?: string | null;
   /** The full name of the runner occupying second base at the conclusion of the play in this win-probability row. Schema `character`. */
   matchup_post_on_second_full_name?: string | null;
   /** The MLB Stats API relative URL linking to the player resource of the runner on second base after the play. Schema `character`. */
   matchup_post_on_second_link?: string | null;
-  /** The MLB Stats API (MLBAM) numeric identifier for the runner on third base after the play in this win-probability row. Schema `double` (an id). */
-  matchup_post_on_third_id?: string | number | null;
+  /** The MLB Stats API (MLBAM) numeric identifier for the runner on third base after the play in this win-probability row. Schema `integer` (an id). */
+  matchup_post_on_third_id?: string | null;
   /** The full name of the runner occupying third base at the conclusion of the play in this win-probability row. Schema `character`. */
   matchup_post_on_third_full_name?: string | null;
   /** The MLB Stats API relative URL linking to the player resource of the runner on third base after the play. Schema `character`. */
@@ -3474,6 +3474,6 @@ export interface MlbWinProbabilityRow {
   review_details_in_progress?: boolean | null;
   /** The type of review mechanism applied to this play in the win-probability feed (e.g., 'managerChallenge', 'umpireReview'). Schema `character`. */
   review_details_review_type?: string | null;
-  /** The MLB Stats API numeric identifier for the team that initiated a replay challenge on this win-probability play. Schema `double` (an id). */
-  review_details_challenge_team_id?: string | number | null;
+  /** The MLB Stats API numeric identifier for the team that initiated a replay challenge on this win-probability play. Schema `integer` (an id). */
+  review_details_challenge_team_id?: string | null;
 }

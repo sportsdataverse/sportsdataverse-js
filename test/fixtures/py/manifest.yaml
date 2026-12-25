@@ -173,6 +173,8 @@ nhl_stats_rest:
   py/nhl_stats_rest/stats_rest_team_summary_2024.json.gz: team_report
 mlb_statcast:
   py/mlb_statcast/leaderboard_catcher_stance.csv: leaderboard_catcher_stance
+  py/mlb_statcast/leaderboard_fielding_run_value.html: leaderboard_fielding_run_value
+  py/mlb_statcast/leaderboard_park_factors.html: leaderboard_park_factors
   py/mlb_statcast/gamefeed.json: gamefeed
   py/mlb_statcast/schedule.json: schedule
 on3:
@@ -550,3 +552,8 @@ fox:
   fox/cbk_event_data_pbp_first_half.json: event_data
 yahoo:
   yahoo/shangrila_season_stats_football_passing_ncaaf.json: season_stats_football_passing_ncaaf
+  yahoo/playbook_golf_tournament.json: playbook_golf_tournament
+  yahoo/tennis_matches_by_date_20260701.json: tennis_matches_by_date
+  yahoo/tennis_tournament_wimbledon_2026.json: tennis_tournament
+  yahoo/tennis_tournaments_by_date_20260701.json: tennis_tournaments_by_date
+  yahoo/tennis_tournaments_by_date_20261014.json: tennis_tournaments_by_date

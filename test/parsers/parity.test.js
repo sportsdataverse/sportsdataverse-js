@@ -150,6 +150,7 @@ const PRIMARY_FRAME = {
   // sdv-py's yahoo parsers return one frame per `data` collection / editorial
   // collection; the JS parser returns the one its endpoint is about.
   parse_yahoo_stats: 'leagues',
+  playbook_golf_tournament: 'events', // by endpoint: a tournament has no `leagues`
   parse_yahoo_scores_scoreboard: 'games',
   parse_yahoo_scores_boxscore: 'player_stats',
 };
@@ -267,7 +268,8 @@ for (const [family, fixtures] of Object.entries(manifest)) {
         // a fixed default sub-frame; a `default: null` parser returns py's own shape
         const dflt = MULTI_TABLE_SECTIONS[def.parser]?.default;
         if (dflt && Array.isArray(out)) py = py[dflt];
-        if (def.parser in PRIMARY_FRAME) py = py[PRIMARY_FRAME[def.parser]];
+        const primary = PRIMARY_FRAME[short] ?? PRIMARY_FRAME[def.parser];
+        if (primary) py = py[primary];
 
         if (ref) {
           def.returnsSchema.should.equal(ref);

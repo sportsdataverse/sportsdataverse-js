@@ -24,11 +24,11 @@ their public exports by category.
 | [producers](/docs/utilities/producers) | 29 | 2 |
 | [discovery](/docs/utilities/discovery) | 9 | 1 |
 | [transforms](/docs/utilities/transforms) | 12 | 2 |
-| [http-core](/docs/utilities/http-core) | 62 | 8 |
+| [http-core](/docs/utilities/http-core) | 63 | 8 |
 | [errors](/docs/utilities/errors) | 8 | 1 |
 | [config](/docs/utilities/config) | 10 | 1 |
 
-209 exports in 20 modules (tools/codegen/utilities.yaml).
+210 exports in 20 modules (tools/codegen/utilities.yaml).
 <!-- /gen:status -->
 
 **Generator step:** `generate.mjs` reads `utilities.yaml`, looks each export's signature up in

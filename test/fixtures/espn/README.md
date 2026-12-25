@@ -60,7 +60,7 @@ regular season (71 games, 1,822 points).
 ## Core v2, Site v2 and Web v3 parser captures (\*.json.gz) and core_v2_oracle.json.gz
 
 sportsdataverse-py's real captures (`tests/fixtures/espn/` at
-`3fa88e8fe803ecd8bad145dc05a7e02247d70789`, the vendor pin; captured 2026-12-05 and 2026-12-15 for
+`4a8bc29cd5ca9ee38d16bfec758a5428505e203d`, the vendor pin; captured 2026-12-05 and 2026-12-15 for
 sdv-py #1520 / #1540 / #1676, `transactions_nba` earlier; URLs in that directory's README), each file byte for byte,
 gzipped (`gzip -9 -n`). The `statistics_league_*` and `team_depthcharts_*` captures were
 trimmed by sdv-py of every `links`, `logos` and `headshot` key, which no parser reads.
@@ -81,6 +81,7 @@ trimmed by sdv-py of every `links`, `logos` and `headshot` key, which no parser 
 | `transactions_nba` (25 rows), `transactions_nfl` (6 rows) | `parse_transactions` |
 | `athlete_bio_nba` (team history and awards) | `parse_athlete_bio` |
 | `event_competitor_record_nba` (5 records) | `parse_items` |
+| `summary_afl`, `summary_rugby_180659`, `summary_rugby_league_3` (`{australian_football/afl,rugby/180659,rugby_league/3}/site-v2/summary.json`) | `parse_summary_boxscore_player`, `parse_summary_boxscore_team` |
 
 `core_v2_oracle.json.gz` is sdv-py's output of each parser on each capture (every row,
 column and warning), written by `tools/parity/espn_core_v2_oracle.py` at the vendor pin;
@@ -98,3 +99,12 @@ PGA and LIV playoffs (2024 Sony Open, LIV Hong Kong), split-tee starts and a no-
 (LIV Houston). `oracle.json.gz` is sdv-py's `parse_golf_leaderboard` output on each one,
 written by `tools/parity/golf_oracle.py` at the vendor pin; `test/parsers/golf.test.js`
 holds `parse_leaderboard` to it cell by cell. Regenerate it when the pin moves.
+
+## tennis/
+
+sportsdataverse-py's real ESPN `tourschedule` captures (`tests/fixtures/espn/tennis/{atp,wta}/site-v2/tourschedule.json`
+at `4a8bc29cd5ca9ee38d16bfec758a5428505e203d`; `/apis/site/v2/sports/tennis/{atp,wta}/tourschedule?season=2026`, captured
+2026-12-22 and trimmed by sdv-py to 3 tournaments), each file byte for byte, gzipped (`gzip -9 -n`) and renamed
+`tourschedule_<league>.json.gz`. `oracle.json.gz` is sdv-py's `parse_tennis_tourschedule` output on each one, written by
+`tools/parity/tennis_oracle.py` at the vendor pin; `test/parsers/tennis.test.js` holds `parse_tourschedule` to it
+cell by cell. Regenerate it when the pin moves.

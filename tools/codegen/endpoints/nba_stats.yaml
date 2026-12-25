@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@3fa88e8fe803ecd8bad145dc05a7e02247d70789
+# VENDORED from sportsdataverse/sportsdataverse-py@4a8bc29cd5ca9ee38d16bfec758a5428505e203d
 # tools/codegen/endpoints/nba_stats.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/nba_stats.yaml; shared changes land in sdv-py first.
@@ -1505,6 +1505,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashlineups
   returns_schema: native/nba_stats/leaguedashlineups
@@ -1757,6 +1762,11 @@ endpoints:
     name: weight_nullable
     query_key: Weight
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashplayerbiostats
   returns_schema: native/nba_stats/leaguedashplayerbiostats
@@ -1921,6 +1931,11 @@ endpoints:
     name: weight_nullable
     query_key: Weight
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashplayerclutch
   returns_schema: native/nba_stats/leaguedashplayerclutch
@@ -2072,6 +2087,11 @@ endpoints:
   - default: ''
     name: weight_nullable
     query_key: Weight
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashplayerptshot
@@ -2229,6 +2249,11 @@ endpoints:
     name: weight_nullable
     query_key: Weight
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashplayershotlocations
   returns_schema: native/nba_stats/leaguedashplayershotlocations
@@ -2385,6 +2410,11 @@ endpoints:
     name: weight_nullable
     query_key: Weight
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashplayerstats
   returns_schema: native/nba_stats/leaguedashplayerstats
@@ -2521,6 +2551,11 @@ endpoints:
     name: weight_nullable
     query_key: Weight
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashptdefend
   returns_schema: native/nba_stats/leaguedashptdefend
@@ -2653,6 +2688,11 @@ endpoints:
     name: weight_nullable
     query_key: Weight
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashptstats
   short: leaguedashptstats
@@ -2747,6 +2787,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashptteamdefend
@@ -2888,6 +2933,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashteamclutch
   returns_schema: native/nba_stats/leaguedashteamclutch
@@ -3003,6 +3053,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashteamptshot
@@ -3136,6 +3191,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashteamshotlocations
   returns_schema: native/nba_stats/leaguedashteamshotlocations
@@ -3267,6 +3327,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguedashteamstats
@@ -3792,6 +3857,11 @@ endpoints:
     name: weight_nullable
     query_key: Weight
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguehustlestatsplayer
   returns_schema: native/nba_stats/leaguehustlestatsplayer
@@ -3903,6 +3973,11 @@ endpoints:
   - default: ''
     name: weight_nullable
     query_key: Weight
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leaguehustlestatsteam
@@ -4159,6 +4234,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/leagueplayerondetails
@@ -4850,6 +4930,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/playerdashboardbygeneralsplits
   returns_schema: native/nba_stats/playerdashboardbygeneralsplits
@@ -5062,6 +5147,11 @@ endpoints:
     name: vs_division
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/playerdashboardbyopponent
   returns_schema: native/nba_stats/playerdashboardbyopponent
@@ -5167,6 +5257,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/playerdashboardbyshootingsplits
@@ -5458,6 +5553,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/playerdashptpass
   returns_schema: native/nba_stats/playerdashptpass
@@ -5543,6 +5643,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/playerdashptreb
@@ -5713,6 +5818,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/playerdashptshots
@@ -5897,7 +6007,7 @@ endpoints:
     type: str
   - default: null
     name: oppteamid
-    query_key: OppTeamID
+    query_key: OpponentTeamID
     type: str
   - default: ''
     name: outcome_nullable
@@ -5949,6 +6059,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/playergamelogs
@@ -6386,6 +6501,38 @@ endpoints:
   returns_schema: native/nba_stats/playerindex
   short: playerindex
   summary: GET /stats/playerindex
+- example_args:
+    league_id: '00'
+    season_all: 2026-27
+  extra_params:
+  - default: '00'
+    name: league_id
+    query_key: LeagueID
+    type: str
+  - default: '2147483647'
+    name: number_of_games
+    query_key: NumberOfGames
+    type: str
+  - default: '1628378'
+    name: player_id
+    query_key: PlayerID
+    type: str
+  - default: null
+    description: 'Season label, e.g. ``2026-27``. Defaults at call time to the season still to be played: the new one from August. A finished season answers no rows.'
+    name: season_all
+    query_key: Season
+    transform: season_latest_with_data
+    type: str
+  - default: Regular Season
+    description: 'Season type, a label: ``Regular Season``, ``Pre Season``, ``Playoffs``, ``PlayIn`` or ``All Star`` (each endpoint takes a subset). Not ESPN''s numeric code: ``3`` is HTTP 400. A default season follows it: ``Playoffs`` / ``PlayIn`` roll over in May (NBA, G League), ``All Star`` in March (NBA).'
+    name: season_type_all_star
+    query_key: SeasonType
+    type: str
+  parser: parse_nba_stats_result_sets
+  path: /stats/playernextngames
+  returns_schema: native/nba_stats/playernextngames
+  short: playernextngames
+  summary: GET /stats/playernextngames
 - docstring:
     parsed_doc: A dict of DataFrames keyed by result-set name (``SeasonTotalsRegularSeason``, ``CareerTotalsRegularSeason``, ``SeasonTotalsPostSeason``, ``CareerTotalsPostSeason``, ``SeasonTotalsAllStarSeason``, ``CareerTotalsAllStarSeason``, ``SeasonTotalsCollegeSeason``, ``CareerTotalsCollegeSeason``, ``SeasonTotalsPreseason``, ``CareerTotalsPreseason``, ``SeasonRankingsRegularSeason``, ``SeasonRankingsPostSeason``, ``SeasonHighs``, ``CareerHighs``, ``NextGame``)
   example_args:
@@ -6737,6 +6884,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/shotchartdetail
   returns_schema: native/nba_stats/shotchartdetail
@@ -7032,6 +7184,11 @@ endpoints:
     name: vs_division
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashboardbyclutch
   returns_schema: native/nba_stats/teamdashboardbyclutch
@@ -7137,6 +7294,11 @@ endpoints:
   - default: ''
     name: vs_division
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashboardbygamesplits
@@ -7244,6 +7406,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashboardbygeneralsplits
   returns_schema: native/nba_stats/teamdashboardbygeneralsplits
@@ -7349,6 +7516,11 @@ endpoints:
   - default: ''
     name: vs_division
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashboardbylastngames
@@ -7456,6 +7628,11 @@ endpoints:
     name: vs_division
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashboardbyopponent
   returns_schema: native/nba_stats/teamdashboardbyopponent
@@ -7561,6 +7738,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashboardbyshootingsplits
@@ -7668,6 +7850,11 @@ endpoints:
     name: vs_division
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashboardbyteamperformance
   returns_schema: native/nba_stats/teamdashboardbyteamperformance
@@ -7773,6 +7960,11 @@ endpoints:
   - default: ''
     name: vs_division
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashboardbyyearoveryear
@@ -7888,6 +8080,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashlineups
   returns_schema: native/nba_stats/teamdashlineups
@@ -7961,6 +8158,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashptpass
@@ -8044,6 +8246,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashptreb
   returns_schema: native/nba_stats/teamdashptreb
@@ -8125,6 +8332,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamdashptshots
@@ -8242,7 +8454,7 @@ endpoints:
     type: str
   - default: '0'
     name: opp_team_id_nullable
-    query_key: OppTeamID
+    query_key: OpponentTeamID
     type: str
   - default: ''
     name: outcome_nullable
@@ -8294,6 +8506,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamgamelogs
@@ -8431,6 +8648,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamplayerdashboard
   returns_schema: native/nba_stats/teamplayerdashboard
@@ -8529,6 +8751,11 @@ endpoints:
     name: vs_division_nullable
     query_key: VsDivision
     type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
+    type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamplayeronoffdetails
   returns_schema: native/nba_stats/teamplayeronoffdetails
@@ -8626,6 +8853,11 @@ endpoints:
   - default: ''
     name: vs_division_nullable
     query_key: VsDivision
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/teamplayeronoffsummary
@@ -8891,6 +9123,11 @@ endpoints:
   - default: ''
     name: ahead_behind_nullable
     query_key: AheadBehind
+    type: str
+  - default: ''
+    description: 'NBA Cup games only, by round: ``Group``, ``East Group A`` to ``C``, ``West Group A`` to ``C``, ``Knockout`` or ``Championship``. Empty (the default) for every game.'
+    name: ist_round_nullable
+    query_key: ISTRound
     type: str
   parser: parse_nba_stats_result_sets
   path: /stats/videodetailsasset
