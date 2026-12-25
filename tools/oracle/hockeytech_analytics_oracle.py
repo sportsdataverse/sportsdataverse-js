@@ -17,25 +17,42 @@ Provenance: sdv-py at HOCKEYTECH_PIN, polars as locked there.
 The ``synthetic_*`` cases are small hand-built frames that exercise edge cases the two
 captured games do not contain (goal-instant epsilon clamp, pulled goalie, line-change
 boundary, overlapping penalties); they are labelled as such and run through the same
-py functions.
+py functions. Real payloads show the rest: ``pwhl_second_players`` (second player, goalie going
+out, bench minor) and ``shot_games`` (three overtimes; penalty shots and a shootout).
 """
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import sys
+import time
+import warnings
 from pathlib import Path
 
 import polars as pl
+import requests
 
+import sportsdataverse.hockeytech._client as HC
 import sportsdataverse.hockeytech._family as F
 from sportsdataverse.hockeytech import _analytics as A
+from sportsdataverse.hockeytech import _leagues as L
 from sportsdataverse.hockeytech import _parsers as P
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from sdv_py_pin import HOCKEYTECH_PIN, pinned_checkout  # noqa: E402
+
+
+def no_network(event, args):
+    """Every case runs on saved payloads: a DNS lookup or a connection stops the run."""
+    if event in ("socket.getaddrinfo", "socket.connect"):
+        # SystemExit, so that sdv-py's `except Exception` can't turn it into a result
+        raise SystemExit(f"oracle tried the network: {event} {args[-1] if event == 'socket.connect' else args[0]}")
+
+
+sys.addaudithook(no_network)
 
 PIN, _ = pinned_checkout(HOCKEYTECH_PIN)
 FIX = ROOT / "test" / "fixtures" / "hockeytech" / "analytics"
@@ -137,8 +154,8 @@ def live_payload(name):
     text = (LIVE / f"{name}.txt").read_text(encoding="utf-8")
     try:
         return json.loads(F_client_strip(text))
-    except Exception:  # plain-text "Feed type access denied." -> hockeytech_api returns None
-        return None
+    except Exception:  # plain-text "Feed type access denied." -> {}; None would make sdv-py fetch it live
+        return {}
 
 
 from sportsdataverse.hockeytech._client import _strip_jsonp as F_client_strip  # noqa: E402
@@ -159,6 +176,59 @@ for lg, gid in LIVE_GAMES.items():
     C[f"live_{lg}_game_shifts"] = frame(fam_lg[f"{lg}_game_shifts"](gid))
     C[f"live_{lg}_player_toi"] = frame(fam_lg[f"{lg}_player_toi"](gid))
     C[f"live_{lg}_game_corsi"] = frame(fam_lg[f"{lg}_game_corsi"](gid))
+
+# --- saved games: three overtimes (AHL), penalty shots + overtime + shootout (OHL) -----------
+second = load("pwhl_second_players")
+C["pwhl_second_players"] = frame(P.parse_pbp(second, game_id=0))
+SHOT_GAMES = {"ahl": 1027696, "ohl": 28455}
+for lg, gid in SHOT_GAMES.items():
+    game = json.loads(gzip.decompress((FIX / "shot_games" / f"{lg}_{gid}.json.gz").read_bytes()))
+    parsed = P.parse_pbp(game["pbp"], pbp_style=L.LEAGUES[lg].pbp_style, game_id=gid)
+    C[f"game_{lg}_{gid}"] = frame(
+        A.enrich_pbp(
+            parsed,
+            lg,
+            gid,
+            meta_payload={"GC": {"Gamesummary": game["summary"]}},
+            shifts_payload={},
+        )
+    )
+
+# --- client + registry -------------------------------------------------------
+JSONP = ['angular.callbacks._0({"a":1});', '([1]);', '{"x":2} ; ', '[1];;\n', "f(1)"]
+C["strip_jsonp"] = {"in": JSONP, "out": [HC._strip_jsonp(t) for t in JSONP]}
+C["ot_period_length"] = {code: cfg.ot_period_length for code, cfg in L.LEAGUES.items()}
+
+
+def answer(status):
+    """Answer every request with this status and an HTML body; nothing leaves the process."""
+
+    def send(self, request, **kwargs):
+        res = requests.Response()
+        res.status_code, res._content, res.url = status, b"<html>oops</html>", request.url
+        return res
+
+    requests.Session.send = send
+
+
+time.sleep = lambda _: None  # no retry waits
+C["resolve_pwhl_failed_fetch"] = []
+for status, season, kind in [
+    (status, *want)
+    for status in (200, 500, 404, 400, 422)
+    for want in [(2025, "regular"), (2026, "playoffs"), (2019, "regular"), (2027, "playoffs")]
+]:
+    answer(status)
+    with warnings.catch_warnings(record=True) as seen:
+        warnings.simplefilter("always")
+        try:
+            got = {"season_id": L.resolve_season_id("pwhl", season=season, game_type=kind)}
+        except Exception as e:
+            got = {"error": type(e).__name__}
+    got["warnings"] = [w.category.__name__ for w in seen]
+    C["resolve_pwhl_failed_fetch"].append(
+        {"status": status, "season": season, "gameType": kind, **got}
+    )
 
 # --- synthetic edge cases ---------------------------------------------------
 SH_SCHEMA = {
@@ -251,8 +321,12 @@ clock_in = pl.DataFrame(
             "5:xx",
             "10:00",
             "0:30",
+            "3:00",
+            "1:30",
+            "0:05",
+            "21:05",
         ],
-        "period_of_game": ["1", "2", "3", "4", "5", "1", "2", "6", None],
+        "period_of_game": ["1", "2", "3", "4", "5", "1", "2", "6", None, "OT1", "OT2", "OTx", "1"],
     }
 )
 C["synthetic_clock"] = {
@@ -271,6 +345,15 @@ coord_in = pl.DataFrame(
 C["synthetic_coords"] = {
     "rows": coord_in.to_dicts(),
     "out": frame(A.add_coord_transforms(coord_in)),
+}
+
+# a transformed frame with one freshly parsed row added: only the new row is still canvas
+again = pl.concat(
+    [A.add_coord_transforms(coord_in.head(2)), coord_in.tail(1)], how="diagonal", rechunk=True
+)
+C["synthetic_coords_twice"] = {
+    "rows": again.to_dicts(),
+    "out": frame(A.add_coord_transforms(again)),
 }
 
 geo_in = pl.DataFrame(
@@ -330,6 +413,91 @@ C["synthetic_corsi"] = {
     "rows": cf_in.to_dicts(),
     "team": frame(A.corsi_fenwick(cf_in).sort("team_id")),  # unordered in py, as above
     "on_ice": frame(A.corsi_fenwick_on_ice(cf_in)),
+}
+
+cf_blank = cf_in.with_columns(home_team_id=pl.Series(["1", "", " ", "1", "1", "1", "1"]))
+C["synthetic_corsi_blank_home"] = {
+    "rows": cf_blank.to_dicts(),
+    "on_ice": frame(A.corsi_fenwick_on_ice(cf_blank)),
+}
+
+# an overtime goal on an "OT1" row, 1:00 into a 5:00 overtime with a shift chart; an empty record
+ot_events = [
+    {},
+    {
+        "event": "goal",
+        "details": {
+            "period": {"id": "OT1"},
+            "time": "1:00",
+            "team": {"id": "7"},
+            "scoredBy": {"id": 11},
+            "properties": {"isPowerPlay": "0"},
+            "xLocation": 60,
+            "yLocation": 150,
+        },
+    },
+    {"event": "faceoff", "details": {"period": {"id": "4"}, "time": "0:00"}},
+]
+
+
+def ot_side(home, ids):
+    return [
+        {
+            "player_id": pid,
+            "home": home,
+            "shifts": [
+                {"period": "4", "start_time": "5:00", "end_time": "4:30"},
+                {"period": "4", "start_time": "4:20", "end_time": "3:00"},
+            ],
+        }
+        for pid in ids
+    ]
+
+
+ot_shifts = {"SiteKit": {"Gameshifts": {"home": ot_side(1, [11, 9]), "visitor": ot_side(0, [21])}}}
+C["synthetic_enrich"] = {"pbp": ot_events, "shifts": ot_shifts, "out": []}
+for meta in [
+    {"home_team": "7", "visiting_team": 8, "season_id": " 5 ", "date_played": "2026-01-02"},
+    {"home_team": "007", "visiting_team": "abc", "season_id": ""},
+    {},
+]:
+    payload = {"GC": {"Gamesummary": {"meta": meta}}}
+    res = A.enrich_pbp(
+        P.parse_pbp(ot_events, game_id=1), "pwhl", 1, meta_payload=payload, shifts_payload=ot_shifts
+    )
+    C["synthetic_enrich"]["out"].append({"meta": payload, "frame": frame(res)})
+
+# nobody's id in every form the feed may write it, a blocked shot flagged as a goal, and a shot
+# 0:42 into the third overtime after a penalty 0:30 into period 1
+rare_events = [
+    {"event": "hit", "details": {"period": {"id": "1"}, "time": "0:10", "onPlayer": {"id": nobody}}}
+    for nobody in (0, "0", "", None)
+] + [
+    {
+        "event": "penalty",
+        "details": {
+            "period": {"id": "1"},
+            "time": "0:30",
+            "againstTeam": {"id": 7},
+            "minutes": "2.00",
+            "isPowerPlay": True,
+        },
+    },
+    {
+        "event": "blocked_shot",
+        "details": {"period": {"id": "2"}, "time": "1:00", "shooterTeamId": 8, "isGoal": True},
+    },
+    {"event": "shot", "details": {"period": {"id": "6"}, "time": "0:42", "shooterTeamId": 8}},
+]
+rare_meta = {"GC": {"Gamesummary": {"meta": {"home_team": "7", "visiting_team": "8"}}}}
+C["synthetic_rare_events"] = {
+    "pbp": rare_events,
+    "meta": rare_meta,
+    "out": frame(
+        A.enrich_pbp(
+            P.parse_pbp(rare_events, game_id=1), "pwhl", 1, meta_payload=rare_meta, shifts_payload={}
+        )
+    ),
 }
 
 toi_in = pl.DataFrame(

@@ -72,7 +72,7 @@ export function parse_shifts(payload: unknown, game_id: unknown
 
 ### `parse_pbp`
 
-A `gameCenterPlayByPlay` payload -\> one row per event, in the `hockeytech_a` (850x400) or `hockeytech_b` (600x300) coordinate dialect.
+A `gameCenterPlayByPlay` payload -\> one row per event, with raw `x_coord` / `y_coord` on the feed's 600x300 canvas.
 
 ```ts
 export function parse_pbp(payload: unknown, pbp_style: string
@@ -96,7 +96,7 @@ export function add_clock_columns(pbp: Row[]): Row[]
 
 ### `add_coord_transforms`
 
-Add the ten derived coordinate columns from `x_coord` / `y_coord`; `*_original` / `*_neutral` are canvas pixels, `*_fixed` (home team shoots right), `*_right` (every team shoots right, `null` when the side is unknown) and `*_vertical` (every team shoots up) are rotations of the rink-feet frame.
+Turn `x_coord` / `y_coord` into rink feet and add the ten derived coordinate columns; `*_original` / `*_neutral` are canvas pixels, `*_fixed` (home team shoots right), `*_right` (every team shoots right, `null` when the side is unknown) and `*_vertical` (every team shoots up) are rotations of the rink-feet frame.
 
 ```ts
 export function add_coord_transforms(pbp: Row[]): Row[]

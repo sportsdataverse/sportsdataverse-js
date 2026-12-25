@@ -2,7 +2,7 @@
 //
 // Faithful port of sdv-py `sportsdataverse/hockeytech/_analytics.py` (plus the two
 // parsers it consumes, `_parsers.parse_shifts` / `parse_pbp`), pinned at
-// 719de79edb685b89c524f8b4c0c146fea0b53855. PURE: rows in, rows out, no network.
+// aa0b30906ddb960f3ae89ffbd15b7ca4f139cd4c. PURE: rows in, rows out, no network.
 // The network wrappers live in `./hockeytech_family.ts`.
 //
 // A "frame" here is `Row[]` (every row carries every column, missing -> `null`,
@@ -20,8 +20,11 @@
 //     async wrappers in `hockeytech_family.ts` fetch and pass the payloads in.
 //   * Row ORDER of the two group-by outputs whose py order is undefined
 //     (`player_toi` ties, `corsi_fenwick` teams) is first-seen order here.
-//   * An EMPTY play-by-play: py's `enrich_pbp` raises (an empty polars frame has no
-//     `x_coord` column); this returns `[]`.
+//   * An EMPTY play-by-play is `[]`; py returns a zero-row frame of the documented columns.
+//   * Ids: py casts every id column to Int64. Here they stay as the feed ships them (the
+//     game-meta ids and `team_id` are decimal strings) and the wrappers in
+//     `hockeytech_family.ts` make every id a decimal string.
+//   * `enrich_pbp` keeps the event columns first; py reorders them so frames stack.
 
 /**
  * One row of a frame: a plain object with every column of the frame as a key (missing cells are
@@ -81,6 +84,20 @@ function toInt(v: unknown): number | null {
   if (typeof v === "string") return /^[+-]?\d+$/.test(v) ? parseInt(v, 10) : null;
   if (typeof v === "boolean") return v ? 1 : 0;
   return null;
+}
+
+/** `period_of_game` as a number (py `_period_number`): `"4"` on an overtime play, `"OT1"` on its goal's row. */
+function periodNumber(v: unknown): number | null {
+  const raw = v === null || v === undefined ? "" : String(v);
+  if (!raw.startsWith("OT")) return toInt(raw);
+  const ot = toInt(raw.slice(2));
+  return ot === null ? null : ot + 3;
+}
+
+/** A game-summary id as a decimal string (py `_meta_id`); `null` when absent or not an integer. */
+function metaId(v: unknown): string | null {
+  const text = v === null || v === undefined ? "" : String(v).trim();
+  return /^-?\d+$/.test(text) ? String(BigInt(text)) : null;
 }
 
 /** polars `cast(Float64, strict=False)`: null on failure. */
@@ -213,7 +230,15 @@ export function parse_shifts(payload: unknown, game_id: unknown = null): Row[] {
 
 function player(d: unknown): { id: any; first: any; last: any; pos: any } {
   const o = isObj(d) ? d : {};
-  return { id: o.id ?? null, first: o.firstName ?? null, last: o.lastName ?? null, pos: o.position ?? null };
+  // the feed writes id 0 for nobody: a bench minor's taker, an empty net's goalie
+  const id = o.id === 0 || o.id === "0" || o.id === "" ? null : (o.id ?? null);
+  return { id, first: o.firstName ?? null, last: o.lastName ?? null, pos: o.position ?? null };
+}
+
+/** The `player_two_*` columns of a play's second player. */
+function playerTwo(d: unknown): Row {
+  const p = player(d);
+  return { player_two_id: p.id, player_two_name_first: p.first, player_two_name_last: p.last, player_two_position: p.pos };
 }
 
 const ORDINALS = ["one", "two", "three", "four", "five"];
@@ -221,17 +246,20 @@ const ORDINALS = ["one", "two", "three", "four", "five"];
 function parsePbpEvents(events: unknown[], game_id: unknown): Row[] {
   const rows: Row[] = [];
   for (const e of events) {
-    if (!isObj(e)) continue;
+    if (!isObj(e) || Object.keys(e).length === 0) continue; // an empty record is no event (py `_data_only`)
     const ev = e.event ?? null;
     const d: Record<string, any> = truthy(e.details) && isObj(e.details) ? e.details : {};
 
     const periodRaw = d.period;
     const period = isObj(periodRaw) ? (periodRaw.id ?? null) : (periodRaw ?? null);
 
+    // A penalty shot names its team in `shooter_team` and a shootout attempt in `shooterTeam`, both objects.
+    const shooterTeam = pyOr(d.shooter_team, d.shooterTeam);
+    const shooterTeamId = isObj(shooterTeam) ? shooterTeam.id : null;
     const base: Row = {
       game_id: game_id ?? null,
       event: ev,
-      team_id: strOrNull(pyOr(d.team_id, d.shooterTeamId, d.teamId)),
+      team_id: strOrNull(pyOr(d.team_id, d.shooterTeamId, d.teamId, shooterTeamId)),
       period_of_game: period,
       time_of_period: d.time ?? null,
       x_coord: d.xLocation ?? null,
@@ -245,27 +273,32 @@ function parsePbpEvents(events: unknown[], game_id: unknown): Row[] {
       goalie_id: null,
       goalie_first: null,
       goalie_last: null,
+      goalie_out_id: null,
+      goalie_out_first: null,
+      goalie_out_last: null,
     };
 
-    if (ev === "shot" || ev === "blocked_shot") {
+    if (ev === "shot" || ev === "blocked_shot" || ev === "penaltyshot" || ev === "shootout") {
       const sh = player(d.shooter);
       const gl = player(d.goalie);
+      const scored = truthy(d.isGoal) && ev !== "blocked_shot";
       Object.assign(base, {
         player_id: sh.id,
         player_name_first: sh.first,
         player_name_last: sh.last,
         player_position: sh.pos,
-        player_team_id: d.shooterTeamId ?? null,
+        player_team_id: pyOr(d.shooterTeamId, strOrNull(shooterTeamId)),
         event_type: d.shotType ?? null,
         shot_quality: d.shotQuality ?? null,
-        goal: ev === "shot" ? truthy(d.isGoal) : false,
-        // The feed emits BOTH a shot row (isGoal=true) and a goal row per goal;
-        // the shot twin is flagged so callers can dedupe.
-        is_goal_twin: ev === "shot" ? truthy(d.isGoal) : false,
+        goal: scored,
+        // The feed emits BOTH a shot (or penalty shot) row with isGoal=true and a goal row per
+        // goal; the twin is flagged so callers can dedupe. A shootout goal has no goal row.
+        is_goal_twin: scored && ev !== "shootout",
         goalie_id: gl.id,
         goalie_first: gl.first,
         goalie_last: gl.last,
       });
+      if (ev === "blocked_shot") Object.assign(base, playerTwo(d.blocker));
     } else if (ev === "goal") {
       const sc = player(d.scoredBy);
       const assists: any[] = Array.isArray(d.assists) ? d.assists : [];
@@ -315,6 +348,7 @@ function parsePbpEvents(events: unknown[], game_id: unknown): Row[] {
         player_name_first: hp.first,
         player_name_last: hp.last,
         player_position: hp.pos,
+        ...playerTwo(d.visitingPlayer),
         home_win: d.homeWin ?? null,
       });
     } else if (ev === "hit") {
@@ -324,22 +358,19 @@ function parsePbpEvents(events: unknown[], game_id: unknown): Row[] {
         player_name_first: p.first,
         player_name_last: p.last,
         player_position: p.pos,
+        ...playerTwo(d.onPlayer),
         team_id: pyOr(strOrNull(d.teamId), base.team_id),
       });
     } else if (ev === "penalty") {
       // servedBy is primary (player_id), takenBy secondary (player_two_*), as in fastRhockey.
       const sb = player(d.servedBy);
-      const tb = player(d.takenBy);
       const against = truthy(d.againstTeam) && isObj(d.againstTeam) ? d.againstTeam : {};
       Object.assign(base, {
         player_id: sb.id,
         player_name_first: sb.first,
         player_name_last: sb.last,
         player_position: sb.pos,
-        player_two_id: tb.id,
-        player_two_name_first: tb.first,
-        player_two_name_last: tb.last,
-        player_two_position: tb.pos,
+        ...playerTwo(d.takenBy),
         team_id: strOrNull(against.id),
         penalty_length: d.minutes ?? null,
         event_type: d.description ?? null,
@@ -347,7 +378,15 @@ function parsePbpEvents(events: unknown[], game_id: unknown): Row[] {
       });
     } else if (ev === "goalie_change") {
       const gc = player(d.goalieComingIn);
-      Object.assign(base, { goalie_id: gc.id, goalie_first: gc.first, goalie_last: gc.last });
+      const out = player(d.goalieGoingOut);
+      Object.assign(base, {
+        goalie_id: gc.id,
+        goalie_first: gc.first,
+        goalie_last: gc.last,
+        goalie_out_id: out.id,
+        goalie_out_first: out.first,
+        goalie_out_last: out.last,
+      });
     }
     rows.push(base);
   }
@@ -357,30 +396,36 @@ function parsePbpEvents(events: unknown[], game_id: unknown): Row[] {
 /**
  * Parse a `gameCenterPlayByPlay` payload (a list of `{event, details}`) into one row
  * per event (py `parse_pbp`). Dialects a/b share one wire format. The feed emits two
- * rows per goal (the `goal` event + a twin `shot` with `is_goal_twin = true`).
+ * rows per goal (the `goal` event + a twin `shot` or `penaltyshot` with `is_goal_twin = true`).
+ * A scored shootout attempt has `goal` true and no `goal` row, so it is not a twin: filter on
+ * `event` to leave shootouts out of a goal count.
  *
  * @param payload - The raw feed body: an array of `{ event, details }` objects. A non-array
- *   yields `[]`; non-object entries are skipped.
- * @param pbp_style - Coordinate-canvas dialect, `'hockeytech_a'` (≈ 850x400, PWHL / AHL) or
- *   `'hockeytech_b'` (≈ 600x300, OHL / WHL / ...). Default `'hockeytech_a'`. Accepted for
- *   parity only: both dialects parse identically (py `_parse_pbp_b` delegates to `_parse_pbp_a`).
+ *   yields `[]`; non-object and empty entries are skipped.
+ * @param pbp_style - Payload dialect, `'hockeytech_a'` (PWHL / AHL) or `'hockeytech_b'` (OHL /
+ *   WHL / ...). Default `'hockeytech_a'`. Accepted for parity only: both parse identically onto
+ *   one 600x300 canvas (py `_parse_pbp_b` delegates to `_parse_pbp_a`).
  * @param game_id - Stamped verbatim into the `game_id` column. Default `null`.
  * @returns One row per event. Every row carries `game_id`, `event`, `team_id` (string or
  *   `null`), `period_of_game`, `time_of_period` (elapsed `'M:SS'`), raw `x_coord` / `y_coord`,
- *   the `player_*` / `goalie_*` columns, `goal` and `is_goal_twin`. Event-specific columns are
- *   added for `shot` / `blocked_shot` (`event_type`, `shot_quality`, `player_team_id`), `goal`
+ *   the `player_*` / `goalie_*` / `goalie_out_*` columns, `goal` and `is_goal_twin`.
+ *   Event-specific columns are added for `shot` / `blocked_shot` / `penaltyshot` / `shootout`
+ *   (`event_type`, `shot_quality`, `player_team_id`), `goal`
  *   (`empty_net`, `game_winner`, `power_play`, assists as `player_two_*` / `player_three_*`,
- *   `plus_player_<one..five>_*` / `minus_player_*`), `faceoff` (`home_win`), `penalty`
- *   (`penalty_length`, `event_type`, `power_play` `'1'`/`'0'`, `player_two_*` = takenBy) and
- *   `goalie_change`; a column absent on a row is `null`. Feed order is kept.
+ *   `plus_player_<one..five>_*` / `minus_player_*`), `faceoff` (`home_win`) and `penalty`
+ *   (`penalty_length`, `event_type`, `power_play` `'1'`/`'0'`); a column absent on a row is
+ *   `null`. Feed order is kept.
  * @example
  * ```ts
  * import { parse_pbp } from "sportsdataverse/dist/analytics/hockeytech.js";
  * const rows = parse_pbp(pbpPayload, "hockeytech_a", 42);
  * const goals = rows.filter((r) => r.event === "goal");
  * ```
- * @remarks For a penalty, `servedBy` is the primary player (`player_id`) and `takenBy` the
- * secondary (`player_two_*`), as in fastRhockey. Never throws.
+ * @remarks `player_two_*` is the blocker on a `blocked_shot`, the visiting taker on a `faceoff`
+ * (`player_*` is the home taker, `home_win` says who won), the player hit on a `hit`, the first
+ * assist on a `goal`, and the player who took a `penalty` (`player_*` served it; a bench minor
+ * has no taker). A `goalie_change` row names the goalie coming in (`goalie_*`) or going out
+ * (`goalie_out_*`). The feed's id `0` means nobody and reads as `null`. Never throws.
  */
 export function parse_pbp(payload: unknown, pbp_style: string = "hockeytech_a", game_id: unknown = null): Row[] {
   void pbp_style; // dialect b == dialect a on the wire (py `_parse_pbp_b` delegates to `_parse_pbp_a`)
@@ -394,7 +439,7 @@ export function parse_pbp(payload: unknown, pbp_style: string = "hockeytech_a", 
 
 /**
  * Add `minute_start`, `second_start`, `clock` (remaining, "M:SS") and
- * `sec_from_start` (game seconds, +1200 per period) from `time_of_period` (elapsed
+ * `sec_from_start` (game seconds, +1200 per earlier period) from `time_of_period` (elapsed
  * "M:SS") + `period_of_game`. Null / unparseable parts give null. A value without
  * a ":" throws, exactly as py's polars `list.get(1)` does.
  *
@@ -402,9 +447,10 @@ export function parse_pbp(payload: unknown, pbp_style: string = "hockeytech_a", 
  *   `period_of_game`.
  * @returns A new array of copied rows with four columns appended: `minute_start` /
  *   `second_start` (integers from the elapsed clock, `null` when a part is not an integer),
- *   `clock` (time REMAINING in the period as `'M:SS'`; `'20:00'` at `0:00`), and
- *   `sec_from_start` (elapsed game seconds: `minute_start * 60 + second_start` plus 1200 per
- *   completed period for periods 2-5; no offset for an unknown period). Input order kept.
+ *   `clock` (the 20-minute period's time REMAINING as `'M:SS'`; `'20:00'` at `0:00`, in a
+ *   shorter overtime too), and `sec_from_start` (elapsed game seconds: `minute_start * 60 +
+ *   second_start` plus 1200 for each earlier period; `"OT1"` is period 4; no offset for an
+ *   unknown period). Input order kept.
  * @throws Error (`get index is out of bounds`) when a non-null `time_of_period` has no `':'`.
  * @example
  * ```ts
@@ -417,7 +463,6 @@ export function parse_pbp(payload: unknown, pbp_style: string = "hockeytech_a", 
  * The remaining-clock formula assumes 20-minute periods.
  */
 export function add_clock_columns(pbp: Row[]): Row[] {
-  const offset: Record<number, number> = { 2: 1200, 3: 2400, 4: 3600, 5: 4800 };
   return pbp.map((r) => {
     const t = r.time_of_period;
     let m: number | null = null;
@@ -428,30 +473,32 @@ export function add_clock_columns(pbp: Row[]): Row[] {
       m = toInt(parts[0]);
       s = toInt(parts[1]);
     }
-    let clock: string | null = null;
-    if (m !== null && s !== null) {
-      const cm = m === 0 && s === 0 ? 20 : 19 - m;
-      const cs = s === 0 ? 0 : 60 - s;
-      clock = `${cm}:${cs < 10 ? "0" : ""}${cs}`;
-    }
-    const base = m !== null && s !== null ? m * 60 + s : null;
-    const p = toInt(r.period_of_game);
-    const sfs = base === null ? null : base + (p !== null && p in offset ? offset[p] : 0);
-    return { ...r, minute_start: m, second_start: s, clock, sec_from_start: sfs };
+    if (m === null || s === null) return { ...r, minute_start: m, second_start: s, clock: null, sec_from_start: null };
+    const elapsed = m * 60 + s;
+    const min = Math.floor((1200 - elapsed) / 60);
+    const sec = 1200 - elapsed - min * 60;
+    return {
+      ...r,
+      minute_start: m,
+      second_start: s,
+      clock: `${min}:${String(sec).padStart(2, "0")}`,
+      sec_from_start: ((periodNumber(r.period_of_game) ?? 1) - 1) * 1200 + elapsed,
+    };
   });
 }
 
 /**
- * Add the ten derived coordinate columns (`*_original`, `*_neutral`, `*_fixed`, `*_right`,
- * `*_vertical`) from raw `x_coord` / `y_coord` (canvas pixels, 600x300, top-left origin).
+ * Turn raw `x_coord` / `y_coord` (canvas pixels, 600x300, top-left origin) into rink feet and add
+ * the ten derived coordinate columns (`*_original`, `*_neutral`, `*_fixed`, `*_right`, `*_vertical`).
  *
  * @param pbp - Play-by-play rows with raw `x_coord` / `y_coord` (numbers or numeric strings;
  *   anything else becomes `null`), `team_id`, and optionally `home_team_id` (added by
  *   {@link enrich_pbp}).
- * @returns A new array of copied rows with `x_coord_original` / `y_coord_original` (the raw
- *   values as floats), `*_neutral` (origin moved to canvas centre: `x - 300`, `y - 150`), and
- *   three rotations of the rink-feet frame `x = x_coord / 3 - 100` (-100..100),
- *   `y = 42.5 - y_coord * 85 / 300` (-42.5..42.5, positive = top of the canvas):
+ * @returns A new array of copied rows with `x_coord` / `y_coord` overwritten by rink feet, center
+ *   ice at (0, 0): `x = raw / 3 - 100` (-100..100), `y = 42.5 - raw * 85 / 300` (-42.5..42.5,
+ *   positive = top of the canvas); `x_coord_original` / `y_coord_original` (the raw values as
+ *   floats); `*_neutral` (origin moved to canvas center: `raw x - 300`, `raw y - 150`); and three
+ *   rotations of the feet:
  *   `*_fixed` = `(-x, -y)` for every event (the home team shoots right, +x);
  *   `*_right` = `(-x, -y)` for home events and `(x, y)` for visitor events (every team shoots
  *   right); `*_vertical` = `(-y_coord_right, x_coord_right)` (every team shoots up). Null
@@ -460,13 +507,15 @@ export function add_clock_columns(pbp: Row[]): Row[] {
  * ```ts
  * import { add_coord_transforms } from "sportsdataverse/dist/analytics/hockeytech.js";
  * const [r] = add_coord_transforms([{ x_coord: 450, y_coord: 75, team_id: "1", home_team_id: "2" }]);
+ * r.x_coord; // 50 (feet); r.x_coord_original is 450
  * r.x_coord_right; // 50 (visitor: unchanged feet)
  * r.y_coord_vertical; // 50
  * ```
- * @remarks The feed's home team attacks raw x = 0 and the visitor x = 600 in every period, so the
+ * @remarks Safe to run twice: a row that already carries both `*_original` columns reads its canvas
+ * from them, never from its feet. The feed's home team attacks raw x = 0 and the visitor x = 600 in every period, so the
  * 180-degree rotation `(-x, -y)` points the home team right. Home / away is decided by comparing
  * `String(team_id)` to `String(home_team_id)`; when either is null or `''` (faceoffs carry no
- * team, and `home_team_id` is `''` without game metadata) the side is unknown and the `*_right`
+ * team, and `home_team_id` is `null` without game metadata) the side is unknown and the `*_right`
  * and `*_vertical` columns are `null`, never the visitor's. Divisions by a float literal are
  * computed as `a * (1 / c)` so the feet match sdv-py's polars output bit-for-bit. Ported from
  * fastRhockey `R/hockeytech_analytics.R`; definitions in sdv-internal-refs `hockeytech/CANVAS.md`.
@@ -474,8 +523,9 @@ export function add_clock_columns(pbp: Row[]): Row[] {
 export function add_coord_transforms(pbp: Row[]): Row[] {
   const known = (v: unknown): boolean => v !== null && v !== undefined && v !== "";
   return pbp.map((r) => {
-    const ox = toFloat(r.x_coord);
-    const oy = toFloat(r.y_coord);
+    const done = "x_coord_original" in r && "y_coord_original" in r;
+    const ox = (done ? toFloat(r.x_coord_original) : null) ?? toFloat(r.x_coord);
+    const oy = (done ? toFloat(r.y_coord_original) : null) ?? toFloat(r.y_coord);
     const x = ox === null ? null : divc(ox, 3.0) - 100.0;
     const y = oy === null ? null : 42.5 - divc(oy * 85.0, 300.0);
     const isHome =
@@ -484,6 +534,8 @@ export function add_coord_transforms(pbp: Row[]): Row[] {
     const yRight = y === null || isHome === null ? null : isHome ? -y : y;
     return {
       ...r,
+      x_coord: x,
+      y_coord: y,
       x_coord_original: ox,
       y_coord_original: oy,
       x_coord_neutral: ox === null ? null : ox - 300.0,
@@ -508,7 +560,7 @@ const SHOT_EVENTS: readonly unknown[] = ["shot", "blocked_shot", "goal"];
  * Offensive goal-line x (feet) on an NHL-size rink; the PWHL plays on one.
  *
  * @remarks The default `goal_x` of {@link add_shot_distance_angle}. Coordinates must already be
- * in rink feet (the `*_fixed` frame of {@link add_coord_transforms}), not raw canvas units.
+ * in rink feet (as {@link add_coord_transforms} leaves them), not raw canvas units.
  */
 export const NHL_SIZE_RINK_GOAL_X = 89.0;
 const MAX_PLAUSIBLE_GOAL_X = 110.0;
@@ -539,8 +591,7 @@ const MAX_PLAUSIBLE_GOAL_X = 110.0;
  * and the visitor's at `+goal_x`, and an own-half empty-net goal is a genuine long shot. When
  * `team_id` or `home_team_id` is null, `''` or absent the side is unknown and the nearer net is
  * kept. Validated per event on 320 PWHL games (sdv-internal-refs #52, `hockeytech/CANVAS.md`).
- * {@link enrich_pbp} calls this on the rink-feet frame it derives from `x_coord_original` /
- * `y_coord_original`.
+ * {@link enrich_pbp} calls this on the feet {@link add_coord_transforms} writes.
  */
 export function add_shot_distance_angle(pbp: Row[], goal_x: number = NHL_SIZE_RINK_GOAL_X): Row[] {
   if (!(goal_x > 0 && goal_x <= MAX_PLAUSIBLE_GOAL_X)) {
@@ -824,7 +875,7 @@ export function corsi_fenwick(pbp: Row[]): Row[] {
  *
  * @param pbp - Enriched rows (see {@link enrich_pbp}). If the first row lacks any of the five
  *   required columns the result is `[]`. Events with a null `team_id`, `home_team_id`,
- *   `on_ice_home` or `on_ice_away` are skipped.
+ *   `on_ice_home` or `on_ice_away`, or a blank `home_team_id`, are skipped.
  * @returns One row per player id seen in an on-ice list: `player_id` (trimmed string),
  *   `corsi_for`, `corsi_against`, `corsi_for_pct` (`null` when CF + CA is 0), `fenwick_for`,
  *   `fenwick_against`, `fenwick_for_pct`, `corsi_includes_missed` (always `false`).
@@ -856,7 +907,8 @@ export function corsi_fenwick_on_ice(pbp: Row[]): Row[] {
       .filter((p) => p);
   for (const r of pbp) {
     if (!CORSI_EVENTS.includes(r.event)) continue;
-    if (r.team_id == null || r.home_team_id == null) continue;
+    // no game summary: the event's side is unknown, so skip it instead of crediting the visitors
+    if (r.team_id == null || r.home_team_id == null || String(r.home_team_id).trim() === "") continue;
     if (r.on_ice_home == null || r.on_ice_away == null) continue;
     const isHome = pyStr(r.team_id) === pyStr(r.home_team_id);
     const forP = split(isHome ? r.on_ice_home : r.on_ice_away);
@@ -994,14 +1046,15 @@ export interface EnrichOptions {
  * @param game_id - Stamped into the shift rows parsed from `shifts_payload` (the pbp rows
  *   already carry theirs from {@link parse_pbp}).
  * @param opts - The `gc/gamesummary` and `modulekit/gameshifts` payloads, see
- *   {@link EnrichOptions}. Default `{}`: blank meta, null on-ice.
+ *   {@link EnrichOptions}. Default `{}`: no game meta, null on-ice.
  * @returns A new array of copied rows, in input order, with — in this order — the meta
  *   columns `game_date`, `game_season` (year from the date, or `null`), `game_season_id`,
- *   `home_team`, `home_team_id`, `away_team`, `away_team_id` (strings, `''` when the meta is
- *   missing); the ten {@link add_coord_transforms} columns; the four
+ *   `home_team`, `home_team_id`, `away_team`, `away_team_id` (strings; without the meta the ids
+ *   are `null` and the names and date `''`); `x_coord` / `y_coord` in rink feet and the ten
+ *   {@link add_coord_transforms} columns; the four
  *   {@link add_clock_columns} columns; `power_play` / `short_handed` back-filled by
- *   {@link backfill_power_play}; `shot_distance`, `shot_angle`, `scoring_chance` on the
- *   rink-feet frame; and `on_ice_home` / `on_ice_away` from {@link build_on_ice} (`null` when
+ *   {@link backfill_power_play}; `shot_distance`, `shot_angle`, `scoring_chance` from the
+ *   feet; and `on_ice_home` / `on_ice_away` from {@link build_on_ice} (`null` when
  *   no shifts are given).
  * @example
  * ```ts
@@ -1027,13 +1080,13 @@ export function enrich_pbp(df: Row[], league: string, game_id: unknown, opts: En
   const awayRaw: Record<string, any> = gs.visitor || {};
 
   const homeTeam = pyStr2(pyOr(homeRaw.name, homeRaw.city, ""));
-  const homeTeamId = pyStr2(pyOr(gsMeta.home_team, homeRaw.id, homeRaw.team_id, ""));
+  const homeTeamId = metaId(pyOr(gsMeta.home_team, homeRaw.id, homeRaw.team_id));
   const awayTeam = pyStr2(pyOr(awayRaw.name, awayRaw.city, ""));
-  const awayTeamId = pyStr2(pyOr(gsMeta.visiting_team, awayRaw.id, awayRaw.team_id, ""));
+  const awayTeamId = metaId(pyOr(gsMeta.visiting_team, awayRaw.id, awayRaw.team_id));
   const gameDate = pyStr2(pyOr(gsMeta.date_played, gs.game_date_iso_8601, gs.game_date, ""));
   const seasonRaw = gameDate ? gameDate.slice(0, 4) : null;
   const gameSeason = seasonRaw && /^\d+$/.test(seasonRaw) ? parseInt(seasonRaw, 10) : null;
-  const gameSeasonId = pyStr2(pyOr(gsMeta.season_id, ""));
+  const gameSeasonId = metaId(gsMeta.season_id);
 
   let rows: Row[] = df.map((r) => ({
     ...r,
@@ -1049,22 +1102,7 @@ export function enrich_pbp(df: Row[], league: string, game_id: unknown, opts: En
   rows = add_clock_columns(rows);
   rows = backfill_power_play(rows);
 
-  // Shot geometry on the rink-feet frame (undo the raw canvas scaling).
-  const geo = scoring_chances(
-    add_shot_distance_angle(
-      rows.map((r) => ({
-        ...r,
-        x_coord: r.x_coord_original === null ? null : divc(num(r.x_coord_original), 3.0) - 100.0,
-        y_coord: r.y_coord_original === null ? null : 42.5 - divc(num(r.y_coord_original) * 85.0, 300.0),
-      }))
-    )
-  );
-  rows = rows.map((r, i) => ({
-    ...r,
-    shot_distance: geo[i].shot_distance,
-    shot_angle: geo[i].shot_angle,
-    scoring_chance: geo[i].scoring_chance,
-  }));
+  rows = scoring_chances(add_shot_distance_angle(rows)); // x_coord / y_coord are already feet
 
   const shiftsPayload = opts.shifts_payload;
   const shifts = isObj(shiftsPayload) ? parse_shifts(shiftsPayload, game_id) : [];
@@ -1077,7 +1115,7 @@ export function enrich_pbp(df: Row[], league: string, game_id: unknown, opts: En
       if (cur === undefined || num(s.start_s) > cur) plen.set(num(s.period), num(s.start_s));
     }
     const copy = rows.map((r) => {
-      const p = toInt(r.period_of_game);
+      const p = periodNumber(r.period_of_game);
       const len = p !== null && plen.has(p) ? (plen.get(p) as number) : 1200;
       const elapsed =
         r.minute_start === null || r.second_start === null ? null : num(r.minute_start) * 60 + num(r.second_start);

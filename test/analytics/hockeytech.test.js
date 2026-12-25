@@ -1,18 +1,20 @@
 import should from 'should';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import sdv from '../../dist/index.js';
 import { configure, resetConfig } from '../../dist/core/config.js';
-import { AssetFetchError } from '../../dist/core/errors.js';
+import { AssetFetchError, InvalidParameterError, NoDataError } from '../../dist/core/errors.js';
+import { HOCKEYTECH_LEAGUES, resolveSeasonId, stripJsonp } from '../../dist/core/hockeytech_runtime.js';
 import * as FLAT from '../../dist/generated/flat/hockeytech.js';
 import * as A from '../../dist/analytics/hockeytech.js';
 import { parse_hockeytech_pbp } from '../../dist/parsers/hockeytech.js';
 import { isIdColumn, pyIdRows } from '../helpers/parity.mjs';
 
 // Parity: every case below is compared cell-by-cell against `oracle.json`, produced ONCE by
-// running sdv-py @ac69bb7, HOCKEYTECH_PIN (tools/oracle/hockeytech_analytics_oracle.py) over the REAL committed
+// running sdv-py @aa0b309, HOCKEYTECH_PIN (tools/oracle/hockeytech_analytics_oracle.py) over the REAL committed
 // HockeyTech captures in test/fixtures/hockeytech/analytics/. Ids and strings compare strictly;
 // only the trig/sqrt geometry columns allow a 1e-12 relative slack.
 const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'fixtures', 'hockeytech', 'analytics');
@@ -27,13 +29,18 @@ const FUZZY = new Set(['shot_distance', 'shot_angle']);
 /** An oracle frame as the public wrappers return it: py's integer ids as decimal strings (the v4 id rule). */
 const ids = (o) => ({ ...o, rows: pyIdRows(o.rows) });
 
-function expectFrame(rows, oracle, { sortBy } = {}) {
+// py returns an enriched frame in its documented column order; JS keeps the event columns first.
+const anyOrder = { anyOrder: true };
+
+function expectFrame(rows, oracle, { sortBy, anyOrder } = {}) {
   if (oracle.rows.length === 0) return rows.length.should.equal(0);
   const order = (rs) => (sortBy ? [...rs].sort(sortBy) : rs);
   const got = order(rows);
   const want = order(oracle.rows);
   got.length.should.equal(want.length);
-  Object.keys(got[0]).should.eql(oracle.columns);
+  const cols = Object.keys(got[0]);
+  if (anyOrder) cols.sort().should.eql([...oracle.columns].sort());
+  else cols.should.eql(oracle.columns);
   got.forEach((row, i) => {
     for (const c of oracle.columns) {
       const a = row[c];
@@ -46,6 +53,8 @@ function expectFrame(rows, oracle, { sortBy } = {}) {
     }
   });
 }
+/** A pure function keeps the feed's own ids (number or string): compare which id, not its type. */
+const expectPure = (rows, oracle, opts) => expectFrame(pyIdRows(rows), ids(oracle), opts);
 const byPid = (a, b) =>
   String(a.player_id).localeCompare(String(b.player_id), 'en', { numeric: true }) ||
   String(a.first_name).localeCompare(String(b.first_name));
@@ -59,8 +68,8 @@ describe('hockeytech analytics: parsers vs the sdv-py oracle (real PWHL game 42 
     rows.every((r) => r.start_s >= r.end_s).should.be.true(); // countdown clock
   });
   it('parse_pbp dialect a (PWHL) and b (OHL)', () => {
-    expectFrame(A.parse_pbp(pbp42, 'hockeytech_a', 42), O.pwhl_pbp_parsed);
-    expectFrame(A.parse_pbp(ohlPbp, 'hockeytech_b', 27225), O.ohl_pbp_parsed);
+    expectPure(A.parse_pbp(pbp42, 'hockeytech_a', 42), O.pwhl_pbp_parsed);
+    expectPure(A.parse_pbp(ohlPbp, 'hockeytech_b', 27225), O.ohl_pbp_parsed);
   });
   it('mmss_to_seconds edge cases', () => {
     A.mmss_to_seconds('03:16').should.equal(196);
@@ -83,37 +92,37 @@ describe('hockeytech analytics: enrichment + metrics vs the oracle', () => {
   const enriched = A.enrich_pbp(parsed, 'pwhl', 42, { meta_payload: meta42, shifts_payload: shifts42 });
 
   it('enrich_pbp (meta + coords + clock + PP back-fill + geometry + on-ice) matches py', () => {
-    expectFrame(enriched, O.pwhl_pbp_enriched);
+    expectPure(enriched, O.pwhl_pbp_enriched, anyOrder);
     // known-positive control: on-ice lists really were populated (not a vacuous all-null match)
     enriched.filter((r) => r.on_ice_home !== null).length.should.be.above(100);
     enriched.filter((r) => r.event === 'goal').length.should.be.above(0);
   });
-  it('enrich_pbp without meta / shifts (OHL, no shifts feed): on_ice null, meta blank', () => {
+  it('enrich_pbp without meta / shifts (OHL, no shifts feed): on_ice null, meta ids null', () => {
     const ohl = A.enrich_pbp(A.parse_pbp(ohlPbp, 'hockeytech_b', 27225), 'ohl', 27225, {
       meta_payload: {},
       shifts_payload: {},
     });
-    expectFrame(ohl, O.ohl_pbp_enriched_no_meta_no_shifts);
+    expectPure(ohl, O.ohl_pbp_enriched_no_meta_no_shifts, anyOrder);
     ohl.every((r) => r.on_ice_home === null && r.on_ice_away === null).should.be.true();
-    // No meta means no home team id (''): no event has a known side, so the right / vertical
+    // No meta means no home team id (null): no event has a known side, so the right / vertical
     // frames are null while the fixed frame (no side needed) is filled.
-    ohl.every((r) => r.home_team_id === '' && r.x_coord_right === null && r.y_coord_vertical === null).should.be.true();
+    ohl.every((r) => r.home_team_id === null && r.x_coord_right === null && r.y_coord_vertical === null).should.be.true();
     ohl.some((r) => r.x_coord_fixed !== null).should.be.true();
   });
   it('player_toi (tie order undefined in py -> compared sorted)', () => {
     expectFrame(A.player_toi(A.parse_shifts(shifts42, 42)), O.pwhl_player_toi, { sortBy: byPid });
   });
   it('corsi_fenwick (team) and corsi_fenwick_on_ice', () => {
-    expectFrame(A.corsi_fenwick(enriched), O.pwhl_corsi_fenwick_team, { sortBy: byTeam });
-    expectFrame(A.corsi_fenwick_on_ice(enriched), O.pwhl_corsi_fenwick_on_ice);
+    expectPure(A.corsi_fenwick(enriched), O.pwhl_corsi_fenwick_team, { sortBy: byTeam });
+    expectPure(A.corsi_fenwick_on_ice(enriched), O.pwhl_corsi_fenwick_on_ice);
   });
   it('game_corsi_rows == py <lg>_game_corsi', () => {
-    expectFrame(A.game_corsi_rows(enriched, A.parse_shifts(shifts42, 42)), O.pwhl_family_game_corsi);
+    expectPure(A.game_corsi_rows(enriched, A.parse_shifts(shifts42, 42)), O.pwhl_family_game_corsi);
   });
   it('add_strength_state with and without goalie ids', () => {
     const g = O.pwhl_strength_state.goalie_ids;
-    expectFrame(A.add_strength_state(enriched, g), O.pwhl_strength_state.out);
-    expectFrame(A.add_strength_state(enriched), O.pwhl_strength_state_no_goalies);
+    expectPure(A.add_strength_state(enriched, g), O.pwhl_strength_state.out, anyOrder);
+    expectPure(A.add_strength_state(enriched), O.pwhl_strength_state_no_goalies, anyOrder);
   });
 });
 
@@ -212,6 +221,23 @@ describe('hockeytech analytics: edge cases vs the oracle (hand-built frames thro
     [r.x_coord_right, r.y_coord_right, r.x_coord_vertical, r.y_coord_vertical].should.eql([null, null, null, null]);
     [r.x_coord_fixed, r.y_coord_fixed].should.eql([-50, -21.25]);
   });
+  it('add_coord_transforms twice: feet stay feet, a row added since is still canvas', () => {
+    const C = O.synthetic_coords_twice;
+    expectFrame(A.add_coord_transforms(C.rows), C.out);
+  });
+  it('enrich_pbp: an "OT1" row, blank / non-numeric meta ids, an empty {} record', () => {
+    const E = O.synthetic_enrich;
+    E.pbp[0].should.eql({}); // dropped, not a blank event row
+    for (const { meta, frame } of E.out) {
+      const rows = A.enrich_pbp(A.parse_pbp(E.pbp, 'hockeytech_a', 1), 'pwhl', 1, { meta_payload: meta, shifts_payload: E.shifts });
+      expectPure(rows, frame, anyOrder);
+    }
+  });
+  it('nobody as id 0, "0" or "", a blocked shot flagged isGoal, a power play long over by the third overtime', () => {
+    const R = O.synthetic_rare_events;
+    const rows = A.parse_pbp(R.pbp, 'hockeytech_a', 1);
+    expectPure(A.enrich_pbp(rows, 'pwhl', 1, { meta_payload: R.meta, shifts_payload: {} }), R.out, anyOrder);
+  });
   it('add_shot_distance_angle / scoring_chances: thresholds, goal_x, non-shots, null coords, scale guard', () => {
     const G = O.synthetic_shot_geometry;
     expectFrame(A.scoring_chances(A.add_shot_distance_angle(G.rows)), G.out);
@@ -241,7 +267,7 @@ describe('hockeytech analytics: edge cases vs the oracle (hand-built frames thro
     run({ x_coord: 40, y_coord: 150, team_id: away, empty_net: '1' }).shot_distance.should.be.approximately(FAR, 1e-9);
     // on the attacking half the two formulas agree
     run({ x_coord: 40, y_coord: 150, team_id: home, empty_net: '1' }).shot_distance.should.be.approximately(NEAR, 1e-9);
-    // unknown side (no meta, so home_team_id ''; or a null team_id): nearer net kept
+    // unknown side (no meta, so home_team_id null; or a null team_id): nearer net kept
     run({ x_coord: 560, y_coord: 150, team_id: home, empty_net: '1' }, {}).shot_distance.should.be.approximately(NEAR, 1e-9);
     run({ x_coord: 560, y_coord: 150, team_id: null, empty_net: '1' }).shot_distance.should.be.approximately(NEAR, 1e-9);
     // the goal-twin shot row carries no empty_net: unchanged
@@ -258,8 +284,11 @@ describe('hockeytech analytics: edge cases vs the oracle (hand-built frames thro
   });
   it('corsi_fenwick / corsi_fenwick_on_ice: null team, null on-ice, blocked shots Corsi-only', () => {
     const C = O.synthetic_corsi;
-    expectFrame(A.corsi_fenwick(C.rows), C.team, { sortBy: byTeam });
-    expectFrame(A.corsi_fenwick_on_ice(C.rows), C.on_ice);
+    expectPure(A.corsi_fenwick(C.rows), C.team, { sortBy: byTeam });
+    expectPure(A.corsi_fenwick_on_ice(C.rows), C.on_ice);
+    // a blank home team is an unknown side: no home / away split, so no rows for those events
+    const B = O.synthetic_corsi_blank_home;
+    expectPure(A.corsi_fenwick_on_ice(B.rows), B.on_ice);
   });
   it('player_toi: null end_s, multi-stint players', () => {
     expectFrame(A.player_toi(O.synthetic_toi.rows), O.synthetic_toi.out, { sortBy: byPid });
@@ -272,6 +301,63 @@ describe('hockeytech analytics: edge cases vs the oracle (hand-built frames thro
     A.game_corsi_rows([], []).should.eql([]);
   });
   it('per60', () => A.per60(20, 1131).should.equal(O.pwhl_family_game_corsi.rows[0].corsi_for_per60));
+});
+
+describe('hockeytech analytics: more saved games vs the oracle', () => {
+  const count = (rows, f) => rows.filter(f).length;
+  it('the second player and the goalie going out (real PWHL faceoffs, hits, penalties, goalie changes)', () => {
+    const rows = A.parse_pbp(load('pwhl_second_players'), 'hockeytech_a', 0);
+    expectPure(rows, O.pwhl_second_players);
+    for (const ev of ['faceoff', 'hit', 'penalty']) count(rows, (r) => r.event === ev && r.player_two_id !== null).should.be.above(0, ev);
+    count(rows, (r) => r.event === 'penalty' && r.player_two_id === null).should.be.above(0); // bench minors
+    count(rows, (r) => r.goalie_out_id !== null).should.be.above(0);
+  });
+  const game = (lg, id) => {
+    const { pbp, summary } = JSON.parse(gunzipSync(readFileSync(join(dir, 'shot_games', `${lg}_${id}.json.gz`))));
+    const meta_payload = { GC: { Gamesummary: summary } };
+    const rows = A.enrich_pbp(A.parse_pbp(pbp, HOCKEYTECH_LEAGUES[lg].pbpStyle, id), lg, id, { meta_payload, shifts_payload: {} });
+    expectPure(rows, O[`game_${lg}_${id}`], anyOrder);
+    return rows;
+  };
+  it('AHL 1027696: three overtimes', () => {
+    count(game('ahl', 1027696), (r) => r.period_of_game === '6').should.be.above(0);
+  });
+  it('OHL 28455: penalty shots (one scored), overtime, a shootout', () => {
+    const rows = game('ohl', 28455);
+    count(rows, (r) => r.event === 'shootout' && r.player_id !== null && r.team_id !== null).should.equal(12);
+    count(rows, (r) => r.event === 'penaltyshot').should.equal(2);
+  });
+});
+
+describe('hockeytech client + registry vs the oracle', () => {
+  afterEach(() => resetConfig());
+  it('stripJsonp drops a wrapper and trailing semicolons', () => {
+    O.strip_jsonp.in.map(stripJsonp).should.eql(O.strip_jsonp.out);
+  });
+  it('otPeriodLength of every league', () => {
+    Object.fromEntries(Object.entries(HOCKEYTECH_LEAGUES).map(([lg, c]) => [lg, c.otPeriodLength])).should.eql(O.ot_period_length);
+  });
+  it('resolveSeasonId("pwhl") when the seasons fetch fails: a warned table answer, or the fetch error (a 400 / 422 always)', async () => {
+    let http;
+    configure({ retries: 0, transport: async (req) => ({ status: http, headers: {}, data: '<html>oops</html>', url: req.url }) });
+    const ERRORS = { AssetFetchError, NoDataError, ValueError: InvalidParameterError }; // py name -> JS class
+    const warned = [];
+    const onWarning = (w) => warned.push(w.code);
+    process.on('warning', onWarning);
+    try {
+      for (const { status, season, gameType, season_id, error, warnings } of O.resolve_pwhl_failed_fetch) {
+        http = status;
+        warned.length = 0;
+        const got = resolveSeasonId('pwhl', { season, gameType });
+        if (error) await got.should.be.rejectedWith(ERRORS[error]);
+        else (await got).should.equal(season_id);
+        await new Promise((r) => setImmediate(r)); // warnings are emitted on the next tick
+        warned.should.eql(warnings.map(() => 'SDV_HOCKEYTECH_SEASON_FALLBACK'));
+      }
+    } finally {
+      process.off('warning', onWarning);
+    }
+  });
 });
 
 describe('hockeytech analytics: per-league wrappers (offline stub transport serving the captures)', () => {
@@ -355,7 +441,7 @@ describe('hockeytech analytics: per-league wrappers (offline stub transport serv
     });
   }
   it('pwhl_pbp (public in py) matches the enriched oracle', async () => {
-    expectFrame(await sdv.hockeytech.pwhl_pbp(42), ids(O.pwhl_family_pbp));
+    expectFrame(await sdv.hockeytech.pwhl_pbp(42), ids(O.pwhl_family_pbp), anyOrder);
   });
   it('the four wrappers return id columns as decimal strings, like parse_hockeytech_pbp: ids join across them', async () => {
     const out = {
@@ -424,7 +510,7 @@ describe('hockeytech analytics: live 2026-10-05 captures (MJHL access denied, US
   for (const lg of ['mjhl', 'ushl']) {
     it(`${lg}: pbp (goals / penalties / goalie changes only) matches py; shifts / toi / corsi are [] like py`, async () => {
       const pbp = await sdv.hockeytech[`${lg}_pbp`](GAMES[lg]);
-      expectFrame(pbp, ids(O[`live_${lg}_pbp`]));
+      expectFrame(pbp, ids(O[`live_${lg}_pbp`]), anyOrder);
       // known-positive control: real events came back, with no shot rows and no coordinates (partial feed)
       pbp.length.should.be.above(15);
       pbp.some((r) => r.event === 'goal').should.be.true();

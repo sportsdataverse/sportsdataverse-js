@@ -70,3 +70,16 @@ the parser emits on these 20 files).
   SJHL 336, SPHL 290, USHL 496, VIJHL 264, WHL 782. Every row carries the requested `season_id`.
 
 `pwhl_scorebar.jsonp` stays the `hockeytech_scorebar` (date-window) fixture.
+
+## Added 2026-12-24 (HOCKEYTECH_PIN aa0b309)
+
+Byte copies of saved replies in sdv-py's `tests/fixtures/hockeytech/` at aa0b30906d, read by
+`test/analytics/hockeytech.test.js` and tools/oracle/hockeytech_analytics_oracle.py:
+
+- `analytics/pwhl_second_players.json`: PWHL faceoffs, hits, goalie changes and penalties, a few
+  from each season (`game_id` and `season_id` name the game).
+- `analytics/shot_games/ahl_1027696.json.gz`: AHL, 2025 playoffs, three overtimes.
+- `analytics/shot_games/ohl_28455.json.gz`: OHL, two penalty shots, an overtime and a shootout.
+
+A shot game holds `pbp` (`gameCenterPlayByPlay`), `summary` (the part of `gc/gamesummary` that
+`enrich_pbp` reads) and `box`.

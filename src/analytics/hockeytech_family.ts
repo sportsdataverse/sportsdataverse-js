@@ -146,10 +146,11 @@ async function enriched(league: string, gameId: GameId): Promise<{ pbp: Row[]; s
  * on-ice columns.
  *
  * @param league - HockeyTech league slug from `HOCKEYTECH_LEAGUES`; also selects the
- *   `pbpStyle` dialect passed to {@link parse_pbp} (`hockeytech_a` ≈ 850x400 for PWHL / AHL,
- *   `hockeytech_b` ≈ 600x300 for the junior leagues).
+ *   `pbpStyle` dialect passed to {@link parse_pbp}.
  * @param gameId - The league's game id (number or string).
- * @returns The {@link enrich_pbp} rows: the {@link parse_pbp} event columns plus `game_date`,
+ * @returns The {@link enrich_pbp} rows: the {@link parse_pbp} event columns, with `x_coord` /
+ *   `y_coord` in rink feet (center ice at (0, 0); the feed's 600x300 canvas values are
+ *   `x_coord_original` / `y_coord_original`), plus `game_date`,
  *   `game_season`, `game_season_id`, `home_team` / `home_team_id`, `away_team` /
  *   `away_team_id`, the ten `x_coord_*` / `y_coord_*` transforms, `minute_start`,
  *   `second_start`, `clock`, `sec_from_start`, back-filled `power_play` / `short_handed`,
@@ -166,7 +167,7 @@ async function enriched(league: string, gameId: GameId): Promise<{ pbp: Row[]; s
  * ```
  * @remarks Three sequential requests: `statviewfeed/gameCenterPlayByPlay`, `gc/gamesummary`,
  * `modulekit/gameshifts`. A league whose gamesummary / shifts feed is access-denied (e.g. no
- * shift chart) yields blank meta columns and `null` on-ice columns rather than an error.
+ * shift chart) yields `null` meta ids, blank names and `null` on-ice columns rather than an error.
  */
 export async function hockeytechEnrichedPbp(league: string, gameId: GameId): Promise<Row[]> {
   return idColumnsToStrings((await enriched(league, gameId)).pbp);

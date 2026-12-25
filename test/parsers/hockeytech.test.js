@@ -548,7 +548,7 @@ describe('hockeytech: resolveSeasonId (gameType filter + PWHL fallback)', () => 
     (await resolveSeasonId('pwhl', { season: 2024, gameType: 'playoffs' })).should.equal(3);
     useTransport(() => ({ data: '<html>oops</html>' })); // unparseable -> AssetFetchError -> fallback
     (await resolveSeasonId('pwhl', { season: 2025 })).should.equal(5);
-    await resolveSeasonId('pwhl', { season: 2019 }).should.be.rejectedWith(/No pwhl season/);
+    await resolveSeasonId('pwhl', { season: 2019 }).should.be.rejectedWith(AssetFetchError);
     await resolveSeasonId('echl', { season: 2025 }).should.be.rejectedWith(AssetFetchError);
   });
 
