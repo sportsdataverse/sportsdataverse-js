@@ -1,0 +1,33 @@
+{
+ "events": [
+  {
+   "id": "1",
+   "name": "Synthetic Night",
+   "competitions": [
+    {
+     "id": "11",
+     "details": [
+      {},
+      {
+       "type": {
+        "text": "Unofficial Winner Submission"
+       }
+      }
+     ],
+     "competitors": [
+      {
+       "id": "101",
+       "order": 1,
+       "winner": true
+      },
+      {
+       "id": "102",
+       "order": 2,
+       "winner": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

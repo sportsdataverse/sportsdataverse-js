@@ -1,0 +1,15 @@
+{
+ "pageIndex": 1,
+ "pageCount": 2,
+ "items": [
+  {
+   "id": "11",
+   "competitors": [
+    {
+     "id": "21",
+     "order": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "events": [
+  {
+   "id": "1",
+   "name": "Synthetic Prix",
+   "competitions": [
+    {
+     "id": "11",
+     "competitors": [
+      {
+       "id": "21",
+       "order": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "id": "1",
+ "displayName": "Synthetic Open",
+ "winners": [
+  {
+   "athlete": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/athletes/101"
+   }
+  }
+ ]
+}
