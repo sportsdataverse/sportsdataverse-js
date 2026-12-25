@@ -430,7 +430,9 @@ transform is what made the provider families largely mechanical to add.
   `summary` (`SECTIONED_ENDPOINTS`); `parse_cdn_scoreboard` / `parse_cdn_schedule`
   run the scoreboard parser on `content.sbData` / `content.schedule`;
   `parse_cdn_rankings` gives one row per poll entry). All 148 ESPN shorts route
-  through these (`ESPN_ENDPOINT_PARSERS`).
+  through these (`ESPN_ENDPOINT_PARSERS`). MMA, racing and tennis add 18 parsers of
+  their own (`ESPN_SPORT_PARSER_OVERRIDES`; py's `{mma,racing,tennis}_espn_parsers`),
+  held to py's output by `test/parsers/espn-sports.test.js`.
 - The browser-safe barrel is `src/parsers/browser.ts`. It transitively imports
   only `_normalize`, sibling parser modules, and `papaparse` (all browser-safe —
   no node-only HTTP deps). `npm run bundle:parsers` esbuilds it into the

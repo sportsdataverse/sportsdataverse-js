@@ -19,11 +19,3 @@ endpoints:
   - name: page
     query_key: page
     type: int
-# circuit: sdv-py's text names a column of its racing scoreboard parser, which JS does not have; the id is in the
-# raw payload. Drop this patch when that parser is ported.
-- short: circuit
-  path_params:
-  - name: circuit_id
-    type: int|str
-    required: true
-    description: ESPN circuit id, ``events[].circuit.id`` in the raw Formula 1 scoreboard.

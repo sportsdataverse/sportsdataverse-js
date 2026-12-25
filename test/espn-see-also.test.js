@@ -127,14 +127,10 @@ describe('ESPN league_param slug_doc', () => {
   });
 
   it("a league's own param text (sdv-py league_param_docs) replaces the shared one, in its module and page only", () => {
-    const text = "Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout";
+    const text = "Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout";
     moduleSource('mma').should.containEql(text);
     readFileSync(new URL('../docs/docs/mma/reference/core.md', import.meta.url), 'utf8').should.containEql(text);
-    moduleSource('nba').should.not.containEql('Bout (competition) id');
-    // sdv-py's text names columns of its own parsers for these sports, which JS rows do not have
-    for (const l of ['mma', 'racing', 'tennis']) {
-      moduleSource(l).should.not.match(/bout_id|session_id|match_id|competitor_id|scoreboard's `/);
-    }
+    moduleSource('nba').should.not.containEql('bout_id');
   });
 
   it('a non-league_param module documents no league param', () => {

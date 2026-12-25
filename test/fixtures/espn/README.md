@@ -100,11 +100,15 @@ PGA and LIV playoffs (2024 Sony Open, LIV Hong Kong), split-tee starts and a no-
 written by `tools/parity/golf_oracle.py` at the vendor pin; `test/parsers/golf.test.js`
 holds `parse_leaderboard` to it cell by cell. Regenerate it when the pin moves.
 
-## tennis/
+## mma/, racing/, tennis/
 
-sportsdataverse-py's real ESPN `tourschedule` captures (`tests/fixtures/espn/tennis/{atp,wta}/site-v2/tourschedule.json`
-at `4a8bc29cd5ca9ee38d16bfec758a5428505e203d`; `/apis/site/v2/sports/tennis/{atp,wta}/tourschedule?season=2026`, captured
-2026-12-22 and trimmed by sdv-py to 3 tournaments), each file byte for byte, gzipped (`gzip -9 -n`) and renamed
-`tourschedule_<league>.json.gz`. `oracle.json.gz` is sdv-py's `parse_tennis_tourschedule` output on each one, written by
-`tools/parity/tennis_oracle.py` at the vendor pin; `test/parsers/tennis.test.js` holds `parse_tourschedule` to it
-cell by cell. Regenerate it when the pin moves.
+sportsdataverse-py's real ESPN captures of these sports (`tests/fixtures/espn/{mma,racing,tennis}/` at
+`4a8bc29cd5ca9ee38d16bfec758a5428505e203d`, captured 2026-12-22; the URLs and what sdv-py trimmed are in each
+directory's README there), each file byte for byte, gzipped, and named `<league slug>.<endpoint short>[.<case>].json.gz`.
+Renamed from sdv-py's file: `athlete_fights` is its `web-v3/athlete.json` (`.no_clock`: `athlete_no_clock.json`),
+`event_competitor_roster` its `event_doubles_roster.json`, the other cases `scoreboard_<case>.json` and
+`event_competition_bye.json`; `tennis/atp.season_athlete_eventlog` is `tests/fixtures/espn/season_athlete_eventlog_tennis.json`.
+
+`oracle.json.gz` in each directory is the output of sdv-py's own parser for that endpoint and sport on every capture
+(rows, columns, page warnings) and sdv-py's endpoint-to-parser table, written by `tools/parity/espn_sports_oracle.py` at
+the vendor pin; `test/parsers/espn-sports.test.js` holds the JS parsers to it cell by cell. Regenerate it when the pin moves.

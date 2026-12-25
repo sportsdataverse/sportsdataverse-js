@@ -93,60 +93,34 @@ RACING — scoreboard (ESPN site.api.espn.com).
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_scoreboard`):
+**Returns** (with `{ parsed: true }`, via `parse_racing_scoreboard`):
 
 | col_name | type | description |
 |---|---|---|
-| `game_id` | character |  |
-| `uid` | character | ESPN universal event identifier in the form s:sport~l:league~e:event (e.g., "s:20~l:23~e:401636892"). |
-| `date` | character | Match start timestamp (ISO 8601, UTC). |
-| `name` | character | Full event name (e.g. 'Team A at Team B'). |
-| `short_name` | character | Abbreviated event name (e.g. 'TA @ TB'). |
-| `season_year` | integer | Integer season year ESPN assigns the event (e.g. 2025 for the 2025-26 season). |
+| `event_id` | character | ESPN event id for the match. |
+| `event_name` | character | Race weekend name (e.g. "Qatar Airways Australian Grand Prix"). |
+| `event_short_name` | character | Race weekend short name. |
+| `event_date` | character | Start of the weekend as ESPN sends it (ISO 8601, UTC). |
+| `event_end_date` | character | End of the weekend as ESPN sends it (ISO 8601, UTC). |
+| `event_status` | character | Weekend status name (e.g. "STATUS_FINAL", "STATUS_SCHEDULED"). |
+| `season` | integer | Season the race belongs to. |
 | `season_type` | integer | ESPN season-type id of the event's season: 1 preseason, 2 regular season, 3 postseason, 4 offseason for the US leagues; soccer competitions carry their own competition-specific ids (e.g. 13481). |
-| `season_slug` | character | ESPN slug of the event's season type (e.g. 'regular-season', 'post-season'; soccer competitions use their own, such as 'final' or 'torneo-apertura'). |
-| `status_type_id` | character | ESPN status-type id for the game's state, stored as an integer (e.g., 3 for final). |
-| `status_type_name` | character | ESPN status-type constant name (e.g., "STATUS_FINAL"). |
-| `status_type_state` | character | Coarse game state: "pre" before the game starts, "in" while it is live, "post" once it is finished. |
-| `status_type_completed` | logical | Whether the game has finished (TRUE once the status is final). |
-| `status_type_description` | character | Short human-readable status label (e.g., "Final"). |
-| `status_type_detail` | character | Full status text shown for the game (e.g., "Final"); while live it carries the clock and period. |
-| `status_type_short_detail` | character | Abbreviated status text shown on the scoreboard (e.g., "Final"). |
-| `status_clock` | integer | Game clock in seconds as ESPN reports it: time remaining in the period for clock sports, elapsed seconds for soccer (e.g. 5400.0 at full time); 0.0 once a game has ended. |
-| `status_display_clock` | character | Game clock as ESPN displays it: minutes and seconds in most sports (e.g., "0:00"), seconds with a decimal late in a basketball period (e.g., "0.0"), or elapsed minutes with stoppage time in soccer (e.g., "90'+12'"). |
-| `status_period` | integer | Current or final period number (quarter, half, inning or period, depending on the sport). |
-| `neutral_site` | logical | Whether the match is played at a neutral venue. |
-| `conference_competition` | logical | Whether the game is played between teams of the same conference. |
-| `attendance` | integer | Reported attendance at the game, as an integer count of people (e.g., 45310). |
-| `venue_id` | character | ESPN identifier of the venue where the game is played. |
-| `venue_full_name` | character | Full name of the stadium or venue (e.g., "Mountain America Stadium"). |
-| `venue_city` | character | City where the venue is located (e.g., "Tempe"). |
-| `venue_state` | character | State abbreviation of the venue's address (e.g., "AZ"). |
-| `venue_indoor` | logical | Whether the venue is indoors (TRUE) or outdoors (FALSE). |
+| `circuit_id` | character | ESPN circuit id; null when ESPN names no circuit. |
+| `circuit` | character | Full name of the circuit the event is run at. |
+| `circuit_city` | character | City of the circuit. |
+| `circuit_country` | character | Country of the circuit. |
+| `session_id` | character | ESPN competition id of the session; the wrappers' cid argument. NASCAR and IndyCar reuse the event id. |
+| `session` | character | Session as ESPN codes it (e.g. "Race", "Qual", "FP1"); null when ESPN names none, as for NASCAR and IndyCar. |
+| `session_date` | character | Scheduled start of the session as ESPN sends it (ISO 8601, UTC). |
+| `session_status` | character | Session status name (e.g. "STATUS_FINAL"). |
+| `completed` | logical | True once the session is over. |
+| `laps` | integer | Laps completed in the session, from the session status. |
 | `broadcast` | character | Every network name of the competition in feed order, deduped and ", "-joined (an entry with no names gives its market); "" when the game lists no broadcast. |
-| `note` | character | Event note text from the competition (e.g. a series or game label such as 'World Series - Game 1', or a shootout result); an empty string when there is none. |
-| `home_id` | character | ESPN team id of the home team (e.g., 9). |
-| `home_name` | character | Nickname of the home team without its location (e.g., "Sun Devils"). |
-| `home_abbreviation` | character | Abbreviation of the home team (e.g., "ASU"). |
-| `home_display_name` | character | Full display name of the home team, location plus nickname (e.g., "Arizona State Sun Devils"). |
-| `home_location` | character | Location or school name of the home team (e.g., "Arizona State"). |
-| `home_color` | character | Primary team color of the home team as a hex RGB string without the leading hash (e.g., "ffc627"). |
-| `home_alternate_color` | character | Alternate team color of the home team as a hex RGB string without the leading hash (e.g., "8c1d40"). |
-| `home_logo` | character | URL of the home team's logo image (e.g., "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png"). |
-| `home_score` | character | Home team's score. For cricket, the innings string (e.g. '161/5 (18/20 ov, target 156)'). |
-| `home_winner` | logical | Whether the home team won the game; TRUE for the winner. |
-| `home_rank` | character | Home team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
-| `away_id` | character | ESPN team id of the away team. |
-| `away_name` | character | Nickname of the away team without its location (e.g., "Utes"). |
-| `away_abbreviation` | character | Abbreviation of the away team (e.g., "UTAH"). |
-| `away_display_name` | character | Full display name of the away team, location plus nickname (e.g., "Utah Utes"). |
-| `away_location` | character | Location or school name of the away team (e.g., "Utah"). |
-| `away_color` | character | Primary team color of the away team as a hex RGB string without the leading hash. |
-| `away_alternate_color` | character | Alternate team color of the away team as a hex RGB string without the leading hash. |
-| `away_logo` | character | URL of the away team's logo image. |
-| `away_score` | character | Away team's score. For cricket, the innings string. |
-| `away_winner` | logical | Whether the away team won the game; TRUE for the winner. |
-| `away_rank` | character | Away team's current curated ranking (e.g., AP/CFP poll position); ESPN uses 99 for unranked teams. |
+| `position` | integer | Place in the session's order, 1 the best; null when ESPN gives none. |
+| `athlete_id` | character | ESPN athlete id of the driver. |
+| `athlete_name` | character | Full name of the driver in the row. |
+| `athlete_country` | character | Country the driver represents, from the flag ESPN shows. |
+| `winner` | logical | True for the driver ESPN flags as the winner. Null when ESPN flags nobody, as in several 2026 NASCAR races. |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -171,41 +145,49 @@ RACING — standings (ESPN site.api.espn.com (v2)).
 | `type` | `standings_type` | no | `number \| string` — ESPN ignores it for racing |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_standings`):
+**Returns** (with `{ parsed: true }`, via `parse_racing_standings`):
 
 | col_name | type | description |
 |---|---|---|
-| `group_name` | character |  |
-| `group_abbreviation` | character |  |
-| `team_id` | character | ESPN team id |
-| `team_name` | character |  |
-| `team_abbreviation` | character | Team abbreviation |
-| `team_display_name` | character | Team display name |
-| `team_location` | character |  |
-| `team_logo` | character |  |
-| `avg_points_against` | number |  |
-| `avg_points_for` | number |  |
-| `clincher` | integer |  |
-| `differential` | integer |  |
-| `division_win_percent` | number |  |
-| `games_behind` | integer |  |
-| `league_win_percent` | number |  |
-| `losses` | integer | Number of matches the team has lost. |
-| `playoff_seed` | integer |  |
-| `point_differential` | integer | Goal difference (for minus against). |
-| `points` | integer | Competition points. |
-| `points_against` | integer | Goals conceded. |
-| `points_for` | integer | Goals (or runs) scored by the team. |
-| `streak` | integer |  |
-| `win_percent` | number |  |
+| `season` | integer | Season of the table. |
+| `table_id` | character | ESPN id of the standings table: 0 for drivers, 1 for constructors where the series has them. |
+| `table` | character | Table name (e.g. "Driver Standings"). |
+| `rank` | integer | Position within the group/table. |
+| `athlete_id` | character | ESPN athlete id of the driver; null in a constructor table. |
+| `athlete_name` | character | Driver's name; null in a constructor table. |
+| `athlete_country` | character | Country the driver represents, from the flag ESPN shows. |
+| `team_id` | character | ESPN numeric identifier for the team. |
+| `team_name` | character | Constructor's name; null in a driver table. |
+| `points` | numeric | Competition points. |
 | `wins` | integer | Number of matches the team has won. |
-| `games_ahead` | integer |  |
-| `overall` | character | Overall record summary as published by ESPN. |
-| `home` | character |  |
-| `road` | character |  |
-| `vs_div` | character |  |
-| `vs_conf` | character |  |
-| `last_ten_games` | character |  |
+| `poles` | integer | Pole positions. |
+| `top5` | integer | Top-five finishes. |
+| `top10` | integer | Top-ten finishes. |
+| `race_aus` | numeric | Points scored at the Australian Grand Prix weekend (Formula 1 only); ESPN's AUS column. |
+| `race_chn` | numeric | Points scored at the Chinese Grand Prix weekend (Formula 1 only); ESPN's CHN column. |
+| `race_jpn` | numeric | Points scored at the Japanese Grand Prix weekend (Formula 1 only); ESPN's JPN column. |
+| `race_brn` | numeric | Points scored at the Bahrain Grand Prix weekend (Formula 1 only); ESPN's BRN column. |
+| `race_sau` | numeric | Points scored at the Saudi Arabian Grand Prix weekend (Formula 1 only); ESPN's SAU column. |
+| `race_mia` | numeric | Points scored at the Miami Grand Prix weekend (Formula 1 only); ESPN's MIA column. |
+| `race_can` | numeric | Points scored at the Canadian Grand Prix weekend (Formula 1 only); ESPN's CAN column. |
+| `race_mco` | numeric | Points scored at the Monaco Grand Prix weekend (Formula 1 only); ESPN's MCO column. |
+| `race_bar` | numeric | Points scored at the Barcelona Grand Prix weekend (Formula 1 only); ESPN's BAR column. |
+| `race_aut` | numeric | Points scored at the Austrian Grand Prix weekend (Formula 1 only); ESPN's AUT column. |
+| `race_gbr` | numeric | Points scored at the British Grand Prix weekend (Formula 1 only); ESPN's GBR column. |
+| `race_bel` | numeric | Points scored at the Belgian Grand Prix weekend (Formula 1 only); ESPN's BEL column. |
+| `race_hun` | numeric | Points scored at the Hungarian Grand Prix weekend (Formula 1 only); ESPN's HUN column. |
+| `race_nld` | numeric | Points scored at the Dutch Grand Prix weekend (Formula 1 only); ESPN's NLD column. |
+| `race_ita` | numeric | Points scored at the Italian Grand Prix weekend (Formula 1 only); ESPN's ITA column. |
+| `race_esp` | numeric | Points scored at the Spanish Grand Prix weekend (Formula 1 only); ESPN's ESP column. |
+| `race_aze` | numeric | Points scored at the Azerbaijan Grand Prix weekend (Formula 1 only); ESPN's AZE column. |
+| `race_mys` | numeric | Points scored at the Malaysian Grand Prix weekend (Formula 1 only); ESPN's MYS column. |
+| `race_sgp` | numeric | Points scored at the Singapore Grand Prix weekend (Formula 1 only); ESPN's SGP column. |
+| `race_usa` | numeric | Points scored at the United States Grand Prix weekend (Formula 1 only); ESPN's USA column. |
+| `race_mex` | numeric | Points scored at the Mexico City Grand Prix weekend (Formula 1 only); ESPN's MEX column. |
+| `race_bra` | numeric | Points scored at the Sao Paulo Grand Prix weekend (Formula 1 only); ESPN's BRA column. |
+| `race_las` | numeric | Points scored at the Las Vegas Grand Prix weekend (Formula 1 only); ESPN's LAS column. |
+| `race_qat` | numeric | Points scored at the Qatar Grand Prix weekend (Formula 1 only); ESPN's QAT column. |
+| `race_uae` | numeric | Points scored at the Abu Dhabi Grand Prix weekend (Formula 1 only); ESPN's UAE column. |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 

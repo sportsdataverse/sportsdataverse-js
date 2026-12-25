@@ -2720,8 +2720,6 @@ endpoints:
     default: 1000
   parser: parse_items
   example_args: {}
-# circuit: sdv-py's text names a column of its racing scoreboard parser, which JS does not have; the id is in the
-# raw payload. Drop this patch when that parser is ported.
 - short: circuit
   scope: racing
   summary: One circuit, with its length, turns, race distance and lap record holder.
@@ -2730,7 +2728,7 @@ endpoints:
   - name: circuit_id
     type: int|str
     required: true
-    description: ESPN circuit id, ``events[].circuit.id`` in the raw Formula 1 scoreboard.
+    description: 'ESPN circuit id, from the scoreboard''s ``circuit_id``.'
   parser: parse_single_entity
   example_args:
     circuit_id: 601

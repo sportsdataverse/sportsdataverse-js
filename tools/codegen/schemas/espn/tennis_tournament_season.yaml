@@ -1,0 +1,36 @@
+# Columns of sdv-py's `parse_tennis_tournament_season` at the vendor pin (tools/codegen/vendor/upstream/schemas/tournament_season.yaml), checked against
+# the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+schema: tournament_season
+kind: dataframe
+description: "One row per finished draw, with the finalists' athlete ids."
+columns:
+- name: season
+  type: integer
+  description: ''
+- name: event_id
+  type: character
+  description: ''
+- name: tournament_id
+  type: character
+  description: ''
+- name: tournament_name
+  type: character
+  description: ''
+- name: major
+  type: logical
+  description: ''
+- name: draw
+  type: character
+  description: ''
+- name: champion_id
+  type: character
+  description: ''
+- name: champion_partner_id
+  type: character
+  description: ''
+- name: runner_up_id
+  type: character
+  description: ''
+- name: runner_up_partner_id
+  type: character
+  description: ''

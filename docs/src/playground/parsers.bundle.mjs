@@ -5273,7 +5273,7 @@ function parse_rankings(payload) {
 }
 var GOLF_ROUNDS = 4;
 var GOLF_ROUND_KEYS = Array.from({ length: GOLF_ROUNDS }, (_, i) => `round_${i + 1}`);
-var golfObj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+var dict = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
 function golfToPar(display) {
   if (typeof display !== "string") return null;
   const text3 = display.trim();
@@ -5309,9 +5309,9 @@ function golfStat(statistics, name) {
   return null;
 }
 function golfPlayerRow(event, comp) {
-  const athlete = golfObj(comp.athlete);
-  const status = golfObj(comp.status);
-  const position = golfObj(status.position);
+  const athlete = dict(comp.athlete);
+  const status = dict(comp.status);
+  const position = dict(status.position);
   const shown = position.displayName;
   const onBoard = typeof shown === "string" && shown !== "" && shown !== "-";
   const score = comp.score;
@@ -5325,16 +5325,16 @@ function golfPlayerRow(event, comp) {
   }
   const playerId = comp.id || athlete.id;
   const inPlayoff = status.playoff === true;
-  const statusType = golfObj(status.type);
+  const statusType = dict(status.type);
   const row = {
     event_id: event.id != null ? String(event.id) : null,
     event_name: event.name ?? null,
     event_date: event.date ?? null,
-    event_status: golfObj(golfObj(event.status).type).name ?? null,
+    event_status: dict(dict(event.status).type).name ?? null,
     player_id: playerId != null ? String(playerId) : null,
     player_name: athlete.displayName || athlete.fullName || null,
     player_short_name: athlete.shortName ?? null,
-    country: golfObj(athlete.flag).alt ?? null,
+    country: dict(athlete.flag).alt ?? null,
     amateur: ("amateur" in comp ? comp.amateur : athlete.amateur) ?? null,
     sort_order: ("sortOrder" in comp ? comp.sortOrder : comp.order) ?? null,
     position: onBoard ? shown : null,
@@ -5359,7 +5359,7 @@ function parse_leaderboard(payload) {
   for (const event of Array.isArray(events) ? events : []) {
     if (!event || typeof event !== "object" || Array.isArray(event)) continue;
     for (const competition of Array.isArray(event.competitions) ? event.competitions : []) {
-      const competitors = golfObj(competition).competitors;
+      const competitors = dict(competition).competitors;
       for (const comp of Array.isArray(competitors) ? competitors : []) {
         if (comp && typeof comp === "object" && !Array.isArray(comp)) rows.push(golfPlayerRow(event, comp));
       }
@@ -5369,8 +5369,317 @@ function parse_leaderboard(payload) {
   rows.sort((a, b) => cmp(a.event_id, b.event_id) || cmp(a.sort_order, b.sort_order));
   return rows;
 }
-var TENNIS_DRAWS = ["mens-singles", "womens-singles", "mens-doubles", "womens-doubles", "mixed-doubles"];
 var label = (v) => typeof v === "string" ? v.trim() || null : null;
+var refPart = (node, segment) => refUrl(node)?.match(new RegExp(`/${segment}/([^/?]+)`))?.[1] ?? null;
+var refInt = (node, segment) => intText(refPart(node, segment));
+var twoSides = (match) => objects(match.competitors).filter((c) => c.order === 1 || c.order === 2);
+var sideOf = (sides, n) => dict(sides.filter((c) => c.order === n).at(-1));
+var winnerSide = (sides) => sides.find((c) => c.winner === true)?.order ?? null;
+var statusName = (node) => dict(dict(node.status).type).name ?? null;
+function pageInfo(envelope2, returned, what) {
+  const pages = intCell(envelope2.pageCount);
+  const index = intCell(envelope2.pageIndex);
+  if (returned && pages !== null && index !== null && index < pages) {
+    warn2(
+      `ESPN returned page ${index} of ${pages} (${returned} of ${envelope2.count ?? "?"} ${what}); pass { page: n } to fetch the rest`,
+      ESPN_PAGE_TRUNCATED_CODE
+    );
+  }
+  return { count: intCell(envelope2.count), page_count: pages };
+}
+function widen(pairs) {
+  const columns = [...new Set(pairs.flatMap(([, extra]) => Object.keys(extra)))];
+  return pairs.map(([row, extra]) => ({ ...row, ...Object.fromEntries(columns.map((c) => [c, extra[c] ?? null])) }));
+}
+var MMA_METHODS = /* @__PURE__ */ new Map([["Decision", "decision"], ["Kotko", "ko_tko"], ["Submission", "submission"]]);
+function mmaMethod(bout) {
+  const prefix = "Unofficial Winner ";
+  const plays = objects(bout.details).map((d) => label(dict(d.type).text) ?? "");
+  const named = new Set(plays.filter((p) => p.startsWith(prefix)).map((p) => MMA_METHODS.get(p.slice(prefix.length)) ?? null));
+  return named.size === 1 ? [...named][0] : null;
+}
+function mmaFighter(fighter, side) {
+  const athlete = dict(fighter.athlete);
+  const judges = objects(fighter.linescores).flatMap((line) => objects(line.linescores));
+  const col = `fighter_${side}`;
+  return {
+    [`${col}_id`]: intText(fighter.id),
+    [`${col}_name`]: label(athlete.displayName),
+    [`${col}_country`]: label(dict(athlete.flag).alt),
+    [`${col}_record`]: label(objects(fighter.records).find((r) => r.type === "total")?.summary),
+    ...Object.fromEntries([1, 2, 3].map((n) => [`${col}_judge_${n}`, intCell(judges[n - 1]?.value)]))
+  };
+}
+function parse_mma_scoreboard(payload) {
+  return objects(dict(payload).events).flatMap(
+    (event) => objects(event.competitions).map((bout) => {
+      const status = dict(bout.status);
+      const venue = dict(bout.venue);
+      const address = dict(venue.address);
+      const fighters = twoSides(bout);
+      const completed = bool(dict(status.type).completed);
+      const winner = winnerSide(fighters);
+      return {
+        event_id: intText(event.id),
+        event_name: label(event.name),
+        event_short_name: label(event.shortName),
+        event_date: event.date ?? null,
+        event_status: statusName(event),
+        season: intCell(dict(event.season).year),
+        season_type: intCell(dict(event.season).type),
+        bout_id: intText(bout.id),
+        bout_date: bout.date ?? null,
+        weight_class_id: intText(dict(bout.type).id),
+        weight_class: label(dict(bout.type).abbreviation),
+        scheduled_rounds: intCell(dict(dict(bout.format).regulation).periods),
+        bout_status: statusName(bout),
+        completed,
+        winner,
+        method: winner ? mmaMethod(bout) : null,
+        end_round: completed ? intCell(status.period) : null,
+        end_time: completed ? label(status.displayClock) : null,
+        venue_id: intText(venue.id),
+        venue: label(venue.fullName),
+        venue_city: label(address.city),
+        venue_state: label(address.state),
+        venue_country: label(address.country),
+        broadcast: label(bout.broadcast),
+        ...mmaFighter(sideOf(fighters, 1), 1),
+        ...mmaFighter(sideOf(fighters, 2), 2)
+      };
+    })
+  );
+}
+function parse_mma_bouts(payload) {
+  const node = dict(payload);
+  const items = objects(node.items);
+  if (items.length) pageInfo(node, items.length, "bouts");
+  const card = items.length ? items : objects(node.competitions);
+  return (card.length || !objects(node.competitors).length ? card : [node]).map((bout) => {
+    const regulation = dict(dict(bout.format).regulation);
+    const fighters = twoSides(bout);
+    return {
+      event_id: refInt(bout, "events"),
+      bout_id: intText(bout.id),
+      bout_date: bout.date ?? null,
+      match_number: intCell(bout.matchNumber),
+      card_segment: label(dict(bout.cardSegment).description),
+      description: label(bout.description),
+      weight_class_id: intText(dict(bout.type).id),
+      weight_class: label(dict(bout.type).text) ?? label(dict(bout.type).abbreviation),
+      scheduled_rounds: intCell(regulation.periods),
+      round_seconds: intCell(num(regulation.clock)),
+      fighter_1_id: intText(sideOf(fighters, 1).id),
+      fighter_2_id: intText(sideOf(fighters, 2).id),
+      winner: winnerSide(fighters),
+      venue_id: intText(dict(bout.venue).id),
+      venue: label(dict(bout.venue).fullName)
+    };
+  });
+}
+function parse_mma_scorecard(payload) {
+  const rows = objects(dict(payload).items).flatMap(
+    (line) => objects(line.linescores).map((judge) => ({
+      judge: intCell(judge.order),
+      official_id: refInt(judge.official, "officials"),
+      score: intCell(judge.value),
+      total: intCell(line.value)
+    }))
+  );
+  return rows.sort((a, b) => (a.judge ?? 0) - (b.judge ?? 0));
+}
+var uidPart = (uid, key) => intText(uid.split("~").filter((p) => p.startsWith(`${key}:`)).at(-1)?.slice(key.length + 1));
+function parse_mma_fights(payload) {
+  const node = dict(payload);
+  const athlete = dict(node.athlete);
+  const bouts = dict(node.eventsMap);
+  const uids = Array.isArray(node.events) ? node.events.filter((u) => typeof u === "string" && bouts[u]) : [];
+  return uids.map((uid) => {
+    const bout = dict(bouts[uid]);
+    const opponent = dict(bout.opponent);
+    const status = dict(bout.status);
+    const result = dict(status.result);
+    return {
+      athlete_id: intText(athlete.id),
+      athlete_name: label(athlete.displayName),
+      event_id: intText(bout.id),
+      bout_id: uidPart(uid, "c"),
+      league_id: uidPart(uid, "l"),
+      event_name: label(bout.name),
+      event_short_name: label(bout.shortName),
+      event_date: bout.gameDate ?? null,
+      opponent_id: intText(opponent.id),
+      opponent_name: label(opponent.displayName),
+      result: label(bout.gameResult),
+      method: label(result.name),
+      method_name: label(result.displayName),
+      end_round: intCell(status.period),
+      end_time: label(String(status.displayClock || "").replace(/^-+|-+$/g, "")),
+      // ESPN writes "-" for no clock
+      title_fight: bool(bout.titleFight)
+    };
+  });
+}
+var MMA_RECORD_STATS = {
+  wins: "wins",
+  losses: "losses",
+  draws: "draws",
+  no_contests: "noContests",
+  ko_tko_wins: "tkos",
+  ko_tko_losses: "tkoLosses",
+  submission_wins: "submissions",
+  submission_losses: "submissionLosses",
+  title_wins: "titleWins",
+  title_losses: "titleLosses",
+  title_draws: "titleDraws"
+};
+function parse_mma_record(payload) {
+  return objects(dict(payload).items).map((item) => {
+    const stats = new Map(objects(item.stats).map((s) => [s.name, s.value]));
+    return {
+      athlete_id: refInt(item, "athletes"),
+      record_type: label(item.type),
+      record_name: label(item.displayName),
+      record: label(item.summary),
+      win_percentage: num(item.value),
+      ...Object.fromEntries(Object.entries(MMA_RECORD_STATS).map(([col, stat]) => [col, intCell(stats.get(stat))]))
+    };
+  });
+}
+function parse_racing_scoreboard(payload) {
+  return objects(dict(payload).events).flatMap((event) => {
+    const circuit = dict(event.circuit);
+    return objects(event.competitions).flatMap((session) => {
+      const status = dict(session.status);
+      const drivers = objects(session.competitors);
+      return (drivers.length ? drivers : [{}]).map((driver) => ({
+        event_id: intText(event.id),
+        event_name: label(event.name),
+        event_short_name: label(event.shortName),
+        event_date: event.date ?? null,
+        event_end_date: event.endDate ?? null,
+        event_status: statusName(event),
+        season: intCell(dict(event.season).year),
+        season_type: intCell(dict(event.season).type),
+        circuit_id: intText(circuit.id),
+        circuit: label(circuit.fullName),
+        circuit_city: label(dict(circuit.address).city),
+        circuit_country: label(dict(circuit.address).country),
+        session_id: intText(session.id),
+        session: label(dict(session.type).abbreviation),
+        session_date: session.date ?? null,
+        session_status: statusName(session),
+        completed: bool(dict(status.type).completed),
+        laps: intCell(status.period),
+        broadcast: label(session.broadcast),
+        position: intCell(driver.order),
+        athlete_id: intText(driver.id),
+        athlete_name: label(dict(driver.athlete).displayName),
+        athlete_country: label(dict(dict(driver.athlete).flag).alt),
+        winner: bool(driver.winner)
+      }));
+    });
+  });
+}
+function parse_racing_results(payload) {
+  const node = dict(payload);
+  const items = objects(node.items);
+  if (items.length) pageInfo(node, items.length, "rows");
+  const sessions = items.length ? items : objects(node.competitions);
+  return (sessions.length || !node.$ref ? sessions : [node]).flatMap((entry) => {
+    const listed = Array.isArray(entry.competitors);
+    const drivers = listed ? objects(entry.competitors) : refInt(entry, "competitors") !== null ? [entry] : [];
+    return drivers.map((driver) => {
+      const vehicle = dict(driver.vehicle);
+      return {
+        event_id: refInt(entry, "events"),
+        session_id: refInt(entry, "competitions"),
+        session: listed ? label(dict(entry.type).abbreviation) : null,
+        session_date: listed ? entry.date ?? null : null,
+        position: intCell(driver.order),
+        start_position: intCell(driver.startOrder),
+        athlete_id: intText(driver.id),
+        winner: bool(driver.winner),
+        vehicle_number: label(vehicle.number),
+        manufacturer: label(vehicle.manufacturer),
+        team: label(vehicle.team),
+        sponsor: label(vehicle.sponsor),
+        owner: label(vehicle.owner),
+        crew_chief: label(vehicle.crewChief)
+      };
+    });
+  });
+}
+var RACING_TOTALS = new Map([
+  ["championshipPts", "points"],
+  ...["points", "rank", "wins", "poles", "top5", "top10"].map((c) => [c, c])
+]);
+function racePoints(stat) {
+  const shown = label(String(stat.displayValue ?? "").replace(/,/g, ""));
+  return num(stat.value) ?? (shown === null ? null : num(Number(shown)));
+}
+function parse_racing_standings(payload) {
+  const node = dict(payload);
+  const children = objects(node.children);
+  return widen(
+    (children.length ? children : [node]).flatMap((child) => {
+      const table = dict(child.standings);
+      return objects(table.entries).map((entry) => {
+        const athlete = dict(entry.athlete);
+        const team = dict(entry.team);
+        const totals = {};
+        const races = {};
+        for (const stat of objects(entry.stats)) {
+          const column = RACING_TOTALS.get(stat.name);
+          const points = racePoints(stat);
+          if (column) totals[column] = column === "points" ? points : intCell(points);
+          else if (typeof stat.name === "string" && intCell(stat.id)) races[`race_${stat.name.toLowerCase()}`] = points;
+        }
+        return [
+          {
+            season: intCell(table.season),
+            table_id: intText(child.id),
+            table: label(child.name) ?? label(table.displayName),
+            rank: totals.rank ?? null,
+            athlete_id: intText(athlete.id),
+            athlete_name: label(athlete.displayName),
+            athlete_country: label(dict(athlete.flag).alt),
+            team_id: intText(team.id),
+            team_name: label(team.displayName),
+            points: totals.points ?? null,
+            wins: totals.wins ?? null,
+            poles: totals.poles ?? null,
+            top5: totals.top5 ?? null,
+            top10: totals.top10 ?? null
+          },
+          races
+        ];
+      });
+    })
+  );
+}
+function parse_racing_standings_table(payload) {
+  const node = dict(payload);
+  return widen(
+    objects(node.standings).map((entry) => {
+      const keys = {
+        season: intCell(refPart(node, "seasons")),
+        season_type: intCell(refPart(node, "types")),
+        table_id: intText(node.id),
+        table: label(node.displayName),
+        athlete_id: refInt(entry.athlete, "athletes"),
+        team_id: refInt(entry.team, "teams") ?? refInt(entry.manufacturer, "manufacturers")
+      };
+      const stats = {};
+      for (const stat of objects(entry.records).flatMap((r) => objects(r.stats))) {
+        const column = typeof stat.name === "string" ? pyUnderscore(stat.name) : null;
+        if (column !== null && !Object.hasOwn(keys, column)) stats[column] = num(stat.value);
+      }
+      return [keys, stats];
+    })
+  );
+}
+var TENNIS_DRAWS = ["mens-singles", "womens-singles", "mens-doubles", "womens-doubles", "mixed-doubles"];
 function tennisChampions(entries, kind) {
   const out = {};
   for (const draw of TENNIS_DRAWS) {
@@ -5381,11 +5690,11 @@ function tennisChampions(entries, kind) {
     }
   }
   for (const entry of objects(entries)) {
-    const type = golfObj(entry.competitionType);
+    const type = dict(entry.competitionType);
     const draw = label(type.slug) ?? (label(type.text) ?? "").toLowerCase().replace(/'/g, "").replace(/ /g, "-");
     if (!TENNIS_DRAWS.includes(draw)) continue;
     const won = entry.competitors;
-    const people = Array.isArray(won) ? objects(won).map((p) => golfObj(p.athlete)) : [golfObj(won)];
+    const people = Array.isArray(won) ? objects(won).map((p) => dict(p.athlete)) : [dict(won)];
     const name = `${draw.replace("-", "_")}_${kind}`;
     people.slice(0, draw.endsWith("doubles") ? 2 : 1).forEach((person, i) => {
       const col = i ? `${name}_partner` : name;
@@ -5396,26 +5705,248 @@ function tennisChampions(entries, kind) {
   return out;
 }
 function parse_tourschedule(payload) {
-  return objects(golfObj(payload).seasons).flatMap(
+  return objects(dict(payload).seasons).flatMap(
     (season) => objects(season.events).map((event) => {
-      const eventId = label(event.id);
       const places = Array.isArray(event.locations) ? event.locations.filter((p) => typeof p === "string") : [];
       return {
         season: intCell(season.year),
-        event_id: eventId,
-        tournament_id: intText(eventId?.split("-")[0]),
+        ...tennisEventKey(event.id),
         event_name: label(event.label),
         start_date: event.startDate ?? null,
         end_date: event.endDate ?? null,
         location: label(places.map((p) => p.replace(/\s+/g, " ")).join(" / ")),
         // ESPN writes "Brisbane,  Australia"
         major: bool(event.isMajor),
-        event_status: golfObj(golfObj(event.fullStatus).type).name ?? null,
+        event_status: dict(dict(event.fullStatus).type).name ?? null,
         ...tennisChampions(event.winners, "champion"),
         ...tennisChampions(event.defendingChampions, "defending_champion")
       };
     })
   );
+}
+var TENNIS_SETS2 = [1, 2, 3, 4, 5];
+function tennisEventKey(id2) {
+  const eventId = label(id2);
+  return { event_id: eventId, tournament_id: intText(eventId?.split("-")[0]) };
+}
+var tennisMatchKey = (node) => ({
+  ...tennisEventKey(refPart(node, "events")),
+  match_id: refInt(node, "competitions")
+});
+function tennisPair(competitorId) {
+  const m = /^(\d+)(?:-(\d+))?$/.exec(text2(competitorId) ?? "");
+  const player = (d) => d && Number(d) ? digits(d) : null;
+  return [player(m?.[1]), player(m?.[2])];
+}
+var tennisScore = (match) => objects(match.notes).map((n) => label(n.text)).find((t) => t !== null) ?? null;
+function tennisScoreboardSide(side, n) {
+  const [playerId, partnerId] = tennisPair(side.id);
+  const pair = objects(dict(side.roster).athletes);
+  const first = pair[0] ?? dict(side.athlete);
+  const second = dict(pair[1]);
+  const lines = objects(side.linescores);
+  const col = `player_${n}`;
+  return {
+    [`${col}_id`]: playerId,
+    [`${col}_name`]: label(first.displayName),
+    [`${col}_country`]: label(dict(first.flag).alt),
+    [`${col}_partner_id`]: partnerId,
+    [`${col}_partner_name`]: label(second.displayName),
+    [`${col}_partner_country`]: label(dict(second.flag).alt),
+    [`${col}_seed`]: intCell(dict(side.curatedRank).current),
+    [`${col}_sets_won`]: lines.length ? lines.filter((l) => l.winner === true).length : null,
+    ...Object.fromEntries(TENNIS_SETS2.map((s) => [`${col}_set_${s}`, intCell(lines[s - 1]?.value)])),
+    ...Object.fromEntries(TENNIS_SETS2.map((s) => [`${col}_set_${s}_tiebreak`, intCell(lines[s - 1]?.tiebreak)]))
+  };
+}
+function parse_tennis_scoreboard(payload) {
+  return objects(dict(payload).events).flatMap(
+    (event) => objects(event.groupings).flatMap(
+      (grouping) => objects(grouping.competitions).map((match) => {
+        const sides = twoSides(match);
+        return {
+          ...tennisEventKey(event.id),
+          event_name: label(event.name),
+          event_date: event.date ?? null,
+          event_end_date: event.endDate ?? null,
+          event_status: statusName(event),
+          season: intCell(dict(event.season).year),
+          major: bool(event.major),
+          match_id: intText(match.id),
+          match_date: match.date ?? null,
+          time_valid: bool(match.timeValid),
+          draw: dict(match.type).slug || (dict(grouping.grouping).slug ?? null),
+          round_id: intText(dict(match.round).id),
+          round: label(dict(match.round).displayName),
+          venue: label(dict(match.venue).fullName),
+          court: label(dict(match.venue).court),
+          match_status: statusName(match),
+          completed: bool(dict(dict(match.status).type).completed),
+          was_suspended: bool(match.wasSuspended),
+          winner: winnerSide(sides),
+          score: tennisScore(match),
+          broadcast: label(match.broadcast),
+          ...tennisScoreboardSide(sideOf(sides, 1), 1),
+          ...tennisScoreboardSide(sideOf(sides, 2), 2)
+        };
+      })
+    )
+  );
+}
+function pageItems(payload) {
+  const body = dict(payload);
+  return "items" in body ? objects(body.items) : (body.id ?? null) !== null ? [body] : [];
+}
+function parse_tennis_matches(payload) {
+  const items = pageItems(payload);
+  const page = pageInfo(dict(payload), items.length, "matches");
+  return items.map((match) => {
+    const venue = dict(match.venue);
+    const sides = twoSides(match);
+    const player = (n) => {
+      const side = sideOf(sides, n);
+      const [playerId, partnerId] = tennisPair(side.id);
+      return {
+        [`player_${n}_id`]: playerId,
+        [`player_${n}_partner_id`]: partnerId,
+        [`player_${n}_name`]: label(side.name),
+        [`player_${n}_seed`]: intCell(side.tournamentSeed)
+      };
+    };
+    return {
+      ...tennisEventKey(refPart(match, "events")),
+      match_id: intText(match.id),
+      match_date: match.date ?? null,
+      time_valid: bool(match.timeValid),
+      draw: dict(match.type).slug ?? null,
+      round_id: intText(dict(match.round).roundType),
+      round: label(dict(match.round).description),
+      venue: label(venue.fullName) ?? label(dict(venue.address).summary),
+      court: label(dict(match.court).description),
+      winner: winnerSide(sides),
+      score: tennisScore(match),
+      ...player(1),
+      ...player(2),
+      ...page
+    };
+  });
+}
+function parse_tennis_competitors(payload) {
+  return pageItems(payload).map((side) => {
+    const [playerId, partnerId] = tennisPair(side.id);
+    return {
+      ...tennisMatchKey(side),
+      competitor_id: text2(side.id),
+      player_id: playerId,
+      partner_id: partnerId,
+      order: intCell(side.order),
+      name: label(side.name),
+      seed: intCell(side.tournamentSeed),
+      winner: bool(side.winner)
+    };
+  });
+}
+function parse_tennis_roster(payload) {
+  const body = dict(payload);
+  return objects(body.entries).map((entry) => ({
+    ...tennisMatchKey(body),
+    competitor_id: refPart(body, "competitors"),
+    player_id: intText(entry.playerId),
+    active: bool(entry.active)
+  }));
+}
+function parse_tennis_eventlog(payload) {
+  const body = dict(payload);
+  const events = dict(body.events);
+  const items = objects(events.items);
+  const page = pageInfo(events, items.length, "matches");
+  const athleteId = refInt(body, "athletes");
+  return items.map((item) => {
+    const competitorId = refPart(item.competitor, "competitors");
+    let [playerId, partnerId] = tennisPair(competitorId);
+    if (partnerId !== null && partnerId === athleteId) [playerId, partnerId] = [partnerId, playerId];
+    return {
+      season: intCell(refPart(body, "seasons")),
+      ...tennisMatchKey(item.competition),
+      competitor_id: competitorId,
+      player_id: playerId,
+      partner_id: partnerId,
+      played: bool(item.played),
+      ...page
+    };
+  });
+}
+var tennisRank = (rank) => ({
+  rank: intCell(rank.current),
+  previous_rank: intCell(rank.previous),
+  points: num(rank.points),
+  trend: label(rank.trend)
+});
+function parse_tennis_rankings(payload) {
+  return objects(dict(payload).rankings).flatMap(
+    (ranking) => objects(ranking.ranks).map((rank) => {
+      const athlete = dict(rank.athlete);
+      return {
+        ranking_id: intText(ranking.id),
+        ranking_name: label(ranking.name),
+        last_updated: label(ranking.update),
+        ...tennisRank(rank),
+        player_id: intText(athlete.id),
+        player_name: label(athlete.displayName),
+        player_short_name: label(athlete.shortname),
+        country: label(athlete.flagAltText) ?? label(athlete.citizenshipCountry),
+        age: intCell(athlete.age),
+        birth_place: label(dict(athlete.birthPlace).summary),
+        active: bool(athlete.active)
+      };
+    })
+  );
+}
+function parse_tennis_week_ranking(payload) {
+  const body = dict(payload);
+  return objects(body.ranks).map((rank) => ({
+    season: intCell(dict(body.season).year),
+    week: intCell(dict(body.occurrence).number),
+    ranking_id: intText(body.id),
+    ranking_name: label(body.name),
+    last_updated: label(body.lastUpdated),
+    ...tennisRank(rank),
+    player_id: refInt(rank.athlete, "athletes")
+  }));
+}
+function parse_tennis_tournament_season(payload) {
+  const body = dict(payload);
+  return objects(body.winners).map((w) => ({
+    season: intCell(refPart(body.season, "seasons")),
+    event_id: refPart(body.event, "events"),
+    tournament_id: intText(body.id),
+    tournament_name: label(body.displayName),
+    major: bool(body.major),
+    draw: label(w.matchType)?.toLowerCase().replace(/ /g, "-") ?? null,
+    // "Mens Singles" -> the scoreboard's "mens-singles"
+    champion_id: refInt(w.winnerOne, "athletes"),
+    champion_partner_id: refInt(w.winnerTwo, "athletes"),
+    runner_up_id: refInt(w.runnerUpOne, "athletes"),
+    runner_up_partner_id: refInt(w.runnerUpTwo, "athletes")
+  }));
+}
+function parse_tennis_event(payload) {
+  const body = dict(payload);
+  if ((body.id ?? null) === null) return [];
+  return [
+    {
+      ...tennisEventKey(body.id),
+      event_name: label(body.name),
+      event_short_name: label(body.shortName),
+      event_date: body.date ?? null,
+      event_end_date: body.endDate ?? null,
+      event_status: statusName(body),
+      season: intCell(refPart(body.season, "seasons")),
+      city: label(dict(body.location).city),
+      country: label(dict(body.location).country),
+      matches: objects(body.competitions).length
+    }
+  ];
 }
 var ESPN_ENDPOINT_PARSERS = {
   // Site v2 (rich nested)
@@ -5610,7 +6141,40 @@ var SECTIONED_ENDPOINTS = new Set(
   Object.keys(ESPN_ENDPOINT_PARSERS).filter((k) => SUMMARY_DISPATCHERS.has(ESPN_ENDPOINT_PARSERS[k]))
 );
 var ESPN_SPORT_PARSER_OVERRIDES = {
-  golf: { scoreboard: parse_leaderboard, leaderboard: parse_leaderboard }
+  golf: { scoreboard: parse_leaderboard, leaderboard: parse_leaderboard },
+  mma: {
+    scoreboard: parse_mma_scoreboard,
+    event: parse_mma_bouts,
+    event_competitions: parse_mma_bouts,
+    event_competition: parse_mma_bouts,
+    event_competitor_linescores: parse_mma_scorecard,
+    athlete_fights: parse_mma_fights,
+    athlete_record: parse_mma_record
+  },
+  racing: {
+    scoreboard: parse_racing_scoreboard,
+    standings: parse_racing_standings,
+    season_type_standing: parse_racing_standings_table,
+    event: parse_racing_results,
+    event_competitions: parse_racing_results,
+    event_competition: parse_racing_results,
+    event_competitors: parse_racing_results,
+    event_competitor: parse_racing_results
+  },
+  tennis: {
+    scoreboard: parse_tennis_scoreboard,
+    rankings: parse_tennis_rankings,
+    event: parse_tennis_event,
+    event_competitions: parse_tennis_matches,
+    event_competition: parse_tennis_matches,
+    event_competitors: parse_tennis_competitors,
+    event_competitor: parse_tennis_competitors,
+    event_competitor_roster: parse_tennis_roster,
+    athlete_eventlog: parse_tennis_eventlog,
+    season_athlete_eventlog: parse_tennis_eventlog,
+    season_week_ranking: parse_tennis_week_ranking,
+    tournament_season: parse_tennis_tournament_season
+  }
 };
 function parserForEndpoint(short, sport) {
   return (sport ? ESPN_SPORT_PARSER_OVERRIDES[sport]?.[short] : void 0) ?? ESPN_ENDPOINT_PARSERS[short];

@@ -38,7 +38,7 @@ const raw  = await sdv.nba.espnNbaScoreboard({});               // raw Dict
 const rows = await sdv.nba.espnNbaScoreboard({ parsed: true }); // tidy row[]
 ```
 
-The **148** ESPN endpoints route through just **43** parsers, so the returned columns are determined by the endpoint's *parser*, not the league — the same parser yields the same shape across every league. Each parser's column set is documented once below; the **Endpoints** line under each lists the short names that use it. Columns are snake_cased and nested objects flattened with `_` (e.g. `team.abbreviation` -> `team_abbreviation`). Generic / league-variable passthroughs show no fixed table.
+The **148** ESPN endpoints route through just **43** shared parsers, so the returned columns are determined by the endpoint's *parser*, not the league — the same parser yields the same shape across every league. Each parser's column set is documented once below; the **Endpoints** line under each lists the short names that use it. Columns are snake_cased and nested objects flattened with `_` (e.g. `team.abbreviation` -> `team_abbreviation`). Generic / league-variable passthroughs show no fixed table. 4 sports parse some endpoints their own way: see [Per-sport parsers](#per-sport-parsers).
 
 ## `parse_scoreboard`
 
@@ -1029,6 +1029,32 @@ CDN poll rankings page (cfb): one row per (poll, team), ranked teams and those r
 | `team_url` | character | espn.com team page URL. |
 | `team_logo` | character | Team logo URL. |
 | `points` | integer | Poll points. |
+
+## Per-sport parsers
+
+On these sports' leagues the parser below replaces the endpoint's shared one. Its columns are on the sport's own reference pages, under each endpoint.
+
+| sport | parser | endpoints |
+|---|---|---|
+| golf | `parse_leaderboard` | `leaderboard`, `scoreboard` |
+| mma | `parse_mma_fights` | `athlete_fights` |
+| mma | `parse_mma_record` | `athlete_record` |
+| mma | `parse_mma_bouts` | `event`, `event_competition`, `event_competitions` |
+| mma | `parse_mma_scorecard` | `event_competitor_linescores` |
+| mma | `parse_mma_scoreboard` | `scoreboard` |
+| racing | `parse_racing_results` | `event`, `event_competition`, `event_competitions`, `event_competitor`, `event_competitors` |
+| racing | `parse_racing_scoreboard` | `scoreboard` |
+| racing | `parse_racing_standings_table` | `season_type_standing` |
+| racing | `parse_racing_standings` | `standings` |
+| tennis | `parse_tennis_eventlog` | `athlete_eventlog`, `season_athlete_eventlog` |
+| tennis | `parse_tennis_event` | `event` |
+| tennis | `parse_tennis_matches` | `event_competition`, `event_competitions` |
+| tennis | `parse_tennis_competitors` | `event_competitor`, `event_competitors` |
+| tennis | `parse_tennis_roster` | `event_competitor_roster` |
+| tennis | `parse_tennis_rankings` | `rankings` |
+| tennis | `parse_tennis_scoreboard` | `scoreboard` |
+| tennis | `parse_tennis_week_ranking` | `season_week_ranking` |
+| tennis | `parse_tennis_tournament_season` | `tournament_season` |
 
 ## Summary sub-frames
 

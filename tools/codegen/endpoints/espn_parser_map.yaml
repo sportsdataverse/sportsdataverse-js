@@ -11,6 +11,36 @@ sport_overrides:
   golf:
     leaderboard: parse_leaderboard
     scoreboard: parse_leaderboard
+  mma:
+    athlete_fights: parse_mma_fights
+    athlete_record: parse_mma_record
+    event: parse_mma_bouts
+    event_competition: parse_mma_bouts
+    event_competitions: parse_mma_bouts
+    event_competitor_linescores: parse_mma_scorecard
+    scoreboard: parse_mma_scoreboard
+  racing:
+    event: parse_racing_results
+    event_competition: parse_racing_results
+    event_competitions: parse_racing_results
+    event_competitor: parse_racing_results
+    event_competitors: parse_racing_results
+    scoreboard: parse_racing_scoreboard
+    season_type_standing: parse_racing_standings_table
+    standings: parse_racing_standings
+  tennis:
+    athlete_eventlog: parse_tennis_eventlog
+    event: parse_tennis_event
+    event_competition: parse_tennis_matches
+    event_competitions: parse_tennis_matches
+    event_competitor: parse_tennis_competitors
+    event_competitor_roster: parse_tennis_roster
+    event_competitors: parse_tennis_competitors
+    rankings: parse_tennis_rankings
+    scoreboard: parse_tennis_scoreboard
+    season_athlete_eventlog: parse_tennis_eventlog
+    season_week_ranking: parse_tennis_week_ranking
+    tournament_season: parse_tennis_tournament_season
 endpoints:
   athlete_awards: parse_items
   athlete_bio: parse_athlete_bio
