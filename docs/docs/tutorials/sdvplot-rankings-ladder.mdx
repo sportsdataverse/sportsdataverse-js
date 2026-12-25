@@ -14,10 +14,8 @@ every Tuesday of the season. Writers and team accounts post this graphic every
 week.
 
 :::info[Versions]
-This needs **`sportsdataverse` ≥ 4.0.0** and **`@sportsdataverse/sdvplot` ≥ 0.1.0**
-([plot.sportsdataverse.org](https://plot.sportsdataverse.org)). Neither is on npm
-yet: until they are, run the script from this repo against a local sdvplot-js
-build, as described in the [shot chart tutorial](./sdvplot-shot-chart).
+This needs **`sportsdataverse` ≥ 4.0.0** and **`@sportsdataverse/sdvplot` ≥ 0.3.0**
+([plot.sportsdataverse.org](https://plot.sportsdataverse.org)), both on npm.
 :::
 
 <img src="/examples/rankings_ladder_ap_2026_w6.png" alt="AP Top 25, 2026 Week 6: Texas first with 1,737 points, Pittsburgh new at 25" width="540" />
@@ -247,7 +245,7 @@ Output of `node examples/95_rankings_ladder_action.mjs` (offline, against the co
 | 24 | 1 | Texas A&M | 3-1 | 77 |  | #500000 |
 | 25 | new | Boise State | 2-1 | 69 |  | #0033a0 |
 
-wrote out/rankings_ladder.png (25 teams, 118321 bytes) + out/rankings_ladder.json
+wrote out/rankings_ladder.png (25 teams, 118773 bytes) + out/rankings_ladder.json
 ```
 
 <!-- /inject -->
@@ -310,7 +308,7 @@ jobs:
         run: >-
           npm install --no-save --no-package-lock
           sportsdataverse@^4.0.0
-          @sportsdataverse/sdvplot@^0.1.0
+          @sportsdataverse/sdvplot@^0.3.0
           @resvg/resvg-js@^2.6.2
       - name: Render the ladder
         env:

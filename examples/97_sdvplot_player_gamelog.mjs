@@ -9,7 +9,7 @@
 // 10-game rolling mean, and a chart drawn with Observable Plot in Node (jsdom):
 // `teamColors` for the line, sdvplot's `meanLines` for the season average,
 // `headshots` at the end of the line, `toPNG` (resvg, which downloads the
-// headshot). Writes examples/out/lebron_2024_form.png. sdvplot-js is UNPUBLISHED.
+// headshot). Writes examples/out/lebron_2024_form.png.
 //
 // Sources: ESPN web v3 — site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2024
 // Offline fixture: test/fixtures/espn/athlete_gamelog_nba_1966_2024.json.gz (verbatim, captured 2026-10-08).

@@ -482,7 +482,7 @@ docs/             # Docusaurus 3 site (reference subtree is generated; rest auth
 test/             # Mocha no-network tests (test/**/*.test.js)
 examples/         # NN_<topic>.mjs runnable scripts; _offline.mjs (fixture transport),
                   # _resolve.mjs (node --import preload: `sportsdataverse` -> dist/,
-                  # `@sportsdataverse/*` -> $SDVPLOT_JS_DIR), _util.mjs, README.md
+                  # `@sportsdataverse/*` are devDependencies), _util.mjs, README.md
 package.json      # ESM, engines.node >= 20.18.1, scripts, exports (. and ./parsers)
 tsconfig.json, typedoc.json
 ```
@@ -628,19 +628,17 @@ The docs site grew a literate-docs / live-runner layer. Five pieces, each
 - **Examples + tutorials are one artefact.** `examples/NN_<topic>.mjs` scripts run offline
   by default (`_offline.mjs` serves `test/fixtures/**` by URL through `configure({ transport })`;
   `SDV_LIVE=1` goes live) and resolve the package without an install
-  (`node --import ./_resolve.mjs <script>`; `SDVPLOT_JS_DIR` points at a built sdvplot-js
-  checkout, else the `9x_*` scripts print `skipped:` and exit 0).
+  (`node --import ./_resolve.mjs <script>`; the `9x_*` scripts take `@sportsdataverse/{sdvplot,sporty,sdvtables}`,
+  Plot, jsdom and resvg from the root devDependencies).
   The injector's `script` family (`tools/docs/examples.mjs`) freezes each script's source and
   stdout into `docs/docs/tutorials/<topic>.mdx` (artifacts to `docs/static/examples/`);
   `tools/docs/examples-source.mjs` writes `docs/src/generated/examples-source.json` for the
   StackBlitz button. `test/examples.test.js` runs every script; `docs:examples:check` gates
   the frozen output. A new tutorial = a script + a manifest entry + a page with the markers.
-  **CI never exercises the `examples/9x_*.mjs` scripts or their artifacts:**
-  without `SDVPLOT_JS_DIR` they print `skipped:` and the injector keeps the committed output,
-  so the gate stays green on stale pages. A change to a `9x_*` script, to
-  `docs/docs/tutorials/sdvplot-*.mdx` or to an artifact `tools/docs/examples.mjs` lists for one of them
-  needs a manual `SDVPLOT_JS_DIR=<built sdvplot-js> npm run docs:examples` before pushing. The PNGs of 93 and
-  95 are not listed there: they come from a live run and are committed by hand.
+  **Not gated:** PNG artifacts (their bytes depend on the machine's fonts; refresh with
+  `node tools/docs/inject-outputs.mjs --png` after looking at them) and the output of `96_*`, which needs
+  playwright and prints `skipped:` without it. The PNGs of 93 and 95 are not listed in
+  `tools/docs/examples.mjs`: they come from a live run and are committed by hand.
 
 - **llms.txt.** `docusaurus-plugin-llms` emits `llms.txt`, `llms-full.txt` and a `.md` beside
   every page at build; TypeDoc's `docs/api/**` is ignored in all three (the codegen reference

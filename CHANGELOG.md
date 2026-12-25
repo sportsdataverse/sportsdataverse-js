@@ -171,6 +171,10 @@ _Mirrors sdv-py #1677_
 - The vendored sdv-py codegen YAML, returns schemas and `releases.yaml` follow sportsdataverse-py@162457499026b2cf06ab979302a7ffc34b1f357e (was b4229f1ceda5).
 - 15 new release loaders (341 in all): `load_nba_stats_injury_report`, and team and player alias tables for nfl, cfb, nba, wnba, mbb, wbb, mlb and nhl (`load_<lg>_team_aliases`, `load_<lg>_player_aliases`).
 
+#### Plotting examples use the published packages
+
+- **Docs and examples:** the sdvplot tutorials install `@sportsdataverse/sdvplot`, `sporty` and `sdvtables` 0.3.0 from npm, where they said the packages were not published. The shot chart, standings and roster tutorials have an **Open in StackBlitz** button, and every StackBlitz project installs `sportsdataverse` ^4.0.0. The two GitHub Actions templates install sdvplot ^0.3.0. CI now runs these examples and checks their pages.
+
 ### Deprecated
 
 #### The Yahoo scoreboard and box score on the retired feed

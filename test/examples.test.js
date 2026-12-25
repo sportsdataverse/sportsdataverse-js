@@ -8,13 +8,12 @@ import { dirname, join } from 'node:path';
 // to a committed fixture; an unrouted URL throws) and must exit 0 having printed
 // at least one table. The `--import ./_resolve.mjs` preload resolves the package
 // to this worktree's dist/ (built by `pretest`), so no `npm install` in
-// examples/ is needed. The 9x_* scripts also need the unpublished
-// @sportsdataverse/{sdvplot,sporty,sdvtables} builds from a sibling sdvplot-js checkout
-// (SDVPLOT_JS_DIR); without it the preload prints `skipped:` and exits 0, and
-// the case is skipped here (CI has no sibling checkout). That opt-in local run is
-// not network-free: 96 and 97 render PNGs whose images (32 NFL logos from
-// sdvplot's CDN, an ESPN headshot) are third-party artwork, deliberately not
-// committed as fixtures; their DATA still comes from the fixtures.
+// examples/ is needed. The 9x_* scripts take
+// @sportsdataverse/{sdvplot,sporty,sdvtables} from this repo's devDependencies. Their
+// DATA comes from the fixtures too; the logos and headshot some of them put on a PNG are
+// third-party artwork, deliberately not committed, so sdvplot downloads them or, without
+// a network, leaves them out with a warning: the result here is the same either way. Only
+// 96 may skip: its PNG needs playwright, which is not installed by `npm ci`.
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const EXAMPLES = join(__dirname, '..', 'examples');
@@ -37,7 +36,10 @@ describe('examples/ run offline against committed fixtures', function () {
         timeout: 55_000,
       });
       res.status.should.equal(0, `${script}\n--- stdout ---\n${res.stdout}\n--- stderr ---\n${res.stderr}`);
-      if (res.stdout.startsWith('skipped:')) return this.skip(); // 9x without a sdvplot-js build
+      if (res.stdout.startsWith('skipped:')) {
+        script.should.startWith('96_', `only the playwright example may skip itself:\n${res.stdout}`);
+        return this.skip();
+      }
       res.stdout.should.match(/^\| .+ \|$/m, `${script} printed no table:\n${res.stdout}`);
       res.stdout.should.not.match(/SDV_LIVE=1/);
     });
