@@ -1913,7 +1913,7 @@ export function parse_rankings(payload: unknown): ParserRow[] {
 /** Rounds kept as columns; a 54-hole event (LIV) leaves `round_4` null. */
 const GOLF_ROUNDS = 4;
 const GOLF_ROUND_KEYS = Array.from({ length: GOLF_ROUNDS }, (_, i) => `round_${i + 1}`);
-const golfObj = (v: any): Record<string, any> => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+const dict = (v: any): Record<string, any> => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
 
 /** `"-12"` -> -12, `"E"` -> 0, `"+3"` -> 3; anything else (`"-"`, `"--"`, null) -> null. */
 function golfToPar(display: unknown): number | null {
@@ -1957,9 +1957,9 @@ function golfStat(statistics: unknown, name: string): any {
 }
 
 function golfPlayerRow(event: Record<string, any>, comp: Record<string, any>): ParserRow {
-  const athlete = golfObj(comp.athlete);
-  const status = golfObj(comp.status);
-  const position = golfObj(status.position);
+  const athlete = dict(comp.athlete);
+  const status = dict(comp.status);
+  const position = dict(status.position);
   // A player off the board (missed cut, withdrawn) is listed as "-": no position, no tie.
   const shown = position.displayName;
   const onBoard = typeof shown === "string" && shown !== "" && shown !== "-";
@@ -1975,16 +1975,16 @@ function golfPlayerRow(event: Record<string, any>, comp: Record<string, any>): P
   }
   const playerId = comp.id || athlete.id;
   const inPlayoff = status.playoff === true;
-  const statusType = golfObj(status.type);
+  const statusType = dict(status.type);
   const row: ParserRow = {
     event_id: event.id != null ? String(event.id) : null,
     event_name: event.name ?? null,
     event_date: event.date ?? null,
-    event_status: golfObj(golfObj(event.status).type).name ?? null,
+    event_status: dict(dict(event.status).type).name ?? null,
     player_id: playerId != null ? String(playerId) : null,
     player_name: athlete.displayName || athlete.fullName || null,
     player_short_name: athlete.shortName ?? null,
-    country: golfObj(athlete.flag).alt ?? null,
+    country: dict(athlete.flag).alt ?? null,
     amateur: ("amateur" in comp ? comp.amateur : athlete.amateur) ?? null,
     sort_order: ("sortOrder" in comp ? comp.sortOrder : comp.order) ?? null,
     position: onBoard ? shown : null,
@@ -2017,7 +2017,7 @@ export function parse_leaderboard(payload: any): ParserRow[] {
   for (const event of Array.isArray(events) ? events : []) {
     if (!event || typeof event !== "object" || Array.isArray(event)) continue;
     for (const competition of Array.isArray(event.competitions) ? event.competitions : []) {
-      const competitors = golfObj(competition).competitors;
+      const competitors = dict(competition).competitors;
       for (const comp of Array.isArray(competitors) ? competitors : []) {
         if (comp && typeof comp === "object" && !Array.isArray(comp)) rows.push(golfPlayerRow(event, comp));
       }
@@ -2029,13 +2029,441 @@ export function parse_leaderboard(payload: any): ParserRow[] {
 }
 
 // ---------------------------------------------------------------------------
-// Tennis (scope: tennis). Port of sdv-py `tennis_espn_parsers.parse_tennis_tourschedule`
-// (registry entry `parse_tourschedule`).
+// Per-sport parsers for MMA, racing and tennis (sdv-py `_SPORT_PARSER_OVERRIDES`): their shared readers.
+// Every column is always present, null where ESPN sends nothing; `[]` for a malformed payload.
+// ---------------------------------------------------------------------------
+
+/** A non-blank string, trimmed, else null (ESPN writes a missing label as `""`). */
+const label = (v: any): string | null => (typeof v === "string" ? v.trim() || null : null);
+/** The path part after `/<segment>/` in a Core v2 link, kept whole (`"189-2026"`), or null (sdv-py `_ref_part`). */
+const refPart = (node: any, segment: string): string | null =>
+  refUrl(node)?.match(new RegExp(`/${segment}/([^/?]+)`))?.[1] ?? null;
+/** {@link refPart} when the whole part is an integer id, else null (sdv-py `_ref_int`). */
+const refInt = (node: any, segment: string): string | null => intText(refPart(node, segment));
+
+/** The `order` 1 and 2 competitors of a match or bout; ESPN has no home and away in these sports. */
+const twoSides = (match: any): any[] => objects(match.competitors).filter((c) => c.order === 1 || c.order === 2);
+const sideOf = (sides: any[], n: number): Record<string, any> => dict(sides.filter((c) => c.order === n).at(-1));
+/**
+ * Side `n`'s columns: null without one, and where ESPN repeats an `order` the later side's cells over the
+ * earlier's (sdv-py `row.update`). `render` leaves a cell `undefined` when the side has no such line at all.
+ */
+function sideRow(sides: any[], n: number, render: (side: any, n: number) => Record<string, any>): ParserRow {
+  const row: ParserRow = {};
+  for (const side of [{}, ...sides.filter((c) => c.order === n)]) {
+    for (const [col, v] of Object.entries(render(side, n))) if (v !== undefined || !(col in row)) row[col] = v ?? null;
+  }
+  return row;
+}
+/** 1 or 2, the side ESPN flags as the winner; null before a result, for a draw and for a no contest. */
+const winnerSide = (sides: any[]): number | null => sides.find((c) => c.winner === true)?.order ?? null;
+/** `status.type.name` (`STATUS_FINAL`). */
+const statusName = (node: any): string | null => dict(dict(node.status).type).name ?? null;
+
+/**
+ * A page envelope's `count` / `page_count`, warning when later pages hold more (sdv-py `_page`). `paged`: the
+ * wrapper takes `page`, so the warning names it.
+ */
+function pageInfo(envelope: any, returned: number, what: string, paged = true): { count: number | null; page_count: number | null } {
+  const pages = intCell(envelope.pageCount);
+  const index = intCell(envelope.pageIndex);
+  if (returned && pages !== null && index !== null && index < pages) {
+    warn(
+      `ESPN returned page ${index} of ${pages} (${returned} of ${envelope.count ?? "?"} ${what}); ` +
+        (paged ? "pass { page: n } to fetch the rest" : "this wrapper takes no page param"),
+      ESPN_PAGE_TRUNCATED_CODE
+    );
+  }
+  return { count: intCell(envelope.count), page_count: pages };
+}
+
+/** `[row, extra]` pairs -> rows with every row's extra columns, in first-seen order, null where a row has none. */
+function widen(pairs: [ParserRow, Record<string, number | null>][]): ParserRow[] {
+  const columns = [...new Set(pairs.flatMap(([, extra]) => Object.keys(extra)))];
+  return pairs.map(([row, extra]) => ({ ...row, ...Object.fromEntries(columns.map((c) => [c, extra[c] ?? null])) }));
+}
+
+// ---------------------------------------------------------------------------
+// MMA (scope: mma). Ports of sdv-py `mma_espn_parsers`. An event is a card and a competition a bout.
+// ---------------------------------------------------------------------------
+
+/** The tail of ESPN's "Unofficial Winner ..." play, by the method it stands for. */
+const MMA_METHODS = new Map([["Decision", "decision"], ["Kotko", "ko_tko"], ["Submission", "submission"]]);
+
+/** How a bout was won, when its plays name exactly one method (a few carry a corrected pair). */
+function mmaMethod(bout: any): string | null {
+  const prefix = "Unofficial Winner ";
+  const plays = objects(bout.details).map((d) => label(dict(d.type).text) ?? "");
+  const named = new Set(plays.filter((p) => p.startsWith(prefix)).map((p) => MMA_METHODS.get(p.slice(prefix.length)) ?? null));
+  return named.size === 1 ? [...named][0] : null;
+}
+
+function mmaFighter(fighter: any, side: number): Record<string, any> {
+  const athlete = dict(fighter.athlete);
+  const judges = objects(fighter.linescores).flatMap((line) => objects(line.linescores));
+  const col = `fighter_${side}`;
+  return {
+    [`${col}_id`]: intText(fighter.id),
+    [`${col}_name`]: label(athlete.displayName),
+    [`${col}_country`]: label(dict(athlete.flag).alt),
+    [`${col}_record`]: label(objects(fighter.records).find((r) => r.type === "total")?.summary),
+    ...Object.fromEntries([1, 2, 3].map((n) => [`${col}_judge_${n}`, judges[n - 1] && intCell(judges[n - 1].value)])),
+  };
+}
+
+/**
+ * ESPN MMA `scoreboard` -> one row per bout: the card (`event_*`, `venue*`), the bout (`bout_id`,
+ * `weight_class`, `method`, `end_round`, `end_time`) and both fighters as `fighter_1_*` / `fighter_2_*`,
+ * with the three judges' totals of a bout that went to the scorecards. `winner` is 1 or 2, the side
+ * that won, and null for a draw or a no contest. `method` is null for the few bouts ESPN labels twice
+ * or not at all. Never throws; `[]` for a malformed payload.
+ */
+export function parse_mma_scoreboard(payload: any): ParserRow[] {
+  return objects(dict(payload).events).flatMap((event) =>
+    objects(event.competitions).map((bout): ParserRow => {
+      const status = dict(bout.status);
+      const venue = dict(bout.venue);
+      const address = dict(venue.address);
+      const fighters = twoSides(bout);
+      const completed = bool(dict(status.type).completed);
+      const winner = winnerSide(fighters);
+      return {
+        event_id: intText(event.id),
+        event_name: label(event.name),
+        event_short_name: label(event.shortName),
+        event_date: event.date ?? null,
+        event_status: statusName(event),
+        season: intCell(dict(event.season).year),
+        season_type: intCell(dict(event.season).type),
+        bout_id: intText(bout.id),
+        bout_date: bout.date ?? null,
+        weight_class_id: intText(dict(bout.type).id),
+        weight_class: label(dict(bout.type).abbreviation),
+        scheduled_rounds: intCell(dict(dict(bout.format).regulation).periods),
+        bout_status: statusName(bout),
+        completed,
+        winner,
+        method: winner ? mmaMethod(bout) : null,
+        end_round: completed ? intCell(status.period) : null,
+        end_time: completed ? label(status.displayClock) : null,
+        venue_id: intText(venue.id),
+        venue: label(venue.fullName),
+        venue_city: label(address.city),
+        venue_state: label(address.state),
+        venue_country: label(address.country),
+        broadcast: label(bout.broadcast),
+        ...sideRow(fighters, 1, mmaFighter),
+        ...sideRow(fighters, 2, mmaFighter),
+      };
+    })
+  );
+}
+
+/**
+ * Core v2 MMA `event` / `event_competitions` (every bout of a card) or `event_competition` (one bout)
+ * -> one row per bout. `match_number` counts down to 1, the main event; `card_segment` is the broadcast
+ * segment. Fighters come as ids (names are in {@link parse_mma_scoreboard}). Never throws.
+ */
+export function parse_mma_bouts(payload: any): ParserRow[] {
+  const node = dict(payload);
+  const items = objects(node.items);
+  if (items.length) pageInfo(node, items.length, "bouts");
+  const card = items.length ? items : objects(node.competitions);
+  return (card.length || !objects(node.competitors).length ? card : [node]).map((bout): ParserRow => {
+    const regulation = dict(dict(bout.format).regulation);
+    const fighters = twoSides(bout);
+    return {
+      event_id: refInt(bout, "events"),
+      bout_id: intText(bout.id),
+      bout_date: bout.date ?? null,
+      match_number: intCell(bout.matchNumber),
+      card_segment: label(dict(bout.cardSegment).description),
+      description: label(bout.description),
+      weight_class_id: intText(dict(bout.type).id),
+      weight_class: label(dict(bout.type).text) ?? label(dict(bout.type).abbreviation),
+      scheduled_rounds: intCell(regulation.periods),
+      round_seconds: intCell(num(regulation.clock)),
+      fighter_1_id: intText(sideOf(fighters, 1).id),
+      fighter_2_id: intText(sideOf(fighters, 2).id),
+      winner: winnerSide(fighters),
+      venue_id: intText(dict(bout.venue).id),
+      venue: label(dict(bout.venue).fullName),
+    };
+  });
+}
+
+/**
+ * Core v2 MMA `event_competitor_linescores` -> one row per judge: `judge` (1 to 3), `official_id`,
+ * `score` and `total` (the three summed). ESPN has totals, not scores by round, and nothing for a bout
+ * that ended early (`[]`).
+ */
+export function parse_mma_scorecard(payload: any): ParserRow[] {
+  const rows = objects(dict(payload).items).flatMap((line) =>
+    objects(line.linescores).map((judge) => ({
+      judge: intCell(judge.order),
+      official_id: refInt(judge.official, "officials"),
+      score: intCell(judge.value),
+      total: intCell(line.value),
+    }))
+  );
+  return rows.sort((a, b) => (a.judge ?? 0) - (b.judge ?? 0));
+}
+
+/** The id behind `key` in an ESPN uid (`s:3301~l:3321~e:600061400~c:401913646`). */
+const uidPart = (uid: string, key: string): string | null =>
+  intText(uid.split("~").filter((p) => p.startsWith(`${key}:`)).at(-1)?.slice(key.length + 1));
+
+/**
+ * Web v3 MMA athlete (`athlete_fights`) -> a fighter's record bout by bout, newest first, across every
+ * promotion ESPN covers. ESPN files a no contest under `result` `D`; its `method` is `no-contest`.
+ */
+export function parse_mma_fights(payload: any): ParserRow[] {
+  const node = dict(payload);
+  const athlete = dict(node.athlete);
+  const bouts = dict(node.eventsMap);
+  // an own, non-empty entry (py's truth test: `{}` is no bout)
+  const known = (uid: unknown) => {
+    const bout = typeof uid === "string" && Object.hasOwn(bouts, uid) ? bouts[uid] : null;
+    return Boolean(bout) && (typeof bout !== "object" || Object.keys(bout).length > 0);
+  };
+  const uids: string[] = Array.isArray(node.events) ? node.events.filter(known) : [];
+  return uids.map((uid): ParserRow => {
+    const bout = dict(bouts[uid]);
+    const opponent = dict(bout.opponent);
+    const status = dict(bout.status);
+    const result = dict(status.result);
+    return {
+      athlete_id: intText(athlete.id),
+      athlete_name: label(athlete.displayName),
+      event_id: intText(bout.id),
+      bout_id: uidPart(uid, "c"),
+      league_id: uidPart(uid, "l"),
+      event_name: label(bout.name),
+      event_short_name: label(bout.shortName),
+      event_date: bout.gameDate ?? null,
+      opponent_id: intText(opponent.id),
+      opponent_name: label(opponent.displayName),
+      result: label(bout.gameResult),
+      method: label(result.name),
+      method_name: label(result.displayName),
+      end_round: intCell(status.period),
+      end_time: label(String(status.displayClock || "").replace(/^-+|-+$/g, "")), // ESPN writes "-" for no clock
+      title_fight: bool(bout.titleFight),
+    };
+  });
+}
+
+/** The record columns and the ESPN stat each one reads. */
+const MMA_RECORD_STATS = {
+  wins: "wins",
+  losses: "losses",
+  draws: "draws",
+  no_contests: "noContests",
+  ko_tko_wins: "tkos",
+  ko_tko_losses: "tkoLosses",
+  submission_wins: "submissions",
+  submission_losses: "submissionLosses",
+  title_wins: "titleWins",
+  title_losses: "titleLosses",
+  title_draws: "titleDraws",
+};
+
+/**
+ * Core v2 MMA `athlete_record` -> a fighter's career record, one row per record type. `ko_tko_*` and
+ * `submission_*` are part of `wins` and `losses`; the rest are decisions and disqualifications.
+ */
+export function parse_mma_record(payload: any): ParserRow[] {
+  return objects(dict(payload).items).map((item): ParserRow => {
+    const stats = new Map(objects(item.stats).map((s) => [s.name, s.value]));
+    return {
+      athlete_id: refInt(item, "athletes"),
+      record_type: label(item.type),
+      record_name: label(item.displayName),
+      record: label(item.summary),
+      win_percentage: num(item.value),
+      ...Object.fromEntries(Object.entries(MMA_RECORD_STATS).map(([col, stat]) => [col, intCell(stats.get(stat))])),
+    };
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Racing (scope: racing). Ports of sdv-py `racing_espn_parsers`. An event is a race weekend, a competition
+// one timed session of it (Formula 1: FP1 to Race; NASCAR and IndyCar: the race alone, `session` null).
+// ---------------------------------------------------------------------------
+
+/**
+ * ESPN motorsport `scoreboard` -> one row per driver per session. `position` is ESPN's running order,
+ * the finishing position once `completed` is true. A session with no entry list, such as a canceled
+ * race, keeps one row whose driver columns are null. Never throws; `[]` for a malformed payload.
+ */
+export function parse_racing_scoreboard(payload: any): ParserRow[] {
+  return objects(dict(payload).events).flatMap((event) => {
+    const circuit = dict(event.circuit);
+    return objects(event.competitions).flatMap((session) => {
+      const status = dict(session.status);
+      const drivers = objects(session.competitors);
+      return (drivers.length ? drivers : [{}]).map((driver): ParserRow => ({
+        event_id: intText(event.id),
+        event_name: label(event.name),
+        event_short_name: label(event.shortName),
+        event_date: event.date ?? null,
+        event_end_date: event.endDate ?? null,
+        event_status: statusName(event),
+        season: intCell(dict(event.season).year),
+        season_type: intCell(dict(event.season).type),
+        circuit_id: intText(circuit.id),
+        circuit: label(circuit.fullName),
+        circuit_city: label(dict(circuit.address).city),
+        circuit_country: label(dict(circuit.address).country),
+        session_id: intText(session.id),
+        session: label(dict(session.type).abbreviation),
+        session_date: session.date ?? null,
+        session_status: statusName(session),
+        completed: bool(dict(status.type).completed),
+        laps: intCell(status.period),
+        broadcast: label(session.broadcast),
+        position: intCell(driver.order),
+        athlete_id: intText(driver.id),
+        athlete_name: label(dict(driver.athlete).displayName),
+        athlete_country: label(dict(dict(driver.athlete).flag).alt),
+        winner: bool(driver.winner),
+      }));
+    });
+  });
+}
+
+/**
+ * Entry lists with grid and finishing positions -> one row per driver per session. Takes any Core v2
+ * node that lists drivers: `event` (all of its sessions), `event_competitions`, `event_competition`,
+ * `event_competitors` or `event_competitor` (`session` / `session_date` are null for the last two, which do
+ * not carry them). `winner` is null when ESPN flags nobody: use `position` 1 there.
+ */
+export function parse_racing_results(payload: any): ParserRow[] {
+  const node = dict(payload);
+  const items = objects(node.items);
+  // `event_competitions` items list their drivers and take `page`; `event_competitors` items are drivers and do not
+  if (items.length) pageInfo(node, items.length, "rows", items.some((i) => Array.isArray(i.competitors)));
+  const sessions = items.length ? items : objects(node.competitions);
+  return (sessions.length || !node.$ref ? sessions : [node]).flatMap((entry) => {
+    const listed = Array.isArray(entry.competitors);
+    const drivers = listed ? objects(entry.competitors) : refInt(entry, "competitors") !== null ? [entry] : [];
+    return drivers.map((driver): ParserRow => {
+      const vehicle = dict(driver.vehicle);
+      return {
+        event_id: refInt(entry, "events"),
+        session_id: refInt(entry, "competitions"),
+        session: listed ? label(dict(entry.type).abbreviation) : null,
+        session_date: listed ? (entry.date ?? null) : null,
+        position: intCell(driver.order),
+        start_position: intCell(driver.startOrder),
+        athlete_id: intText(driver.id),
+        winner: bool(driver.winner),
+        vehicle_number: label(vehicle.number),
+        manufacturer: label(vehicle.manufacturer),
+        team: label(vehicle.team),
+        sponsor: label(vehicle.sponsor),
+        owner: label(vehicle.owner),
+        crew_chief: label(vehicle.crewChief),
+      };
+    });
+  });
+}
+
+/** ESPN's names for the standings totals every series shares, by the column they fill. */
+const RACING_TOTALS = new Map([
+  ["championshipPts", "points"],
+  ...["points", "rank", "wins", "poles", "top5", "top10"].map((c): [string, string] => [c, c]),
+]);
+
+/** A race's points: ESPN sends `"-"` (did not score or start) and `" "` (not run) with no value. */
+function racePoints(stat: any): number | null {
+  const shown = label(String(stat.displayValue ?? "").replace(/,/g, ""));
+  // decimal text only: `Number` alone would read "0x10"
+  const points = shown !== null && /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(shown) ? num(Number(shown)) : null;
+  return num(stat.value) ?? points;
+}
+
+/**
+ * ESPN motorsport `standings` -> one row per driver, or per constructor in Formula 1's second `table`.
+ * `wins`, `poles`, `top5` and `top10` are NASCAR's (null elsewhere: {@link parse_racing_standings_table} has
+ * them for every series). Formula 1 adds one `race_<code>` column per race weekend, the points scored there.
+ */
+export function parse_racing_standings(payload: any): ParserRow[] {
+  const node = dict(payload);
+  const children = objects(node.children);
+  return widen(
+    (children.length ? children : [node]).flatMap((child) => {
+      const table = dict(child.standings);
+      return objects(table.entries).map((entry): [ParserRow, Record<string, number | null>] => {
+        const athlete = dict(entry.athlete);
+        const team = dict(entry.team);
+        const totals: Record<string, number | null> = {};
+        const races: Record<string, number | null> = {};
+        for (const stat of objects(entry.stats)) {
+          const column = RACING_TOTALS.get(stat.name);
+          const points = racePoints(stat);
+          if (column) totals[column] = column === "points" ? points : intCell(points);
+          // a race: its id is the event's
+          else if (typeof stat.name === "string" && intCell(stat.id)) races[`race_${stat.name.toLowerCase()}`] = points;
+        }
+        return [
+          {
+            season: intCell(table.season),
+            table_id: intText(child.id),
+            table: label(child.name) ?? label(table.displayName),
+            rank: totals.rank ?? null,
+            athlete_id: intText(athlete.id),
+            athlete_name: label(athlete.displayName),
+            athlete_country: label(dict(athlete.flag).alt),
+            team_id: intText(team.id),
+            team_name: label(team.displayName),
+            points: totals.points ?? null,
+            wins: totals.wins ?? null,
+            poles: totals.poles ?? null,
+            top5: totals.top5 ?? null,
+            top10: totals.top10 ?? null,
+          },
+          races,
+        ];
+      });
+    })
+  );
+}
+
+/**
+ * Core v2 motorsport `season_type_standing`, one standings table -> one row per driver or constructor: the
+ * keys and one snake_cased column per stat ESPN sends (`championship_pts`, `starts`, `laps_lead`, ...), a set
+ * that differs by series.
+ */
+export function parse_racing_standings_table(payload: any): ParserRow[] {
+  const node = dict(payload);
+  return widen(
+    objects(node.standings).map((entry): [ParserRow, Record<string, number | null>] => {
+      const team = refInt(entry.team, "teams");
+      const keys: ParserRow = {
+        season: intCell(refPart(node, "seasons")),
+        season_type: intCell(refPart(node, "types")),
+        table_id: intText(node.id),
+        table: label(node.displayName),
+        athlete_id: refInt(entry.athlete, "athletes"),
+        team_id: team !== null && team !== "0" ? team : refInt(entry.manufacturer, "manufacturers"),
+      };
+      const stats: Record<string, number | null> = {};
+      for (const stat of objects(entry.records).flatMap((r) => objects(r.stats))) {
+        const column = typeof stat.name === "string" ? pyUnderscore(stat.name) : null;
+        if (column !== null && !Object.hasOwn(keys, column)) stats[column] = num(stat.value);
+      }
+      return [keys, stats];
+    })
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Tennis (scope: tennis). Ports of sdv-py `tennis_espn_parsers` (`parse_tourschedule` is its
+// `parse_tennis_tourschedule`). An event is a tournament in one season, a competition one match.
 // ---------------------------------------------------------------------------
 
 const TENNIS_DRAWS = ["mens-singles", "womens-singles", "mens-doubles", "womens-doubles", "mixed-doubles"];
-/** A non-blank string, trimmed, else null (ESPN writes a missing label as `""`). */
-const label = (v: any): string | null => (typeof v === "string" ? v.trim() || null : null);
 
 /** The five draws' champions, every column present. The junior and senior draws older majors list have none. */
 function tennisChampions(entries: unknown, kind: string): Record<string, string | null> {
@@ -2049,12 +2477,12 @@ function tennisChampions(entries: unknown, kind: string): Record<string, string 
   }
   for (const entry of objects(entries)) {
     // `defendingChampions` sends no slug, only the text: "Women's Singles"
-    const type = golfObj(entry.competitionType);
+    const type = dict(entry.competitionType);
     const draw = label(type.slug) ?? (label(type.text) ?? "").toLowerCase().replace(/'/g, "").replace(/ /g, "-");
     if (!TENNIS_DRAWS.includes(draw)) continue;
     const won = entry.competitors;
     // one athlete for a singles title; `[{ athlete }, { athlete }]` for a doubles pair
-    const people = Array.isArray(won) ? objects(won).map((p) => golfObj(p.athlete)) : [golfObj(won)];
+    const people = Array.isArray(won) ? objects(won).map((p) => dict(p.athlete)) : [dict(won)];
     const name = `${draw.replace("-", "_")}_${kind}`;
     people.slice(0, draw.endsWith("doubles") ? 2 : 1).forEach((person, i) => {
       const col = i ? `${name}_partner` : name;
@@ -2072,25 +2500,302 @@ function tennisChampions(entries: unknown, kind: string): Record<string, string 
  * (`"189-2026"`), `tournament_id` its first part. Never throws; `[]` for a malformed payload.
  */
 export function parse_tourschedule(payload: any): ParserRow[] {
-  return objects(golfObj(payload).seasons).flatMap((season) =>
+  return objects(dict(payload).seasons).flatMap((season) =>
     objects(season.events).map((event): ParserRow => {
-      const eventId = label(event.id);
       const places: string[] = Array.isArray(event.locations) ? event.locations.filter((p: unknown) => typeof p === "string") : [];
       return {
         season: intCell(season.year),
-        event_id: eventId,
-        tournament_id: intText(eventId?.split("-")[0]),
+        ...tennisEventKey(event.id),
         event_name: label(event.label),
         start_date: event.startDate ?? null,
         end_date: event.endDate ?? null,
         location: label(places.map((p) => p.replace(/\s+/g, " ")).join(" / ")), // ESPN writes "Brisbane,  Australia"
         major: bool(event.isMajor),
-        event_status: golfObj(golfObj(event.fullStatus).type).name ?? null,
+        event_status: dict(dict(event.fullStatus).type).name ?? null,
         ...tennisChampions(event.winners, "champion"),
         ...tennisChampions(event.defendingChampions, "defending_champion"),
       };
     })
   );
+}
+
+/** Sets kept as columns: the most any match on either tour can have. */
+const TENNIS_SETS = [1, 2, 3, 4, 5];
+
+/** `event_id` with the `tournament_id` it starts with: `"189-2026"` is tournament 189 in 2026. */
+function tennisEventKey(id: any): { event_id: string | null; tournament_id: string | null } {
+  const eventId = label(id);
+  return { event_id: eventId, tournament_id: intText(eventId?.split("-")[0]) };
+}
+
+const tennisMatchKey = (node: any): ParserRow => ({
+  ...tennisEventKey(refPart(node, "events")),
+  match_id: refInt(node, "competitions"),
+});
+
+/**
+ * A competitor id's players: `"1627-2695"` (a doubles pair) -> `["1627", "2695"]`, `"9250"` -> `["9250", null]`.
+ * TBD (`"-3"`) and bye (`"0"`: kept, every bye would join as one player) -> `[null, null]`.
+ */
+function tennisPair(competitorId: any): [string | null, string | null] {
+  const m = /^(\d+)(?:-(\d+))?$/.exec(text(competitorId) ?? "");
+  const player = (d?: string) => (d && Number(d) ? digits(d) : null);
+  return [player(m?.[1]), player(m?.[2])];
+}
+
+/** ESPN's one-line result, winner first: `"(1) Alexander Zverev (GER) bt (8) Ben Shelton (USA) 6-3 ..."`. */
+const tennisScore = (match: any): string | null => objects(match.notes).map((n) => label(n.text)).find((t) => t !== null) ?? null;
+
+function tennisScoreboardSide(side: any, n: number): Record<string, any> {
+  const [playerId, partnerId] = tennisPair(side.id);
+  // Singles carry `athlete`; a doubles pair carries `roster.athletes` in the order of its joined id.
+  const pair = objects(dict(side.roster).athletes);
+  const first = pair[0] ?? dict(side.athlete);
+  const second = dict(pair[1]);
+  const lines = objects(side.linescores);
+  const col = `player_${n}`;
+  return {
+    [`${col}_id`]: playerId,
+    [`${col}_name`]: label(first.displayName),
+    [`${col}_country`]: label(dict(first.flag).alt),
+    [`${col}_partner_id`]: partnerId,
+    [`${col}_partner_name`]: label(second.displayName),
+    [`${col}_partner_country`]: label(dict(second.flag).alt),
+    [`${col}_seed`]: intCell(dict(side.curatedRank).current),
+    [`${col}_sets_won`]: lines.length ? lines.filter((l) => l.winner === true).length : null,
+    ...Object.fromEntries(TENNIS_SETS.map((s) => [`${col}_set_${s}`, lines[s - 1] && intCell(lines[s - 1].value)])),
+    ...Object.fromEntries(TENNIS_SETS.map((s) => [`${col}_set_${s}_tiebreak`, lines[s - 1] && intCell(lines[s - 1].tiebreak)])),
+  };
+}
+
+/**
+ * ESPN tennis `scoreboard` -> one row per match: the tournament (`event_id`, `tournament_id`), the match
+ * (`match_id`, `draw`, `round`, `court`, `score`) and both sides as `player_1_*` / `player_2_*` (seed, sets won,
+ * games and tiebreak points per set; the `partner` columns for doubles). `winner` is 1 or 2, the side that
+ * won. A tournament both tours play answers all of its draws for `atp` and `wta` alike: filter on `draw`.
+ */
+export function parse_tennis_scoreboard(payload: any): ParserRow[] {
+  return objects(dict(payload).events).flatMap((event) =>
+    objects(event.groupings).flatMap((grouping) =>
+      objects(grouping.competitions).map((match): ParserRow => {
+        const sides = twoSides(match);
+        return {
+          ...tennisEventKey(event.id),
+          event_name: label(event.name),
+          event_date: event.date ?? null,
+          event_end_date: event.endDate ?? null,
+          event_status: statusName(event),
+          season: intCell(dict(event.season).year),
+          major: bool(event.major),
+          match_id: intText(match.id),
+          match_date: match.date ?? null,
+          time_valid: bool(match.timeValid),
+          draw: dict(match.type).slug || (dict(grouping.grouping).slug ?? null),
+          round_id: intText(dict(match.round).id),
+          round: label(dict(match.round).displayName),
+          venue: label(dict(match.venue).fullName),
+          court: label(dict(match.venue).court),
+          match_status: statusName(match),
+          completed: bool(dict(dict(match.status).type).completed),
+          was_suspended: bool(match.wasSuspended),
+          winner: winnerSide(sides),
+          score: tennisScore(match),
+          broadcast: label(match.broadcast),
+          ...sideRow(sides, 1, tennisScoreboardSide),
+          ...sideRow(sides, 2, tennisScoreboardSide),
+        };
+      })
+    )
+  );
+}
+
+/** A page's `items`, or the payload itself when the endpoint answers one object. */
+function pageItems(payload: any): any[] {
+  const body = dict(payload);
+  return "items" in body ? objects(body.items) : (body.id ?? null) !== null ? [body] : [];
+}
+
+/**
+ * Core v2 tennis `event_competitions` / `event_competition` -> one row per match of a tournament (the asked
+ * tour's draws, qualifying included, plus mixed doubles), or the one match asked for. `score` has the result
+ * as text; {@link parse_tennis_scoreboard} has the sets as columns.
+ */
+export function parse_tennis_matches(payload: any): ParserRow[] {
+  const items = pageItems(payload);
+  const page = pageInfo(dict(payload), items.length, "matches");
+  return items.map((match): ParserRow => {
+    const venue = dict(match.venue);
+    const sides = twoSides(match);
+    const player = (n: number): ParserRow => {
+      const side = sideOf(sides, n);
+      const [playerId, partnerId] = tennisPair(side.id);
+      return {
+        [`player_${n}_id`]: playerId,
+        [`player_${n}_partner_id`]: partnerId,
+        [`player_${n}_name`]: label(side.name),
+        [`player_${n}_seed`]: intCell(side.tournamentSeed),
+      };
+    };
+    return {
+      ...tennisEventKey(refPart(match, "events")),
+      match_id: intText(match.id),
+      match_date: match.date ?? null,
+      time_valid: bool(match.timeValid),
+      draw: dict(match.type).slug ?? null,
+      round_id: intText(dict(match.round).roundType),
+      round: label(dict(match.round).description),
+      venue: label(venue.fullName) ?? label(dict(venue.address).summary),
+      court: label(dict(match.court).description),
+      winner: winnerSide(sides),
+      score: tennisScore(match),
+      ...player(1),
+      ...player(2),
+      ...page,
+    };
+  });
+}
+
+/**
+ * Core v2 tennis `event_competitors` / `event_competitor` -> one row per side of a match. `competitor_id` is the
+ * text id the other competitor wrappers take as `team_id` (`"1627-2695"` for a doubles pair); `player_id` and
+ * `partner_id` are its two players.
+ */
+export function parse_tennis_competitors(payload: any): ParserRow[] {
+  return pageItems(payload).map((side): ParserRow => {
+    const [playerId, partnerId] = tennisPair(side.id);
+    return {
+      ...tennisMatchKey(side),
+      competitor_id: text(side.id),
+      player_id: playerId,
+      partner_id: partnerId,
+      order: intCell(side.order),
+      name: label(side.name),
+      seed: intCell(side.tournamentSeed),
+      winner: bool(side.winner),
+    };
+  });
+}
+
+/** Core v2 tennis `event_competitor_roster` -> one row per player of a doubles pair (ESPN answers it for pairs only). */
+export function parse_tennis_roster(payload: any): ParserRow[] {
+  const body = dict(payload);
+  return objects(body.entries).map((entry) => ({
+    ...tennisMatchKey(body),
+    competitor_id: refPart(body, "competitors"),
+    player_id: intText(entry.playerId),
+    active: bool(entry.active),
+  }));
+}
+
+/**
+ * Core v2 tennis `athlete_eventlog` / `season_athlete_eventlog` -> one row per match a player was entered in,
+ * singles and doubles (`partner_id` set). ESPN serves 25 matches a page: a later page warns and names the
+ * wrapper's `page` param; `count` and `page_count` cover every page.
+ */
+export function parse_tennis_eventlog(payload: any): ParserRow[] {
+  const body = dict(payload);
+  const events = dict(body.events);
+  const items = objects(events.items);
+  const page = pageInfo(events, items.length, "matches");
+  const athleteId = refInt(body, "athletes");
+  return items.map((item): ParserRow => {
+    const competitorId = refPart(item.competitor, "competitors");
+    let [playerId, partnerId] = tennisPair(competitorId);
+    // A pair's id lists its two players in either order.
+    if (partnerId !== null && partnerId === athleteId) [playerId, partnerId] = [partnerId, playerId];
+    return {
+      season: intCell(refPart(body, "seasons")),
+      ...tennisMatchKey(item.competition),
+      competitor_id: competitorId,
+      player_id: playerId,
+      partner_id: partnerId,
+      played: bool(item.played),
+      ...page,
+    };
+  });
+}
+
+const tennisRank = (rank: any): ParserRow => ({
+  rank: intCell(rank.current),
+  previous_rank: intCell(rank.previous),
+  points: num(rank.points),
+  trend: label(rank.trend),
+});
+
+/** Site v2 tennis `rankings` -> the tour's current ranking, one row per player (the top 150 in singles). */
+export function parse_tennis_rankings(payload: any): ParserRow[] {
+  return objects(dict(payload).rankings).flatMap((ranking) =>
+    objects(ranking.ranks).map((rank): ParserRow => {
+      const athlete = dict(rank.athlete);
+      return {
+        ranking_id: intText(ranking.id),
+        ranking_name: label(ranking.name),
+        last_updated: label(ranking.update),
+        ...tennisRank(rank),
+        player_id: intText(athlete.id),
+        player_name: label(athlete.displayName),
+        player_short_name: label(athlete.shortname),
+        country: label(athlete.flagAltText) ?? label(athlete.citizenshipCountry),
+        age: intCell(athlete.age),
+        birth_place: label(dict(athlete.birthPlace).summary),
+        active: bool(athlete.active),
+      };
+    })
+  );
+}
+
+/** Core v2 tennis `season_week_ranking` -> one row per player of one week. Join `player_id` to {@link parse_tennis_rankings} for names. */
+export function parse_tennis_week_ranking(payload: any): ParserRow[] {
+  const body = dict(payload);
+  return objects(body.ranks).map((rank) => ({
+    season: intCell(dict(body.season).year),
+    week: intCell(dict(body.occurrence).number),
+    ranking_id: intText(body.id),
+    ranking_name: label(body.name),
+    last_updated: label(body.lastUpdated),
+    ...tennisRank(rank),
+    player_id: refInt(rank.athlete, "athletes"),
+  }));
+}
+
+/** Core v2 `tournament_season` -> one row per finished draw, with the finalists' ids; its `event_id` opens the tournament's matches. */
+export function parse_tennis_tournament_season(payload: any): ParserRow[] {
+  const body = dict(payload);
+  return objects(body.winners).map((w) => ({
+    season: intCell(refPart(body.season, "seasons")),
+    event_id: refPart(body.event, "events"),
+    tournament_id: intText(body.id),
+    tournament_name: label(body.displayName),
+    major: bool(body.major),
+    draw: label(w.matchType)?.toLowerCase().replace(/ /g, "-") ?? null, // "Mens Singles" -> the scoreboard's "mens-singles"
+    champion_id: refInt(w.winnerOne, "athletes"),
+    champion_partner_id: refInt(w.winnerTwo, "athletes"),
+    runner_up_id: refInt(w.runnerUpOne, "athletes"),
+    runner_up_partner_id: refInt(w.runnerUpTwo, "athletes"),
+  }));
+}
+
+/**
+ * Core v2 tennis `event` -> one row, the tournament in one season; `matches` counts the matches in the payload,
+ * which {@link parse_tennis_matches} reads as `{ items: payload.competitions }`.
+ */
+export function parse_tennis_event(payload: any): ParserRow[] {
+  const body = dict(payload);
+  if ((body.id ?? null) === null) return [];
+  return [
+    {
+      ...tennisEventKey(body.id),
+      event_name: label(body.name),
+      event_short_name: label(body.shortName),
+      event_date: body.date ?? null,
+      event_end_date: body.endDate ?? null,
+      event_status: statusName(body),
+      season: intCell(refPart(body.season, "seasons")),
+      city: label(dict(body.location).city),
+      country: label(dict(body.location).country),
+      matches: objects(body.competitions).length,
+    },
+  ];
 }
 
 // Maps the *short name* used in the ESPN cross-league wrapper tables to the
@@ -2296,11 +3001,45 @@ export const SECTIONED_ENDPOINTS: ReadonlySet<string> = new Set(
 /**
  * Per-sport parser overrides, applied before `ESPN_ENDPOINT_PARSERS` (sdv-py
  * `generate._SPORT_PARSER_OVERRIDES`). A golf event is a field of players, so golf's
- * `scoreboard` and `leaderboard` both parse with `parse_leaderboard`. sdv-py's soccer,
- * cricket, tennis, racing and MMA overrides are not ported yet: those sports use the generic parsers.
+ * `scoreboard` and `leaderboard` both parse with `parse_leaderboard`. MMA, racing and tennis
+ * file bouts, sessions and matches as competitions, so they have parsers of their own. sdv-py's
+ * soccer and cricket overrides are not ported yet: those sports use the generic parsers.
  */
 export const ESPN_SPORT_PARSER_OVERRIDES: Readonly<Record<string, Readonly<Record<string, ParserFn>>>> = {
   golf: { scoreboard: parse_leaderboard, leaderboard: parse_leaderboard },
+  mma: {
+    scoreboard: parse_mma_scoreboard,
+    event: parse_mma_bouts,
+    event_competitions: parse_mma_bouts,
+    event_competition: parse_mma_bouts,
+    event_competitor_linescores: parse_mma_scorecard,
+    athlete_fights: parse_mma_fights,
+    athlete_record: parse_mma_record,
+  },
+  racing: {
+    scoreboard: parse_racing_scoreboard,
+    standings: parse_racing_standings,
+    season_type_standing: parse_racing_standings_table,
+    event: parse_racing_results,
+    event_competitions: parse_racing_results,
+    event_competition: parse_racing_results,
+    event_competitors: parse_racing_results,
+    event_competitor: parse_racing_results,
+  },
+  tennis: {
+    scoreboard: parse_tennis_scoreboard,
+    rankings: parse_tennis_rankings,
+    event: parse_tennis_event,
+    event_competitions: parse_tennis_matches,
+    event_competition: parse_tennis_matches,
+    event_competitors: parse_tennis_competitors,
+    event_competitor: parse_tennis_competitors,
+    event_competitor_roster: parse_tennis_roster,
+    athlete_eventlog: parse_tennis_eventlog,
+    season_athlete_eventlog: parse_tennis_eventlog,
+    season_week_ranking: parse_tennis_week_ranking,
+    tournament_season: parse_tennis_tournament_season,
+  },
 };
 
 /**

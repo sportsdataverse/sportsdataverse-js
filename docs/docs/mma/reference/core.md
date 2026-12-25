@@ -31,7 +31,7 @@ sidebar_position: 2
 
 # `mma` — Core API
 
-24 endpoints on `sdv.mma`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+27 endpoints on `sdv.mma`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
 
 ## `espnMmaPlayerCore`
 
@@ -93,6 +93,48 @@ await sdv.mma.espnMmaPlayerEventlog({ athlete_id: '4049391' });
 // snake_case alias (py/R parity): sdv.mma.espn_mma_player_eventlog(...)
 ```
 
+## `espnMmaPlayerRecord`
+
+MMA — player record (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/athletes/{athlete_id}/records`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — ESPN fighter id, as `fighter_1_id` gives it |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_mma_record`):
+
+| col_name | type | description |
+|---|---|---|
+| `athlete_id` | character | ESPN athlete id of the fighter asked for. |
+| `record_type` | character | ESPN record type (e.g. "total"). |
+| `record_name` | character | Name of the record (e.g. "Overall"). |
+| `record` | character | Wins, losses and draws as ESPN writes them (e.g. "10-1-0"). |
+| `win_percentage` | numeric | Share of bouts won, from 0 to 1. |
+| `wins` | integer | Bouts the fighter has won, in the record named by the row. |
+| `losses` | integer | Bouts the fighter has lost, in the record named by the row. |
+| `draws` | integer | Bouts the fighter has drawn, in the record named by the row. |
+| `no_contests` | integer | Bouts ruled a no contest. |
+| `ko_tko_wins` | integer | Wins by knockout or technical knockout; part of wins. |
+| `ko_tko_losses` | integer | Losses by knockout or technical knockout; part of losses. |
+| `submission_wins` | integer | Wins by submission; part of wins. |
+| `submission_losses` | integer | Losses by submission; part of losses. |
+| `title_wins` | integer | Title bouts won. |
+| `title_losses` | integer | Title bouts lost. |
+| `title_draws` | integer | Title bouts drawn. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.mma.espnMmaPlayerRecord({ athlete_id: '…' });
+// snake_case alias (py/R parity): sdv.mma.espn_mma_player_record(...)
+```
+
 ## `espnMmaGame`
 
 MMA — game (ESPN sports.core.api.espn.com (core v2)).
@@ -102,10 +144,28 @@ MMA — game (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+**Returns** (with `{ parsed: true }`, via `parse_mma_bouts`):
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | ESPN event id of the card. |
+| `bout_id` | character | ESPN competition id of the bout; the wrappers' cid argument. |
+| `bout_date` | character | Scheduled start of the bout as ESPN sends it (ISO 8601, UTC). |
+| `match_number` | integer | Place on the card counted from the top: 1 is the main event. |
+| `card_segment` | character | Part of the card (e.g. "Main Card", "Prelims"). |
+| `description` | character | Scheduled format (e.g. "5 Rnd (5-5-5-5-5)"). |
+| `weight_class_id` | character | ESPN id of the weight class. |
+| `weight_class` | character | Weight class (e.g. "Heavyweight"). |
+| `scheduled_rounds` | integer | Rounds the bout is scheduled for. |
+| `round_seconds` | integer | Length of a round in seconds. |
+| `fighter_1_id` | character | ESPN athlete id of the first fighter ESPN lists. |
+| `fighter_2_id` | character | ESPN athlete id of the second fighter ESPN lists. |
+| `winner` | integer | Fighter who won: 1 for the fighter_1 columns, 2 for fighter_2. Null before a result, and for a draw or a no contest. |
+| `venue_id` | character |  |
+| `venue` | character | Full name of the arena the bout is held in. |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -125,8 +185,8 @@ MMA — game broadcasts (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -153,11 +213,29 @@ MMA — game competition (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+**Returns** (with `{ parsed: true }`, via `parse_mma_bouts`):
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | ESPN event id of the card. |
+| `bout_id` | character | ESPN competition id of the bout; the wrappers' cid argument. |
+| `bout_date` | character | Scheduled start of the bout as ESPN sends it (ISO 8601, UTC). |
+| `match_number` | integer | Place on the card counted from the top: 1 is the main event. |
+| `card_segment` | character | Part of the card (e.g. "Main Card", "Prelims"). |
+| `description` | character | Scheduled format (e.g. "5 Rnd (5-5-5-5-5)"). |
+| `weight_class_id` | character | ESPN id of the weight class. |
+| `weight_class` | character | Weight class (e.g. "Heavyweight"). |
+| `scheduled_rounds` | integer | Rounds the bout is scheduled for. |
+| `round_seconds` | integer | Length of a round in seconds. |
+| `fighter_1_id` | character | ESPN athlete id of the first fighter ESPN lists. |
+| `fighter_2_id` | character | ESPN athlete id of the second fighter ESPN lists. |
+| `winner` | integer | Fighter who won: 1 for the fighter_1 columns, 2 for fighter_2. Null before a result, and for a draw or a no contest. |
+| `venue_id` | character | ESPN numeric identifier of the venue (e.g., 5777). |
+| `venue` | character | Full name of the arena the bout is held in. |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -166,6 +244,49 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 ```js
 await sdv.mma.espnMmaGameCompetition({ event_id: '600061400', cid: '401913646' });
 // snake_case alias (py/R parity): sdv.mma.espn_mma_game_competition(...)
+```
+
+## `espnMmaGameCompetitions`
+
+MMA — game competitions (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
+| `limit` | `limit` | no | `number \| string` — Competitions per page; default `1000` |
+| `page` | `page` | no | `number \| string` — Page of the competitions, from 1; default `1` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_mma_bouts`):
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | ESPN event id of the card. |
+| `bout_id` | character | ESPN competition id of the bout; the wrappers' cid argument. |
+| `bout_date` | character | Scheduled start of the bout as ESPN sends it (ISO 8601, UTC). |
+| `match_number` | integer | Place on the card counted from the top: 1 is the main event. |
+| `card_segment` | character | Part of the card (e.g. "Main Card", "Prelims"). |
+| `description` | character | Scheduled format (e.g. "5 Rnd (5-5-5-5-5)"). |
+| `weight_class_id` | character | ESPN id of the weight class. |
+| `weight_class` | character | Weight class (e.g. "Heavyweight"). |
+| `scheduled_rounds` | integer | Rounds the bout is scheduled for. |
+| `round_seconds` | integer | Length of a round in seconds. |
+| `fighter_1_id` | character | ESPN athlete id of the first fighter ESPN lists. |
+| `fighter_2_id` | character | ESPN athlete id of the second fighter ESPN lists. |
+| `winner` | integer | Fighter who won: 1 for the fighter_1 columns, 2 for fighter_2. Null before a result, and for a draw or a no contest. |
+| `venue_id` | character |  |
+| `venue` | character | Full name of the arena the bout is held in. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.mma.espnMmaGameCompetitions({ event_id: '600061400' });
+// snake_case alias (py/R parity): sdv.mma.espn_mma_game_competitions(...)
 ```
 
 ## `espnMmaGameTeam`
@@ -177,9 +298,9 @@ MMA — game team (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
 | `{team_id}` | `team_id` | yes | `number \| string` — Fighter id, the same number as `athlete_id` |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -202,12 +323,19 @@ MMA — game team linescores (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
 | `{team_id}` | `team_id` | yes | `number \| string` — Fighter id, the same number as `athlete_id` |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_event_competitor_linescores`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 50 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_event_competitor_linescores`](../../reference/espn-parsed-returns#parse_event_competitor_linescores) for the shared parser note.
+**Returns** (with `{ parsed: true }`, via `parse_mma_scorecard`):
+
+| col_name | type | description |
+|---|---|---|
+| `judge` | integer | Judge's number, 1 to 3. |
+| `official_id` | character | ESPN id of the judge. |
+| `score` | integer | The judge's total for the fighter. |
+| `total` | integer | The three judges' totals for the fighter added up. |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 
@@ -227,9 +355,9 @@ MMA — game team statistics (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
 | `{team_id}` | `team_id` | yes | `number \| string` — Fighter id, the same number as `athlete_id` |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_event_competitor_statistics`):
@@ -262,8 +390,8 @@ MMA — game teams (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -290,8 +418,8 @@ MMA — game odds (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -318,9 +446,9 @@ MMA — game official detail (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
 | `{official_id}` | `official_id` | yes | `number \| string` — Official id, from the bout's officials |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 41 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `mma`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -343,8 +471,8 @@ MMA — game officials (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -371,9 +499,9 @@ MMA — game play (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
 | `{play_id}` | `play_id` | yes | `number \| string` — Play id, from the bout's plays |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 45 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -396,8 +524,8 @@ MMA — game plays (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `1000` |
 | `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based); default `1` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
@@ -422,8 +550,8 @@ MMA — game status (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
-| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -485,6 +613,44 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 ```js
 await sdv.mma.espnMmaLeagueRoot({ league: 'ufc' });
 // snake_case alias (py/R parity): sdv.mma.espn_mma_league_root(...)
+```
+
+## `espnMmaSeasonPlayerEventlog`
+
+MMA — season player eventlog (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
+| `{season}` | `season` | yes | `number \| string` — Season (YYYY) |
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — ESPN fighter id |
+| `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_athlete_eventlog`):
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season year (from the payload `$ref`) |
+| `event_id` | character | ESPN event/game id |
+| `competition_id` | character | ESPN competition id |
+| `team_id` | character | ESPN team id |
+| `played` | logical | Whether the athlete played in the game |
+| `event_ref` | character | Core v2 `$ref` URL of the event |
+| `competition_ref` | character | Core v2 `$ref` URL of the competition |
+| `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |
+| `count` | integer | Total games in the event log (all pages) |
+| `page_count` | integer | Number of pages in the event log (pass `page` for the rest) |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.mma.espnMmaSeasonPlayerEventlog({ season: 2026, athlete_id: '4049391' });
+// snake_case alias (py/R parity): sdv.mma.espn_mma_season_player_eventlog(...)
 ```
 
 ## `espnMmaSeasonPlayers`

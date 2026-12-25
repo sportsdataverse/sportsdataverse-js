@@ -256,7 +256,7 @@ const EVENT_BROADCASTS_DEF: WrapperDef = {
  *
  * @param params.league - ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles.
  * @param params.event_id - `number | string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open).
- * @param params.cid - `number | string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.tennis.espnTennisGameBroadcasts({ event_id: '189-2026', cid: '182677' });
@@ -291,7 +291,7 @@ const EVENT_COMPETITION_DEF: WrapperDef = {
  *
  * @param params.league - ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles.
  * @param params.event_id - `number | string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open).
- * @param params.cid - `number | string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.tennis.espnTennisGameCompetition({ event_id: '189-2026', cid: '182677' });
@@ -371,8 +371,8 @@ const EVENT_COMPETITOR_DEF: WrapperDef = {
  *
  * @param params.league - ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles.
  * @param params.event_id - `number | string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open).
- * @param params.team_id - `number | string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as in `competitors[].id` of the match in the raw scoreboard.
- * @param params.cid - `number | string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
+ * @param params.team_id - `number | string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as `competitor_id` gives it.
+ * @param params.cid - `number | string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.tennis.espnTennisGameTeam({ event_id: '189-2026', cid: '182677', team_id: '9250' });
@@ -410,8 +410,8 @@ const EVENT_COMPETITOR_LINESCORES_DEF: WrapperDef = {
  *
  * @param params.league - ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles.
  * @param params.event_id - `number | string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open).
- * @param params.team_id - `number | string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as in `competitors[].id` of the match in the raw scoreboard.
- * @param params.cid - `number | string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
+ * @param params.team_id - `number | string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as `competitor_id` gives it.
+ * @param params.cid - `number | string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.tennis.espnTennisGameTeamLinescores({ event_id: '189-2026', cid: '182677', team_id: '9250' });
@@ -449,8 +449,8 @@ const EVENT_COMPETITOR_ROSTER_DEF: WrapperDef = {
  *
  * @param params.league - ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles.
  * @param params.event_id - `number | string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open).
- * @param params.team_id - `number | string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as in `competitors[].id` of the match in the raw scoreboard.
- * @param params.cid - `number | string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
+ * @param params.team_id - `number | string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as `competitor_id` gives it.
+ * @param params.cid - `number | string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.tennis.espnTennisGameTeamRoster({ event_id: '189-2026', cid: '182906', team_id: '1627-2695' });
@@ -485,7 +485,7 @@ const EVENT_COMPETITORS_DEF: WrapperDef = {
  *
  * @param params.league - ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles.
  * @param params.event_id - `number | string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open).
- * @param params.cid - `number | string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.tennis.espnTennisGameTeams({ event_id: '189-2026', cid: '182677' });
@@ -520,7 +520,7 @@ const EVENT_STATUS_DEF: WrapperDef = {
  *
  * @param params.league - ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles.
  * @param params.event_id - `number | string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open).
- * @param params.cid - `number | string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.tennis.espnTennisGameStatus({ event_id: '189-2026', cid: '182677' });

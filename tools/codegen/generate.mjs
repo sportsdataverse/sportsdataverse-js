@@ -574,43 +574,6 @@ const LEAGUE_EXAMPLE_ARGS = new Map();
 /** Per-league param descriptions (sdv-py `league_param_docs`), docs only: `short` -> { league prefix -> { param -> text } }. */
 const LEAGUE_PARAM_DOCS = new Map();
 
-/**
- * sdv-py's `league_param_docs` name the columns of its own MMA, racing and tennis parsers (`bout_id`, `session_id`,
- * `match_id`). JS reads those sports with the shared parsers, so the text points at the payload field that holds the id.
- * Drop a league here when its parsers are ported. A phrase no text has any more fails codegen.
- */
-const LEAGUE_DOC_FIELDS = {
-  mma: {
-    ", from the scoreboard's ``event_id``": " (``game_id`` in a parsed scoreboard row, ``events[].id`` in the raw payload)",
-    ", from the scoreboard's ``bout_id``": ": ``id`` in an ``espn_mma_game_competitions`` row, or ``events[].competitions[].id`` in the raw scoreboard",
-  },
-  racing: {
-    ", from the scoreboard's ``event_id``": " (``game_id`` in a parsed scoreboard row, ``events[].id`` in the raw payload)",
-    ", from the scoreboard's ``session_id``": ": ``id`` in an ``espn_racing_game_competitions`` row, or ``events[].competitions[].id`` in the raw scoreboard",
-  },
-  tennis: {
-    ", from ``espn_tennis_game_competitions`` or the scoreboard's ``match_id``": ": ``id`` in an ``espn_tennis_game_competitions`` row, or ``events[].groupings[].competitions[].id`` in the raw scoreboard",
-    ", as ``competitor_id`` gives it": ", as in ``competitors[].id`` of the match in the raw scoreboard",
-  },
-};
-
-/** `docs` ({ league -> { param -> text } }) with {@link LEAGUE_DOC_FIELDS} applied; each phrase replaced is added to `used`. */
-const jsLeagueParamDocs = (docs, used) =>
-  Object.fromEntries(
-    Object.entries(docs).map(([league, params]) => [
-      league,
-      Object.fromEntries(
-        Object.entries(params).map(([name, text]) => {
-          for (const [from, to] of Object.entries(LEAGUE_DOC_FIELDS[league] ?? {})) {
-            if (text.includes(from)) used.add(`${league}: ${from}`);
-            text = text.replace(from, to);
-          }
-          return [name, text];
-        })
-      ),
-    ])
-  );
-
 /** What `validateLeagueKeys` checks, one record per ESPN endpoint (sdv-py spec.validate_league_keys). Filled by `loadWrappers`. */
 const ESPN_KEY_DECLS = [];
 
@@ -625,7 +588,6 @@ const LEAGUE_SLUG_DOC = new Map();
 
 function loadWrappers() {
   const wrappers = [];
-  const usedDocFields = new Set();
   for (const stem of FAMILY_FILES) {
     const doc = parse(readFileSync(join(endpointsDir, `${stem}.yaml`), "utf8"));
     const fileHost = doc.host;
@@ -643,7 +605,7 @@ function loadWrappers() {
       const leagueDefaults = Object.fromEntries(Object.entries(ep.league_defaults ?? {}).map(([p, v]) => [p, { ...(v ?? {}) }]));
       const leagueExampleArgs = Object.fromEntries(Object.entries(ep.league_example_args ?? {}).map(([p, v]) => [p, { ...(v ?? {}) }]));
       if (Object.keys(leagueExampleArgs).length) LEAGUE_EXAMPLE_ARGS.set(ep.short, leagueExampleArgs);
-      if (ep.league_param_docs) LEAGUE_PARAM_DOCS.set(ep.short, jsLeagueParamDocs(ep.league_param_docs, usedDocFields));
+      if (ep.league_param_docs) LEAGUE_PARAM_DOCS.set(ep.short, ep.league_param_docs);
       const related = parseRelated(ep.related, `${stem}.yaml ${ep.short}`);
       if (Object.keys(related).length) ESPN_RELATED.set(ep.short, related);
       const deprecated = parseDeprecated(ep.deprecated, `${stem}.yaml ${ep.short}`);
@@ -689,8 +651,6 @@ function loadWrappers() {
       if (deprecated) ESPN_DEPRECATED_DOC.set(ep.short, deprecated);
     }
   }
-  const staleFields = Object.entries(LEAGUE_DOC_FIELDS).flatMap(([l, m]) => Object.keys(m).map((k) => `${l}: ${k}`)).filter((k) => !usedDocFields.has(k));
-  if (staleFields.length) throw new Error(`LEAGUE_DOC_FIELDS phrases in no league_param_docs text: ${staleFields.join(" | ")}`);
   // The vendored notes as JS (pyToJsNote), each checked against the params of the wrapper it points at:
   // a related note against its sibling's, a deprecation note against its replacement's (its own when none).
   const byShort = new Map(wrappers.map((w) => [w.short, w]));
@@ -1988,8 +1948,8 @@ function writtenLeagueGroups(league, wrappers) {
   const groups = [];
   for (const g of REFERENCE_FAMILY_GROUPS) {
     const rows = applicable.filter(
-      // golf-scope wrappers (golf leaderboard) sit with the universal ones of their family
-      (w) => (w.scope === "universal" || w.scope === "golf") && g.families.includes(w.family)
+      // a sport's own wrappers (golf leaderboard, MMA fights) sit with the universal ones of their family
+      (w) => w.scope !== "ncaa" && g.families.includes(w.family)
     );
     if (rows.length) groups.push({ ...g, rows });
   }
@@ -2205,13 +2165,14 @@ function renderEspnParsedReturns() {
     `const rows = await sdv.nba.espnNbaScoreboard({ parsed: true }); // tidy row[]\n` +
     "```\n\n" +
     `The **${Object.keys(map).length}** ESPN endpoints route through just ` +
-    `**${parserCount}** parsers, so the returned columns are determined by the ` +
+    `**${parserCount}** shared parsers, so the returned columns are determined by the ` +
     `endpoint's *parser*, not the league — the same parser yields the same shape ` +
     `across every league. Each parser's column set is documented once below; the ` +
     `**Endpoints** line under each lists the short names that use it. Columns are ` +
     `snake_cased and nested objects flattened with \`_\` (e.g. \`team.abbreviation\` ` +
     `-> \`team_abbreviation\`). Generic / league-variable passthroughs show no ` +
-    `fixed table.\n`;
+    `fixed table. ${Object.keys(ESPN_SPORT_PARSER_DOC).length} sports parse some endpoints their own way: see ` +
+    `[Per-sport parsers](#per-sport-parsers).\n`;
 
   // Fail closed: a parser in the map with no section here would vanish from the page
   // while every league page links its anchor.
@@ -2242,6 +2203,18 @@ function renderEspnParsedReturns() {
         `_Generic / dynamic passthrough — the column set varies by league and ` +
         `payload (e.g. Core v2 \`$ref\` items or a league-specific catalog). Call ` +
         `with \`{ parsed: true }\` to inspect the columns for a given league._\n`;
+  }
+
+  body +=
+    `\n## Per-sport parsers\n\n` +
+    `On these sports' leagues the parser below replaces the endpoint's shared one. Its columns are on the ` +
+    `sport's own reference pages, under each endpoint.\n\n` +
+    `| sport | parser | endpoints |\n|---|---|---|\n`;
+  for (const [sport, shorts] of Object.entries(ESPN_SPORT_PARSER_DOC)) {
+    for (const fn of new Set(Object.values(shorts))) {
+      const of = Object.keys(shorts).filter((s) => shorts[s] === fn).sort();
+      body += `| ${sport} | \`${fn}\` | ${of.map((s) => `\`${s}\``).join(", ")} |\n`;
+    }
   }
 
   body +=

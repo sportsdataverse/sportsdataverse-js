@@ -1,0 +1,132 @@
+{
+ "events": [
+  {
+   "id": "1-2026",
+   "name": "Synthetic Open",
+   "season": {
+    "year": 2026
+   },
+   "major": true,
+   "groupings": [
+    {
+     "grouping": {
+      "slug": "mens-doubles"
+     },
+     "competitions": [
+      {
+       "id": "11",
+       "competitors": [
+        {
+         "id": "101-102",
+         "order": 1,
+         "winner": true,
+         "curatedRank": {
+          "current": 1
+         },
+         "roster": {
+          "athletes": [
+           {
+            "id": "101",
+            "displayName": "Player 101",
+            "flag": {
+             "alt": "Testland"
+            }
+           },
+           {
+            "id": "102",
+            "displayName": "Player 102",
+            "flag": {
+             "alt": "Testland"
+            }
+           }
+          ]
+         },
+         "linescores": [
+          {
+           "value": 7,
+           "winner": true,
+           "tiebreak": 7
+          },
+          {
+           "value": 6,
+           "winner": false,
+           "tiebreak": 5
+          },
+          {
+           "value": 7,
+           "winner": true,
+           "tiebreak": 9
+          },
+          {
+           "value": 6,
+           "winner": false,
+           "tiebreak": 3
+          },
+          {
+           "value": 7,
+           "winner": true,
+           "tiebreak": 10
+          }
+         ]
+        },
+        {
+         "id": "103-104",
+         "order": 2,
+         "winner": false,
+         "curatedRank": {
+          "current": 2
+         },
+         "roster": {
+          "athletes": [
+           {
+            "id": "103",
+            "displayName": "Player 103",
+            "flag": {
+             "alt": "Testland"
+            }
+           },
+           {
+            "id": "104",
+            "displayName": "Player 104",
+            "flag": {
+             "alt": "Testland"
+            }
+           }
+          ]
+         },
+         "linescores": [
+          {
+           "value": 6,
+           "winner": false,
+           "tiebreak": 5
+          },
+          {
+           "value": 7,
+           "winner": true,
+           "tiebreak": 7
+          },
+          {
+           "value": 6,
+           "winner": false,
+           "tiebreak": 7
+          },
+          {
+           "value": 7,
+           "winner": true,
+           "tiebreak": 7
+          },
+          {
+           "value": 6,
+           "winner": false,
+           "tiebreak": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

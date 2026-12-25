@@ -44,35 +44,24 @@ TENNIS — rankings (ESPN site.api.espn.com).
 | `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
-**Returns** (with `{ parsed: true }`, via `parse_rankings`):
+**Returns** (with `{ parsed: true }`, via `parse_tennis_rankings`):
 
 | col_name | type | description |
 |---|---|---|
-| `poll_id` | integer | ESPN poll id as a decimal string, e.g. '1' = AP Top 25, '2' = Coaches Poll, '20' = FCS Coaches Poll, '10624' = USCHO Men's Poll. |
-| `poll_name` | character | Full poll name, e.g. 'AP Top 25', 'AFCA Coaches Poll', "USCHO Women's Poll". |
-| `poll_short_name` | character | Short poll label, e.g. 'AP Poll'. |
-| `poll_type` | character | ESPN poll type code, e.g. 'ap', 'usa' (coaches), 'fcs', 'USCHOMENSPOLL'. |
-| `season` | integer | Season year of the poll (ESPN's ending year for a season that spans two calendar years, e.g. 2026 for 2025-26). |
-| `season_type` | integer | Season phase of the poll: 1 = preseason, 2 = regular season, 3 = postseason. |
-| `week` | integer | Poll week within season_type (the week ESPN's Core v2 rankings URL uses). |
-| `week_display` | character | Poll week as ESPN labels it, e.g. 'Week 6'. |
-| `poll_date` | character | Date the poll was released (ISO 8601, UTC). |
-| `ranked` | logical | true for the poll's ranked teams; false for teams that only received votes. |
-| `team_id` | character | ESPN team id as a decimal string (the dtype of scoreboard home_id / away_id). |
-| `rank` | integer | Rank in this poll (1 = top). Null on vote-receiving rows. |
-| `previous_rank` | integer | Position in the previous poll; 0 when the team was unranked then. |
-| `points` | double | Poll points received (0 for polls ESPN ships without points, such as USCHO). |
-| `first_place_votes` | integer | First-place votes received. Null when the poll does not report them. |
-| `trend` | character | Movement since the previous poll as ESPN prints it, e.g. '+3', '-2', or '-' for no change. |
-| `record_summary` | character | Team's win-loss record at the poll date, e.g. '5-0'. |
-| `team_uid` | character | ESPN universal team id, e.g. 's:20~l:23~t:251'. |
-| `team_location` | character | Team location (school name), e.g. 'Texas'. |
-| `team_name` | character | Team mascot name, e.g. 'Longhorns'. |
-| `team_nickname` | character | Short team name ESPN displays, e.g. 'Texas'. |
-| `team_abbreviation` | character | Short team code ESPN displays, e.g. 'TEX'. |
-| `team_color` | character | Team primary color as a hex string without '#'. Null for teams ESPN ships without one. |
-| `team_logo` | character | URL of the team logo on ESPN's CDN. |
-| `last_updated` | character | When ESPN last updated this poll entry (ISO 8601, UTC). |
+| `ranking_id` | character | ESPN ranking id: 1 for the ATP singles ranking, 2 for the WTA one. |
+| `ranking_name` | character | Ranking name ("ATP" or "WTA"). |
+| `last_updated` | character | When ESPN last updated the ranking (ISO 8601, UTC). |
+| `rank` | integer | Place in the ranking, 1 the best. |
+| `previous_rank` | integer | Place in the ranking before this update. |
+| `points` | numeric | Ranking points. |
+| `trend` | character | Places gained or lost since the last update, as ESPN writes it (e.g. "+2"); "-" for no change. |
+| `player_id` | character | ESPN athlete id of the ranked player. |
+| `player_name` | character | Name of the ranked player. |
+| `player_short_name` | character | Player's short name (e.g. "A. Zverev"). |
+| `country` | character | Country the player represents. |
+| `age` | integer | Player's age in years on the day of the request. |
+| `birth_place` | character | Place of birth, as city and country. |
+| `active` | logical | True while ESPN lists the player as active. |
 
 _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 

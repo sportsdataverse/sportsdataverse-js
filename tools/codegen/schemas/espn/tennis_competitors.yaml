@@ -1,0 +1,36 @@
+# Columns of sdv-py's `parse_tennis_competitors` at the vendor pin (tools/codegen/vendor/upstream/schemas/event_competitors/tennis.yaml), checked against
+# the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+schema: event_competitors/tennis
+kind: dataframe
+description: "Tennis: one row per side of the match."
+columns:
+- name: event_id
+  type: character
+  description: ''
+- name: tournament_id
+  type: character
+  description: ''
+- name: match_id
+  type: character
+  description: ''
+- name: competitor_id
+  type: character
+  description: ''
+- name: player_id
+  type: character
+  description: ''
+- name: partner_id
+  type: character
+  description: ''
+- name: order
+  type: integer
+  description: ''
+- name: name
+  type: character
+  description: ''
+- name: seed
+  type: integer
+  description: ''
+- name: winner
+  type: logical
+  description: ''

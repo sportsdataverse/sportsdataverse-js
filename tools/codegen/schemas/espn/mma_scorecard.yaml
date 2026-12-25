@@ -1,0 +1,18 @@
+# Columns of sdv-py's `parse_mma_scorecard` at the vendor pin (tools/codegen/vendor/upstream/schemas/event_competitor_linescores/mma.yaml), checked against
+# the JS parser's rows on the committed captures; types are the JS values' (ids are exact decimal strings).
+schema: event_competitor_linescores/mma
+kind: dataframe
+description: "MMA: one row per judge, with the fighter's total."
+columns:
+- name: judge
+  type: integer
+  description: ''
+- name: official_id
+  type: character
+  description: ''
+- name: score
+  type: integer
+  description: ''
+- name: total
+  type: integer
+  description: ''

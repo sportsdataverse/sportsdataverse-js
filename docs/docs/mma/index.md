@@ -58,7 +58,8 @@ Endpoints are grouped by ESPN API family. Pick a page for its per-function refer
 | Family | endpoints |
 |---|---:|
 | [Site API](./reference/site) | 2 |
-| [Core API](./reference/core) | 24 |
+| [Core API](./reference/core) | 27 |
+| [Web API](./reference/web) | 1 |
 
 > **Parsed output:** pass `{ parsed: true }` to any endpoint to get tidy rows instead of raw JSON. The columns are determined by each endpoint's parser — see [ESPN parsed returns](../reference/espn-parsed-returns) for the full column reference.
 

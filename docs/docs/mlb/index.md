@@ -58,7 +58,7 @@ Endpoints are grouped by ESPN API family. Pick a page for its per-function refer
 | Family | endpoints |
 |---|---:|
 | [Site API](./reference/site) | 23 |
-| [Core API](./reference/core) | 84 |
+| [Core API](./reference/core) | 85 |
 | [Web API](./reference/web) | 6 |
 | [FPI API (fitt v3)](./reference/fitt) | 1 |
 | [CDN (espn.com page data)](./reference/cdn) | 4 |
