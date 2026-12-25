@@ -66,7 +66,7 @@ and `playwright` (the NFL Pro email / password login).
 | NFL.com "Shield" | `api.nfl.com` | `nfl_api` 15 | `sdv.nfl` | anonymous bearer token, minted for you |
 | PFF Developer API | `api.pff.com` | `pff_api` 68 | `sdv.nfl` | your API key |
 | NFL Pro | `pro.nfl.com` | `nfl_pro` 16 | `sdv.nfl` | NFL+ token, or email / password login (`playwright`) |
-| stats.nba.com / stats.wnba.com | `stats.nba.com`, `stats.wnba.com` | `nba_stats` 135 · `wnba_stats` 113 | `sdv.nba`, `sdv.wnba` (G League + Summer League via `league_id`) | none; needs `impit` (hangs on datacenter IPs) |
+| stats.nba.com / stats.wnba.com | `stats.nba.com`, `stats.wnba.com` | `nba_stats` 136 · `wnba_stats` 113 | `sdv.nba`, `sdv.wnba` (G League + Summer League via `league_id`) | none; needs `impit` (hangs on datacenter IPs) |
 | KenPom | `kenpom.com` | `kenpom` 30 | `sdv.mbb` | subscription login; needs `impit` |
 | BartTorvik / T-Rank | `barttorvik.com` | `torvik` 5 · `bart_wbb` 1 | `sdv.torvik` | none |
 | MLS / NWSL stats | `stats-api.mlssoccer.com`, `api-sdp.nwslsoccer.com` | `mls_api` 12 · `nwsl_api` 9 | `sdv.mls`, `sdv.nwsl` | none (site `Referer` sent) |
