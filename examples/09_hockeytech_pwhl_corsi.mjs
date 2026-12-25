@@ -2,7 +2,7 @@
 //
 // Shows: the HockeyTech family's analytics layer. One feed gateway serves 20
 // leagues; `sdv.hockeytech.pwhl_*` pins the PWHL. `pwhl_pbp` is the parsed
-// gameCenterPlayByPlay (shots carry x_coord / y_coord on the league's canvas),
+// gameCenterPlayByPlay (x_coord / y_coord are rink feet, center ice at 0, 0),
 // `pwhl_player_toi` folds the shift chart into per-player TOI, and
 // `pwhl_game_corsi` credits every shot attempt to the skaters on the ice
 // (ported from sdv-py's hockeytech `_analytics`). Three feeds, one game id.
@@ -24,7 +24,7 @@ const pbp = await sdv.hockeytech.pwhl_pbp(GAME_ID);
 const shots = pbp.filter((p) => p.event === 'shot' || p.event === 'goal');
 console.log(`${pbp.length} events, ${shots.length} shots/goals`);
 printTable(
-  shots.map((p) => ({ period: p.period_of_game, time: p.time_of_period, team_id: p.team_id, shooter: `${p.player_name_first ?? ''} ${p.player_name_last ?? ''}`.trim(), event: p.event, quality: p.shot_quality, x: p.x_coord, y: p.y_coord })),
+  shots.map((p) => ({ period: p.period_of_game, time: p.time_of_period, team_id: p.team_id, shooter: `${p.player_name_first ?? ''} ${p.player_name_last ?? ''}`.trim(), event: p.event, quality: p.shot_quality, x: round(p.x_coord, 1), y: round(p.y_coord, 1) })),
   ['period', 'time', 'team_id', 'shooter', 'event', 'quality', 'x', 'y'],
   8,
   'Shot attempts (pwhl_pbp)'

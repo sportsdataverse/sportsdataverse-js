@@ -6,7 +6,7 @@ and renders at <https://js.sportsdataverse.org/CHANGELOG>.
 
 ## Unreleased
 
-> **Breaking changes in this minor release:** [`espn_<league>_teams_core` parsed: `$ref`, not `team_$ref`](#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref), [`espn_<league>_player_injuries` requires `season`](#espn_league_player_injuries-requires-season), [`espn_<league>_player_injuries` is removed for ten leagues](#espn_league_player_injuries-is-removed-for-ten-leagues), [`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`](#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50), [`espn_<league>_players_index`: `active: null` sends no `active`](#espn_league_players_index-active-null-sends-no-active), [`espn_<league>_game_propbets` requires `provider_id`](#espn_league_game_propbets-requires-provider_id), [`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat](#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat), [KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text](#kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text), [Four cfb usage loaders start later](#four-cfb-usage-loaders-start-later), [18 Baseball Savant leaderboards take one `year` or `type` per call](#18-baseball-savant-leaderboards-take-one-year-or-type-per-call), [An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`](#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror), [Yahoo tennis and golf tournament calls parsed: matches and events, not wrapper rows](#yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows), [Five row types of ASA, MLS and NWSL are renamed after their table](#five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table), [Baseball Savant park factors: counts and indexes are numbers, not text](#baseball-savant-park-factors-counts-and-indexes-are-numbers-not-text).
+> **Breaking changes in this minor release:** [`espn_<league>_teams_core` parsed: `$ref`, not `team_$ref`](#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref), [`espn_<league>_player_injuries` requires `season`](#espn_league_player_injuries-requires-season), [`espn_<league>_player_injuries` is removed for ten leagues](#espn_league_player_injuries-is-removed-for-ten-leagues), [`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`](#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50), [`espn_<league>_players_index`: `active: null` sends no `active`](#espn_league_players_index-active-null-sends-no-active), [`espn_<league>_game_propbets` requires `provider_id`](#espn_league_game_propbets-requires-provider_id), [`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat](#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat), [KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text](#kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text), [Four cfb usage loaders start later](#four-cfb-usage-loaders-start-later), [18 Baseball Savant leaderboards take one `year` or `type` per call](#18-baseball-savant-leaderboards-take-one-year-or-type-per-call), [An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`](#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror), [Yahoo tennis and golf tournament calls parsed: matches and events, not wrapper rows](#yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows), [Five row types of ASA, MLS and NWSL are renamed after their table](#five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table), [Baseball Savant park factors: counts and indexes are numbers, not text](#baseball-savant-park-factors-counts-and-indexes-are-numbers-not-text), [HockeyTech play-by-play: `x_coord` and `y_coord` are rink feet](#hockeytech-play-by-play-x_coord-and-y_coord-are-rink-feet), [HockeyTech play-by-play: `clock` at whole minutes, later overtimes, and null meta ids](#hockeytech-play-by-play-clock-at-whole-minutes-later-overtimes-and-null-meta-ids), [HockeyTech play-by-play: penalty shots, shootouts, blockers and second players are filled](#hockeytech-play-by-play-penalty-shots-shootouts-blockers-and-second-players-are-filled), [`resolveSeasonId('pwhl')` rejects with the fetch error when the seasons feed fails](#resolveseasonidpwhl-rejects-with-the-fetch-error-when-the-seasons-feed-fails).
 
 ### BREAKING
 
@@ -93,6 +93,34 @@ _Mirrors sdv-py's returns schemas; TypeScript only_
 _Mirrors sdv-py #1879_
 
 - **Baseball Savant:** `mlb_statcast_leaderboard_park_factors({ parsed: true })` and `parse_mlb_statcast_html_leaderboard` return a column of numeric text as numbers: `n_pa`, the 16 `index_*` columns and `key_year`, `key_is_year_rolling` and `key_num_years_rolling`. The page writes them as text (`"index_hr": "105"`), and the rows kept it. An empty cell is `null`. Ids stay strings. Drop the `Number(...)` around those columns, and compare `row.index_hr === 105`, not `"105"`. Raw mode is unchanged.
+
+#### HockeyTech play-by-play: `x_coord` and `y_coord` are rink feet
+
+_Mirrors sdv-py #1049_
+
+- **HockeyTech:** `x_coord` and `y_coord` of `<league>_pbp`, `hockeytech_enriched_pbp`, `enrich_pbp` and `add_coord_transforms` are feet from center ice: -100 to 100, and -42.5 to 42.5 with positive at the top of the feed's canvas. They were pixels on that 600x300 canvas, which are still `x_coord_original` and `y_coord_original`: read those where you scaled `x_coord` yourself. The other derived columns, `shot_distance`, `shot_angle` and `scoring_chance` do not change. `parse_pbp` alone, and the raw feed, still give canvas pixels. Calling `add_coord_transforms` on rows it already converted leaves them in feet.
+
+#### HockeyTech play-by-play: `clock` at whole minutes, later overtimes, and null meta ids
+
+_Mirrors sdv-py_
+
+- **HockeyTech:** in `<league>_pbp`, `hockeytech_enriched_pbp`, `enrich_pbp` and `add_clock_columns`, `clock` was a minute low for a play on a whole minute: 3:00 into a period read `16:00` and is `17:00`; 20:00 read `-1:00` and is `0:00`.
+- **HockeyTech:** `sec_from_start` counts every overtime. A play in the third or a later overtime (period 6 and up) used to count from its own period's start (0:42 of the third overtime was 42, now 6042). A period sent as `"OT1"` reads as period 4.
+- **HockeyTech:** `home_team_id`, `away_team_id` and `game_season_id` are `null` when the game summary is missing, blank or not a number; they were `""` or the feed's text. `corsi_fenwick_on_ice` and `<league>_game_corsi` skip a play whose home team is unknown; a blank one counted every shot as the visitor's.
+- **HockeyTech:** a player id of `0` (the feed's "nobody", as on a bench minor) is `null` in the player and goalie id columns, and an empty `{}` event record gives no row.
+
+#### HockeyTech play-by-play: penalty shots, shootouts, blockers and second players are filled
+
+_Mirrors sdv-py #1860 and #1889_
+
+- **HockeyTech:** `penaltyshot` and `shootout` rows of `parse_pbp` and `<league>_pbp` carry the shooter (`player_*`), `team_id`, `player_team_id`, the goalie and `goal`, which were null. A scored penalty shot has `goal: true` and `is_goal_twin: true`, since the feed also sends it as a `goal` event; a scored shootout attempt has `goal: true` and `is_goal_twin: false`. Count goals with `event === "goal"`; a count of `goal === true` now includes penalty shots and shootout attempts.
+- **HockeyTech:** `player_two_*` names the blocker on a `blocked_shot`, the visiting player on a `faceoff` and the player hit on a `hit`; it was null on all three. Filter on `event` if you read `player_two_*` as the first assist or the player serving a penalty.
+
+#### `resolveSeasonId('pwhl')` rejects with the fetch error when the seasons feed fails
+
+_Mirrors sdv-py_
+
+- **HockeyTech:** `resolveSeasonId('pwhl', ...)` and `hockeytech_resolve_season_id` still answer from the built-in season table when the seasons feed fails, and now emit a `SDV_HOCKEYTECH_SEASON_FALLBACK` process warning. For a season the table lacks they reject with the feed's own error (`AssetFetchError`), not `No pwhl season for ...`: the season may exist, the feed did not say. Other leagues are unchanged.
 
 ### Changed
 
@@ -233,6 +261,8 @@ _Mirrors sdv-py #1879_
 
 ### Fixed
 
+- **HockeyTech:** goalie-change rows name the goalie going out in the new columns `goalie_out_id`, `goalie_out_first` and `goalie_out_last` (mirrors sdv-py #1889).
+- **HockeyTech:** `HOCKEYTECH_LEAGUES[league].otPeriodLength` is right for three leagues (mirrors sdv-py): 300 seconds for `pwhl` (was 600), 420 for `echl` (was 300) and 600 for `bchl` (was 300). `stripJsonp` drops a trailing `;`.
 - **stats.nba.com / stats.wnba.com:** `playergamelogs` and `teamgamelogs` send the opponent filter as `OpponentTeamID`, the API's name for it (mirrors sdv-py #1919); they sent `OppTeamID`.
 - **Fox:** a parsed section without a `title` takes its `section_title` from the menu label (mirrors sdv-py #1822); it was null.
 - **ESPN plays:** `espn_<league>_game_plays({ parsed: true })` rows carry `team_id`, `athlete_id` and `athlete2_id` (mirrors sdv-py #1891), read from the ESPN links: the play's team and the first two players it lists, in ESPN's order, as decimal strings (integers in sdv-py). The parser dropped the players and kept no team id, and a null play made it throw. A play that has one of these ids itself keeps its own.

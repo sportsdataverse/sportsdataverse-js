@@ -29,9 +29,9 @@ export interface HockeytechLeague {
   siteId: number;
   /** Absolute feed base URL (host differs for QMJHL — cluster.leaguestat.com). */
   baseUrl: string;
-  /** Play-by-play coordinate-canvas dialect: `hockeytech_a` ~850x400, `hockeytech_b` ~600x300. */
+  /** Play-by-play payload dialect; both parse the same way onto one 600x300 canvas. */
   pbpStyle: "hockeytech_a" | "hockeytech_b";
-  /** Regulation-OT length in seconds (informational). */
+  /** Regular-season overtime length in seconds, from the league's rulebook (informational). */
   otPeriodLength: number;
 }
 
@@ -47,17 +47,19 @@ const LEAGUE_TABLE = {
   // ushl: PBP ships goals/penalties/goalie changes only (no coordinates).
   // mjhl: its public key has no gamecenter access — gc/gamesummary answers `Feed type access
   // denied.` (-> empty); pbp ships goals/penalties/goalie changes only (live 2026-10-05).
-  // New-league pbpStyle defaults to hockeytech_b until a coordinate-range probe says otherwise.
-  pwhl: { name: "PWHL", clientCode: "pwhl", apiKey: "446521baf8c38984", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_a", otPeriodLength: 600 },
+  // New leagues take pbpStyle hockeytech_b.
+  // otPeriodLength: echl 420 since 2019-20, bchl 600 since 2023-24; the junior A leagues without
+  // a sourced format keep 300.
+  pwhl: { name: "PWHL", clientCode: "pwhl", apiKey: "446521baf8c38984", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_a", otPeriodLength: 300 },
   ahl: { name: "AHL", clientCode: "ahl", apiKey: "ccb91f29d6744675", leagueId: 4, siteId: 3, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_a", otPeriodLength: 300 },
   ohl: { name: "OHL", clientCode: "ohl", apiKey: "f1aa699db3d81487", leagueId: 1, siteId: 1, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
   whl: { name: "WHL", clientCode: "whl", apiKey: "f1aa699db3d81487", leagueId: 7, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
   qmjhl: { name: "QMJHL", clientCode: "lhjmq", apiKey: "f322673b6bcae299", leagueId: 6, siteId: 0, baseUrl: LEAGUESTAT, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
-  echl: { name: "ECHL", clientCode: "echl", apiKey: "2c2b89ea7345cae8", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
+  echl: { name: "ECHL", clientCode: "echl", apiKey: "2c2b89ea7345cae8", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 420 },
   sphl: { name: "SPHL", clientCode: "sphl", apiKey: "8fa10d218c49ec96", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
   chl: { name: "CHL", clientCode: "chl", apiKey: "ef96ea7d71574f2a", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
   ushl: { name: "USHL", clientCode: "ushl", apiKey: "e828f89b243dc43f", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
-  bchl: { name: "BCHL", clientCode: "bchl", apiKey: "f3ed30007ad2124e", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
+  bchl: { name: "BCHL", clientCode: "bchl", apiKey: "f3ed30007ad2124e", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 600 },
   ajhl: { name: "AJHL", clientCode: "ajhl", apiKey: "cbe60a1d91c44ade", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
   sjhl: { name: "SJHL", clientCode: "sjhl", apiKey: "2fb5c2e84bf3e4a8", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
   ojhl: { name: "OJHL", clientCode: "ojhl", apiKey: "cce66dd6bebf4790", leagueId: 1, siteId: 0, baseUrl: LSCLUSTER, pbpStyle: "hockeytech_b", otPeriodLength: 300 },
@@ -121,11 +123,12 @@ export function resolveApiKey(league: string, view?: string): string {
 }
 
 /**
- * Strip an `angular.callbacks._N( ... )` (or bare `( ... )`) JSONP wrapper.
+ * Strip an `angular.callbacks._N( ... )` (or bare `( ... )`) JSONP wrapper and a trailing `;`.
  * Faithful port of `_client._strip_jsonp`.
  */
 export function stripJsonp(text: string): string {
   let t = text.trim();
+  while (t.endsWith(";")) t = t.slice(0, -1).trimEnd();
   if (/^[A-Za-z_$][\w.$]*\(/.test(t) && t.endsWith(")")) {
     t = t.slice(t.indexOf("(") + 1, -1);
   } else if (t.startsWith("(") && t.endsWith(")")) {
@@ -348,8 +351,9 @@ export async function mostRecentHockeytechSeason(league: string): Promise<number
 /**
  * Resolve an end-year `season` (e.g. 2025) to the integer HockeyTech `season_id`
  * — py `resolve_season_id`. An explicit `seasonId` short-circuits. PWHL falls
- * back to a hardcoded table if the live feed is unreachable/empty; anything
- * else unresolved throws.
+ * back to a hardcoded table if the live feed lacks the season, or if the feed fails (with a
+ * `UserWarning` naming the failure; a season the table lacks rethrows the fetch error).
+ * Anything else unresolved throws.
  *
  * Of the rows with that `season_yr` and `game_type_label`, regular and playoff lookups drop
  * one-off events, then the first row wins in this order: no other registered league's code
@@ -370,12 +374,24 @@ export async function resolveSeasonId(
   const { season, seasonId, gameType = "regular" } = opts;
   if (seasonId !== undefined && seasonId !== null) return Number(seasonId);
   if (season === undefined || season === null) throw new Error("Provide either season (end-year) or seasonId");
-  let rows: Record<string, any>[] = [];
+  const fallbackId =
+    league === "pwhl"
+      ? PWHL_SEASON_FALLBACK.find((r) => r.season_yr === Number(season) && r.game_type_label === gameType)?.season_id
+      : undefined;
+  let rows: Record<string, any>[];
   try {
     rows = await hockeytechSeasonId(league);
   } catch (err) {
-    // The feed now throws on a failed fetch; PWHL keeps its documented fallback table.
-    if (league !== "pwhl" || !(err instanceof SdvError)) throw err;
+    // A failed fetch stays a failed fetch, never "no such season".
+    if (fallbackId === undefined || !(err instanceof SdvError)) throw err;
+    if (typeof process !== "undefined" && process.emitWarning) {
+      process.emitWarning(
+        `HockeyTech pwhl: the seasons feed failed (${err.name}: ${err.message}); season_id ${fallbackId} for ` +
+          `season=${season}, gameType=${gameType} comes from the bundled table, which may be stale`,
+        { type: "UserWarning", code: "SDV_HOCKEYTECH_SEASON_FALLBACK" }
+      );
+    }
+    return fallbackId;
   }
   const otherCodes = new RegExp(
     `\\b(?:${Object.keys(HOCKEYTECH_LEAGUES)
@@ -402,9 +418,6 @@ export async function resolveSeasonId(
     }
   }
   if (hit) return Number(hit.season_id);
-  if (league === "pwhl") {
-    const fb = PWHL_SEASON_FALLBACK.find((r) => r.season_yr === Number(season) && r.game_type_label === gameType);
-    if (fb) return fb.season_id;
-  }
+  if (fallbackId !== undefined) return fallbackId;
   throw new Error(`No ${league} season for season=${season}, gameType=${gameType}`);
 }

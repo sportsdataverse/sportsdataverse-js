@@ -19,10 +19,9 @@ Six pins:
 * ``BASKETBALL_PBP_PIN`` -- the ESPN basketball pbp producers alone
   (tools/parity/espn_basketball_pbp_oracle.py), moved ahead of ``PORT_PIN`` to take sdv-py
   #688 (one-provider and paired pickcenter spreads, team timeouts, MBB overtime seconds).
-* ``HOCKEYTECH_PIN`` -- the HockeyTech analytics port alone
-  (tools/oracle/hockeytech_analytics_oracle.py), moved ahead of ``PORT_PIN`` to take sdv-py
-  #728 (``add_coord_transforms``: the derived ``x/y_coord_fixed``, ``_right`` and ``_vertical``
-  columns are rotations of the rink-feet frame).
+* ``HOCKEYTECH_PIN`` -- the HockeyTech port alone (tools/oracle/hockeytech_analytics_oracle.py),
+  ahead of ``PORT_PIN``: ``x_coord`` / ``y_coord`` in feet (sdv-py #1049), blockers, penalty shots
+  and shootouts (#1860), and the second player and the goalie going out (#1889).
 * ``CRICKET_WP_PIN`` -- the cricket win-probability and WPA port, pinned to the ODI
   regime refit without moving the unrelated ports.
 * ``ERROR_VOCAB_PIN`` -- the flat-API error vocabulary (sdv-py #696 / #700: 204 / 205,
@@ -41,7 +40,7 @@ import yaml
 JS = Path(__file__).resolve().parents[1]
 PORT_PIN = "719de79edb685b89c524f8b4c0c146fea0b53855"
 BASKETBALL_PBP_PIN = "313587306d1031b0da46f5e1fef85dbaf5728200"
-HOCKEYTECH_PIN = "ac69bb72bbbffa12f4c0f92028f90872dbfa349a"
+HOCKEYTECH_PIN = "aa0b30906ddb960f3ae89ffbd15b7ca4f139cd4c"
 CRICKET_WP_PIN = "76420aa4935d18b64f2f425c6675b7a551ae6107"
 ERROR_VOCAB_PIN = "3fa88e8fe803ecd8bad145dc05a7e02247d70789"
 
