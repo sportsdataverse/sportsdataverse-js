@@ -70,6 +70,7 @@ const MAX_ROWS = 8;
 const MAX_COLS = 6;
 
 const CHECK = process.argv.includes('--check');
+const PNG = process.argv.includes('--png');
 
 /** Escape a value for a markdown table cell (no raw pipes/newlines). */
 function cell(v) {
@@ -129,8 +130,8 @@ function rowsFor(parsers, ex) {
 
 /**
  * Run examples/<script> offline; returns its stdout (deterministic: fixtures
- * only), or null when the script skipped itself (a 9x sdvplot script without
- * the sibling sdvplot-js build: examples/_resolve.mjs prints `skipped:`).
+ * only), or null when the script skipped itself (ex96 without playwright:
+ * examples/_resolve.mjs prints `skipped:`).
  * The `--import ./_resolve.mjs` preload resolves `sportsdataverse` to this
  * worktree's dist/, so no `npm install` in examples/ is needed.
  */
@@ -169,11 +170,14 @@ function sourceBlock(ex) {
 
 /**
  * Copy a script's artifacts (examples/out/<f>) to docs/static/examples/<f>.
- * Returns the names whose committed copy differs (or is missing).
+ * Returns the names whose committed copy differs (or is missing). A PNG is
+ * rendered with the machine's own fonts and downloaded logos, so its bytes are
+ * not comparable across machines: it is copied only with --png, never gated.
  */
 function syncArtifacts(ex) {
   const stale = [];
   for (const f of ex.artifacts ?? []) {
+    if (f.endsWith('.png') && !PNG) continue;
     const src = readFileSync(join(EXAMPLES_DIR, 'out', f));
     const dst = join(STATIC_EXAMPLES, f);
     const same = existsSync(dst) && readFileSync(dst).equals(src);
@@ -226,15 +230,12 @@ async function main() {
 
     for (const ex of exs) {
       const { block, count } = blockFor(parsers, ex);
-      if (block === null) {
-        // The script skipped itself (optional dependency absent): keep the
-        // committed output + artifacts rather than blanking them.
-        console.log(`  - ${ex.id.padEnd(18)} ${target.padEnd(34)} ${ex.family.padEnd(13)} skipped (kept committed output)`);
-        continue;
-      }
+      // The script skipped itself (optional dependency absent): keep the
+      // committed output + artifacts rather than blanking them.
+      const skipped = block === null;
       // A script entry also freezes its own source (`<!-- inject:source:ID -->`)
       // so the tutorial can never show code that differs from examples/.
-      const parts = [['example', block]];
+      const parts = skipped ? [] : [['example', block]];
       if (ex.family === 'script') parts.push(['source', sourceBlock(ex)]);
       let ok = true;
       for (const [kind, content] of parts) {
@@ -251,6 +252,10 @@ async function main() {
         doc = res.doc;
       }
       if (!ok) continue;
+      if (skipped) {
+        console.log(`  - ${ex.id.padEnd(18)} ${target.padEnd(34)} ${ex.family.padEnd(13)} skipped (kept committed output)`);
+        continue;
+      }
       injected += 1;
       const staleArtifacts = ex.family === 'script' ? syncArtifacts(ex) : [];
       if (CHECK && staleArtifacts.length > 0) {

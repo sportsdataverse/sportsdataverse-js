@@ -35,7 +35,7 @@ plain `node NN_*.mjs`.
 | `11_providers_odds_math.mjs` | The Odds API historical snapshot + `sdv.odds` market math |
 | `12_release_loaders.mjs` | GitHub-release parquet loaders (`load*`, the string-id rule) |
 | `13_discover_and_utilities.mjs` | `listFunctions` / `findTeam` / `sportsdataverse/parsers` |
-| `90_sdvplot_shot_chart.mjs` | ESPN plays → sporty court → SVG (needs sdvplot-js, below) |
+| `90_sdvplot_shot_chart.mjs` | ESPN plays → sporty court → SVG (sdvplot-js, below) |
 | `91_sdvplot_standings_colors.mjs` | ESPN standings → bar chart in team colours (sdvplot-js) |
 | `92_sdvplot_roster_table.mjs` | ESPN roster → HTML table with headshots + logo (sdvplot-js) |
 | `93_scores_card_action.mjs` | ESPN scoreboard → scores card PNG for a nightly GitHub Action (sdvplot-js + `@resvg/resvg-js`; workflow in `workflows/`) |
@@ -46,44 +46,27 @@ plain `node NN_*.mjs`.
 
 `test/examples.test.js` runs every script offline (exit 0 + at least one table).
 
-## The `9x` scripts need sdvplot-js (unpublished)
+## The `9x` scripts
 
-`@sportsdataverse/sdvplot` (team colours, logo + headshot URLs) and
-`@sportsdataverse/sporty` (sport surfaces, SVG) are **not on npm yet**. They live
-in <https://github.com/sportsdataverse/sdvplot-js>. `_resolve.mjs` resolves them
-from a built checkout at `$SDVPLOT_JS_DIR` (default: `../../sdvplot-js` relative
-to this repo's root, i.e. a sibling clone). To set it up:
-
-```sh
-git clone https://github.com/sportsdataverse/sdvplot-js ../../sdvplot-js   # from the repo root
-cd ../../sdvplot-js && pnpm install
-cd packages/sporty  && npx tsup          # the root `pnpm build` filter can be a no-op on Windows
-cd ../sdvplot       && npx tsup
-cd <this repo>/examples
-node --import ./_resolve.mjs 90_sdvplot_shot_chart.mjs   # writes out/shot_chart.svg
-SDVPLOT_JS_DIR=/path/to/sdvplot-js node --import ./_resolve.mjs 90_sdvplot_shot_chart.mjs  # elsewhere
-```
-
-Example 96 also imports `@sportsdataverse/sdvtables`, so it needs `packages/sdvtables` built too. Without it
-the script is skipped.
-
-Give `SDVPLOT_JS_DIR` an **absolute** path when going through `npm run docs:examples` or
-`npm test`: a relative one resolves against each spawned script's cwd (`examples/`), the
-preload then finds no dist and the `9x_*` scripts are skipped (the injector keeps their
-committed output, so the gate stays green on a stale page). CI never sets it — after
-changing a `9x_*` script or its tutorial, run the injector with it set and commit the result.
+They use the plotting packages of [sdvplot-js](https://plot.sportsdataverse.org):
+`@sportsdataverse/sdvplot` (team colours, logo + headshot URLs, chart marks),
+`@sportsdataverse/sporty` (sport surfaces, SVG) and `@sportsdataverse/sdvtables`
+(tables). These, `@observablehq/plot`, `jsdom` and `@resvg/resvg-js` are
+devDependencies of this repo, so `npm ci` at the root is all they need. In your own
+project:
 
 ```sh
+npm install sportsdataverse @sportsdataverse/sdvplot @sportsdataverse/sporty @sportsdataverse/sdvtables
 ```
 
-`@observablehq/plot` and `jsdom` (94, 97) resolve from the same checkout
-(`packages/sdvplot` has them as dev dependencies), so no install is needed here
-either. 94 and 97 write PNGs with `@resvg/resvg-js`; 96 drives Chromium through
-playwright (`npx playwright install chromium` once). 96 and 97 load their logos /
-headshot over the network for the PNG; their data stays offline.
+- **90-92** are offline: colours and URLs come from sdvplot's bundled index, and the
+  logo / headshot values are URL strings that nothing fetches.
+- **93-95 and 97** write PNGs with resvg. Their logos and headshot are third-party
+  artwork, so they are downloaded and not committed; one that can't be reached is left
+  out of the PNG with a warning. The data still comes from the fixtures.
+- **96** draws its PNG in Chromium through playwright, which `npm ci` does not install
+  (it brings a browser). Without it the script prints `skipped:` and exits 0, so
+  `test/examples.test.js` skips it and the docs injector keeps its committed output. To
+  run it: `npm install --no-save playwright && npx playwright install chromium`.
 
-Without that build, a `9x` script prints `skipped: build sdvplot-js first` and
-exits 0: `test/examples.test.js` skips it and the docs injector keeps the
-committed output for its tutorial. Colours and URLs come from sdvplot's bundled
-index, so 90-92 are offline too (the logo / headshot values are URL
-strings; nothing is fetched).
+To try the scripts against an unreleased sdvplot-js, `npm link` its packages here.

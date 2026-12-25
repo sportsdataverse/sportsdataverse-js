@@ -53,9 +53,9 @@ New here? Start with the [Quickstart](../guides/quickstart) guide (install, firs
 
 Tutorials 14–19 use [sdvplot-js](https://github.com/sportsdataverse/sdvplot-js)
 ([docs](https://plot.sportsdataverse.org), [notebooks](https://plot.sportsdataverse.org/notebooks/)),
-which is not published to npm yet; they need `sportsdataverse` ≥ 4.0.0 and
-`@sportsdataverse/*` ≥ 0.1.0. See [the shot chart page](./sdvplot-shot-chart)
-for how to build and link it.
+which is on npm as `@sportsdataverse/sdvplot`, `@sportsdataverse/sporty` and
+`@sportsdataverse/sdvtables`; they need `sportsdataverse` ≥ 4.0.0 and
+`@sportsdataverse/*` ≥ 0.3.0.
 
 ## Automations
 

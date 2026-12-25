@@ -135,4 +135,4 @@ writeFileSync(
   new URL('scores_card.json', out),
   `${JSON.stringify({ league: LEAGUE, date: DATE, night, games: games.map((g) => ({ game_id: g.game_id, away: side(g, 'away'), home: side(g, 'home'), status: g.status_type_short_detail })) }, null, 2)}\n`
 );
-console.log(`\nwrote out/scores_card.png (${games.length} games, ${png.length} bytes) + out/scores_card.json`);
+console.log(`\nwrote out/scores_card.png (${games.length} games) + out/scores_card.json`);

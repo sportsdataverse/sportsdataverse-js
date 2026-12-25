@@ -42,7 +42,7 @@ jobs:
         run: >-
           npm install --no-save --no-package-lock
           sportsdataverse@^4.0.0
-          @sportsdataverse/sdvplot@^0.1.0
+          @sportsdataverse/sdvplot@^0.3.0
           @resvg/resvg-js@^2.6.2
       - name: Render the card
         env:

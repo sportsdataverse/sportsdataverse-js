@@ -91,8 +91,10 @@ export const EXAMPLES = [
   // in the tutorial page (`dir: 'tutorials'`). `artifacts` are files the script
   // writes to examples/out/, copied to docs/static/examples/ (drift-gated too).
   // Scripts run with `--import ./_resolve.mjs` (resolves the package from this
-  // worktree's dist/; no install in examples/). The 9x sdvplot scripts skip
-  // themselves without a sibling sdvplot-js build; their committed output stays.
+  // worktree's dist/; no install in examples/). ex96 skips itself without
+  // playwright; its committed output stays, its source is still gated. A PNG
+  // artifact depends on the machine's fonts, so it is neither gated nor
+  // refreshed by default: `node tools/docs/inject-outputs.mjs --png` copies them.
   ...[
     ['ex01', '01_nba_scoreboard_to_table.mjs', 'scoreboard-to-table.md'],
     ['ex02', '02_nba_pbp_shots.mjs', 'nba-pbp-shots.mdx'],
@@ -110,13 +112,13 @@ export const EXAMPLES = [
     ['ex90', '90_sdvplot_shot_chart.mjs', 'sdvplot-shot-chart.mdx', ['shot_chart.svg']],
     ['ex91', '91_sdvplot_standings_colors.mjs', 'sdvplot-standings-colors.mdx', ['standings.svg']],
     ['ex92', '92_sdvplot_roster_table.mjs', 'sdvplot-roster-table.mdx', ['roster.html']],
-    // ex93 and ex95 are automation scripts whose PNGs come from LIVE runs (logos downloaded, fonts vary by OS),
+    // The PNGs of ex93, ex95 and ex97 come from LIVE runs (logos or a headshot downloaded, fonts vary by OS),
     // so they are committed by hand and not listed as artifacts; only source + offline stdout are frozen.
     ['ex93', '93_scores_card_action.mjs', 'sdvplot-scores-card.mdx'],
     ['ex94', '94_sdvplot_shots_vs_league.mjs', 'sdvplot-shots-vs-league.mdx', ['shots_vs_league.png']],
     ['ex95', '95_rankings_ladder_action.mjs', 'sdvplot-rankings-ladder.mdx'],
     ['ex96', '96_sdvplot_nfl_standings_table.mjs', 'sdvplot-standings-table.mdx', ['nfl_standings_2024.png']],
-    ['ex97', '97_sdvplot_player_gamelog.mjs', 'sdvplot-player-form.mdx', ['lebron_2024_form.png']],
+    ['ex97', '97_sdvplot_player_gamelog.mjs', 'sdvplot-player-form.mdx'],
   ].map(([id, script, target, artifacts]) => ({
     id,
     family: 'script',

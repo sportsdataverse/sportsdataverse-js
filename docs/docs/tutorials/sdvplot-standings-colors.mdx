@@ -5,6 +5,8 @@ sidebar_position: 15
 description: ESPN WNBA standings drawn as a horizontal bar chart in each team's primary colour, with sdvplot's palette, logoUrl and onColor.
 ---
 
+import OpenInStackBlitz from '@site/src/components/OpenInStackBlitz';
+
 # Standings bars in team colours
 
 **What you'll build:** a horizontal bar chart of WNBA win percentage, one bar
@@ -22,8 +24,7 @@ assembled from `sdvplot` colours and URLs, written to
 | `@sportsdataverse/sdvplot` | (library; bundled index, no network) | `palette('wnba', ids)`, `logoUrl(id, 'wnba')`, `onColor(hex)` |
 
 Offline fixture: `test/fixtures/espn/standings_wnba_2025.json` (captured
-2026-10-06). sdvplot-js is unpublished — see the
-[shot chart tutorial](./sdvplot-shot-chart) for how to build and link it.
+2026-10-06). Install: `npm install sportsdataverse @sportsdataverse/sdvplot`.
 
 ## Resolving teams by ESPN id
 
@@ -65,9 +66,8 @@ than the plotting; drop the same `colors` map into D3, Observable Plot, or a
 //
 // Shows: @sportsdataverse/sdvplot `palette` (team → hex, keyed by whatever you
 // passed — here ESPN team ids) and `logoUrl` (a CDN URL string, no fetch) laid
-// out as a plain SVG. Written to examples/out/standings.svg. The packages are
-// UNPUBLISHED (see README.md); colours come from sdvplot's bundled index, so
-// this runs offline.
+// out as a plain SVG. Written to examples/out/standings.svg. Colours come from
+// sdvplot's bundled index, so this runs offline.
 //
 // Sources: ESPN Site API v2 — site.api.espn.com/apis/v2/sports/basketball/wnba/standings?season=2025
 // Offline fixture: test/fixtures/espn/standings_wnba_2025.json (captured 2026-10-06).
@@ -115,9 +115,7 @@ console.log(`wrote examples/out/standings.svg (${rows.length} bars)`);
 
 <!-- /inject -->
 
-:::note[No "Open in StackBlitz" for this one]
-This script imports `@sportsdataverse/sdvplot` / `@sportsdataverse/sporty`, which are not published to npm yet, so a sandbox cannot install them. Build sdvplot-js locally as described above and run it from `examples/`.
-:::
+<OpenInStackBlitz src="examples/91_sdvplot_standings_colors.mjs" title="Standings bars in team colours" />
 
 ## Output
 

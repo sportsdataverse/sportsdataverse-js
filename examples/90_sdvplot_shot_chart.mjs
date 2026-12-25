@@ -3,7 +3,7 @@
 // Shows: ESPN summary `plays` (coordinate_x / coordinate_y) mapped onto a
 // @sportsdataverse/sporty NBA half court and rendered with `toSVG`, with each
 // team's shots coloured by @sportsdataverse/sdvplot `teamColors`. Written to
-// examples/out/shot_chart.svg. Both packages are UNPUBLISHED (see README.md).
+// examples/out/shot_chart.svg. Both packages are on npm.
 //
 // Coordinate mapping (fitted, not assumed — see 02_nba_pbp_shots.mjs and
 // test/examples-shot-frame.test.js): fitting the hoop against the "N-foot"
