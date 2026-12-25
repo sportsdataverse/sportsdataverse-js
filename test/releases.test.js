@@ -27,7 +27,7 @@ import {
   seasonLoader,
 } from '../dist/core/releases.js';
 import { _int64Warned } from '../dist/core/int64.js';
-import { loadReleaseLoaders } from '../tools/codegen/render-loaders.mjs';
+import { leagueFirstSeasons, loadReleaseLoaders } from '../tools/codegen/render-loaders.mjs';
 import { loaderRowName } from '../tools/codegen/loader-types.mjs';
 
 // No-network tests for the generated release loaders (src/generated/loaders/,
@@ -303,6 +303,14 @@ describe('release loaders', () => {
         'load_cfb_ratings: seasonType must be one of "regular", got'
       );
       t.calls.length.should.equal(5);
+    });
+
+    it("reads each league's first season from the manifest's note, or fails codegen", () => {
+      const read = (first, min_season = 2002) =>
+        leagueFirstSeasons({ fn: 'x', min_season, notes: `One file per league (nba, wbb, nhl) and season. First seasons: ${first}. More.` });
+      read('2002 nba, 2009 nhl and wbb').should.eql({ nba: 2002, wbb: 2009, nhl: 2009 });
+      (() => read('2002 nba, 2009 nhl')).should.throw(/first season/); // wbb has none
+      (() => read('2002 nba, 2009 nhl and wbb', 2001)).should.throw(/min_season/);
     });
 
     it('a per-league loader fills {league} from its required `league` option, and rejects before a fetch without one', async () => {

@@ -76,13 +76,22 @@ const EXAMPLE_COLUMNS = {
 };
 
 /**
- * The leagues of a one-file-per-league loader (a `{league}` url) -> the first season of each league's file. sdv-py keeps
- * them in Python (venues_loaders.py `FIRST_SEASONS`), not in releases.yaml; codegen fails when the manifest's note or
- * `min_season` stops matching.
+ * The leagues of a one-file-per-league loader (a `{league}` url) -> the first season of each league's file, read from
+ * the manifest's note: "One file per league (nba, cfb) ... First seasons: 2001 cfb, 2002 nba." Fails codegen when the
+ * note names a league without a season (or the reverse), or its earliest season is not `min_season`.
  */
-const LEAGUE_FIRST_SEASONS = {
-  load_game_locations: { nba: 2002, wnba: 2002, mbb: 2002, wbb: 2012, cfb: 2001, nfl: 2006, nhl: 2011, mlb: 2001 },
-};
+export function leagueFirstSeasons(ld) {
+  const leagues = ld.notes?.match(/per league \(([a-z_, ]+)\)/)?.[1].split(", ") ?? [];
+  const first = {};
+  for (const [, year, names] of (ld.notes?.match(/First seasons: ([^.]+)\./)?.[1] ?? "").matchAll(/(\d{4}) ([a-z_, ]+)/g)) {
+    for (const name of names.split(/, | and /)) if (name.trim()) first[name.trim()] = Number(year);
+  }
+  const same = leagues.length > 0 && [...leagues].sort().join() === Object.keys(first).sort().join();
+  if (!same || Math.min(...Object.values(first)) !== ld.min_season) {
+    throw new Error(`releases.yaml: ${ld.fn} needs a note naming each league's first season, the earliest being min_season`);
+  }
+  return Object.fromEntries(leagues.map((l) => [l, first[l]]));
+}
 
 /**
  * A loader's notes, plus a caveat when sdv-py post-processes it in a Python `post_hook` or `season_hook`: the
@@ -120,13 +129,7 @@ export function loadReleaseLoaders(endpointsDir) {
     const token = ld.url.match(SEASON_TOKEN);
     const unknown = ld.url.replaceAll(new RegExp(SEASON_TOKEN.source, "g"), "").replaceAll("{league}", token ? "" : "{league}").match(/\{[^}]*\}/);
     if (unknown) throw new Error(`releases.yaml: ${ld.fn} url has a ${unknown[0]} token no loader option fills`);
-    const leagues = ld.url.includes("{league}") ? LEAGUE_FIRST_SEASONS[ld.fn] : undefined;
-    if (ld.url.includes("{league}")) {
-      const names = Object.keys(leagues ?? {}).join(", ");
-      if (!leagues || !ld.notes?.includes(`(${names})`) || Math.min(...Object.values(leagues)) !== ld.min_season) {
-        throw new Error(`render-loaders: LEAGUE_FIRST_SEASONS.${ld.fn} (${names}) does not match releases.yaml's note and min_season`);
-      }
-    }
+    const leagues = ld.url.includes("{league}") ? leagueFirstSeasons(ld) : undefined;
     // sdv-py spec._season_types: { season type -> per-season url } beside the plain (`regular`) url.
     const seasonTypes = Object.entries(ld.season_types ?? {});
     for (const [name, url] of seasonTypes) {
@@ -193,10 +196,10 @@ function exampleCall(ns, ld) {
   return `await sdv.${ns}.${ld.camel}(${args.length ? `{ ${args.join(", ")} }` : ""})`;
 }
 
-/** `"regular"`, `"postseason"`: the `seasonType` values a loader takes, as code. */
 /** The `league` choices of a per-league loader, each with its first season. */
 const leagueDoc = (ld) => `one of ${Object.entries(ld.leagues).map(([l, first]) => `\`"${l}"\` (from ${first})`).join(", ")}`;
 
+/** `"regular"`, `"postseason"`: the `seasonType` values a loader takes, as code. */
 const seasonTypeChoices = (ld) => ["regular", ...Object.keys(ld.seasonTypes)].map((t) => `\`"${t}"\``).join(", ");
 
 /** The `seasonType` option's text (sdv-py generate.py's `season_type` Args entry). */

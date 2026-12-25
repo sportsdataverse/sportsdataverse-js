@@ -808,7 +808,7 @@ async function load(
   } else if (missing.length) {
     // a loader with season types names the one that is missing (sdv-py `season_type=...; skipped`)
     const st = def.seasonTypes ? `season_type='${(opts as SeasonLoaderOptions).seasonType ?? DEFAULT_SEASON_TYPE}'; ` : "";
-    const { league } = opts as { league?: string }; // a per-league loader names the league (a typo is a 404 too)
+    const { league } = opts as { league?: string }; // a per-league loader names the league
     _warn.emit(`${def.fn}: no data for season(s) ${missing.join(", ")} (${league ? `league='${league}'; ` : ""}${st}skipped)`);
   }
 
