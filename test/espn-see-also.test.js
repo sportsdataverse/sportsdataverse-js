@@ -108,7 +108,10 @@ describe('ESPN league_param slug_doc', () => {
   const families = LEAGUES_YAML.filter((l) => l.league_param);
 
   it('every league_param family carries one, documented on the league param and in the reference table', () => {
-    families.map((l) => l.prefix).sort().should.eql(['cricket', 'golf', 'lacrosse', 'soccer']);
+    families.map((l) => l.prefix).sort().should.eql([
+      'australian_football', 'cricket', 'field_hockey', 'golf', 'lacrosse', 'mma', 'racing', 'rugby', 'rugby_league',
+      'soccer', 'tennis', 'volleyball', 'water_polo',
+    ]);
     for (const l of families) {
       const doc = pyToJsNote(parseSlugDoc(l)).replace(/``/g, '`');
       const src = moduleSource(l.prefix);
@@ -116,11 +119,18 @@ describe('ESPN league_param slug_doc', () => {
       params.length.should.be.above(0);
       for (const p of params) p.should.equal(`ESPN league slug override (default \`${l.league}\`). ${doc}`);
       const md = readFileSync(new URL(`../docs/docs/${l.prefix}/reference/site.md`, import.meta.url), 'utf8');
-      // the whole cell: escapeCell, then the MDX escape of { } < > outside code spans (none of the four needs one)
+      // the whole cell: escapeCell, then the MDX escape of { } < > outside code spans (none of them needs one)
       const cell = escapeCell(`ESPN league slug override (default \`${l.league}\`). ${doc}`);
       cell.split(/(`[^`]*`)/).filter((_, i) => i % 2 === 0).join('').should.not.match(/[{}<>]/);
       md.should.containEql(`| \`league\` | \`league\` | no | ${cell} |\n`);
     }
+  });
+
+  it("a league's own param text (sdv-py league_param_docs) replaces the shared one, in its module and page only", () => {
+    const text = "Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout";
+    moduleSource('mma').should.containEql(text);
+    readFileSync(new URL('../docs/docs/mma/reference/core.md', import.meta.url), 'utf8').should.containEql(text);
+    moduleSource('nba').should.not.containEql('bout_id');
   });
 
   it('a non-league_param module documents no league param', () => {

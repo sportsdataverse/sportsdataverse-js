@@ -54,10 +54,10 @@ export function same(a, b, col) {
   const nil = (v) => v === null || v === undefined;
   // A nested list / object cell (never a join key, even under an `*_ids` name): JS
   // JSON-encodes it, py keeps it (a polars List / Struct) or stringifies it with
-  // str() (Python repr). Same structure = same.
+  // str() (Python repr) or json.dumps (JSON text, spaced differently). Same structure = same.
   if (typeof a === 'string' && /^[[{]/.test(a) && !nil(b) && (typeof b === 'object' || /^[[{(]/.test(String(b)))) {
     try {
-      return deepSame(JSON.parse(a), typeof b === 'object' ? b : pyLiteral(b));
+      return deepSame(JSON.parse(a), typeof b === 'object' ? b : pyText(b));
     } catch {
       // not both parseable: compare as text below
     }
@@ -79,6 +79,15 @@ export function same(a, b, col) {
   // leaves JS the integer, so its String() is "0" (src/parsers/nhl_api_web.ts stringifyMixed).
   if (typeof a === 'string' && typeof b === 'string' && /^-?\d+\.0$/.test(b) && a === b.slice(0, -2)) return true;
   return String(a).toLowerCase() === String(b).toLowerCase();
+}
+
+/** Python's text of a list / dict: JSON (`json.dumps`), else its repr. */
+function pyText(s) {
+  try {
+    return JSON.parse(s);
+  } catch {
+    return pyLiteral(s);
+  }
 }
 
 function deepSame(a, b) {

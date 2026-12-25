@@ -59,7 +59,7 @@ describe('latestSeason: parity with sdv-py _latest_season (every day, every case
           }
         }
       }
-      n.should.equal(80 * (365 + 366 + 365)); // 4 leagues x 4 endpoint classes x 5 season types
+      n.should.equal(100 * (365 + 366 + 365)); // 4 leagues x 5 endpoint classes x 5 season types
       diffs.slice(0, 5).should.eql([]);
     });
   }

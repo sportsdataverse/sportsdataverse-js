@@ -13,3 +13,9 @@ endpoints:
   - name: page
     query_key: page
     type: int
+# season_athlete_eventlog: the same payload for one season, through the same parser.
+- short: season_athlete_eventlog
+  extra_params:
+  - name: page
+    query_key: page
+    type: int

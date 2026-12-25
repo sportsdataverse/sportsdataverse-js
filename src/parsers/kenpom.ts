@@ -377,6 +377,26 @@ const isText = (f: Frame, c: string): boolean => f.rows.some((r) => typeof r[c] 
 /** Columns that hold a jersey: a label, never a number (an HTML table's, and the depth chart's). */
 const JERSEY_COLUMNS = new Set(["jersey", "number"]);
 
+/** A value, and its national rank when the cell has one: `16.0<br><span class="seed">294</span>` reads "16.0 294". */
+const RANKED_VALUE = /^([+-]?\d+(?:\.\d+)?)(?:\s+(\d{1,3}))?$/;
+
+/**
+ * Split the rank off each value of a `gameplan.php` position table, into a `<column>_rk` column:
+ * the team's row holds both, the `D-I Avg` row a value alone. Left joined, the team's row does not
+ * parse as numbers and {@link dropRepeatedHeaders} dropped it. Any other table is returned as is.
+ */
+function splitPositionRanks(f: Frame): Frame {
+  const [label, ...values] = f.columns;
+  if (!values.length || !f.rows.some((r) => r[label] === "D-I Avg")) return f;
+  if (!values.every((c) => isText(f, c) && f.rows.every((r) => r[c] == null || RANKED_VALUE.test(String(r[c]))))) return f;
+  const rows = f.rows.map((r): Row => {
+    const out: Row = { [label]: r[label] };
+    for (const c of values) [, out[c] = null, out[`${c}_rk`] = null] = RANKED_VALUE.exec(String(r[c])) ?? [];
+    return out;
+  });
+  return { columns: [label, ...values.flatMap((c) => [c, `${c}_rk`])], rows };
+}
+
 /** Drop KenPom's in-table header repeats + blank separator rows (anchor: first ≥50%-numeric text column). */
 function dropRepeatedHeaders(f: Frame): Frame {
   for (const c of f.columns) {
@@ -487,7 +507,7 @@ function kenpomTables(raw: any): Record<string, Row[]> {
   const html = typeof raw === "string" ? raw : "";
   const out: Record<string, Row[]> = {};
   for (const [key, frame] of Object.entries(htmlTables(html, 2))) {
-    out[key] = idColumnsToStrings(castNumerics(splitNcaaSeed(dropRepeatedHeaders(frame))).rows);
+    out[key] = idColumnsToStrings(castNumerics(splitNcaaSeed(dropRepeatedHeaders(splitPositionRanks(frame)))).rows);
   }
   const depth = depthChartTable(html);
   if (depth) out.depth_chart = idColumnsToStrings(castNumerics(depth).rows); // player_id: text (the v4 id rule)

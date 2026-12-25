@@ -1,17 +1,17 @@
 {
   "_doc": "Parser-parity coverage of the vendored py returns tables, written by test/parsers/parity.test.js (SDV_PARITY_WRITE=1). py_tables = documented (attached, with columns) + no_schema (attached, missing or empty schema file) + incompatible (schema_compatible: false or schema_incompatible) + overridden (parser_overrides) + overlay_schema (the overlay attaches a JS-owned schema) + undeclared (no declaration). verified = documented endpoints checked on a real sdv-py capture; generated row types are emitted only for verified_endpoints, and each listed unexercised column (null in every capture, so its type is unchecked) must be typed unknown. A kind: frames schema counts the columns of every frame, and lists its unexercised ones as <section>.<column>. One with frames_by (a single table, the frame a request parameter picks) is always unverified: a capture records no request parameter to pick it by.",
-  "source_ref": "3fa88e8fe803ecd8bad145dc05a7e02247d70789",
+  "source_ref": "4a8bc29cd5ca9ee38d16bfec758a5428505e203d",
   "totals": {
-    "py_tables": 1135,
-    "documented": 653,
+    "py_tables": 1155,
+    "documented": 657,
     "no_schema": 73,
-    "incompatible": 215,
+    "incompatible": 212,
     "overridden": 26,
     "overlay_schema": 0,
-    "undeclared": 168,
-    "verified": 459,
-    "unverified": 194,
-    "unexercised_columns": 1819
+    "undeclared": 187,
+    "verified": 464,
+    "unverified": 193,
+    "unexercised_columns": 1852
   },
   "families": {
     "asa": {
@@ -36,8 +36,8 @@
           "unexercised_columns": []
         },
         "players_goals_added": {
-          "columns": 4,
-          "exercised": 4,
+          "columns": 12,
+          "exercised": 12,
           "unexercised_columns": []
         },
         "players_salaries": {
@@ -56,8 +56,8 @@
           "unexercised_columns": []
         },
         "teams_goals_added": {
-          "columns": 2,
-          "exercised": 2,
+          "columns": 9,
+          "exercised": 9,
           "unexercised_columns": []
         }
       }
@@ -99,13 +99,13 @@
       "verified_endpoints": {}
     },
     "espn_core_v2": {
-      "py_tables": 92,
+      "py_tables": 109,
       "documented": 0,
       "no_schema": 0,
       "incompatible": 1,
       "overridden": 0,
       "overlay_schema": 0,
-      "undeclared": 91,
+      "undeclared": 108,
       "verified": 0,
       "unverified": 0,
       "verified_endpoints": {}
@@ -123,25 +123,25 @@
       "verified_endpoints": {}
     },
     "espn_site_v2": {
-      "py_tables": 25,
+      "py_tables": 26,
       "documented": 0,
       "no_schema": 0,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
-      "undeclared": 25,
+      "undeclared": 26,
       "verified": 0,
       "unverified": 0,
       "verified_endpoints": {}
     },
     "espn_web_v3": {
-      "py_tables": 6,
+      "py_tables": 7,
       "documented": 0,
       "no_schema": 0,
       "incompatible": 0,
       "overridden": 0,
       "overlay_schema": 0,
-      "undeclared": 6,
+      "undeclared": 7,
       "verified": 0,
       "unverified": 0,
       "verified_endpoints": {}
@@ -421,9 +421,19 @@
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 1,
-      "unverified": 36,
+      "verified": 3,
+      "unverified": 34,
       "verified_endpoints": {
+        "leaderboard_fielding_run_value": {
+          "columns": 27,
+          "exercised": 27,
+          "unexercised_columns": []
+        },
+        "leaderboard_park_factors": {
+          "columns": 30,
+          "exercised": 30,
+          "unexercised_columns": []
+        },
         "schedule": {
           "columns": 211,
           "exercised": 211,
@@ -463,9 +473,11 @@
           "unexercised_columns": []
         },
         "match": {
-          "columns": 34,
-          "exercised": 34,
-          "unexercised_columns": []
+          "columns": 106,
+          "exercised": 105,
+          "unexercised_columns": [
+            "teams.official_staff"
+          ]
         },
         "season_matches": {
           "columns": 41,
@@ -483,22 +495,22 @@
           "unexercised_columns": []
         },
         "standings": {
-          "columns": 26,
-          "exercised": 26,
+          "columns": 37,
+          "exercised": 37,
           "unexercised_columns": []
         }
       }
     },
     "nba_stats": {
-      "py_tables": 135,
-      "documented": 134,
+      "py_tables": 136,
+      "documented": 135,
       "no_schema": 0,
       "incompatible": 1,
       "overridden": 0,
       "overlay_schema": 0,
       "undeclared": 0,
       "verified": 134,
-      "unverified": 0,
+      "unverified": 1,
       "verified_endpoints": {
         "alltimeleadersgrids": {
           "columns": 95,
@@ -2774,11 +2786,11 @@
           "unexercised_columns": []
         },
         "match_lineups": {
-          "columns": 23,
-          "exercised": 21,
+          "columns": 49,
+          "exercised": 47,
           "unexercised_columns": [
-            "average_x_position",
-            "average_y_position"
+            "players.average_x_position",
+            "players.average_y_position"
           ]
         },
         "player_stats": {
@@ -4549,15 +4561,66 @@
     },
     "yahoo": {
       "py_tables": 105,
-      "documented": 0,
+      "documented": 3,
       "no_schema": 0,
-      "incompatible": 95,
+      "incompatible": 92,
       "overridden": 10,
       "overlay_schema": 0,
       "undeclared": 0,
-      "verified": 0,
+      "verified": 3,
       "unverified": 0,
-      "verified_endpoints": {}
+      "verified_endpoints": {
+        "tennis_matches_by_date": {
+          "columns": 57,
+          "exercised": 46,
+          "unexercised_columns": [
+            "venue_state",
+            "player_1_set_4",
+            "player_1_set_5",
+            "player_1_set_3_tiebreak",
+            "player_1_set_4_tiebreak",
+            "player_1_set_5_tiebreak",
+            "player_2_set_4",
+            "player_2_set_5",
+            "player_2_set_3_tiebreak",
+            "player_2_set_4_tiebreak",
+            "player_2_set_5_tiebreak"
+          ]
+        },
+        "tennis_tournament": {
+          "columns": 57,
+          "exercised": 52,
+          "unexercised_columns": [
+            "venue_state",
+            "player_1_set_4_tiebreak",
+            "player_1_set_5_tiebreak",
+            "player_2_set_4_tiebreak",
+            "player_2_set_5_tiebreak"
+          ]
+        },
+        "tennis_tournaments_by_date": {
+          "columns": 57,
+          "exercised": 41,
+          "unexercised_columns": [
+            "tournament_start",
+            "tournament_end",
+            "venue_city",
+            "venue_state",
+            "venue_country",
+            "season",
+            "level",
+            "event_name",
+            "player_1_set_4",
+            "player_1_set_5",
+            "player_1_set_4_tiebreak",
+            "player_1_set_5_tiebreak",
+            "player_2_set_4",
+            "player_2_set_5",
+            "player_2_set_4_tiebreak",
+            "player_2_set_5_tiebreak"
+          ]
+        }
+      }
     }
   }
 }

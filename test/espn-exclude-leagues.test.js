@@ -67,8 +67,11 @@ describe('athlete_injuries exclude_leagues', () => {
     }
     const byExclusion = missing.filter((l) => allowlisted(l)).map((l) => l.prefix).sort();
     byExclusion.should.eql(Object.values(REMOVED).sort());
-    // The only other leagues without it are the two whose own `endpoints` allowlist omits it.
-    missing.filter((l) => !allowlisted(l)).map((l) => l.prefix).sort().should.eql(['golf', 'lacrosse']);
+    // The only other leagues without it are the twelve whose own `endpoints` allowlist omits it (sdv-py's leagues.yaml).
+    missing.filter((l) => !allowlisted(l)).map((l) => l.prefix).sort().should.eql([
+      'australian_football', 'field_hockey', 'golf', 'lacrosse', 'mma', 'pwhl', 'racing', 'rugby', 'rugby_league',
+      'tennis', 'volleyball', 'water_polo',
+    ]);
     // The soccer catch-all is not caught by the ten slugs (its default slug is eng.1).
     LEAGUES.find((l) => l.prefix === 'soccer').league.should.equal('eng.1');
   });

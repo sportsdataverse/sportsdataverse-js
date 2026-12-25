@@ -143,8 +143,9 @@ describe('overlay/loader_schemas.yaml: a dtype the published release still holds
     // The espn_cfb_pbp republish (2026-12-14) holds yds_penalty as Int64 in every season, so the
     // row type no longer admits a string; the committed 2013 / 2024 fixtures carry 10 and -5.
     const src = readFileSync(join(ROOT, 'src', 'generated', 'loader_rows', 'cfb.ts'), 'utf8');
-    src.should.match(/Yardage assessed on the penalty\. `Int64` \*\/\n {2}yds_penalty\?: number \| bigint \| null;/);
-    src.should.not.match(/published seasons may still hold/);
+    const pbp = src.split('export interface LoadCfbPbpRow {')[1].split('\n}')[0];
+    pbp.should.match(/`Int64` \*\/\n {2}yds_penalty\?: number \| bigint \| null;/);
+    pbp.should.not.match(/published seasons may still hold/);
     loaderColumnType('yds_penalty', 'Int64', '', 'String').should.equal('number | bigint | string | null');
     loaderColumnType('game_id', 'Int64', '', 'String').should.equal('string | null'); // an id is a string either way
   });
@@ -153,7 +154,7 @@ describe('overlay/loader_schemas.yaml: a dtype the published release still holds
     // A wider type admits every value, so the agreement test above cannot see a stale entry;
     // refreshing the fixtures after the republish makes this fail until the entry is dropped.
     const overlay = parse(readFileSync(join(ROOT, 'tools', 'codegen', 'overlay', 'loader_schemas.yaml'), 'utf8')) ?? {};
-    const JS_TYPE = { String: 'string' };
+    const JS_TYPE = { String: 'string', Float64: 'number' };
     const realEmit = _warn.emit;
     _warn.emit = () => {};
     try {

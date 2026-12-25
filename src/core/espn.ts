@@ -249,10 +249,17 @@ export const WRAPPER_TABLES: Record<Scope, WrapperDef[]> = WRAPPERS.reduce(
     (acc[w.scope] ??= []).push(w);
     return acc;
   },
-  { universal: [], ncaa: [], football: [], mlb: [], golf: [] } as Record<
-    Scope,
-    WrapperDef[]
-  >
+  {
+    universal: [],
+    ncaa: [],
+    football: [],
+    mlb: [],
+    golf: [],
+    individual: [],
+    mma: [],
+    racing: [],
+    tennis: [],
+  } as Record<Scope, WrapperDef[]>
 );
 
 export { WRAPPERS };

@@ -85,7 +85,7 @@ const BYTES_PER_CELL = { rows: 100, columns: 30 } as const;
 export interface ReleaseLoaderDef {
   /** sdv-py function name (`load_cfb_pbp`), used in warnings and errors. */
   fn: string;
-  /** Absolute asset URL; `{season}` / `{season + N}` tokens are filled per season. */
+  /** Absolute asset URL; `{season}` / `{season + N}` tokens are filled per season, `{league}` from the `league` option. */
   url: string;
   /** Lowest season with a published asset (below it: SeasonNotFoundError). */
   minSeason?: number;
@@ -170,21 +170,27 @@ export interface SeasonLoaderOptions extends ReleaseLoaderOptions {
   seasonType?: string | null;
 }
 
+/** Options for a per-season loader that publishes one file per league (a `{league}` token in its URL). */
+export interface LeagueSeasonLoaderOptions extends SeasonLoaderOptions {
+  /** The league to read (`"nba"`); each loader's note lists the ones it publishes. */
+  league: string;
+}
+
 /**
- * A per-season loader of rows `R` (a generated loader row type): row objects by default,
- * column arrays with `format: "columns"`; `columns` narrows either to those columns (`Pick`).
+ * A per-season loader of rows `R` (a generated loader row type) taking options `O`: row objects by
+ * default, column arrays with `format: "columns"`; `columns` narrows either to those columns (`Pick`).
  */
-export interface SeasonLoader<R extends object = ReleaseRow> {
+export interface SeasonLoader<R extends object = ReleaseRow, O extends SeasonLoaderOptions = SeasonLoaderOptions> {
   /** `columns` + `format: "columns"`: those columns' arrays. */
   <K extends keyof R & string>(
-    opts: SeasonLoaderOptions & { columns: readonly K[]; format: "columns" }
+    opts: O & { columns: readonly K[]; format: "columns" }
   ): Promise<ReleaseColumns<Pick<R, K>>>;
   /** `format: "columns"`: every column's array. */
-  (opts: SeasonLoaderOptions & { format: "columns" }): Promise<ReleaseColumns<R>>;
+  (opts: O & { format: "columns" }): Promise<ReleaseColumns<R>>;
   /** `columns`: rows of those columns. */
-  <K extends keyof R & string>(opts: SeasonLoaderOptions & { columns: readonly K[] }): Promise<Array<Pick<R, K>>>;
+  <K extends keyof R & string>(opts: O & { columns: readonly K[] }): Promise<Array<Pick<R, K>>>;
   /** Rows of every column. */
-  (opts: SeasonLoaderOptions): Promise<R[]>;
+  (opts: O): Promise<R[]>;
 }
 
 /** A single-asset loader (no season token in its URL) of rows `R`: as {@link SeasonLoader}, without `seasons`. */
@@ -615,15 +621,16 @@ function asInt64(v: number | string): bigint | undefined {
 /**
  * sdv-py `_cast_ids_int64`: pin an id column to Int64 when EVERY non-null value
  * survives exactly — integer numbers, bigints, or canonical in-range integer
- * strings (`"007"`, `"1.5"`, `"abc"` leave the column untouched). Every value
- * becomes a bigint here (the column is INT64 now, as in sdv-py); the INT64
+ * strings (`"007"`, `"1.5"`, `"abc"` leave the column untouched). Unlike sdv-py, a
+ * DOUBLE past 2^53 leaves it untouched too: it is already rounded, so its digits are a
+ * wrong id (cfbfastR's `id_play`). Every value becomes a bigint here (the column is INT64 now, as in sdv-py); the INT64
  * policy then applies — an id column becomes decimal strings.
  */
 function castIdColumn(c: Cells): void {
   for (let i = 0; i < c.n; i++) {
     const v = c.get(i);
     if (v === null || v === undefined || typeof v === "bigint") continue;
-    const int = typeof v === "number" ? Number.isInteger(v) : typeof v === "string" && CANONICAL_INT.test(v);
+    const int = typeof v === "number" ? Number.isSafeInteger(v) : typeof v === "string" && CANONICAL_INT.test(v);
     if (!int || asInt64(v as number | string) === undefined) return;
   }
   for (let i = 0; i < c.n; i++) {
@@ -686,7 +693,7 @@ function int64Column(label: string, col: string, c: Cells): void {
  * @returns Nothing; `rows` is mutated.
  * @remarks
  * sdv-py `_cast_ids_int64`: every number / string cell becomes a `bigint` only when EVERY
- * non-null value is an exact in-range INT64 integer (an integer number, a bigint, or a
+ * non-null value is an exact in-range INT64 integer (a safe-integer number, a bigint, or a
  * canonical decimal string — `"007"`, `"1.5"`, `"abc"` leave the column untouched). Pairs with
  * {@link applyInt64Policy}, which then turns those bigints into decimal strings.
  * @example
@@ -798,7 +805,8 @@ async function load(
   } else if (missing.length) {
     // a loader with season types names the one that is missing (sdv-py `season_type=...; skipped`)
     const st = def.seasonTypes ? `season_type='${(opts as SeasonLoaderOptions).seasonType ?? DEFAULT_SEASON_TYPE}'; ` : "";
-    _warn.emit(`${def.fn}: no data for season(s) ${missing.join(", ")} (${st}skipped)`);
+    const { league } = opts as { league?: string }; // a per-league loader names the league (a typo is a 404 too)
+    _warn.emit(`${def.fn}: no data for season(s) ${missing.join(", ")} (${league ? `league='${league}'; ` : ""}${st}skipped)`);
   }
 
   // The integer policy runs on every id column (any width: INT32, INT64, DOUBLE)
@@ -830,13 +838,14 @@ async function load(
  * gaps null-filled, drifted types cast to their supertype). Seasons below
  * `minSeason` raise {@link SeasonNotFoundError} before anything is fetched.
  *
- * @param def - The loader's manifest entry: `fn`, a `url` with a `{season}` token, optional
- *   `minSeason`, `idInt64`, `onMissing` and `seasonTypes`.
+ * @param def - The loader's manifest entry: `fn`, a `url` with a `{season}` token (and a `{league}`
+ *   one for a loader that takes a `league` option), optional `minSeason`, `idInt64`, `onMissing` and `seasonTypes`.
  * @returns An async loader taking {@link SeasonLoaderOptions} (`seasons` required; `columns`,
  *   `format`, `maxCells`, `timeoutMs`, `seasonType` optional) and resolving to row objects, or to
  *   column arrays with `format: "columns"`. Every error is a rejection, including a bad `seasons`.
  * @throws SdvError (rejected) when `seasons` is missing, or a season is not an integer / 4-digit
- *   year string; when `seasonType` is neither `"regular"` nor a key of `def.seasonTypes`;
+ *   year string; when the URL has a `{league}` token and `league` is not a league name (`"nba"`); when
+ *   `seasonType` is neither `"regular"` nor a key of `def.seasonTypes`;
  *   when `format` is neither `"rows"` nor `"columns"`; when a season's cells would
  *   push the running total over `maxCells` (that season is not decoded; earlier ones already
  *   were); or when an asset is not decodable parquet (`cause` set).
@@ -858,12 +867,23 @@ async function load(
  * const loadPbp = seasonLoader({ fn: "load_cfb_pbp", url: "https://x/pbp_{season}.parquet" });
  * const rows = await loadPbp({ seasons: [2023, 2024], columns: ["game_id", "epa"] });
  */
-export function seasonLoader<R extends object = ReleaseRow>(def: ReleaseLoaderDef): SeasonLoader<R> {
-  // async, so a bad `seasons` / `seasonType` rejects like every other loader error.
-  return (async (opts: SeasonLoaderOptions) => {
-    const url = seasonTypeUrl(def, opts?.seasonType);
+export function seasonLoader<R extends object = ReleaseRow, O extends SeasonLoaderOptions = SeasonLoaderOptions>(
+  def: ReleaseLoaderDef
+): SeasonLoader<R, O> {
+  // async, so a bad `seasons` / `seasonType` / `league` rejects like every other loader error.
+  return (async (opts: O) => {
+    const url = leagueUrl(def, seasonTypeUrl(def, opts?.seasonType), (opts as { league?: unknown } | undefined)?.league);
     return load(url === def.url ? def : { ...def, url }, opts ?? {}, seasonList(def, opts?.seasons));
-  }) as SeasonLoader<R>;
+  }) as SeasonLoader<R, O>;
+}
+
+/** `url` with its `{league}` token filled: without one the asset is a 404, read as an unpublished season. */
+function leagueUrl(def: ReleaseLoaderDef, url: string, league: unknown): string {
+  if (!url.includes("{league}")) return url;
+  if (typeof league !== "string" || !/^[a-z]+$/.test(league)) {
+    throw new SdvError(`${def.fn}: \`league\` is required, a league name such as "nba"; got ${describe(league)}`);
+  }
+  return url.replaceAll("{league}", league);
 }
 
 /** sdv-py `season_type`: the URL of `seasonType`'s asset (`"regular"`, the default, is `def.url`). */

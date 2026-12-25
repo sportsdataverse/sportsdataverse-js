@@ -59,6 +59,7 @@ const EXAMPLE_COLUMNS = {
   load_nba_stats_pbp_v3: ["game_id", "period", "clock", "event_type", "description"],
   load_wnba_stats_pbp: ["game_id", "period", "clock", "event_type", "description"],
   load_ncaa_baseball_pbp: ["contest_id", "inning", "play_type", "description"],
+  load_ncaa_baseball_player_batting_from_pbp: ["contest_id", "team", "name", "pa", "h"],
   load_phf_pbp: ["game_id", "period_id", "play_type", "play_description"],
   load_pwhl_pbp: ["game_id", "period_of_game", "event", "event_type", "strength_state"],
   load_pwhl_xg_pbp: ["game_id", "period_of_game", "sec_from_start", "event_type"],
@@ -75,14 +76,14 @@ const EXAMPLE_COLUMNS = {
 };
 
 /**
- * A loader's notes, plus a caveat when sdv-py post-processes it in a Python `post_hook`: the
+ * A loader's notes, plus a caveat when sdv-py post-processes it in a Python `post_hook` or `season_hook`: the
  * JS loader returns the release as published, so a note (or a `post_hook_columns` column)
  * describing what the hook changes is not true of JS.
  */
 function loaderNotes(ld) {
   const notes = ld.notes?.trim();
-  if (!ld.post_hook) return notes || undefined;
-  const hook = String(ld.post_hook).split(":").pop();
+  if (!ld.post_hook && !ld.season_hook) return notes || undefined;
+  const hook = String(ld.post_hook ?? ld.season_hook).split(":").pop();
   const caveat = `The JS loader returns the release as published; sdv-py also post-processes it in Python (\`${hook}\`)`;
   return notes ? `${caveat}, which this sdv-py note describes: ${notes}` : `${caveat}.`;
 }
@@ -108,6 +109,8 @@ export function loadReleaseLoaders(endpointsDir) {
       throw new Error(`releases.yaml: ${ld.fn} on_missing must be 'skip' or 'raise', got ${JSON.stringify(ld.on_missing)}`);
     }
     const token = ld.url.match(SEASON_TOKEN);
+    const unknown = ld.url.replaceAll(new RegExp(SEASON_TOKEN.source, "g"), "").replaceAll("{league}", token ? "" : "{league}").match(/\{[^}]*\}/);
+    if (unknown) throw new Error(`releases.yaml: ${ld.fn} url has a ${unknown[0]} token no loader option fills`);
     // sdv-py spec._season_types: { season type -> per-season url } beside the plain (`regular`) url.
     const seasonTypes = Object.entries(ld.season_types ?? {});
     for (const [name, url] of seasonTypes) {
@@ -135,6 +138,7 @@ export function loadReleaseLoaders(endpointsDir) {
       baseLabel: BASE_LABEL[ld.base] ?? ld.base,
       minSeason: ld.min_season ?? undefined,
       single: !token,
+      byLeague: ld.url.includes("{league}"), // one file per league: a required `league` option
       seasonOffset: token?.[1] ? Number(token[1]) : 0,
       idInt64: ld.id_int64?.length ? ld.id_int64 : undefined,
       raiseOnMissing: onMissing === "raise",
@@ -142,7 +146,7 @@ export function loadReleaseLoaders(endpointsDir) {
       deprecatedFor: ld.deprecated_for ?? undefined,
       postHookColumns: Object.keys(ld.post_hook_columns ?? {}),
       notes: loaderNotes(ld),
-      exampleSeasons: ld.example_args?.seasons ?? 2024,
+      exampleSeasons: ld.example_args?.seasons ?? (ld.url.includes("{league}") ? 2025 : 2024),
       exampleColumns: EXAMPLE_COLUMNS[ld.fn],
     };
   });
@@ -167,6 +171,7 @@ const mdxText = (s) => s.replace(/[{}<>]/g, (c) => `\\${c}`);
 
 function exampleCall(ns, ld) {
   const args = [];
+  if (ld.byLeague) args.push(`league: 'nba'`);
   if (!ld.single) args.push(`seasons: ${ld.exampleSeasons}`);
   if (ld.exampleColumns) args.push(`columns: [${ld.exampleColumns.map((c) => `'${c}'`).join(", ")}]`);
   return `await sdv.${ns}.${ld.camel}(${args.length ? `{ ${args.join(", ")} }` : ""})`;
@@ -219,6 +224,7 @@ function renderLoaderTs(ns, ld, row) {
   if (ld.single) {
     doc.push(`@param opts - optional \`columns\` / \`timeoutMs\`.`);
   } else {
+    if (ld.byLeague) doc.push("@param opts.league - the league to read (`\"nba\"`), required; see the note for the leagues published.");
     const rng = ld.minSeason !== undefined ? ` (>= ${ld.minSeason})` : "";
     doc.push(
       `@param opts.seasons - a season or a list of seasons${rng}; one with no published asset ` +
@@ -241,6 +247,7 @@ function renderLoaderTs(ns, ld, row) {
     doc.push(`@throws NoDataError if a requested ${ld.single ? "asset" : "season"} has no published asset (HTTP 404).`);
   }
   if (ld.seasonTypes) doc.push(`@throws SdvError if \`seasonType\` is not one of ${seasonTypeChoices(ld)}.`);
+  if (ld.byLeague) doc.push("@throws SdvError if `league` is missing or not a league name.");
   doc.push("@throws SdvError if the data is over `maxCells` (checked before decoding).");
   doc.push("@throws AssetFetchError if a download fails (never reported as an empty season).");
   if (ld.deprecatedFor) doc.push(`@deprecated Use {@link ${toCamel(ld.deprecatedFor)}}; same \`seasons\` convention.`);
@@ -253,7 +260,7 @@ function renderLoaderTs(ns, ld, row) {
       `  ${JSON.stringify(ld.fn)},\n  ${JSON.stringify(ld.deprecatedFor)},\n` +
       `  () => ${toCamel(ld.deprecatedFor)}\n);\n`;
   } else {
-    out += `export const ${ld.camel} = ${ld.single ? "assetLoader" : "seasonLoader"}<${row}>(${defConst});\n`;
+    out += `export const ${ld.camel} = ${ld.single ? "assetLoader" : "seasonLoader"}<${row}${ld.byLeague ? ", LeagueSeasonLoaderOptions" : ""}>(${defConst});\n`;
   }
   out += `/** snake_case alias of {@link ${ld.camel}} (py/R parity). */\nexport const ${ld.fn} = ${ld.camel};\n`;
   return out;
@@ -269,6 +276,7 @@ function renderLeagueModule(ns, loaders, rows) {
     } else {
       used.add("ReleaseLoaderDef");
       fns.add(ld.single ? "assetLoader" : "seasonLoader");
+      if (ld.byLeague) used.add("LeagueSeasonLoaderOptions");
     }
   }
   const imports = [...[...fns].sort(), ...[...used].sort().map((t) => `type ${t}`)];
@@ -359,6 +367,7 @@ export function renderLoadersPage(ns, loaders, position, schemas, describe) {
     if (ld.notes) body += `:::caution[Coverage]\n${mdxText(ld.notes)}\n:::\n\n`;
     if (ld.seasonOffset) body += `${seasonNote(ld)}\n\n`;
     body += `| option | type | required | description |\n|---|---|---|---|\n`;
+    if (ld.byLeague) body += "| `league` | `string` | yes | league to load (`\"nba\"`); the note lists the ones published |\n";
     if (!ld.single) {
       const rng = ld.minSeason !== undefined ? ` (>= ${ld.minSeason})` : "";
       const miss = ld.raiseOnMissing ? "; a season with no published asset throws `NoDataError`" : "";

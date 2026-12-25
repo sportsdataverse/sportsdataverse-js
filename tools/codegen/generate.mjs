@@ -571,6 +571,8 @@ const ESPN_API_FAMILIES = new Map();
  * entry for a league keeps its placeholder example. Filled by `loadWrappers`.
  */
 const LEAGUE_EXAMPLE_ARGS = new Map();
+/** Per-league param descriptions (sdv-py `league_param_docs`), docs only: `short` -> { league prefix -> { param -> text } }. */
+const LEAGUE_PARAM_DOCS = new Map();
 
 /** What `validateLeagueKeys` checks, one record per ESPN endpoint (sdv-py spec.validate_league_keys). Filled by `loadWrappers`. */
 const ESPN_KEY_DECLS = [];
@@ -603,6 +605,7 @@ function loadWrappers() {
       const leagueDefaults = Object.fromEntries(Object.entries(ep.league_defaults ?? {}).map(([p, v]) => [p, { ...(v ?? {}) }]));
       const leagueExampleArgs = Object.fromEntries(Object.entries(ep.league_example_args ?? {}).map(([p, v]) => [p, { ...(v ?? {}) }]));
       if (Object.keys(leagueExampleArgs).length) LEAGUE_EXAMPLE_ARGS.set(ep.short, leagueExampleArgs);
+      if (ep.league_param_docs) LEAGUE_PARAM_DOCS.set(ep.short, ep.league_param_docs);
       const related = parseRelated(ep.related, `${stem}.yaml ${ep.short}`);
       if (Object.keys(related).length) ESPN_RELATED.set(ep.short, related);
       const deprecated = parseDeprecated(ep.deprecated, `${stem}.yaml ${ep.short}`);
@@ -1015,7 +1018,7 @@ function paramDescription(specKey, p, kind, apiLabel = "") {
   const ts = paramTsType(y?.type, `${specKey}.${p.name}`);
   const bits = [];
   const known = specKey.startsWith("espn.") ? ESPN_PARAM_DOC[p.name] : undefined;
-  if (y?.description) bits.push(yamlDoc(y.description).replace(/\.$/, ""));
+  if (p.leagueDoc ?? y?.description) bits.push(yamlDoc(p.leagueDoc ?? y.description).replace(/\.$/, ""));
   else if (known) bits.push(known);
   else if (kind === "path") bits.push(`the \`{${p.name}}\` path segment`);
   else bits.push(`the \`${p.queryKey || p.name}\`${apiLabel ? ` ${apiLabel}` : ""} query parameter`);
@@ -1073,10 +1076,11 @@ const mdxProse = (s) =>
     .map((part, i) => (i % 2 ? part : part.replace(/[{}<>]/g, (c) => `\\${c}`)))
     .join("");
 
-/** `p` with this league's `league_defaults` value as its default (doc-only `leagueDefault` flag), else `p`. */
+/** `p` with this league's `league_defaults` value as its default (doc-only `leagueDefault` flag) and its `league_param_docs` text. */
 const withLeagueDefault = (w, league, p) => {
   const v = w.leagueDefaults?.[league.prefix]?.[p.name];
-  return v === undefined ? p : { ...p, default: v, leagueDefault: true };
+  const leagueDoc = LEAGUE_PARAM_DOCS.get(w.short)?.[league.prefix]?.[p.name];
+  return { ...p, leagueDoc, ...(v === undefined ? {} : { default: v, leagueDefault: true }) };
 };
 
 /** `\`<TS type>\` — <description>` for a `@param` / a docs cell. */
@@ -1886,6 +1890,11 @@ function withSourcesSection(page, ns) {
   );
 }
 
+// An extra line on a league's docs index, for what its ESPN surface does not carry.
+const LEAGUE_NOTES = {
+  pwhl: "ESPN carries only these few PWHL endpoints. The league's own live feeds are on [`sdv.hockeytech`](../reference/hockeytech.md) with `league: 'pwhl'`.",
+};
+
 /** Render the per-league landing page (`<prefix>/index.md`). */
 function renderWrittenLeagueIndex(league, wrappers, groups) {
   const applicable = wrappersForLeague(league, wrappers);
@@ -1916,6 +1925,7 @@ function renderWrittenLeagueIndex(league, wrappers, groups) {
     // a league_param catch-all names its default league, as renderLeaguePage does
     `await sdv.${league.prefix}.${scoreboard}(${league.leagueParam ? `{ league: '${league.league}' }` : "{}"});\n` +
     "```\n\n" +
+    (LEAGUE_NOTES[league.prefix] ? `${LEAGUE_NOTES[league.prefix]}\n\n` : "") +
     `## Reference families\n\n` +
     `Endpoints are grouped by ESPN API family. Pick a page for its per-function ` +
     `reference (endpoint URL, params, returns, example):\n\n` +
@@ -2049,7 +2059,7 @@ const ESPN_PARSER_ORDER = [
   "parse_coaches", "parse_draft", "parse_site_draft", "parse_draft_rounds", "parse_team_depthcharts", "parse_league_calendar",
   "parse_event_competitor_roster", "parse_event_competitor_statistics",
   "parse_event_competitor_linescores", "parse_event_plays", "parse_event_play_personnel",
-  "parse_team_schedule", "parse_team_roster", "parse_news", "parse_transactions", "parse_injuries", "parse_rankings", "parse_leaderboard",
+  "parse_team_schedule", "parse_team_roster", "parse_news", "parse_transactions", "parse_injuries", "parse_rankings", "parse_leaderboard", "parse_tourschedule",
   "parse_summary", "parse_items", "parse_single_entity",
   "parse_cdn_game", "parse_cdn_scoreboard", "parse_cdn_schedule", "parse_cdn_rankings",
 ];
@@ -2079,6 +2089,7 @@ const ESPN_PARSER_DESC = {
   parse_fpi:
     "Power index (cfb FPI, BPI elsewhere): one row per team, its stat columns named from the payload's categories, so they vary by league.",
   parse_leaderboard: "Golf leaderboard: one row per player in the event's field, sorted by leaderboard order.",
+  parse_tourschedule: "Tennis tour calendar: one row per tournament of a season, with each draw's champion and defending champion.",
   parse_athlete_vs_athlete: "Core v2 athlete-versus-athlete matchup: one row per stat, with both athletes' ids.",
   parse_season_qbr:
     "Core v2 season or week QBR: one row per (passer, stat). A page that is not the whole list warns and names the `limit` param.",
@@ -2372,7 +2383,10 @@ function renderReferenceSidebar(leagues, standaloneNs, loaderOnly = []) {
   // Loader-only namespaces (`pwhl`: release loaders, no ESPN league) nest under
   // their sport as a <ns>/ docs dir, like a written league.
   for (const [ns, sport] of loaderOnly) {
-    if (!bySport.has(sport)) throw new Error(`sidebar: no "${sport}" group for loader namespace ${ns}`);
+    if (!bySport.has(sport)) {
+      bySport.set(sport, []); // `venues` covers every league, so it is its own group
+      sports.push(sport);
+    }
     bySport.get(sport).push(ns);
   }
   const dirNs = new Set([...WRITTEN_ESPN_LEAGUES, ...loaderOnly.map(([ns]) => ns)]);
@@ -2768,10 +2782,7 @@ const standaloneNs = standaloneFlatNamespaces(leagues);
 // own docs dir, nested under its sport here (a new one fails loudly).
 const releaseLoaders = loadersByLeague(loadReleaseLoaders(endpointsDir));
 const LOADER_ONLY = {
-  pwhl: {
-    sport: "hockey",
-    note: "Live PWHL feeds are on [`sdv.hockeytech`](../reference/hockeytech.md) with `league: 'pwhl'`.",
-  },
+  venues: { sport: "venues", note: "Stadiums and arenas across leagues, and where each game was played." },
 };
 const loaderOnly = [...releaseLoaders.keys()]
   .filter((ns) => !WRITTEN_ESPN_LEAGUES.includes(ns))

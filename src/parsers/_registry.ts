@@ -124,6 +124,7 @@ import {
 import {
   parse_yahoo_list,
   parse_yahoo_stats,
+  parse_yahoo_tennis_matches,
 } from "./yahoo.js";
 import {
   parse_hockeytech_seasons,
@@ -317,6 +318,7 @@ export const PARSERS: Record<string, FlatParserFn> = {
   // Generic GraphQL-envelope flattener (default) + nested stat-array unroller.
   parse_yahoo_list,
   parse_yahoo_stats,
+  parse_yahoo_tennis_matches,
   // ---- HockeyTech / LeagueStat (lscluster.hockeytech.com + cluster.leaguestat.com) ----
   // One parser per feed view (modulekit SiteKit envelopes, statviewfeed
   // standings/leaders/pbp, gc gamesummary).

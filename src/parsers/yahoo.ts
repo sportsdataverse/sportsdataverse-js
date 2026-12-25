@@ -18,7 +18,9 @@
 // levels the way sdv-py's `_descend` does. sdv-py returns ONE frame per `data`
 // collection for the multi-table queries (`statTypes` + `leagues`); a JS parser
 // returns one frame, so `parse_yahoo_stats` returns the `leagues` frame (the
-// leaders / team lines callers want) and `parse_yahoo_list` the first.
+// leaders / team lines callers want) and `parse_yahoo_list` the first. The three
+// tennis match queries have their own parser, `parse_yahoo_tennis_matches` (a port of
+// `yahoo_tennis_parsers.py`): one row per match.
 
 import { idColumnsToStrings } from "../core/int64.js";
 import type { ParserRow } from "../core/types.js";
@@ -172,15 +174,115 @@ export function parse_yahoo_list(raw: unknown): ParserRow[] {
  * teamStatsLeadersV2): sdv-py's `parse_yahoo_shangrila_tables` returns one frame
  * per `data` collection; this returns its `leagues` frame (the leaders / team
  * stat lines, one row per entry, the per-entry `stats` list JSON-encoded) when it
- * has rows, else the first collection that has rows (`teams` for
+ * has rows, then `events` (playbookGolfTournament's tournament, listed after its stat
+ * glossary), else the first collection that has rows (`teams` for
  * teamStatsLeadersV2, whose `leagues` is empty). Returns `[]` when no collection
  * has rows or the payload is malformed.
  */
 export function parse_yahoo_stats(raw: unknown): ParserRow[] {
   const t = tables(raw);
-  const leagues = t.get("leagues");
-  if (leagues?.length) return leagues;
+  for (const main of ["leagues", "events"]) {
+    const rows = t.get(main);
+    if (rows?.length) return rows;
+  }
   return [...t.values()].find((rows) => rows.length) ?? [];
+}
+
+// ---- tennis: tennisTournament / tennisMatchesByDate / tennisTournamentsByDate ----
+
+const TENNIS_SETS = [1, 2, 3, 4, 5];
+const obj = (v: unknown): Record<string, unknown> => (isPlainObject(v) ? v : {});
+const objs = (v: unknown): Record<string, unknown>[] => (Array.isArray(v) ? v.filter(isPlainObject) : []);
+/** sdv-py's `_text`: a non-blank string, trimmed, else null. */
+const text = (v: unknown): string | null => (typeof v === "string" ? v.trim() || null : null);
+/** sdv-py's `_int`: a JSON integer or a string of digits, else null. */
+const int = (v: unknown): number | null =>
+  typeof v === "number" ? (Number.isInteger(v) ? v : null) : typeof v === "string" && /^\d+$/.test(v) ? Number(v) : null;
+/** An id as text: Yahoo sends one tournament id as `65` in one query and `"65"` in another. */
+const id = (v: unknown): string | null => (Number.isInteger(v) ? String(v) : text(v));
+
+/**
+ * One side of a match as `player_<side>_*`. `sets_won` is Yahoo's own count, else the sets of a
+ * finished match counted (`tennisTournamentsByDate` sends no count); a forfeited match keeps the
+ * null Yahoo gives it, because its last set was not played out.
+ */
+function tennisSide(match: Record<string, unknown>, side: 1 | 2): ParserRow {
+  const scores = objs(match.setScores);
+  const [first = {}, second = {}] = objs(match[`side${side}Players`]);
+  let setsWon = int(match[`side${side}SetsWon`]);
+  if (setsWon === null && match.status === "FINAL" && scores.length) {
+    const games = (s: Record<string, unknown>, n: number): number => int(s[`side${n}Score`]) ?? 0;
+    setsWon = scores.filter((s) => games(s, side) > games(s, 3 - side)).length;
+  }
+  const row: ParserRow = {
+    id: id(first.playerId),
+    name: text(first.displayName),
+    country: text(obj(first.country).name),
+    partner_id: id(second.playerId),
+    partner_name: text(second.displayName),
+    partner_country: text(obj(second.country).name),
+    seed: int(match[`side${side}Seed`]),
+    sets_won: setsWon,
+  };
+  for (const n of TENNIS_SETS) row[`set_${n}`] = null;
+  for (const n of TENNIS_SETS) row[`set_${n}_tiebreak`] = null;
+  for (const score of scores) {
+    const n = int(score.setNumber);
+    if (n === null || !TENNIS_SETS.includes(n)) continue;
+    row[`set_${n}`] = int(score[`side${side}Score`]);
+    row[`set_${n}_tiebreak`] = int(score[`side${side}TieBreakerScore`]);
+  }
+  return Object.fromEntries(Object.entries(row).map(([k, v]) => [`player_${side}_${k}`, v]));
+}
+
+/** 1 or 2: the side whose players are in `winnerIds`; null when nobody won. */
+function tennisWinner(match: Record<string, unknown>): number | null {
+  const won = Array.isArray(match.winnerIds) ? match.winnerIds : [];
+  const has = (side: number): boolean =>
+    objs(match[`side${side}Players`]).some((p) => p.playerId != null && won.includes(p.playerId));
+  return has(1) ? 1 : has(2) ? 2 : null;
+}
+
+/**
+ * The three Yahoo tennis queries that send whole draws -> one row per match (sdv-py's
+ * `parse_yahoo_tennis_matches`): the tournament and event it belongs to, its date, round and
+ * status, and both sides as `player_1_*` / `player_2_*` with seed, sets won, and games and
+ * tiebreak points per set (a doubles side fills `partner_*` too). `winner` is 1 or 2, null for a
+ * match cancelled or not over. `tennisTournamentsByDate` sends no `season`, `level` or
+ * `event_name`: null there. `[]` for a payload without matches.
+ */
+export function parse_yahoo_tennis_matches(raw: unknown): ParserRow[] {
+  return objs(obj(obj(raw).data).tennisTournaments).flatMap((tournament) => {
+    const venue = obj(tournament.venue);
+    return objs(tournament.events).flatMap((event) =>
+      objs(event.matches).map((match): ParserRow => ({
+        tournament_id: id(event.tournamentId) ?? id(tournament.tournamentId),
+        tournament_name: text(tournament.displayName),
+        tournament_status: text(tournament.tournamentStatus),
+        tournament_start: text(tournament.startTime),
+        tournament_end: text(tournament.endTime),
+        venue_city: text(venue.city),
+        venue_state: text(venue.state),
+        venue_country: text(venue.country),
+        season: int(event.season),
+        level: text(event.level),
+        event_id: id(event.eventGroupId) ?? id(match.tournId),
+        event_name: text(event.eventDisplayName),
+        gender: text(event.gender),
+        match_type: text(event.matchType) ?? text(match.matchType),
+        match_id: id(match.matchId),
+        // "2026-07-01-05:00": a date with a UTC offset stuck to it
+        match_date: text(match.startDate)?.slice(0, 10) ?? null,
+        start_time: text(match.startTime),
+        match_status: text(match.status),
+        round: text(obj(match.tennisRound).displayName),
+        winner: tennisWinner(match),
+        url: text(obj(match.alias).url),
+        ...tennisSide(match, 1),
+        ...tennisSide(match, 2),
+      }))
+    );
+  });
 }
 
 /**
@@ -191,4 +293,5 @@ export function parse_yahoo_stats(raw: unknown): ParserRow[] {
 export const YAHOO_PARSERS = {
   parse_yahoo_list,
   parse_yahoo_stats,
+  parse_yahoo_tennis_matches,
 };

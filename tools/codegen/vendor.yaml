@@ -46,7 +46,7 @@
 # A family with an overlay/<family>.yaml gets it merged on top.
 source:
   repo: sportsdataverse/sportsdataverse-py
-  ref: 3fa88e8fe803ecd8bad145dc05a7e02247d70789
+  ref: 4a8bc29cd5ca9ee38d16bfec758a5428505e203d
 
 # Copied verbatim (no transform, not generated here).
 # espn_rename_map.yaml: sdv-py's curated ESPN renames, read by generate.mjs.
@@ -317,6 +317,8 @@ families:
     parsers:
       parse_yahoo_shangrila: {js: parse_yahoo_list, schema_compatible: false}
       parse_yahoo_shangrila_tables: {js: parse_yahoo_stats, schema_compatible: false}
+      # a faithful port: sdv-py's returns schema describes its rows
+      parse_yahoo_tennis_matches: {js: parse_yahoo_tennis_matches, schema_compatible: true}
     parser_overrides:
       game_stats_leaders: parse_yahoo_stats
       league_stats_by_team: parse_yahoo_stats
