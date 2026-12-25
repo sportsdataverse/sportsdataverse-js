@@ -4,7 +4,7 @@
     "sources": 23,
     "espnShorts": 148,
     "espnLeagues": 52,
-    "flatWrappers": 1081,
+    "flatWrappers": 1079,
     "flatFamilies": 27,
     "loaders": 495
   },
@@ -592,7 +592,7 @@
           "api": "yahoo",
           "label": "Yahoo Sports",
           "host": "graphite-secure.sports.yahoo.com",
-          "count": 107,
+          "count": 105,
           "ownership": "vendored"
         },
         {
@@ -607,7 +607,7 @@
       "namespaces": [
         "yahoo"
       ],
-      "wrapperCount": 109,
+      "wrapperCount": 107,
       "auth": "none",
       "ownership": "mixed",
       "parity": {
@@ -615,8 +615,8 @@
         "total": 3
       },
       "descriptionFill": {
-        "filled": 765,
-        "total": 1102
+        "filled": 652,
+        "total": 965
       },
       "docsPath": "/docs/reference/yahoo",
       "note": "Stats graph + scores."

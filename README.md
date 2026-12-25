@@ -24,7 +24,7 @@ providers, and the published SportsDataverse / nflverse release datasets — wit
 parser layer, one error vocabulary and TypeScript types for every call.
 
 - **148 ESPN endpoints** on **52 leagues**: one call shape everywhere; some are scoped (NCAA, football, MLB, golf, tennis, racing, MMA), and lacrosse, golf, tennis, racing, MMA, rugby, rugby league, Australian football, volleyball, water polo, field hockey and the PWHL expose a subset.
-- **1081 flat-API wrappers across 27 families** — 14 league families on their league
+- **1079 flat-API wrappers across 27 families** — 14 league families on their league
   namespace (MLB Stats, Statcast, NHL ×4, NFL.com, stats.nba.com, …) and 13 provider
   families on their own (HockeyTech, The Odds API, CBS, Fox, Yahoo, 247Sports, On3, …).
 - **495 dataset loaders** (`load*`) that read the release parquet directly.
@@ -76,7 +76,7 @@ and `playwright` (the NFL Pro email / password login).
 | On3 | `api.on3.com` | `on3` 78 | `sdv.on3` | none |
 | CBS Sports | `api.cbssports.com/napi` | `cbs` 82 | `sdv.cbs` | none |
 | Fox Sports | `api.foxsports.com` | `fox` 38 | `sdv.fox` | public `apikey`, defaulted |
-| Yahoo Sports | `graphite-secure.sports.yahoo.com`, `api-secure.sports.yahoo.com` | `yahoo` 107 (2 deprecated) · `yahoo_scores` 2 (deprecated: the feed is off) | `sdv.yahoo` | none |
+| Yahoo Sports | `graphite-secure.sports.yahoo.com`, `api-secure.sports.yahoo.com` | `yahoo` 105 · `yahoo_scores` 2 (deprecated: the feed is off) | `sdv.yahoo` | none |
 | HockeyTech / LeagueStat | `lscluster.hockeytech.com` | `hockeytech` 16 + shifts / TOI / Corsi analytics | `sdv.hockeytech` (PWHL, AHL, OHL, WHL, QMJHL + 15 more: 20 leagues) | none (per-league public keys) |
 | Release datasets | GitHub release parquet (`sportsdataverse-data`, nflverse) | 495 `load*` loaders | `sdv.cfb` 97 · `mlb` 69 · `nba` 68 · `nfl` 65 · `wnba` 46 · `mbb` 41 · `wbb` 40 · `nhl` 38 · `pwhl` 21 · `soccer` 8 · `venues` 2 | none |
 

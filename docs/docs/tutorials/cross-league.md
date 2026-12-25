@@ -174,7 +174,7 @@ Output of `node examples/13_discover_and_utilities.mjs` (offline, against the co
 | sdv.cfb   | 292       |
 | sdv.mbb   | 264       |
 | sdv.wbb   | 231       |
-| sdv.yahoo | 214       |
+| sdv.yahoo | 212       |
 | sdv.cbs   | 180       |
 (64 rows, first 10 shown)
 

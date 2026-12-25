@@ -265,7 +265,8 @@ entries:
     note: >-
       Read `row.jersey` where you read `row.column_0_rk` (box score) or `row.column_0` (roster). It is
       text; it was a number when every jersey in the table was numeric. Depth chart:
-      `player_id` and `number` are text (sdv-py #1676). Raw mode is unchanged.
+      `player_id` and `number` are text (sdv-py #1676). Any other zero-padded column stays text too, and pairs such as
+      `4-2` use a plain hyphen. Raw mode is unchanged.
     changelog_anchor: kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text
   - version: "5.0.0"
     surface: loaders
@@ -333,3 +334,57 @@ entries:
     note: >-
       For a season the built-in table lacks, a failed seasons feed rejects with its own error (`AssetFetchError`, or `NoDataError` for a 404), not `No pwhl season for ...`. A season it has still resolves, with a process warning. A 400 or 422 rejects with `InvalidParameterError` for every season.
     changelog_anchor: resolveseasonidpwhl-rejects-with-the-fetch-error-when-the-seasons-feed-fails
+  - version: "5.0.0"
+    surface: flat:yahoo
+    title: "`yahoo_editorial_boxscore` and `yahoo_editorial_scoreboard` are removed"
+    note: >-
+      Yahoo switched the feed off on 2026-11-20, so every call already failed. For a score use `yahoo_scoreboard_game` with the ids from `yahoo_league_game_ids_by_date`; the raw `yahoo_playbook_boxscore` payload has up to 12 headline stats a player.
+    changelog_anchor: yahoo_editorial_boxscore-and-yahoo_editorial_scoreboard-are-removed
+  - version: "5.0.0"
+    surface: [flat:nba_stats, flat:wnba_stats]
+    title: "NBA and WNBA Stats season and career highs parsed: the column is `stat_value`, not `stats_value`"
+    note: >-
+      In the `SeasonHighs` and `CareerHighs` tables of `playercareerstats` and `playerprofilev2` (sdv-py #1434). Read `row.stat_value` where you read `row.stats_value`. Raw mode is unchanged.
+    changelog_anchor: nba-and-wnba-stats-season-and-career-highs-parsed-the-column-is-stat_value-not-stats_value
+  - version: "5.0.0"
+    surface: [espn, legacy]
+    title: "CFB and NFL calls with a `week` send the regular season"
+    note: >-
+      The CDN schedule and scoreboard with a `week`, and `espnCfbCdnRankings` and `sdv.cfb.getRankings` with a week or a season, send season type 2 unless you pass another (sdv-py #1760). For the bowls or the final poll pass `season_type: 3` (`getRankings`: `seasontype: 3`) with `week: 1`.
+    changelog_anchor: cfb-and-nfl-calls-with-a-week-send-the-regular-season
+  - version: "5.0.0"
+    surface: loaders
+    title: "`load_cfb_pbp`: `yds_penalty` is a number, not text"
+    note: >-
+      The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`.
+    changelog_anchor: load_cfb_pbp-yds_penalty-is-a-number-not-text
+  - version: "5.0.0"
+    surface: loaders
+    title: "Six columns of three loader row types are retyped"
+    note: >-
+      TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`.
+    changelog_anchor: six-columns-of-three-loader-row-types-are-retyped
+  - version: "5.0.0"
+    surface: flat:sports247_site_pages
+    title: "247Sports site pages parsed: jerseys, colors and postal codes are text"
+    note: >-
+      Columns ending in `jersey`, `color` or `postal_code`, and any zero-padded column, stay text (they were numbers when every value was numeric), and a (0, 0) location is `null` (sdv-py #928). Raw mode is unchanged.
+    changelog_anchor: 247sports-site-pages-parsed-jerseys-colors-and-postal-codes-are-text
+  - version: "5.0.0"
+    surface: espn
+    title: "Cricket defaults to the IPL, and `espn_<league>_player_awards` returns every award"
+    note: >-
+      `sdv.cricket` wrappers send `league: '8048'` (the default was a soccer slug). `player_awards` sends a `limit` of 500 by default, so it returns every award, not the first 25.
+    changelog_anchor: cricket-defaults-to-the-ipl-and-espn_league_player_awards-returns-every-award
+  - version: "5.0.0"
+    surface: [flat:mlb_statcast, flat:torvik, flat:bart_wbb]
+    title: "Baseball Savant and Torvik calls reject when the site answers with an error page"
+    note: >-
+      An HTML page from a CSV or JSON endpoint rejects with `AssetFetchError`; it used to come back as text, or as `[]` when parsed.
+    changelog_anchor: baseball-savant-and-torvik-calls-reject-when-the-site-answers-with-an-error-page
+  - version: "5.0.0"
+    surface: [espn, flat:fox, flat:mls_api]
+    title: 'Boolean query params read text: `"false"` is false, and other text rejects'
+    note: >-
+      `{ active: "false" }` sends `false` (any non-empty text sent `true`), and text other than true, false, 1 or 0 rejects the call.
+    changelog_anchor: boolean-query-params-read-text-false-is-false-and-other-text-rejects

@@ -1,8 +1,8 @@
 # Yahoo Sports scoreboard/boxscore feed (api-secure.sports.yahoo.com/v1/editorial/s).
 #
 # RETIRED: Yahoo switched the feed off on 2026-11-20 and every league answers 404, so both endpoints carry
-# `deprecated:`, like the two `editorial_*` names on the same feed in overlay/yahoo.yaml. Remove them together
-# in the next major. The parsers stay until then: the `editorial_*` names use them.
+# `deprecated:` since 5.0.0 (which removed the two `yahoo_editorial_*` names on the same feed). Remove them, their
+# parsers and their schemas in the next major.
 #
 # AUTO-EMITTED skeleton from sdv-swagger/yahoo-sports-editorial.openapi.yaml via
 #   node tools/codegen/from-openapi.mjs <spec> --api yahoo_scores

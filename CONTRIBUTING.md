@@ -86,7 +86,7 @@ Three kinds of callables:
   `espn_fitt_v3.yaml`, `espn_cdn.yaml`) — one core, parameterized on `(sport, league)`
   slugs: **148 endpoint short names** exposed across **52 leagues** as
   `espn_<league>_<short>` + `espn<League><Short>`.
-- **Flat APIs** (non-ESPN absolute hosts) — **1081 wrappers across 27 families**:
+- **Flat APIs** (non-ESPN absolute hosts) — **1079 wrappers across 27 families**:
   **14 league families** (MLB Stats, Statcast, NHL ×4, NFL.com, PFF API, NFL Pro,
   KenPom, MLS, NWSL, stats.nba.com, stats.wnba.com) merged onto their league
   namespace, and **13 provider families** (Odds / 247 RDB + site pages / old 247 /
@@ -472,7 +472,7 @@ for the wire cases the tests replay.
   `guides/live-blocks.md`).
 - **Open in StackBlitz:** `docs/src/components/OpenInStackBlitz` opens a snippet (`code=`)
   or a tutorial script (`src=`) as a Node project; the generated `package.json` pins
-  `sportsdataverse: "latest"` until 4.x is published (`// TODO(release)`).
+  the major version of `sportsdataverse` (`^<version>`, moved at each major release).
 - Every page Docusaurus compiles is MDX: `test/docs-mdx.test.js` flags bare `{`, `<`
   and unknown tags (file:line) before the build does.
 

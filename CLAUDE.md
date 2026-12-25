@@ -37,7 +37,7 @@ As of **v4.0.0** the package is a **cross-league ESPN client _plus_ a native
 
 - **148 ESPN endpoint short names** generated for **52 leagues**,
   exposed as `espn_<league>_<short>` (snake) + `espn<League><Short>` (camelCase).
-- **1081 flat-API wrappers across 27 families** — 14 merged onto a league namespace
+- **1079 flat-API wrappers across 27 families** — 14 merged onto a league namespace
   and 13 on standalone provider namespaces (see
   [Flat-API families](#flat-api-families-native--providers)). `npm run codegen` prints
   the current counts; take numbers from it, not from this file.
@@ -252,7 +252,7 @@ pinned sdv-py commit:
 - CBS and Yahoo schemas (`schemas/native/{cbs,yahoo}/`) stay JS-owned (their parsers
   aren't py ports), so `_enrich_cbs_napi_schemas.mjs` / `gen-yahoo-schemas.mjs` still
   apply there.
-- A flat endpoint may carry its own `host` (Yahoo's editorial routes): `generate.mjs`
+- A flat endpoint may carry its own `host` (MLS's `sportapi` / `dapi` routes): `generate.mjs`
   uses `ep.host ?? doc.host`, and `flatHosts` stays the family host.
 
 ### ESPN cross-league surface
@@ -299,7 +299,7 @@ endpoints carry an `include_prefixes` league allowlist and a family `fixed_param
 ### Flat-API families (native + providers)
 
 Non-ESPN, absolute-host live APIs are generated into a **separate** `FLAT_WRAPPERS`
-table (so the ESPN table stays untouched). **1081 flat-API wrappers across 27
+table (so the ESPN table stays untouched). **1079 flat-API wrappers across 27
 families** (YAML stems; `npm run codegen` prints the counts):
 
 **14 league families** — merged onto their league namespace:

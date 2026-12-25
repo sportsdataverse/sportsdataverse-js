@@ -7,7 +7,7 @@ toc_max_heading_level: 2
 
 :::danger Breaking in 5.0.0
 
-- **KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text** — Read `row.jersey` where you read `row.column_0_rk` (box score) or `row.column_0` (roster). It is text; it was a number when every jersey in the table was numeric. Depth chart: `player_id` and `number` are text (sdv-py #1676). Raw mode is unchanged. ([changelog](/CHANGELOG#kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text))
+- **KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text** — Read `row.jersey` where you read `row.column_0_rk` (box score) or `row.column_0` (roster). It is text; it was a number when every jersey in the table was numeric. Depth chart: `player_id` and `number` are text (sdv-py #1676). Any other zero-padded column stays text too, and pairs such as `4-2` use a plain hyphen. Raw mode is unchanged. ([changelog](/CHANGELOG#kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text))
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
 
 :::

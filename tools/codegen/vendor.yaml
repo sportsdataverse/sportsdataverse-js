@@ -312,8 +312,7 @@ families:
   yahoo:
     from: yahoo_shangrila
     # JS's Yahoo parsers were written independently of sdv-py's, so JS keeps its
-    # own schemas via overlay/yahoo.yaml (the editorial routes get the
-    # yahoo_scores schemas of the parsers they run through).
+    # own schemas via overlay/yahoo.yaml.
     parsers:
       parse_yahoo_shangrila: {js: parse_yahoo_list, schema_compatible: false}
       parse_yahoo_shangrila_tables: {js: parse_yahoo_stats, schema_compatible: false}

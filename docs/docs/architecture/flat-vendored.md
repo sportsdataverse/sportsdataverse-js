@@ -31,7 +31,7 @@ sdv-py pin: [`4a8bc29cd5ca`](https://github.com/sportsdataverse/sportsdataverse-
 | `sports247_site_pages` | 35 |
 | `cbs` | 82 |
 | `fox` | 38 |
-| `yahoo` | 107 |
+| `yahoo` | 105 |
 | `torvik` | 5 |
 | `pff_api` | 68 |
 | `nfl_pro` | 16 |
