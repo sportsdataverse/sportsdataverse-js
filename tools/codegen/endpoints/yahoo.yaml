@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@3fa88e8fe803ecd8bad145dc05a7e02247d70789
+# VENDORED from sportsdataverse/sportsdataverse-py@4a8bc29cd5ca9ee38d16bfec758a5428505e203d
 # tools/codegen/endpoints/yahoo_shangrila.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/yahoo.yaml; shared changes land in sdv-py first.
@@ -212,7 +212,10 @@ endpoints:
   short: game_prop_bets
   summary: Yahoo shangrila persisted query `gamePropBets` -> one row per `games` entry
   returns_schema: native/yahoo/game_prop_bets
-- extra_params:
+- docstring:
+    notes:
+    - The columns depend on the sport. The table below is from a baseball response (2026-12-23); a football one has other columns, among them ``league_football_team_season_stats0`` to ``league_football_team_season_stats11``.
+  extra_params:
   - name: game_id
     query_key: gameId
     type: str
@@ -720,7 +723,7 @@ endpoints:
   parser: parse_yahoo_list
   path: /golfTournamentSeasons
   short: golf_tournament_seasons
-  summary: Yahoo shangrila persisted query `golfTournamentSeasons` (response body not captured; shape unknown)
+  summary: Yahoo shangrila persisted query `golfTournamentSeasons` -> one row per `golfTournaments` entry
   returns_schema: native/yahoo/golf_tournament_seasons
 - extra_params:
   - name: association
@@ -1065,7 +1068,7 @@ endpoints:
   parser: parse_yahoo_stats
   path: /leagueStatsOverview
   short: league_stats_overview
-  summary: Yahoo shangrila persisted query `leagueStatsOverview` (response body not captured; shape unknown)
+  summary: Yahoo shangrila persisted query `leagueStatsOverview` -> one row per `leagues` entry
   returns_schema: native/yahoo/league_stats_overview
 - extra_params:
   - name: leagues
@@ -1130,7 +1133,10 @@ endpoints:
   short: leagues_season_states
   summary: Yahoo shangrila persisted query `leaguesSeasonStates` -> one row per `leagues` entry
   returns_schema: native/yahoo/leagues_season_states
-- extra_params:
+- docstring:
+    notes:
+    - The columns depend on the sport. The table below is from a baseball response (2026-12-23); a football one has other columns, among them ``field_position``, ``home_timeouts_remaining`` and ``team_possessing_ball``.
+  extra_params:
   - name: game_id
     query_key: gameId
     type: str
@@ -1240,6 +1246,8 @@ endpoints:
   summary: 'Yahoo shangrila persisted query `playbookBoxscore` -> tables: football_positions, football_stat_types, games'
   returns_schema: native/yahoo/playbook_boxscore
 - docstring:
+    notes:
+    - The columns depend on the sport. The table below is from a baseball response (2026-12-23); a football one has other columns, among them ``down``, ``distance`` and ``drives``. It also has two more tables, ``football_positions`` and ``football_stat_types``.
     parsed_doc: A dict of polars/pandas DataFrames keyed by the payload's ``data`` collections
   extra_params:
   - name: game_id
@@ -1272,7 +1280,7 @@ endpoints:
   parser: parse_yahoo_list
   path: /playbookBoxscorePoll
   short: playbook_boxscore_poll
-  summary: 'Yahoo shangrila persisted query `playbookBoxscorePoll` -> tables: football_positions, football_stat_types, games'
+  summary: 'Yahoo shangrila persisted query `playbookBoxscorePoll` -> tables: games, football_positions, football_stat_types'
   returns_schema: native/yahoo/playbook_boxscore_poll
 - extra_params:
   - name: game_id
@@ -1304,7 +1312,10 @@ endpoints:
   short: playbook_combat_match
   summary: Yahoo shangrila persisted query `playbookCombatMatch` -> one row per `games` entry
   returns_schema: native/yahoo/playbook_combat_match
-- extra_params:
+- docstring:
+    notes:
+    - The columns depend on the sport. The table below is from a baseball response (2026-12-23); a football one has other columns, among them ``field_position``, ``home_timeouts_remaining`` and ``team_possessing_ball``.
+  extra_params:
   - name: game_id
     query_key: gameId
     type: str
@@ -1331,7 +1342,9 @@ endpoints:
   short: playbook_game_odds_poll
   summary: Yahoo shangrila persisted query `playbookGameOddsPoll` -> one row per `games` entry
   returns_schema: native/yahoo/playbook_game_odds_poll
-- extra_params:
+- docstring:
+    parsed_doc: A dict of polars/pandas DataFrames keyed by the payload's ``data`` collections
+  extra_params:
   - name: game_id
     query_key: gameId
     type: str
@@ -1347,10 +1360,10 @@ endpoints:
   - name: show_hole_results
     query_key: showHoleResults
     type: str
-  parser: parse_yahoo_list
+  parser: parse_yahoo_stats
   path: /playbookGolfTournament
   short: playbook_golf_tournament
-  summary: Yahoo shangrila persisted query `playbookGolfTournament` (response body not captured; shape unknown)
+  summary: 'Yahoo shangrila persisted query `playbookGolfTournament` -> tables: stat_types, events'
   returns_schema: native/yahoo/playbook_golf_tournament
 - extra_params:
   - name: league
@@ -1376,7 +1389,10 @@ endpoints:
   short: playbook_league_odds
   summary: Yahoo shangrila persisted query `playbookLeagueOdds` -> one row per `leagues` entry
   returns_schema: native/yahoo/playbook_league_odds
-- extra_params:
+- docstring:
+    notes:
+    - The columns depend on the sport. The table below is from a baseball response (2026-12-23); a football one has other columns, among them ``header_stats_passing``, ``season_stats_passing`` and the same pair for rushing, receiving, defense, kicking and punting.
+  extra_params:
   - name: player_id
     query_key: playerId
     type: str
@@ -1413,6 +1429,8 @@ endpoints:
   summary: Yahoo shangrila persisted query `playbookRace` -> one row per `games` entry
   returns_schema: native/yahoo/playbook_race
 - docstring:
+    notes:
+    - Yahoo's response on 2026-12-23 (NFL) held ``teams`` only, so the dict has no ``leagues`` table.
     parsed_doc: A dict of polars/pandas DataFrames keyed by the payload's ``data`` collections
   extra_params:
   - name: team_id
@@ -1462,14 +1480,17 @@ endpoints:
   short: playbook_team_social_share
   summary: Yahoo shangrila persisted query `playbookTeamSocialShare` -> one row per `teams` entry
   returns_schema: native/yahoo/playbook_team_social_share
-- extra_params:
-  - name: game_id
+- example_args:
+    game_id: ten.g.15753055
+  extra_params:
+  - description: Yahoo match id (e.g. ``ten.g.15753055``), the ``match_id`` column of the match rows.
+    name: game_id
     query_key: gameId
     type: str
   parser: parse_yahoo_list
   path: /playbookTennisMatch
   short: playbook_tennis_match
-  summary: Yahoo shangrila persisted query `playbookTennisMatch` -> one row per `events` entry
+  summary: 'One tennis match: players, seeds, set scores, round, venue and surface -> one row. Yahoo sends no point-by-point and no match statistics'
   returns_schema: native/yahoo/playbook_tennis_match
 - docstring:
     parsed_doc: A dict of polars/pandas DataFrames keyed by the payload's ``data`` collections
@@ -2007,6 +2028,8 @@ endpoints:
   summary: Legacy team Passing defense allowed (NCAAF)
   returns_schema: native/yahoo/season_team_stats_football_passing_defense
 - docstring:
+    notes:
+    - Yahoo returned no teams for this query on 2026-12-23 (NFL, 2025 season), so the ``leagues`` columns below are those of the kicking, kickoff and return queries, which have the same form.
     parsed_doc: A dict of polars/pandas DataFrames keyed by the payload's ``data`` collections
   extra_params:
   - name: season
@@ -2208,6 +2231,8 @@ endpoints:
   summary: Yahoo shangrila persisted query `teamSearch` -> one row per `teams` entry
   returns_schema: native/yahoo/team_search
 - docstring:
+    notes:
+    - Yahoo's response on 2026-12-23 (NFL) held ``teams`` only, so the dict has no ``leagues`` table.
     parsed_doc: A dict of polars/pandas DataFrames keyed by the payload's ``data`` collections
   extra_params:
   - name: league
@@ -2240,7 +2265,7 @@ endpoints:
   parser: parse_yahoo_stats
   path: /teamStatsLeadersV2
   short: team_stats_leaders_v2
-  summary: 'Yahoo shangrila persisted query `teamStatsLeadersV2` -> tables: leagues, teams'
+  summary: 'Yahoo shangrila persisted query `teamStatsLeadersV2` -> tables: teams, leagues'
   returns_schema: native/yahoo/team_stats_leaders_v2
 - extra_params:
   - name: team_id
@@ -2266,60 +2291,82 @@ endpoints:
   short: teams_basic
   summary: Yahoo shangrila persisted query `teamsBasic` -> one row per `teams` entry
   returns_schema: native/yahoo/teams_basic
-- extra_params:
-  - name: tournament_id
+- example_args:
+    date: '2026-07-01'
+    season: '2026'
+    tournament_id: '65'
+  extra_params:
+  - description: Yahoo tournament id (e.g. ``65`` for Wimbledon), the ``tournament_id`` column of the match rows. Without it there are no matches.
+    name: tournament_id
     query_key: tournamentId
     type: str
-  - name: season
+  - description: Season year (e.g. ``2026``).
+    name: season
     query_key: season
     type: str
-  - name: date
+  - description: Day to read (``YYYY-MM-DD``). Without it there are no matches.
+    name: date
     query_key: date
     type: str
-  parser: parse_yahoo_list
+  parser: parse_yahoo_tennis_matches
   path: /tennisMatchesByDate
+  returns_schema: native/yahoo/tennis_matches
   short: tennis_matches_by_date
-  summary: Yahoo shangrila persisted query `tennisMatchesByDate` -> one row per `tennisTournaments` entry
-  returns_schema: native/yahoo/tennis_matches_by_date
-- extra_params:
-  - name: tournament_id
+  summary: One tennis tournament's matches on one day -> one row per match
+- example_args:
+    season: '2026'
+    tournament_id: '65'
+  extra_params:
+  - description: Yahoo tournament id (e.g. ``65`` for Wimbledon), the ``tournament_id`` column of the match rows.
+    name: tournament_id
     query_key: tournamentId
     type: str
-  - name: season
+  - description: 'Season year (e.g. ``2026``). Pass it: without one Yahoo picks an edition itself, not always the latest. Full Wimbledon draws were there from 2021, none for 2020 or before.'
+    name: season
     query_key: season
     type: str
-  parser: parse_yahoo_list
+  parser: parse_yahoo_tennis_matches
   path: /tennisTournament
+  returns_schema: native/yahoo/tennis_matches
   short: tennis_tournament
-  summary: Yahoo shangrila persisted query `tennisTournament` -> one row per `tennisTournaments` entry
-  returns_schema: native/yahoo/tennis_tournament
-- extra_params:
-  - name: league_id
+  summary: One tennis tournament's draws, men's, women's and mixed -> one row per match
+- example_args:
+    league_id: atp
+    season: '2026'
+  extra_params:
+  - description: '``atp`` (men''s and mixed) or ``wta``, in lower case (``ATP`` answers no rows). Pass one: the list without a league leaves out events that the two leagues'' own lists hold.'
+    name: league_id
     query_key: leagueId
     type: str
-  - name: match_type
+  - description: '``SINGLES`` or ``DOUBLES``; both by default.'
+    name: match_type
     query_key: matchType
     type: str
-  - name: season
+  - description: Season year (e.g. ``2026``). The lists start after 2016.
+    name: season
     query_key: season
     type: str
   parser: parse_yahoo_list
   path: /tennisTournaments
   short: tennis_tournaments
-  summary: Yahoo shangrila persisted query `tennisTournaments` -> one row per `tennisTournaments` entry
+  summary: The season's tennis tournaments -> one row per event (a tournament's singles and doubles are two)
   returns_schema: native/yahoo/tennis_tournaments
-- extra_params:
-  - name: season
+- example_args:
+    date: '2026-07-01'
+  extra_params:
+  - description: Season year (e.g. ``2026``). Optional; one that is not the date's own year answers nothing.
+    name: season
     query_key: season
     type: str
-  - name: date
+  - description: Day to read (``YYYY-MM-DD``). Without it there are no matches.
+    name: date
     query_key: date
     type: str
-  parser: parse_yahoo_list
+  parser: parse_yahoo_tennis_matches
   path: /tennisTournamentsByDate
+  returns_schema: native/yahoo/tennis_matches
   short: tennis_tournaments_by_date
-  summary: Yahoo shangrila persisted query `tennisTournamentsByDate` -> one row per `tennisTournaments` entry
-  returns_schema: native/yahoo/tennis_tournaments_by_date
+  summary: Every tennis match Yahoo lists on one day, all tournaments -> one row per match
 - extra_params:
   - name: count
     query_key: count

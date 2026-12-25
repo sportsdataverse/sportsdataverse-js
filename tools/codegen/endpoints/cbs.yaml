@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@3fa88e8fe803ecd8bad145dc05a7e02247d70789
+# VENDORED from sportsdataverse/sportsdataverse-py@4a8bc29cd5ca9ee38d16bfec758a5428505e203d
 # tools/codegen/endpoints/cbs_napi.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/cbs.yaml; shared changes land in sdv-py first.
@@ -6,6 +6,8 @@
 api: cbs
 docstring:
   example_import: true
+  notes:
+  - 'CBS now limits this API to its own apps: on 2026-12-22 the routes checked answered HTTP 401 (``requireAuth``, with an allow list), which raises ``AssetFetchError``. There is no public key to send.'
   raises:
   - 'NoDataError: The id is unknown -- NAPI answers it with HTTP 200 plus a ``warnings`` entry whose ``code`` is 404 (or with an HTTP 404).'
   - 'AssetFetchError: The fetch failed (a non-2xx answer or a connection failure after retries, or an empty or unreadable 200 body).'

@@ -653,9 +653,18 @@ loaders:
   play_id_from_id: true
   dataset_page: hoopR-mbb-data/pbp
   min_season: 2003
-  notes: "Published seasons: every season from the floor except 2004 and 2005, which the release has no asset for; a request for one is skipped with a warning."
+  notes: "Published seasons: every season from the floor except 2004 and 2005, which the release has no asset for; a request for one is skipped with a warning. ESPN left some baskets and free throws out of its feed, so the plays can stop short of the final score: in 7 (2015), 12 (2021), 13 (2022) and 11 (2023) of 40 sampled games. Through 2013 the published possession_number counts fouls as possessions, about 24% to 40% too many, until those files are next rebuilt. In 2025, 12,317 free throws have no shooter_player_id; athlete_id_1 names the shooter on nearly all of them."
   example_args:
     seasons: 2024
+- fn: load_mbb_percentiles
+  league: mbb
+  base: sdv_releases
+  url: espn_mens_college_basketball_percentiles/percentiles_{season}.parquet
+  tag: espn_mens_college_basketball_percentiles
+  min_season: 2005
+  notes: "The 1st to 99th percentile of a season's Division I men's team-games: 99 rows a season, one per percentile, one column per team-game rate, built by sportsdataverse.analytics.basketball_percentiles.basketball_percentiles. Each column is ranked on its own, so a row is not one team's game, and a high rung of tov_pct is a turnover-prone game. The rates are the game page's own. Season is the ending year, so 2026 is 2025-26."
+  example_args:
+    seasons: 2026
 - fn: load_mbb_player_boxscore
   league: mbb
   base: sdv_releases
@@ -691,6 +700,15 @@ loaders:
   min_season: 2006
   example_args:
     seasons: 2025
+- fn: load_mbb_team_adjustment_ledger
+  league: mbb
+  base: sdv_releases
+  url: mbb_team_adjustment_ledger/mbb_team_adjustment_ledger_{season}.parquet
+  tag: mbb_team_adjustment_ledger
+  min_season: 2005
+  notes: "How each game adds up to a men's college team's season rating: one row per (season, game_id, team_id) with the game's opponent-adjusted offense, defense and margin, built by mbb_adjustment_ledger. contribution_em is the game's share of adj_em (the shares add up to it), not how far the game moved it: loo_influence is that. Seasons start in 2005, the first with team boxes for most games. A team with no schedule link to the rest is left out of its season. adj_em is the season rating without the preseason prior, as in load_mbb_ratings; the two can differ by a few points for a team with a game that had no ESPN team box, until that season's ratings are rebuilt. Season is the ending year, so 2025 is 2024-25."
+  example_args:
+    seasons: 2025
 - fn: load_mbb_player_value
   league: mbb
   base: sdv_releases
@@ -699,6 +717,16 @@ loaders:
   min_season: 2006
   example_args:
     seasons: 2025
+- fn: load_mbb_rolling_windows
+  league: mbb
+  base: sdv_releases
+  url: espn_mens_college_basketball_rolling_windows/rolling_windows_{season}.parquet
+  tag: espn_mens_college_basketball_rolling_windows
+  id_int64: [entity_id, team_id]
+  min_season: 2006
+  notes: "Shooting form in men's college basketball: one row per (player, metric, window size) with the make rate over the player's last 50 and 200 field-goal attempts (fg_pct) and three-point attempts (fg3_pct), next to the attempts just before them, the form entering the season and the career. Built by sportsdataverse.analytics.rolling_windows.rolling_windows from the ESPN shots, counting attempts from earlier seasons. Division I shooters only. entity_id is the ESPN athlete id and team_id the ESPN team id, both cast to Int64: they join athlete_id and team_id in load_mbb_player_boxscore. Filter on qualified before ranking players. Season is the ending year, so 2026 is 2025-26."
+  example_args:
+    seasons: 2026
 - fn: load_mlb_re24_matrix
   league: mlb
   base: sdv_releases
@@ -723,7 +751,7 @@ loaders:
   url: mlb_game_state/mlb_wpa_{season}.parquet
   tag: mlb_game_state
   min_season: 2015
-  notes: "One row per plate appearance plus one terminal row per game. Each value is the change in home win expectancy read from that season's own load_mlb_we_table; the producer takes each game's result from its own play-by-play, so every play's bucket is in that table and no value falls back to the prior (the published files have no nulls)."
+  notes: "One row per plate appearance, each value on its own play. Files downloaded before December 23, 2026 were wrong: each value sat one plate appearance late, with an extra closing row per game, so download them again (a cached copy too). game_id is text here and is the game_pk of the other MLB tables: cast it to Int64 before joining them."
   example_args:
     seasons: 2024
 - fn: load_mlb_leverage_index
@@ -741,6 +769,9 @@ loaders:
   url: mlb_pbp/mlb_pbp_{season}.parquet
   tag: mlb_pbp
   min_season: 1988
+  season_hook: sportsdataverse.mlb._game_type:_attach_game_type  # does nothing when the file has game_type
+  post_hook_columns:
+    game_type: String
   example_args:
     seasons: 2024
 - fn: load_mlb_pitches
@@ -749,6 +780,7 @@ loaders:
   url: mlb_pitches/mlb_pitches_{season}.parquet
   tag: mlb_pitches
   min_season: 1988
+  notes: "Some games of 1988-1999 have made-up pitches from MLB's own feed: one for a ball in play, three swinging strikes for a strikeout, four balls for a walk. In about 1,080 games nearly every plate appearance is like that, and about 270 more (mostly 1999) have a long stretch of it or extra innings like that. is_placeholder marks them: leave those rows out of pitch counts. It is a SportsDataverse rule, not an MLB field, and False means the rule did not find the pitch, not that the pitch is real. No pitch from 2000 on is marked."
   example_args:
     seasons: 2024
 - fn: load_mlb_officials
@@ -826,7 +858,7 @@ loaders:
   min_season: 2015
   season_types:
     postseason: mlb_fielding_models/mlb_oaa_postseason_{season}.parquet
-  notes: "Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither."
+  notes: "Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. fielder_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables."
   example_args:
     seasons: 2024
 - fn: load_mlb_oaa_direction
@@ -837,7 +869,7 @@ loaders:
   min_season: 2015
   season_types:
     postseason: mlb_fielding_models/mlb_oaa_direction_postseason_{season}.parquet
-  notes: "Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither."
+  notes: "Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. fielder_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables."
   example_args:
     seasons: 2026
 - fn: load_mlb_catcher_framing
@@ -848,7 +880,7 @@ loaders:
   min_season: 2015
   season_types:
     postseason: mlb_fielding_models/mlb_catcher_framing_postseason_{season}.parquet
-  notes: "Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither."
+  notes: "Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. catcher_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables."
   example_args:
     seasons: 2024
 - fn: load_mlb_xera
@@ -892,8 +924,18 @@ loaders:
   play_id_from_id: true
   dataset_page: hoopR-nba-data/pbp
   min_season: 2002
+  notes: "ESPN sends made free throws with score_value 0 in every season from 2013 to 2019 and on a tenth of them in 2020; those files keep the 0 until they are next rebuilt, so count a made free throw as 1 there. ESPN also left some baskets and free throws out of its feed, so the plays can stop short of the final score: in 16 (2013) and 19 (2016) of 40 sampled games. Files through 2019 also carry older column names not listed here (lag_game_half, lead_game_half)."
   example_args:
     seasons: 2024
+- fn: load_nba_percentiles
+  league: nba
+  base: sdv_releases
+  url: espn_nba_percentiles/percentiles_{season}.parquet
+  tag: espn_nba_percentiles
+  min_season: 1994
+  notes: "The 1st to 99th percentile of a season's NBA team-games (regular season and playoffs): 99 rows a season, one per percentile, one column per team-game rate, built by sportsdataverse.analytics.basketball_percentiles.basketball_percentiles. Each column is ranked on its own, so a row is not one team's game, and a high rung of tov_pct is a turnover-prone game. The rates are the game page's own. The play-in, the All-Star games and the Cup final are left out. Season is the ending year, so 2026 is 2025-26."
+  example_args:
+    seasons: 2026
 - fn: load_nba_player_boxscore
   league: nba
   base: sdv_releases
@@ -965,8 +1007,18 @@ loaders:
   play_id_from_id: true
   dataset_page: wehoop-wbb-data/pbp
   min_season: 2004
+  notes: "ESPN left some baskets and free throws out of its feed, so the plays can stop short of the final score: in 5 (2015), 6 (2021) and 9 (2023) of 40 sampled games. Through 2013 the published possession_number counts fouls as possessions, about 24% to 40% too many, until those files are next rebuilt. In 2025, 10,398 free throws have no shooter_player_id; athlete_id_1 names the shooter on nearly all of them. The 2025 file also has media_id, empty but for 19 plays."
   example_args:
     seasons: 2024
+- fn: load_wbb_percentiles
+  league: wbb
+  base: sdv_releases
+  url: espn_womens_college_basketball_percentiles/percentiles_{season}.parquet
+  tag: espn_womens_college_basketball_percentiles
+  min_season: 2004
+  notes: "The 1st to 99th percentile of a season's Division I women's team-games: 99 rows a season, one per percentile, one column per team-game rate, built by sportsdataverse.analytics.basketball_percentiles.basketball_percentiles. Each column is ranked on its own, so a row is not one team's game, and a high rung of tov_pct is a turnover-prone game. The rates are the game page's own. Columns that ESPN's early box scores did not record, such as turnovers, are null in those seasons. Season is the ending year, so 2026 is 2025-26."
+  example_args:
+    seasons: 2026
 - fn: load_wbb_player_boxscore
   league: wbb
   base: sdv_releases
@@ -974,6 +1026,7 @@ loaders:
   tag: espn_womens_college_basketball_player_boxscores
   dataset_page: wehoop-wbb-data/player_box
   min_season: 2004
+  notes: "From 2004 through 2013 ESPN's own feed lists starters only: five rows for almost every team-game, so bench players are missing and a team's players do not add up to its team box. minutes is null or 0 on every one of those rows. Full rosters start in 2014. Leave those seasons out of a player model, or treat them as starters only."
   example_args:
     seasons: 2024
 - fn: load_wbb_schedule
@@ -1000,6 +1053,16 @@ loaders:
   url: wbb_ratings/wbb_ratings_{season}.parquet
   tag: wbb_ratings
   min_season: 2009
+  notes: "Opponent-adjusted team ratings for women's college basketball, one row per (season, team_id), built by wbb_team_ratings. ESPN has a team box for only 13% to 33% of the 2009-2016 games. Seasons 2011-2016 also rate the Division I games in load_ncaa_wbb_team_box. Seasons 2009 and 2010 are rated from final scores alone: adj_em, adj_em_z, rank, adj_em_blend and rank_blend are filled, and adj_o, adj_d, adj_tempo, raw_o, raw_d, adj_o_blend and adj_d_blend are null. Season is the ending year, so 2025 is 2024-25."
+  example_args:
+    seasons: 2025
+- fn: load_wbb_team_adjustment_ledger
+  league: wbb
+  base: sdv_releases
+  url: wbb_team_adjustment_ledger/wbb_team_adjustment_ledger_{season}.parquet
+  tag: wbb_team_adjustment_ledger
+  min_season: 2017
+  notes: "How each game adds up to a women's college team's season rating: one row per (season, game_id, team_id) with the game's opponent-adjusted offense, defense and margin, built by wbb_adjustment_ledger. contribution_em is the game's share of adj_em (the shares add up to it), not how far the game moved it: loo_influence is that. Seasons start in 2017: before it ESPN has a team box for at most a third of the women's games, too few to rate most teams. A team with no schedule link to the rest is left out of its season. adj_em is the season rating without the preseason prior, as in load_wbb_ratings; the two can differ by a few points for a team with a game that had no ESPN team box, until that season's ratings are rebuilt. Season is the ending year, so 2025 is 2024-25."
   example_args:
     seasons: 2025
 - fn: load_wbb_player_value
@@ -1010,6 +1073,16 @@ loaders:
   min_season: 2014
   example_args:
     seasons: 2025
+- fn: load_wbb_rolling_windows
+  league: wbb
+  base: sdv_releases
+  url: espn_womens_college_basketball_rolling_windows/rolling_windows_{season}.parquet
+  tag: espn_womens_college_basketball_rolling_windows
+  id_int64: [entity_id, team_id]
+  min_season: 2004
+  notes: "Shooting form in women's college basketball: one row per (player, metric, window size) with the make rate over the player's last 50 and 200 field-goal attempts (fg_pct) and three-point attempts (fg3_pct), next to the attempts just before them, the form entering the season and the career. Built by sportsdataverse.analytics.rolling_windows.rolling_windows from the ESPN shots, counting attempts from earlier seasons. Division I shooters only. entity_id is the ESPN athlete id and team_id the ESPN team id, both cast to Int64: they join athlete_id and team_id in load_wbb_player_boxscore. Filter on qualified before ranking players. Season is the ending year, so 2026 is 2025-26."
+  example_args:
+    seasons: 2026
 - fn: load_wnba_pbp
   league: wnba
   base: sdv_releases
@@ -1018,8 +1091,18 @@ loaders:
   play_id_from_id: true
   dataset_page: wehoop-wnba-data/pbp
   min_season: 2002
+  notes: "ESPN sends made free throws with score_value 0 in every season from 2013 to 2019 and on a fifth of them in 2012; those files keep the 0 until they are next rebuilt, so count a made free throw as 1 there. ESPN also left some baskets and free throws out of its feed, so the plays can stop short of the final score: in 16 (2003) and 9 (2013) of 40 sampled games. Files from 2006 to 2022 also carry older column names not listed here (lag_game_half, lead_game_half)."
   example_args:
     seasons: 2024
+- fn: load_wnba_percentiles
+  league: wnba
+  base: sdv_releases
+  url: espn_wnba_percentiles/percentiles_{season}.parquet
+  tag: espn_wnba_percentiles
+  min_season: 2004
+  notes: "The 1st to 99th percentile of a season's WNBA team-games (regular season and playoffs): 99 rows a season, one per percentile, one column per team-game rate, built by sportsdataverse.analytics.basketball_percentiles.basketball_percentiles. Each column is ranked on its own, so a row is not one team's game, and a high rung of tov_pct is a turnover-prone game. The rates are the game page's own. The All-Star games and the Commissioner's Cup final are left out. Season is the year of play."
+  example_args:
+    seasons: 2026
 - fn: load_wnba_player_boxscore
   league: wnba
   base: sdv_releases
@@ -1057,7 +1140,7 @@ loaders:
   tag: espn_mens_college_basketball_shots
   dataset_page: hoopR-mbb-data/shots
   min_season: 2003
-  notes: "Published seasons: 2003 and 2006 onward; the release has no 2004 or 2005 asset (the MBB pbp release has the same gap). A request for either is skipped with a warning, and a request for only those returns the documented columns with zero rows."
+  notes: "Published seasons: 2003 and 2006 onward; the release has no 2004 or 2005 asset (the MBB pbp release has the same gap). A request for either is skipped with a warning, and a request for only those returns the documented columns with zero rows. Through 2013 ESPN records a missed shot with score_value 0, so filtering on score_value 2 or 3 keeps makes only (every season reads 100% shooting); take a miss's value from type_text there. From 2014 a miss carries 2 or 3, except some JumpShot rows of 2023 to 2025 that still read 0 or 1 and a few dozen Not Available rows a season from 2019."
   example_args:
     seasons: 2025
 - fn: load_mbb_standings
@@ -1246,8 +1329,8 @@ loaders:
   tag: espn_wnba_rosters
   dataset_page: wehoop-wnba-data/rosters
   id_int32: [athlete_id]
-  min_season: 2024
-  notes: "ESPN serves only current rosters; load_wnba_stats_rosters covers 1997 onward, keyed on WNBA Stats ids, and load_wnba_player_crosswalk maps them to ESPN athlete ids."
+  min_season: 2002
+  notes: "ESPN serves only current rosters, so past seasons come from its box scores: a row per team and player listed for a game, with age, experience and status null. roster_source marks those rows; the 2024 to 2026 files lack that column (2024 and 2025 are box-score rosters too). load_wnba_stats_rosters covers 1997 onward, keyed on WNBA Stats ids, and load_wnba_player_crosswalk maps them to ESPN athlete ids."
   example_args:
     seasons: 2024
 - fn: load_wnba_shots
@@ -1321,6 +1404,7 @@ loaders:
   tag: espn_womens_college_basketball_shots
   dataset_page: wehoop-wbb-data/shots
   min_season: 2004
+  notes: "Through 2013 ESPN records a missed shot with score_value 0, so filtering on score_value 2 or 3 keeps makes only (every season reads 100% shooting); take a miss's value from type_text there. From 2014 a miss carries 2 or 3, except some JumpShot rows of 2023 to 2025 that still read 0 or 1 and a few dozen Not Available rows a season from 2019."
   example_args:
     seasons: 2026
 - fn: load_wbb_standings
@@ -1427,6 +1511,7 @@ loaders:
   url: nba_stats_possessions/nba_possessions_{season + 1}.parquet
   tag: nba_stats_possessions
   min_season: 1996
+  notes: "Read possessions from here, not from the hoopR-nba-stats-data repository: the files committed there are older than this release."
   example_args:
     seasons: 2025
 - fn: load_nba_stats_game_lineups
@@ -1468,6 +1553,7 @@ loaders:
   url: nba_stats_player_boxscores/player_boxscores_{season + 1}.parquet
   tag: nba_stats_player_boxscores
   min_season: 1993
+  notes: "Regular season, playoffs, play-in and NBA Cup final only: no preseason or All-Star games."
   example_args:
     seasons: 2025
 - fn: load_nba_stats_player_game_logs
@@ -1527,6 +1613,7 @@ loaders:
   url: nba_stats_shots/shots_{season + 1}.parquet
   tag: nba_stats_shots
   min_season: 1996
+  notes: "Through 2009-10 the feed files a shot whose location was not recorded at x_legacy = y_legacy = 0 with shot_distance 0 (22 to 36% of a season's shots; none in the seasons just after). By sub_type 97 to 99.8% of a season's were at the rim; the others are jumpers, hooks, threes and a few untyped shots with no known spot. add_shot_zones and the shot-zone profiles handle both; a model on distance should drop them."
   example_args:
     seasons: 2025
   see_also:
@@ -1547,6 +1634,7 @@ loaders:
   url: nba_stats_team_boxscores/team_boxscores_{season + 1}.parquet
   tag: nba_stats_team_boxscores
   min_season: 1993
+  notes: "Regular season, playoffs, play-in and NBA Cup final only: no preseason or All-Star games. The 2012-13 file has two blank rows with team_id 0 for game 0021201214, which was canceled and never played."
   example_args:
     seasons: 2025
 - fn: load_nba_stats_team_season_stats
@@ -1563,6 +1651,10 @@ loaders:
   url: cfbfastR_cfb_pbp/play_by_play_{season}.parquet
   tag: cfbfastR_cfb_pbp
   min_season: 2014
+  # id_play is a double in the older files and text once a season is rebuilt with exact ids; stacked as they
+  # are, the doubles would print as "4.016355341018499e+17"
+  season_hook: sportsdataverse.cfb._play_ids:_id_play_int64
+  id_int64: [id_play]
   example_args:
     seasons: 2024
 - fn: load_mbb_player_crosswalk
@@ -1585,6 +1677,17 @@ loaders:
   min_season: 2008
   example_args:
     seasons: 2026
+- fn: load_mbb_team_power_index
+  league: mbb
+  base: sdv_releases
+  url: espn_mbb_team_power_index/team_power_index_{season}.parquet
+  tag: espn_mbb_team_power_index
+  notes: "ESPN's men's college Basketball Power Index table, one row per Division I team and read date (as_of_date): the rating, its offense and defense parts, record, strength of record, schedule ranks and NCAA tournament projections. Season is the ending year, so 2025 is 2024-25. Seasons to 2026 were read once and hold the last table ESPN computed: after the title game in most years, that morning in 2014 to 2016, and 12 March in 2020. From 2027 a row per team is added every day, so keep the last as_of_date for the newest table. last_updated says when ESPN computed it."
+  min_season: 2008
+  example_args:
+    seasons: 2025
+  id_int64:
+  - team_id
 - fn: load_mbb_team_crosswalk
   league: mbb
   base: sdv_releases
@@ -1685,6 +1788,17 @@ loaders:
   notes: "wnba_game_id stays String, the WNBA Stats game id's dtype; the wnba_*_team_id bridge ids are Int64, as WNBA Stats ships team_id."
   example_args:
     seasons: 2026
+- fn: load_wnba_team_power_index
+  league: wnba
+  base: sdv_releases
+  url: espn_wnba_team_power_index/team_power_index_{season}.parquet
+  tag: espn_wnba_team_power_index
+  notes: "ESPN's WNBA Basketball Power Index table, one row per team and read date (as_of_date): the rating, its offense and defense parts, projected record, playoff odds and draft slot. Seasons to 2025 were read once and hold the last table ESPN computed; from 2026 a row per team is added every day, so keep the last as_of_date for the newest table. last_updated says when ESPN computed it."
+  min_season: 2023
+  example_args:
+    seasons: 2025
+  id_int64:
+  - team_id
 - fn: load_wnba_team_crosswalk
   league: wnba
   base: sdv_releases
@@ -1792,6 +1906,7 @@ loaders:
   url: ncaa_baseball_pbp/ncaa_baseball_pbp_{season}.parquet
   tag: ncaa_baseball_pbp
   min_season: 2012
+  notes: "All seasons were classified again from the play text on 2026-12-23. That was before a fix to scoring_runners and runs_scored in a few hundred plays. The 1,687 games with no play text (1,641 in 2019, 46 in 2017) have one row each and no plays. In 2023, more than 1,000 games appear twice, under two contest_id values. To parse them again with the installed version, pass one game's rows at a time to decompose_college_baseball_plays: it judges the page's tense from the whole list."
   example_args:
     seasons: 2023
 - fn: load_ncaa_baseball_schedule
@@ -1842,6 +1957,15 @@ loaders:
   min_season: 2012
   example_args:
     seasons: 2025
+- fn: load_ncaa_baseball_player_batting_from_pbp
+  league: mlb
+  base: sdv_releases
+  url: ncaa_baseball_player_batting_from_pbp/ncaa_baseball_player_batting_from_pbp_{season}.parquet
+  tag: ncaa_baseball_player_batting_from_pbp
+  min_season: 2013
+  notes: "Not official statistics: batting lines added up from the plays, for the seasons whose stats.ncaa.org box pages list the players but no numbers (2013 and 2015-2023; 2014 has official lines in load_ncaa_baseball_player_stats). One row per listed player with a batting play in the game. A batter whose name in the plays fits no listed player, or fits two teammates, has no row (1.4-3.1% of plate appearances a season), and games without plays are absent: the file covers 25-42% of the games in 2013, 2015 and 2016, so do not read season totals there, 91% in 2017, 98% in 2019 and all of them in the other seasons. Stolen bases and caught stealing are undercounted (when a player had one, 84-86% and 91-93% match); pitching and fielding are not included."
+  example_args:
+    seasons: 2023
 - fn: load_ncaa_baseball_situational_stats
   league: mlb
   base: sdv_releases
@@ -1898,6 +2022,17 @@ loaders:
   min_season: 1997
   example_args:
     seasons: 2026
+- fn: load_nba_team_power_index
+  league: nba
+  base: sdv_releases
+  url: espn_nba_team_power_index/team_power_index_{season}.parquet
+  tag: espn_nba_team_power_index
+  notes: "ESPN's Basketball Power Index table, one row per team and read date (as_of_date): the rating, its offense and defense parts, projected record, playoff odds and draft slot. Season is the ending year, so 2025 is 2024-25. ESPN has no usable 2021 table, so that season is not published. Don't read 2017 to 2020 (all computed in October 2020) and later seasons as one series: 2018 to 2020 follow opponent-adjusted regular-season results almost exactly (correlation 0.99), 2022 on less closely (0.84 to 0.97). Seasons to 2026 were read once; from 2027 a row per team is added every day, so keep the last as_of_date for the newest table. last_updated says when ESPN computed it."
+  min_season: 2017
+  example_args:
+    seasons: 2025
+  id_int64:
+  - team_id
 - fn: load_nba_tracking_value
   league: nba
   base: sdv_releases
@@ -2354,6 +2489,7 @@ loaders:
   url: wnba_stats_possessions/wnba_possessions_{season}.parquet
   tag: wnba_stats_possessions
   min_season: 1997
+  notes: "Read possessions from here, not from the wehoop-wnba-stats-data repository: the files committed there are older than this release."
   example_args:
     seasons: 2025
 - fn: load_wnba_stats_game_lineups
@@ -2412,6 +2548,7 @@ loaders:
   url: wnba_stats_shots/shots_{season}.parquet
   tag: wnba_stats_shots
   min_season: 1997
+  notes: "Through 2010 the feed files a shot whose location was not recorded at x_legacy = y_legacy = 0 with shot_distance 0 (19 to 30% of a season's shots; none in the seasons just after). By sub_type 95 to 99.8% of a season's were at the rim; the others are jumpers, hooks, threes and a few untyped shots with no known spot. add_shot_zones and the shot-zone profiles handle both; a model on distance should drop them."
   example_args:
     seasons: 2026
   see_also:
@@ -2681,6 +2818,18 @@ loaders:
   example_args:
     seasons: 2024
   notes: "Published 2002-2026. A season with no asset raises NoDataError."
+- fn: load_nfl_team_power_index
+  league: nfl
+  base: sdv_releases
+  url: espn_nfl_team_power_index/team_power_index_{season}.parquet
+  tag: espn_nfl_team_power_index
+  on_missing: raise
+  notes: "ESPN's Football Power Index table, one row per team and read date (as_of_date): the rating, its offense, defense and special teams parts, efficiencies, schedule ranks and season odds. Seasons to 2025 were read once and hold the last table ESPN computed; from 2026 a row per team is added every day, so keep the last as_of_date for the newest table. last_updated says when ESPN computed it, and that is not always the end of a season: 2015 to 2019 were all computed in October 2020 and 2022 says December 2022. For college football use load_cfb_fpi_weekly."
+  min_season: 2015
+  example_args:
+    seasons: 2024
+  id_int64:
+  - team_id
 - fn: load_nfl_team_tendencies
   league: nfl
   base: sdv_releases
@@ -2714,6 +2863,7 @@ loaders:
   tag: ncaa_mbb_pbp
   id_int32: [espn_game_id, home_espn_team_id, away_espn_team_id, event_team_espn_team_id, poss_team_espn_team_id]
   min_season: 2010
+  notes: "stats.ncaa.org did not number free throws (\"1 of 2\") before 2018-19: none are numbered through 2018, about 31% in 2019 and 61% to 68% since. In the 2010 file event_type holds the whole sentence on most rows and poss_num is wrong, because it was built by an older parser; leave that season out until it is rebuilt."
   example_args:
     seasons: 2024
 - fn: load_ncaa_mbb_schedule
@@ -2791,6 +2941,16 @@ loaders:
   min_season: 2010
   example_args:
     seasons: 2024
+- fn: load_ncaa_mbb_metric_curves
+  league: mbb
+  base: sdv_releases
+  url: ncaa_mbb_metric_curves/metric_curves_{season}.parquet
+  tag: ncaa_mbb_metric_curves
+  id_int64: [entity_id, team_id]
+  min_season: 2019
+  notes: "Field-goal percentage by shot distance in men's college basketball: one row per (league, team or player; distance bucket), built by sportsdataverse.analytics.metric_curves.metric_curves from the stats.ncaa.org shot charts (load_ncaa_mbb_shots). A team row's entity_id and a player row's team_id are ESPN team ids. A player row's entity_id is the stats.ncaa.org player id, which is new every season: ncaa_player_id in load_mbb_player_crosswalk maps it to ESPN. All ids are cast to Int64. Season is the ending year, so 2026 is 2025-26."
+  example_args:
+    seasons: 2026
 - fn: load_ncaa_mbb_shots
   league: mbb
   base: sdv_releases
@@ -2912,6 +3072,7 @@ loaders:
   tag: ncaa_wbb_pbp
   id_int32: [espn_game_id, home_espn_team_id, away_espn_team_id, event_team_espn_team_id, poss_team_espn_team_id]
   min_season: 2010
+  notes: "stats.ncaa.org did not number free throws (\"1 of 2\") before 2018-19: none are numbered through 2018, about 29% in 2019 and 57% to 65% since. In the 2010 file event_type holds the whole sentence on most rows and poss_num is wrong, because it was built by an older parser; leave that season out until it is rebuilt."
   example_args:
     seasons: 2024
 - fn: load_ncaa_wbb_schedule
@@ -2989,6 +3150,16 @@ loaders:
   min_season: 2010
   example_args:
     seasons: 2024
+- fn: load_ncaa_wbb_metric_curves
+  league: wbb
+  base: sdv_releases
+  url: ncaa_wbb_metric_curves/metric_curves_{season}.parquet
+  tag: ncaa_wbb_metric_curves
+  id_int64: [entity_id, team_id]
+  min_season: 2019
+  notes: "Field-goal percentage by shot distance in women's college basketball: one row per (league, team or player; distance bucket), built by sportsdataverse.analytics.metric_curves.metric_curves from the stats.ncaa.org shot charts (load_ncaa_wbb_shots). A team row's entity_id and a player row's team_id are ESPN team ids. A player row's entity_id is the stats.ncaa.org player id, which is new every season: ncaa_player_id in load_wbb_player_crosswalk maps it to ESPN. All ids are cast to Int64. Season is the ending year, so 2026 is 2025-26."
+  example_args:
+    seasons: 2026
 - fn: load_ncaa_wbb_shots
   league: wbb
   base: sdv_releases
@@ -3351,7 +3522,23 @@ loaders:
   base: sdv_releases
   url: mlb_parks/mlb_park_dimensions.parquet
   tag: mlb_parks
-  notes: "One season-less file, seasons 2001 on: one row per MLB venue per season (regular-season, spring-training, neutral and international sites) from the MLB Stats API venues endpoint, with fence distances in feet at MLB's seven markers, capacity, turf, roof, azimuth, elevation and coordinates as of that season. venue_id is a string (the MLB Stats API venue id, venue.id in game feeds); venue_name is the name in use that season. The API lags or misses some fence moves: cited corrections (Camden Yards, Petco Park, T-Mobile Park, Comerica Park, 2022 Rate Field and Progressive Field) are applied and described in notes, which is null on uncorrected rows."
+  notes: "One season-less file, seasons 2001 on: one row per MLB venue per season (regular-season, spring-training, neutral and international sites) from the MLB Stats API venues endpoint, with fence distances in feet at MLB's seven markers, capacity, turf, roof, azimuth, elevation and coordinates as of that season. venue_id is the MLB Stats API venue id (venue.id in game feeds), a whole number as in load_mlb_schedule; venue_name is the name in use that season. The API lags or misses some fence moves: cited corrections (Camden Yards, Petco Park, T-Mobile Park, Comerica Park, 2022 Rate Field and Progressive Field) are applied and described in notes, which is null on uncorrected rows."
+# --- venues: every ESPN venue with a location, elevation and time zone (sportsdataverse/sdv-reference-data). One
+# season-less, cross-league table, so it lives in the ``venues`` package, not in a league's. ---
+- fn: load_espn_venues
+  league: venues
+  base: sdv_releases
+  url: venues/espn_venues.parquet
+  tag: venues
+  id_int64: [venue_id]
+  notes: "One season-less file: one row per ESPN venue that an NBA, WNBA, NFL, NHL, college football or college basketball schedule names. Hand-written loader: `venues/venues_loaders.py`."
+- fn: load_game_locations
+  league: venues
+  base: sdv_releases
+  url: game_locations/{league}_game_locations_{season}.parquet
+  tag: game_locations
+  min_season: 2001
+  notes: "One file per league (nba, wnba, mbb, wbb, cfb, nfl, nhl, mlb) and season: team_game_locations over the league's whole schedule, one row per team and game, built by `tools/build_game_locations.py`; the season being played is rebuilt daily. First seasons: 2001 cfb and mlb, 2002 nba, wnba and mbb, 2006 nfl, 2011 nhl, 2012 wbb. Hand-written loader: `venues/venues_loaders.py`."
 # Lane G (2026-12-15): release tags no loader read before. NFL entries are docs metadata for the
 # hand-written loaders in nfl/nfl_loaders.py (on_missing: raise).
 - fn: load_cfb_defense_vs_position
@@ -4037,6 +4224,15 @@ loaders:
   notes: One row per qualified shooter per season type from stats.nba.com's shotqualityleaders endpoint (nba.com's Inside the Game shot difficulty page), built by hoopR-nba-stats-data stage 21. The endpoint
     filters to qualified players server-side (134 players in the 2026-27 asset), so a missing player was below the bar, not untracked. Assets exist for END years 2026-2027, so seasons 2025-2026 (2025-26
     and 2026-27); nba.com serves no earlier season, and a season with no asset is skipped. Ids are returned as published (no casts).
+- fn: load_nba_stats_team_strength
+  league: nba
+  base: sdv_releases
+  url: nba_stats_team_strength/team_strength_{season + 1}.parquet
+  tag: nba_stats_team_strength
+  min_season: 1996
+  notes: "One row per (season, team), regular season only: possession-adjusted offensive, defensive and net ratings (a ridge regression with a home-court term), strength of schedule and of victory, pace and the four factors for and against, built by sportsdataverse.nba.nba_team_strength from the NBA Stats possessions and schedules. Every metric carries _rank (1 = best), _pct (percentile) and _n (its sample). season is the END year, so load_nba_stats_team_strength(2025) returns season 2026. The current season is as of the last nightly refresh."
+  example_args:
+    seasons: 2025
 - fn: load_nba_stats_zone_defense
   league: nba
   base: sdv_releases
@@ -4061,6 +4257,15 @@ loaders:
     columns and slugs match load_nba_stats_shot_quality. Published for seasons 2025-2026 (calendar-year seasons; earlier seasons answer HTTP 500), regular season and playoffs; a season with no asset is
     skipped. Unlike the NBA table, avg_rotation_degrees is filled (regular season) and fg2m_rank is unreliable; the tracking averages have no published unit and may change scale between seasons. Ids are
     returned as published (no casts).
+- fn: load_wnba_stats_team_strength
+  league: wnba
+  base: sdv_releases
+  url: wnba_stats_team_strength/team_strength_{season}.parquet
+  tag: wnba_stats_team_strength
+  min_season: 1997
+  notes: "One row per (season, team), regular season only: possession-adjusted offensive, defensive and net ratings (a ridge regression with a home-court term), strength of schedule and of victory, pace and the four factors for and against, built by sportsdataverse.wnba.wnba_team_strength from the WNBA Stats possessions and schedules. Every metric carries _rank (1 = best), _pct (percentile) and _n (its sample). season is the calendar year. The current season is as of the last nightly refresh."
+  example_args:
+    seasons: 2026
 - fn: load_mlb_depth_charts
   league: mlb
   base: sdv_releases
@@ -4167,3 +4372,218 @@ loaders:
     team id (team_id_source espn on every row), mapped from USCHO''s team slug by sdv-reference-data''s curated/ncaa_hockey_espn_teams.csv; usually the school id, but some newer programs have one id per
     gender (LIU: women 2341, men 110133). season is the ENDING year (2026 = the 2025-26 season); seasons 1999-2027 (1999 and 2000, before the 2001 start of the NCAA women''s championship, are the top level
     the builder treats as D-I), and 2021 (2020-21) holds only the 30 teams USCHO''s standings list that season.'
+- fn: load_soccer_world_cup_matches
+  league: soccer
+  base: sdv_releases
+  url: soccer_world_cup/matches.parquet
+  tag: soccer_world_cup
+  notes: 'One season-less file: every men''s World Cup match, 1930 to 2026 (1,068), one row per match with ESPN''s game_id and team ids, half-time, 90-minute and final scores, shootouts, stage and stadium.
+    From openfootball (CC0); nothing but the ids comes from ESPN.'
+- fn: load_soccer_world_cup_goals
+  league: soccer
+  base: sdv_releases
+  url: soccer_world_cup/goals.parquet
+  tag: soccer_world_cup
+  notes: 'One season-less file: every goal in play at the men''s World Cup, 1930 to 2026 (3,028), with the official minute, scorer, penalty and own-goal flags. Shootout kicks are in load_soccer_world_cup_shootouts.
+    From openfootball (CC0).'
+- fn: load_soccer_world_cup_lineups
+  league: soccer
+  base: sdv_releases
+  url: soccer_world_cup/lineups.parquet
+  tag: soccer_world_cup
+  notes: 'One season-less file: every player who took the field at the men''s World Cup, 1930 to 2026, with the minutes they came on and went off. Known gaps in the source: 10 South Korea starters against
+    Turkey in 1954, and no row for Pierre Littbarski against Colombia in 1990; about a third of 1994 substitution minutes run a minute or two low. From openfootball (CC0).'
+- fn: load_soccer_world_cup_bookings
+  league: soccer
+  base: sdv_releases
+  url: soccer_world_cup/bookings.parquet
+  tag: soccer_world_cup
+  notes: 'One season-less file: every card at the men''s World Cup, 1930 to 2026, one row per card. Known gap in the source: Josip Šimunić (Croatia v Australia, 2006) has one yellow, not his three
+    and the dismissal. From openfootball (CC0).'
+- fn: load_soccer_world_cup_shootouts
+  league: soccer
+  base: sdv_releases
+  url: soccer_world_cup/shootouts.parquet
+  tag: soccer_world_cup
+  notes: 'One season-less file: every penalty shootout kick at the men''s World Cup, 1982 to 2026, in order, with the running score. From openfootball (CC0).'
+- fn: load_soccer_world_cup_referees
+  league: soccer
+  base: sdv_releases
+  url: soccer_world_cup/referees.parquet
+  tag: soccer_world_cup
+  notes: 'One season-less file: the officials of every men''s World Cup match, 1930 to 2026 (one per match in 2026). From openfootball (CC0).'
+- fn: load_soccer_world_cup_squads
+  league: soccer
+  base: sdv_releases
+  url: soccer_world_cup/squads.parquet
+  tag: soccer_world_cup
+  notes: 'One season-less file: every men''s World Cup squad and head coach, 1930 to 2026, with shirt number, position, birth date, club and caps where the source has them. Two North Korea players of
+    2010 share the name PAK Nam Chol: tell them apart by shirt_number. From openfootball (CC0).'
+- fn: load_soccer_world_cup_stadiums
+  league: soccer
+  base: sdv_releases
+  url: soccer_world_cup/stadiums.parquet
+  tag: soccer_world_cup
+  notes: 'One season-less file: the stadiums of every men''s World Cup, 1930 to 2026, one row per stadium and tournament, with capacity and coordinates from 2014 on. From openfootball (CC0).'
+- fn: load_mlb_lahman_people
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/people.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: every person in the database, with birth, death, size, hands and career dates, and their Retrosheet and Baseball Reference ids. For MLB player ids, join load_mlb_chadwick_register() with left_on=''retro_id'', right_on=''key_retro''. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_teams
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/teams.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per team and season, 1871 on, with standings, team batting, pitching and fielding totals, attendance and park factors. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_teams_franchises
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/teams_franchises.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per franchise, tying together the team ids it has used. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_teams_half
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/teams_half.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: team records by half for the split seasons, 1892 to 1981. Negro League rows cover only the half''s first-place team, without a record. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_parks
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/parks.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per major league ballpark. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_home_games
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/home_games.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per team, season and ballpark: home games played there, with dates and attendance. AL, NL, FL and the 19th-century leagues, without the Negro Leagues. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_batting
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/batting.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per player, season and stint with a team, 1871 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_pitching
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/pitching.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per pitcher, season and stint with a team, 1871 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_fielding
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/fielding.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per player, season, stint and position, 1871 on. Outfield positions are one row, OF: see load_mlb_lahman_fielding_of_split. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_fielding_of
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/fielding_of.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: games by outfield position, 1871 to 1955, without the Negro Leagues. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_fielding_of_split
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/fielding_of_split.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: fielding at LF, CF and RF, 1891 on, for the seasons in which the position is known: AL and NL from 1954, Negro Leagues and independent teams 1891 to 1948. For earlier AL and NL seasons see load_mlb_lahman_fielding_of. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_appearances
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/appearances.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per player, season and team: games at each position. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_managers
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/managers.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per manager, team and season, in order of service. A few Negro League teams have no known manager. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_managers_half
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/managers_half.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: manager records by half for the split seasons, 1892 to 1981. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_batting_post
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/batting_post.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: postseason batting, one row per player, team and round, 1884 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_pitching_post
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/pitching_post.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: postseason pitching, one row per pitcher, team and round, 1884 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_fielding_post
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/fielding_post.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: postseason fielding, one row per player, team, round and position, 1903 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_series_post
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/series_post.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per postseason series, 1884 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_all_star
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/all_star.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: All-Star rosters, 1933 on, East-West and other Negro League All-Star games included. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_awards_players
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/awards_players.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: awards won by players: MVP, Cy Young, Gold Glove, Silver Slugger, player of the week and many more. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_awards_managers
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/awards_managers.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: awards won by managers. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_awards_share_players
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/awards_share_players.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: voting results for player awards, one row per candidate. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_awards_share_managers
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/awards_share_managers.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: voting results for manager awards, one row per candidate. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_hall_of_fame
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/hall_of_fame.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: Hall of Fame voting, one row per candidate and ballot, 1936 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_college_playing
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/college_playing.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: the colleges players played for. Seasons end in 2014; colleges of Negro League players have no year. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_schools
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/schools.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: one row per college. load_mlb_lahman_college_playing uses all but 165 of the 1,287. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
+- fn: load_mlb_lahman_salaries
+  league: mlb
+  base: sdv_releases
+  url: mlb_lahman/salaries.parquet
+  tag: mlb_lahman
+  notes: 'One season-less file: player salaries by season, 1985 to 2016, where the source stopped. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.'
