@@ -31,7 +31,7 @@ sidebar_position: 2
 
 # `mma` — Core API
 
-24 endpoints on `sdv.mma`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+27 endpoints on `sdv.mma`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
 
 ## `espnMmaPlayerCore`
 
@@ -91,6 +91,48 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 ```js
 await sdv.mma.espnMmaPlayerEventlog({ athlete_id: '4049391' });
 // snake_case alias (py/R parity): sdv.mma.espn_mma_player_eventlog(...)
+```
+
+## `espnMmaPlayerRecord`
+
+MMA — player record (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/athletes/{athlete_id}/records`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — ESPN fighter id, as `fighter_1_id` gives it |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_mma_record`):
+
+| col_name | type | description |
+|---|---|---|
+| `athlete_id` | character | ESPN athlete id of the fighter asked for. |
+| `record_type` | character | ESPN record type (e.g. "total"). |
+| `record_name` | character | Name of the record (e.g. "Overall"). |
+| `record` | character | Wins, losses and draws as ESPN writes them (e.g. "10-1-0"). |
+| `win_percentage` | numeric | Share of bouts won, from 0 to 1. |
+| `wins` | integer | Bouts the fighter has won, in the record named by the row. |
+| `losses` | integer | Bouts the fighter has lost, in the record named by the row. |
+| `draws` | integer | Bouts the fighter has drawn, in the record named by the row. |
+| `no_contests` | integer | Bouts ruled a no contest. |
+| `ko_tko_wins` | integer | Wins by knockout or technical knockout; part of wins. |
+| `ko_tko_losses` | integer | Losses by knockout or technical knockout; part of losses. |
+| `submission_wins` | integer | Wins by submission; part of wins. |
+| `submission_losses` | integer | Losses by submission; part of losses. |
+| `title_wins` | integer | Title bouts won. |
+| `title_losses` | integer | Title bouts lost. |
+| `title_draws` | integer | Title bouts drawn. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.mma.espnMmaPlayerRecord({ athlete_id: '…' });
+// snake_case alias (py/R parity): sdv.mma.espn_mma_player_record(...)
 ```
 
 ## `espnMmaGame`
@@ -202,6 +244,49 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 ```js
 await sdv.mma.espnMmaGameCompetition({ event_id: '600061400', cid: '401913646' });
 // snake_case alias (py/R parity): sdv.mma.espn_mma_game_competition(...)
+```
+
+## `espnMmaGameCompetitions`
+
+MMA — game competitions (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one fight card, from the scoreboard's `event_id` |
+| `limit` | `limit` | no | `number \| string` — Competitions per page; default `1000` |
+| `page` | `page` | no | `number \| string` — Page of the competitions, from 1; default `1` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_mma_bouts`):
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | ESPN event id of the card. |
+| `bout_id` | character | ESPN competition id of the bout; the wrappers' cid argument. |
+| `bout_date` | character | Scheduled start of the bout as ESPN sends it (ISO 8601, UTC). |
+| `match_number` | integer | Place on the card counted from the top: 1 is the main event. |
+| `card_segment` | character | Part of the card (e.g. "Main Card", "Prelims"). |
+| `description` | character | Scheduled format (e.g. "5 Rnd (5-5-5-5-5)"). |
+| `weight_class_id` | character | ESPN id of the weight class. |
+| `weight_class` | character | Weight class (e.g. "Heavyweight"). |
+| `scheduled_rounds` | integer | Rounds the bout is scheduled for. |
+| `round_seconds` | integer | Length of a round in seconds. |
+| `fighter_1_id` | character | ESPN athlete id of the first fighter ESPN lists. |
+| `fighter_2_id` | character | ESPN athlete id of the second fighter ESPN lists. |
+| `winner` | integer | Fighter who won: 1 for the fighter_1 columns, 2 for fighter_2. Null before a result, and for a draw or a no contest. |
+| `venue_id` | character |  |
+| `venue` | character | Full name of the arena the bout is held in. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.mma.espnMmaGameCompetitions({ event_id: '600061400' });
+// snake_case alias (py/R parity): sdv.mma.espn_mma_game_competitions(...)
 ```
 
 ## `espnMmaGameTeam`
@@ -528,6 +613,44 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 ```js
 await sdv.mma.espnMmaLeagueRoot({ league: 'ufc' });
 // snake_case alias (py/R parity): sdv.mma.espn_mma_league_root(...)
+```
+
+## `espnMmaSeasonPlayerEventlog`
+
+MMA — season player eventlog (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22). |
+| `{season}` | `season` | yes | `number \| string` — Season (YYYY) |
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — ESPN fighter id |
+| `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_athlete_eventlog`):
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season year (from the payload `$ref`) |
+| `event_id` | character | ESPN event/game id |
+| `competition_id` | character | ESPN competition id |
+| `team_id` | character | ESPN team id |
+| `played` | logical | Whether the athlete played in the game |
+| `event_ref` | character | Core v2 `$ref` URL of the event |
+| `competition_ref` | character | Core v2 `$ref` URL of the competition |
+| `statistics_ref` | character | Core v2 `$ref` URL of the statistics resource |
+| `count` | integer | Total games in the event log (all pages) |
+| `page_count` | integer | Number of pages in the event log (pass `page` for the rest) |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.mma.espnMmaSeasonPlayerEventlog({ season: 2026, athlete_id: '4049391' });
+// snake_case alias (py/R parity): sdv.mma.espn_mma_season_player_eventlog(...)
 ```
 
 ## `espnMmaSeasonPlayers`

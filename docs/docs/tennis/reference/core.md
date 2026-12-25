@@ -31,7 +31,7 @@ sidebar_position: 2
 
 # `tennis` — Core API
 
-21 endpoints on `sdv.tennis`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+29 endpoints on `sdv.tennis`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
 
 ## `espnTennisPlayerCareerStats`
 
@@ -271,6 +271,56 @@ await sdv.tennis.espnTennisGameCompetition({ event_id: '189-2026', cid: '182677'
 // snake_case alias (py/R parity): sdv.tennis.espn_tennis_game_competition(...)
 ```
 
+## `espnTennisGameCompetitions`
+
+TENNIS — game competitions (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open) |
+| `limit` | `limit` | no | `number \| string` — Matches per page; a major has about 325 per tour; default `1000` |
+| `page` | `page` | no | `number \| string` — Page of the matches, from 1; default `1` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_tennis_matches`):
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | ESPN event id, the tournament in one season, as text: "\<tournament id\>-\<season\>" (e.g. "189-2026"). |
+| `tournament_id` | character | ESPN tournament id, the same every season (e.g. 189, the US Open); the number event_id starts with. |
+| `match_id` | character | ESPN competition id of the match; the wrappers' cid argument. |
+| `match_date` | character | Scheduled start of the match as ESPN sends it (ISO 8601, UTC). |
+| `time_valid` | logical | False when match_date is a placeholder because the start time is not set. |
+| `draw` | character | Draw the match belongs to: "mens-singles", "womens-singles", "mens-doubles", "womens-doubles" or "mixed-doubles". Majors through the 2010s also have junior and senior draws (e.g. "boys-singles"). |
+| `round_id` | character | ESPN's number for the round (e.g. 11 for the first qualifying round). |
+| `round` | character | Round name (e.g. "Round of 16", "Qualifying Final"). |
+| `venue` | character | City and country of the tournament, as ESPN writes them (e.g. "New York, USA"). |
+| `court` | character | Court the match is assigned to (e.g. "Court 5"); null when ESPN names none. |
+| `winner` | integer | Side that won: 1 for the player_1 columns, 2 for player_2. Null before a result, and for the few walkovers ESPN completes without flagging a winner (score names one). |
+| `score` | character | Result in one line, winner first (e.g. "Aneta Kucmova (CZE) bt Min Liu (CHN) 6-2 6-4"); it ends "ret" for a retirement and "w/o" for a walkover. Null before a result. A few finished matches from the 2010s keep a mid-match line ("leads 6-1 5-1"). |
+| `player_1_id` | character | ESPN athlete id of the first side's player (the first of a doubles pair). Null while the side is undecided, and for a bye. |
+| `player_1_partner_id` | character | ESPN athlete id of the first side's second player in doubles; null in singles. |
+| `player_1_name` | character | Name of the first side's player, or of the pair in doubles. "TBD" while undecided, "Bye" for a bye. |
+| `player_1_seed` | integer | Seed of the first side in this draw; null when unseeded. |
+| `player_2_id` | character | ESPN athlete id of the second side's player (the first of a doubles pair). Null while the side is undecided, and for a bye. |
+| `player_2_partner_id` | character | ESPN athlete id of the second side's second player in doubles; null in singles. |
+| `player_2_name` | character | Name of the second side's player, or of the pair in doubles. "TBD" while undecided, "Bye" for a bye. |
+| `player_2_seed` | integer | Seed of the second side in this draw; null when unseeded. |
+| `count` | integer | Matches ESPN holds for the request across every page, the same on every row; more than the row count means this is one page of several. Null for a single match. |
+| `page_count` | integer | Pages the matches span at the requested limit, the same on every row; above 1 means rows are missing from this frame. Null for a single match. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.tennis.espnTennisGameCompetitions({ event_id: '…' });
+// snake_case alias (py/R parity): sdv.tennis.espn_tennis_game_competitions(...)
+```
+
 ## `espnTennisGameTeam`
 
 TENNIS — game team (ESPN sports.core.api.espn.com (core v2)).
@@ -479,6 +529,104 @@ await sdv.tennis.espnTennisLeagueRoot({ league: 'atp' });
 // snake_case alias (py/R parity): sdv.tennis.espn_tennis_league_root(...)
 ```
 
+## `espnTennisSeasonPlayer`
+
+TENNIS — season player (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/athletes/{athlete_id}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
+| `{season}` | `season` | yes | `number \| string` — Season (YYYY) |
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — ESPN athlete id |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 2 leagues (`tennis`, `racing`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.tennis.espnTennisSeasonPlayer({ season: '…', athlete_id: '…' });
+// snake_case alias (py/R parity): sdv.tennis.espn_tennis_season_player(...)
+```
+
+## `espnTennisSeasonPlayerEventlog`
+
+TENNIS — season player eventlog (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
+| `{season}` | `season` | yes | `number \| string` — Season (YYYY) |
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — ESPN athlete id |
+| `page` | `page` | no | `number \| string` — the page of a paginated Core v2 list (1-based) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_tennis_eventlog`):
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season of the log, read from the payload's link. |
+| `event_id` | character | ESPN event id, the tournament in one season, as text: "\<tournament id\>-\<season\>" (e.g. "189-2026"). |
+| `tournament_id` | character | ESPN tournament id, the same every season (e.g. 189, the US Open); the number event_id starts with. |
+| `match_id` | character | ESPN competition id of the match; the wrappers' cid argument. |
+| `competitor_id` | character | ESPN competitor id as text, the wrappers' team_id argument: the player's id, or both ids joined for a doubles pair ("1627-2695"). |
+| `player_id` | character | ESPN athlete id of the player the log belongs to. |
+| `partner_id` | character | ESPN athlete id of the doubles partner; null for a singles match. |
+| `played` | logical | True when ESPN records the player as having played the match. |
+| `count` | integer | Matches in the log across every page, the same on every row; ESPN sends 25 a page. |
+| `page_count` | integer | Pages the log spans, the same on every row; above 1 means rows are missing from this frame (pass params=\{'page': 2\}). |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.tennis.espnTennisSeasonPlayerEventlog({ season: '…', athlete_id: '…' });
+// snake_case alias (py/R parity): sdv.tennis.espn_tennis_season_player_eventlog(...)
+```
+
+## `espnTennisSeasonPlayerStatistics`
+
+TENNIS — season player statistics (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types/{season_type}/athletes/{athlete_id}/statistics`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
+| `{season}` | `season` | yes | `number \| string` — Season (YYYY) |
+| `{season_type}` | `season_type` | yes | `number \| string` — Season phase; tennis has one, 2 |
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — ESPN athlete id, e.g. from the rankings |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_athlete_career_stats`):
+
+| col_name | type | description |
+|---|---|---|
+| `athlete_id` | character | ESPN athlete id |
+| `split_name` | character | Statistics split name (e.g. "All Splits") |
+| `category_name` | character | Stat category name (e.g. offensive, defensive) |
+| `stat_name` | character | Stat name |
+| `stat_abbreviation` | character | Stat abbreviation |
+| `stat_value` | double | Stat value |
+| `stat_display_value` | character | Stat value as ESPN displays it |
+| `stat_description` | character | Stat description |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.tennis.espnTennisSeasonPlayerStatistics({ season: '…', season_type: '…', athlete_id: '…' });
+// snake_case alias (py/R parity): sdv.tennis.espn_tennis_season_player_statistics(...)
+```
+
 ## `espnTennisSeasonPlayers`
 
 TENNIS — season players (ESPN sports.core.api.espn.com (core v2)).
@@ -604,6 +752,45 @@ await sdv.tennis.espnTennisSeasonTypes({ season: 2026 });
 // snake_case alias (py/R parity): sdv.tennis.espn_tennis_season_types(...)
 ```
 
+## `espnTennisSeasonWeekRanking`
+
+TENNIS — season week ranking (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings/{ranking_id}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
+| `{season}` | `season` | yes | `number \| string` — Season (YYYY) |
+| `{season_type}` | `season_type` | yes | `number \| string` — Season phase; tennis has one, 2 |
+| `{week}` | `week` | yes | `number \| string` — Week of the season, from 1. A week with no new list is a 404 |
+| `{ranking_id}` | `ranking_id` | yes | `number \| string` — ESPN ranking id: 1 for `atp`, 2 for `wta` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_tennis_week_ranking`):
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season of the ranking. |
+| `week` | integer | Week of the season the ranking belongs to. |
+| `ranking_id` | character | ESPN ranking id: 1 for the ATP singles ranking, 2 for the WTA one. |
+| `ranking_name` | character | Ranking name ("ATP" or "WTA"). |
+| `last_updated` | character | When ESPN last updated the ranking (ISO 8601, UTC). |
+| `rank` | integer | Place in the ranking, 1 the best. |
+| `previous_rank` | integer | Place in the ranking before this update. |
+| `points` | numeric | Ranking points. |
+| `trend` | character | Places gained or lost since the last update, as ESPN writes it (e.g. "+2"); "-" for no change. |
+| `player_id` | character | ESPN athlete id of the ranked player. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.tennis.espnTennisSeasonWeekRanking({ season: '…', season_type: '…', week: '…', ranking_id: '…' });
+// snake_case alias (py/R parity): sdv.tennis.espn_tennis_season_week_ranking(...)
+```
+
 ## `espnTennisSeasons`
 
 TENNIS — seasons (ESPN sports.core.api.espn.com (core v2)).
@@ -629,6 +816,94 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 ```js
 await sdv.tennis.espnTennisSeasons({ league: 'atp' });
 // snake_case alias (py/R parity): sdv.tennis.espn_tennis_seasons(...)
+```
+
+## `espnTennisTournament`
+
+TENNIS — tournament (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments/{tournament_id}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
+| `{tournament_id}` | `tournament_id` | yes | `number \| string` — ESPN tournament id, the same every season (189 is the US Open); `event_id` starts with it |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 1 league (`tennis`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.tennis.espnTennisTournament({ tournament_id: '…' });
+// snake_case alias (py/R parity): sdv.tennis.espn_tennis_tournament(...)
+```
+
+## `espnTennisTournamentSeason`
+
+TENNIS — tournament season (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments/{tournament_id}/seasons/{season}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
+| `{tournament_id}` | `tournament_id` | yes | `number \| string` — ESPN tournament id, the same every season (189 is the US Open); `event_id` starts with it |
+| `{season}` | `season` | yes | `number \| string` — Season (YYYY) |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_tennis_tournament_season`):
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season of the edition. |
+| `event_id` | character | ESPN event id, the tournament in one season, as text: "\<tournament id\>-\<season\>" (e.g. "189-2026"). |
+| `tournament_id` | character | ESPN tournament id, the same every season (e.g. 189, the US Open); the number event_id starts with. |
+| `tournament_name` | character | Tournament name (e.g. "US Open"). |
+| `major` | logical | True for a Grand Slam tournament. |
+| `draw` | character | Draw the row describes: "mens-singles", "womens-singles", "mens-doubles", "womens-doubles" or "mixed-doubles". |
+| `champion_id` | character | ESPN athlete id of the champion (the first of a doubles pair). |
+| `champion_partner_id` | character | ESPN athlete id of the champion's doubles partner; null in singles. |
+| `runner_up_id` | character | ESPN athlete id of the losing finalist (the first of a doubles pair). |
+| `runner_up_partner_id` | character | ESPN athlete id of the losing finalist's doubles partner; null in singles. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.tennis.espnTennisTournamentSeason({ tournament_id: '…', season: '…' });
+// snake_case alias (py/R parity): sdv.tennis.espn_tennis_tournament_season(...)
+```
+
+## `espnTennisTournamentSeasons`
+
+TENNIS — tournament seasons (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments/{tournament_id}/seasons`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
+| `{tournament_id}` | `tournament_id` | yes | `number \| string` — ESPN tournament id, the same every season (189 is the US Open); `event_id` starts with it |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `200` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_items`):
+
+| col_name | type | description |
+|---|---|---|
+| `$ref` | character | Core v2 $ref URL to the resource |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.tennis.espnTennisTournamentSeasons({ tournament_id: '…' });
+// snake_case alias (py/R parity): sdv.tennis.espn_tennis_tournament_seasons(...)
 ```
 
 ## `espnTennisTournaments`

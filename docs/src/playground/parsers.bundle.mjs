@@ -5374,14 +5374,21 @@ var refPart = (node, segment) => refUrl(node)?.match(new RegExp(`/${segment}/([^
 var refInt = (node, segment) => intText(refPart(node, segment));
 var twoSides = (match) => objects(match.competitors).filter((c) => c.order === 1 || c.order === 2);
 var sideOf = (sides, n) => dict(sides.filter((c) => c.order === n).at(-1));
+function sideRow(sides, n, render) {
+  const row = {};
+  for (const side of [{}, ...sides.filter((c) => c.order === n)]) {
+    for (const [col, v] of Object.entries(render(side, n))) if (v !== void 0 || !(col in row)) row[col] = v ?? null;
+  }
+  return row;
+}
 var winnerSide = (sides) => sides.find((c) => c.winner === true)?.order ?? null;
 var statusName = (node) => dict(dict(node.status).type).name ?? null;
-function pageInfo(envelope2, returned, what) {
+function pageInfo(envelope2, returned, what, paged = true) {
   const pages = intCell(envelope2.pageCount);
   const index = intCell(envelope2.pageIndex);
   if (returned && pages !== null && index !== null && index < pages) {
     warn2(
-      `ESPN returned page ${index} of ${pages} (${returned} of ${envelope2.count ?? "?"} ${what}); pass { page: n } to fetch the rest`,
+      `ESPN returned page ${index} of ${pages} (${returned} of ${envelope2.count ?? "?"} ${what}); ` + (paged ? "pass { page: n } to fetch the rest" : "this wrapper takes no page param"),
       ESPN_PAGE_TRUNCATED_CODE
     );
   }
@@ -5407,7 +5414,7 @@ function mmaFighter(fighter, side) {
     [`${col}_name`]: label(athlete.displayName),
     [`${col}_country`]: label(dict(athlete.flag).alt),
     [`${col}_record`]: label(objects(fighter.records).find((r) => r.type === "total")?.summary),
-    ...Object.fromEntries([1, 2, 3].map((n) => [`${col}_judge_${n}`, intCell(judges[n - 1]?.value)]))
+    ...Object.fromEntries([1, 2, 3].map((n) => [`${col}_judge_${n}`, judges[n - 1] && intCell(judges[n - 1].value)]))
   };
 }
 function parse_mma_scoreboard(payload) {
@@ -5444,8 +5451,8 @@ function parse_mma_scoreboard(payload) {
         venue_state: label(address.state),
         venue_country: label(address.country),
         broadcast: label(bout.broadcast),
-        ...mmaFighter(sideOf(fighters, 1), 1),
-        ...mmaFighter(sideOf(fighters, 2), 2)
+        ...sideRow(fighters, 1, mmaFighter),
+        ...sideRow(fighters, 2, mmaFighter)
       };
     })
   );
@@ -5493,7 +5500,11 @@ function parse_mma_fights(payload) {
   const node = dict(payload);
   const athlete = dict(node.athlete);
   const bouts = dict(node.eventsMap);
-  const uids = Array.isArray(node.events) ? node.events.filter((u) => typeof u === "string" && bouts[u]) : [];
+  const known = (uid) => {
+    const bout = typeof uid === "string" && Object.hasOwn(bouts, uid) ? bouts[uid] : null;
+    return Boolean(bout) && (typeof bout !== "object" || Object.keys(bout).length > 0);
+  };
+  const uids = Array.isArray(node.events) ? node.events.filter(known) : [];
   return uids.map((uid) => {
     const bout = dict(bouts[uid]);
     const opponent = dict(bout.opponent);
@@ -5584,7 +5595,7 @@ function parse_racing_scoreboard(payload) {
 function parse_racing_results(payload) {
   const node = dict(payload);
   const items = objects(node.items);
-  if (items.length) pageInfo(node, items.length, "rows");
+  if (items.length) pageInfo(node, items.length, "rows", Array.isArray(items[0].competitors));
   const sessions = items.length ? items : objects(node.competitions);
   return (sessions.length || !node.$ref ? sessions : [node]).flatMap((entry) => {
     const listed = Array.isArray(entry.competitors);
@@ -5616,7 +5627,8 @@ var RACING_TOTALS = new Map([
 ]);
 function racePoints(stat) {
   const shown = label(String(stat.displayValue ?? "").replace(/,/g, ""));
-  return num(stat.value) ?? (shown === null ? null : num(Number(shown)));
+  const points = shown !== null && /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(shown) ? num(Number(shown)) : null;
+  return num(stat.value) ?? points;
 }
 function parse_racing_standings(payload) {
   const node = dict(payload);
@@ -5662,13 +5674,14 @@ function parse_racing_standings_table(payload) {
   const node = dict(payload);
   return widen(
     objects(node.standings).map((entry) => {
+      const team = refInt(entry.team, "teams");
       const keys = {
         season: intCell(refPart(node, "seasons")),
         season_type: intCell(refPart(node, "types")),
         table_id: intText(node.id),
         table: label(node.displayName),
         athlete_id: refInt(entry.athlete, "athletes"),
-        team_id: refInt(entry.team, "teams") ?? refInt(entry.manufacturer, "manufacturers")
+        team_id: team !== null && team !== "0" ? team : refInt(entry.manufacturer, "manufacturers")
       };
       const stats = {};
       for (const stat of objects(entry.records).flatMap((r) => objects(r.stats))) {
@@ -5755,8 +5768,8 @@ function tennisScoreboardSide(side, n) {
     [`${col}_partner_country`]: label(dict(second.flag).alt),
     [`${col}_seed`]: intCell(dict(side.curatedRank).current),
     [`${col}_sets_won`]: lines.length ? lines.filter((l) => l.winner === true).length : null,
-    ...Object.fromEntries(TENNIS_SETS2.map((s) => [`${col}_set_${s}`, intCell(lines[s - 1]?.value)])),
-    ...Object.fromEntries(TENNIS_SETS2.map((s) => [`${col}_set_${s}_tiebreak`, intCell(lines[s - 1]?.tiebreak)]))
+    ...Object.fromEntries(TENNIS_SETS2.map((s) => [`${col}_set_${s}`, lines[s - 1] && intCell(lines[s - 1].value)])),
+    ...Object.fromEntries(TENNIS_SETS2.map((s) => [`${col}_set_${s}_tiebreak`, lines[s - 1] && intCell(lines[s - 1].tiebreak)]))
   };
 }
 function parse_tennis_scoreboard(payload) {
@@ -5786,8 +5799,8 @@ function parse_tennis_scoreboard(payload) {
           winner: winnerSide(sides),
           score: tennisScore(match),
           broadcast: label(match.broadcast),
-          ...tennisScoreboardSide(sideOf(sides, 1), 1),
-          ...tennisScoreboardSide(sideOf(sides, 2), 2)
+          ...sideRow(sides, 1, tennisScoreboardSide),
+          ...sideRow(sides, 2, tennisScoreboardSide)
         };
       })
     )

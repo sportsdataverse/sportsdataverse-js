@@ -1948,8 +1948,8 @@ function writtenLeagueGroups(league, wrappers) {
   const groups = [];
   for (const g of REFERENCE_FAMILY_GROUPS) {
     const rows = applicable.filter(
-      // golf-scope wrappers (golf leaderboard) sit with the universal ones of their family
-      (w) => (w.scope === "universal" || w.scope === "golf") && g.families.includes(w.family)
+      // a sport's own wrappers (golf leaderboard, MMA fights) sit with the universal ones of their family
+      (w) => w.scope !== "ncaa" && g.families.includes(w.family)
     );
     if (rows.length) groups.push({ ...g, rows });
   }

@@ -1,0 +1,50 @@
+{
+ "standings": {
+  "season": 2026,
+  "entries": [
+   {
+    "athlete": {
+     "id": "21"
+    },
+    "stats": [
+     {
+      "name": "points",
+      "displayValue": "1,025.5"
+     },
+     {
+      "name": "AAA",
+      "displayValue": "0x10",
+      "id": "1"
+     },
+     {
+      "name": "BBB",
+      "displayValue": " ",
+      "id": "2"
+     },
+     {
+      "name": "CCC",
+      "displayValue": "-",
+      "id": "3"
+     },
+     {
+      "name": "DDD",
+      "displayValue": "1e1",
+      "id": "4"
+     }
+    ]
+   },
+   {
+    "athlete": {
+     "id": "22"
+    },
+    "stats": [
+     {
+      "name": "AAA",
+      "displayValue": "25",
+      "id": "1"
+     }
+    ]
+   }
+  ]
+ }
+}

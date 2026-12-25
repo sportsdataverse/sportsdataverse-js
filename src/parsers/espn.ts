@@ -2044,18 +2044,33 @@ const refInt = (node: any, segment: string): string | null => intText(refPart(no
 /** The `order` 1 and 2 competitors of a match or bout; ESPN has no home and away in these sports. */
 const twoSides = (match: any): any[] => objects(match.competitors).filter((c) => c.order === 1 || c.order === 2);
 const sideOf = (sides: any[], n: number): Record<string, any> => dict(sides.filter((c) => c.order === n).at(-1));
+/**
+ * Side `n`'s columns: null without one, and where ESPN repeats an `order` the later side's cells over the
+ * earlier's (sdv-py `row.update`). `render` leaves a cell `undefined` when the side has no such line at all.
+ */
+function sideRow(sides: any[], n: number, render: (side: any, n: number) => Record<string, any>): ParserRow {
+  const row: ParserRow = {};
+  for (const side of [{}, ...sides.filter((c) => c.order === n)]) {
+    for (const [col, v] of Object.entries(render(side, n))) if (v !== undefined || !(col in row)) row[col] = v ?? null;
+  }
+  return row;
+}
 /** 1 or 2, the side ESPN flags as the winner; null before a result, for a draw and for a no contest. */
 const winnerSide = (sides: any[]): number | null => sides.find((c) => c.winner === true)?.order ?? null;
 /** `status.type.name` (`STATUS_FINAL`). */
 const statusName = (node: any): string | null => dict(dict(node.status).type).name ?? null;
 
-/** A page envelope's `count` / `page_count`, warning when later pages hold more (sdv-py `_page`). */
-function pageInfo(envelope: any, returned: number, what: string): { count: number | null; page_count: number | null } {
+/**
+ * A page envelope's `count` / `page_count`, warning when later pages hold more (sdv-py `_page`). `paged`: the
+ * wrapper takes `page`, so the warning names it.
+ */
+function pageInfo(envelope: any, returned: number, what: string, paged = true): { count: number | null; page_count: number | null } {
   const pages = intCell(envelope.pageCount);
   const index = intCell(envelope.pageIndex);
   if (returned && pages !== null && index !== null && index < pages) {
     warn(
-      `ESPN returned page ${index} of ${pages} (${returned} of ${envelope.count ?? "?"} ${what}); pass { page: n } to fetch the rest`,
+      `ESPN returned page ${index} of ${pages} (${returned} of ${envelope.count ?? "?"} ${what}); ` +
+        (paged ? "pass { page: n } to fetch the rest" : "this wrapper takes no page param"),
       ESPN_PAGE_TRUNCATED_CODE
     );
   }
@@ -2083,7 +2098,7 @@ function mmaMethod(bout: any): string | null {
   return named.size === 1 ? [...named][0] : null;
 }
 
-function mmaFighter(fighter: any, side: number): ParserRow {
+function mmaFighter(fighter: any, side: number): Record<string, any> {
   const athlete = dict(fighter.athlete);
   const judges = objects(fighter.linescores).flatMap((line) => objects(line.linescores));
   const col = `fighter_${side}`;
@@ -2092,7 +2107,7 @@ function mmaFighter(fighter: any, side: number): ParserRow {
     [`${col}_name`]: label(athlete.displayName),
     [`${col}_country`]: label(dict(athlete.flag).alt),
     [`${col}_record`]: label(objects(fighter.records).find((r) => r.type === "total")?.summary),
-    ...Object.fromEntries([1, 2, 3].map((n) => [`${col}_judge_${n}`, intCell(judges[n - 1]?.value)])),
+    ...Object.fromEntries([1, 2, 3].map((n) => [`${col}_judge_${n}`, judges[n - 1] && intCell(judges[n - 1].value)])),
   };
 }
 
@@ -2137,8 +2152,8 @@ export function parse_mma_scoreboard(payload: any): ParserRow[] {
         venue_state: label(address.state),
         venue_country: label(address.country),
         broadcast: label(bout.broadcast),
-        ...mmaFighter(sideOf(fighters, 1), 1),
-        ...mmaFighter(sideOf(fighters, 2), 2),
+        ...sideRow(fighters, 1, mmaFighter),
+        ...sideRow(fighters, 2, mmaFighter),
       };
     })
   );
@@ -2206,7 +2221,12 @@ export function parse_mma_fights(payload: any): ParserRow[] {
   const node = dict(payload);
   const athlete = dict(node.athlete);
   const bouts = dict(node.eventsMap);
-  const uids: string[] = Array.isArray(node.events) ? node.events.filter((u: unknown) => typeof u === "string" && bouts[u]) : [];
+  // an own, non-empty entry (py's truth test: `{}` is no bout)
+  const known = (uid: unknown) => {
+    const bout = typeof uid === "string" && Object.hasOwn(bouts, uid) ? bouts[uid] : null;
+    return Boolean(bout) && (typeof bout !== "object" || Object.keys(bout).length > 0);
+  };
+  const uids: string[] = Array.isArray(node.events) ? node.events.filter(known) : [];
   return uids.map((uid): ParserRow => {
     const bout = dict(bouts[uid]);
     const opponent = dict(bout.opponent);
@@ -2321,7 +2341,8 @@ export function parse_racing_scoreboard(payload: any): ParserRow[] {
 export function parse_racing_results(payload: any): ParserRow[] {
   const node = dict(payload);
   const items = objects(node.items);
-  if (items.length) pageInfo(node, items.length, "rows");
+  // `event_competitions` items list their drivers and take `page`; `event_competitors` items are drivers and do not
+  if (items.length) pageInfo(node, items.length, "rows", Array.isArray(items[0].competitors));
   const sessions = items.length ? items : objects(node.competitions);
   return (sessions.length || !node.$ref ? sessions : [node]).flatMap((entry) => {
     const listed = Array.isArray(entry.competitors);
@@ -2357,7 +2378,9 @@ const RACING_TOTALS = new Map([
 /** A race's points: ESPN sends `"-"` (did not score or start) and `" "` (not run) with no value. */
 function racePoints(stat: any): number | null {
   const shown = label(String(stat.displayValue ?? "").replace(/,/g, ""));
-  return num(stat.value) ?? (shown === null ? null : num(Number(shown)));
+  // decimal text only: `Number` alone would read "0x10"
+  const points = shown !== null && /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(shown) ? num(Number(shown)) : null;
+  return num(stat.value) ?? points;
 }
 
 /**
@@ -2416,13 +2439,14 @@ export function parse_racing_standings_table(payload: any): ParserRow[] {
   const node = dict(payload);
   return widen(
     objects(node.standings).map((entry): [ParserRow, Record<string, number | null>] => {
+      const team = refInt(entry.team, "teams");
       const keys: ParserRow = {
         season: intCell(refPart(node, "seasons")),
         season_type: intCell(refPart(node, "types")),
         table_id: intText(node.id),
         table: label(node.displayName),
         athlete_id: refInt(entry.athlete, "athletes"),
-        team_id: refInt(entry.team, "teams") ?? refInt(entry.manufacturer, "manufacturers"),
+        team_id: team !== null && team !== "0" ? team : refInt(entry.manufacturer, "manufacturers"),
       };
       const stats: Record<string, number | null> = {};
       for (const stat of objects(entry.records).flatMap((r) => objects(r.stats))) {
@@ -2522,7 +2546,7 @@ function tennisPair(competitorId: any): [string | null, string | null] {
 /** ESPN's one-line result, winner first: `"(1) Alexander Zverev (GER) bt (8) Ben Shelton (USA) 6-3 ..."`. */
 const tennisScore = (match: any): string | null => objects(match.notes).map((n) => label(n.text)).find((t) => t !== null) ?? null;
 
-function tennisScoreboardSide(side: any, n: number): ParserRow {
+function tennisScoreboardSide(side: any, n: number): Record<string, any> {
   const [playerId, partnerId] = tennisPair(side.id);
   // Singles carry `athlete`; a doubles pair carries `roster.athletes` in the order of its joined id.
   const pair = objects(dict(side.roster).athletes);
@@ -2539,8 +2563,8 @@ function tennisScoreboardSide(side: any, n: number): ParserRow {
     [`${col}_partner_country`]: label(dict(second.flag).alt),
     [`${col}_seed`]: intCell(dict(side.curatedRank).current),
     [`${col}_sets_won`]: lines.length ? lines.filter((l) => l.winner === true).length : null,
-    ...Object.fromEntries(TENNIS_SETS.map((s) => [`${col}_set_${s}`, intCell(lines[s - 1]?.value)])),
-    ...Object.fromEntries(TENNIS_SETS.map((s) => [`${col}_set_${s}_tiebreak`, intCell(lines[s - 1]?.tiebreak)])),
+    ...Object.fromEntries(TENNIS_SETS.map((s) => [`${col}_set_${s}`, lines[s - 1] && intCell(lines[s - 1].value)])),
+    ...Object.fromEntries(TENNIS_SETS.map((s) => [`${col}_set_${s}_tiebreak`, lines[s - 1] && intCell(lines[s - 1].tiebreak)])),
   };
 }
 
@@ -2577,8 +2601,8 @@ export function parse_tennis_scoreboard(payload: any): ParserRow[] {
           winner: winnerSide(sides),
           score: tennisScore(match),
           broadcast: label(match.broadcast),
-          ...tennisScoreboardSide(sideOf(sides, 1), 1),
-          ...tennisScoreboardSide(sideOf(sides, 2), 2),
+          ...sideRow(sides, 1, tennisScoreboardSide),
+          ...sideRow(sides, 2, tennisScoreboardSide),
         };
       })
     )

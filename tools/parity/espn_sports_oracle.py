@@ -1,7 +1,8 @@
 """Regenerate test/fixtures/espn/{mma,racing,tennis}/oracle.json.gz: the output (every row and
 column) of sdv-py's own ESPN parsers for those sports on each real capture in the directory.
 
-A capture is named ``<league>.<endpoint short>[.<case>].json.gz``; the parser is the one sdv-py's
+A capture is named ``<league>.<endpoint short>[.<case>].json.gz`` (a synthetic payload,
+``<league>.<endpoint short>.synthetic_<case>.json``, is plain text to be readable); the parser is the one sdv-py's
 codegen gives that short on that sport (``_SPORT_PARSER_OVERRIDES``, also written to the oracle).
 
 test/parsers/espn-sports.test.js compares the JS parsers to it cell by cell. Run it with
@@ -47,13 +48,14 @@ def main() -> None:
     for sport in ("mma", "racing", "tennis"):
         module = importlib.import_module(f"sportsdataverse.{sport}.{sport}_espn_parsers")
         captures = {}
-        for path in sorted((ESPN / sport).glob("*.json.gz")):
+        for path in sorted((ESPN / sport).glob("*.json*")):
             if path.name == "oracle.json.gz":
                 continue
+            raw = path.read_bytes() if path.suffix == ".json" else gzip.decompress(path.read_bytes())
             parser = overrides[sport][path.name.split(".")[1]]
             with warnings.catch_warnings(record=True) as caught:
                 warnings.simplefilter("always")
-                df = getattr(module, parser)(json.loads(gzip.decompress(path.read_bytes())))
+                df = getattr(module, parser)(json.loads(raw))
             captures[path.name] = {
                 "parser": parser,
                 "columns": df.columns,

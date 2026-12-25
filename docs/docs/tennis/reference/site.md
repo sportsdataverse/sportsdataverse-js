@@ -31,7 +31,7 @@ sidebar_position: 1
 
 # `tennis` — Site API
 
-2 endpoints on `sdv.tennis`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+3 endpoints on `sdv.tennis`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
 
 ## `espnTennisNews`
 
@@ -163,6 +163,73 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 ```js
 await sdv.tennis.espnTennisScoreboard({ dates: '20260913' });
 // snake_case alias (py/R parity): sdv.tennis.espn_tennis_scoreboard(...)
+```
+
+## `espnTennisTourschedule`
+
+TENNIS — tourschedule (ESPN site.api.espn.com).
+
+**Endpoint URL:** `GET https://site.api.espn.com/apis/site/v2/sports/tennis/{league}/tourschedule`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
+| `season` | `season` | no | `number \| string` — Season (YYYY); omitted, the latest season ESPN lists, which can be one not yet played |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_tourschedule`):
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season of the calendar (e.g. 2026). |
+| `event_id` | character | ESPN event id, the tournament in one season, as text: "\<tournament id\>-\<season\>" (e.g. "189-2026"). |
+| `tournament_id` | character | ESPN tournament id, the same every season (e.g. 189, the US Open); the number event_id starts with. |
+| `event_name` | character | Tournament name (e.g. "ASB Classic"). |
+| `start_date` | character | First day of the tournament as ESPN sends it (ISO 8601, UTC). |
+| `end_date` | character | Last day of the tournament as ESPN sends it (ISO 8601, UTC). |
+| `location` | character | Host city and country; several places are joined with " / ". |
+| `major` | logical | True for a Grand Slam tournament. |
+| `event_status` | character | Tournament status name (e.g. "STATUS_FINAL"). |
+| `mens_singles_champion` | character | Men's singles champion. Null when the draw is not held or not finished. |
+| `mens_singles_champion_id` | character | ESPN athlete id of mens_singles_champion. |
+| `womens_singles_champion` | character | Women's singles champion. Null when the draw is not held or not finished. |
+| `womens_singles_champion_id` | character | ESPN athlete id of womens_singles_champion. |
+| `mens_doubles_champion` | character | Men's doubles champion, first player of the pair. Null when the draw is not held or not finished. |
+| `mens_doubles_champion_id` | character | ESPN athlete id of mens_doubles_champion. |
+| `mens_doubles_champion_partner` | character | Men's doubles champion, second player of the pair. |
+| `mens_doubles_champion_partner_id` | character | ESPN athlete id of mens_doubles_champion_partner. |
+| `womens_doubles_champion` | character | Women's doubles champion, first player of the pair. Null when the draw is not held or not finished. |
+| `womens_doubles_champion_id` | character | ESPN athlete id of womens_doubles_champion. |
+| `womens_doubles_champion_partner` | character | Women's doubles champion, second player of the pair. |
+| `womens_doubles_champion_partner_id` | character | ESPN athlete id of womens_doubles_champion_partner. |
+| `mixed_doubles_champion` | character | Mixed doubles champion, first player of the pair. Null when the draw is not held or not finished. |
+| `mixed_doubles_champion_id` | character | ESPN athlete id of mixed_doubles_champion. |
+| `mixed_doubles_champion_partner` | character | Mixed doubles champion, second player of the pair. |
+| `mixed_doubles_champion_partner_id` | character | ESPN athlete id of mixed_doubles_champion_partner. |
+| `mens_singles_defending_champion` | character | Men's singles defending champion (the previous edition's winner). Null when ESPN names none. |
+| `mens_singles_defending_champion_id` | character | ESPN athlete id of mens_singles_defending_champion. |
+| `womens_singles_defending_champion` | character | Women's singles defending champion (the previous edition's winner). Null when ESPN names none. |
+| `womens_singles_defending_champion_id` | character | ESPN athlete id of womens_singles_defending_champion. |
+| `mens_doubles_defending_champion` | character | Men's doubles defending champion (the previous edition's winner), first player of the pair. Null when ESPN names none. |
+| `mens_doubles_defending_champion_id` | character | ESPN athlete id of mens_doubles_defending_champion. |
+| `mens_doubles_defending_champion_partner` | character | Men's doubles defending champion (the previous edition's winner), second player of the pair. |
+| `mens_doubles_defending_champion_partner_id` | character | ESPN athlete id of mens_doubles_defending_champion_partner. |
+| `womens_doubles_defending_champion` | character | Women's doubles defending champion (the previous edition's winner), first player of the pair. Null when ESPN names none. |
+| `womens_doubles_defending_champion_id` | character | ESPN athlete id of womens_doubles_defending_champion. |
+| `womens_doubles_defending_champion_partner` | character | Women's doubles defending champion (the previous edition's winner), second player of the pair. |
+| `womens_doubles_defending_champion_partner_id` | character | ESPN athlete id of womens_doubles_defending_champion_partner. |
+| `mixed_doubles_defending_champion` | character | Mixed doubles defending champion (the previous edition's winner), first player of the pair. Null when ESPN names none. |
+| `mixed_doubles_defending_champion_id` | character | ESPN athlete id of mixed_doubles_defending_champion. |
+| `mixed_doubles_defending_champion_partner` | character | Mixed doubles defending champion (the previous edition's winner), second player of the pair. |
+| `mixed_doubles_defending_champion_partner_id` | character | ESPN athlete id of mixed_doubles_defending_champion_partner. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.tennis.espnTennisTourschedule({ league: 'atp' });
+// snake_case alias (py/R parity): sdv.tennis.espn_tennis_tourschedule(...)
 ```
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/espn_*.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/espn-vendored)._

@@ -3,6 +3,7 @@ import { gunzipSync } from 'node:zlib';
 import should from 'should';
 import { parse as parseYaml } from 'yaml';
 import * as espn from '../../dist/parsers/espn.js';
+import { pyUnderscore } from '../../dist/parsers/_frames.js';
 import { isIdColumn } from '../../dist/core/id_columns.js';
 import { WRAPPERS } from '../../dist/generated/wrappers.js';
 import sdv from '../../dist/index.js';
@@ -16,8 +17,10 @@ import { configure, resetConfig } from '../../dist/core/config.js';
 
 const { ESPN_ENDPOINT_PARSERS, ESPN_SPORT_PARSER_OVERRIDES, parserForEndpoint, parse_tourschedule } = espn;
 const SPORTS = ['mma', 'racing', 'tennis'];
-const loadFrom = (sport, name) =>
-  JSON.parse(gunzipSync(readFileSync(new URL(`../fixtures/espn/${sport}/${name}`, import.meta.url))).toString('utf8'));
+const loadFrom = (sport, name) => {
+  const bytes = readFileSync(new URL(`../fixtures/espn/${sport}/${name}`, import.meta.url));
+  return JSON.parse((name.endsWith('.gz') ? gunzipSync(bytes) : bytes).toString('utf8'));
+};
 const oracles = Object.fromEntries(SPORTS.map((s) => [s, loadFrom(s, 'oracle.json.gz')]));
 /** sdv-py's parser name -> this package's (one differs: the calendar keeps its registry name). */
 const jsName = (py) => (py === 'parse_tennis_tourschedule' ? 'parse_tourschedule' : py);
@@ -66,11 +69,15 @@ for (const sport of SPORTS) {
       for (const [file, { parser, columns }] of Object.entries(captures)) {
         const name = jsName(parser);
         const schema = Object.fromEntries(yaml(`schemas/espn/${name.slice('parse_'.length)}.yaml`).columns.map((c) => [c.name, c.type]));
-        // racing's standings add a column per race weekend (one season's are in the schema) or per stat of the series
-        const varies = name === 'parse_racing_standings' ? /^race_/ : name === 'parse_racing_standings_table' ? /./ : /^$/;
-        Object.keys(schema).filter((c) => !columns.includes(c) && !varies.test(c)).should.eql([], file);
-        columns.filter((c) => !(c in schema) && !varies.test(c)).should.eql([], file);
-        columns.filter((c) => c in schema).should.eql(Object.keys(schema).filter((c) => columns.includes(c)), file);
+        // racing's standings add a column per race weekend (one season's are in the schema) ...
+        const fixed = (list) => (name === 'parse_racing_standings' ? list.filter((c) => !c.startsWith('race_')) : list);
+        let documented = Object.keys(schema);
+        // ... and its Core v2 table one per stat of the payload, after the keys the schema lists
+        if (name === 'parse_racing_standings_table') {
+          const stats = loadFrom(sport, file).standings.flatMap((e) => e.records.flatMap((r) => r.stats.map((s) => pyUnderscore(s.name))));
+          documented = [...new Set([...documented, ...stats])];
+        }
+        fixed(columns).should.eql(fixed(documented), file);
         for (const row of withWarnings(() => espn[name](loadFrom(sport, file)))[0]) {
           for (const [c, type] of Object.entries(schema)) {
             if ((row[c] ?? null) !== null) typeOf[typeof row[c]].should.containEql(type, `${file} ${c}`);
@@ -154,6 +161,21 @@ describe('mma, racing, tennis: cases no capture has', () => {
     const [row] = espn.parse_tennis_matches({ id: '5', competitors: sides });
     row.should.containEql({ player_1_id: null, player_1_name: 'Bye', player_2_id: null, player_2_name: 'TBD', count: null });
     espn.parse_tennis_competitors({ items: [{ name: 'x' }] })[0].should.containEql({ competitor_id: null, name: 'x' });
+  });
+});
+
+describe('the page warning', () => {
+  it('names `page` only on a wrapper that takes it', () => {
+    const page = (item) => ({ count: 40, pageIndex: 1, pageCount: 2, items: [item] });
+    const message = (fn, item) => withWarnings(() => fn(page(item)))[1][0][0];
+    const takesPage = (short) => WRAPPERS.find((w) => w.short === short).queryParams.some((p) => p.name === 'page');
+    const start = 'ESPN returned page 1 of 2 (1 of 40 ';
+    for (const short of ['event_competitions', 'athlete_eventlog', 'season_athlete_eventlog']) takesPage(short).should.equal(true, short);
+    message(espn.parse_mma_bouts, {}).should.equal(`${start}bouts); pass { page: n } to fetch the rest`);
+    message(espn.parse_tennis_matches, {}).should.equal(`${start}matches); pass { page: n } to fetch the rest`);
+    message(espn.parse_racing_results, { competitors: [] }).should.equal(`${start}rows); pass { page: n } to fetch the rest`);
+    takesPage('event_competitors').should.equal(false);
+    message(espn.parse_racing_results, {}).should.equal(`${start}rows); this wrapper takes no page param`);
   });
 });
 
