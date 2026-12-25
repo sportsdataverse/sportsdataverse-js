@@ -109,9 +109,9 @@ Renamed from sdv-py's file: `athlete_fights` is its `web-v3/athlete.json` (`.no_
 `event_competitor_roster` its `event_doubles_roster.json`, the other cases `scoreboard_<case>.json` and
 `event_competition_bye.json`; `tennis/atp.season_athlete_eventlog` is `tests/fixtures/espn/season_athlete_eventlog_tennis.json`.
 
-The eight plain `*.synthetic_*.json` files are NOT captures: hand-written payloads with made-up names and ids, for cases
+The 17 plain `*.synthetic_*.json` files are NOT captures: hand-written payloads with made-up names and ids, for cases
 no capture has (a five-set doubles match, a doubles player listed second in a pair's id, a doubles competitor, doubles champions, two fighters
-under one `order`, an empty bout, odd display values, team id 0). Their expected output is sdv-py's too.
+under one `order`, an empty bout, odd display values, team id 0, and nine sparse payloads with a date, name, slug, order or count left out). Their expected output is sdv-py's too.
 
 `oracle.json.gz` in each directory is the output of sdv-py's own parser for that endpoint and sport on every file
 (rows, columns, page warnings) and sdv-py's endpoint-to-parser table, written by `tools/parity/espn_sports_oracle.py` at

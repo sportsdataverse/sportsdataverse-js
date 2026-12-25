@@ -1,0 +1,47 @@
+{
+ "events": [
+  {
+   "id": "1-2026",
+   "name": "Synthetic Open",
+   "groupings": [
+    {
+     "grouping": {
+      "slug": "mens-singles"
+     },
+     "competitions": [
+      {
+       "id": "11",
+       "competitors": [
+        {
+         "id": "101",
+         "order": 1
+        },
+        {
+         "id": "102",
+         "order": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "competitions": [
+      {
+       "id": "12",
+       "competitors": [
+        {
+         "id": "103",
+         "order": 1
+        },
+        {
+         "id": "104",
+         "order": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

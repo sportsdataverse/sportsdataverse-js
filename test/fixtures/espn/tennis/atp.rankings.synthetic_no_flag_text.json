@@ -1,0 +1,23 @@
+{
+ "rankings": [
+  {
+   "id": "1",
+   "name": "ATP",
+   "ranks": [
+    {
+     "current": 1,
+     "athlete": {
+      "id": "101",
+      "citizenshipCountry": "Testland"
+     }
+    },
+    {
+     "current": 2,
+     "athlete": {
+      "id": "102"
+     }
+    }
+   ]
+  }
+ ]
+}

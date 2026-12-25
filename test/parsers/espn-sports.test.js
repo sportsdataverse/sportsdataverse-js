@@ -74,7 +74,7 @@ for (const sport of SPORTS) {
         let documented = Object.keys(schema);
         // ... and its Core v2 table one per stat of the payload, after the keys the schema lists
         if (name === 'parse_racing_standings_table') {
-          const stats = loadFrom(sport, file).standings.flatMap((e) => e.records.flatMap((r) => r.stats.map((s) => pyUnderscore(s.name))));
+          const stats = loadFrom(sport, file).standings.flatMap((e) => e.records.flatMap((r) => r.stats.filter((s) => s.name).map((s) => pyUnderscore(s.name))));
           documented = [...new Set([...documented, ...stats])];
         }
         fixed(columns).should.eql(fixed(documented), file);
