@@ -5,7 +5,7 @@ sidebar_position: 59
 toc_max_heading_level: 2
 ---
 
-:::danger Breaking in Unreleased
+:::danger Breaking in 5.0.0
 
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
 - **Yahoo tennis and golf tournament calls parsed: matches and events, not wrapper rows** — One row per match for `yahoo_tennis_matches_by_date`, `yahoo_tennis_tournament` and `yahoo_tennis_tournaments_by_date` (they gave one row per tournament, matches as JSON text), and the tournament itself for `yahoo_playbook_golf_tournament` (it gave a stat definition). Mirrors sdv-py #1879 and #1881. Raw mode is unchanged. ([changelog](/CHANGELOG#yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows))
