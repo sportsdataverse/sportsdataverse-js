@@ -319,7 +319,7 @@ entries:
     surface: hockeytech
     title: "HockeyTech play-by-play: `clock` at whole minutes, later overtimes, and null meta ids"
     note: >-
-      3:00 into a period reads `17:00` (was `16:00`); `sec_from_start` is right from the third overtime on; an `"OT1"` play gets its on-ice players and counts in `<league>_game_corsi`; `home_team_id`, `away_team_id` and `game_season_id` are `null`, not `""`, without a game summary; a player id of `0` is `null`.
+      3:00 into a period reads `17:00` (was `16:00`); `sec_from_start`, `power_play` and `short_handed` are right from the third overtime on; an `"OT1"` play gets its on-ice players and counts in `<league>_game_corsi`; `home_team_id`, `away_team_id` and `game_season_id` are `null`, not `""`, without a game summary; a player id of `0` is `null`.
     changelog_anchor: hockeytech-play-by-play-clock-at-whole-minutes-later-overtimes-and-null-meta-ids
   - version: Unreleased
     surface: hockeytech

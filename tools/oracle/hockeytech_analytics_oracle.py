@@ -44,6 +44,16 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from sdv_py_pin import HOCKEYTECH_PIN, pinned_checkout  # noqa: E402
 
+
+def no_network(event, args):
+    """Every case runs on saved payloads: a DNS lookup or a connection stops the run."""
+    if event in ("socket.getaddrinfo", "socket.connect"):
+        # SystemExit, so that sdv-py's `except Exception` can't turn it into a result
+        raise SystemExit(f"oracle tried the network: {event} {args[-1] if event == 'socket.connect' else args[0]}")
+
+
+sys.addaudithook(no_network)
+
 PIN, _ = pinned_checkout(HOCKEYTECH_PIN)
 FIX = ROOT / "test" / "fixtures" / "hockeytech" / "analytics"
 
@@ -144,8 +154,8 @@ def live_payload(name):
     text = (LIVE / f"{name}.txt").read_text(encoding="utf-8")
     try:
         return json.loads(F_client_strip(text))
-    except Exception:  # plain-text "Feed type access denied." -> hockeytech_api returns None
-        return None
+    except Exception:  # plain-text "Feed type access denied." -> {}; None would make sdv-py fetch it live
+        return {}
 
 
 from sportsdataverse.hockeytech._client import _strip_jsonp as F_client_strip  # noqa: E402
@@ -456,6 +466,39 @@ for meta in [
         P.parse_pbp(ot_events, game_id=1), "pwhl", 1, meta_payload=payload, shifts_payload=ot_shifts
     )
     C["synthetic_enrich"]["out"].append({"meta": payload, "frame": frame(res)})
+
+# nobody's id in every form the feed may write it, a blocked shot flagged as a goal, and a shot
+# 0:42 into the third overtime after a penalty 0:30 into period 1
+rare_events = [
+    {"event": "hit", "details": {"period": {"id": "1"}, "time": "0:10", "onPlayer": {"id": nobody}}}
+    for nobody in (0, "0", "", None)
+] + [
+    {
+        "event": "penalty",
+        "details": {
+            "period": {"id": "1"},
+            "time": "0:30",
+            "againstTeam": {"id": 7},
+            "minutes": "2.00",
+            "isPowerPlay": True,
+        },
+    },
+    {
+        "event": "blocked_shot",
+        "details": {"period": {"id": "2"}, "time": "1:00", "shooterTeamId": 8, "isGoal": True},
+    },
+    {"event": "shot", "details": {"period": {"id": "6"}, "time": "0:42", "shooterTeamId": 8}},
+]
+rare_meta = {"GC": {"Gamesummary": {"meta": {"home_team": "7", "visiting_team": "8"}}}}
+C["synthetic_rare_events"] = {
+    "pbp": rare_events,
+    "meta": rare_meta,
+    "out": frame(
+        A.enrich_pbp(
+            P.parse_pbp(rare_events, game_id=1), "pwhl", 1, meta_payload=rare_meta, shifts_payload={}
+        )
+    ),
+}
 
 toi_in = pl.DataFrame(
     {

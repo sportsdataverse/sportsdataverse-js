@@ -64,8 +64,10 @@ surface_y = coordinate_x − 25
 ```
 
 sporty ships named frames for stats.nba.com (`nba-legacy`: tenths of a foot,
-hoop origin, pair with `displayRange: 'defense'`), HockeyTech's two canvases,
-and ESPN football's 0–100 yardline — but none for ESPN basketball, so the
+hoop origin, pair with `displayRange: 'defense'`), HockeyTech's raw 600×300
+canvas (`x_coord_original` / `y_coord_original` in `pwhl_pbp`, whose `x_coord` /
+`y_coord` are already feet), and ESPN football's 0–100 yardline — but none for
+ESPN basketball, so the
 script passes the mapping as a `Frame` object (`{ x: (row) => …, y: (row) => … }`)
 to `toSurfaceFrame`, which appends `surface_x` / `surface_y` to each row
 (and returns `null` for the free-throw sentinel). The rendered chart is the

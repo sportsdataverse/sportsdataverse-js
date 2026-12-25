@@ -233,6 +233,11 @@ describe('hockeytech analytics: edge cases vs the oracle (hand-built frames thro
       expectPure(rows, frame, anyOrder);
     }
   });
+  it('nobody as id 0, "0" or "", a blocked shot flagged isGoal, a power play long over by the third overtime', () => {
+    const R = O.synthetic_rare_events;
+    const rows = A.parse_pbp(R.pbp, 'hockeytech_a', 1);
+    expectPure(A.enrich_pbp(rows, 'pwhl', 1, { meta_payload: R.meta, shifts_payload: {} }), R.out, anyOrder);
+  });
   it('add_shot_distance_angle / scoring_chances: thresholds, goal_x, non-shots, null coords, scale guard', () => {
     const G = O.synthetic_shot_geometry;
     expectFrame(A.scoring_chances(A.add_shot_distance_angle(G.rows)), G.out);
