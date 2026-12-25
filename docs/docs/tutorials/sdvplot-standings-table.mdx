@@ -17,11 +17,12 @@ under one title and source note. Written to
 ![The final 2024 NFL standings: AFC and NFC tables by playoff seed, with logos and a playoff line](/examples/nfl_standings_2024.png)
 
 :::info[Versions]
-Needs `sportsdataverse` ≥ 4.0.0 and `@sportsdataverse/*` ≥ 0.1.0. Neither is on
-npm yet, so build both from source: see [the shot chart
-tutorial](./sdvplot-shot-chart#sdvplot-js-is-not-published-yet) for linking
-sdvplot-js. The PNG step also needs `playwright` and its browser
-(`npx playwright install chromium`).
+Needs `sportsdataverse` ≥ 4.0.0 and `@sportsdataverse/*` ≥ 0.3.0, both on npm.
+
+```sh
+npm install sportsdataverse @sportsdataverse/sdvplot @sportsdataverse/sdvtables playwright
+npx playwright install chromium   # the PNG step
+```
 :::
 
 ## Sources used
@@ -95,8 +96,8 @@ returns the PNG bytes.
 // points, point differential, streak, a cutline under the 7th seed), the two set
 // side by side by `gridTables`, and `htmlToPNG` from
 // @sportsdataverse/sdvtables/export. Writes examples/out/nfl_standings_2024.png.
-// sdvplot-js is UNPUBLISHED (see README.md); the PNG step also needs playwright and
-// its browser (`npx playwright install chromium`) and loads the logos over the network.
+// The PNG step needs playwright and its browser (`npx playwright install chromium`)
+// and loads the logos over the network.
 //
 // Sources: ESPN v2 standings — site.api.espn.com/apis/v2/sports/football/nfl/standings?season=2024
 // Offline fixture: test/fixtures/espn/standings_nfl_2024.json (32 teams, final 2024 regular season).
@@ -192,9 +193,8 @@ for (const [name, side] of [['AFC', afc], ['NFC', nfc]]) {
 <!-- /inject -->
 
 :::note[No "Open in StackBlitz" for this one]
-This script imports the unpublished `@sportsdataverse/*` packages, and its PNG
-step drives a local Chromium through playwright. Build sdvplot-js locally and
-run it from `examples/`.
+The PNG step drives a local Chromium through playwright. Run the script on your
+machine.
 :::
 
 ## Output

@@ -438,15 +438,15 @@ for the wire cases the tests replay.
   never silently return `{}`; `SDV_LIVE=1` hits the real hosts instead. A new script
   needs its fixtures routed there (add a capture with a provenance README).
 - `examples/_resolve.mjs` is a `--import` preload: it resolves `sportsdataverse` and
-  `sportsdataverse/parsers` to the repo's `dist/` (no install), and `@sportsdataverse/*`
-  (the unpublished sdvplot-js packages) from `SDVPLOT_JS_DIR` (default `../../sdvplot-js`,
-  a sibling clone; see `examples/README.md` for the build steps). A script that needs an
-  unbuilt sdvplot-js prints `skipped:` and exits 0, so CI stays green without it.
-  **That means CI never runs the three `9x_sdvplot_*.mjs` scripts**: the injector keeps
-  their committed source / output / artifacts, so a change to one of them, to
-  `docs/docs/tutorials/sdvplot-*.mdx` or to `docs/static/examples/*` must be followed by a
-  manual `SDVPLOT_JS_DIR=<built sdvplot-js> npm run docs:examples` before pushing (CI cannot
-  catch a stale page there).
+  `sportsdataverse/parsers` to the repo's `dist/`, with no install in `examples/`. The
+  plotting packages of the `9x` scripts (`@sportsdataverse/sdvplot`, `sporty`, `sdvtables`,
+  Plot, jsdom, resvg) are devDependencies, so CI runs those scripts and gates their source,
+  output and SVG / HTML artifacts like the rest. Two things are not gated: PNG artifacts,
+  whose bytes depend on the machine's fonts (after a change that alters one, look at
+  `examples/out/` and refresh it with `node tools/docs/inject-outputs.mjs --png`; for 93, 95
+  and 97, whose charts download logos or a headshot, run the script with `SDV_LIVE=1` and copy
+  its PNG from `examples/out/` to `docs/static/examples/` by hand), and the output of 96,
+  which skips itself without playwright (see `examples/README.md`).
 - **Tutorial pages** (`docs/docs/tutorials/<topic>.mdx`) carry a `script` entry in
   `tools/docs/examples.mjs`; `npm run docs:examples` runs the script offline and freezes
   its source (`<!-- inject:source:ex<NN> -->`) and stdout (`<!-- inject:example:ex<NN> -->`)

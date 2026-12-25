@@ -5,6 +5,8 @@ sidebar_position: 14
 description: ESPN NBA plays mapped onto a @sportsdataverse/sporty half court and rendered to SVG with @sportsdataverse/sdvplot team colours — including the measured coordinate mapping.
 ---
 
+import OpenInStackBlitz from '@site/src/components/OpenInStackBlitz';
+
 # A shot chart: ESPN plays on a sporty court, coloured by sdvplot
 
 **What you'll build:** an SVG shot chart for one NBA game — the sporty NBA
@@ -25,26 +27,20 @@ feeds it.
 Offline fixture: `test/fixtures/espn/summary_nba.json` (Toronto at Orlando,
 2024-03-17).
 
-## sdvplot-js is not published yet
+## Install
 
-`@sportsdataverse/sdvplot` (team identity: colours, logos, headshots — the
+`@sportsdataverse/sdvplot` (team identity: colours, logos, headshots; the
 TypeScript port of sdvplot / sdvplotR) and `@sportsdataverse/sporty` (sport
-surfaces — the port of sportyR / sportypy) live in
-[sportsdataverse/sdvplot-js](https://github.com/sportsdataverse/sdvplot-js) and
-are **not on npm**. The repo's `examples/package.json` links them from a
-sibling checkout with `file:` paths; to run this tutorial:
+surfaces; the port of sportyR / sportypy) are on npm. They live in
+[sportsdataverse/sdvplot-js](https://github.com/sportsdataverse/sdvplot-js):
 
 ```sh
-git clone https://github.com/sportsdataverse/sdvplot-js <two dirs above this repo>/sdvplot-js
-cd sdvplot-js && pnpm install
-(cd packages/sporty && npx tsup) && (cd packages/sdvplot && npx tsup)
-cd <this repo>/examples && npm install    # resolves the file: links
-node 90_sdvplot_shot_chart.mjs            # writes examples/out/shot_chart.svg
+npm install sportsdataverse @sportsdataverse/sdvplot @sportsdataverse/sporty
 ```
 
-`examples/README.md` has the details (and what to do if your checkout lives
-elsewhere). Both packages are ESM-only, Node ≥ 20.18.1, no runtime
-dependencies; sdvplot's team index is bundled, so colours resolve offline.
+Both are ESM-only, Node ≥ 20.18.1, with no runtime dependencies; sdvplot's team
+index is bundled, so colours resolve offline. To run this script from a clone of
+sportsdataverse-js, see `examples/README.md`.
 
 ## The coordinate mapping, fitted
 
@@ -98,7 +94,7 @@ canonical `team_id` *is* the ESPN id) to `#0150b5` (Orlando) and `#d91244`
 // Shows: ESPN summary `plays` (coordinate_x / coordinate_y) mapped onto a
 // @sportsdataverse/sporty NBA half court and rendered with `toSVG`, with each
 // team's shots coloured by @sportsdataverse/sdvplot `teamColors`. Written to
-// examples/out/shot_chart.svg. Both packages are UNPUBLISHED (see README.md).
+// examples/out/shot_chart.svg. Both packages are on npm.
 //
 // Coordinate mapping (fitted, not assumed — see 02_nba_pbp_shots.mjs and
 // test/examples-shot-frame.test.js): fitting the hoop against the "N-foot"
@@ -177,9 +173,7 @@ printTable(
 
 <!-- /inject -->
 
-:::note[No "Open in StackBlitz" for this one]
-This script imports `@sportsdataverse/sdvplot` / `@sportsdataverse/sporty`, which are not published to npm yet, so a sandbox cannot install them. Build sdvplot-js locally as described above and run it from `examples/`.
-:::
+<OpenInStackBlitz src="examples/90_sdvplot_shot_chart.mjs" title="Shot chart with sdvplot + sporty" />
 
 ## Output
 

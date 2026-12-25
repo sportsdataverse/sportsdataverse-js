@@ -14,11 +14,9 @@ build artifact. It's the image a league or team account posts each day, made
 without anyone opening an editor.
 
 :::info[Versions]
-This needs **`sportsdataverse` ≥ 4.0.0** and **`@sportsdataverse/sdvplot` ≥ 0.1.0**
-([plot.sportsdataverse.org](https://plot.sportsdataverse.org)). Neither is on npm
-yet: until they are, run the script from this repo against a local sdvplot-js
-build, as described in the [shot chart tutorial](./sdvplot-shot-chart). The
-workflow below installs both from npm, so it works once they are published.
+This needs **`sportsdataverse` ≥ 4.0.0** and **`@sportsdataverse/sdvplot` ≥ 0.3.0**
+([plot.sportsdataverse.org](https://plot.sportsdataverse.org)), both on npm. The
+workflow below installs them.
 :::
 
 <img src="/examples/scores_card_nba_20261007.png" alt="NBA scores card for Wednesday, October 7, 2026: five preseason finals, each team in its colours with its logo" width="390" />
@@ -229,7 +227,7 @@ writeFileSync(
   new URL('scores_card.json', out),
   `${JSON.stringify({ league: LEAGUE, date: DATE, night, games: games.map((g) => ({ game_id: g.game_id, away: side(g, 'away'), home: side(g, 'home'), status: g.status_type_short_detail })) }, null, 2)}\n`
 );
-console.log(`\nwrote out/scores_card.png (${games.length} games, ${png.length} bytes) + out/scores_card.json`);
+console.log(`\nwrote out/scores_card.png (${games.length} games) + out/scores_card.json`);
 ```
 
 <!-- /inject -->
@@ -255,7 +253,7 @@ Output of `node examples/93_scores_card_action.mjs` (offline, against the commit
 | SA | 127-125 | SAC | Final | #000000 | #5a2d81 |
 | DEN | 122-126 | LAC | Final | #0e2240 | #12173f |
 
-wrote out/scores_card.png (10 games, 95079 bytes) + out/scores_card.json
+wrote out/scores_card.png (10 games) + out/scores_card.json
 ```
 
 <!-- /inject -->
@@ -311,7 +309,7 @@ jobs:
         run: >-
           npm install --no-save --no-package-lock
           sportsdataverse@^4.0.0
-          @sportsdataverse/sdvplot@^0.1.0
+          @sportsdataverse/sdvplot@^0.3.0
           @resvg/resvg-js@^2.6.2
       - name: Render the card
         env:
