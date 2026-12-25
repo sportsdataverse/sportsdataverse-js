@@ -142,7 +142,7 @@ const CIRCUIT_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/circuits/{circuit_id}`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.circuit_id - `number | string` — ESPN circuit id, `events[].circuit.id` in the raw Formula 1 scoreboard.
+ * @param params.circuit_id - `number | string` — ESPN circuit id, from the scoreboard's `circuit_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.racing.espnRacingCircuit({ circuit_id: '…' });
@@ -202,7 +202,7 @@ const EVENT_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.event_id - `number | string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.event_id - `number | string` — ESPN event id: one race weekend, from the scoreboard's `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.racing.espnRacingGame({ event_id: '600057451' });
@@ -236,8 +236,8 @@ const EVENT_BROADCASTS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.event_id - `number | string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
- * @param params.cid - `number | string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one race weekend, from the scoreboard's `event_id`.
+ * @param params.cid - `number | string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.racing.espnRacingGameBroadcasts({ event_id: '600057451', cid: '401839147' });
@@ -271,8 +271,8 @@ const EVENT_COMPETITION_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.event_id - `number | string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
- * @param params.cid - `number | string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one race weekend, from the scoreboard's `event_id`.
+ * @param params.cid - `number | string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.racing.espnRacingGameCompetition({ event_id: '600057451', cid: '401839147' });
@@ -312,7 +312,7 @@ const EVENT_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.event_id - `number | string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.event_id - `number | string` — ESPN event id: one race weekend, from the scoreboard's `event_id`.
  * @param params.limit - `number | string` — Competitions per page; default `1000`.
  * @param params.page - `number | string` — Page of the competitions, from 1; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
@@ -351,9 +351,9 @@ const EVENT_COMPETITOR_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.event_id - `number | string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.event_id - `number | string` — ESPN event id: one race weekend, from the scoreboard's `event_id`.
  * @param params.team_id - `number | string` — Driver id, the same number as `athlete_id`.
- * @param params.cid - `number | string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.racing.espnRacingGameTeam({ event_id: '600057451', team_id: '4665', cid: '401839147' });
@@ -390,9 +390,9 @@ const EVENT_COMPETITOR_STATISTICS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.event_id - `number | string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.event_id - `number | string` — ESPN event id: one race weekend, from the scoreboard's `event_id`.
  * @param params.team_id - `number | string` — Driver id, the same number as `athlete_id`.
- * @param params.cid - `number | string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.racing.espnRacingGameTeamStatistics({ event_id: '600057451', team_id: '4665', cid: '401839147' });
@@ -429,9 +429,9 @@ const EVENT_COMPETITOR_STATUS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/status`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.event_id - `number | string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.event_id - `number | string` — ESPN event id: one race weekend, from the scoreboard's `event_id`.
  * @param params.team_id - `number | string` — Driver id, the same number as `athlete_id`.
- * @param params.cid - `number | string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.racing.espnRacingGameTeamStatus({ event_id: '…', team_id: '…' });
@@ -465,8 +465,8 @@ const EVENT_COMPETITORS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.event_id - `number | string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
- * @param params.cid - `number | string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one race weekend, from the scoreboard's `event_id`.
+ * @param params.cid - `number | string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.racing.espnRacingGameTeams({ event_id: '600057451', cid: '401839147' });
@@ -500,8 +500,8 @@ const EVENT_STATISTICS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/statistics`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.event_id - `number | string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
- * @param params.cid - `number | string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one race weekend, from the scoreboard's `event_id`.
+ * @param params.cid - `number | string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.racing.espnRacingGameStatistics({ event_id: '…' });
@@ -535,8 +535,8 @@ const EVENT_STATUS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/status`
  *
  * @param params.league - ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series).
- * @param params.event_id - `number | string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
- * @param params.cid - `number | string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one race weekend, from the scoreboard's `event_id`.
+ * @param params.cid - `number | string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.racing.espnRacingGameStatus({ event_id: '600057451', cid: '401839147' });

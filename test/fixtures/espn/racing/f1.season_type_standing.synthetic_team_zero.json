@@ -1,0 +1,31 @@
+{
+ "$ref": "http://sports.core.api.espn.com/v2/sports/racing/leagues/f1/seasons/2026/types/2/standings/0",
+ "id": "0",
+ "displayName": "Synthetic",
+ "standings": [
+  {
+   "team": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/racing/leagues/f1/seasons/2026/teams/0"
+   },
+   "manufacturer": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/racing/leagues/f1/seasons/2026/manufacturers/7"
+   },
+   "records": [
+    {
+     "stats": [
+      {
+       "name": "championshipPts",
+       "value": 10.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "manufacturer": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/racing/leagues/f1/seasons/2026/manufacturers/8"
+   },
+   "records": []
+  }
+ ]
+}

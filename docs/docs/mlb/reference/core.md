@@ -31,7 +31,7 @@ sidebar_position: 2
 
 # `mlb` — Core API
 
-84 endpoints on `sdv.mlb`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+85 endpoints on `sdv.mlb`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
 
 ## `espnMlbPlayerAwards`
 
@@ -186,6 +186,30 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 ```js
 await sdv.mlb.espnMlbPlayerEventlog({ athlete_id: '…' });
 // snake_case alias (py/R parity): sdv.mlb.espn_mlb_player_eventlog(...)
+```
+
+## `espnMlbPlayerHotzones`
+
+MLB — player hotzones (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/athletes/{athlete_id}/hotzones`
+
+**Deprecated aliases (pre-v4 names, still callable):** `espn_mlb_athlete_hotzones` / `espnMlbAthleteHotzones`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `{athlete_id}` | `athlete_id` | yes | `number \| string` — the ESPN athlete id |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 1 league (`mlb`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.mlb.espnMlbPlayerHotzones({ athlete_id: '…' });
+// snake_case alias (py/R parity): sdv.mlb.espn_mlb_player_hotzones(...)
 ```
 
 ## `espnMlbPlayerInjuries`

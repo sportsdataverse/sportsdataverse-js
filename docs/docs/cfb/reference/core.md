@@ -31,7 +31,7 @@ sidebar_position: 2
 
 # `cfb` — Core API
 
-84 endpoints on `sdv.cfb`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
+86 endpoints on `sdv.cfb`. Each is exposed under a camelCase canonical name and a snake_case alias (py/R parity), accepts snake_case or camelCase params, and returns raw ESPN JSON by default (`{ parsed: true }` for tidy rows).
 
 ## `espnCfbPlayerAwards`
 
@@ -1960,6 +1960,82 @@ _Rows are untyped `Row[]`: ESPN parsers have no generated row type._
 ```js
 await sdv.cfb.espnCfbSeasonPowerindexLeaders({ season: '…' });
 // snake_case alias (py/R parity): sdv.cfb.espn_cfb_season_powerindex_leaders(...)
+```
+
+## `espnCfbSeasonQbr`
+
+CFB — season qbr (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/{season}/types/{season_type}[/groups/{group_id}]/qbr/{split}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{season_type}` | `season_type` | no | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason; optional; default `2` |
+| `{group_id}` | `group_id` | no | `number \| string` — ESPN group id: the season route needs one (without it nfl and cfb answer HTTP 404). nfl 9 is the league, 7 / 8 a conference; cfb 80 is FBS; optional; default `80` for this league (`null` omits it) |
+| `{split}` | `split` | no | `number \| string` — the `{split}` path segment; optional; default `0` |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_season_qbr`):
+
+| col_name | type | description |
+|---|---|---|
+| `athlete_id` | character | ESPN athlete id of the passer, read from the item's athlete link. |
+| `team_id` | character | ESPN team id of the passer's team, read from the item's team link. |
+| `split_name` | character | Name of the QBR split ("TOTAL" for the season). |
+| `category_name` | character | ESPN stat category of the row ("general"). |
+| `stat_name` | character | ESPN QBR stat key (e.g., "qbr", "schedAdjQBR", "qbpaa", "cwepaPassesCondensed"). |
+| `stat_abbreviation` | character | Short label of the stat. |
+| `stat_value` | double | Numeric value of the stat; null where ESPN sends no number. |
+| `stat_display_value` | character | The value as ESPN displays it (a string). |
+| `stat_description` | character | ESPN's one-sentence definition of the stat. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.cfb.espnCfbSeasonQbr({ season: '…' });
+// snake_case alias (py/R parity): sdv.cfb.espn_cfb_season_qbr(...)
+```
+
+## `espnCfbSeasonQbrWeek`
+
+CFB — season qbr week (ESPN sports.core.api.espn.com (core v2)).
+
+**Endpoint URL:** `GET https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/{season}/types/{season_type}/weeks/{week}/qbr/{split}`
+
+| API param | JS | required | description |
+|---|---|---|---|
+| `{season}` | `season` | yes | `number \| string` — the season year (the year the season ends for winter sports, e.g. `2025` for 2024-25) |
+| `{week}` | `week` | yes | `number \| string` — the week of the season (football) |
+| `{season_type}` | `season_type` | no | `number \| string` — the season type: `1` preseason, `2` regular season, `3` postseason; optional; default `2` |
+| `{split}` | `split` | no | `number \| string` — the `{split}` path segment; optional; default `0` |
+| `limit` | `limit` | no | `number \| string` — the maximum number of items to return; default `500` |
+| — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
+
+**Returns** (with `{ parsed: true }`, via `parse_season_qbr`):
+
+| col_name | type | description |
+|---|---|---|
+| `athlete_id` | character | ESPN athlete id of the passer, read from the item's athlete link. |
+| `team_id` | character | ESPN team id of the passer's team, read from the item's team link. |
+| `split_name` | character | Name of the QBR split ("TOTAL" for the season). |
+| `category_name` | character | ESPN stat category of the row ("general"). |
+| `stat_name` | character | ESPN QBR stat key (e.g., "qbr", "schedAdjQBR", "qbpaa", "cwepaPassesCondensed"). |
+| `stat_abbreviation` | character | Short label of the stat. |
+| `stat_value` | double | Numeric value of the stat; null where ESPN sends no number. |
+| `stat_display_value` | character | The value as ESPN displays it (a string). |
+| `stat_description` | character | ESPN's one-sentence definition of the stat. |
+
+_Rows are untyped `Row[]`: ESPN parsers have no generated row type._
+
+**Example:**
+
+```js
+await sdv.cfb.espnCfbSeasonQbrWeek({ season: '…', week: '…' });
+// snake_case alias (py/R parity): sdv.cfb.espn_cfb_season_qbr_week(...)
 ```
 
 ## `espnCfbSeasonTeam`

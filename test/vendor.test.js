@@ -955,11 +955,19 @@ describe('workflows: hardening', () => {
     const steps = wf.jobs.live.steps;
     const live = steps.find((s) => s.id === 'live');
     live.run.should.match(/SDV_LIVE=1 npm test/);
-    const drift = steps.find((s) => /drift issue/.test(s.name ?? ''));
-    drift.if.should.equal("failure() && steps.live.outcome == 'failure'");
+    // the issues come from a second job, so the one that runs installed packages never holds a write token
+    const { report } = wf.jobs;
+    wf.permissions.should.eql({ contents: 'read' });
+    should.not.exist(wf.jobs.live.permissions);
+    report.permissions.should.eql({ issues: 'write' });
+    report.needs.should.equal('live');
+    report.if.should.equal('failure()');
+    wf.jobs.live.outputs.live.should.equal('${{ steps.live.outcome }}');
+    const drift = report.steps.find((s) => /drift issue/.test(s.name ?? ''));
+    drift.if.should.equal("needs.live.outputs.live == 'failure'");
     drift.run.should.match(/live-tests:drift/);
-    const build = steps.find((s) => /build-failure issue/.test(s.name ?? ''));
-    build.if.should.equal("failure() && steps.live.outcome != 'failure'");
+    const build = report.steps.find((s) => /build-failure issue/.test(s.name ?? ''));
+    build.if.should.equal("needs.live.outputs.live != 'failure'");
     build.run.should.match(/live-tests:build-failure/).and.not.match(/live-tests:drift/);
     steps.indexOf(live).should.be.above(steps.findIndex((s) => s.run === 'npm run build'));
     live['timeout-minutes'].should.be.below(wf.jobs.live['timeout-minutes']); // a hang fails the step, so the issue step still runs

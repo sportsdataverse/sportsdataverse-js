@@ -1,0 +1,45 @@
+{
+ "events": [
+  {
+   "id": "1",
+   "competitions": [
+    {
+     "id": "11",
+     "competitors": [
+      {
+       "id": "21",
+       "order": 1,
+       "winner": true,
+       "athlete": {
+        "displayName": "Fighter 21"
+       },
+       "linescores": [
+        {
+         "linescores": [
+          {
+           "value": 29
+          },
+          {
+           "value": 28
+          },
+          {
+           "value": 30
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "22",
+       "order": 1,
+       "winner": false,
+       "athlete": {
+        "displayName": "Fighter 22"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

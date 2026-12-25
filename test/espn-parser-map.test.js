@@ -1,5 +1,5 @@
 import should from 'should';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parse } from 'yaml';
@@ -51,6 +51,16 @@ describe('codegen: espn_parser_map.yaml matches the runtime registry', () => {
     parserForEndpoint('scoreboard', 'golf').name.should.equal('parse_leaderboard');
     parserForEndpoint('scoreboard', 'basketball').should.equal(ESPN_ENDPOINT_PARSERS.scoreboard);
     parserForEndpoint('scoreboard').should.equal(ESPN_ENDPOINT_PARSERS.scoreboard);
+  });
+
+  it("every per-sport parser has a column table on its sport's reference pages, as the parsed-returns page says", () => {
+    for (const [sport, parsers] of Object.entries(ESPN_SPORT_PARSER_OVERRIDES)) {
+      const dir = join(here, '..', 'docs', 'docs', sport, 'reference');
+      const pages = readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n')).join('\n');
+      for (const [short, fn] of Object.entries(parsers)) {
+        pages.should.match(new RegExp(`via \`${fn.name}\`\\):\\n\\n\\| col_name \\|`), `${sport} ${short}`);
+      }
+    }
   });
 
   it('every ESPN wrapper short has a parser (ENDPOINT_PARSERS coverage invariant)', () => {

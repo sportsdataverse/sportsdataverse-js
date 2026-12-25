@@ -1,0 +1,167 @@
+{
+ "seasons": [
+  {
+   "year": 2026,
+   "events": [
+    {
+     "id": "1-2026",
+     "label": "Synthetic Open",
+     "winners": [
+      {
+       "competitionType": {
+        "slug": "mens-doubles"
+       },
+       "competitors": [
+        {
+         "athlete": {
+          "id": "201",
+          "displayName": "Player 201",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        },
+        {
+         "athlete": {
+          "id": "202",
+          "displayName": "Player 202",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "competitionType": {
+        "slug": "womens-doubles"
+       },
+       "competitors": [
+        {
+         "athlete": {
+          "id": "203",
+          "displayName": "Player 203",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        },
+        {
+         "athlete": {
+          "id": "204",
+          "displayName": "Player 204",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "competitionType": {
+        "slug": "mixed-doubles"
+       },
+       "competitors": [
+        {
+         "athlete": {
+          "id": "205",
+          "displayName": "Player 205",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        },
+        {
+         "athlete": {
+          "id": "206",
+          "displayName": "Player 206",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "defendingChampions": [
+      {
+       "competitionType": {
+        "text": "Men's Doubles"
+       },
+       "competitors": [
+        {
+         "athlete": {
+          "id": "301",
+          "displayName": "Player 301",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        },
+        {
+         "athlete": {
+          "id": "302",
+          "displayName": "Player 302",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "competitionType": {
+        "text": "Women's Doubles"
+       },
+       "competitors": [
+        {
+         "athlete": {
+          "id": "303",
+          "displayName": "Player 303",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        },
+        {
+         "athlete": {
+          "id": "304",
+          "displayName": "Player 304",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "competitionType": {
+        "text": "Mixed Doubles"
+       },
+       "competitors": [
+        {
+         "athlete": {
+          "id": "305",
+          "displayName": "Player 305",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        },
+        {
+         "athlete": {
+          "id": "306",
+          "displayName": "Player 306",
+          "flag": {
+           "alt": "Testland"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
