@@ -443,8 +443,10 @@ for the wire cases the tests replay.
   Plot, jsdom, resvg) are devDependencies, so CI runs those scripts and gates their source,
   output and SVG / HTML artifacts like the rest. Two things are not gated: PNG artifacts,
   whose bytes depend on the machine's fonts (after a change that alters one, look at
-  `examples/out/` and refresh it with `node tools/docs/inject-outputs.mjs --png`), and the
-  output of 96, which skips itself without playwright (see `examples/README.md`).
+  `examples/out/` and refresh it with `node tools/docs/inject-outputs.mjs --png`; for 93, 95
+  and 97, whose charts download logos or a headshot, run the script with `SDV_LIVE=1` and copy
+  its PNG from `examples/out/` to `docs/static/examples/` by hand), and the output of 96,
+  which skips itself without playwright (see `examples/README.md`).
 - **Tutorial pages** (`docs/docs/tutorials/<topic>.mdx`) carry a `script` entry in
   `tools/docs/examples.mjs`; `npm run docs:examples` runs the script offline and freezes
   its source (`<!-- inject:source:ex<NN> -->`) and stdout (`<!-- inject:example:ex<NN> -->`)

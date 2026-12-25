@@ -637,7 +637,7 @@ The docs site grew a literate-docs / live-runner layer. Five pieces, each
   the frozen output. A new tutorial = a script + a manifest entry + a page with the markers.
   **Not gated:** PNG artifacts (their bytes depend on the machine's fonts; refresh with
   `node tools/docs/inject-outputs.mjs --png` after looking at them) and the output of `96_*`, which needs
-  playwright and prints `skipped:` without it. The PNGs of 93 and 95 are not listed in
+  playwright and prints `skipped:` without it. The PNGs of 93, 95 and 97 are not listed in
   `tools/docs/examples.mjs`: they come from a live run and are committed by hand.
 
 - **llms.txt.** `docusaurus-plugin-llms` emits `llms.txt`, `llms-full.txt` and a `.md` beside

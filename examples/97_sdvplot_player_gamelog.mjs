@@ -21,7 +21,7 @@ import sdv from 'sportsdataverse';
 import { teamColors } from '@sportsdataverse/sdvplot';
 import { toPNG } from '@sportsdataverse/sdvplot/export';
 import { headshots, meanLines } from '@sportsdataverse/sdvplot/plot';
-import { setup } from './_offline.mjs';
+import { LIVE, setup } from './_offline.mjs';
 import { printTable, round } from './_util.mjs';
 
 setup();
@@ -100,7 +100,7 @@ const chart = Plot.plot({
   ],
 });
 mkdirSync(new URL('./out/', import.meta.url), { recursive: true });
-writeFileSync(new URL('./out/lebron_2024_form.png', import.meta.url), await toPNG(chart, { scale: 2 }));
+writeFileSync(new URL('./out/lebron_2024_form.png', import.meta.url), await toPNG(chart, { scale: 2, images: LIVE ? 'fetch' : 'skip' }));
 
 printTable([totals], ['games', 'pts', 'ppg', 'rpg', 'apg', 'mpg'], 1, `Regular season (ESPN listed ${games.length} games; ${extra.length} do not count)`);
 printTable(extra, ['date', 'opp', 'note', 'pts'], 2, 'Logged under Regular Season but not counted');

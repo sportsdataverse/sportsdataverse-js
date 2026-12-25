@@ -227,7 +227,7 @@ writeFileSync(
   new URL('scores_card.json', out),
   `${JSON.stringify({ league: LEAGUE, date: DATE, night, games: games.map((g) => ({ game_id: g.game_id, away: side(g, 'away'), home: side(g, 'home'), status: g.status_type_short_detail })) }, null, 2)}\n`
 );
-console.log(`\nwrote out/scores_card.png (${games.length} games, ${png.length} bytes) + out/scores_card.json`);
+console.log(`\nwrote out/scores_card.png (${games.length} games) + out/scores_card.json`);
 ```
 
 <!-- /inject -->
@@ -253,7 +253,7 @@ Output of `node examples/93_scores_card_action.mjs` (offline, against the commit
 | SA | 127-125 | SAC | Final | #000000 | #5a2d81 |
 | DEN | 122-126 | LAC | Final | #0e2240 | #12173f |
 
-wrote out/scores_card.png (10 games, 94160 bytes) + out/scores_card.json
+wrote out/scores_card.png (10 games) + out/scores_card.json
 ```
 
 <!-- /inject -->
