@@ -24,6 +24,9 @@ export type EspnAthleteCoreParams = RequiredParam<"athlete_id", number | string>
 /** Params of the ESPN `athlete_eventlog` endpoint (`GET /{sport}/leagues/{league}/athletes/{athlete_id}/eventlog`), on every league that has it. */
 export type EspnAthleteEventlogParams = RequiredParam<"athlete_id", number | string> & OptionalParams<{ page: number | string }>;
 
+/** Params of the ESPN `athlete_fights` endpoint (`GET /{sport}/{league}/athletes/{athlete_id}`), on every league that has it. */
+export type EspnAthleteFightsParams = RequiredParam<"athlete_id", number | string>;
+
 /** Params of the ESPN `athlete_gamelog` endpoint (`GET /{sport}/{league}/athletes/{athlete_id}/gamelog`), on every league that has it. */
 export type EspnAthleteGamelogParams = RequiredParam<"athlete_id", number | string> & OptionalParams<{ season: number | string }>;
 
@@ -44,6 +47,9 @@ export type EspnAthleteNotesParams = RequiredParam<"athlete_id", number | string
 
 /** Params of the ESPN `athlete_overview` endpoint (`GET /{sport}/{league}/athletes/{athlete_id}/overview`), on every league that has it. */
 export type EspnAthleteOverviewParams = RequiredParam<"athlete_id", number | string>;
+
+/** Params of the ESPN `athlete_record` endpoint (`GET /{sport}/leagues/{league}/athletes/{athlete_id}/records`), on every league that has it. */
+export type EspnAthleteRecordParams = RequiredParam<"athlete_id", number | string>;
 
 /** Params of the ESPN `athlete_records` endpoint (`GET /{sport}/leagues/{league}/athletes/{athlete_id}/records`), on every league that has it. */
 export type EspnAthleteRecordsParams = RequiredParam<"athlete_id", number | string>;
@@ -90,6 +96,12 @@ export type EspnCdnScheduleParams = OptionalParams<{ date: number | string; week
 /** Params of the ESPN `cdn_scoreboard` endpoint (`GET /{league}/scoreboard`), on every league that has it. */
 export type EspnCdnScoreboardParams = OptionalParams<{ date: number | string; week: number | string; season: number | string; season_type: number | string }>;
 
+/** Params of the ESPN `circuit` endpoint (`GET /{sport}/leagues/{league}/circuits/{circuit_id}`), on every league that has it. */
+export type EspnCircuitParams = RequiredParam<"circuit_id", number | string>;
+
+/** Params of the ESPN `circuits` endpoint (`GET /{sport}/leagues/{league}/circuits`), on every league that has it. */
+export type EspnCircuitsParams = OptionalParams<{ limit: number | string }>;
+
 /** Params of the ESPN `coach` endpoint (`GET /{sport}/leagues/{league}/coaches/{coach_id}`), on every league that has it. */
 export type EspnCoachParams = RequiredParam<"coach_id", number | string>;
 
@@ -114,6 +126,9 @@ export type EspnEventBroadcastsParams = RequiredParam<"event_id", number | strin
 /** Params of the ESPN `event_competition` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}`), on every league that has it. */
 export type EspnEventCompetitionParams = RequiredParam<"event_id", number | string> & OptionalParams<{ cid: number | string }>;
 
+/** Params of the ESPN `event_competitions` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions`), on every league that has it. */
+export type EspnEventCompetitionsParams = RequiredParam<"event_id", number | string> & OptionalParams<{ limit: number | string; page: number | string }>;
+
 /** Params of the ESPN `event_competitor` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}`), on every league that has it. */
 export type EspnEventCompetitorParams = RequiredParam<"event_id", number | string> & RequiredParam<"team_id", number | string> & OptionalParams<{ cid: number | string }>;
 
@@ -131,6 +146,9 @@ export type EspnEventCompetitorRosterParams = RequiredParam<"event_id", number |
 
 /** Params of the ESPN `event_competitor_statistics` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics`), on every league that has it. */
 export type EspnEventCompetitorStatisticsParams = RequiredParam<"event_id", number | string> & RequiredParam<"team_id", number | string> & OptionalParams<{ cid: number | string }>;
+
+/** Params of the ESPN `event_competitor_status` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/status`), on every league that has it. */
+export type EspnEventCompetitorStatusParams = RequiredParam<"event_id", number | string> & RequiredParam<"team_id", number | string> & OptionalParams<{ cid: number | string }>;
 
 /** Params of the ESPN `event_competitors` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/competitors`), on every league that has it. */
 export type EspnEventCompetitorsParams = RequiredParam<"event_id", number | string> & OptionalParams<{ cid: number | string }>;
@@ -154,7 +172,7 @@ export type EspnEventPlayParams = RequiredParam<"event_id", number | string> & R
 export type EspnEventPlayPersonnelParams = RequiredParam<"event_id", number | string> & RequiredParam<"play_id", number | string> & OptionalParams<{ cid: number | string }>;
 
 /** Params of the ESPN `event_plays` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/plays`), on every league that has it. */
-export type EspnEventPlaysParams = RequiredParam<"event_id", number | string> & OptionalParams<{ cid: number | string; limit: number | string }>;
+export type EspnEventPlaysParams = RequiredParam<"event_id", number | string> & OptionalParams<{ cid: number | string; limit: number | string; page: number | string }>;
 
 /** Params of the ESPN `event_powerindex` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/powerindex`), on every league that has it. */
 export type EspnEventPowerindexParams = RequiredParam<"event_id", number | string> & OptionalParams<{ cid: number | string }>;
@@ -173,6 +191,9 @@ export type EspnEventScoringplaysParams = RequiredParam<"event_id", number | str
 
 /** Params of the ESPN `event_situation` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/situation`), on every league that has it. */
 export type EspnEventSituationParams = RequiredParam<"event_id", number | string> & OptionalParams<{ cid: number | string }>;
+
+/** Params of the ESPN `event_statistics` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/statistics`), on every league that has it. */
+export type EspnEventStatisticsParams = RequiredParam<"event_id", number | string> & OptionalParams<{ cid: number | string }>;
 
 /** Params of the ESPN `event_status` endpoint (`GET /{sport}/leagues/{league}/events/{event_id}/competitions/{cid}/status`), on every league that has it. */
 export type EspnEventStatusParams = RequiredParam<"event_id", number | string> & OptionalParams<{ cid: number | string }>;
@@ -234,6 +255,15 @@ export type EspnRecruitingYearsParams = NoParams;
 /** Params of the ESPN `scoreboard` endpoint (`GET /{sport}/{league}/scoreboard`), on every league that has it. */
 export type EspnScoreboardParams = OptionalParams<{ dates: number | string; week: number | string; season_type: number | string; groups: number | string; limit: number | string }>;
 
+/** Params of the ESPN `season_athlete` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/athletes/{athlete_id}`), on every league that has it. */
+export type EspnSeasonAthleteParams = RequiredParam<"season", number | string> & RequiredParam<"athlete_id", number | string>;
+
+/** Params of the ESPN `season_athlete_eventlog` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog`), on every league that has it. */
+export type EspnSeasonAthleteEventlogParams = RequiredParam<"season", number | string> & RequiredParam<"athlete_id", number | string> & OptionalParams<{ page: number | string }>;
+
+/** Params of the ESPN `season_athlete_statistics` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/athletes/{athlete_id}/statistics`), on every league that has it. */
+export type EspnSeasonAthleteStatisticsParams = RequiredParam<"season", number | string> & RequiredParam<"season_type", number | string> & RequiredParam<"athlete_id", number | string>;
+
 /** Params of the ESPN `season_athletes` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/athletes`), on every league that has it. */
 export type EspnSeasonAthletesParams = RequiredParam<"season", number | string> & OptionalParams<{ limit: number | string; page: number | string }>;
 
@@ -273,6 +303,12 @@ export type EspnSeasonGroupsParams = RequiredParam<"season", number | string> & 
 /** Params of the ESPN `season_info` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}`), on every league that has it. */
 export type EspnSeasonInfoParams = RequiredParam<"season", number | string>;
 
+/** Params of the ESPN `season_manufacturer` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/manufacturers/{manufacturer_id}`), on every league that has it. */
+export type EspnSeasonManufacturerParams = RequiredParam<"season", number | string> & RequiredParam<"manufacturer_id", number | string>;
+
+/** Params of the ESPN `season_manufacturers` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/manufacturers`), on every league that has it. */
+export type EspnSeasonManufacturersParams = RequiredParam<"season", number | string> & OptionalParams<{ limit: number | string }>;
+
 /** Params of the ESPN `season_pointer` endpoint (`GET /{sport}/leagues/{league}/season`), on every league that has it. */
 export type EspnSeasonPointerParams = NoParams;
 
@@ -306,6 +342,12 @@ export type EspnSeasonTypeCorrectionsParams = RequiredParam<"season", number | s
 /** Params of the ESPN `season_type_leaders` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/leaders`), on every league that has it. */
 export type EspnSeasonTypeLeadersParams = RequiredParam<"season", number | string> & RequiredParam<"season_type", number | string>;
 
+/** Params of the ESPN `season_type_standing` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/standings/{standings_id}`), on every league that has it. */
+export type EspnSeasonTypeStandingParams = RequiredParam<"season", number | string> & RequiredParam<"season_type", number | string> & RequiredParam<"standings_id", number | string>;
+
+/** Params of the ESPN `season_type_standings` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/standings`), on every league that has it. */
+export type EspnSeasonTypeStandingsParams = RequiredParam<"season", number | string> & RequiredParam<"season_type", number | string>;
+
 /** Params of the ESPN `season_types` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/types`), on every league that has it. */
 export type EspnSeasonTypesParams = RequiredParam<"season", number | string>;
 
@@ -317,6 +359,9 @@ export type EspnSeasonWeekEventsParams = RequiredParam<"season", number | string
 
 /** Params of the ESPN `season_week_powerindex` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/powerindex`), on every league that has it. */
 export type EspnSeasonWeekPowerindexParams = RequiredParam<"season", number | string> & RequiredParam<"season_type", number | string> & RequiredParam<"week", number | string> & OptionalParams<{ limit: number | string }>;
+
+/** Params of the ESPN `season_week_ranking` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings/{ranking_id}`), on every league that has it. */
+export type EspnSeasonWeekRankingParams = RequiredParam<"season", number | string> & RequiredParam<"season_type", number | string> & RequiredParam<"week", number | string> & RequiredParam<"ranking_id", number | string>;
 
 /** Params of the ESPN `season_week_rankings` endpoint (`GET /{sport}/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings`), on every league that has it. */
 export type EspnSeasonWeekRankingsParams = RequiredParam<"season", number | string> & RequiredParam<"season_type", number | string> & RequiredParam<"week", number | string>;
@@ -381,8 +426,20 @@ export type EspnTeamsCoreParams = OptionalParams<{ limit: number | string; page:
 /** Params of the ESPN `teams_site` endpoint (`GET /{sport}/{league}/teams`), on every league that has it. */
 export type EspnTeamsSiteParams = OptionalParams<{ limit: number | string }>;
 
+/** Params of the ESPN `tournament` endpoint (`GET /{sport}/leagues/{league}/tournaments/{tournament_id}`), on every league that has it. */
+export type EspnTournamentParams = RequiredParam<"tournament_id", number | string>;
+
+/** Params of the ESPN `tournament_season` endpoint (`GET /{sport}/leagues/{league}/tournaments/{tournament_id}/seasons/{season}`), on every league that has it. */
+export type EspnTournamentSeasonParams = RequiredParam<"tournament_id", number | string> & RequiredParam<"season", number | string>;
+
+/** Params of the ESPN `tournament_seasons` endpoint (`GET /{sport}/leagues/{league}/tournaments/{tournament_id}/seasons`), on every league that has it. */
+export type EspnTournamentSeasonsParams = RequiredParam<"tournament_id", number | string> & OptionalParams<{ limit: number | string }>;
+
 /** Params of the ESPN `tournaments` endpoint (`GET /{sport}/leagues/{league}/tournaments`), on every league that has it. */
 export type EspnTournamentsParams = OptionalParams<{ limit: number | string }>;
+
+/** Params of the ESPN `tourschedule` endpoint (`GET /{sport}/{league}/tourschedule`), on every league that has it. */
+export type EspnTourscheduleParams = OptionalParams<{ season: number | string }>;
 
 /** Params of the ESPN `transactions` endpoint (`GET /{sport}/{league}/transactions`), on every league that has it. */
 export type EspnTransactionsParams = OptionalParams<{ limit: number | string }>;

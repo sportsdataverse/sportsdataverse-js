@@ -1,13 +1,14 @@
 ---
 title: asa
 sidebar_label: asa
-sidebar_position: 53
+sidebar_position: 63
 toc_max_heading_level: 2
 ---
 
 :::danger Breaking in Unreleased
 
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
+- **Five row types of ASA, MLS and NWSL are renamed after their table** — TypeScript only; the rows do not change. `AsaPlayersGoalsAddedRow` and `AsaTeamsGoalsAddedRow` end in `SummaryRow`, `MlsApiMatchRow` is `MlsApiMatchMatchInformationRow`, `MlsApiStandingsRow` is `MlsApiStandingsEntriesRow` and `NwslApiMatchLineupsRow` is `NwslApiMatchLineupsPlayersRow`. ([changelog](/CHANGELOG#five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table))
 
 :::
 
@@ -110,11 +111,27 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `asa_goalkeepers_goals_added` / `asaGoalkeepersGoalsAdded`
 
+With `{ parsed: true }`: an object of tables, one per key below.
+
+**`summary`**
+
 | col_name | type | description |
 |---|---|---|
 | `player_id` | character | ASA player id (base62 string; Utf8 join key). |
 | `team_id` | character | ASA team id (base62 string; Utf8 join key, never numeric). |
 | `minutes_played` | integer | Minutes played in the filtered window. |
+
+**`actions`**
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | character | ASA player id (base62 string; Utf8 join key). |
+| `team_id` | character | ASA team id (base62 string; Utf8 join key, never numeric). |
+| `minutes_played` | integer | Minutes played in the filtered window. |
+| `action_type` | character | Action category (Dribbling/Passing/Receiving/Shooting/Interrupting/Fouling, etc.). |
+| `goals_added_raw` | numeric | Raw goals added credited for this action type. |
+| `goals_added_above_avg` | numeric | Goals added above the positional average. |
+| `count_actions` | integer | Number of actions of this type. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -140,8 +157,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `manager_id` | character | ASA manager id (base62 string; Utf8 join key). |
-| `manager_name` | character | Manager display name. |
 | `nationality` | character | Player nationality (country name). |
+| `manager_name` | character | Manager display name. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -165,6 +182,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `asa_players_goals_added` / `asaPlayersGoalsAdded`
 
+With `{ parsed: true }`: an object of tables, one per key below.
+
+**`summary`**
+
 | col_name | type | description |
 |---|---|---|
 | `player_id` | character | ASA player id (base62 string; Utf8 join key). |
@@ -172,7 +193,20 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `general_position` | character | General position code (GK/CB/FB/DM/CM/AM/W/ST). |
 | `minutes_played` | integer | Minutes played in the filtered window. |
 
-**Row type:** `AsaPlayersGoalsAddedRow` (exported from the package root).
+**`actions`**
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | character | ASA player id (base62 string; Utf8 join key). |
+| `team_id` | character | ASA team id (base62 string; Utf8 join key, never numeric). |
+| `general_position` | character | General position code (GK/CB/FB/DM/CM/AM/W/ST). |
+| `minutes_played` | integer | Minutes played in the filtered window. |
+| `action_type` | character | Action category (Dribbling/Passing/Receiving/Shooting/Interrupting/Fouling, etc.). |
+| `goals_added_raw` | numeric | Raw goals added credited for this action type. |
+| `goals_added_above_avg` | numeric | Goals added above the positional average. |
+| `count_actions` | integer | Number of actions of this type. |
+
+**Row type:** `AsaPlayersGoalsAddedTables`, `AsaPlayersGoalsAddedSummaryRow`, `AsaPlayersGoalsAddedActionsRow` (exported from the package root).
 
 ### Returns — `asa_players_salaries` / `asaPlayersSalaries`
 
@@ -279,12 +313,28 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `asa_teams_goals_added` / `asaTeamsGoalsAdded`
 
+With `{ parsed: true }`: an object of tables, one per key below.
+
+**`summary`**
+
 | col_name | type | description |
 |---|---|---|
 | `team_id` | character | ASA team id (base62 string; Utf8 join key, never numeric). |
 | `minutes` | integer | Team minutes in the window. |
 
-**Row type:** `AsaTeamsGoalsAddedRow` (exported from the package root).
+**`actions`**
+
+| col_name | type | description |
+|---|---|---|
+| `team_id` | character | ASA team id (base62 string; Utf8 join key, never numeric). |
+| `minutes` | integer | Team minutes in the window. |
+| `action_type` | character | Action category (Dribbling/Passing/Receiving/Shooting/Interrupting/Fouling, etc.). |
+| `num_actions_for` | integer | Team actions of this type. |
+| `goals_added_for` | numeric | Goals added for the team on this action type. |
+| `num_actions_against` | integer | Opponent actions of this type. |
+| `goals_added_against` | numeric | Goals added conceded on this action type. |
+
+**Row type:** `AsaTeamsGoalsAddedTables`, `AsaTeamsGoalsAddedSummaryRow`, `AsaTeamsGoalsAddedActionsRow` (exported from the package root).
 
 ### Returns — `asa_teams_xgoals` / `asaTeamsXgoals`
 

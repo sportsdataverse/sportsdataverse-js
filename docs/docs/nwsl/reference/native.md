@@ -8,6 +8,7 @@ toc_max_heading_level: 2
 :::danger Breaking in Unreleased
 
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
+- **Five row types of ASA, MLS and NWSL are renamed after their table** — TypeScript only; the rows do not change. `AsaPlayersGoalsAddedRow` and `AsaTeamsGoalsAddedRow` end in `SummaryRow`, `MlsApiMatchRow` is `MlsApiMatchMatchInformationRow`, `MlsApiStandingsRow` is `MlsApiStandingsEntriesRow` and `NwslApiMatchLineupsRow` is `NwslApiMatchLineupsPlayersRow`. ([changelog](/CHANGELOG#five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table))
 
 :::
 
@@ -48,21 +49,44 @@ Flat (non-ESPN) wrappers for the official NWSL StatsPerform SDP API. Host: `http
 |---|---|---|
 | `competition_id` | character | Composite Competition id (Utf8 join key). |
 | `provider_id` | character | Underlying StatsPerform/Opta provider id (e.g. `opta:...`). |
-| `name` | character | Stage display name. |
-| `official_name` | character | Official team name. |
-| `short_name` | character | Short team name. |
-| `acronym_name` | character | 3-letter team code. |
+| `name` | character | Competition name, e.g. Baltic Cup. |
+| `official_name` | character | Official name of the competition. |
+| `short_name` | character | Short name of the competition. |
+| `acronym_name` | character | Acronym of the competition, e.g. NWSL; the full name where it has none. |
 
 **Row type:** `NwslApiCompetitionsRow` (exported from the package root).
 
 ### Returns — `nwsl_match_lineups` / `nwslMatchLineups`
 
+With `{ parsed: true }`: an object of tables, one per key below.
+
+**`teams`**
+
 | col_name | type | description |
 |---|---|---|
 | `match_id` | character | Composite Match id (Utf8 join key). |
-| `side` | character | Whether the row belongs to the home or away block of the match lineup (e.g., "home"). |
+| `side` | character | home or away. |
+| `provider_id` | character | Underlying StatsPerform/Opta provider id (e.g. `opta:...`). |
 | `team_id` | character | Composite Team id (Utf8 join key). |
-| `selection` | character | Lineup group the player was listed in, from the payload's fielded (starting) or benched (substitute) list (e.g., "fielded"). |
+| `short_name` | character | Short team name. |
+| `official_name` | character | Official team name. |
+| `acronym_name` | character | 3-letter team code. |
+| `acronym_name_localized` | character | Localized 3-letter code. |
+| `media_name` | character | Media-style display name. |
+| `media_short_name` | character | Short media-style display name. |
+| `tactical_formation` | character | Formation string, e.g. `4-3-3`. |
+| `player_shirt_main_color` | character | Main shirt color; empty when the feed sends none. |
+| `player_shirt_secondary_color` | character | Second shirt color; empty when the feed sends none. |
+| `player_shirt_number_color` | character | Shirt number color; empty when the feed sends none. |
+
+**`players`**
+
+| col_name | type | description |
+|---|---|---|
+| `match_id` | character | Composite Match id (Utf8 join key). |
+| `side` | character | home or away. |
+| `team_id` | character | Composite Team id (Utf8 join key). |
+| `selection` | character | Lineup list the player is on, e.g. fielded. |
 | `provider_id` | character | Underlying StatsPerform/Opta provider id (e.g. `opta:...`). |
 | `player_id` | character | Composite Player id (Utf8 join key). |
 | `bib_number` | character | Shirt/bib number. |
@@ -71,8 +95,8 @@ Flat (non-ESPN) wrappers for the official NWSL StatsPerform SDP API. Host: `http
 | `media_first_name` | character | Media-style first name. |
 | `media_last_name` | character | Media-style last name. |
 | `shirt_name` | character | Name printed on the shirt. |
-| `short_name` | character | Short team name. |
-| `display_name` | character | Display-name string for the player as supplied by the provider; frequently an empty string, so fall back to short_name or the media first and last names. |
+| `short_name` | character | Player's short name, e.g. T. Davidson. |
+| `display_name` | character | Display name; often empty, use short_name. |
 | `nationality` | character | Nationality name. |
 | `nationality_iso_code` | character | ISO country code. |
 | `is_captain` | logical | Whether the player wears the captain's armband. |
@@ -83,7 +107,24 @@ Flat (non-ESPN) wrappers for the official NWSL StatsPerform SDP API. Host: `http
 | `average_x_position` | character | Average pitch x-coordinate of the player over the match. |
 | `average_y_position` | character | Average pitch y-coordinate of the player over the match. |
 
-**Row type:** `NwslApiMatchLineupsRow` (exported from the package root).
+**`staff`**
+
+| col_name | type | description |
+|---|---|---|
+| `match_id` | character | Composite Match id (Utf8 join key). |
+| `side` | character | home or away. |
+| `team_id` | character | Composite Team id (Utf8 join key). |
+| `provider_id` | character | Underlying StatsPerform/Opta provider id (e.g. `opta:...`). |
+| `staff_id` | character | NWSL id of the staff member (nwsl::Football_Official::...). |
+| `short_name` | character | Staff member's short name, e.g. C. Armas. |
+| `display_name` | character | Display name; often empty, use short_name. |
+| `media_first_name` | character | Media-style first name. |
+| `media_last_name` | character | Media-style last name. |
+| `role_label` | character | Job of the staff member, e.g. Team Manager. |
+| `role` | integer | Numeric code of the staff member's job, e.g. 103. |
+| `events` | character | In-match events attributed to the player (goals/cards/subs). |
+
+**Row type:** `NwslApiMatchLineupsTables`, `NwslApiMatchLineupsTeamsRow`, `NwslApiMatchLineupsPlayersRow`, `NwslApiMatchLineupsStaffRow` (exported from the package root).
 
 ### Returns — `nwsl_matchdays` / `nwslMatchdays`
 
@@ -91,13 +132,13 @@ Flat (non-ESPN) wrappers for the official NWSL StatsPerform SDP API. Host: `http
 |---|---|---|
 | `match_set_id` | character | Composite match-day (match set) id. |
 | `provider_id` | character | Underlying StatsPerform/Opta provider id (e.g. `opta:...`). |
-| `name` | character | Stage display name. |
+| `name` | character | Name of the match day, e.g. Matchday 1. |
 | `season_id` | character | Composite Season id (Utf8 join key). |
 | `competition_id` | character | Composite Competition id (Utf8 join key). |
 | `round_id` | character | Composite id of the round. |
 | `stage_id` | character | Composite Stage id (`nwsl::Football_Stage::\{hex\}`). |
 | `index` | character | Ordinal position of the match day within the season. |
-| `short_name` | character | Short team name. |
+| `short_name` | character | Short name of the match day, e.g. MD 1. |
 | `match_set_format_id` | character | Identifier of the match-day format. |
 | `type` | character | Type discriminator for the record. |
 | `start_date_utc` | character | Season window start (ISO-8601 UTC). |
@@ -119,8 +160,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `media_first_name` | character | Media-style first name. |
 | `media_last_name` | character | Media-style last name. |
 | `shirt_name` | character | Name printed on the shirt. |
-| `short_name` | character | Short team name. |
-| `display_name` | character |  |
+| `short_name` | character | Player's short name, e.g. L. LaBonta. |
+| `display_name` | character | Display name; often empty, use short_name. |
 | `nationality` | character | Nationality name. |
 | `nationality_iso_code` | character | ISO country code. |
 | `api_call_request_time` | character | Server timestamp the payload was assembled (ISO-8601). |
@@ -194,7 +235,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `provider_away_score` | integer | Provider-reported: away side's score. |
 | `group_id` | character |  |
 | `sub_league` | character | Sub-league label. |
-| `time` | character |  |
+| `time` | character | Match time in minutes, not counting the stoppage time given separately in `additional_time`. |
 | `additional_time` | character | Stoppage time added, in minutes. |
 | `previous_leg_id` | character | Composite Match id of the previous leg (two-legged ties). |
 | `editorial_broadcasters_broadcaster_national1` | character | Broadcast listing: first national broadcaster carrying the match. |
@@ -264,13 +305,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_editorial_club_text_colour` | character | Away club editorial: club text color (hex). |
 | `match_set_match_set_id` | character | Match day (round): Composite match-day (match set) id. |
 | `match_set_provider_id` | character | Match day (round): underlying StatsPerform/Opta provider id (e.g. `opta:...`). |
-| `match_set_name` | character | Match day (round): stage display name. |
+| `match_set_name` | character | Name of the match day or round, e.g. Final. |
 | `match_set_season_id` | character | Match day (round): Composite Season id (Utf8 join key). |
 | `match_set_competition_id` | character | Match day (round): Composite Competition id (Utf8 join key). |
 | `match_set_round_id` | character | Match day (round): Composite id of the round. |
 | `match_set_stage_id` | character | Match day (round): Composite Stage id (`nwsl::Football_Stage::\{hex\}`). |
 | `match_set_index` | character | Match day (round): ordinal position of the match day within the season. |
-| `match_set_short_name` | character | Match day (round): short team name. |
+| `match_set_short_name` | character | Short name of the match day or round, e.g. Final. |
 | `match_set_match_set_format_id` | character | Match day (round): identifier of the match-day format. |
 | `match_set_type` | character | Match day (round): type discriminator for the record. |
 | `match_set_start_date_utc` | character | Match day (round): Season window start (ISO-8601 UTC). |

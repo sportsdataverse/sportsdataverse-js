@@ -102,7 +102,7 @@ export interface NhlStatsRestGlossaryRow {
   abbreviation?: string | null;
   /** Definition of the stat or term. Schema `character`. */
   definition?: string | null;
-  /** First season the stat was tracked (YYYYYYYY). Schema `double`. */
+  /** First season the stat was tracked (YYYYYYYY). Schema `integer`. */
   first_season_for_stat?: number | null;
   /** Player full name. Schema `character`. */
   full_name?: string | null;
@@ -182,7 +182,7 @@ export interface NhlStatsRestLeadersGoaliesRow {
   player_last_name?: string | null;
   /** Player position code. Schema `character`. */
   player_position_code?: string | null;
-  /** Player jersey number. Schema `double`. */
+  /** Player jersey number. Schema `integer`. */
   player_sweater_number?: number | null;
   /** Unique team identifier. Schema `integer` (an id). */
   team_id?: string | null;

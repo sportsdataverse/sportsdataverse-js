@@ -25,7 +25,7 @@ sidebar_position: 0
 These utilities never fetch a provider payload by themselves — they transform, classify, configure or look things up. The data surface (every `espn*` / native wrapper and `load*` loader) is under [ESPN Reference](/docs/reference/).
 :::
 
-**209** hand-written exports in **20** modules, in 10 categories (tools/codegen/utilities.yaml). Each category links to its page; every entry there shows the signature read from the TypeScript source.
+**210** hand-written exports in **20** modules, in 10 categories (tools/codegen/utilities.yaml). Each category links to its page; every entry there shows the signature read from the TypeScript source.
 
 | Category | exports | modules | what |
 |---|---:|---:|---|
@@ -36,7 +36,7 @@ These utilities never fetch a provider payload by themselves — they transform,
 | [Producers](./producers) | 29 | 2 | The ESPN basketball box-score and play-by-play producers — one summary payload in, the release-shaped rows out. |
 | [Discovery](./discovery) | 9 | 1 | Index the callable surface and resolve team / athlete / game names to ESPN ids. |
 | [Transforms](./transforms) | 12 | 2 | Parameter transforms the wrappers apply before a request, and the tidy.js toolkit for the rows after it. |
-| [HTTP core](./http-core) | 62 | 8 | Request pipeline, transports, auth providers, family auth helpers and the wrapper / loader type vocabulary. |
+| [HTTP core](./http-core) | 63 | 8 | Request pipeline, transports, auth providers, family auth helpers and the wrapper / loader type vocabulary. |
 | [Errors](./errors) | 8 | 1 | The error vocabulary — `NoDataError` (nothing there) is never `AssetFetchError` (the fetch failed). |
 | [Configuration](./config) | 10 | 1 | Per-family transport / auth / retry / timeout configuration and the deprecation-warning codes. |
 

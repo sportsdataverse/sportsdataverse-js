@@ -1083,7 +1083,7 @@ const rows = await sdv.nhl.loadNhlSchedules({ seasons: 2010 });
 | `goalie_box` | `boolean` | Whether goalie box data is available. |
 | `game_info` | `boolean` | Whether game info data is available. |
 | `game_rosters` | `boolean` | Whether game rosters data is available. |
-| `scoring` | `boolean` |  |
+| `scoring` | `boolean` | Whether scoring data is available. |
 | `penalties` | `boolean` | Penalty count. |
 | `scratches` | `boolean` | Flag indicating a scratches payload was captured for this game in the NHL raw store. |
 | `linescore` | `boolean` | Flag indicating a period-by-period linescore payload was captured for this game in the NHL raw store. |

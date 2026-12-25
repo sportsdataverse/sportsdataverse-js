@@ -39,6 +39,7 @@ export const UTILITY_CATEGORIES: Record<string, UtilityCategory> = {
   "League": "producers",
   "LeagueConfig": "http-core",
   "LeagueParam": "http-core",
+  "LeagueSeasonLoaderOptions": "http-core",
   "ListFunctionsOptions": "discovery",
   "MULTI_TABLE_SECTIONS": "parsers",
   "NFL_API_HOST": "http-core",

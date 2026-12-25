@@ -1,0 +1,9 @@
+{
+  "label": "RACING",
+  "position": 45,
+  "collapsed": true,
+  "link": {
+    "type": "doc",
+    "id": "index"
+  }
+}

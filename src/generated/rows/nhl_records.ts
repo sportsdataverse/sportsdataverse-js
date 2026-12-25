@@ -22,9 +22,9 @@ export interface NhlRecordsAllTimeRecordVsFranchiseRow {
   game_type_id?: string | null;
   /** Total number of home games the franchise has played all-time against this opponent franchise. Schema `integer`. */
   home_games_played?: number | null;
-  /** Total goals allowed by the franchise in all-time home games against this opponent. Schema `double`. */
+  /** Total goals allowed by the franchise in all-time home games against this opponent. Schema `integer`. */
   home_goals_against?: number | null;
-  /** Total goals scored by the franchise in all-time home games against this opponent. Schema `double`. */
+  /** Total goals scored by the franchise in all-time home games against this opponent. Schema `integer`. */
   home_goals_for?: number | null;
   /** NHL season identifier for the most recent home game played against this opponent franchise. Schema `integer` (an id). */
   home_last_meeting_season_id?: string | null;
@@ -32,7 +32,7 @@ export interface NhlRecordsAllTimeRecordVsFranchiseRow {
   home_losses?: number | null;
   /** Home overtime losses. Schema `integer`. */
   home_ot_losses?: number | null;
-  /** Schema `integer`. */
+  /** Total standings points earned by the franchise in all-time home games against this opponent. Schema `integer`. */
   home_points?: number | null;
   /** Ties at home. Schema `integer`. */
   home_ties?: number | null;
@@ -80,9 +80,9 @@ export interface NhlRecordsAllTimeRecordVsFranchiseRow {
   total_ot_losses?: number | null;
   /** Total standings points earned by the franchise across all all-time games against this opponent. Schema `integer`. */
   total_points?: number | null;
-  /** Schema `integer`. */
+  /** Total number of ties between the franchise and this opponent in all-time games across home and road. Schema `integer`. */
   total_ties?: number | null;
-  /** Schema `integer`. */
+  /** Total number of wins by the franchise in all-time games against this opponent across home and road. Schema `integer`. */
   total_wins?: number | null;
 }
 
@@ -156,9 +156,9 @@ export interface NhlRecordsAllstarGoalieCareerRow {
   season_id?: string | null;
   /** Shots faced. Schema `integer`. */
   shots_against?: number | null;
-  /** Schema `integer`. */
+  /** All-Star Game losses by the goalie's team, counted separately from the goalie's own `losses`. Schema `integer`. */
   team_losses?: number | null;
-  /** Schema `integer`. */
+  /** All-Star Game wins by the goalie's team, counted separately from the goalie's own `wins`. Schema `integer`. */
   team_wins?: number | null;
   /** Total ties. Schema `integer`. */
   ties?: number | null;
@@ -178,7 +178,7 @@ export interface NhlRecordsAllstarGoalieGameRow {
   all_star_team_id?: string | null;
   /** Goals scored by the goalie's All-Star team in that game. Schema `integer`. */
   all_star_team_score?: number | null;
-  /** Schema `character`. */
+  /** Name of the arena where the All-Star game was played, such as Pacific Coliseum. Schema `character`. */
   arena_name?: string | null;
   /** City where the venue is located. Schema `character`. */
   city?: string | null;
@@ -202,11 +202,11 @@ export interface NhlRecordsAllstarGoalieGameRow {
   is_rookie?: boolean | null;
   /** Player last name. Schema `character`. */
   last_name?: string | null;
-  /** Schema `character`. */
+  /** Whether the goalie was named most valuable player of the All-Star game, with `N` for no. Schema `character`. */
   mvp?: string | null;
   /** NHL identifier for the goalie's regular-season franchise at the time of the All-Star game. Schema `integer` (an id). */
   nhl_team_id?: string | null;
-  /** Schema `integer`. */
+  /** Goals scored by the opposing All-Star team in that game. Schema `integer`. */
   opponent_score?: number | null;
   /** Opponent team identifier. Schema `integer` (an id). */
   opponent_team_id?: string | null;
@@ -254,9 +254,9 @@ export interface NhlRecordsAllstarSkaterCareerRow {
   losses?: number | null;
   /** NHL identifier for the skater's regular-season team at the time of All-Star selection. Schema `integer` (an id). */
   nhl_team_id?: string | null;
-  /** Penalty count. Schema `double`. */
+  /** Penalty count. Schema `integer`. */
   penalties?: number | null;
-  /** Penalty minutes. Schema `double`. */
+  /** Penalty minutes. Schema `integer`. */
   penalty_minutes?: number | null;
   /** Unique player identifier. Schema `integer` (an id). */
   player_id?: string | null;
@@ -284,7 +284,7 @@ export interface NhlRecordsAllstarSkaterGameRow {
   all_star_team_id?: string | null;
   /** Goals scored by the skater's All-Star team in this specific All-Star game. Schema `integer`. */
   all_star_team_score?: number | null;
-  /** Schema `character`. */
+  /** Name of the arena where the All-Star game was played, such as `Enterprise Center`. Schema `character`. */
   arena_name?: string | null;
   /** Assists. Schema `integer`. */
   assists?: number | null;
@@ -298,7 +298,7 @@ export interface NhlRecordsAllstarSkaterGameRow {
   game_date?: string | null;
   /** Unique game identifier. Schema `integer` (an id). */
   game_id?: string | null;
-  /** Schema `character`. */
+  /** Code for the All-Star game's round, `SF` for a semifinal or `F` for the final. Schema `character`. */
   game_name?: string | null;
   /** Goals scored. Schema `integer`. */
   goals?: number | null;
@@ -310,17 +310,17 @@ export interface NhlRecordsAllstarSkaterGameRow {
   is_rookie?: boolean | null;
   /** Player last name. Schema `character`. */
   last_name?: string | null;
-  /** Schema `character`. */
+  /** Flag for whether the skater was named most valuable player of the All-Star Game, with `N` meaning no. Schema `character`. */
   mvp?: string | null;
   /** NHL identifier for the skater's regular-season team at the time this All-Star game was played. Schema `integer` (an id). */
   nhl_team_id?: string | null;
-  /** Schema `integer`. */
+  /** Goals scored by the opposing All-Star team in this specific All-Star game. Schema `integer`. */
   opponent_score?: number | null;
   /** Opponent team identifier. Schema `integer` (an id). */
   opponent_team_id?: string | null;
-  /** Penalty count. Schema `double`. */
+  /** Penalty count. Schema `integer`. */
   penalties?: number | null;
-  /** Penalty minutes. Schema `double`. */
+  /** Penalty minutes. Schema `integer`. */
   penalty_minutes?: number | null;
   /** Unique player identifier. Schema `integer` (an id). */
   player_id?: string | null;
@@ -344,13 +344,13 @@ export interface NhlRecordsAllstarSkaterGameRow {
 export interface NhlRecordsAttendanceRow {
   /** Unique player identifier. Schema `integer` (an id). */
   id?: string | null;
-  /** Total playoff attendance. Schema `double`. */
+  /** Total playoff attendance. Schema `integer`. */
   playoff_attendance?: number | null;
-  /** Total regular-season attendance. Schema `double`. */
+  /** Total regular-season attendance. Schema `integer`. */
   regular_attendance?: number | null;
   /** Season identifier. Schema `integer` (an id). */
   season_id?: string | null;
-  /** Total attendance for the season. Schema `double`. */
+  /** Total attendance for the season. Schema `integer`. */
   total_attendance?: number | null;
 }
 
@@ -396,7 +396,7 @@ export interface NhlRecordsAwardsRow {
   trophy_id?: string | null;
   /** Leader stat numeric value. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   value?: unknown;
-  /** Number of votes received. Schema `double`. */
+  /** Number of votes received. Schema `integer`. */
   vote_count?: number | null;
 }
 
@@ -468,7 +468,7 @@ export interface NhlRecordsAwayTeamRecordRow {
   goals_per_game?: number | null;
   /** Losses. Schema `integer`. */
   losses?: number | null;
-  /** Total overtime losses. Schema `double`. */
+  /** Total overtime losses. Schema `integer`. */
   overtime_losses?: number | null;
   /** Points percentage. Schema `double`. */
   point_pctg?: number | null;
@@ -480,7 +480,7 @@ export interface NhlRecordsAwayTeamRecordRow {
   team_id?: string | null;
   /** Team name. Schema `character`. */
   team_name?: string | null;
-  /** Total ties. Schema `double`. */
+  /** Total ties. Schema `integer`. */
   ties?: number | null;
   /** Wins. Schema `integer`. */
   wins?: number | null;
@@ -516,7 +516,7 @@ export interface NhlRecordsCoachRow {
   first_name?: string | null;
   /** Player full name. Schema `character`. */
   full_name?: string | null;
-  /** Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  /** Free-text narrative of the coach's career history, which may contain HTML markup. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   history?: unknown;
   /** URL to the coach's page on the Hockey Hall of Fame website, if inducted. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   hockey_hof_link?: unknown;
@@ -564,13 +564,13 @@ export interface NhlRecordsCoachCareerRow {
   game_type_id?: string | null;
   /** Games played. Schema `integer`. */
   games?: number | null;
-  /** Schema `integer`. */
+  /** Total home games coached across the coach's career for the game type in `game_type_id`. Schema `integer`. */
   home_games?: number | null;
   /** Losses at home. Schema `integer`. */
   home_losses?: number | null;
-  /** Home overtime losses. Schema `double`. */
+  /** Home overtime losses. Schema `integer`. */
   home_ot_losses?: number | null;
-  /** Ties at home. Schema `double`. */
+  /** Ties at home. Schema `integer`. */
   home_ties?: number | null;
   /** Win percentage for all regular-season home games coached. Schema `double`. */
   home_win_pctg?: number | null;
@@ -588,17 +588,17 @@ export interface NhlRecordsCoachCareerRow {
   losses_in_ot?: number | null;
   /** Total regular-season games the coach's team lost in overtime or a shootout combined. Schema `integer`. */
   losses_in_ot_plus_shootout?: number | null;
-  /** Total regular-season games the coach's team lost via shootout. Schema `double`. */
+  /** Total regular-season games the coach's team lost via shootout. Schema `integer`. */
   losses_in_shootout?: number | null;
-  /** Overtime losses. Schema `double`. */
+  /** Overtime losses. Schema `integer`. */
   ot_losses?: number | null;
   /** Total regular-season road games coached. Schema `integer`. */
   road_games?: number | null;
   /** Losses on the road. Schema `integer`. */
   road_losses?: number | null;
-  /** Road overtime losses. Schema `double`. */
+  /** Road overtime losses. Schema `integer`. */
   road_ot_losses?: number | null;
-  /** Ties on the road. Schema `double`. */
+  /** Ties on the road. Schema `integer`. */
   road_ties?: number | null;
   /** Win percentage for all regular-season road games coached. Schema `double`. */
   road_win_pctg?: number | null;
@@ -614,7 +614,7 @@ export interface NhlRecordsCoachCareerRow {
   start_season?: number | null;
   /** Team abbreviation(s). Schema `character`. */
   team_abbrevs?: string | null;
-  /** Total ties. Schema `double`. */
+  /** Total ties. Schema `integer`. */
   ties?: number | null;
   /** Total regular-season overtime-period ties recorded under pre-shootout rules. Schema `integer`. */
   ties_in_ot?: number | null;
@@ -626,7 +626,7 @@ export interface NhlRecordsCoachCareerRow {
   wins_in_ot?: number | null;
   /** Total regular-season games the coach's team won in overtime or a shootout combined. Schema `integer`. */
   wins_in_ot_plus_shootout?: number | null;
-  /** Wins in shootout. Schema `double`. */
+  /** Wins in shootout. Schema `integer`. */
   wins_in_shootout?: number | null;
 }
 
@@ -648,7 +648,7 @@ export interface NhlRecordsCoachCareerWithPlayoffsRow {
   games?: number | null;
   /** Losses. Schema `integer`. */
   losses?: number | null;
-  /** Overtime losses. Schema `double`. */
+  /** Overtime losses. Schema `integer`. */
   ot_losses?: number | null;
   /** Number of NHL seasons the coach has served as a head coach, including playoff appearances. Schema `integer`. */
   seasons?: number | null;
@@ -656,7 +656,7 @@ export interface NhlRecordsCoachCareerWithPlayoffsRow {
   start_season?: number | null;
   /** Team abbreviation(s). Schema `character`. */
   team_abbrevs?: string | null;
-  /** Total ties. Schema `double`. */
+  /** Total ties. Schema `integer`. */
   ties?: number | null;
   /** Wins. Schema `integer`. */
   wins?: number | null;
@@ -686,13 +686,13 @@ export interface NhlRecordsCoachFranchiseRow {
   game_type_id?: string | null;
   /** Games played. Schema `integer`. */
   games?: number | null;
-  /** Schema `integer`. */
+  /** Number of home games coached with this franchise in the given game type (`game_type_id`). Schema `integer`. */
   home_games?: number | null;
   /** Losses at home. Schema `integer`. */
   home_losses?: number | null;
-  /** Home overtime losses. Schema `double`. */
+  /** Home overtime losses. Schema `integer`. */
   home_ot_losses?: number | null;
-  /** Ties at home. Schema `double`. */
+  /** Ties at home. Schema `integer`. */
   home_ties?: number | null;
   /** Fraction of home games the coach's franchise won during their tenure. Schema `double`. */
   home_win_pctg?: number | null;
@@ -710,9 +710,9 @@ export interface NhlRecordsCoachFranchiseRow {
   losses_in_ot?: number | null;
   /** Combined losses in overtime and shootout during the coach's franchise tenure. Schema `integer`. */
   losses_in_ot_plus_shootout?: number | null;
-  /** Number of games the coach's franchise lost in a shootout during the tenure. Schema `double`. */
+  /** Number of games the coach's franchise lost in a shootout during the tenure. Schema `integer`. */
   losses_in_shootout?: number | null;
-  /** Overtime losses. Schema `double`. */
+  /** Overtime losses. Schema `integer`. */
   ot_losses?: number | null;
   /** Points percentage. Schema `double`. */
   point_pctg?: number | null;
@@ -722,9 +722,9 @@ export interface NhlRecordsCoachFranchiseRow {
   road_games?: number | null;
   /** Losses on the road. Schema `integer`. */
   road_losses?: number | null;
-  /** Road overtime losses. Schema `double`. */
+  /** Road overtime losses. Schema `integer`. */
   road_ot_losses?: number | null;
-  /** Ties on the road. Schema `double`. */
+  /** Ties on the road. Schema `integer`. */
   road_ties?: number | null;
   /** Fraction of away games the coach's franchise won during their tenure. Schema `double`. */
   road_win_pctg?: number | null;
@@ -742,7 +742,7 @@ export interface NhlRecordsCoachFranchiseRow {
   team_abbrev?: string | null;
   /** Team name. Schema `character`. */
   team_name?: string | null;
-  /** Total ties. Schema `double`. */
+  /** Total ties. Schema `integer`. */
   ties?: number | null;
   /** Number of overtime ties recorded under this coach for this franchise (pre-shootout era). Schema `integer`. */
   ties_in_ot?: number | null;
@@ -754,7 +754,7 @@ export interface NhlRecordsCoachFranchiseRow {
   wins_in_ot?: number | null;
   /** Combined wins in overtime and shootout during the coach's franchise tenure. Schema `integer`. */
   wins_in_ot_plus_shootout?: number | null;
-  /** Wins in shootout. Schema `double`. */
+  /** Wins in shootout. Schema `integer`. */
   wins_in_shootout?: number | null;
 }
 
@@ -816,7 +816,7 @@ export interface NhlRecordsCoachesRow {
   first_name?: string | null;
   /** Player full name. Schema `character`. */
   full_name?: string | null;
-  /** Schema `character`. */
+  /** Free-text narrative of the coach's career history, which may contain HTML markup; null for many coaches. Schema `character`. */
   history?: string | null;
   /** URL to the coach's Hockey Hall of Fame profile page, if they are an inductee. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   hockey_hof_link?: unknown;
@@ -836,7 +836,7 @@ export interface NhlRecordsCoachesRow {
   nationality_code?: string | null;
   /** Unique player identifier. Schema `integer` (an id). */
   player_id?: string | null;
-  /** Number of Stanley Cup championships won by the coach as a head coach or assistant coach. Schema `double`. */
+  /** Number of Stanley Cup championships won by the coach as a head coach or assistant coach. Schema `integer`. */
   stanley_cup?: number | null;
   /** Unique team identifier. Schema `integer` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
   team_id?: unknown;
@@ -982,7 +982,7 @@ export interface NhlRecordsDraftByTeamRow {
   drafted_by_team_id?: string | null;
   /** Player first name. Schema `character`. */
   first_name?: string | null;
-  /** Player height in inches. Schema `double`. */
+  /** Player height in inches. Schema `integer`. */
   height?: number | null;
   /** Player last name. Schema `character`. */
   last_name?: string | null;
@@ -1012,7 +1012,7 @@ export interface NhlRecordsDraftByTeamRow {
   team_pick_history?: string | null;
   /** Team three-letter code. Schema `character`. */
   tri_code?: string | null;
-  /** Player weight in pounds. Schema `double`. */
+  /** Player weight in pounds. Schema `integer`. */
   weight?: number | null;
 }
 
@@ -1214,7 +1214,7 @@ export interface NhlRecordsFranchiseSeasonResultsRow {
   overtime_losses?: unknown;
   /** Penalty minutes. Schema `integer`. */
   penalty_minutes?: number | null;
-  /** Playoff round identifier. Schema `double`. */
+  /** Playoff round identifier. Schema `integer`. */
   playoff_round?: number | null;
   /** Total points (goals + assists). Schema `integer`. */
   points?: number | null;
@@ -1266,65 +1266,65 @@ export interface NhlRecordsFranchiseTeamTotalsRow {
   game_type_id?: string | null;
   /** Game-winning percentage. Schema `double`. */
   game_win_pctg?: number | null;
-  /** Games played. Schema `double`. */
+  /** Games played. Schema `integer`. */
   games_played?: number | null;
-  /** Goals against. Schema `double`. */
+  /** Goals against. Schema `integer`. */
   goals_against?: number | null;
-  /** Goals for. Schema `double`. */
+  /** Goals for. Schema `integer`. */
   goals_for?: number | null;
-  /** Losses at home. Schema `double`. */
+  /** Losses at home. Schema `integer`. */
   home_losses?: number | null;
-  /** Overtime losses at home. Schema `double`. */
+  /** Overtime losses at home. Schema `integer`. */
   home_overtime_losses?: number | null;
-  /** Ties at home. Schema `double`. */
+  /** Ties at home. Schema `integer`. */
   home_ties?: number | null;
-  /** Wins at home. Schema `double`. */
+  /** Wins at home. Schema `integer`. */
   home_wins?: number | null;
   /** Season ID of the franchise's last season. Schema `integer` (an id). */
   last_season_id?: string | null;
-  /** Losses. Schema `double`. */
+  /** Losses. Schema `integer`. */
   losses?: number | null;
-  /** Total overtime losses. Schema `double`. */
+  /** Total overtime losses. Schema `integer`. */
   overtime_losses?: number | null;
-  /** Penalty minutes. Schema `double`. */
+  /** Penalty minutes. Schema `integer`. */
   penalty_minutes?: number | null;
-  /** Number of playoff seasons. Schema `double`. */
+  /** Number of playoff seasons. Schema `integer`. */
   playoff_seasons?: number | null;
   /** Points percentage. Schema `double`. */
   point_pctg?: number | null;
-  /** Total points (goals + assists). Schema `double`. */
+  /** Total points (goals + assists). Schema `integer`. */
   points?: number | null;
-  /** Losses on the road. Schema `double`. */
+  /** Losses on the road. Schema `integer`. */
   road_losses?: number | null;
-  /** Overtime losses on the road. Schema `double`. */
+  /** Overtime losses on the road. Schema `integer`. */
   road_overtime_losses?: number | null;
-  /** Ties on the road. Schema `double`. */
+  /** Ties on the road. Schema `integer`. */
   road_ties?: number | null;
-  /** Wins on the road. Schema `double`. */
+  /** Wins on the road. Schema `integer`. */
   road_wins?: number | null;
   /** Playoff series losses. Schema `integer`. */
   series_losses?: number | null;
-  /** Playoff series played. Schema `double`. */
+  /** Playoff series played. Schema `integer`. */
   series_played?: number | null;
   /** Playoff series win percentage. Schema `double`. */
   series_win_pctg?: number | null;
   /** Playoff series wins. Schema `integer`. */
   series_wins?: number | null;
-  /** Shootout losses. Schema `double`. */
+  /** Shootout losses. Schema `integer`. */
   shootout_losses?: number | null;
-  /** Shootout wins. Schema `double`. */
+  /** Shootout wins. Schema `integer`. */
   shootout_wins?: number | null;
-  /** Shutouts recorded. Schema `double`. */
+  /** Shutouts recorded. Schema `integer`. */
   shutouts?: number | null;
   /** Unique team identifier. Schema `integer` (an id). */
   team_id?: string | null;
   /** Team name. Schema `character`. */
   team_name?: string | null;
-  /** Total ties. Schema `double`. */
+  /** Total ties. Schema `integer`. */
   ties?: number | null;
   /** Team three-letter code. Schema `character`. */
   tri_code?: string | null;
-  /** Wins. Schema `double`. */
+  /** Wins. Schema `integer`. */
   wins?: number | null;
 }
 
@@ -1354,9 +1354,9 @@ export interface NhlRecordsFranchiseTotalsRow {
   goals_for?: number | null;
   /** Losses at home. Schema `integer`. */
   home_losses?: number | null;
-  /** Overtime losses at home. Schema `double`. */
+  /** Overtime losses at home. Schema `integer`. */
   home_overtime_losses?: number | null;
-  /** Ties at home. Schema `double`. */
+  /** Ties at home. Schema `integer`. */
   home_ties?: number | null;
   /** Wins at home. Schema `integer`. */
   home_wins?: number | null;
@@ -1364,11 +1364,11 @@ export interface NhlRecordsFranchiseTotalsRow {
   last_season_id?: string | null;
   /** Losses. Schema `integer`. */
   losses?: number | null;
-  /** Total overtime losses. Schema `double`. */
+  /** Total overtime losses. Schema `integer`. */
   overtime_losses?: number | null;
   /** Penalty minutes. Schema `integer`. */
   penalty_minutes?: number | null;
-  /** Number of playoff seasons. Schema `double`. */
+  /** Number of playoff seasons. Schema `integer`. */
   playoff_seasons?: number | null;
   /** Points percentage. Schema `double`. */
   point_pctg?: number | null;
@@ -1376,19 +1376,19 @@ export interface NhlRecordsFranchiseTotalsRow {
   points?: number | null;
   /** Losses on the road. Schema `integer`. */
   road_losses?: number | null;
-  /** Overtime losses on the road. Schema `double`. */
+  /** Overtime losses on the road. Schema `integer`. */
   road_overtime_losses?: number | null;
-  /** Ties on the road. Schema `double`. */
+  /** Ties on the road. Schema `integer`. */
   road_ties?: number | null;
   /** Wins on the road. Schema `integer`. */
   road_wins?: number | null;
-  /** Playoff series losses. Schema `double`. */
+  /** Playoff series losses. Schema `integer`. */
   series_losses?: number | null;
-  /** Playoff series played. Schema `double`. */
+  /** Playoff series played. Schema `integer`. */
   series_played?: number | null;
   /** Playoff series win percentage. Schema `double`. */
   series_win_pctg?: number | null;
-  /** Playoff series wins. Schema `double`. */
+  /** Playoff series wins. Schema `integer`. */
   series_wins?: number | null;
   /** Shootout losses. Schema `integer`. */
   shootout_losses?: number | null;
@@ -1402,7 +1402,7 @@ export interface NhlRecordsFranchiseTotalsRow {
   team_id?: string | null;
   /** Team name. Schema `character`. */
   team_name?: string | null;
-  /** Total ties. Schema `double`. */
+  /** Total ties. Schema `integer`. */
   ties?: number | null;
   /** Wins. Schema `integer`. */
   wins?: number | null;
@@ -1452,13 +1452,13 @@ export interface NhlRecordsGmCareerRow {
   games?: number | null;
   /** Number of times the general manager won the NHL GM of the Year Award during their career. Schema `integer`. */
   gm_of_the_year?: number | null;
-  /** Schema `integer`. */
+  /** Total number of home games played by the GM's team across their tenure. Schema `integer`. */
   home_games?: number | null;
   /** Losses at home. Schema `integer`. */
   home_losses?: number | null;
-  /** Home overtime losses. Schema `double`. */
+  /** Home overtime losses. Schema `integer`. */
   home_ot_losses?: number | null;
-  /** Ties at home. Schema `double`. */
+  /** Ties at home. Schema `integer`. */
   home_ties?: number | null;
   /** Wins at home. Schema `integer`. */
   home_wins?: number | null;
@@ -1470,7 +1470,7 @@ export interface NhlRecordsGmCareerRow {
   losses_in_ot?: number | null;
   /** Combined total of overtime and shootout losses recorded during the GM's tenure. Schema `integer`. */
   losses_in_ot_plus_shootout?: number | null;
-  /** Number of games the GM's team lost in the shootout portion of a tied game. Schema `double`. */
+  /** Number of games the GM's team lost in the shootout portion of a tied game. Schema `integer`. */
   losses_in_shootout?: number | null;
   /** Total overtime losses. Schema `integer`. */
   overtime_losses?: number | null;
@@ -1482,9 +1482,9 @@ export interface NhlRecordsGmCareerRow {
   road_games?: number | null;
   /** Losses on the road. Schema `integer`. */
   road_losses?: number | null;
-  /** Road overtime losses. Schema `double`. */
+  /** Road overtime losses. Schema `integer`. */
   road_ot_losses?: number | null;
-  /** Ties on the road. Schema `double`. */
+  /** Ties on the road. Schema `integer`. */
   road_ties?: number | null;
   /** Wins on the road. Schema `integer`. */
   road_wins?: number | null;
@@ -1512,7 +1512,7 @@ export interface NhlRecordsGmCareerRow {
   wins_in_ot?: number | null;
   /** Combined total of overtime and shootout wins recorded during the GM's tenure. Schema `integer`. */
   wins_in_ot_plus_shootout?: number | null;
-  /** Wins in shootout. Schema `double`. */
+  /** Wins in shootout. Schema `integer`. */
   wins_in_shootout?: number | null;
 }
 
@@ -1542,13 +1542,13 @@ export interface NhlRecordsGmFranchiseRow {
   games?: number | null;
   /** Number of NHL General Manager of the Year awards won during this franchise tenure. Schema `integer`. */
   gm_of_the_year?: number | null;
-  /** Schema `integer`. */
+  /** Total home games played by the franchise during this GM's tenure. Schema `integer`. */
   home_games?: number | null;
   /** Losses at home. Schema `integer`. */
   home_losses?: number | null;
-  /** Home overtime losses. Schema `double`. */
+  /** Home overtime losses. Schema `integer`. */
   home_ot_losses?: number | null;
-  /** Ties at home. Schema `double`. */
+  /** Ties at home. Schema `integer`. */
   home_ties?: number | null;
   /** Wins at home. Schema `integer`. */
   home_wins?: number | null;
@@ -1560,7 +1560,7 @@ export interface NhlRecordsGmFranchiseRow {
   losses_in_ot?: number | null;
   /** Combined overtime and shootout losses for the franchise during this GM's tenure. Schema `integer`. */
   losses_in_ot_plus_shootout?: number | null;
-  /** Number of regular-season shootout losses recorded by the franchise under this GM. Schema `double`. */
+  /** Number of regular-season shootout losses recorded by the franchise under this GM. Schema `integer`. */
   losses_in_shootout?: number | null;
   /** Total overtime losses. Schema `integer`. */
   overtime_losses?: number | null;
@@ -1572,9 +1572,9 @@ export interface NhlRecordsGmFranchiseRow {
   road_games?: number | null;
   /** Losses on the road. Schema `integer`. */
   road_losses?: number | null;
-  /** Road overtime losses. Schema `double`. */
+  /** Road overtime losses. Schema `integer`. */
   road_ot_losses?: number | null;
-  /** Ties on the road. Schema `double`. */
+  /** Ties on the road. Schema `integer`. */
   road_ties?: number | null;
   /** Wins on the road. Schema `integer`. */
   road_wins?: number | null;
@@ -1604,7 +1604,7 @@ export interface NhlRecordsGmFranchiseRow {
   wins_in_ot?: number | null;
   /** Combined overtime and shootout wins for the franchise during this GM's tenure. Schema `integer`. */
   wins_in_ot_plus_shootout?: number | null;
-  /** Wins in shootout. Schema `double`. */
+  /** Wins in shootout. Schema `integer`. */
   wins_in_shootout?: number | null;
 }
 
@@ -1656,7 +1656,7 @@ export interface NhlRecordsGoalieCareerStatsRow {
   overtime_shots_against?: number | null;
   /** Overtime ties. Schema `integer`. */
   overtime_ties?: number | null;
-  /** Overtime time on ice (seconds). Schema `double`. */
+  /** Overtime time on ice (seconds). Schema `integer`. */
   overtime_time_on_ice?: number | null;
   /** Overtime wins. Schema `integer`. */
   overtime_wins?: number | null;
@@ -2050,7 +2050,7 @@ export interface NhlRecordsHomeTeamRecordRow {
   goals_per_game?: number | null;
   /** Losses. Schema `integer`. */
   losses?: number | null;
-  /** Total overtime losses. Schema `double`. */
+  /** Total overtime losses. Schema `integer`. */
   overtime_losses?: number | null;
   /** Points percentage. Schema `double`. */
   point_pctg?: number | null;
@@ -2062,7 +2062,7 @@ export interface NhlRecordsHomeTeamRecordRow {
   team_id?: string | null;
   /** Team name. Schema `character`. */
   team_name?: string | null;
-  /** Total ties. Schema `double`. */
+  /** Total ties. Schema `integer`. */
   ties?: number | null;
   /** Wins. Schema `integer`. */
   wins?: number | null;

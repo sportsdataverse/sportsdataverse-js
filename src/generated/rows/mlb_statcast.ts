@@ -7,6 +7,132 @@
 // optional and nullable (tools/codegen/row-types.mjs has the rule).
 
 /**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_fielding_run_value({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_fielding_run_value`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardFieldingRunValueRow {
+  /** Total runs. Schema `numeric`. */
+  total_runs?: number | null;
+  /** Inf of runs. Schema `numeric`. */
+  inf_of_runs?: number | null;
+  /** Range runs. Schema `numeric`. */
+  range_runs?: number | null;
+  /** Arm runs. Schema `numeric`. */
+  arm_runs?: number | null;
+  /** Dp runs. Schema `numeric`. */
+  dp_runs?: number | null;
+  /** Runs prevented receiving throws at first base. Schema `numeric`. */
+  fielding_runs_prevented_on_rec1b?: number | null;
+  /** Catching runs. Schema `numeric`. */
+  catching_runs?: number | null;
+  /** Framing runs. Schema `numeric`. */
+  framing_runs?: number | null;
+  /** Throwing runs. Schema `numeric`. */
+  throwing_runs?: number | null;
+  /** Blocking runs. Schema `numeric`. */
+  blocking_runs?: number | null;
+  /** Runs from ball-strike (ABS) challenges, for catchers. Schema `numeric`. */
+  abs_runs?: number | null;
+  /** Outs total. Schema `integer`. */
+  outs_total?: number | null;
+  /** Tot pa. Schema `numeric`. */
+  tot_pa?: number | null;
+  /** Highest-numbered position the player recorded an out at (2 = catcher to 9 = right field), not the main position. Schema `integer`. */
+  max_pos?: number | null;
+  /** Outs 2. Schema `integer`. */
+  outs_2?: number | null;
+  /** Outs 3. Schema `integer`. */
+  outs_3?: number | null;
+  /** Outs 4. Schema `integer`. */
+  outs_4?: number | null;
+  /** Outs 5. Schema `integer`. */
+  outs_5?: number | null;
+  /** Outs 6. Schema `integer`. */
+  outs_6?: number | null;
+  /** Outs 7. Schema `integer`. */
+  outs_7?: number | null;
+  /** Outs 8. Schema `integer`. */
+  outs_8?: number | null;
+  /** Outs 9. Schema `integer`. */
+  outs_9?: number | null;
+  /** MLBAM player id. Schema `integer` (an id). */
+  id?: string | null;
+  /** Player (or entity) name. Schema `character`. */
+  name?: string | null;
+  /** MLBAM team id. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Number of teams. Schema `integer`. */
+  n_teams?: number | null;
+  /** Team name. Schema `character`. */
+  team_name?: string | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_statcast_leaderboard_park_factors({ parsed: true })` (returns schema `native/mlb_statcast/leaderboard_park_factors`, verified on a real sdv-py capture).
+ */
+export interface MlbStatcastLeaderboardParkFactorsRow {
+  /** Grouping venue conditions. Schema `character`. */
+  grouping_venue_conditions?: string | null;
+  /** Key is year rolling. Schema `integer`. */
+  key_is_year_rolling?: number | null;
+  /** Key num years rolling. Schema `integer`. */
+  key_num_years_rolling?: number | null;
+  /** Key year. Schema `integer`. */
+  key_year?: number | null;
+  /** 1 for a major-league park, 0 otherwise. Schema `integer`. */
+  is_sport_mlb?: number | null;
+  /** 1 for a minor-league park, 0 otherwise. Schema `integer`. */
+  is_sport_milb?: number | null;
+  /** MLB Stats API sport id (1 = MLB). Schema `integer` (an id). */
+  sport_id?: string | null;
+  /** Key bat side. Schema `character`. */
+  key_bat_side?: string | null;
+  /** Venue id. Schema `integer` (an id). */
+  venue_id?: string | null;
+  /** Ballpark name. Schema `character`. */
+  venue_name?: string | null;
+  /** Main team id. Schema `integer` (an id). */
+  main_team_id?: string | null;
+  /** Club name. Schema `character`. */
+  name_display_club?: string | null;
+  /** Number of plate appearances. Schema `integer`. */
+  n_pa?: number | null;
+  /** Index runs. Schema `integer`. */
+  index_runs?: number | null;
+  /** Index hardhit. Schema `integer`. */
+  index_hardhit?: number | null;
+  /** Park factor index for wOBA (100 = neutral). Schema `integer`. */
+  index_woba?: number | null;
+  /** Index wobatto. Schema `integer`. */
+  index_wobatto?: number | null;
+  /** Index wobacon. Schema `integer`. */
+  index_wobacon?: number | null;
+  /** Index xwobacon. Schema `integer`. */
+  index_xwobacon?: number | null;
+  /** Index xbacon. Schema `integer`. */
+  index_xbacon?: number | null;
+  /** Index obp. Schema `integer`. */
+  index_obp?: number | null;
+  /** Index so. Schema `integer`. */
+  index_so?: number | null;
+  /** Index bb. Schema `integer`. */
+  index_bb?: number | null;
+  /** Index bacon. Schema `integer`. */
+  index_bacon?: number | null;
+  /** Index hits. Schema `integer`. */
+  index_hits?: number | null;
+  /** Index 1b. Schema `integer`. */
+  index_1b?: number | null;
+  /** Index 2b. Schema `integer`. */
+  index_2b?: number | null;
+  /** Index 3b. Schema `integer`. */
+  index_3b?: number | null;
+  /** Index hr. Schema `integer`. */
+  index_hr?: number | null;
+  /** Year range. Schema `character`. */
+  year_range?: string | null;
+}
+
+/**
  * One row of `sdv.mlb.mlb_statcast_schedule({ parsed: true })` (returns schema `native/mlb_statcast/schedule`, verified on a real sdv-py capture).
  */
 export interface MlbStatcastScheduleRow {

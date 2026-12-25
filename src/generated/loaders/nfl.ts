@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 64 dataset loaders for `sdv.nfl`: each reads a published
+// 65 dataset loaders for `sdv.nfl`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -34,6 +34,7 @@ import type {
   LoadNflUsageStReturnersRow,
   LoadNflUsageStBlocksRow,
   LoadNflUsageStTeamRow,
+  LoadNflTeamPowerIndexRow,
   LoadNflTeamTendenciesRow,
   LoadNflCoachTendenciesRow,
   LoadNflCoachCareersRow,
@@ -629,6 +630,31 @@ const LOAD_NFL_USAGE_ST_TEAM: ReleaseLoaderDef = {"fn":"load_nfl_usage_st_team",
 export const loadNflUsageStTeam = seasonLoader<LoadNflUsageStTeamRow>(LOAD_NFL_USAGE_ST_TEAM);
 /** snake_case alias of {@link loadNflUsageStTeam} (py/R parity). */
 export const load_nfl_usage_st_team = loadNflUsageStTeam;
+
+const LOAD_NFL_TEAM_POWER_INDEX: ReleaseLoaderDef = {"fn":"load_nfl_team_power_index","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_team_power_index/team_power_index_{season}.parquet","minSeason":2015,"idInt64":["team_id"],"onMissing":"raise"};
+
+/**
+ * Load `espn_nfl_team_power_index` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_team_power_index
+ *
+ * Note: ESPN's Football Power Index table, one row per team and read date (as_of_date): the rating, its offense, defense and special teams parts, efficiencies, schedule ranks and season odds. Seasons to 2025 were read once and hold the last table ESPN computed; from 2026 a row per team is added every day, so keep the last as_of_date for the newest table. last_updated says when ESPN computed it, and that is not always the end of a season: 2015 to 2019 were all computed in October 2020 and 2022 says December 2022. For college football use load_cfb_fpi_weekly.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset throws `NoDataError` (sdv-py parity).
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2015.
+ * @throws NoDataError if a requested season has no published asset (HTTP 404).
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nfl.loadNflTeamPowerIndex({ seasons: 2024 });
+ */
+export const loadNflTeamPowerIndex = seasonLoader<LoadNflTeamPowerIndexRow>(LOAD_NFL_TEAM_POWER_INDEX);
+/** snake_case alias of {@link loadNflTeamPowerIndex} (py/R parity). */
+export const load_nfl_team_power_index = loadNflTeamPowerIndex;
 
 const LOAD_NFL_TEAM_TENDENCIES: ReleaseLoaderDef = {"fn":"load_nfl_team_tendencies","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_team_tendencies/team_tendencies_{season}.parquet","minSeason":2002,"onMissing":"raise"};
 

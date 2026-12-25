@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 41 dataset loaders for `sdv.mlb`: each reads a published
+// 69 dataset loaders for `sdv.mlb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -37,6 +37,7 @@ import type {
   LoadNcaaBaseballLinescoreRow,
   LoadNcaaBaseballTeamStatsRow,
   LoadNcaaBaseballPlayerStatsRow,
+  LoadNcaaBaseballPlayerBattingFromPbpRow,
   LoadNcaaBaseballSituationalStatsRow,
   LoadNcaaBaseballGamesRow,
   LoadMlbGroupsRow,
@@ -52,6 +53,33 @@ import type {
   LoadMlbDepthChartsRow,
   LoadNcaaSoftballEspnTeamCrosswalkRow,
   LoadNcaaSoftballEspnSchoolsRow,
+  LoadMlbLahmanPeopleRow,
+  LoadMlbLahmanTeamsRow,
+  LoadMlbLahmanTeamsFranchisesRow,
+  LoadMlbLahmanTeamsHalfRow,
+  LoadMlbLahmanParksRow,
+  LoadMlbLahmanHomeGamesRow,
+  LoadMlbLahmanBattingRow,
+  LoadMlbLahmanPitchingRow,
+  LoadMlbLahmanFieldingRow,
+  LoadMlbLahmanFieldingOfRow,
+  LoadMlbLahmanFieldingOfSplitRow,
+  LoadMlbLahmanAppearancesRow,
+  LoadMlbLahmanManagersRow,
+  LoadMlbLahmanManagersHalfRow,
+  LoadMlbLahmanBattingPostRow,
+  LoadMlbLahmanPitchingPostRow,
+  LoadMlbLahmanFieldingPostRow,
+  LoadMlbLahmanSeriesPostRow,
+  LoadMlbLahmanAllStarRow,
+  LoadMlbLahmanAwardsPlayersRow,
+  LoadMlbLahmanAwardsManagersRow,
+  LoadMlbLahmanAwardsSharePlayersRow,
+  LoadMlbLahmanAwardsShareManagersRow,
+  LoadMlbLahmanHallOfFameRow,
+  LoadMlbLahmanCollegePlayingRow,
+  LoadMlbLahmanSchoolsRow,
+  LoadMlbLahmanSalariesRow,
 } from "../loader_rows/mlb.js";
 
 const LOAD_MLB_RE24_MATRIX: ReleaseLoaderDef = {"fn":"load_mlb_re24_matrix","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_game_state/mlb_re24_matrix_{season}.parquet","minSeason":2015};
@@ -109,7 +137,7 @@ const LOAD_MLB_WPA: ReleaseLoaderDef = {"fn":"load_mlb_wpa","url":"https://githu
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state
  *
- * Note: One row per plate appearance plus one terminal row per game. Each value is the change in home win expectancy read from that season's own load_mlb_we_table; the producer takes each game's result from its own play-by-play, so every play's bucket is in that table and no value falls back to the prior (the published files have no nulls).
+ * Note: One row per plate appearance, each value on its own play. Files downloaded before December 23, 2026 were wrong: each value sat one plate appearance late, with an extra closing row per game, so download them again (a cached copy too). game_id is text here and is the game_pk of the other MLB tables: cast it to Int64 before joining them.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -157,6 +185,8 @@ const LOAD_MLB_PBP: ReleaseLoaderDef = {"fn":"load_mlb_pbp","url":"https://githu
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pbp
  *
+ * Note: The JS loader returns the release as published; sdv-py also post-processes it in Python (`_attach_game_type`).
+ *
  * @param opts.seasons - a season or a list of seasons (>= 1988); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
@@ -178,6 +208,8 @@ const LOAD_MLB_PITCHES: ReleaseLoaderDef = {"fn":"load_mlb_pitches","url":"https
  * Load `mlb_pitches` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pitches
+ *
+ * Note: Some games of 1988-1999 have made-up pitches from MLB's own feed: one for a ball in play, three swinging strikes for a strikeout, four balls for a walk. In about 1,080 games nearly every plate appearance is like that, and about 270 more (mostly 1999) have a long stretch of it or extra innings like that. is_placeholder marks them: leave those rows out of pitch counts. It is a SportsDataverse rule, not an MLB field, and False means the rule did not find the pitch, not that the pitch is real. No pitch from 2000 on is marked.
  *
  * @param opts.seasons - a season or a list of seasons (>= 1988); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -365,7 +397,7 @@ const LOAD_MLB_OAA: ReleaseLoaderDef = {"fn":"load_mlb_oaa","url":"https://githu
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models
  *
- * Note: Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
+ * Note: Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. fielder_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_oaa_{season}.parquet`; `"postseason"` reads `mlb_oaa_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
@@ -391,7 +423,7 @@ const LOAD_MLB_OAA_DIRECTION: ReleaseLoaderDef = {"fn":"load_mlb_oaa_direction",
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models
  *
- * Note: Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
+ * Note: Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. fielder_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_oaa_direction_{season}.parquet`; `"postseason"` reads `mlb_oaa_direction_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
@@ -417,7 +449,7 @@ const LOAD_MLB_CATCHER_FRAMING: ReleaseLoaderDef = {"fn":"load_mlb_catcher_frami
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models
  *
- * Note: Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
+ * Note: Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. catcher_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_catcher_framing_{season}.parquet`; `"postseason"` reads `mlb_catcher_framing_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
@@ -520,6 +552,8 @@ const LOAD_NCAA_BASEBALL_PBP: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_pbp",
  * Load `ncaa_baseball_pbp` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_pbp
+ *
+ * Note: All seasons were classified again from the play text on 2026-12-23. That was before a fix to scoring_runners and runs_scored in a few hundred plays. The 1,687 games with no play text (1,641 in 2019, 46 in 2017) have one row each and no plays. In 2023, more than 1,000 games appear twice, under two contest_id values. To parse them again with the installed version, pass one game's rows at a time to decompose_college_baseball_plays: it judges the page's tense from the whole list.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2012); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -667,6 +701,30 @@ const LOAD_NCAA_BASEBALL_PLAYER_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_baseb
 export const loadNcaaBaseballPlayerStats = seasonLoader<LoadNcaaBaseballPlayerStatsRow>(LOAD_NCAA_BASEBALL_PLAYER_STATS);
 /** snake_case alias of {@link loadNcaaBaseballPlayerStats} (py/R parity). */
 export const load_ncaa_baseball_player_stats = loadNcaaBaseballPlayerStats;
+
+const LOAD_NCAA_BASEBALL_PLAYER_BATTING_FROM_PBP: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_player_batting_from_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_player_batting_from_pbp/ncaa_baseball_player_batting_from_pbp_{season}.parquet","minSeason":2013};
+
+/**
+ * Load `ncaa_baseball_player_batting_from_pbp` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_player_batting_from_pbp
+ *
+ * Note: Not official statistics: batting lines added up from the plays, for the seasons whose stats.ncaa.org box pages list the players but no numbers (2013 and 2015-2023; 2014 has official lines in load_ncaa_baseball_player_stats). One row per listed player with a batting play in the game. A batter whose name in the plays fits no listed player, or fits two teammates, has no row (1.4-3.1% of plate appearances a season), and games without plays are absent: the file covers 25-42% of the games in 2013, 2015 and 2016, so do not read season totals there, 91% in 2017, 98% in 2019 and all of them in the other seasons. Stolen bases and caught stealing are undercounted (when a player had one, 84-86% and 91-93% match); pitching and fielding are not included.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2013); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2013.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadNcaaBaseballPlayerBattingFromPbp({ seasons: 2023, columns: ['contest_id', 'team', 'name', 'pa', 'h'] });
+ */
+export const loadNcaaBaseballPlayerBattingFromPbp = seasonLoader<LoadNcaaBaseballPlayerBattingFromPbpRow>(LOAD_NCAA_BASEBALL_PLAYER_BATTING_FROM_PBP);
+/** snake_case alias of {@link loadNcaaBaseballPlayerBattingFromPbp} (py/R parity). */
+export const load_ncaa_baseball_player_batting_from_pbp = loadNcaaBaseballPlayerBattingFromPbp;
 
 const LOAD_NCAA_BASEBALL_SITUATIONAL_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_situational_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_situational_stats/ncaa_baseball_situational_stats_{season}.parquet","minSeason":2012};
 
@@ -928,7 +986,7 @@ const LOAD_MLB_PARK_DIMENSIONS: ReleaseLoaderDef = {"fn":"load_mlb_park_dimensio
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_parks
  *
- * Note: One season-less file, seasons 2001 on: one row per MLB venue per season (regular-season, spring-training, neutral and international sites) from the MLB Stats API venues endpoint, with fence distances in feet at MLB's seven markers, capacity, turf, roof, azimuth, elevation and coordinates as of that season. venue_id is a string (the MLB Stats API venue id, venue.id in game feeds); venue_name is the name in use that season. The API lags or misses some fence moves: cited corrections (Camden Yards, Petco Park, T-Mobile Park, Comerica Park, 2022 Rate Field and Progressive Field) are applied and described in notes, which is null on uncorrected rows.
+ * Note: One season-less file, seasons 2001 on: one row per MLB venue per season (regular-season, spring-training, neutral and international sites) from the MLB Stats API venues endpoint, with fence distances in feet at MLB's seven markers, capacity, turf, roof, azimuth, elevation and coordinates as of that season. venue_id is the MLB Stats API venue id (venue.id in game feeds), a whole number as in load_mlb_schedule; venue_name is the name in use that season. The API lags or misses some fence moves: cited corrections (Camden Yards, Petco Park, T-Mobile Park, Comerica Park, 2022 Rate Field and Progressive Field) are applied and described in notes, which is null on uncorrected rows.
  *
  * @param opts - optional `columns` / `timeoutMs`.
  * @param opts.columns - read only these columns (default: all).
@@ -1013,3 +1071,624 @@ const LOAD_NCAA_SOFTBALL_ESPN_SCHOOLS: ReleaseLoaderDef = {"fn":"load_ncaa_softb
 export const loadNcaaSoftballEspnSchools = assetLoader<LoadNcaaSoftballEspnSchoolsRow>(LOAD_NCAA_SOFTBALL_ESPN_SCHOOLS);
 /** snake_case alias of {@link loadNcaaSoftballEspnSchools} (py/R parity). */
 export const load_ncaa_softball_espn_schools = loadNcaaSoftballEspnSchools;
+
+const LOAD_MLB_LAHMAN_PEOPLE: ReleaseLoaderDef = {"fn":"load_mlb_lahman_people","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/people.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: every person in the database, with birth, death, size, hands and career dates, and their Retrosheet and Baseball Reference ids. For MLB player ids, join load_mlb_chadwick_register() with left_on='retro_id', right_on='key_retro'. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanPeople();
+ */
+export const loadMlbLahmanPeople = assetLoader<LoadMlbLahmanPeopleRow>(LOAD_MLB_LAHMAN_PEOPLE);
+/** snake_case alias of {@link loadMlbLahmanPeople} (py/R parity). */
+export const load_mlb_lahman_people = loadMlbLahmanPeople;
+
+const LOAD_MLB_LAHMAN_TEAMS: ReleaseLoaderDef = {"fn":"load_mlb_lahman_teams","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/teams.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per team and season, 1871 on, with standings, team batting, pitching and fielding totals, attendance and park factors. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanTeams();
+ */
+export const loadMlbLahmanTeams = assetLoader<LoadMlbLahmanTeamsRow>(LOAD_MLB_LAHMAN_TEAMS);
+/** snake_case alias of {@link loadMlbLahmanTeams} (py/R parity). */
+export const load_mlb_lahman_teams = loadMlbLahmanTeams;
+
+const LOAD_MLB_LAHMAN_TEAMS_FRANCHISES: ReleaseLoaderDef = {"fn":"load_mlb_lahman_teams_franchises","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/teams_franchises.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per franchise, tying together the team ids it has used. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanTeamsFranchises();
+ */
+export const loadMlbLahmanTeamsFranchises = assetLoader<LoadMlbLahmanTeamsFranchisesRow>(LOAD_MLB_LAHMAN_TEAMS_FRANCHISES);
+/** snake_case alias of {@link loadMlbLahmanTeamsFranchises} (py/R parity). */
+export const load_mlb_lahman_teams_franchises = loadMlbLahmanTeamsFranchises;
+
+const LOAD_MLB_LAHMAN_TEAMS_HALF: ReleaseLoaderDef = {"fn":"load_mlb_lahman_teams_half","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/teams_half.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: team records by half for the split seasons, 1892 to 1981. Negro League rows cover only the half's first-place team, without a record. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanTeamsHalf();
+ */
+export const loadMlbLahmanTeamsHalf = assetLoader<LoadMlbLahmanTeamsHalfRow>(LOAD_MLB_LAHMAN_TEAMS_HALF);
+/** snake_case alias of {@link loadMlbLahmanTeamsHalf} (py/R parity). */
+export const load_mlb_lahman_teams_half = loadMlbLahmanTeamsHalf;
+
+const LOAD_MLB_LAHMAN_PARKS: ReleaseLoaderDef = {"fn":"load_mlb_lahman_parks","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/parks.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per major league ballpark. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanParks();
+ */
+export const loadMlbLahmanParks = assetLoader<LoadMlbLahmanParksRow>(LOAD_MLB_LAHMAN_PARKS);
+/** snake_case alias of {@link loadMlbLahmanParks} (py/R parity). */
+export const load_mlb_lahman_parks = loadMlbLahmanParks;
+
+const LOAD_MLB_LAHMAN_HOME_GAMES: ReleaseLoaderDef = {"fn":"load_mlb_lahman_home_games","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/home_games.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per team, season and ballpark: home games played there, with dates and attendance. AL, NL, FL and the 19th-century leagues, without the Negro Leagues. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanHomeGames();
+ */
+export const loadMlbLahmanHomeGames = assetLoader<LoadMlbLahmanHomeGamesRow>(LOAD_MLB_LAHMAN_HOME_GAMES);
+/** snake_case alias of {@link loadMlbLahmanHomeGames} (py/R parity). */
+export const load_mlb_lahman_home_games = loadMlbLahmanHomeGames;
+
+const LOAD_MLB_LAHMAN_BATTING: ReleaseLoaderDef = {"fn":"load_mlb_lahman_batting","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/batting.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per player, season and stint with a team, 1871 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanBatting();
+ */
+export const loadMlbLahmanBatting = assetLoader<LoadMlbLahmanBattingRow>(LOAD_MLB_LAHMAN_BATTING);
+/** snake_case alias of {@link loadMlbLahmanBatting} (py/R parity). */
+export const load_mlb_lahman_batting = loadMlbLahmanBatting;
+
+const LOAD_MLB_LAHMAN_PITCHING: ReleaseLoaderDef = {"fn":"load_mlb_lahman_pitching","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/pitching.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per pitcher, season and stint with a team, 1871 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanPitching();
+ */
+export const loadMlbLahmanPitching = assetLoader<LoadMlbLahmanPitchingRow>(LOAD_MLB_LAHMAN_PITCHING);
+/** snake_case alias of {@link loadMlbLahmanPitching} (py/R parity). */
+export const load_mlb_lahman_pitching = loadMlbLahmanPitching;
+
+const LOAD_MLB_LAHMAN_FIELDING: ReleaseLoaderDef = {"fn":"load_mlb_lahman_fielding","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/fielding.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per player, season, stint and position, 1871 on. Outfield positions are one row, OF: see load_mlb_lahman_fielding_of_split. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanFielding();
+ */
+export const loadMlbLahmanFielding = assetLoader<LoadMlbLahmanFieldingRow>(LOAD_MLB_LAHMAN_FIELDING);
+/** snake_case alias of {@link loadMlbLahmanFielding} (py/R parity). */
+export const load_mlb_lahman_fielding = loadMlbLahmanFielding;
+
+const LOAD_MLB_LAHMAN_FIELDING_OF: ReleaseLoaderDef = {"fn":"load_mlb_lahman_fielding_of","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/fielding_of.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: games by outfield position, 1871 to 1955, without the Negro Leagues. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanFieldingOf();
+ */
+export const loadMlbLahmanFieldingOf = assetLoader<LoadMlbLahmanFieldingOfRow>(LOAD_MLB_LAHMAN_FIELDING_OF);
+/** snake_case alias of {@link loadMlbLahmanFieldingOf} (py/R parity). */
+export const load_mlb_lahman_fielding_of = loadMlbLahmanFieldingOf;
+
+const LOAD_MLB_LAHMAN_FIELDING_OF_SPLIT: ReleaseLoaderDef = {"fn":"load_mlb_lahman_fielding_of_split","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/fielding_of_split.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: fielding at LF, CF and RF, 1891 on, for the seasons in which the position is known: AL and NL from 1954, Negro Leagues and independent teams 1891 to 1948. For earlier AL and NL seasons see load_mlb_lahman_fielding_of. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanFieldingOfSplit();
+ */
+export const loadMlbLahmanFieldingOfSplit = assetLoader<LoadMlbLahmanFieldingOfSplitRow>(LOAD_MLB_LAHMAN_FIELDING_OF_SPLIT);
+/** snake_case alias of {@link loadMlbLahmanFieldingOfSplit} (py/R parity). */
+export const load_mlb_lahman_fielding_of_split = loadMlbLahmanFieldingOfSplit;
+
+const LOAD_MLB_LAHMAN_APPEARANCES: ReleaseLoaderDef = {"fn":"load_mlb_lahman_appearances","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/appearances.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per player, season and team: games at each position. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanAppearances();
+ */
+export const loadMlbLahmanAppearances = assetLoader<LoadMlbLahmanAppearancesRow>(LOAD_MLB_LAHMAN_APPEARANCES);
+/** snake_case alias of {@link loadMlbLahmanAppearances} (py/R parity). */
+export const load_mlb_lahman_appearances = loadMlbLahmanAppearances;
+
+const LOAD_MLB_LAHMAN_MANAGERS: ReleaseLoaderDef = {"fn":"load_mlb_lahman_managers","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/managers.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per manager, team and season, in order of service. A few Negro League teams have no known manager. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanManagers();
+ */
+export const loadMlbLahmanManagers = assetLoader<LoadMlbLahmanManagersRow>(LOAD_MLB_LAHMAN_MANAGERS);
+/** snake_case alias of {@link loadMlbLahmanManagers} (py/R parity). */
+export const load_mlb_lahman_managers = loadMlbLahmanManagers;
+
+const LOAD_MLB_LAHMAN_MANAGERS_HALF: ReleaseLoaderDef = {"fn":"load_mlb_lahman_managers_half","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/managers_half.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: manager records by half for the split seasons, 1892 to 1981. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanManagersHalf();
+ */
+export const loadMlbLahmanManagersHalf = assetLoader<LoadMlbLahmanManagersHalfRow>(LOAD_MLB_LAHMAN_MANAGERS_HALF);
+/** snake_case alias of {@link loadMlbLahmanManagersHalf} (py/R parity). */
+export const load_mlb_lahman_managers_half = loadMlbLahmanManagersHalf;
+
+const LOAD_MLB_LAHMAN_BATTING_POST: ReleaseLoaderDef = {"fn":"load_mlb_lahman_batting_post","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/batting_post.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: postseason batting, one row per player, team and round, 1884 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanBattingPost();
+ */
+export const loadMlbLahmanBattingPost = assetLoader<LoadMlbLahmanBattingPostRow>(LOAD_MLB_LAHMAN_BATTING_POST);
+/** snake_case alias of {@link loadMlbLahmanBattingPost} (py/R parity). */
+export const load_mlb_lahman_batting_post = loadMlbLahmanBattingPost;
+
+const LOAD_MLB_LAHMAN_PITCHING_POST: ReleaseLoaderDef = {"fn":"load_mlb_lahman_pitching_post","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/pitching_post.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: postseason pitching, one row per pitcher, team and round, 1884 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanPitchingPost();
+ */
+export const loadMlbLahmanPitchingPost = assetLoader<LoadMlbLahmanPitchingPostRow>(LOAD_MLB_LAHMAN_PITCHING_POST);
+/** snake_case alias of {@link loadMlbLahmanPitchingPost} (py/R parity). */
+export const load_mlb_lahman_pitching_post = loadMlbLahmanPitchingPost;
+
+const LOAD_MLB_LAHMAN_FIELDING_POST: ReleaseLoaderDef = {"fn":"load_mlb_lahman_fielding_post","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/fielding_post.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: postseason fielding, one row per player, team, round and position, 1903 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanFieldingPost();
+ */
+export const loadMlbLahmanFieldingPost = assetLoader<LoadMlbLahmanFieldingPostRow>(LOAD_MLB_LAHMAN_FIELDING_POST);
+/** snake_case alias of {@link loadMlbLahmanFieldingPost} (py/R parity). */
+export const load_mlb_lahman_fielding_post = loadMlbLahmanFieldingPost;
+
+const LOAD_MLB_LAHMAN_SERIES_POST: ReleaseLoaderDef = {"fn":"load_mlb_lahman_series_post","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/series_post.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per postseason series, 1884 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanSeriesPost();
+ */
+export const loadMlbLahmanSeriesPost = assetLoader<LoadMlbLahmanSeriesPostRow>(LOAD_MLB_LAHMAN_SERIES_POST);
+/** snake_case alias of {@link loadMlbLahmanSeriesPost} (py/R parity). */
+export const load_mlb_lahman_series_post = loadMlbLahmanSeriesPost;
+
+const LOAD_MLB_LAHMAN_ALL_STAR: ReleaseLoaderDef = {"fn":"load_mlb_lahman_all_star","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/all_star.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: All-Star rosters, 1933 on, East-West and other Negro League All-Star games included. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanAllStar();
+ */
+export const loadMlbLahmanAllStar = assetLoader<LoadMlbLahmanAllStarRow>(LOAD_MLB_LAHMAN_ALL_STAR);
+/** snake_case alias of {@link loadMlbLahmanAllStar} (py/R parity). */
+export const load_mlb_lahman_all_star = loadMlbLahmanAllStar;
+
+const LOAD_MLB_LAHMAN_AWARDS_PLAYERS: ReleaseLoaderDef = {"fn":"load_mlb_lahman_awards_players","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/awards_players.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: awards won by players: MVP, Cy Young, Gold Glove, Silver Slugger, player of the week and many more. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanAwardsPlayers();
+ */
+export const loadMlbLahmanAwardsPlayers = assetLoader<LoadMlbLahmanAwardsPlayersRow>(LOAD_MLB_LAHMAN_AWARDS_PLAYERS);
+/** snake_case alias of {@link loadMlbLahmanAwardsPlayers} (py/R parity). */
+export const load_mlb_lahman_awards_players = loadMlbLahmanAwardsPlayers;
+
+const LOAD_MLB_LAHMAN_AWARDS_MANAGERS: ReleaseLoaderDef = {"fn":"load_mlb_lahman_awards_managers","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/awards_managers.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: awards won by managers. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanAwardsManagers();
+ */
+export const loadMlbLahmanAwardsManagers = assetLoader<LoadMlbLahmanAwardsManagersRow>(LOAD_MLB_LAHMAN_AWARDS_MANAGERS);
+/** snake_case alias of {@link loadMlbLahmanAwardsManagers} (py/R parity). */
+export const load_mlb_lahman_awards_managers = loadMlbLahmanAwardsManagers;
+
+const LOAD_MLB_LAHMAN_AWARDS_SHARE_PLAYERS: ReleaseLoaderDef = {"fn":"load_mlb_lahman_awards_share_players","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/awards_share_players.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: voting results for player awards, one row per candidate. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanAwardsSharePlayers();
+ */
+export const loadMlbLahmanAwardsSharePlayers = assetLoader<LoadMlbLahmanAwardsSharePlayersRow>(LOAD_MLB_LAHMAN_AWARDS_SHARE_PLAYERS);
+/** snake_case alias of {@link loadMlbLahmanAwardsSharePlayers} (py/R parity). */
+export const load_mlb_lahman_awards_share_players = loadMlbLahmanAwardsSharePlayers;
+
+const LOAD_MLB_LAHMAN_AWARDS_SHARE_MANAGERS: ReleaseLoaderDef = {"fn":"load_mlb_lahman_awards_share_managers","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/awards_share_managers.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: voting results for manager awards, one row per candidate. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanAwardsShareManagers();
+ */
+export const loadMlbLahmanAwardsShareManagers = assetLoader<LoadMlbLahmanAwardsShareManagersRow>(LOAD_MLB_LAHMAN_AWARDS_SHARE_MANAGERS);
+/** snake_case alias of {@link loadMlbLahmanAwardsShareManagers} (py/R parity). */
+export const load_mlb_lahman_awards_share_managers = loadMlbLahmanAwardsShareManagers;
+
+const LOAD_MLB_LAHMAN_HALL_OF_FAME: ReleaseLoaderDef = {"fn":"load_mlb_lahman_hall_of_fame","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/hall_of_fame.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: Hall of Fame voting, one row per candidate and ballot, 1936 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanHallOfFame();
+ */
+export const loadMlbLahmanHallOfFame = assetLoader<LoadMlbLahmanHallOfFameRow>(LOAD_MLB_LAHMAN_HALL_OF_FAME);
+/** snake_case alias of {@link loadMlbLahmanHallOfFame} (py/R parity). */
+export const load_mlb_lahman_hall_of_fame = loadMlbLahmanHallOfFame;
+
+const LOAD_MLB_LAHMAN_COLLEGE_PLAYING: ReleaseLoaderDef = {"fn":"load_mlb_lahman_college_playing","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/college_playing.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: the colleges players played for. Seasons end in 2014; colleges of Negro League players have no year. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanCollegePlaying();
+ */
+export const loadMlbLahmanCollegePlaying = assetLoader<LoadMlbLahmanCollegePlayingRow>(LOAD_MLB_LAHMAN_COLLEGE_PLAYING);
+/** snake_case alias of {@link loadMlbLahmanCollegePlaying} (py/R parity). */
+export const load_mlb_lahman_college_playing = loadMlbLahmanCollegePlaying;
+
+const LOAD_MLB_LAHMAN_SCHOOLS: ReleaseLoaderDef = {"fn":"load_mlb_lahman_schools","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/schools.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: one row per college. load_mlb_lahman_college_playing uses all but 165 of the 1,287. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanSchools();
+ */
+export const loadMlbLahmanSchools = assetLoader<LoadMlbLahmanSchoolsRow>(LOAD_MLB_LAHMAN_SCHOOLS);
+/** snake_case alias of {@link loadMlbLahmanSchools} (py/R parity). */
+export const load_mlb_lahman_schools = loadMlbLahmanSchools;
+
+const LOAD_MLB_LAHMAN_SALARIES: ReleaseLoaderDef = {"fn":"load_mlb_lahman_salaries","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/salaries.parquet"};
+
+/**
+ * Load `mlb_lahman` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman
+ *
+ * Note: One season-less file: player salaries by season, 1985 to 2016, where the source stopped. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbLahmanSalaries();
+ */
+export const loadMlbLahmanSalaries = assetLoader<LoadMlbLahmanSalariesRow>(LOAD_MLB_LAHMAN_SALARIES);
+/** snake_case alias of {@link loadMlbLahmanSalaries} (py/R parity). */
+export const load_mlb_lahman_salaries = loadMlbLahmanSalaries;

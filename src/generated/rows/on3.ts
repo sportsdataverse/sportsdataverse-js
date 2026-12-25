@@ -286,7 +286,7 @@ export interface On3Nil100V2Row {
   person_default_sport_name?: string | null;
   /** Level of the person's current organization (e.g. HighSchool, College, Professional). Schema `character`. */
   person_organization_level?: string | null;
-  /** Age of the person in years, when known. Schema `numeric`. */
+  /** Age of the person in years, when known. Schema `integer`. */
   person_age?: number | null;
   /** JSON-encoded list of On3 profile tags on the person (e.g. Influencer). Schema `character`. */
   person_tags?: string | null;
@@ -314,7 +314,7 @@ export interface On3Nil100V2Row {
   person_high_school_abbreviation?: string | null;
   /** Convenience CDN URL of the person's high school's logo. Schema `character`. */
   person_high_school_asset_url?: string | null;
-  /** On3 asset key of the person's high school's logo asset. Schema `numeric`. */
+  /** On3 asset key of the person's high school's logo asset. Schema `integer`. */
   person_high_school_default_asset_key?: number | null;
   /** CDN domain override for the person's high school's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   person_high_school_default_asset_domain_override?: unknown;
@@ -334,9 +334,9 @@ export interface On3Nil100V2Row {
   person_high_school_default_asset_category?: unknown;
   /** Accessibility alt text of the person's high school's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   person_high_school_default_asset_alt_text?: unknown;
-  /** Pixel height of the person's high school's logo asset. Schema `numeric`. */
+  /** Pixel height of the person's high school's logo asset. Schema `integer`. */
   person_high_school_default_asset_height?: number | null;
-  /** Pixel width of the person's high school's logo asset. Schema `numeric`. */
+  /** Pixel width of the person's high school's logo asset. Schema `integer`. */
   person_high_school_default_asset_width?: number | null;
   /** On3 asset-type discriminator of the person's high school's logo asset (e.g. Image). Schema `character`. */
   person_high_school_default_asset_asset_type?: string | null;
@@ -348,7 +348,7 @@ export interface On3Nil100V2Row {
   person_high_school_default_asset_type?: string | null;
   /** Thumbnail variant of the person's high school's logo asset (video assets; usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   person_high_school_default_asset_thumbnail?: unknown;
-  /** Duration of the person's high school's logo asset when it is a video (usually null or 0). Schema `numeric`. */
+  /** Duration of the person's high school's logo asset when it is a video (usually null or 0). Schema `integer`. */
   person_high_school_default_asset_duration?: number | null;
   /** MIME type of the person's high school's logo asset. Schema `character`. */
   person_high_school_default_asset_mime_type?: string | null;
@@ -614,13 +614,13 @@ export interface On3NilRankingsRow {
   person_status_is_enrolled?: boolean | null;
   /** Date of the commitment (the person's recruiting status; ISO timestamp string). Schema `character`. */
   person_status_commitment_date?: string | null;
-  /** On3 key of the committed-to program (the person's recruiting status). Schema `numeric`. */
+  /** On3 key of the committed-to program (the person's recruiting status). Schema `integer`. */
   person_status_committed_organization_key?: number | null;
   /** URL slug of the committed-to program (the person's recruiting status). Schema `character`. */
   person_status_committed_organization_slug?: string | null;
   /** CDN URL of the committed-to program's logo (the person's recruiting status). Schema `character`. */
   person_status_committed_organization_asset_url?: string | null;
-  /** On3 asset key of the person's recruiting status's committed-to program's logo asset. Schema `numeric`. */
+  /** On3 asset key of the person's recruiting status's committed-to program's logo asset. Schema `integer`. */
   person_status_committed_organization_asset_key?: number | null;
   /** CDN domain override for the person's recruiting status's committed-to program's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   person_status_committed_organization_asset_domain_override?: unknown;
@@ -640,9 +640,9 @@ export interface On3NilRankingsRow {
   person_status_committed_organization_asset_category?: unknown;
   /** Accessibility alt text of the person's recruiting status's committed-to program's logo asset (usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   person_status_committed_organization_asset_alt_text?: unknown;
-  /** Pixel height of the person's recruiting status's committed-to program's logo asset. Schema `numeric`. */
+  /** Pixel height of the person's recruiting status's committed-to program's logo asset. Schema `integer`. */
   person_status_committed_organization_asset_height?: number | null;
-  /** Pixel width of the person's recruiting status's committed-to program's logo asset. Schema `numeric`. */
+  /** Pixel width of the person's recruiting status's committed-to program's logo asset. Schema `integer`. */
   person_status_committed_organization_asset_width?: number | null;
   /** On3 asset-type discriminator of the person's recruiting status's committed-to program's logo asset (e.g. Image). Schema `character`. */
   person_status_committed_organization_asset_asset_type?: string | null;
@@ -654,7 +654,7 @@ export interface On3NilRankingsRow {
   person_status_committed_organization_asset_type?: string | null;
   /** Thumbnail variant of the person's recruiting status's committed-to program's logo asset (video assets; usually null). Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   person_status_committed_organization_asset_thumbnail?: unknown;
-  /** Duration of the person's recruiting status's committed-to program's logo asset when it is a video (usually null or 0). Schema `numeric`. */
+  /** Duration of the person's recruiting status's committed-to program's logo asset when it is a video (usually null or 0). Schema `integer`. */
   person_status_committed_organization_asset_duration?: number | null;
   /** MIME type of the person's recruiting status's committed-to program's logo asset. Schema `character`. */
   person_status_committed_organization_asset_mime_type?: string | null;
@@ -664,7 +664,7 @@ export interface On3NilRankingsRow {
   person_status_transferred_from_organization_asset_url?: unknown;
   /** URL slug of the person's recruiting status's program transferred from on On3. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   person_status_transferred_from_organization_slug?: unknown;
-  /** Highest interest level a program has logged for the recruit (the person's recruiting status). Schema `numeric`. */
+  /** Highest interest level a program has logged for the recruit (the person's recruiting status). Schema `integer`. */
   person_status_highest_interest_level?: number | null;
   /** Number of programs with logged interest in the recruit (the person's recruiting status). Schema `integer`. */
   person_status_interest_count?: number | null;
@@ -1074,7 +1074,7 @@ export interface On3PeopleValuationGrowthRow {
   nil_status?: string | null;
   /** Athlete's On3 NIL valuation in dollars at the snapshot. Schema `integer`. */
   valuation?: number | null;
-  /** Change in the NIL valuation versus the previous snapshot, in dollars. Schema `numeric`. */
+  /** Change in the NIL valuation versus the previous snapshot, in dollars. Schema `integer`. */
   valuation_change?: number | null;
   /** Date of the On3 NIL valuation snapshot. Schema `character`. */
   date?: string | null;

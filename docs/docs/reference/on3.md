@@ -1,7 +1,7 @@
 ---
 title: on3
 sidebar_label: on3
-sidebar_position: 52
+sidebar_position: 62
 toc_max_heading_level: 2
 ---
 
@@ -447,7 +447,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `person_default_sport_key` | integer | On3 numeric key of the person's primary sport. |
 | `person_default_sport_name` | character | Name of the person's primary sport (e.g. Football). |
 | `person_organization_level` | character | Level of the person's current organization (e.g. HighSchool, College, Professional). |
-| `person_age` | numeric | Age of the person in years, when known. |
+| `person_age` | integer | Age of the person in years, when known. |
 | `person_tags` | character | JSON-encoded list of On3 profile tags on the person (e.g. Influencer). |
 | `person_key` | integer | On3 numeric key of the person. |
 | `person_recruitment_key` | integer | On3 key of the person's active recruitment record. |
@@ -461,7 +461,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `person_high_school_mascot` | character | Mascot of the person's high school. |
 | `person_high_school_abbreviation` | character | Abbreviation of the person's high school. |
 | `person_high_school_asset_url` | character | Convenience CDN URL of the person's high school's logo. |
-| `person_high_school_default_asset_key` | numeric | On3 asset key of the person's high school's logo asset. |
+| `person_high_school_default_asset_key` | integer | On3 asset key of the person's high school's logo asset. |
 | `person_high_school_default_asset_domain_override` | character | CDN domain override for the person's high school's logo asset (usually null). |
 | `person_high_school_default_asset_domain` | character | CDN domain serving the person's high school's logo asset. |
 | `person_high_school_default_asset_source_override` | character | Source-path override for the person's high school's logo asset (usually null). |
@@ -471,14 +471,14 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `person_high_school_default_asset_caption` | character | Editorial caption attached to the person's high school's logo asset (usually null). |
 | `person_high_school_default_asset_category` | character | Editorial category label of the person's high school's logo asset (usually null). |
 | `person_high_school_default_asset_alt_text` | character | Accessibility alt text of the person's high school's logo asset (usually null). |
-| `person_high_school_default_asset_height` | numeric | Pixel height of the person's high school's logo asset. |
-| `person_high_school_default_asset_width` | numeric | Pixel width of the person's high school's logo asset. |
+| `person_high_school_default_asset_height` | integer | Pixel height of the person's high school's logo asset. |
+| `person_high_school_default_asset_width` | integer | Pixel width of the person's high school's logo asset. |
 | `person_high_school_default_asset_asset_type` | character | On3 asset-type discriminator of the person's high school's logo asset (e.g. Image). |
 | `person_high_school_default_asset_file_system` | character | Storage file-system flag of the person's high school's logo asset. |
 | `person_high_school_default_asset_path` | character | Storage path of the person's high school's logo asset. |
 | `person_high_school_default_asset_type` | character | Media type field of the person's high school's logo asset (file extension, e.g. png). |
 | `person_high_school_default_asset_thumbnail` | character | Thumbnail variant of the person's high school's logo asset (video assets; usually null). |
-| `person_high_school_default_asset_duration` | numeric | Duration of the person's high school's logo asset when it is a video (usually null or 0). |
+| `person_high_school_default_asset_duration` | integer | Duration of the person's high school's logo asset when it is a video (usually null or 0). |
 | `person_high_school_default_asset_mime_type` | character | MIME type of the person's high school's logo asset. |
 | `person_high_school_slug` | character | URL slug of the person's high school on On3. |
 | `person_high_school_primary_color` | character | Primary hex color of the person's high school. |
@@ -621,10 +621,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `person_status_is_transfer` | logical | Whether the recruit is a transfer (the person's recruiting status). |
 | `person_status_is_enrolled` | logical | Whether the recruit is enrolled (the person's recruiting status). |
 | `person_status_commitment_date` | character | Date of the commitment (the person's recruiting status; ISO timestamp string). |
-| `person_status_committed_organization_key` | numeric | On3 key of the committed-to program (the person's recruiting status). |
+| `person_status_committed_organization_key` | integer | On3 key of the committed-to program (the person's recruiting status). |
 | `person_status_committed_organization_slug` | character | URL slug of the committed-to program (the person's recruiting status). |
 | `person_status_committed_organization_asset_url` | character | CDN URL of the committed-to program's logo (the person's recruiting status). |
-| `person_status_committed_organization_asset_key` | numeric | On3 asset key of the person's recruiting status's committed-to program's logo asset. |
+| `person_status_committed_organization_asset_key` | integer | On3 asset key of the person's recruiting status's committed-to program's logo asset. |
 | `person_status_committed_organization_asset_domain_override` | character | CDN domain override for the person's recruiting status's committed-to program's logo asset (usually null). |
 | `person_status_committed_organization_asset_domain` | character | CDN domain serving the person's recruiting status's committed-to program's logo asset. |
 | `person_status_committed_organization_asset_source_override` | character | Source-path override for the person's recruiting status's committed-to program's logo asset (usually null). |
@@ -634,19 +634,19 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `person_status_committed_organization_asset_caption` | character | Editorial caption attached to the person's recruiting status's committed-to program's logo asset (usually null). |
 | `person_status_committed_organization_asset_category` | character | Editorial category label of the person's recruiting status's committed-to program's logo asset (usually null). |
 | `person_status_committed_organization_asset_alt_text` | character | Accessibility alt text of the person's recruiting status's committed-to program's logo asset (usually null). |
-| `person_status_committed_organization_asset_height` | numeric | Pixel height of the person's recruiting status's committed-to program's logo asset. |
-| `person_status_committed_organization_asset_width` | numeric | Pixel width of the person's recruiting status's committed-to program's logo asset. |
+| `person_status_committed_organization_asset_height` | integer | Pixel height of the person's recruiting status's committed-to program's logo asset. |
+| `person_status_committed_organization_asset_width` | integer | Pixel width of the person's recruiting status's committed-to program's logo asset. |
 | `person_status_committed_organization_asset_asset_type` | character | On3 asset-type discriminator of the person's recruiting status's committed-to program's logo asset (e.g. Image). |
 | `person_status_committed_organization_asset_file_system` | character | Storage file-system flag of the person's recruiting status's committed-to program's logo asset. |
 | `person_status_committed_organization_asset_path` | character | Storage path of the person's recruiting status's committed-to program's logo asset. |
 | `person_status_committed_organization_asset_type` | character | Media type field of the person's recruiting status's committed-to program's logo asset (file extension, e.g. png). |
 | `person_status_committed_organization_asset_thumbnail` | character | Thumbnail variant of the person's recruiting status's committed-to program's logo asset (video assets; usually null). |
-| `person_status_committed_organization_asset_duration` | numeric | Duration of the person's recruiting status's committed-to program's logo asset when it is a video (usually null or 0). |
+| `person_status_committed_organization_asset_duration` | integer | Duration of the person's recruiting status's committed-to program's logo asset when it is a video (usually null or 0). |
 | `person_status_committed_organization_asset_mime_type` | character | MIME type of the person's recruiting status's committed-to program's logo asset. |
 | `person_status_committed_organization_primary_color` | character | Primary hex color of the person's recruiting status's committed-to program. |
 | `person_status_transferred_from_organization_asset_url` | character | Convenience CDN URL of the person's recruiting status's program transferred from's logo. |
 | `person_status_transferred_from_organization_slug` | character | URL slug of the person's recruiting status's program transferred from on On3. |
-| `person_status_highest_interest_level` | numeric | Highest interest level a program has logged for the recruit (the person's recruiting status). |
+| `person_status_highest_interest_level` | integer | Highest interest level a program has logged for the recruit (the person's recruiting status). |
 | `person_status_interest_count` | integer | Number of programs with logged interest in the recruit (the person's recruiting status). |
 | `person_status_recruitment_year` | integer | Recruiting-cycle year the person's recruiting status belongs to. |
 | `person_status_sport_name` | character | Sport the person's recruiting status applies to. |
@@ -935,7 +935,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `nil_status` | character | Status of the athlete's On3 NIL valuation at the snapshot (e.g. active, inactive). |
 | `valuation` | integer | Athlete's On3 NIL valuation in dollars at the snapshot. |
-| `valuation_change` | numeric | Change in the NIL valuation versus the previous snapshot, in dollars. |
+| `valuation_change` | integer | Change in the NIL valuation versus the previous snapshot, in dollars. |
 | `date` | character | Date of the On3 NIL valuation snapshot. |
 | `date_unix` | integer | Unix timestamp of the valuation snapshot. |
 

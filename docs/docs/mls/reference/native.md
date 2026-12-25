@@ -8,6 +8,7 @@ toc_max_heading_level: 2
 :::danger Breaking in Unreleased
 
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
+- **Five row types of ASA, MLS and NWSL are renamed after their table** — TypeScript only; the rows do not change. `AsaPlayersGoalsAddedRow` and `AsaTeamsGoalsAddedRow` end in `SummaryRow`, `MlsApiMatchRow` is `MlsApiMatchMatchInformationRow`, `MlsApiStandingsRow` is `MlsApiStandingsEntriesRow` and `NwslApiMatchLineupsRow` is `NwslApiMatchLineupsPlayersRow`. ([changelog](/CHANGELOG#five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table))
 
 :::
 
@@ -145,6 +146,8 @@ Flat (non-ESPN) wrappers for the official mlssoccer.com data APIs. Host: `https:
 | `fields_playoff_qualified_east_conference` | integer | Season content field: count of Eastern Conference clubs that have clinched a playoff berth. |
 | `fields_playoff_qualified_west_conference` | integer | Season content field: count of Western Conference clubs that have clinched a playoff berth. |
 | `fields_competition_sportec_id_overwrite` | logical | Season content field: competition: whether the season's Sportec id is manually overridden in the CMS. |
+| `fields_third_block_clubs` | integer | Number of clubs in the standings' third highlighted block. |
+| `fields_third_block_clubs_legend` | character | Legend for the standings' third highlighted block. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -183,6 +186,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mls_match` / `mlsMatch`
 
+With `{ parsed: true }`: an object of tables, one per key below.
+
+**`match_information`**
+
 | col_name | type | description |
 |---|---|---|
 | `competition_id` | character | Sportec competition id |
@@ -201,14 +208,14 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `section_name` | character | Season section / phase |
 | `competition_label` | character | Short competition label |
 | `series_type` | character | Series type (e.g. regular) |
-| `total_time_first_half` | integer | First-half elapsed seconds |
-| `total_time_second_half` | integer | Second-half elapsed seconds |
-| `playing_time_first_half` | integer | First-half playing seconds |
-| `playing_time_second_half` | integer | Second-half playing seconds |
-| `total_time_first_half_extra` | integer | First-half stoppage seconds |
-| `total_time_second_half_extra` | integer | Second-half stoppage seconds |
-| `total_time_penalty` | integer | Penalty-shootout total seconds |
-| `playing_time_penalty` | integer | Penalty-shootout playing seconds |
+| `total_time_first_half` | integer | Elapsed time of the first half, in milliseconds. |
+| `total_time_second_half` | integer | Elapsed time of the second half, in milliseconds. |
+| `playing_time_first_half` | integer | Time the ball was in play in the first half, in milliseconds. |
+| `playing_time_second_half` | integer | Time the ball was in play in the second half, in milliseconds. |
+| `total_time_first_half_extra` | integer | Stoppage time of the first half. |
+| `total_time_second_half_extra` | integer | Stoppage time of the second half. |
+| `total_time_penalty` | integer | Elapsed time of the penalty shootout. |
+| `playing_time_penalty` | integer | Playing time of the penalty shootout. |
 | `other_information` | character | Free-form notes |
 | `match_type` | character | Match classification |
 | `match_scheduled` | logical | Whether kickoff is scheduled |
@@ -220,7 +227,109 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `match_status` | character | Status (e.g. `Live`, `FullTime`) |
 | `minute_of_play` | character | Current minute (live) |
 
-**Row type:** `MlsApiMatchRow` (exported from the package root).
+**`environment`**
+
+| col_name | type | description |
+|---|---|---|
+| `air_humidity` | integer | Relative humidity at the stadium, in percent. |
+| `air_pressure` | integer | Air pressure at the stadium, in hPa. |
+| `country` | character | Country |
+| `floodlight` | character | Whether the floodlights were on (on or off). |
+| `pitch_erosion` | character | Reported wear of the pitch, e.g. none. |
+| `pitch_x` | numeric | Pitch length in meters. |
+| `pitch_y` | numeric | Pitch width in meters. |
+| `precipitation` | character | Rain or snow during the match, e.g. none. |
+| `roof` | character | State of the stadium roof, e.g. open. |
+| `sold_out` | logical | Whether the match was sold out. |
+| `stadium_address` | character | Stadium: street address of the stadium. |
+| `stadium_capacity` | integer | Stadium: seating capacity of the stadium. |
+| `stadium_id` | character | Stadium id |
+| `stadium_name` | character | Stadium name |
+| `temperature` | integer | Air temperature at the stadium, in degrees Celsius. |
+| `number_of_spectators` | integer | Attendance. |
+| `house_number` | character | Street number of the stadium's address. |
+| `street` | character | Street of the stadium's address. |
+| `city` | character | Home city |
+
+**`teams`**
+
+| col_name | type | description |
+|---|---|---|
+| `side` | character | home or away. |
+| `initial_line_up` | character | Starting formation (e.g. `4-3-3`) |
+| `latest_line_up` | character | Current formation |
+| `player_shirt_main_color` | character | Kit main color |
+| `player_shirt_number_color` | character | Kit number color |
+| `player_shirt_secondary_color` | character | Kit secondary color |
+| `player_shirt_type` | character | Kit type |
+| `role` | character | `home` / `away` |
+| `team_id` | character | Sportec club id |
+| `team_name` | character | Club name |
+| `team_short_name` | character | Short club name |
+| `team_three_letter_code` | character | 3-letter club code |
+| `official_staff` | character | Officials listed with the team, stringified; null when the feed sends none. |
+
+**`players`**
+
+| col_name | type | description |
+|---|---|---|
+| `side` | character | home or away. |
+| `team_id` | character | Sportec club id |
+| `team_name` | character | Club name |
+| `first_name` | character | First name |
+| `last_name` | character | Last name |
+| `person_id` | character | Sportec id of the person (MLS-OBJ-...). |
+| `playing_position` | character | Position code in the lineup, e.g. CDM. |
+| `shirt_number` | integer | Shirt number. |
+| `short_name` | character | Short name |
+| `starting` | character | Whether the player started, as the text true or false. |
+| `team_leader` | logical | Whether the player is the captain. |
+| `is_on_field` | character | Whether the player is on the field, as the text true or false. |
+
+**`staff`**
+
+| col_name | type | description |
+|---|---|---|
+| `side` | character | home or away. |
+| `team_id` | character | Sportec club id |
+| `team_name` | character | Club name |
+| `staff_group` | character | Group the staff member belongs to, e.g. trainer_staff. |
+| `first_name` | character | First name |
+| `last_name` | character | Last name |
+| `person_id` | character | Sportec id of the person (MLS-OBJ-...). |
+| `role` | character | Job of the staff member, e.g. headcoach. |
+| `short_name` | character | Short name |
+
+**`referees`**
+
+| col_name | type | description |
+|---|---|---|
+| `first_name` | character | First name |
+| `last_name` | character | Last name |
+| `person_id` | character | Sportec id of the person (MLS-OBJ-...). |
+| `role` | character | Job of the official, e.g. videoRefereeAssistant. |
+| `short_name` | character | Short name |
+
+**`last_matches`**
+
+| col_name | type | description |
+|---|---|---|
+| `match_date` | character | Date of the match (YYYY-MM-DD). |
+| `home_team_id` | character | Home Sportec club id |
+| `home_team_name` | character | Home club name |
+| `home_team_short_name` | character | Home short name |
+| `home_team_three_letter_code` | character | Home 3-letter code |
+| `away_team_id` | character | Away Sportec club id |
+| `away_team_name` | character | Away club name |
+| `away_team_short_name` | character | Away short name |
+| `away_team_three_letter_code` | character | Away 3-letter code |
+| `home_team_goals` | integer | Home goals |
+| `away_team_goals` | integer | Away goals |
+| `match_id` | character | Sportec match id (MLS-MAT-*) |
+| `season_id` | character | Sportec season id |
+| `competition_id` | character | Sportec competition id |
+
+**Row type:** `MlsApiMatchTables`, `MlsApiMatchMatchInformationRow`, `MlsApiMatchEnvironmentRow`, `MlsApiMatchTeamsRow`, `MlsApiMatchPlayersRow`, `MlsApiMatchStaffRow`, `MlsApiMatchRefereesRow`, `MlsApiMatchLastMatchesRow` (exported from the package root).
 
 ### Returns — `mls_season_matches` / `mlsSeasonMatches`
 
@@ -343,7 +452,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `competition_phase` | character | Competition: competition phase of the match (regular season, playoffs, ...). |
 | `home_club_rank` | character | Home club: club's standings rank at the time of the request. |
 | `away_club_rank` | character | Away club: club's standings rank at the time of the request. |
-| `round_number` | integer |  |
+| `round_number` | integer | Round number; 0 for a regular-season match. |
 | `round_group` | character | Group label within the round (tournaments). |
 | `match_day` | character | Matchday / round number |
 | `calendar_url` | character | Calendar (.ics) subscription URL for the match. |
@@ -355,7 +464,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_full_name` | character | Home club: full name |
 | `home_slug` | character | Home club: URL slug. |
 | `home_short_name` | character | Home club: short name |
-| `home_abbreviation` | character | Home club: short team abbreviation (e.g., "MTL"). |
+| `home_abbreviation` | character | Home club abbreviation, e.g. MTL. |
 | `home_background_color` | character | Home club: brand background color (hex). |
 | `home_logo_bw_slug` | character | Home club: asset slug for the black-and-white logo. |
 | `home_logo_color_slug` | character | Home club: asset slug for the full-color logo. |
@@ -367,7 +476,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_full_name` | character | Away club: full name |
 | `away_slug` | character | Away club: URL slug. |
 | `away_short_name` | character | Away club: short name |
-| `away_abbreviation` | character | Away club: short team abbreviation (e.g., "TOR"). |
+| `away_abbreviation` | character | Away club abbreviation, e.g. TOR. |
 | `away_background_color` | character | Away club: brand background color (hex). |
 | `away_logo_bw_slug` | character | Away club: asset slug for the black-and-white logo. |
 | `away_logo_color_slug` | character | Away club: asset slug for the full-color logo. |
@@ -428,10 +537,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `competition_phase` | character | Competition: competition phase of the match (regular season, playoffs, ...). |
 | `home_club_rank` | character | Home club: club's standings rank at the time of the request. |
 | `away_club_rank` | character | Away club: club's standings rank at the time of the request. |
-| `round_number` | integer |  |
+| `round_number` | integer | Round number; 0 for a regular-season match. |
 | `round_group` | character | Group label within the round (tournaments). |
 | `match_day` | character | Matchday / round number |
 | `calendar_url` | character | Calendar (.ics) subscription URL for the match. |
+| `hide_promotional_sponsor_branded_image_on_match_hub` | logical | Site display flag: hide the sponsor's image on the match page. |
 | `delayed_match` | logical | Whether the match is flagged as delayed. |
 | `priority_match_date_to` | character | Priority-match window: end of the display window (ISO 8601). |
 | `priority_match_sponsor` | character | Priority-match window: sponsor name attached to the priority match. |
@@ -440,29 +550,32 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_full_name` | character | Home club: full name |
 | `home_slug` | character | Home club: URL slug. |
 | `home_short_name` | character | Home club: short name |
-| `home_abbreviation` | character |  |
+| `home_abbreviation` | character | Home club abbreviation, e.g. MTL. |
 | `home_background_color` | character | Home club: brand background color (hex). |
 | `home_logo_bw_slug` | character | Home club: asset slug for the black-and-white logo. |
 | `home_logo_color_slug` | character | Home club: asset slug for the full-color logo. |
 | `home_logo_color_url` | character | Home club: URL of the full-color logo asset. |
 | `home_crest_color_slug` | character | Home club: asset slug for the full-color club crest. |
+| `home_ecal_widget_id` | character | Home club: identifier of the eCal calendar-subscription widget. |
 | `away_opta_id` | character | Away club: parallel Opta integer id for the entity. |
 | `away_sportec_id` | character | Away club: Sportec opaque id for the entity (Utf8 join key, never numeric). |
 | `away_full_name` | character | Away club: full name |
 | `away_slug` | character | Away club: URL slug. |
 | `away_short_name` | character | Away club: short name |
-| `away_abbreviation` | character |  |
+| `away_abbreviation` | character | Away club abbreviation, e.g. TOR. |
 | `away_background_color` | character | Away club: brand background color (hex). |
 | `away_logo_bw_slug` | character | Away club: asset slug for the black-and-white logo. |
 | `away_logo_color_slug` | character | Away club: asset slug for the full-color logo. |
 | `away_logo_color_url` | character | Away club: URL of the full-color logo asset. |
 | `away_crest_color_slug` | character | Away club: asset slug for the full-color club crest. |
+| `away_ecal_widget_id` | character | Away club: identifier of the eCal calendar-subscription widget. |
 | `venue_venue_sportec_id` | character | Venue: Sportec opaque id of the venue (Utf8 join key). |
 | `venue_name` | character | Venue: display name. |
 | `venue_city` | character | Venue: home city |
 | `season_slug` | character | Season: URL slug. |
 | `season_opta_id` | character | Season: parallel Opta integer id for the entity. |
 | `season_sportec_id` | character | Season: Sportec opaque id for the entity (Utf8 join key, never numeric). |
+| `season_competition_slug` | character | Season: competition: URL slug. |
 | `season_competition_opta_id` | character | Season: parallel Opta integer id of the competition. |
 | `season_name` | character | Season: display name. |
 | `competition_opta_id` | character | Parallel Opta integer id of the competition. |
@@ -479,23 +592,42 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `competition_nextgen_ecal_match_hub_display` | logical | Competition: whether the match hub shows the eCal subscribe control. |
 | `competition_player_headshot_thumbnail_field` | character | Competition: content field the site reads player headshots from. |
 | `league_promo_image_asset_url` | character | League promo image: URL of the image asset. |
-| `third_party_tickets_url` | character | Third-party ticketing link: link URL. |
-| `third_party_tickets_open_in_new_tab` | logical | Third-party ticketing link: whether the link opens in a new tab. |
-| `third_party_tickets_is_visible` | logical | Third-party ticketing link: whether the link is shown. |
-| `priority_match_date_from` | character | Priority-match window: start of the display window (ISO 8601). |
-| `home_ecal_widget_id` | character | Home club: identifier of the eCal calendar-subscription widget. |
-| `away_ecal_widget_id` | character | Away club: identifier of the eCal calendar-subscription widget. |
+| `first_party_tickets_display_text` | character | MLS-operated ticketing link: button label for the ticketing link. |
+| `first_party_tickets_accessible_text` | character | MLS-operated ticketing link: accessible (screen-reader) label for the ticketing link. |
+| `first_party_tickets_url` | character | MLS-operated ticketing link: link URL. |
+| `first_party_tickets_open_in_new_tab` | logical | MLS-operated ticketing link: whether the link opens in a new tab. |
+| `first_party_tickets_is_visible` | logical | MLS-operated ticketing link: whether the link is shown. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
 ### Returns — `mls_standings` / `mlsStandings`
 
+With `{ parsed: true }`: an object of tables, one per key below.
+
+**`tables`**
+
+| col_name | type | description |
+|---|---|---|
+| `type` | character | Type discriminator for the record. |
+| `competition_id` | character | Sportec competition id |
+| `competition` | character | Name of the competition. |
+| `group` | character | Conference or group the table ranks, e.g. EASTERN CONFERENCE. |
+| `leagues_cup_group` | character | Leagues Cup group; empty outside that competition. |
+| `category` | character | Kind of table, e.g. conference. |
+| `time_scope` | character | Whether the table is live or a past match day's, e.g. live. |
+| `season_id` | character | Sportec season id |
+| `season` | integer | Season year |
+| `match_day_id` | character | Sportec matchday id |
+| `match_day` | integer | Matchday / round number |
+
+**`entries`**
+
 | col_name | type | description |
 |---|---|---|
 | `competition_id` | character | Sportec competition id |
 | `season_id` | character | Sportec season id |
-| `group` | character | Group name (tournaments) |
-| `category` | character |  |
+| `group` | character | Conference or group the club is ranked in, e.g. EASTERN CONFERENCE. |
+| `category` | character | Kind of table, e.g. conference. |
 | `type` | character | Type discriminator for the record. |
 | `position` | integer | Table position/rank |
 | `club` | character | Club full name |
@@ -519,6 +651,6 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `goals_against_per_game` | numeric | Goals-against per game |
 | `goals_difference_per_game` | numeric | Goal-diff per game |
 
-**Row type:** `MlsApiStandingsRow` (exported from the package root).
+**Row type:** `MlsApiStandingsTables`, `MlsApiStandingsTablesRow`, `MlsApiStandingsEntriesRow` (exported from the package root).
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/mls_api.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/flat-vendored)._

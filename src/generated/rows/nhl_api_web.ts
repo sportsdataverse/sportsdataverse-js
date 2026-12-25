@@ -20,33 +20,33 @@ export interface NhlApiWebBoxscoreRow {
   sweater_number?: number | null;
   /** Player position. Schema `character`. */
   position?: string | null;
-  /** Goals scored. Schema `double`. */
+  /** Goals scored. Schema `integer`. */
   goals?: number | null;
-  /** Assists. Schema `double`. */
+  /** Assists. Schema `integer`. */
   assists?: number | null;
-  /** Total points (goals + assists). Schema `double`. */
+  /** Total points (goals + assists). Schema `integer`. */
   points?: number | null;
-  /** Plus/minus rating. Schema `double`. */
+  /** Plus/minus rating. Schema `integer`. */
   plus_minus?: number | null;
   /** Penalty minutes. Schema `integer`. */
   pim?: number | null;
-  /** Hits. Schema `double`. */
+  /** Hits. Schema `integer`. */
   hits?: number | null;
-  /** Power-play goals. Schema `double`. */
+  /** Power-play goals. Schema `integer`. */
   power_play_goals?: number | null;
-  /** Shots on goal from the area. Schema `double`. */
+  /** Shots on goal from the area. Schema `integer`. */
   sog?: number | null;
   /** Faceoff win percentage. Schema `double`. */
   faceoff_winning_pctg?: number | null;
   /** Time on ice. Schema `character`. */
   toi?: string | null;
-  /** Blocked shots. Schema `double`. */
+  /** Blocked shots. Schema `integer`. */
   blocked_shots?: number | null;
-  /** Number of shifts. Schema `double`. */
+  /** Number of shifts. Schema `integer`. */
   shifts?: number | null;
-  /** Giveaways. Schema `double`. */
+  /** Giveaways. Schema `integer`. */
   giveaways?: number | null;
-  /** Takeaways. Schema `double`. */
+  /** Takeaways. Schema `integer`. */
   takeaways?: number | null;
   /** Player name (default localization). Schema `character`. */
   name_default?: string | null;
@@ -58,19 +58,19 @@ export interface NhlApiWebBoxscoreRow {
   shorthanded_shots_against?: string | null;
   /** Total shots against (saves/total). Schema `character`. */
   save_shots_against?: string | null;
-  /** Even-strength goals against. Schema `double`. */
+  /** Even-strength goals against. Schema `integer`. */
   even_strength_goals_against?: number | null;
-  /** Power-play goals against. Schema `double`. */
+  /** Power-play goals against. Schema `integer`. */
   power_play_goals_against?: number | null;
-  /** Shorthanded goals against. Schema `double`. */
+  /** Shorthanded goals against. Schema `integer`. */
   shorthanded_goals_against?: number | null;
-  /** Goals against. Schema `double`. */
+  /** Goals against. Schema `integer`. */
   goals_against?: number | null;
   /** Whether the goalie started the game. Schema `logical`. */
   starter?: boolean | null;
-  /** Shots faced. Schema `double`. */
+  /** Shots faced. Schema `integer`. */
   shots_against?: number | null;
-  /** Saves made. Schema `double`. */
+  /** Saves made. Schema `integer`. */
   saves?: number | null;
   /** Save percentage. Schema `double`. */
   save_pctg?: number | null;
@@ -230,7 +230,7 @@ export interface NhlApiWebClubScheduleSeasonRow {
   home_team_common_name_fr?: string | null;
   /** NHL api-web URL path to the dedicated page for the current playoff series associated with this scheduled game. Schema `character`. */
   series_url?: string | null;
-  /** Playoff round number to which the current series belongs (1 = first round, 4 = Stanley Cup Final). Schema `double`. */
+  /** Playoff round number to which the current series belongs (1 = first round, 4 = Stanley Cup Final). Schema `integer`. */
   series_status_round?: number | null;
   /** Short abbreviation identifying the specific playoff series slot (e.g., 'A', 'B') within the bracket for this game. Schema `character`. */
   series_status_series_abbrev?: string | null;
@@ -238,13 +238,13 @@ export interface NhlApiWebClubScheduleSeasonRow {
   series_status_series_title?: string | null;
   /** Single-letter label assigned to the playoff series in the bracket structure, used to pair teams across rounds. Schema `character`. */
   series_status_series_letter?: string | null;
-  /** Wins still required by the leading team to clinch and advance in the current playoff series. Schema `double`. */
+  /** Wins still required by the leading team to clinch and advance in the current playoff series. Schema `integer`. */
   series_status_needed_to_win?: number | null;
-  /** Number of wins accumulated by the higher-seeded team in the current playoff series as of this scheduled game. Schema `double`. */
+  /** Number of wins accumulated by the higher-seeded team in the current playoff series as of this scheduled game. Schema `integer`. */
   series_status_top_seed_wins?: number | null;
-  /** Number of wins accumulated by the lower-seeded team in the current playoff series as of this scheduled game. Schema `double`. */
+  /** Number of wins accumulated by the lower-seeded team in the current playoff series as of this scheduled game. Schema `integer`. */
   series_status_bottom_seed_wins?: number | null;
-  /** Sequential game number within the playoff series (e.g., 1 through 7 for a best-of-seven). Schema `double`. */
+  /** Sequential game number within the playoff series (e.g., 1 through 7 for a best-of-seven). Schema `integer`. */
   series_status_game_number_of_series?: number | null;
 }
 
@@ -487,9 +487,9 @@ export interface NhlApiWebDraftRankingsRow {
   birth_state_province?: string | null;
   /** Player birth country. Schema `character`. */
   birth_country?: string | null;
-  /** Prospect's midterm draft ranking. Schema `double`. */
+  /** Prospect's midterm draft ranking. Schema `integer`. */
   midterm_rank?: number | null;
-  /** Prospect's final draft ranking. Schema `double`. */
+  /** Prospect's final draft ranking. Schema `integer`. */
   final_rank?: number | null;
 }
 
@@ -527,9 +527,9 @@ export interface NhlApiWebDraftRankingsNowRow {
   birth_state_province?: string | null;
   /** Player birth country. Schema `character`. */
   birth_country?: string | null;
-  /** Prospect's midterm draft ranking. Schema `double`. */
+  /** Prospect's midterm draft ranking. Schema `integer`. */
   midterm_rank?: number | null;
-  /** Prospect's final draft ranking. Schema `double`. */
+  /** Prospect's final draft ranking. Schema `integer`. */
   final_rank?: number | null;
 }
 
@@ -777,7 +777,7 @@ export interface NhlApiWebPbpRow {
   event_id?: string | null;
   /** Time elapsed in the period when the shot occurred. Schema `character`. */
   time_in_period?: string | null;
-  /** Schema `character`. */
+  /** Time left in the current period when the play event occurred, as MM:SS counting down, such as 14:15. Schema `character`. */
   time_remaining?: string | null;
   /** Schema `character`. */
   situation_code?: string | null;
@@ -787,7 +787,7 @@ export interface NhlApiWebPbpRow {
   type_code?: number | null;
   /** String key describing the event type category (e.g., 'goal', 'shot-on-goal', 'hit', 'faceoff') in the NHL api-web play-by-play feed. Schema `character`. */
   type_desc_key?: string | null;
-  /** Schema `integer`. */
+  /** Integer that orders the play events within the game, with lower values earlier; values are not necessarily consecutive. Schema `integer`. */
   sort_order?: number | null;
   /** Period number. Schema `integer`. */
   period_descriptor_number?: number | null;
@@ -801,9 +801,9 @@ export interface NhlApiWebPbpRow {
   details_losing_player_id?: string | null;
   /** NHL api-web player identifier for the skater who won the faceoff on a faceoff event in the play-by-play feed. Schema `integer` (an id). */
   details_winning_player_id?: string | null;
-  /** Horizontal rink coordinate (feet from center ice, positive toward right side) of the play event location in the NHL api-web play-by-play feed. Schema `double`. */
+  /** Horizontal rink coordinate (feet from center ice, positive toward right side) of the play event location in the NHL api-web play-by-play feed. Schema `integer`. */
   details_x_coord?: number | null;
-  /** Vertical rink coordinate (feet from center ice, positive toward one end) of the play event location in the NHL api-web play-by-play feed. Schema `double`. */
+  /** Vertical rink coordinate (feet from center ice, positive toward one end) of the play event location in the NHL api-web play-by-play feed. Schema `integer`. */
   details_y_coord?: number | null;
   /** Ice zone where the play event occurred, coded as 'O' (offensive), 'D' (defensive), or 'N' (neutral) relative to the event owner team in the play-by-play feed. Schema `character`. */
   details_zone_code?: string | null;
@@ -813,9 +813,9 @@ export interface NhlApiWebPbpRow {
   details_shooting_player_id?: string | null;
   /** NHL api-web player identifier for the goaltender who was in the net at the time of the shot, goal, or missed-shot event in the play-by-play feed. Schema `integer` (an id). */
   details_goalie_in_net_id?: string | null;
-  /** Cumulative shots on goal by the away team at the moment of the play event in the NHL api-web play-by-play feed. Schema `double`. */
+  /** Cumulative shots on goal by the away team at the moment of the play event in the NHL api-web play-by-play feed. Schema `integer`. */
   details_away_sog?: number | null;
-  /** Cumulative shots on goal by the home team at the moment of the play event in the NHL api-web play-by-play feed. Schema `double`. */
+  /** Cumulative shots on goal by the home team at the moment of the play event in the NHL api-web play-by-play feed. Schema `integer`. */
   details_home_sog?: number | null;
   /** Primary reason or description for the play event (e.g., specific penalty infraction name) as provided in the NHL api-web play-by-play details. Schema `character`. */
   details_reason?: string | null;
@@ -831,7 +831,7 @@ export interface NhlApiWebPbpRow {
   details_type_code?: string | null;
   /** Short descriptor key providing additional classification of the play event (e.g., penalty type or shot outcome) in the NHL api-web play-by-play feed. Schema `character`. */
   details_desc_key?: string | null;
-  /** Duration of the penalty in minutes as specified in the play event details of the NHL api-web play-by-play feed. Schema `double`. */
+  /** Duration of the penalty in minutes as specified in the play event details of the NHL api-web play-by-play feed. Schema `integer`. */
   details_duration?: number | null;
   /** NHL api-web player identifier for the player who committed the infraction on a penalty event in the play-by-play feed. Schema `integer` (an id). */
   details_committed_by_player_id?: string | null;
@@ -841,31 +841,31 @@ export interface NhlApiWebPbpRow {
   ppt_replay_url?: string | null;
   /** NHL api-web player identifier for the skater who scored the goal on a goal event in the play-by-play feed. Schema `integer` (an id). */
   details_scoring_player_id?: string | null;
-  /** Running season goal total for the scoring player at the time of the goal event in the NHL api-web play-by-play feed. Schema `double`. */
+  /** Running season goal total for the scoring player at the time of the goal event in the NHL api-web play-by-play feed. Schema `integer`. */
   details_scoring_player_total?: number | null;
   /** NHL api-web player identifier for the primary (first) assist credited on a goal event in the play-by-play feed. Schema `integer` (an id). */
   details_assist1_player_id?: string | null;
-  /** Running season assist total for the primary assist player at the time of the goal event in the play-by-play feed. Schema `double`. */
+  /** Running season assist total for the primary assist player at the time of the goal event in the play-by-play feed. Schema `integer`. */
   details_assist1_player_total?: number | null;
   /** NHL api-web player identifier for the secondary (second) assist credited on a goal event in the play-by-play feed. Schema `integer` (an id). */
   details_assist2_player_id?: string | null;
-  /** Running season assist total for the secondary assist player at the time of the goal event in the play-by-play feed. Schema `double`. */
+  /** Running season assist total for the secondary assist player at the time of the goal event in the play-by-play feed. Schema `integer`. */
   details_assist2_player_total?: number | null;
-  /** Cumulative away-team score at the moment of the play event in the NHL api-web play-by-play feed. Schema `double`. */
+  /** Cumulative away-team score at the moment of the play event in the NHL api-web play-by-play feed. Schema `integer`. */
   details_away_score?: number | null;
-  /** Cumulative home-team score at the moment of the play event in the NHL api-web play-by-play feed. Schema `double`. */
+  /** Cumulative home-team score at the moment of the play event in the NHL api-web play-by-play feed. Schema `integer`. */
   details_home_score?: number | null;
   /** Public sharing URL for the English-language broadcast highlight clip of this play event from the NHL api-web play-by-play feed. Schema `character`. */
   details_highlight_clip_sharing_url?: string | null;
-  /** NHL api-web identifier for the broadcast highlight clip associated with this play event in the play-by-play feed (English feed). Schema `double`. */
+  /** NHL api-web identifier for the broadcast highlight clip associated with this play event in the play-by-play feed (English feed). Schema `integer`. */
   details_highlight_clip?: number | null;
-  /** NHL api-web clip identifier for the discrete video clip of this play event in the play-by-play feed (English feed). Schema `double`. */
+  /** NHL api-web clip identifier for the discrete video clip of this play event in the play-by-play feed (English feed). Schema `integer`. */
   details_discrete_clip?: number | null;
-  /** NHL api-web clip identifier for the discrete video clip of this play event in the play-by-play feed (French feed). Schema `double`. */
+  /** NHL api-web clip identifier for the discrete video clip of this play event in the play-by-play feed (French feed). Schema `integer`. */
   details_discrete_clip_fr?: number | null;
   /** Public sharing URL for the French-language broadcast highlight clip of this play event from the NHL api-web play-by-play feed. Schema `character`. */
   details_highlight_clip_sharing_url_fr?: string | null;
-  /** NHL api-web identifier for the broadcast highlight clip associated with this play event in the play-by-play feed (French feed). Schema `double`. */
+  /** NHL api-web identifier for the broadcast highlight clip associated with this play event in the play-by-play feed (French feed). Schema `integer`. */
   details_highlight_clip_fr?: number | null;
   /** Secondary descriptive reason or sub-classification for the play event as provided in the NHL api-web play-by-play details (e.g., penalty sub-type). Schema `character`. */
   details_secondary_reason?: string | null;
@@ -1369,7 +1369,7 @@ export interface NhlApiWebPlayoffSeriesRow {
   game_type?: number | null;
   /** Game number within the schedule. Schema `integer`. */
   game_number?: number | null;
-  /** Schema `logical`. */
+  /** True when the game is an if-necessary playoff game, played only if the series has not already been decided. Schema `logical`. */
   if_necessary?: boolean | null;
   /** Whether the game is at a neutral site. Schema `logical`. */
   neutral_site?: boolean | null;
@@ -1433,7 +1433,7 @@ export interface NhlApiWebPlayoffSeriesRow {
   series_status_bottom_seed_wins?: number | null;
   /** Period type in which the game ended. Schema `character`. */
   game_outcome_last_period_type?: string | null;
-  /** Number of overtime periods played in the game that concluded this series or scheduled game, where applicable. Schema `double`. */
+  /** Number of overtime periods played in the game that concluded this series or scheduled game, where applicable. Schema `integer`. */
   game_outcome_ot_periods?: number | null;
   /** Away team place name (French). Schema `character`. */
   away_team_place_name_fr?: string | null;
@@ -2138,7 +2138,7 @@ export interface NhlApiWebSkaterLeadersRow {
  * One row of `sdv.nhl.nhl_standings({ parsed: true })` (returns schema `native/nhl_api_web/standings`, verified on a real sdv-py capture).
  */
 export interface NhlApiWebStandingsRow {
-  /** Schema `character`. */
+  /** Letter code for the team's clinching status: x for a playoff berth, y for the division, z for the conference, p for the Presidents' Trophy and e for eliminated from the playoffs. Schema `character`. */
   clinch_indicator?: string | null;
   /** Conference abbreviation. Schema `character`. */
   conference_abbrev?: string | null;
@@ -2192,7 +2192,7 @@ export interface NhlApiWebStandingsRow {
   home_losses?: number | null;
   /** Home overtime losses. Schema `integer`. */
   home_ot_losses?: number | null;
-  /** Schema `integer`. */
+  /** Standings points the team earned in home games, with two for each win and one for each overtime or shootout loss. Schema `integer`. */
   home_points?: number | null;
   /** Number of home wins achieved in regulation or overtime (excluding shootout decisions) in the current season. Schema `integer`. */
   home_regulation_plus_ot_wins?: number | null;
@@ -2366,7 +2366,7 @@ export interface NhlApiWebTeamProspectsRow {
   first_name_default?: string | null;
   /** Player last name (default language). Schema `character`. */
   last_name_default?: string | null;
-  /** Jersey number. Schema `double`. */
+  /** Jersey number. Schema `integer`. */
   sweater_number?: number | null;
   /** Birth state/province (default localization). Schema `character`. */
   birth_state_province_default?: string | null;

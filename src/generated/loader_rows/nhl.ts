@@ -1279,7 +1279,7 @@ export interface LoadNhlSchedulesRow {
   game_info?: boolean | null;
   /** Whether game rosters data is available. `Boolean` */
   game_rosters?: boolean | null;
-  /** `Boolean` */
+  /** Whether scoring data is available. `Boolean` */
   scoring?: boolean | null;
   /** Penalty count. `Boolean` */
   penalties?: boolean | null;

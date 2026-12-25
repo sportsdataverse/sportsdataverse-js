@@ -8560,7 +8560,7 @@ const PLAYERGAMELOGS_DEF: WrapperDef = {
     },
     {
       "name": "oppteamid",
-      "queryKey": "OppTeamID",
+      "queryKey": "OpponentTeamID",
       "default": null
     },
     {
@@ -8642,7 +8642,7 @@ const PLAYERGAMELOGS_DEF: WrapperDef = {
  * @param params.location_nullable - `number | string` — the `Location` query parameter; default ``.
  * @param params.measure_type_player_game_logs_nullable - `number | string` — the `MeasureType` query parameter; default `Base`.
  * @param params.month_nullable - `number | string` — the `Month` query parameter; default `0`.
- * @param params.oppteamid - `number | string` — the `OppTeamID` query parameter; default `null`.
+ * @param params.oppteamid - `number | string` — the `OpponentTeamID` query parameter; default `null`.
  * @param params.outcome_nullable - `number | string` — the `Outcome` query parameter; default ``.
  * @param params.po_round_nullable - `number | string` — the `PORound` query parameter; default ``.
  * @param params.per_mode_simple_nullable - `number | string` — the `PerMode` query parameter; default `Totals`.
@@ -9385,7 +9385,7 @@ const PLAYERNEXTNGAMES_DEF: WrapperDef = {
  * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `10`.
  * @param params.number_of_games - `number | string` — the `NumberOfGames` query parameter; default `2147483647`.
  * @param params.player_id - `number | string` — the `PlayerID` query parameter; default `1628932`.
- * @param params.season_all - `number | string` — Season year, e.g. `2024`. Defaults at call time by a calendar cutoff, the month after a season's first games, so it can lag the newest rows by a few weeks. A WNBA season tips off in mid-May and becomes the default in June (`2025` through May 2026, `2026` from June 2026); a draft (`drafthistory`, mid-April) in May. With season type `Playoffs` (or `commonplayoffseries`) the WNBA rolls over in October, after its mid-September playoffs start; with `All Star` in August, after the July game. A month table cannot follow a lockout or pandemic calendar: pass a season then. Without one stats.wnba.com answers an empty HTTP 500 or every season summed; default `null`.
+ * @param params.season_all - `number | string` — Season year, e.g. `2026`. Defaults at call time to the season still to be played: the calendar year. A finished season answers no rows; default `null`.
  * @param params.season_type_all_star - `number | string` — Season type, a label: `Regular Season`, `Pre Season`, `Playoffs` or `All Star` (each endpoint takes a subset). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` rolls over in October, `All Star` in August; default `Regular Season`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
@@ -11964,7 +11964,7 @@ const TEAMGAMELOGS_DEF: WrapperDef = {
     },
     {
       "name": "opp_team_id_nullable",
-      "queryKey": "OppTeamID",
+      "queryKey": "OpponentTeamID",
       "default": "0"
     },
     {
@@ -12046,7 +12046,7 @@ const TEAMGAMELOGS_DEF: WrapperDef = {
  * @param params.location_nullable - `number | string` — the `Location` query parameter; default ``.
  * @param params.measure_type_player_game_logs_nullable - `number | string` — the `MeasureType` query parameter; default `Base`.
  * @param params.month_nullable - `number | string` — the `Month` query parameter; default `0`.
- * @param params.opp_team_id_nullable - `number | string` — the `OppTeamID` query parameter; default `0`.
+ * @param params.opp_team_id_nullable - `number | string` — the `OpponentTeamID` query parameter; default `0`.
  * @param params.outcome_nullable - `number | string` — the `Outcome` query parameter; default ``.
  * @param params.po_round_nullable - `number | string` — the `PORound` query parameter; default ``.
  * @param params.per_mode_simple_nullable - `number | string` — the `PerMode` query parameter; default `Totals`.

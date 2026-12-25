@@ -552,6 +552,7 @@ import type {
   NbaStatsPlayergamelogsParams,
   NbaStatsPlayergamestreakfinderParams,
   NbaStatsPlayerindexParams,
+  NbaStatsPlayernextngamesParams,
   NbaStatsPlayerprofilev2Params,
   NbaStatsPlayervsplayerParams,
   NbaStatsPlayoffpictureParams,
@@ -3378,6 +3379,11 @@ const LEAGUEDASHLINEUPS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -3415,6 +3421,7 @@ const LEAGUEDASHLINEUPS_DEF: WrapperDef = {
  * @param params.team_id_nullable - `number | string` — the `TeamID` query parameter; default `0`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashlineupsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -3775,6 +3782,11 @@ const LEAGUEDASHPLAYERBIOSTATS_DEF: WrapperDef = {
       "name": "weight_nullable",
       "queryKey": "Weight",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -3817,6 +3829,7 @@ const LEAGUEDASHPLAYERBIOSTATS_DEF: WrapperDef = {
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashplayerbiostatsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -4026,6 +4039,11 @@ const LEAGUEDASHPLAYERCLUTCH_DEF: WrapperDef = {
       "name": "weight_nullable",
       "queryKey": "Weight",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -4075,6 +4093,7 @@ const LEAGUEDASHPLAYERCLUTCH_DEF: WrapperDef = {
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashplayerclutchRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -4269,6 +4288,11 @@ const LEAGUEDASHPLAYERPTSHOT_DEF: WrapperDef = {
       "name": "weight_nullable",
       "queryKey": "Weight",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -4315,6 +4339,7 @@ const LEAGUEDASHPLAYERPTSHOT_DEF: WrapperDef = {
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashplayerptshotRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -4514,6 +4539,11 @@ const LEAGUEDASHPLAYERSHOTLOCATIONS_DEF: WrapperDef = {
       "name": "weight_nullable",
       "queryKey": "Weight",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -4561,6 +4591,7 @@ const LEAGUEDASHPLAYERSHOTLOCATIONS_DEF: WrapperDef = {
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashplayershotlocationsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -4760,6 +4791,11 @@ const LEAGUEDASHPLAYERSTATS_DEF: WrapperDef = {
       "name": "weight_nullable",
       "queryKey": "Weight",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -4807,6 +4843,7 @@ const LEAGUEDASHPLAYERSTATS_DEF: WrapperDef = {
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashplayerstatsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -4981,6 +5018,11 @@ const LEAGUEDASHPTDEFEND_DEF: WrapperDef = {
       "name": "weight_nullable",
       "queryKey": "Weight",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -5023,6 +5065,7 @@ const LEAGUEDASHPTDEFEND_DEF: WrapperDef = {
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashptdefendRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -5192,6 +5235,11 @@ const LEAGUEDASHPTSTATS_DEF: WrapperDef = {
       "name": "weight_nullable",
       "queryKey": "Weight",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets"
@@ -5232,6 +5280,7 @@ const LEAGUEDASHPTSTATS_DEF: WrapperDef = {
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
@@ -5356,6 +5405,11 @@ const LEAGUEDASHPTTEAMDEFEND_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -5388,6 +5442,7 @@ const LEAGUEDASHPTTEAMDEFEND_DEF: WrapperDef = {
  * @param params.team_id_nullable - `number | string` — the `TeamID` query parameter; default `0`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashptteamdefendRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -5567,6 +5622,11 @@ const LEAGUEDASHTEAMCLUTCH_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -5610,6 +5670,7 @@ const LEAGUEDASHTEAMCLUTCH_DEF: WrapperDef = {
  * @param params.team_id_nullable - `number | string` — the `TeamID` query parameter; default `0`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashteamclutchRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -5759,6 +5820,11 @@ const LEAGUEDASHTEAMPTSHOT_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -5796,6 +5862,7 @@ const LEAGUEDASHTEAMPTSHOT_DEF: WrapperDef = {
  * @param params.touch_time_range_nullable - `number | string` — the `TouchTimeRange` query parameter; default ``.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashteamptshotRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -5965,6 +6032,11 @@ const LEAGUEDASHTEAMSHOTLOCATIONS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -6006,6 +6078,7 @@ const LEAGUEDASHTEAMSHOTLOCATIONS_DEF: WrapperDef = {
  * @param params.team_id_nullable - `number | string` — the `TeamID` query parameter; default `0`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashteamshotlocationsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -6175,6 +6248,11 @@ const LEAGUEDASHTEAMSTATS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -6216,6 +6294,7 @@ const LEAGUEDASHTEAMSTATS_DEF: WrapperDef = {
  * @param params.two_way_nullable - `number | string` — the `TwoWay` query parameter; default ``.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguedashteamstatsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -7002,6 +7081,11 @@ const LEAGUEHUSTLESTATSPLAYER_DEF: WrapperDef = {
       "name": "weight_nullable",
       "queryKey": "Weight",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -7038,6 +7122,7 @@ const LEAGUEHUSTLESTATSPLAYER_DEF: WrapperDef = {
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguehustlestatsplayerRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -7182,6 +7267,11 @@ const LEAGUEHUSTLESTATSTEAM_DEF: WrapperDef = {
       "name": "weight_nullable",
       "queryKey": "Weight",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -7218,6 +7308,7 @@ const LEAGUEHUSTLESTATSTEAM_DEF: WrapperDef = {
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
  * @param params.weight_nullable - `number | string` — the `Weight` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeaguehustlestatsteamRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -7606,6 +7697,11 @@ const LEAGUEPLAYERONDETAILS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -7638,6 +7734,7 @@ const LEAGUEPLAYERONDETAILS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsLeagueplayerondetailsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -8788,6 +8885,11 @@ const PLAYERDASHBOARDBYGENERALSPLITS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -8822,6 +8924,7 @@ const PLAYERDASHBOARDBYGENERALSPLITS_DEF: WrapperDef = {
  * @param params.shot_clock_range_nullable - `number | string` — the `ShotClockRange` query parameter; default ``.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsPlayerdashboardbygeneralsplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `LocationPlayerDashboard`, `WinsLossesPlayerDashboard`, `MonthPlayerDashboard`, `PrePostAllStarPlayerDashboard`, `StartingPosition`, `DaysRestPlayerDashboard`; the raw response (`unknown`) otherwise.
@@ -9124,6 +9227,11 @@ const PLAYERDASHBOARDBYOPPONENT_DEF: WrapperDef = {
       "name": "vs_division",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -9158,6 +9266,7 @@ const PLAYERDASHBOARDBYOPPONENT_DEF: WrapperDef = {
  * @param params.shot_clock_range - `number | string` — the `ShotClockRange` query parameter; default ``.
  * @param params.vs_conference - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsPlayerdashboardbyopponentTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `ConferencePlayerDashboard`, `DivisionPlayerDashboard`, `OpponentPlayerDashboard`; the raw response (`unknown`) otherwise.
@@ -9292,6 +9401,11 @@ const PLAYERDASHBOARDBYSHOOTINGSPLITS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -9326,6 +9440,7 @@ const PLAYERDASHBOARDBYSHOOTINGSPLITS_DEF: WrapperDef = {
  * @param params.shot_clock_range_nullable - `number | string` — the `ShotClockRange` query parameter; default ``.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsPlayerdashboardbyshootingsplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallPlayerDashboard`, `Shot5FTPlayerDashboard`, `Shot8FTPlayerDashboard`, `ShotAreaPlayerDashboard`, `AssitedShotPlayerDashboard`, `ShotTypeSummaryPlayerDashboard`, `ShotTypePlayerDashboard`, `AssistedBy`; the raw response (`unknown`) otherwise.
@@ -9761,6 +9876,11 @@ const PLAYERDASHPTPASS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -9788,6 +9908,7 @@ const PLAYERDASHPTPASS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `0`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsPlayerdashptpassTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PassesMade`, `PassesReceived`; the raw response (`unknown`) otherwise.
@@ -9897,6 +10018,11 @@ const PLAYERDASHPTREB_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -9926,6 +10052,7 @@ const PLAYERDASHPTREB_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `0`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsPlayerdashptrebTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallRebounding`, `ShotTypeRebounding`, `NumContestedRebounding`, `ShotDistanceRebounding`, `RebDistanceRebounding`; the raw response (`unknown`) otherwise.
@@ -10173,6 +10300,11 @@ const PLAYERDASHPTSHOTS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -10202,6 +10334,7 @@ const PLAYERDASHPTSHOTS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612747`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsPlayerdashptshotsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Overall`, `GeneralShooting`, `ShotClockShooting`, `DribbleShooting`, `ClosestDefenderShooting`, `ClosestDefender10ftPlusShooting`, `TouchTimeShooting`; the raw response (`unknown`) otherwise.
@@ -10515,7 +10648,7 @@ const PLAYERGAMELOGS_DEF: WrapperDef = {
     },
     {
       "name": "oppteamid",
-      "queryKey": "OppTeamID",
+      "queryKey": "OpponentTeamID",
       "default": null
     },
     {
@@ -10578,6 +10711,11 @@ const PLAYERGAMELOGS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -10597,7 +10735,7 @@ const PLAYERGAMELOGS_DEF: WrapperDef = {
  * @param params.location_nullable - `number | string` — the `Location` query parameter; default ``.
  * @param params.measure_type_player_game_logs_nullable - `number | string` — the `MeasureType` query parameter; default `Base`.
  * @param params.month_nullable - `number | string` — the `Month` query parameter; default `0`.
- * @param params.oppteamid - `number | string` — the `OppTeamID` query parameter; default `null`.
+ * @param params.oppteamid - `number | string` — the `OpponentTeamID` query parameter; default `null`.
  * @param params.outcome_nullable - `number | string` — the `Outcome` query parameter; default ``.
  * @param params.po_round_nullable - `number | string` — the `PORound` query parameter; default ``.
  * @param params.per_mode_simple_nullable - `number | string` — the `PerMode` query parameter; default `Totals`.
@@ -10610,6 +10748,7 @@ const PLAYERGAMELOGS_DEF: WrapperDef = {
  * @param params.team_id_nullable - `number | string` — the `TeamID` query parameter; default `0`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsPlayergamelogsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -11292,6 +11431,66 @@ export const nbaStatsPlayerindex: SectionedWrapper<NbaStatsPlayerindexRow[] | Pa
 /** snake_case alias of {@link nbaStatsPlayerindex} (py/R parity). */
 export const nba_stats_playerindex = nbaStatsPlayerindex;
 
+const PLAYERNEXTNGAMES_DEF: WrapperDef = {
+  "short": "playernextngames",
+  "flat": true,
+  "api": "nba_stats",
+  "host": "https://stats.nba.com",
+  "scope": "universal",
+  "path": "/stats/playernextngames",
+  "pathParams": [],
+  "queryParams": [
+    {
+      "name": "league_id",
+      "queryKey": "LeagueID",
+      "default": "00"
+    },
+    {
+      "name": "number_of_games",
+      "queryKey": "NumberOfGames",
+      "default": "2147483647"
+    },
+    {
+      "name": "player_id",
+      "queryKey": "PlayerID",
+      "default": "1628378"
+    },
+    {
+      "name": "season_all",
+      "queryKey": "Season",
+      "default": null,
+      "transform": "season_latest_with_data"
+    },
+    {
+      "name": "season_type_all_star",
+      "queryKey": "SeasonType",
+      "default": "Regular Season"
+    }
+  ],
+  "parser": "parse_nba_stats_result_sets",
+  "returnsSchema": "native/nba_stats/playernextngames"
+};
+
+/**
+ * NBA Stats API (stats.nba.com) — playernextngames.
+ *
+ * **Endpoint:** `GET https://stats.nba.com/stats/playernextngames`
+ *
+ * @param params.league_id - `number | string` — the `LeagueID` query parameter; default `00`.
+ * @param params.number_of_games - `number | string` — the `NumberOfGames` query parameter; default `2147483647`.
+ * @param params.player_id - `number | string` — the `PlayerID` query parameter; default `1628378`.
+ * @param params.season_all - `number | string` — Season label, e.g. `2026-27`. Defaults at call time to the season still to be played: the new one from August. A finished season answers no rows; default `null`.
+ * @param params.season_type_all_star - `number | string` — Season type, a label: `Regular Season`, `Pre Season`, `Playoffs`, `PlayIn` or `All Star` (each endpoint takes a subset). Not ESPN's numeric code: `3` is HTTP 400. A default season follows it: `Playoffs` / `PlayIn` roll over in May (NBA, G League), `All Star` in March (NBA); default `Regular Season`.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
+ * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
+ * @example await sdv.nba.nbaStatsPlayernextngames({});
+ * @see https://js.sportsdataverse.org/docs/nba/reference/native#native-api--nba-stats-api-statsnbacom
+ */
+export const nbaStatsPlayernextngames: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsPlayernextngamesParams> = (params: WrapperParams = {}) => callFlat(PLAYERNEXTNGAMES_DEF, params);
+/** snake_case alias of {@link nbaStatsPlayernextngames} (py/R parity). */
+export const nba_stats_playernextngames = nbaStatsPlayernextngames;
+
 const PLAYERPROFILEV2_DEF: WrapperDef = {
   "short": "playerprofilev2",
   "flat": true,
@@ -11878,6 +12077,11 @@ const SHOTCHARTDETAIL_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -11920,6 +12124,7 @@ const SHOTCHARTDETAIL_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `0`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsShotchartdetailTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Shot_Chart_Detail`, `LeagueAverages`; the raw response (`unknown`) otherwise.
@@ -12372,6 +12577,11 @@ const TEAMDASHBOARDBYCLUTCH_DEF: WrapperDef = {
       "name": "vs_division",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -12406,6 +12616,7 @@ const TEAMDASHBOARDBYCLUTCH_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashboardbyclutchTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `Last5Min5PointTeamDashboard`, `Last3Min5PointTeamDashboard`, `Last1Min5PointTeamDashboard`, `Last30Sec3PointTeamDashboard`, `Last10Sec3PointTeamDashboard`, `Last5MinPlusMinus5PointTeamDashboard`, `Last3MinPlusMinus5PointTeamDashboard`, `Last1MinPlusMinus5PointTeamDashboard`, `Last30Sec3Point2TeamDashboard`, `Last10Sec3Point2TeamDashboard`; the raw response (`unknown`) otherwise.
@@ -12540,6 +12751,11 @@ const TEAMDASHBOARDBYGAMESPLITS_DEF: WrapperDef = {
       "name": "vs_division",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -12574,6 +12790,7 @@ const TEAMDASHBOARDBYGAMESPLITS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashboardbygamesplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ByHalfTeamDashboard`, `ByPeriodTeamDashboard`, `ByScoreMarginTeamDashboard`, `ByActualMarginTeamDashboard`; the raw response (`unknown`) otherwise.
@@ -12708,6 +12925,11 @@ const TEAMDASHBOARDBYGENERALSPLITS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -12742,6 +12964,7 @@ const TEAMDASHBOARDBYGENERALSPLITS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashboardbygeneralsplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `LocationTeamDashboard`, `WinsLossesTeamDashboard`, `MonthTeamDashboard`, `PrePostAllStarTeamDashboard`, `DaysRestTeamDashboard`; the raw response (`unknown`) otherwise.
@@ -12876,6 +13099,11 @@ const TEAMDASHBOARDBYLASTNGAMES_DEF: WrapperDef = {
       "name": "vs_division",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -12910,6 +13138,7 @@ const TEAMDASHBOARDBYLASTNGAMES_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashboardbylastngamesTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `Last5TeamDashboard`, `Last10TeamDashboard`, `Last15TeamDashboard`, `Last20TeamDashboard`, `GameNumberTeamDashboard`; the raw response (`unknown`) otherwise.
@@ -13044,6 +13273,11 @@ const TEAMDASHBOARDBYOPPONENT_DEF: WrapperDef = {
       "name": "vs_division",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -13078,6 +13312,7 @@ const TEAMDASHBOARDBYOPPONENT_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashboardbyopponentTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ConferenceTeamDashboard`, `DivisionTeamDashboard`, `OpponentTeamDashboard`; the raw response (`unknown`) otherwise.
@@ -13212,6 +13447,11 @@ const TEAMDASHBOARDBYSHOOTINGSPLITS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -13246,6 +13486,7 @@ const TEAMDASHBOARDBYSHOOTINGSPLITS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashboardbyshootingsplitsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `Shot5FTTeamDashboard`, `Shot8FTTeamDashboard`, `ShotAreaTeamDashboard`, `AssitedShotTeamDashboard`, `ShotTypeTeamDashboard`, `AssistedBy`; the raw response (`unknown`) otherwise.
@@ -13380,6 +13621,11 @@ const TEAMDASHBOARDBYTEAMPERFORMANCE_DEF: WrapperDef = {
       "name": "vs_division",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -13414,6 +13660,7 @@ const TEAMDASHBOARDBYTEAMPERFORMANCE_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashboardbyteamperformanceTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ScoreDifferentialTeamDashboard`, `PointsScoredTeamDashboard`, `PontsAgainstTeamDashboard`; the raw response (`unknown`) otherwise.
@@ -13548,6 +13795,11 @@ const TEAMDASHBOARDBYYEAROVERYEAR_DEF: WrapperDef = {
       "name": "vs_division",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -13582,6 +13834,7 @@ const TEAMDASHBOARDBYYEAROVERYEAR_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashboardbyyearoveryearTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamDashboard`, `ByYearTeamDashboard`; the raw response (`unknown`) otherwise.
@@ -13726,6 +13979,11 @@ const TEAMDASHLINEUPS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -13762,6 +14020,7 @@ const TEAMDASHLINEUPS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashlineupsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `Overall`, `Lineups`; the raw response (`unknown`) otherwise.
@@ -13856,6 +14115,11 @@ const TEAMDASHPTPASS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -13882,6 +14146,7 @@ const TEAMDASHPTPASS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashptpassTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `PassesMade`, `PassesReceived`; the raw response (`unknown`) otherwise.
@@ -13986,6 +14251,11 @@ const TEAMDASHPTREB_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -14014,6 +14284,7 @@ const TEAMDASHPTREB_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashptrebTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallRebounding`, `ShotTypeRebounding`, `NumContestedRebounding`, `ShotDistanceRebounding`, `RebDistanceRebounding`; the raw response (`unknown`) otherwise.
@@ -14118,6 +14389,11 @@ const TEAMDASHPTSHOTS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -14146,6 +14422,7 @@ const TEAMDASHPTSHOTS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamdashptshotsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `GeneralShooting`, `ShotClockShooting`, `DribbleShooting`, `ClosestDefenderShooting`, `ClosestDefender10ftPlusShooting`, `TouchTimeShooting`; the raw response (`unknown`) otherwise.
@@ -14356,7 +14633,7 @@ const TEAMGAMELOGS_DEF: WrapperDef = {
     },
     {
       "name": "opp_team_id_nullable",
-      "queryKey": "OppTeamID",
+      "queryKey": "OpponentTeamID",
       "default": "0"
     },
     {
@@ -14419,6 +14696,11 @@ const TEAMGAMELOGS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -14438,7 +14720,7 @@ const TEAMGAMELOGS_DEF: WrapperDef = {
  * @param params.location_nullable - `number | string` — the `Location` query parameter; default ``.
  * @param params.measure_type_player_game_logs_nullable - `number | string` — the `MeasureType` query parameter; default `Base`.
  * @param params.month_nullable - `number | string` — the `Month` query parameter; default `0`.
- * @param params.opp_team_id_nullable - `number | string` — the `OppTeamID` query parameter; default `0`.
+ * @param params.opp_team_id_nullable - `number | string` — the `OpponentTeamID` query parameter; default `0`.
  * @param params.outcome_nullable - `number | string` — the `Outcome` query parameter; default ``.
  * @param params.po_round_nullable - `number | string` — the `PORound` query parameter; default ``.
  * @param params.per_mode_simple_nullable - `number | string` — the `PerMode` query parameter; default `Totals`.
@@ -14451,6 +14733,7 @@ const TEAMGAMELOGS_DEF: WrapperDef = {
  * @param params.team_id_nullable - `number | string` — the `TeamID` query parameter; default `0`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamgamelogsRow[] | ParsedTables>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
@@ -14639,6 +14922,11 @@ const TEAMPLAYERDASHBOARD_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -14673,6 +14961,7 @@ const TEAMPLAYERDASHBOARD_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamplayerdashboardTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `TeamOverall`, `PlayersSeasonTotals`; the raw response (`unknown`) otherwise.
@@ -14797,6 +15086,11 @@ const TEAMPLAYERONOFFDETAILS_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -14829,6 +15123,7 @@ const TEAMPLAYERONOFFDETAILS_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamplayeronoffdetailsTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamPlayerOnOffDetails`, `PlayersOnCourtTeamPlayerOnOffDetails`, `PlayersOffCourtTeamPlayerOnOffDetails`; the raw response (`unknown`) otherwise.
@@ -14953,6 +15248,11 @@ const TEAMPLAYERONOFFSUMMARY_DEF: WrapperDef = {
       "name": "vs_division_nullable",
       "queryKey": "VsDivision",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -14985,6 +15285,7 @@ const TEAMPLAYERONOFFSUMMARY_DEF: WrapperDef = {
  * @param params.team_id - `number | string` — the `TeamID` query parameter; default `1610612749`.
  * @param params.vs_conference_nullable - `number | string` — the `VsConference` query parameter; default ``.
  * @param params.vs_division_nullable - `number | string` — the `VsDivision` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsTeamplayeronoffsummaryTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `OverallTeamPlayerOnOffSummary`, `PlayersOnCourtTeamPlayerOnOffSummary`, `PlayersOffCourtTeamPlayerOnOffSummary`; the raw response (`unknown`) otherwise.
@@ -15375,6 +15676,11 @@ const VIDEODETAILSASSET_DEF: WrapperDef = {
       "name": "ahead_behind_nullable",
       "queryKey": "AheadBehind",
       "default": ""
+    },
+    {
+      "name": "ist_round_nullable",
+      "queryKey": "ISTRound",
+      "default": ""
     }
   ],
   "parser": "parse_nba_stats_result_sets",
@@ -15416,6 +15722,7 @@ const VIDEODETAILSASSET_DEF: WrapperDef = {
  * @param params.context_filter_nullable - `number | string` — the `ContextFilter` query parameter; default ``.
  * @param params.clutch_time_nullable - `number | string` — the `ClutchTime` query parameter; default ``.
  * @param params.ahead_behind_nullable - `number | string` — the `AheadBehind` query parameter; default ``.
+ * @param params.ist_round_nullable - `number | string` — NBA Cup games only, by round: `Group`, `East Group A` to `C`, `West Group A` to `C`, `Knockout` or `Championship`. Empty (the default) for every game; default ``.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return an object of tables keyed by result set instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: a result-set name the payload ships (sdv-py's `result_set`). Default: every table, as a dict, or a one-table payload's table itself; an unknown name returns `[]`, sdv-py's zero-row frame.
  * @returns `Promise<NbaStatsVideodetailsassetTables | Row[]>` with `{ parsed: true }`: an object of tables (arrays of row objects) keyed by result set: `videoUrls`, `playlist`; the raw response (`unknown`) otherwise.

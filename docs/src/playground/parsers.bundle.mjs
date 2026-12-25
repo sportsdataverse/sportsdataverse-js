@@ -510,8 +510,8 @@ function snakeCase(key) {
 function underscore(word) {
   return word.replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2").replace(/([a-z\d])([A-Z])/g, "$1_$2").replace(/-/g, "_").toLowerCase();
 }
-function flattenRow(obj2, prefix, out) {
-  for (const [k, v] of Object.entries(obj2)) {
+function flattenRow(obj3, prefix, out) {
+  for (const [k, v] of Object.entries(obj3)) {
     const key = prefix ? `${prefix}_${k}` : k;
     if (isPlainObject(v)) {
       flattenRow(v, key, out);
@@ -680,10 +680,10 @@ function pyJson(v) {
 function isPlainObject3(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v);
 }
-function flatten(obj2, prefix, out) {
+function flatten(obj3, prefix, out) {
   const top = prefix === "";
   const nested = [];
-  for (const [k, v] of Object.entries(obj2)) {
+  for (const [k, v] of Object.entries(obj3)) {
     const key = top ? k : `${prefix}_${k}`;
     if (!isPlainObject3(v)) out.push([key, v]);
     else if (top) nested.push([key, v]);
@@ -1003,8 +1003,8 @@ function parse_nhl_web_playoff_carousel(raw) {
 }
 function parse_nhl_web_ppt_replay(raw) {
   if (!isRowObject(raw)) return [];
-  const { id, ...rest } = raw;
-  return normalize([{ gameId: id, ...rest }]);
+  const { id: id2, ...rest } = raw;
+  return normalize([{ gameId: id2, ...rest }]);
 }
 function parse_nhl_web_team_prospects(raw) {
   if (!isPlainObject4(raw)) return [];
@@ -1231,8 +1231,8 @@ function underscore2(word) {
 function isPlainObject9(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v);
 }
-function flattenRow2(obj2, prefix, out) {
-  for (const [k, v] of Object.entries(obj2)) {
+function flattenRow2(obj3, prefix, out) {
+  for (const [k, v] of Object.entries(obj3)) {
     const key = prefix ? `${prefix}_${k}` : k;
     if (isPlainObject9(v)) {
       flattenRow2(v, key, out);
@@ -1258,11 +1258,11 @@ function jsonRows(rows) {
   });
   return idColumnsToStrings(flat);
 }
-function csvToRowsRaw(text2) {
-  if (typeof text2 !== "string" || !text2.trim()) return [];
+function csvToRowsRaw(text3) {
+  if (typeof text3 !== "string" || !text3.trim()) return [];
   let parsed;
   try {
-    parsed = import_papaparse.default.parse(text2, {
+    parsed = import_papaparse.default.parse(text3, {
       header: true,
       dynamicTyping: false,
       skipEmptyLines: true
@@ -1362,8 +1362,8 @@ function typedCsvRows(rows) {
   }
   return out;
 }
-function csvToRows(text2) {
-  return typedCsvRows(csvToRowsRaw(text2));
+function csvToRows(text3) {
+  return typedCsvRows(csvToRowsRaw(text3));
 }
 function htmlDecodeVar(html, varName) {
   if (!html || typeof html !== "string") return null;
@@ -1381,15 +1381,15 @@ function htmlDecodeVar(html, varName) {
   }
   return null;
 }
-function decodeJsonAt(text2, pos) {
-  const open = text2[pos];
+function decodeJsonAt(text3, pos) {
+  const open = text3[pos];
   if (open !== "{" && open !== "[") return void 0;
   const close = open === "{" ? "}" : "]";
   let depth = 0;
   let inStr = false;
   let escaped = false;
-  for (let i = pos; i < text2.length; i++) {
-    const ch = text2[i];
+  for (let i = pos; i < text3.length; i++) {
+    const ch = text3[i];
     if (inStr) {
       if (escaped) escaped = false;
       else if (ch === "\\") escaped = true;
@@ -1404,7 +1404,7 @@ function decodeJsonAt(text2, pos) {
       depth--;
       if (depth === 0) {
         try {
-          return JSON.parse(text2.slice(pos, i + 1));
+          return JSON.parse(text3.slice(pos, i + 1));
         } catch {
           return void 0;
         }
@@ -1414,8 +1414,8 @@ function decodeJsonAt(text2, pos) {
   return void 0;
 }
 function htmlScriptJson(html, varName) {
-  const obj2 = htmlDecodeVar(html, varName);
-  return isPlainObject9(obj2) ? obj2 : {};
+  const obj3 = htmlDecodeVar(html, varName);
+  return isPlainObject9(obj3) ? obj3 : {};
 }
 function parse_mlb_statcast_search(payload) {
   return csvToRows(payload);
@@ -1448,7 +1448,16 @@ function parse_mlb_statcast_schedule(payload) {
 function parse_mlb_statcast_html_leaderboard(payload) {
   const rows = htmlDecodeVar(typeof payload === "string" ? payload : "", "data");
   if (!Array.isArray(rows)) return [];
-  return jsonRows(rows);
+  return numericText(jsonRows(rows));
+}
+function numericText(rows) {
+  for (const col of new Set(rows.flatMap((r) => Object.keys(r)))) {
+    if (isIdColumn(col)) continue;
+    const present = rows.map((r) => r[col]).filter((v) => v !== null && v !== void 0);
+    if (!present.length || !present.every((v) => typeof v === "string" && CSV_NUMBER.test(v.trim()))) continue;
+    for (const r of rows) if (typeof r[col] === "string") r[col] = csvNumber(r[col]);
+  }
+  return rows;
 }
 function parse_mlb_statcast_player(payload, section = "statcast") {
   const rows = htmlScriptJson(typeof payload === "string" ? payload : "", "serverVals")[section];
@@ -1681,7 +1690,7 @@ function parse_sports247_site_page(raw) {
 
 // src/parsers/cbs.ts
 var ERROR_KEYS = ["error", "errors", "warnings"];
-var isErrorEnvelope2 = (obj2) => ERROR_KEYS.some((k) => k in obj2);
+var isErrorEnvelope2 = (obj3) => ERROR_KEYS.some((k) => k in obj3);
 function unwrapData(raw) {
   if (isPlainObject3(raw)) {
     if ("data" in raw) return raw.data;
@@ -1708,12 +1717,12 @@ var LIST_KEYS4 = [
   "markets",
   "data"
 ];
-function firstListIn(obj2) {
+function firstListIn(obj3) {
   for (const key of LIST_KEYS4) {
-    const c = obj2[key];
+    const c = obj3[key];
     if (Array.isArray(c) && c.length > 0 && isPlainObject3(c[0])) return c;
   }
-  for (const v of Object.values(obj2)) {
+  for (const v of Object.values(obj3)) {
     if (Array.isArray(v) && v.length > 0 && isPlainObject3(v[0])) return v;
   }
   return null;
@@ -1953,6 +1962,7 @@ function fullTeamName(team) {
   const stacked = `${team.stackedNameTop || ""} ${team.stackedNameBottom || ""}`.trim();
   return stacked || team.longName || team.name || null;
 }
+var sectionLabel = (s) => String(s.title || s.menuTitlePrefix || s.subtitlePrefix || "").replace(/\s*-\s*$/, "") || null;
 function segmentEvents(raw) {
   const rows = [];
   for (const sec of list(raw.sectionList)) {
@@ -1973,7 +1983,7 @@ function segmentEvents(raw) {
       rows.push({
         segment_id: null,
         section_id: s.id ?? null,
-        section_title: s.title ?? null,
+        section_title: sectionLabel(s),
         game_id: tokens.id || uriId(ev.contentUri),
         chip_id: ev.id ?? null,
         league: ev.league ?? null,
@@ -2023,10 +2033,10 @@ function polls(raw) {
         const cols = list(obj(raws[i]).columns).map((c) => isPlainObject(c) ? c : { text: c });
         const cell = chg >= 0 && chg < cols.length ? cols[chg] : {};
         const sign = MOVE_SIGN[cell.subType || ""];
-        const text2 = cell.text;
+        const text3 = cell.text;
         if (ent >= 0 && ent < cols.length) row.team = cols[ent].text ?? null;
         if (!("team" in row)) row.team = null;
-        const decimal = typeof text2 === "string" && /^\d+$/.test(text2) ? text2 : null;
+        const decimal = typeof text3 === "string" && /^\d+$/.test(text3) ? text3 : null;
         row.rank_change = sign && decimal ? sign * Number(decimal) : null;
         rows.push(row);
       }
@@ -2239,8 +2249,8 @@ function flattenRecord(rec2) {
   const out = {};
   const nested = {};
   for (const [k, v] of Object.entries(rec2)) (isPlainObject(v) ? nested : out)[k] = v;
-  const walk = (obj2, prefix) => {
-    for (const [k, v] of Object.entries(obj2)) {
+  const walk = (obj3, prefix) => {
+    for (const [k, v] of Object.entries(obj3)) {
       const key = `${prefix}_${k}`;
       if (isPlainObject(v)) walk(v, key);
       else out[key] = v;
@@ -2327,9 +2337,83 @@ function parse_yahoo_list(raw) {
 }
 function parse_yahoo_stats(raw) {
   const t = tables(raw);
-  const leagues = t.get("leagues");
-  if (leagues?.length) return leagues;
+  for (const main of ["leagues", "events"]) {
+    const rows = t.get(main);
+    if (rows?.length) return rows;
+  }
   return [...t.values()].find((rows) => rows.length) ?? [];
+}
+var TENNIS_SETS = [1, 2, 3, 4, 5];
+var obj2 = (v) => isPlainObject(v) ? v : {};
+var objs = (v) => Array.isArray(v) ? v.filter(isPlainObject) : [];
+var text = (v) => typeof v === "string" ? v.trim() || null : null;
+var int = (v) => typeof v === "number" ? Number.isInteger(v) ? v : null : typeof v === "string" && /^\d+$/.test(v) ? Number(v) : null;
+var id = (v) => Number.isInteger(v) ? String(v) : text(v);
+function tennisSide(match, side) {
+  const scores = objs(match.setScores);
+  const [first = {}, second = {}] = objs(match[`side${side}Players`]);
+  let setsWon = int(match[`side${side}SetsWon`]);
+  if (setsWon === null && match.status === "FINAL" && scores.length) {
+    const games = (s, n) => int(s[`side${n}Score`]) ?? 0;
+    setsWon = scores.filter((s) => games(s, side) > games(s, 3 - side)).length;
+  }
+  const row = {
+    id: id(first.playerId),
+    name: text(first.displayName),
+    country: text(obj2(first.country).name),
+    partner_id: id(second.playerId),
+    partner_name: text(second.displayName),
+    partner_country: text(obj2(second.country).name),
+    seed: int(match[`side${side}Seed`]),
+    sets_won: setsWon
+  };
+  for (const n of TENNIS_SETS) row[`set_${n}`] = null;
+  for (const n of TENNIS_SETS) row[`set_${n}_tiebreak`] = null;
+  for (const score of scores) {
+    const n = int(score.setNumber);
+    if (n === null || !TENNIS_SETS.includes(n)) continue;
+    row[`set_${n}`] = int(score[`side${side}Score`]);
+    row[`set_${n}_tiebreak`] = int(score[`side${side}TieBreakerScore`]);
+  }
+  return Object.fromEntries(Object.entries(row).map(([k, v]) => [`player_${side}_${k}`, v]));
+}
+function tennisWinner(match) {
+  const won = Array.isArray(match.winnerIds) ? match.winnerIds : [];
+  const has2 = (side) => objs(match[`side${side}Players`]).some((p) => p.playerId != null && won.includes(p.playerId));
+  return has2(1) ? 1 : has2(2) ? 2 : null;
+}
+function parse_yahoo_tennis_matches(raw) {
+  return objs(obj2(obj2(raw).data).tennisTournaments).flatMap((tournament) => {
+    const venue = obj2(tournament.venue);
+    return objs(tournament.events).flatMap(
+      (event) => objs(event.matches).map((match) => ({
+        tournament_id: id(event.tournamentId) ?? id(tournament.tournamentId),
+        tournament_name: text(tournament.displayName),
+        tournament_status: text(tournament.tournamentStatus),
+        tournament_start: text(tournament.startTime),
+        tournament_end: text(tournament.endTime),
+        venue_city: text(venue.city),
+        venue_state: text(venue.state),
+        venue_country: text(venue.country),
+        season: int(event.season),
+        level: text(event.level),
+        event_id: id(event.eventGroupId) ?? id(match.tournId),
+        event_name: text(event.eventDisplayName),
+        gender: text(event.gender),
+        match_type: text(event.matchType) ?? text(match.matchType),
+        match_id: id(match.matchId),
+        // "2026-07-01-05:00": a date with a UTC offset stuck to it
+        match_date: text(match.startDate)?.slice(0, 10) ?? null,
+        start_time: text(match.startTime),
+        match_status: text(match.status),
+        round: text(obj2(match.tennisRound).displayName),
+        winner: tennisWinner(match),
+        url: text(obj2(match.alias).url),
+        ...tennisSide(match, 1),
+        ...tennisSide(match, 2)
+      }))
+    );
+  });
 }
 
 // src/parsers/yahoo_scores.ts
@@ -2421,11 +2505,11 @@ function parse_hockeytech_seasons(payload) {
     if (!isPlainObject13(r)) return r;
     const name = String(r.season_name ?? "");
     let yr = deriveSeasonYear(r.season_name);
-    const label = gameTypeLabel(r.season_name);
-    if ((label === "preseason" || label === "exhibition") && yr !== null && !TWO_YEAR_NAME_RE.test(name) && String(r.start_date ?? "").slice(0, 4) === String(yr)) {
+    const label2 = gameTypeLabel(r.season_name);
+    if ((label2 === "preseason" || label2 === "exhibition") && yr !== null && !TWO_YEAR_NAME_RE.test(name) && String(r.start_date ?? "").slice(0, 4) === String(yr)) {
       yr += 1;
     }
-    return { ...r, season_yr: yr, game_type_label: label };
+    return { ...r, season_yr: yr, game_type_label: label2 };
   });
   return normalize(rows);
 }
@@ -2575,11 +2659,11 @@ function cleanKeys(row) {
   }
   return out;
 }
-function parseHeaderCsv(text2) {
-  if (typeof text2 !== "string" || !text2.trim()) return [];
+function parseHeaderCsv(text3) {
+  if (typeof text3 !== "string" || !text3.trim()) return [];
   let parsed;
   try {
-    parsed = import_papaparse2.default.parse(text2, {
+    parsed = import_papaparse2.default.parse(text3, {
       header: true,
       dynamicTyping: false,
       skipEmptyLines: true
@@ -2591,11 +2675,11 @@ function parseHeaderCsv(text2) {
   if (!Array.isArray(data) || data.length === 0) return [];
   return data.map((row) => cleanKeys(row));
 }
-function parsePositionalCsv(text2, cols) {
-  if (typeof text2 !== "string" || !text2.trim()) return [];
+function parsePositionalCsv(text3, cols) {
+  if (typeof text3 !== "string" || !text3.trim()) return [];
   let parsed;
   try {
-    parsed = import_papaparse2.default.parse(text2, {
+    parsed = import_papaparse2.default.parse(text3, {
       header: false,
       dynamicTyping: false,
       skipEmptyLines: true
@@ -2790,17 +2874,17 @@ var GAME_SCHEDULE_COLS = [
   "t2fun",
   "results"
 ];
-function parse_torvik_ratings(text2) {
-  return parseHeaderCsv(text2);
+function parse_torvik_ratings(text3) {
+  return parseHeaderCsv(text3);
 }
-function parse_torvik_team_factors(text2) {
-  return parseHeaderCsv(text2);
+function parse_torvik_team_factors(text3) {
+  return parseHeaderCsv(text3);
 }
 function parse_torvik_game_stats(input) {
   return parsePositionalJson(input, GAME_STATS_COLS);
 }
-function parse_torvik_player_stats(text2) {
-  return parsePositionalCsv(text2, PLAYER_STATS_COLS);
+function parse_torvik_player_stats(text3) {
+  return parsePositionalCsv(text3, PLAYER_STATS_COLS);
 }
 function parse_torvik_game_schedule(input) {
   return parsePositionalJson(input, GAME_SCHEDULE_COLS);
@@ -2914,21 +2998,21 @@ function isMatrix(v) {
   return isPlainObject(v) && MATRIX_KEYS.every((k) => k in v);
 }
 function parse_pff_matrix(raw, report) {
-  let obj2 = {};
+  let obj3 = {};
   if (isPlainObject(raw) && Object.keys(raw).length) {
     if (report !== void 0 && isPlainObject(raw[report])) {
-      obj2 = raw[report];
+      obj3 = raw[report];
     } else {
       for (const v of Object.values(raw)) {
         if (isMatrix(v)) {
-          obj2 = v;
+          obj3 = v;
           break;
         }
       }
     }
   }
   const out = {};
-  for (const name of MATRIX_KEYS) out[name] = frame2(truthy(obj2[name]) ? obj2[name] : []);
+  for (const name of MATRIX_KEYS) out[name] = frame2(truthy(obj3[name]) ? obj3[name] : []);
   return out;
 }
 var has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -2972,11 +3056,11 @@ function parse_pff_player_detail(raw, section) {
   if (!isPlainObject(raw) || !Object.keys(raw).length) return [];
   const env = envelope(raw);
   const keys = Object.keys(env);
-  const obj2 = keys.length === 1 && isPlainObject(env[keys[0]]) ? env[keys[0]] : env;
-  if (!isPlainObject(obj2)) return [];
-  const subject = isPlainObject(obj2.subject) ? obj2.subject : {};
-  let rows = career ? obj2.seasons : obj2.weeks;
-  if (!truthy(rows)) rows = truthy(obj2.week_totals) ? obj2.week_totals : truthy(obj2.career) ? obj2.career : [];
+  const obj3 = keys.length === 1 && isPlainObject(env[keys[0]]) ? env[keys[0]] : env;
+  if (!isPlainObject(obj3)) return [];
+  const subject = isPlainObject(obj3.subject) ? obj3.subject : {};
+  let rows = career ? obj3.seasons : obj3.weeks;
+  if (!truthy(rows)) rows = truthy(obj3.week_totals) ? obj3.week_totals : truthy(obj3.career) ? obj3.career : [];
   if (isPlainObject(rows)) rows = [rows];
   const flat = [];
   for (const row of Array.isArray(rows) ? rows : []) {
@@ -3070,8 +3154,8 @@ function records(payload) {
   for (const v of Object.values(body)) if (isRecordList(v) && (!best || v.length > best.length)) best = v;
   return best ? dicts(best) : [];
 }
-function flatten3(obj2, prefix, out) {
-  for (const [k, v] of Object.entries(obj2)) {
+function flatten3(obj3, prefix, out) {
+  for (const [k, v] of Object.entries(obj3)) {
     const key = prefix ? `${prefix}_${k}` : k;
     if (isPlainObject(v)) flatten3(v, key, out);
     else out[key] = v;
@@ -3232,15 +3316,15 @@ function parse_mls_match_tables(raw) {
       }
     }
   }
-  const objs = (v) => Array.isArray(v) ? v.filter(isPlainObject3) : [];
+  const objs2 = (v) => Array.isArray(v) ? v.filter(isPlainObject3) : [];
   const blocks = {
     match_information: isPlainObject3(match.match_information) ? [match.match_information] : [],
     environment: isPlainObject3(match.environment) ? [match.environment] : [],
     teams,
     players,
     staff,
-    referees: objs(match.referees),
-    last_matches: objs(match.last_matches)
+    referees: objs2(match.referees),
+    last_matches: objs2(match.last_matches)
   };
   const out = {};
   for (const name of MATCH_TABLES) out[name] = rowsToFrame(blocks[name], OPTS2);
@@ -3736,6 +3820,7 @@ var PARSERS = {
   // Generic GraphQL-envelope flattener (default) + nested stat-array unroller.
   parse_yahoo_list,
   parse_yahoo_stats,
+  parse_yahoo_tennis_matches,
   // ---- HockeyTech / LeagueStat (lscluster.hockeytech.com + cluster.leaguestat.com) ----
   // One parser per feed view (modulekit SiteKit envelopes, statviewfeed
   // standings/leaders/pbp, gc gamesummary).
@@ -4301,12 +4386,12 @@ function refSeason(payload) {
   return [season ? Number(season[1]) : null, type ? Number(type[1]) : null];
 }
 var num = (v) => typeof v === "number" && Number.isFinite(v) ? v : null;
-var int = (v) => Number.isInteger(v) ? v : null;
+var int2 = (v) => Number.isInteger(v) ? v : null;
 var bool = (v) => typeof v === "boolean" ? v : null;
 var intText = (v) => typeof v === "string" ? /^\d+$/.test(v.trim()) ? digits(v.trim()) : null : Number.isInteger(v) ? String(v) : null;
 var intCell = (v) => {
-  const text2 = intText(v);
-  return text2 === null ? null : Number(text2);
+  const text3 = intText(v);
+  return text3 === null ? null : Number(text3);
 };
 var ESPN_PAGE_TRUNCATED_CODE = "SDV_ESPN_PAGE_TRUNCATED";
 function warn2(message, code) {
@@ -4314,7 +4399,7 @@ function warn2(message, code) {
   if (proc?.emitWarning) proc.emitWarning(message, { type: "UserWarning", code });
   else console.warn(message);
 }
-var typedStatRows = (payload) => splitStatRows(payload).map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, k === "stat_value" ? num(v) : text(v)])));
+var typedStatRows = (payload) => splitStatRows(payload).map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, k === "stat_value" ? num(v) : text2(v)])));
 function parse_athlete_career_stats(payload) {
   if (noData(payload)) return [];
   const athleteId = refId(payload.athlete, "athletes");
@@ -4324,8 +4409,8 @@ function parse_athlete_eventlog(payload) {
   if (noData(payload)) return [];
   const events = isPlainObject14(payload.events) ? payload.events : {};
   const items = objects(events.items);
-  const pages = int(events.pageCount);
-  const index = int(events.pageIndex);
+  const pages = int2(events.pageCount);
+  const index = int2(events.pageIndex);
   if (items.length && pages !== null && index !== null && index < pages) {
     warn2(
       `ESPN returned page ${index} of ${pages} (${items.length} of ${events.count ?? "?"} games); pass { page: n } to fetch the rest`,
@@ -4333,7 +4418,7 @@ function parse_athlete_eventlog(payload) {
     );
   }
   const [season] = refSeason(payload);
-  const count = int(events.count);
+  const count = int2(events.count);
   return normalize(
     items.map((it) => ({
       season,
@@ -4360,16 +4445,16 @@ function parse_core_leaders(payload) {
         season,
         season_type: seasonType,
         event_id: eventId,
-        category_name: text(cat.name),
-        category_display_name: text(cat.displayName),
-        category_short_display_name: text(cat.shortDisplayName),
-        category_abbreviation: text(cat.abbreviation),
+        category_name: text2(cat.name),
+        category_display_name: text2(cat.displayName),
+        category_short_display_name: text2(cat.shortDisplayName),
+        category_abbreviation: text2(cat.abbreviation),
         sort_order: i + 1,
         athlete_id: refId(leader.athlete, "athletes"),
         team_id: refId(leader.team, "teams"),
         value: num(leader.value),
-        display_value: text(leader.displayValue),
-        short_display_value: text(leader.shortDisplayValue),
+        display_value: text2(leader.displayValue),
+        short_display_value: text2(leader.shortDisplayValue),
         active: bool(leader.active),
         athlete_ref: refUrl(leader.athlete),
         team_ref: refUrl(leader.team),
@@ -4389,7 +4474,7 @@ function parse_athlete_vs_athlete(payload) {
 }
 function parse_season_qbr(payload) {
   if (noData(payload)) return [];
-  const pages = int(payload.pageCount);
+  const pages = int2(payload.pageCount);
   if (pages !== null && pages > 1) {
     const got = Array.isArray(payload.items) ? payload.items.length : 0;
     warn2(
@@ -4422,8 +4507,8 @@ function parse_event_play_personnel(payload) {
           athlete_id: refId(entry.athlete, "athletes"),
           position_id: refId(entry.position, "positions"),
           whereabouts_id: intText(where.id),
-          whereabouts_name: text(where.name),
-          whereabouts_description: text(where.description),
+          whereabouts_name: text2(where.name),
+          whereabouts_description: text2(where.description),
           athlete_ref: refUrl(entry.athlete),
           statistics_ref: refUrl(entry.statistics)
         };
@@ -4435,9 +4520,9 @@ function parse_league_calendar(payload) {
   if (noData(payload)) return { dates: [], sections: [] };
   const eventDate = rec(payload.eventDate);
   const window2 = {
-    calendar_type: text(eventDate.type),
-    start_date: text(payload.startDate),
-    end_date: text(payload.endDate)
+    calendar_type: text2(eventDate.type),
+    start_date: text2(payload.startDate),
+    end_date: text2(payload.endDate)
   };
   const dates = (Array.isArray(eventDate.dates) ? eventDate.dates : []).filter((d) => d !== null);
   const season = intCell(refId(payload.season, "seasons"));
@@ -4450,16 +4535,16 @@ function parse_league_calendar(payload) {
         return (weeks.length ? weeks : [{}]).map((w) => ({
           season,
           season_type: Number(type) || intCell(sec.value),
-          section_label: text(sec.label),
-          section_detail: text(sec.detail),
-          section_start_date: text(sec.startDate),
-          section_end_date: text(sec.endDate),
+          section_label: text2(sec.label),
+          section_detail: text2(sec.detail),
+          section_start_date: text2(sec.startDate),
+          section_end_date: text2(sec.endDate),
           week: intCell(w.value),
-          week_label: text(w.label),
-          week_alternate_label: text(w.alternateLabel),
-          week_detail: text(w.detail),
-          week_start_date: text(w.startDate),
-          week_end_date: text(w.endDate)
+          week_label: text2(w.label),
+          week_alternate_label: text2(w.alternateLabel),
+          week_detail: text2(w.detail),
+          week_start_date: text2(w.startDate),
+          week_end_date: text2(w.endDate)
         }));
       })
     )
@@ -4476,10 +4561,10 @@ function parse_draft_rounds(payload) {
           pick: intCell(pick.pick),
           overall: intCell(pick.overall),
           traded: bool(pick.traded),
-          trade_note: text(pick.tradeNote),
+          trade_note: text2(pick.tradeNote),
           status_id: intText(status.id),
-          status_name: text(status.name),
-          status_description: text(status.description),
+          status_name: text2(status.name),
+          status_description: text2(status.description),
           "athlete_$ref": refUrl(pick.athlete),
           "team_$ref": refUrl(pick.team)
         };
@@ -4501,22 +4586,22 @@ function parse_statistics_league(payload) {
         return {
           season: intCell(season.year),
           season_type: intCell(season.type),
-          split_name: text(split.name),
-          category_name: text(cat.name),
-          category_display_name: text(cat.displayName),
-          category_short_display_name: text(cat.shortDisplayName),
-          category_abbreviation: text(cat.abbreviation),
+          split_name: text2(split.name),
+          category_name: text2(cat.name),
+          category_display_name: text2(cat.displayName),
+          category_short_display_name: text2(cat.shortDisplayName),
+          category_abbreviation: text2(cat.abbreviation),
           sort_order: i + 1,
           athlete_id: intText(athlete.id),
-          athlete_display_name: text(athlete.displayName),
-          athlete_short_name: text(athlete.shortName),
-          athlete_jersey: text(athlete.jersey),
+          athlete_display_name: text2(athlete.displayName),
+          athlete_short_name: text2(athlete.shortName),
+          athlete_jersey: text2(athlete.jersey),
           team_id: intText(team.id),
-          team_abbreviation: text(team.abbreviation),
-          team_display_name: text(team.displayName),
+          team_abbreviation: text2(team.abbreviation),
+          team_display_name: text2(team.displayName),
           value: num(leader.value),
-          display_value: text(leader.displayValue),
-          short_display_value: text(leader.shortDisplayValue)
+          display_value: text2(leader.displayValue),
+          short_display_value: text2(leader.shortDisplayValue)
         };
       })
     )
@@ -4542,22 +4627,22 @@ function parse_site_draft(payload) {
         pick: intCell(pick.pick),
         overall: intCell(pick.overall),
         team_id: intText(pick.teamId),
-        team_abbreviation: text(team.abbreviation),
-        team_display_name: text(team.displayName),
+        team_abbreviation: text2(team.abbreviation),
+        team_display_name: text2(team.displayName),
         traded: bool(pick.traded),
-        trade_note: text(pick.tradeNote),
-        pick_status: text(pick.status),
+        trade_note: text2(pick.tradeNote),
+        pick_status: text2(pick.status),
         athlete_id: alternativeId && alternativeId !== "0" ? alternativeId : uid ? digits(uid[1]) : null,
         prospect_id: intText(athlete.id),
-        athlete_display_name: text(athlete.displayName),
+        athlete_display_name: text2(athlete.displayName),
         position_id: intText(positionId),
-        position_abbreviation: text(rec(positions.get(String(positionId))).abbreviation),
-        athlete_height: text(athlete.displayHeight),
-        athlete_weight: text(athlete.displayWeight),
-        prior_team_abbreviation: text(prior.abbreviation),
-        prior_team_location: text(prior.location),
-        prior_team_name: text(prior.name),
-        league_affiliation: text(athlete.leagueAffiliation),
+        position_abbreviation: text2(rec(positions.get(String(positionId))).abbreviation),
+        athlete_height: text2(athlete.displayHeight),
+        athlete_weight: text2(athlete.displayWeight),
+        prior_team_abbreviation: text2(prior.abbreviation),
+        prior_team_location: text2(prior.location),
+        prior_team_name: text2(prior.name),
+        league_affiliation: text2(athlete.leagueAffiliation),
         position_rank: attrs.get("rank") ?? null,
         overall_rank: attrs.get("overall") ?? null,
         grade: attrs.get("grade") ?? null
@@ -4569,7 +4654,7 @@ function espnId(v) {
   if (typeof v === "string") return /^-?(?:0|[1-9]\d*)$/.test(v.trim()) ? v.trim() : null;
   return Number.isInteger(v) ? String(v) : null;
 }
-var text = (v) => v === null || v === void 0 ? null : typeof v === "object" ? JSON.stringify(v) : String(v);
+var text2 = (v) => v === null || v === void 0 ? null : typeof v === "object" ? JSON.stringify(v) : String(v);
 function depthChartAthleteId(athlete) {
   const direct = espnId(athlete.id);
   if (direct !== null) return direct;
@@ -4588,8 +4673,8 @@ function parse_team_depthcharts(payload) {
     season: intCell(season.year),
     season_type: intCell(season.type),
     team_id: espnId(team.id),
-    team_display_name: text(team.displayName),
-    team_abbreviation: text(team.abbreviation)
+    team_display_name: text2(team.displayName),
+    team_abbreviation: text2(team.abbreviation)
   };
   const rows = [];
   for (const group of objects(payload.depthchart)) {
@@ -4601,16 +4686,16 @@ function parse_team_depthcharts(payload) {
         rows.push({
           ...head,
           group_id: espnId(group.id),
-          group_name: text(group.name),
+          group_name: text2(group.name),
           position_slot: slot,
           position_id: espnId(position.id),
-          position_abbreviation: text(position.abbreviation),
-          position_name: text(position.displayName),
+          position_abbreviation: text2(position.abbreviation),
+          position_name: text2(position.displayName),
           depth_rank: i + 1,
           athlete_id: depthChartAthleteId(athlete),
-          athlete_display_name: text(athlete.displayName),
-          athlete_short_name: text(athlete.shortName),
-          espn_timestamp: text(payload.timestamp)
+          athlete_display_name: text2(athlete.displayName),
+          athlete_short_name: text2(athlete.shortName),
+          espn_timestamp: text2(payload.timestamp)
         });
       });
     }
@@ -4636,6 +4721,13 @@ function parse_event_plays(payload) {
   const listed = payload.items || payload.plays;
   const items = Array.isArray(listed) ? listed.filter(isPlainObject14) : [];
   if (!items.length) return [];
+  const pages = int2(payload.pageCount);
+  if (pages !== null && pages > 1) {
+    warn2(
+      `ESPN returned page ${payload.pageIndex ?? "?"} of ${pages} (${items.length} of ${payload.count ?? "?"} plays); pass { page: n } to fetch the rest`,
+      ESPN_PAGE_TRUNCATED_CODE
+    );
+  }
   const skip = /* @__PURE__ */ new Set(["participants", "athletesInvolved", "drive"]);
   const rows = [];
   const links = [];
@@ -4744,6 +4836,7 @@ function parse_summary_boxscore_player(payload) {
   const bs = payload.boxscore || {};
   const teams = bs.players || [];
   if (!Array.isArray(teams) || !teams.length) return [];
+  const teamStats = objects(bs.teams).flatMap((t) => objects(t.statistics));
   const rows = [];
   for (const entry of teams) {
     const team = (entry || {}).team || {};
@@ -4754,7 +4847,7 @@ function parse_summary_boxscore_player(payload) {
       team_location: team.location
     };
     for (const statBlock of entry.statistics || []) {
-      const keys = statBlock.keys || statBlock.names || [];
+      const keys = statBlock.keys || statBlock.names || labelKeys(statBlock, teamStats);
       for (const athleteRow of statBlock.athletes || []) {
         const ath = athleteRow.athlete || {};
         const row = {
@@ -4773,12 +4866,23 @@ function parse_summary_boxscore_player(payload) {
         const stats = athleteRow.stats || [];
         const n = Math.min(keys.length, stats.length);
         for (let i = 0; i < n; i++) row[keys[i]] = stats[i];
+        for (const block of objects(athleteRow.statistics)) {
+          for (const s of objects(block.stats)) if (s.name) row[s.name] = s.value ?? null;
+        }
         rows.push(row);
       }
     }
   }
   if (!rows.length) return [];
   return normalize(rows);
+}
+function labelKeys(block, teamStats) {
+  const named = /* @__PURE__ */ new Map();
+  for (const k of ["label", "abbreviation"]) for (const s of teamStats) if (s.name) named.set(String(s[k]), String(s.name));
+  return (Array.isArray(block.labels) ? block.labels : []).map((label2, i) => {
+    const text3 = String(block.descriptions?.[i] ?? label2);
+    return named.get(String(label2)) ?? named.get(text3) ?? text3.trim().toLowerCase().replaceAll(" ", "_");
+  });
 }
 function parse_summary_boxscore_team(payload) {
   if (!isPlainObject14(payload)) return [];
@@ -4795,11 +4899,13 @@ function parse_summary_boxscore_team(payload) {
       home_away: entry.homeAway,
       display_order: entry.displayOrder
     };
-    for (const stat of entry.statistics || []) {
+    let stats = entry.statistics || [];
+    if (stats.length === 1 && stats[0]?.name === "general") stats = stats[0].stats || [];
+    for (const stat of stats) {
       rows.push({
         ...teamRowBase,
         stat_name: stat.name,
-        stat_label: stat.label,
+        stat_label: stat.label || stat.shortDisplayName,
         stat_display_value: stat.displayValue,
         stat_value: stat.value
       });
@@ -5170,9 +5276,9 @@ var GOLF_ROUND_KEYS = Array.from({ length: GOLF_ROUNDS }, (_, i) => `round_${i +
 var golfObj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
 function golfToPar(display) {
   if (typeof display !== "string") return null;
-  const text2 = display.trim();
-  if (text2.toUpperCase() === "E") return 0;
-  return /^[+-]?\d+$/.test(text2) ? parseInt(text2.replace(/^\+/, ""), 10) : null;
+  const text3 = display.trim();
+  if (text3.toUpperCase() === "E") return 0;
+  return /^[+-]?\d+$/.test(text3) ? parseInt(text3.replace(/^\+/, ""), 10) : null;
 }
 function golfRounds(linescores) {
   const out = {};
@@ -5263,11 +5369,81 @@ function parse_leaderboard(payload) {
   rows.sort((a, b) => cmp(a.event_id, b.event_id) || cmp(a.sort_order, b.sort_order));
   return rows;
 }
+var TENNIS_DRAWS = ["mens-singles", "womens-singles", "mens-doubles", "womens-doubles", "mixed-doubles"];
+var label = (v) => typeof v === "string" ? v.trim() || null : null;
+function tennisChampions(entries, kind) {
+  const out = {};
+  for (const draw of TENNIS_DRAWS) {
+    const name = `${draw.replace("-", "_")}_${kind}`;
+    for (const suffix of draw.endsWith("doubles") ? ["", "_partner"] : [""]) {
+      out[`${name}${suffix}`] = null;
+      out[`${name}${suffix}_id`] = null;
+    }
+  }
+  for (const entry of objects(entries)) {
+    const type = golfObj(entry.competitionType);
+    const draw = label(type.slug) ?? (label(type.text) ?? "").toLowerCase().replace(/'/g, "").replace(/ /g, "-");
+    if (!TENNIS_DRAWS.includes(draw)) continue;
+    const won = entry.competitors;
+    const people = Array.isArray(won) ? objects(won).map((p) => golfObj(p.athlete)) : [golfObj(won)];
+    const name = `${draw.replace("-", "_")}_${kind}`;
+    people.slice(0, draw.endsWith("doubles") ? 2 : 1).forEach((person, i) => {
+      const col = i ? `${name}_partner` : name;
+      out[col] = label(person.displayName);
+      out[`${col}_id`] = intText(person.id);
+    });
+  }
+  return out;
+}
+function parse_tourschedule(payload) {
+  return objects(golfObj(payload).seasons).flatMap(
+    (season) => objects(season.events).map((event) => {
+      const eventId = label(event.id);
+      const places = Array.isArray(event.locations) ? event.locations.filter((p) => typeof p === "string") : [];
+      return {
+        season: intCell(season.year),
+        event_id: eventId,
+        tournament_id: intText(eventId?.split("-")[0]),
+        event_name: label(event.label),
+        start_date: event.startDate ?? null,
+        end_date: event.endDate ?? null,
+        location: label(places.map((p) => p.replace(/\s+/g, " ")).join(" / ")),
+        // ESPN writes "Brisbane,  Australia"
+        major: bool(event.isMajor),
+        event_status: golfObj(golfObj(event.fullStatus).type).name ?? null,
+        ...tennisChampions(event.winners, "champion"),
+        ...tennisChampions(event.defendingChampions, "defending_champion")
+      };
+    })
+  );
+}
 var ESPN_ENDPOINT_PARSERS = {
   // Site v2 (rich nested)
   scoreboard: parse_scoreboard,
   // golf-only (scope: golf): the golf field-of-players parser
   leaderboard: parse_leaderboard,
+  // tennis-only (scope: tennis), or tennis, MMA and racing (scope: individual); sdv-py runs a
+  // per-sport parser on most of these (see ESPN_SPORT_PARSER_OVERRIDES), these are its generic ones
+  tourschedule: parse_tourschedule,
+  event_competitions: parse_items,
+  tournament: parse_single_entity,
+  tournament_seasons: parse_items,
+  tournament_season: parse_single_entity,
+  season_week_ranking: parse_single_entity,
+  season_athlete: parse_single_entity,
+  season_athlete_eventlog: parse_athlete_eventlog,
+  season_athlete_statistics: parse_athlete_career_stats,
+  // racing-only (scope: racing) and MMA-only (scope: mma)
+  circuits: parse_items,
+  circuit: parse_single_entity,
+  season_manufacturers: parse_items,
+  season_manufacturer: parse_single_entity,
+  season_type_standings: parse_items,
+  season_type_standing: parse_single_entity,
+  event_statistics: parse_event_competitor_statistics,
+  event_competitor_status: parse_single_entity,
+  athlete_fights: parse_single_entity,
+  athlete_record: parse_items,
   teams_site: parse_teams,
   // summary is the dispatcher — returns an object of sub-frames by default
   summary: parse_summary,

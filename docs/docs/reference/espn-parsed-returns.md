@@ -38,7 +38,7 @@ const raw  = await sdv.nba.espnNbaScoreboard({});               // raw Dict
 const rows = await sdv.nba.espnNbaScoreboard({ parsed: true }); // tidy row[]
 ```
 
-The **129** ESPN endpoints route through just **42** parsers, so the returned columns are determined by the endpoint's *parser*, not the league — the same parser yields the same shape across every league. Each parser's column set is documented once below; the **Endpoints** line under each lists the short names that use it. Columns are snake_cased and nested objects flattened with `_` (e.g. `team.abbreviation` -> `team_abbreviation`). Generic / league-variable passthroughs show no fixed table.
+The **148** ESPN endpoints route through just **43** parsers, so the returned columns are determined by the endpoint's *parser*, not the league — the same parser yields the same shape across every league. Each parser's column set is documented once below; the **Endpoints** line under each lists the short names that use it. Columns are snake_cased and nested objects flattened with `_` (e.g. `team.abbreviation` -> `team_abbreviation`). Generic / league-variable passthroughs show no fixed table.
 
 ## `parse_scoreboard`
 
@@ -271,7 +271,7 @@ Core v2 leaders (season type, league, event or competitor): one row per (categor
 
 Core v2 athlete career statistics: one row per stat, with `athlete_id`.
 
-**Endpoints (1):** `athlete_career_stats`
+**Endpoints (2):** `athlete_career_stats`, `season_athlete_statistics`
 
 | col_name | type | description |
 |---|---|---|
@@ -288,7 +288,7 @@ Core v2 athlete career statistics: one row per stat, with `athlete_id`.
 
 Core v2 athlete event log: one row per game on the requested page (a later page warns and names the `page` param).
 
-**Endpoints (1):** `athlete_eventlog`
+**Endpoints (2):** `athlete_eventlog`, `season_athlete_eventlog`
 
 | col_name | type | description |
 |---|---|---|
@@ -542,7 +542,7 @@ _Generic / dynamic passthrough — the column set varies by league and payload (
 
 Per-competitor statistics on an event.
 
-**Endpoints (1):** `event_competitor_statistics`
+**Endpoints (2):** `event_competitor_statistics`, `event_statistics`
 
 | col_name | type | description |
 |---|---|---|
@@ -775,11 +775,11 @@ Golf leaderboard: one row per player in the event's field, sorted by leaderboard
 
 | col_name | type | description |
 |---|---|---|
-| `event_id` | character | ESPN event (tournament) id, as a string. |
+| `event_id` | character | ESPN event (tournament) id. |
 | `event_name` | character | Tournament name (e.g. "Masters Tournament"). |
 | `event_date` | character | Tournament start date, ISO 8601 UTC as ESPN sends it. |
 | `event_status` | character | Tournament status name (e.g. "STATUS_FINAL", "STATUS_IN_PROGRESS", "STATUS_SCHEDULED"). |
-| `player_id` | character | ESPN golfer (athlete) id, as a string. |
+| `player_id` | character | ESPN golfer (athlete) id. |
 | `player_name` | character | Golfer's display name. |
 | `player_short_name` | character | Golfer's short name (e.g. "R. McIlroy"). |
 | `country` | character | Country the golfer represents, from the flag ESPN shows beside the name. |
@@ -805,6 +805,56 @@ Golf leaderboard: one row per player in the event's field, sorted by leaderboard
 | `earnings` | numeric | Prize money won, in the tour's currency (0.0 for a missed cut). Null on the scoreboard. |
 | `cup_points` | numeric | Season-long points earned at the event (FedExCup on the PGA Tour, the Race to the CME Globe on the LPGA). Null on the scoreboard. |
 
+## `parse_tourschedule`
+
+Tennis tour calendar: one row per tournament of a season, with each draw's champion and defending champion.
+
+**Endpoints (1):** `tourschedule`
+
+| col_name | type | description |
+|---|---|---|
+| `season` | integer | Season of the calendar (e.g. 2026). |
+| `event_id` | character | ESPN event id, the tournament in one season, as text: "\<tournament id\>-\<season\>" (e.g. "189-2026"). |
+| `tournament_id` | character | ESPN tournament id, the same every season (e.g. 189, the US Open); the number event_id starts with. |
+| `event_name` | character | Tournament name (e.g. "ASB Classic"). |
+| `start_date` | character | First day of the tournament as ESPN sends it (ISO 8601, UTC). |
+| `end_date` | character | Last day of the tournament as ESPN sends it (ISO 8601, UTC). |
+| `location` | character | Host city and country; several places are joined with " / ". |
+| `major` | logical | True for a Grand Slam tournament. |
+| `event_status` | character | Tournament status name (e.g. "STATUS_FINAL"). |
+| `mens_singles_champion` | character | Men's singles champion. Null when the draw is not held or not finished. |
+| `mens_singles_champion_id` | character | ESPN athlete id of mens_singles_champion. |
+| `womens_singles_champion` | character | Women's singles champion. Null when the draw is not held or not finished. |
+| `womens_singles_champion_id` | character | ESPN athlete id of womens_singles_champion. |
+| `mens_doubles_champion` | character | Men's doubles champion, first player of the pair. Null when the draw is not held or not finished. |
+| `mens_doubles_champion_id` | character | ESPN athlete id of mens_doubles_champion. |
+| `mens_doubles_champion_partner` | character | Men's doubles champion, second player of the pair. |
+| `mens_doubles_champion_partner_id` | character | ESPN athlete id of mens_doubles_champion_partner. |
+| `womens_doubles_champion` | character | Women's doubles champion, first player of the pair. Null when the draw is not held or not finished. |
+| `womens_doubles_champion_id` | character | ESPN athlete id of womens_doubles_champion. |
+| `womens_doubles_champion_partner` | character | Women's doubles champion, second player of the pair. |
+| `womens_doubles_champion_partner_id` | character | ESPN athlete id of womens_doubles_champion_partner. |
+| `mixed_doubles_champion` | character | Mixed doubles champion, first player of the pair. Null when the draw is not held or not finished. |
+| `mixed_doubles_champion_id` | character | ESPN athlete id of mixed_doubles_champion. |
+| `mixed_doubles_champion_partner` | character | Mixed doubles champion, second player of the pair. |
+| `mixed_doubles_champion_partner_id` | character | ESPN athlete id of mixed_doubles_champion_partner. |
+| `mens_singles_defending_champion` | character | Men's singles defending champion (the previous edition's winner). Null when ESPN names none. |
+| `mens_singles_defending_champion_id` | character | ESPN athlete id of mens_singles_defending_champion. |
+| `womens_singles_defending_champion` | character | Women's singles defending champion (the previous edition's winner). Null when ESPN names none. |
+| `womens_singles_defending_champion_id` | character | ESPN athlete id of womens_singles_defending_champion. |
+| `mens_doubles_defending_champion` | character | Men's doubles defending champion (the previous edition's winner), first player of the pair. Null when ESPN names none. |
+| `mens_doubles_defending_champion_id` | character | ESPN athlete id of mens_doubles_defending_champion. |
+| `mens_doubles_defending_champion_partner` | character | Men's doubles defending champion (the previous edition's winner), second player of the pair. |
+| `mens_doubles_defending_champion_partner_id` | character | ESPN athlete id of mens_doubles_defending_champion_partner. |
+| `womens_doubles_defending_champion` | character | Women's doubles defending champion (the previous edition's winner), first player of the pair. Null when ESPN names none. |
+| `womens_doubles_defending_champion_id` | character | ESPN athlete id of womens_doubles_defending_champion. |
+| `womens_doubles_defending_champion_partner` | character | Women's doubles defending champion (the previous edition's winner), second player of the pair. |
+| `womens_doubles_defending_champion_partner_id` | character | ESPN athlete id of womens_doubles_defending_champion_partner. |
+| `mixed_doubles_defending_champion` | character | Mixed doubles defending champion (the previous edition's winner), first player of the pair. Null when ESPN names none. |
+| `mixed_doubles_defending_champion_id` | character | ESPN athlete id of mixed_doubles_defending_champion. |
+| `mixed_doubles_defending_champion_partner` | character | Mixed doubles defending champion (the previous edition's winner), second player of the pair. |
+| `mixed_doubles_defending_champion_partner_id` | character | ESPN athlete id of mixed_doubles_defending_champion_partner. |
+
 ## `parse_summary`
 
 Site v2 game summary dispatcher — returns 21 sub-frames.
@@ -817,7 +867,7 @@ Site v2 game summary dispatcher — returns 21 sub-frames.
 
 Generic Core v2 paginated list — one row per item (often a `$ref` pointer).
 
-**Endpoints (52):** `athlete_awards`, `athlete_contracts`, `athlete_injuries`, `athlete_notes`, `athlete_records`, `athlete_seasons`, `athlete_statisticslog`, `athletes_index`, `awards`, `calendar`, `event_broadcasts`, `event_competitor_record`, `event_competitors`, `event_odds`, `event_officials`, `event_probabilities`, `event_propbets`, `event_scoringplays`, `events`, `franchises`, `league_notes`, `positions`, `recruiting_athletes`, `recruiting_rankings`, `recruiting_years`, `season_athletes`, `season_awards`, `season_draft_round_picks`, `season_freeagents`, `season_futures`, `season_group_children`, `season_group_teams`, `season_groups`, `season_powerindex`, `season_powerindex_leaders`, `season_recruits`, `season_teams`, `season_type_corrections`, `season_types`, `season_week_events`, `season_week_powerindex`, `season_week_rankings`, `season_weeks`, `seasons`, `talentpicks`, `team_history`, `team_leaders`, `team_record`, `team_transactions`, `teams_core`, `tournaments`, `venues`
+**Endpoints (58):** `athlete_awards`, `athlete_contracts`, `athlete_injuries`, `athlete_notes`, `athlete_record`, `athlete_records`, `athlete_seasons`, `athlete_statisticslog`, `athletes_index`, `awards`, `calendar`, `circuits`, `event_broadcasts`, `event_competitions`, `event_competitor_record`, `event_competitors`, `event_odds`, `event_officials`, `event_probabilities`, `event_propbets`, `event_scoringplays`, `events`, `franchises`, `league_notes`, `positions`, `recruiting_athletes`, `recruiting_rankings`, `recruiting_years`, `season_athletes`, `season_awards`, `season_draft_round_picks`, `season_freeagents`, `season_futures`, `season_group_children`, `season_group_teams`, `season_groups`, `season_manufacturers`, `season_powerindex`, `season_powerindex_leaders`, `season_recruits`, `season_teams`, `season_type_corrections`, `season_type_standings`, `season_types`, `season_week_events`, `season_week_powerindex`, `season_week_rankings`, `season_weeks`, `seasons`, `talentpicks`, `team_history`, `team_leaders`, `team_record`, `team_transactions`, `teams_core`, `tournament_seasons`, `tournaments`, `venues`
 
 | col_name | type | description |
 |---|---|---|
@@ -827,7 +877,7 @@ Generic Core v2 paginated list — one row per item (often a `$ref` pointer).
 
 Generic Core v2 single resource — one row for the entity.
 
-**Endpoints (29):** `athlete_core`, `athlete_hotzones`, `athlete_info`, `award`, `coach`, `coach_record`, `coach_season`, `event`, `event_competition`, `event_competitor`, `event_official_detail`, `event_play`, `event_powerindex`, `event_predictor`, `event_situation`, `event_status`, `franchise`, `league_root`, `position`, `season_group`, `season_info`, `season_pointer`, `season_team`, `season_type`, `season_week`, `standings_core`, `team`, `team_core`, `venue`
+**Endpoints (38):** `athlete_core`, `athlete_fights`, `athlete_hotzones`, `athlete_info`, `award`, `circuit`, `coach`, `coach_record`, `coach_season`, `event`, `event_competition`, `event_competitor`, `event_competitor_status`, `event_official_detail`, `event_play`, `event_powerindex`, `event_predictor`, `event_situation`, `event_status`, `franchise`, `league_root`, `position`, `season_athlete`, `season_group`, `season_info`, `season_manufacturer`, `season_pointer`, `season_team`, `season_type`, `season_type_standing`, `season_week`, `season_week_ranking`, `standings_core`, `team`, `team_core`, `tournament`, `tournament_season`, `venue`
 
 _Generic / dynamic passthrough — the column set varies by league and payload (e.g. Core v2 `$ref` items or a league-specific catalog). Call with `{ parsed: true }` to inspect the columns for a given league._
 

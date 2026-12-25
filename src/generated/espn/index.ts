@@ -5,6 +5,7 @@
 // surface from this `prefix -> module` map instead of makeLeagueModule(cfg).
 
 import type { WrapperFn } from "../../core/types.js";
+import * as australianFootballEspn from "./australian_football.js";
 import * as bundesligaEspn from "./bundesliga.js";
 import * as cfbEspn from "./cfb.js";
 import * as cflEspn from "./cfl.js";
@@ -13,6 +14,7 @@ import * as collegeSoftballEspn from "./college_softball.js";
 import * as cricketEspn from "./cricket.js";
 import * as eplEspn from "./epl.js";
 import * as fibaEspn from "./fiba.js";
+import * as fieldHockeyEspn from "./field_hockey.js";
 import * as golfEspn from "./golf.js";
 import * as lacrosseEspn from "./lacrosse.js";
 import * as laligaEspn from "./laliga.js";
@@ -22,6 +24,7 @@ import * as mbbEspn from "./mbb.js";
 import * as mchEspn from "./mch.js";
 import * as mlbEspn from "./mlb.js";
 import * as mlsEspn from "./mls.js";
+import * as mmaEspn from "./mma.js";
 import * as nbaEspn from "./nba.js";
 import * as nbaglEspn from "./nbagl.js";
 import * as nbaslCaEspn from "./nbasl_ca.js";
@@ -36,11 +39,18 @@ import * as nhlEspn from "./nhl.js";
 import * as nwslEspn from "./nwsl.js";
 import * as olympicsMbkEspn from "./olympics_mbk.js";
 import * as olympicsWbkEspn from "./olympics_wbk.js";
+import * as pwhlEspn from "./pwhl.js";
+import * as racingEspn from "./racing.js";
+import * as rugbyEspn from "./rugby.js";
+import * as rugbyLeagueEspn from "./rugby_league.js";
 import * as serieaEspn from "./seriea.js";
 import * as soccerEspn from "./soccer.js";
+import * as tennisEspn from "./tennis.js";
 import * as uclEspn from "./ucl.js";
 import * as uelEspn from "./uel.js";
 import * as uflEspn from "./ufl.js";
+import * as volleyballEspn from "./volleyball.js";
+import * as waterPoloEspn from "./water_polo.js";
 import * as wbbEspn from "./wbb.js";
 import * as wcEspn from "./wc.js";
 import * as wchEspn from "./wch.js";
@@ -49,6 +59,7 @@ import * as wwcEspn from "./wwc.js";
 import * as xflEspn from "./xfl.js";
 
 export const WRITTEN_ESPN: Record<string, Record<string, WrapperFn>> = {
+  australian_football: australianFootballEspn,
   bundesliga: bundesligaEspn,
   cfb: cfbEspn,
   cfl: cflEspn,
@@ -57,6 +68,7 @@ export const WRITTEN_ESPN: Record<string, Record<string, WrapperFn>> = {
   cricket: cricketEspn,
   epl: eplEspn,
   fiba: fibaEspn,
+  field_hockey: fieldHockeyEspn,
   golf: golfEspn,
   lacrosse: lacrosseEspn,
   laliga: laligaEspn,
@@ -66,6 +78,7 @@ export const WRITTEN_ESPN: Record<string, Record<string, WrapperFn>> = {
   mch: mchEspn,
   mlb: mlbEspn,
   mls: mlsEspn,
+  mma: mmaEspn,
   nba: nbaEspn,
   nbagl: nbaglEspn,
   nbasl_ca: nbaslCaEspn,
@@ -80,11 +93,18 @@ export const WRITTEN_ESPN: Record<string, Record<string, WrapperFn>> = {
   nwsl: nwslEspn,
   olympics_mbk: olympicsMbkEspn,
   olympics_wbk: olympicsWbkEspn,
+  pwhl: pwhlEspn,
+  racing: racingEspn,
+  rugby: rugbyEspn,
+  rugby_league: rugbyLeagueEspn,
   seriea: serieaEspn,
   soccer: soccerEspn,
+  tennis: tennisEspn,
   ucl: uclEspn,
   uel: uelEspn,
   ufl: uflEspn,
+  volleyball: volleyballEspn,
+  water_polo: waterPoloEspn,
   wbb: wbbEspn,
   wc: wcEspn,
   wch: wchEspn,

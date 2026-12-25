@@ -51,7 +51,7 @@ export interface LoadMlbWpaRow {
   game_id?: string | null;
   /** Zero-based index of the at-bat within the game. `Int64` */
   at_bat_index?: number | bigint | null;
-  /** Change in the home team's win expectancy on the play, read from that season's win-expectancy table (e.g., 0.0216). One row per plate appearance plus one terminal row per game, with no nulls. `Float64` */
+  /** Change in the home team's win expectancy (e.g., 0.0216). In files published up to December 2026 the value belongs to the plate appearance before the row it sits on; rebuilt files carry it on its own plate appearance. `Float64` */
   wpa?: number | null;
   /** Season year. `Int64` */
   season?: number | bigint | null;
@@ -123,6 +123,8 @@ export interface LoadMlbPbpRow {
   post_on_second_id?: string | null;
   /** Person id on third base after the plate appearance; null when unoccupied. `Int64` (an id) */
   post_on_third_id?: string | null;
+  /** JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. statsapi game-type code (`R` regular season, `F` wild card, `D` division series, `L` league championship series, `W` World Series). `String` */
+  game_type?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -179,6 +181,8 @@ export interface LoadMlbPitchesRow {
   trajectory?: string | null;
   /** Scorer's contact-quality grade (`soft`, `medium`, `hard`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. `String` */
   hardness?: string | null;
+  /** True for each pitch of a plate appearance whose pitches look made up in MLB's own feed, 1988 to 1999 only: one for a ball in play, three swinging strikes for a strikeout, four balls for a walk, in a long run of such plate appearances or through a 1999 game's extra innings. Intentional walks and hit batters among them are marked too. A SportsDataverse rule, not an MLB field; False means the rule did not find it. Leave these rows out of pitch counts. `Boolean` */
+  is_placeholder?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -683,17 +687,17 @@ export interface LoadMlbCommandPlusRow {
 
 /** One row of `sdv.mlb.loadNcaaBaseballPbp` (`ncaa_baseball_pbp`; sdv-py loader schema `load_ncaa_baseball_pbp`). */
 export interface LoadNcaaBaseballPbpRow {
-  /** stats.ncaa.org contest (game) identifier. `String` (an id) */
+  /** NCAA contest identifier for the game the play belongs to, holding the same value as `game_key`. `String` (an id) */
   contest_id?: string | null;
-  /** Inning number. `Int64` */
+  /** Inning in which the play occurred, starting at 1 and going above 9 in extra innings. `Int64` */
   inning?: number | bigint | null;
-  /** Half-inning ("top" or "bot"). `String` */
+  /** Half of the inning in which the play occurred: `top` or `bot` (bottom). `String` */
   inning_top_bot?: string | null;
-  /** Whether the situation applies to batting stats. `String` */
+  /** Name of the team at bat on the play. `String` */
   batting?: string | null;
-  /** Whether the situation applies to fielding stats. `String` */
+  /** Name of the team in the field on the play. `String` */
   fielding?: string | null;
-  /** `Int64` */
+  /** Sequence number of the play within the game. `Int64` */
   play_number?: number | bigint | null;
   /** `Int64` */
   score_away?: number | bigint | null;
@@ -705,7 +709,7 @@ export interface LoadNcaaBaseballPbpRow {
   play_type?: string | null;
   /** Batted-ball trajectory: one of ground, line, fly, pop, foul. `String` */
   hit_trajectory?: string | null;
-  /** Free-text description of where/how the ball was fielded or the runner advanced, as written by the scorer. `String` */
+  /** Fielder who starts the play as a short code (e.g. 'ss', 'cf'), or where the ball went when the text names no fielder (e.g. 'left field'); nearly always null when the batter reached on an error, whose fielder is in error_position. `String` */
   fielded_position?: string | null;
   /** Whether the plate appearance resulted in a hit. `Boolean` */
   is_hit?: boolean | null;
@@ -719,7 +723,7 @@ export interface LoadNcaaBaseballPbpRow {
   sac_type?: string | null;
   /** Whether the play resulted in a double play. `Boolean` */
   is_double_play?: boolean | null;
-  /** Runs batted in. `Int64` */
+  /** Runs batted in credited to the batter on the play. `Int64` */
   rbi?: number | bigint | null;
   /** Ball count when the plate appearance resolved. `Int64` */
   count_balls?: number | bigint | null;
@@ -783,7 +787,7 @@ export interface LoadNcaaBaseballScheduleRow {
   team_score?: number | bigint | null;
   /** Opponent score. `Int64` */
   opponent_score?: number | bigint | null;
-  /** stats.ncaa.org contest (game) identifier. `String` (an id) */
+  /** Unique identifier for the game, issued by the NCAA. `String` (an id) */
   contest_id?: string | null;
   /** Reported attendance (NA on the redesigned page). `Int64` */
   attendance?: number | bigint | null;
@@ -837,7 +841,7 @@ export interface LoadNcaaBaseballRostersRow {
   high_school?: string | null;
   /** Games played. `Int64` */
   games_played?: number | bigint | null;
-  /** Games started. `Int64` */
+  /** Games the player started in the season. `Int64` */
   games_started?: number | bigint | null;
   /** Season year. `Int64` */
   season?: number | bigint | null;
@@ -847,21 +851,21 @@ export interface LoadNcaaBaseballRostersRow {
 
 /** One row of `sdv.mlb.loadNcaaBaseballLinescore` (`ncaa_baseball_linescore`; sdv-py loader schema `load_ncaa_baseball_linescore`). */
 export interface LoadNcaaBaseballLinescoreRow {
-  /** stats.ncaa.org contest (game) identifier. `String` (an id) */
+  /** NCAA contest identifier for the game, the same value as `game_key`. `String` (an id) */
   contest_id?: string | null;
   /** Team. `String` */
   team?: string | null;
   /** Venue label for the team ('home' or 'away'). `String` */
   home_away?: string | null;
-  /** Inning number. `String` */
+  /** Inning that the row's `runs` value covers, stored as text. `String` */
   inning?: string | null;
-  /** Runs scored. `Int64` */
+  /** Runs the team scored in the inning given by `inning`. `Int64` */
   runs?: number | bigint | null;
   /** Total runs scored by the team across the whole game. `Int64` */
   runs_total?: number | bigint | null;
-  /** Hits. `Int64` */
+  /** Total hits by the team across the whole game, not just the row's inning. `Int64` */
   hits?: number | bigint | null;
-  /** Fielding errors. `Int64` */
+  /** Total errors charged to the team across the whole game, not just the row's inning. `Int64` */
   errors?: number | bigint | null;
   /** Game date (YYYY-MM-DD). `String` */
   game_date?: string | null;
@@ -885,7 +889,7 @@ export interface LoadNcaaBaseballLinescoreRow {
 
 /** One row of `sdv.mlb.loadNcaaBaseballTeamStats` (`ncaa_baseball_team_stats`; sdv-py loader schema `load_ncaa_baseball_team_stats`). */
 export interface LoadNcaaBaseballTeamStatsRow {
-  /** stats.ncaa.org contest (game) identifier. `String` (an id) */
+  /** NCAA contest identifier for the game the row belongs to, matching `game_key`. `String` (an id) */
   contest_id?: string | null;
   /** Category label. `String` */
   category?: string | null;
@@ -921,7 +925,7 @@ export interface LoadNcaaBaseballTeamStatsRow {
 
 /** One row of `sdv.mlb.loadNcaaBaseballPlayerStats` (`ncaa_baseball_player_stats`; sdv-py loader schema `load_ncaa_baseball_player_stats`). */
 export interface LoadNcaaBaseballPlayerStatsRow {
-  /** stats.ncaa.org contest (game) identifier. `String` (an id) */
+  /** NCAA contest identifier for the game the row belongs to, the same id as `game_key`. `String` (an id) */
   contest_id?: string | null;
   /** Unique ESPN team identifier. `String` (an id) */
   team_id?: string | null;
@@ -931,11 +935,11 @@ export interface LoadNcaaBaseballPlayerStatsRow {
   name?: string | null;
   /** Position the NCAA baseball feed reports for the player. `String` */
   position?: string | null;
-  /** Runs scored. `String` */
+  /** Runs scored by the batter on batting rows, or runs allowed by the pitcher on pitching rows. `String` */
   r?: string | null;
-  /** At-bats. `String` */
+  /** At-bats by the batter. `String` */
   ab?: string | null;
-  /** Hits. `String` */
+  /** Hits by the batter on batting rows, or hits allowed by the pitcher on pitching rows. `String` */
   h?: string | null;
   /** Doubles hit by the batter. `String` */
   "2b"?: string | null;
@@ -945,9 +949,9 @@ export interface LoadNcaaBaseballPlayerStatsRow {
   tb?: string | null;
   /** Home runs hit by the batter over the covered sample. `String` */
   hr?: string | null;
-  /** Runs batted in. `String` */
+  /** Runs batted in by the batter. `String` */
   rbi?: string | null;
-  /** Bases on balls (walks). `String` */
+  /** Bases on balls (walks) drawn by the batter on batting rows, or allowed by the pitcher on pitching rows. `String` */
   bb?: string | null;
   /** Times the batter was hit by a pitch. `String` */
   hbp?: string | null;
@@ -955,7 +959,7 @@ export interface LoadNcaaBaseballPlayerStatsRow {
   sf?: string | null;
   /** Sacrifice hits (bunts) laid down by the batter. `String` */
   sh?: string | null;
-  /** Strikeouts. `String` */
+  /** Strikeouts by the batter. `String` */
   k?: string | null;
   /** Double plays turned by the opposing defense against this side. `String` */
   opp_dp?: string | null;
@@ -983,9 +987,9 @@ export interface LoadNcaaBaseballPlayerStatsRow {
   location?: string | null;
   /** Reported attendance (NA on the redesigned page). `Int64` */
   attendance?: number | bigint | null;
-  /** Innings pitched. `String` */
+  /** Innings pitched by the pitcher, where the digit after the decimal point counts outs, such as 1.1 for one and a third innings. `String` */
   ip?: string | null;
-  /** Earned runs. `String` */
+  /** Earned runs allowed by the pitcher. `String` */
   er?: string | null;
   /** Strikeouts: the batter's strikeouts on the batting line, the pitcher's strikeouts recorded on the pitching line. `String` */
   so?: string | null;
@@ -1013,7 +1017,7 @@ export interface LoadNcaaBaseballPlayerStatsRow {
   sfa?: string | null;
   /** Team unearned runs scored while this pitcher was in the game. `String` */
   tuer?: string | null;
-  /** Pickoffs. `String` */
+  /** Baserunners picked off by the pitcher. `String` */
   pickoffs?: string | null;
   /** Putouts recorded by the fielder. `String` */
   po?: string | null;
@@ -1043,9 +1047,61 @@ export interface LoadNcaaBaseballPlayerStatsRow {
   [column: string]: unknown;
 }
 
+/** One row of `sdv.mlb.loadNcaaBaseballPlayerBattingFromPbp` (`ncaa_baseball_player_batting_from_pbp`; sdv-py loader schema `load_ncaa_baseball_player_batting_from_pbp`). */
+export interface LoadNcaaBaseballPlayerBattingFromPbpRow {
+  /** stats.ncaa.org contest id of the game. `String` (an id) */
+  contest_id?: string | null;
+  /** Date of the game as the NCAA page writes it. `String` */
+  game_date?: string | null;
+  /** School name as the play-by-play writes it. `String` */
+  team?: string | null;
+  /** stats.ncaa.org id of the team that season. `String` (an id) */
+  team_id?: string | null;
+  /** Uniform number the box page lists for the player. `String` */
+  number?: string | null;
+  /** Player name the box page lists. `String` */
+  name?: string | null;
+  /** Position the box page lists for the player. `String` */
+  position?: string | null;
+  /** Plate appearances found in the plays. `Int64` */
+  pa?: number | bigint | null;
+  /** At bats found in the plays. `Int64` */
+  ab?: number | bigint | null;
+  /** Runs scored by the player in the plays. `Int64` */
+  r?: number | bigint | null;
+  /** Hits found in the plays. `Int64` */
+  h?: number | bigint | null;
+  /** Doubles hit by the batter. `Int64` */
+  "2b"?: number | bigint | null;
+  /** Triples hit by the batter. `Int64` */
+  "3b"?: number | bigint | null;
+  /** Home runs hit by the batter. `Int64` */
+  hr?: number | bigint | null;
+  /** Runs batted in credited in the play text. `Int64` */
+  rbi?: number | bigint | null;
+  /** Walks drawn by the batter. `Int64` */
+  bb?: number | bigint | null;
+  /** Times the batter was hit by a pitch. `Int64` */
+  hbp?: number | bigint | null;
+  /** Times the batter struck out. `Int64` */
+  k?: number | bigint | null;
+  /** Sacrifice flies hit by the batter. `Int64` */
+  sf?: number | bigint | null;
+  /** Sacrifice hits (bunts) laid down by the batter. `Int64` */
+  sh?: number | bigint | null;
+  /** Stolen bases on plays of their own; steals inside another play are missed. `Int64` */
+  sb?: number | bigint | null;
+  /** Times the runner was caught stealing; undercounted, because one inside another play is missed. `Int64` */
+  cs?: number | bigint | null;
+  /** Calendar year the season was played in. `Int64` */
+  season?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
 /** One row of `sdv.mlb.loadNcaaBaseballSituationalStats` (`ncaa_baseball_situational_stats`; sdv-py loader schema `load_ncaa_baseball_situational_stats`). */
 export interface LoadNcaaBaseballSituationalStatsRow {
-  /** stats.ncaa.org contest (game) identifier. `String` (an id) */
+  /** NCAA contest identifier for the game the row belongs to, stored as a string such as `6317419`. `String` (an id) */
   contest_id?: string | null;
   /** Side indicator for the row: 0 and 1 distinguish the two teams in the contest. `Int64` */
   team_seq?: number | bigint | null;
@@ -1119,7 +1175,7 @@ export interface LoadNcaaBaseballSituationalStatsRow {
 export interface LoadNcaaBaseballGamesRow {
   /** NCAA contest identifier for the game the row belongs to; the join key to the other ncaa_baseball_* tables. `String` */
   game_key?: string | null;
-  /** stats.ncaa.org contest (game) identifier. `String` (an id) */
+  /** NCAA contest identifier for the game, issued by the NCAA and holding the same kind of id as `game_key`. `String` (an id) */
   contest_id?: string | null;
   /** stats.ncaa.org play-by-play (contest) identifier. `Int64` (an id) */
   game_pbp_id?: string | null;
@@ -1361,7 +1417,7 @@ export interface LoadMlbParkDimensionsRow {
   league?: string | null;
   /** Season the row describes (calendar year, 2001 on). `Int32` */
   season?: number | null;
-  /** MLB Stats API venue id (venue.id in MLB game feeds and schedules), published as a string. `String` (an id) */
+  /** MLB Stats API venue id (venue.id in MLB game feeds and schedules); joins load_mlb_schedule on season and venue_id. `Int64` (an id) */
   venue_id?: string | null;
   /** Venue name as of that season (e.g. PacBell Park 2001-03, SBC Park 2004-05, AT&T Park 2006-18, Oracle Park 2019-), not today's name. `String` */
   venue_name?: string | null;
@@ -1487,6 +1543,912 @@ export interface LoadNcaaSoftballEspnSchoolsRow {
   espn_team_id?: string | null;
   /** ESPN's display name for that team (e.g. 'Abilene Christian Wildcats'), from ESPN's college-softball team list snapshot (2026-11-02); null when unmatched. `String` */
   espn_display_name?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanPeople` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_people`). */
+export interface LoadMlbLahmanPeopleRow {
+  /** Row number in the source; no other table uses it. `Int64` (an id) */
+  id?: string | null;
+  /** Lahman player id (playerID), such as ruthba01. One row each: players, managers and others with a Hall of Fame vote or award. `String` (an id) */
+  player_id?: string | null;
+  /** Year of birth; null when unknown. `Int64` */
+  birth_year?: number | bigint | null;
+  /** Month of birth; null when unknown. `Int64` */
+  birth_month?: number | bigint | null;
+  /** Day of birth; null when unknown. `Int64` */
+  birth_day?: number | bigint | null;
+  /** City of birth; null when unknown. `String` */
+  birth_city?: string | null;
+  /** Country of birth; null when unknown. `String` */
+  birth_country?: string | null;
+  /** State of birth; null when unknown. `String` */
+  birth_state?: string | null;
+  /** Year of death; null for the living or unknown. `Int64` */
+  death_year?: number | bigint | null;
+  /** Month of death; null for the living or unknown. `Int64` */
+  death_month?: number | bigint | null;
+  /** Day of death; null for the living or unknown. `Int64` */
+  death_day?: number | bigint | null;
+  /** Country of death; null for the living or unknown. `String` */
+  death_country?: string | null;
+  /** State of death; null for the living or unknown. `String` */
+  death_state?: string | null;
+  /** City of death; null for the living or unknown. `String` */
+  death_city?: string | null;
+  /** First name the player used. `String` */
+  name_first?: string | null;
+  /** Last name, with no suffix split off. `String` */
+  name_last?: string | null;
+  /** Given names, usually first and middle. `String` */
+  name_given?: string | null;
+  /** Playing weight in pounds. `Int64` */
+  weight?: number | bigint | null;
+  /** Height in inches. `Int64` */
+  height?: number | bigint | null;
+  /** Batting hand: R, L or B for both. `String` */
+  bats?: string | null;
+  /** Throwing hand: R or L; B or S, on six people, for both. `String` */
+  throws?: string | null;
+  /** Date of the first major league game; null for people who never played in one, and for nearly all who played only in the Negro Leagues. `Date` */
+  debut?: Date | null;
+  /** Baseball Reference id (bbrefID). Joins key_bbref in load_mlb_chadwick_register(). 12 ids sit on two people each. `String` (an id) */
+  bbref_id?: string | null;
+  /** Date of the last major league game (finalGame); null for players still active, for many last seen in 2023 or 2024, and for nearly everyone without a debut date. `Date` */
+  final_game?: Date | null;
+  /** Retrosheet id (retroID). Joins the load_mlb_retrosheet_* player ids, and key_retro in load_mlb_chadwick_register(), whose key_mlbam is MLB's id. 21 ids sit on two people each, so check a join for repeated rows. `String` (an id) */
+  retro_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanTeams` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_teams`). */
+export interface LoadMlbLahmanTeamsRow {
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Lahman team id for that season (teamID), such as NYA. With year_id it is the key of the other tables' team columns. `String` (an id) */
+  team_id?: string | null;
+  /** Franchise id (franchID), the same across a team's moves and renames. Joins teams to teams_franchises. `String` (an id) */
+  franch_id?: string | null;
+  /** Division: E, C or W; null in a season without divisions. `String` (an id) */
+  div_id?: string | null;
+  /** Position in the division's or league's final standings. `Int64` */
+  rank?: number | bigint | null;
+  /** Games played by the team. `Int64` */
+  g?: number | bigint | null;
+  /** Home games played (Ghome). `Int64` */
+  g_home?: number | bigint | null;
+  /** Wins. For Negro League teams, only games within the league, while player statistics cover all major league opponents; for independent teams, all games. `Int64` */
+  w?: number | bigint | null;
+  /** Losses. For Negro League teams, only games within the league; for independent teams, all games. `Int64` */
+  l?: number | bigint | null;
+  /** True for a division winner; null in a season without division winners, 1994 included. `Boolean` */
+  div_win?: boolean | null;
+  /** True for a wild card team; null in a season without wild cards. `Boolean` */
+  wc_win?: boolean | null;
+  /** True for the league champion; null where the source has no answer. `Boolean` */
+  lg_win?: boolean | null;
+  /** True for the World Series winner; null where the source has no answer, as in a season without one. `Boolean` */
+  ws_win?: boolean | null;
+  /** Runs scored, not runs allowed. `Int64` */
+  r?: number | bigint | null;
+  /** Official at bats. `Int64` */
+  ab?: number | bigint | null;
+  /** Hits by the team's batters. `Int64` */
+  h?: number | bigint | null;
+  /** Doubles (2B in the source). `Int64` */
+  doubles?: number | bigint | null;
+  /** Triples (3B in the source). `Int64` */
+  triples?: number | bigint | null;
+  /** Home runs by the team's batters. `Int64` */
+  hr?: number | bigint | null;
+  /** Walks drawn by the team's batters. `Int64` */
+  bb?: number | bigint | null;
+  /** Strikeouts by the team's batters. `Int64` */
+  so?: number | bigint | null;
+  /** Bases stolen by the batter or team. `Int64` */
+  sb?: number | bigint | null;
+  /** Times the team was caught stealing. `Int64` */
+  cs?: number | bigint | null;
+  /** Times the team's batters were hit by a pitch. Null for AL and NL teams from 1876 to 1886 and 1911 to 1969; for 1911 on, sum the batting table. `Int64` */
+  hbp?: number | bigint | null;
+  /** Sacrifice flies by the team's batters. Null for AL and NL teams before 1970; for 1954 to 1969, sum the batting table. `Int64` */
+  sf?: number | bigint | null;
+  /** Runs scored by opponents. `Int64` */
+  ra?: number | bigint | null;
+  /** Earned runs allowed. `Int64` */
+  er?: number | bigint | null;
+  /** Team earned run average. `Float64` */
+  era?: number | null;
+  /** Complete games by the team's pitchers. `Int64` */
+  cg?: number | bigint | null;
+  /** Shutouts by the team's pitchers. `Int64` */
+  sho?: number | bigint | null;
+  /** Saves by the team's pitchers. `Int64` */
+  sv?: number | bigint | null;
+  /** Outs pitched, innings times 3 (IPouts). `Int64` */
+  ip_outs?: number | bigint | null;
+  /** Hits allowed by the team. `Int64` */
+  ha?: number | bigint | null;
+  /** Home runs allowed by the team. `Int64` */
+  hra?: number | bigint | null;
+  /** Walks allowed by the team. `Int64` */
+  bba?: number | bigint | null;
+  /** Strikeouts by the team's pitchers. `Int64` */
+  soa?: number | bigint | null;
+  /** Errors by the team. `Int64` */
+  e?: number | bigint | null;
+  /** Double plays turned by the team. `Int64` */
+  dp?: number | bigint | null;
+  /** Team fielding percentage. `Float64` */
+  fp?: number | null;
+  /** Team's full name that season. `String` */
+  name?: string | null;
+  /** Name of the team's home ballpark. `String` */
+  park?: string | null;
+  /** Home attendance for the season. `Int64` */
+  attendance?: number | bigint | null;
+  /** Three-year park factor for batters; 100 is neutral. `Int64` */
+  bpf?: number | bigint | null;
+  /** Three-year park factor for pitchers; 100 is neutral. `Int64` */
+  ppf?: number | bigint | null;
+  /** Team id used by Baseball Reference (teamIDBR). `String` */
+  team_id_br?: string | null;
+  /** Team id used in version 4.5 of this database (teamIDlahman45). `String` */
+  team_id_lahman45?: string | null;
+  /** Team id used by Retrosheet (teamIDretro). Joins the load_mlb_retrosheet_* team columns. `String` */
+  team_id_retro?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanTeamsFranchises` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_teams_franchises`). */
+export interface LoadMlbLahmanTeamsFranchisesRow {
+  /** Franchise id (franchID), the same across a team's moves and renames. Joins teams to teams_franchises. `String` (an id) */
+  franch_id?: string | null;
+  /** Franchise name (franchName). `String` */
+  franch_name?: string | null;
+  /** Y for a franchise still playing, N for one that is not, NA for a National Association franchise. `String` */
+  active?: string | null;
+  /** Franchise id on the other side of the National Association (NAassoc): on an Association franchise the later one it became, such as ATL for BNA, and on the later one the Association franchise. `String` */
+  na_assoc?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanTeamsHalf` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_teams_half`). */
+export interface LoadMlbLahmanTeamsHalfRow {
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** Half of the split season: 1 or 2. `Int64` */
+  half?: number | bigint | null;
+  /** Division: E, C or W; null in a season without divisions. `String` (an id) */
+  div_id?: string | null;
+  /** The source holds only N (false) and blank here. `Boolean` */
+  div_win?: boolean | null;
+  /** Position in the half's standings. `Int64` */
+  rank?: number | bigint | null;
+  /** Games played in the half. `Int64` */
+  g?: number | bigint | null;
+  /** Wins in the half. `Int64` */
+  w?: number | bigint | null;
+  /** Losses in the half. `Int64` */
+  l?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanParks` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_parks`). */
+export interface LoadMlbLahmanParksRow {
+  /** Id in the source, from 256 up; no other table uses it. `Int64` (an id) */
+  id?: string | null;
+  /** Other names of the ballpark, separated by semicolons. `String` */
+  park_alias?: string | null;
+  /** Ballpark id (parkkey), such as NYC16. Joins home_games, and parkid in load_mlb_retrosheet_ballparks() for all but 30 parks. `String` */
+  park_key?: string | null;
+  /** Name of the ballpark. `String` */
+  park_name?: string | null;
+  /** City the ballpark is in. `String` */
+  city?: string | null;
+  /** State or province. `String` */
+  state?: string | null;
+  /** Country, as an abbreviation. `String` */
+  country?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanHomeGames` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_home_games`). */
+export interface LoadMlbLahmanHomeGamesRow {
+  /** Season, as a year (yearkey in the source). `Int64` (an id) */
+  year_id?: string | null;
+  /** League (leaguekey in the source). NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Lahman team id for that season (teamkey in the source). Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** Ballpark id (parkkey), such as NYC16. Joins home_games to parks. `String` */
+  park_key?: string | null;
+  /** Date of the team's first home game at the park that season. `Date` */
+  span_first?: Date | null;
+  /** Date of the team's last home game at the park that season. `Date` */
+  span_last?: Date | null;
+  /** Home games the team played at the park. `Int64` */
+  games?: number | bigint | null;
+  /** Dates with attendance; fewer than games when there were doubleheaders. 0 on 190 rows up to 1911 means unknown. `Int64` */
+  openings?: number | bigint | null;
+  /** Total attendance at the park for the team's games. 0 on 190 rows up to 1911 means unknown; the zeros of 2020 are real. `Int64` */
+  attendance?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanBatting` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_batting`). */
+export interface LoadMlbLahmanBattingRow {
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Order of the player's stints in the season, from 1: a player traded once has stints 1 and 2. 298 player seasons, all in the Negro Leagues or with independent teams, have no stint 1. `Int64` */
+  stint?: number | bigint | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Games played in the season with that team. `Int64` */
+  g?: number | bigint | null;
+  /** Official at bats. `Int64` */
+  ab?: number | bigint | null;
+  /** Runs scored, not runs allowed. `Int64` */
+  r?: number | bigint | null;
+  /** Hits by the batter. `Int64` */
+  h?: number | bigint | null;
+  /** Doubles (2B in the source). `Int64` */
+  doubles?: number | bigint | null;
+  /** Triples (3B in the source). `Int64` */
+  triples?: number | bigint | null;
+  /** Home runs by the batter. `Int64` */
+  hr?: number | bigint | null;
+  /** Runs batted in (RBI). `Int64` */
+  rbi?: number | bigint | null;
+  /** Bases stolen by the batter or team. `Int64` */
+  sb?: number | bigint | null;
+  /** Times caught stealing. `Int64` */
+  cs?: number | bigint | null;
+  /** Walks, intentional ones included. `Int64` */
+  bb?: number | bigint | null;
+  /** Strikeouts by the batter. `Int64` */
+  so?: number | bigint | null;
+  /** Intentional walks received. `Int64` */
+  ibb?: number | bigint | null;
+  /** Times hit by a pitch. `Int64` */
+  hbp?: number | bigint | null;
+  /** Sacrifice hits (bunts). `Int64` */
+  sh?: number | bigint | null;
+  /** Sacrifice flies; null before the statistic was kept. `Int64` */
+  sf?: number | bigint | null;
+  /** Times grounded into a double play. `Int64` */
+  gidp?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanPitching` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_pitching`). */
+export interface LoadMlbLahmanPitchingRow {
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Order of the player's stints in the season, from 1: a player traded once has stints 1 and 2. 298 player seasons, all in the Negro Leagues or with independent teams, have no stint 1. `Int64` */
+  stint?: number | bigint | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Wins credited to the pitcher. `Int64` */
+  w?: number | bigint | null;
+  /** Losses charged to the pitcher. `Int64` */
+  l?: number | bigint | null;
+  /** Games the pitcher appeared in. `Int64` */
+  g?: number | bigint | null;
+  /** Games started as pitcher. `Int64` */
+  gs?: number | bigint | null;
+  /** Complete games pitched. `Int64` */
+  cg?: number | bigint | null;
+  /** Shutouts pitched. `Int64` */
+  sho?: number | bigint | null;
+  /** Saves credited to the pitcher. `Int64` */
+  sv?: number | bigint | null;
+  /** Outs recorded, innings pitched times 3 (IPouts). `Int64` */
+  ip_outs?: number | bigint | null;
+  /** Hits allowed by the pitcher. `Int64` */
+  h?: number | bigint | null;
+  /** Earned runs allowed. `Int64` */
+  er?: number | bigint | null;
+  /** Home runs allowed. `Int64` */
+  hr?: number | bigint | null;
+  /** Walks issued by the pitcher. `Int64` */
+  bb?: number | bigint | null;
+  /** Strikeouts by the pitcher. `Int64` */
+  so?: number | bigint | null;
+  /** Opponents' batting average (BAOpp), as published. 9.99, on 173 Federal League rows of 1914 and 1915, stands for missing; four 1925 Negro League values above 1 are errors. `Float64` */
+  ba_opp?: number | null;
+  /** Earned run average, as published; null when no out was recorded. `Float64` */
+  era?: number | null;
+  /** Intentional walks issued. `Int64` */
+  ibb?: number | bigint | null;
+  /** Wild pitches thrown. `Int64` */
+  wp?: number | bigint | null;
+  /** Batters hit by a pitch. `Int64` */
+  hbp?: number | bigint | null;
+  /** Balks committed. `Int64` */
+  bk?: number | bigint | null;
+  /** Batters faced by the pitcher (BFP). 0 on 68 Federal League rows of 1914 and 1915 whose pitcher recorded outs: unknown there. `Int64` */
+  bfp?: number | bigint | null;
+  /** Games finished in relief. `Int64` */
+  gf?: number | bigint | null;
+  /** Runs allowed, earned or not. `Int64` */
+  r?: number | bigint | null;
+  /** Sacrifice hits by opposing batters. `Int64` */
+  sh?: number | bigint | null;
+  /** Sacrifice flies by opposing batters. `Int64` */
+  sf?: number | bigint | null;
+  /** Double plays grounded into by opposing batters. `Int64` */
+  gidp?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanFielding` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_fielding`). */
+export interface LoadMlbLahmanFieldingRow {
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Order of the player's stints in the season, from 1: a player traded once has stints 1 and 2. 298 player seasons, all in the Negro Leagues or with independent teams, have no stint 1. `Int64` */
+  stint?: number | bigint | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Position: P, C, 1B, 2B, 3B, SS or OF, with a few PH and PR rows in the Negro Leagues. `String` */
+  pos?: string | null;
+  /** Games at the position. `Int64` */
+  g?: number | bigint | null;
+  /** Games started at the position. `Int64` */
+  gs?: number | bigint | null;
+  /** Time in the field as outs, innings times 3 (InnOuts). Null when unknown; so is 0 on most 1925 rows of the NNL and ECL. `Int64` */
+  inn_outs?: number | bigint | null;
+  /** Putouts in the field. `Int64` */
+  po?: number | bigint | null;
+  /** Assists in the field. `Int64` */
+  a?: number | bigint | null;
+  /** Errors in the field. `Int64` */
+  e?: number | bigint | null;
+  /** Double plays taken part in. `Int64` */
+  dp?: number | bigint | null;
+  /** Passed balls, for catchers. `Int64` */
+  pb?: number | bigint | null;
+  /** Wild pitches while catching; 0 or null at other positions. `Int64` */
+  wp?: number | bigint | null;
+  /** Bases stolen against the catcher. `Int64` */
+  sb?: number | bigint | null;
+  /** Runners caught stealing by the catcher. `Int64` */
+  cs?: number | bigint | null;
+  /** Zone rating (ZR). The source fills it only for some catchers, 1954 to 1969. `Int64` */
+  zr?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanFieldingOf` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_fielding_of`). */
+export interface LoadMlbLahmanFieldingOfRow {
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Order of the player's stints in the season, from 1: a player traded once has stints 1 and 2. 298 player seasons, all in the Negro Leagues or with independent teams, have no stint 1. `Int64` */
+  stint?: number | bigint | null;
+  /** Games in left field (Glf). `Int64` */
+  g_lf?: number | bigint | null;
+  /** Games in center field (Gcf). `Int64` */
+  g_cf?: number | bigint | null;
+  /** Games in right field (Grf). `Int64` */
+  g_rf?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanFieldingOfSplit` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_fielding_of_split`). */
+export interface LoadMlbLahmanFieldingOfSplitRow {
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Order of the player's stints in the season, from 1: a player traded once has stints 1 and 2. 298 player seasons, all in the Negro Leagues or with independent teams, have no stint 1. `Int64` */
+  stint?: number | bigint | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Outfield position: LF, CF or RF. `String` */
+  pos?: string | null;
+  /** Games at the position. `Int64` */
+  g?: number | bigint | null;
+  /** Games started at the position. `Int64` */
+  gs?: number | bigint | null;
+  /** Time in the field as outs, innings times 3 (InnOuts). 0 means unknown on most 1925 rows of the NNL and ECL. `Int64` */
+  inn_outs?: number | bigint | null;
+  /** Putouts in the field. `Int64` */
+  po?: number | bigint | null;
+  /** Assists in the field. `Int64` */
+  a?: number | bigint | null;
+  /** Errors in the field. `Int64` */
+  e?: number | bigint | null;
+  /** Double plays taken part in. `Int64` */
+  dp?: number | bigint | null;
+  /** Always 0 or null: a catcher's column. `Int64` */
+  pb?: number | bigint | null;
+  /** Always null: the source has the column but no value. `Int64` */
+  wp?: number | bigint | null;
+  /** Nearly always 0 or null: a catcher's column. `Int64` */
+  sb?: number | bigint | null;
+  /** Always 0 or null: a catcher's column. `Int64` */
+  cs?: number | bigint | null;
+  /** Always null: the source has the column but no value. `Int64` */
+  zr?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanAppearances` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_appearances`). */
+export interface LoadMlbLahmanAppearancesRow {
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Total games played. `Int64` */
+  g_all?: number | bigint | null;
+  /** Games started at any position. `Int64` */
+  gs?: number | bigint | null;
+  /** Games in which the player batted. `Int64` */
+  g_batting?: number | bigint | null;
+  /** Games in which the player played in the field. `Int64` */
+  g_defense?: number | bigint | null;
+  /** Games as pitcher. `Int64` */
+  g_p?: number | bigint | null;
+  /** Games as catcher. `Int64` */
+  g_c?: number | bigint | null;
+  /** Games as first baseman. `Int64` */
+  g_1b?: number | bigint | null;
+  /** Games as second baseman. `Int64` */
+  g_2b?: number | bigint | null;
+  /** Games as third baseman. `Int64` */
+  g_3b?: number | bigint | null;
+  /** Games as shortstop. `Int64` */
+  g_ss?: number | bigint | null;
+  /** Games as left fielder. `Int64` */
+  g_lf?: number | bigint | null;
+  /** Games as center fielder. `Int64` */
+  g_cf?: number | bigint | null;
+  /** Games as right fielder. `Int64` */
+  g_rf?: number | bigint | null;
+  /** Games as an outfielder; a game at two outfield positions counts once. `Int64` */
+  g_of?: number | bigint | null;
+  /** Games as designated hitter. `Int64` */
+  g_dh?: number | bigint | null;
+  /** Games as pinch hitter. `Int64` */
+  g_ph?: number | bigint | null;
+  /** Games as pinch runner. `Int64` */
+  g_pr?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanManagers` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_managers`). */
+export interface LoadMlbLahmanManagersRow {
+  /** Lahman id (playerID) of the manager. Joins people. `String` (an id) */
+  player_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Order of the managers within the team's season, from 1. `Int64` */
+  inseason?: number | bigint | null;
+  /** Games managed with the team. `Int64` */
+  g?: number | bigint | null;
+  /** Games won as manager. `Int64` */
+  w?: number | bigint | null;
+  /** Games lost as manager. `Int64` */
+  l?: number | bigint | null;
+  /** Team's position in the final standings. `Int64` */
+  rank?: number | bigint | null;
+  /** True for a player-manager (plyrMgr); null for three managers. `Boolean` */
+  plyr_mgr?: boolean | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanManagersHalf` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_managers_half`). */
+export interface LoadMlbLahmanManagersHalfRow {
+  /** Lahman id (playerID) of the manager. Joins people. `String` (an id) */
+  player_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Order of the managers within the team's season, from 1. `Int64` */
+  inseason?: number | bigint | null;
+  /** Half of the split season: 1 or 2. `Int64` */
+  half?: number | bigint | null;
+  /** Games managed in the half. `Int64` */
+  g?: number | bigint | null;
+  /** Games won in the half. `Int64` */
+  w?: number | bigint | null;
+  /** Games lost in the half. `Int64` */
+  l?: number | bigint | null;
+  /** Team's position in the half's standings. `Int64` */
+  rank?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanBattingPost` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_batting_post`). */
+export interface LoadMlbLahmanBattingPostRow {
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Postseason round code: WS, ALCS, NLCS, ALDS1, NLWC and so on, with Negro League rounds such as NWS (Negro World Series). `String` */
+  round?: string | null;
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Games played in the round. `Int64` */
+  g?: number | bigint | null;
+  /** Official at bats. `Int64` */
+  ab?: number | bigint | null;
+  /** Runs scored, not runs allowed. `Int64` */
+  r?: number | bigint | null;
+  /** Hits by the batter. `Int64` */
+  h?: number | bigint | null;
+  /** Doubles (2B in the source). `Int64` */
+  doubles?: number | bigint | null;
+  /** Triples (3B in the source). `Int64` */
+  triples?: number | bigint | null;
+  /** Home runs by the batter. `Int64` */
+  hr?: number | bigint | null;
+  /** Runs batted in (RBI). `Int64` */
+  rbi?: number | bigint | null;
+  /** Bases stolen by the batter or team. `Int64` */
+  sb?: number | bigint | null;
+  /** Times caught stealing. `Int64` */
+  cs?: number | bigint | null;
+  /** Walks, intentional ones included. `Int64` */
+  bb?: number | bigint | null;
+  /** Strikeouts by the batter. `Int64` */
+  so?: number | bigint | null;
+  /** Intentional walks received. `Int64` */
+  ibb?: number | bigint | null;
+  /** Times hit by a pitch. `Int64` */
+  hbp?: number | bigint | null;
+  /** Sacrifice hits (bunts). `Int64` */
+  sh?: number | bigint | null;
+  /** Sacrifice flies; null before the statistic was kept. `Int64` */
+  sf?: number | bigint | null;
+  /** Times grounded into a double play. `Int64` */
+  gidp?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanPitchingPost` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_pitching_post`). */
+export interface LoadMlbLahmanPitchingPostRow {
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Postseason round code: WS, ALCS, NLCS, ALDS1, NLWC and so on, with Negro League rounds such as NWS (Negro World Series). `String` */
+  round?: string | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Wins credited to the pitcher. `Int64` */
+  w?: number | bigint | null;
+  /** Losses charged to the pitcher. `Int64` */
+  l?: number | bigint | null;
+  /** Games pitched in the round. `Int64` */
+  g?: number | bigint | null;
+  /** Games started as pitcher. `Int64` */
+  gs?: number | bigint | null;
+  /** Complete games pitched. `Int64` */
+  cg?: number | bigint | null;
+  /** Shutouts pitched. `Int64` */
+  sho?: number | bigint | null;
+  /** Saves credited to the pitcher. `Int64` */
+  sv?: number | bigint | null;
+  /** Outs recorded, innings pitched times 3 (IPouts). `Int64` */
+  ip_outs?: number | bigint | null;
+  /** Hits allowed by the pitcher. `Int64` */
+  h?: number | bigint | null;
+  /** Earned runs allowed. `Int64` */
+  er?: number | bigint | null;
+  /** Home runs allowed. `Int64` */
+  hr?: number | bigint | null;
+  /** Walks issued by the pitcher. `Int64` */
+  bb?: number | bigint | null;
+  /** Strikeouts by the pitcher. `Int64` */
+  so?: number | bigint | null;
+  /** Opponents' batting average (BAOpp), as published. `Float64` */
+  ba_opp?: number | null;
+  /** Earned run average, as published; null when no out was recorded. `Float64` */
+  era?: number | null;
+  /** Intentional walks issued. `Int64` */
+  ibb?: number | bigint | null;
+  /** Wild pitches thrown. `Int64` */
+  wp?: number | bigint | null;
+  /** Batters hit by a pitch. `Int64` */
+  hbp?: number | bigint | null;
+  /** Balks committed. `Int64` */
+  bk?: number | bigint | null;
+  /** Batters faced by the pitcher (BFP). `Int64` */
+  bfp?: number | bigint | null;
+  /** Games finished in relief. `Int64` */
+  gf?: number | bigint | null;
+  /** Runs allowed, earned or not. `Int64` */
+  r?: number | bigint | null;
+  /** Sacrifice hits by opposing batters. `Int64` */
+  sh?: number | bigint | null;
+  /** Sacrifice flies by opposing batters. `Int64` */
+  sf?: number | bigint | null;
+  /** Double plays grounded into by opposing batters. `Int64` */
+  gidp?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanFieldingPost` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_fielding_post`). */
+export interface LoadMlbLahmanFieldingPostRow {
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. `String` (an id) */
+  lg_id?: string | null;
+  /** Postseason round code: WS, ALCS, NLCS, ALDS1, NLWC and so on, with Negro League rounds such as NWS (Negro World Series). `String` */
+  round?: string | null;
+  /** Position: P, C, 1B, 2B, 3B, SS, LF, CF or RF. `String` */
+  pos?: string | null;
+  /** Games at the position. `Int64` */
+  g?: number | bigint | null;
+  /** Games started at the position. `Int64` */
+  gs?: number | bigint | null;
+  /** Time in the field as outs, innings times 3 (InnOuts). `Int64` */
+  inn_outs?: number | bigint | null;
+  /** Putouts in the field. `Int64` */
+  po?: number | bigint | null;
+  /** Assists in the field. `Int64` */
+  a?: number | bigint | null;
+  /** Errors in the field. `Int64` */
+  e?: number | bigint | null;
+  /** Double plays taken part in. `Int64` */
+  dp?: number | bigint | null;
+  /** Triple plays taken part in. `Int64` */
+  tp?: number | bigint | null;
+  /** Passed balls, for catchers. `Int64` */
+  pb?: number | bigint | null;
+  /** Bases stolen against the catcher. `Int64` */
+  sb?: number | bigint | null;
+  /** Runners caught stealing by the catcher. `Int64` */
+  cs?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanSeriesPost` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_series_post`). */
+export interface LoadMlbLahmanSeriesPostRow {
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Postseason round code: WS, ALCS, NLCS, ALDS1, NLWC and so on, with Negro League rounds such as NWS (Negro World Series). `String` */
+  round?: string | null;
+  /** Lahman team id of the series winner (teamIDwinner). `String` */
+  team_id_winner?: string | null;
+  /** League of the series winner (lgIDwinner). `String` */
+  lg_id_winner?: string | null;
+  /** Lahman team id of the series loser (teamIDloser). `String` */
+  team_id_loser?: string | null;
+  /** League of the series loser (lgIDloser). `String` */
+  lg_id_loser?: string | null;
+  /** Games the series winner won. `Int64` */
+  wins?: number | bigint | null;
+  /** Games the series winner lost. `Int64` */
+  losses?: number | bigint | null;
+  /** Tied games in the series. `Int64` */
+  ties?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanAllStar` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_all_star`). */
+export interface LoadMlbLahmanAllStarRow {
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Season of the All-Star game (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Game number; 0 when one game was played that season, null in the Negro Leagues, whose rows sum the season's games. `Int64` */
+  game_num?: number | bigint | null;
+  /** Retrosheet game id, such as ALS195607100; null for the Negro League games and for 1945, when no game was played. `String` (an id) */
+  game_id?: string | null;
+  /** Lahman team id (teamID). Join teams on year_id and team_id; five rows of the 1937 and 1939 North-South games are not there. `String` (an id) */
+  team_id?: string | null;
+  /** League the player represented, East, West, North and South sides included. `String` (an id) */
+  lg_id?: string | null;
+  /** 1 when the player got into the game, 0 when not; up to 2 in a Negro League row, which sums the season's games. `Int64` */
+  gp?: number | bigint | null;
+  /** Position number of a starter (1 pitcher to 9 right field, 10 for DH). Text, since a row can list several: one per game in the Negro Leagues, such as 8;8, and 1;10 for Ohtani in 2021. `String` */
+  starting_pos?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanAwardsPlayers` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_awards_players`). */
+export interface LoadMlbLahmanAwardsPlayersRow {
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Name of the award (awardID), such as Most Valuable Player. `String` (an id) */
+  award_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** League (lgID): AL or NL, ML for an award given across both, or AA for the American Association on two rows of the 1880s. `String` (an id) */
+  lg_id?: string | null;
+  /** True when the award was shared; null otherwise. The source marks only ties. `Boolean` */
+  tie?: boolean | null;
+  /** Position for a fielding or batting award given by position, or the month or week of a periodic one. `String` */
+  notes?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanAwardsManagers` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_awards_managers`). */
+export interface LoadMlbLahmanAwardsManagersRow {
+  /** Lahman id (playerID) of the manager. Joins people. `String` (an id) */
+  player_id?: string | null;
+  /** Name of the award (awardID), such as BBWAA Manager of the Year. `String` (an id) */
+  award_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** League (lgID): AL or NL, or ML for an award given across both. `String` (an id) */
+  lg_id?: string | null;
+  /** True when the award was shared; null otherwise. The source marks only ties. `Boolean` */
+  tie?: boolean | null;
+  /** Notes about the award. `String` */
+  notes?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanAwardsSharePlayers` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_awards_share_players`). */
+export interface LoadMlbLahmanAwardsSharePlayersRow {
+  /** Name of the award (awardID), such as Most Valuable Player. `String` (an id) */
+  award_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** League (lgID): AL or NL, or ML for an award given across both. `String` (an id) */
+  lg_id?: string | null;
+  /** Lahman player id (playerID) of the candidate. Joins people. `String` (an id) */
+  player_id?: string | null;
+  /** Points received in the voting. `Int64` */
+  points_won?: number | bigint | null;
+  /** Most points a candidate could receive. `Int64` */
+  points_max?: number | bigint | null;
+  /** First-place votes received. `Int64` */
+  votes_first?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanAwardsShareManagers` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_awards_share_managers`). */
+export interface LoadMlbLahmanAwardsShareManagersRow {
+  /** Name of the award (awardID), such as BBWAA Manager of the Year. `String` (an id) */
+  award_id?: string | null;
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** League (lgID): AL or NL. `String` (an id) */
+  lg_id?: string | null;
+  /** Lahman id (playerID) of the manager voted on. Joins people. `String` (an id) */
+  player_id?: string | null;
+  /** Points received in the voting. `Int64` */
+  points_won?: number | bigint | null;
+  /** Most points a candidate could receive. `Int64` */
+  points_max?: number | bigint | null;
+  /** First-place votes received. `Int64` */
+  votes_first?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanHallOfFame` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_hall_of_fame`). */
+export interface LoadMlbLahmanHallOfFameRow {
+  /** Lahman player id (playerID) of the candidate. Joins people. `String` (an id) */
+  player_id?: string | null;
+  /** Year of the ballot (yearid in the source). `Int64` (an id) */
+  year_id?: string | null;
+  /** Body that voted, such as BBWAA or Veterans (votedBy). `String` */
+  voted_by?: string | null;
+  /** Ballots cast in that vote. `Int64` */
+  ballots?: number | bigint | null;
+  /** Votes needed for election. `Int64` */
+  needed?: number | bigint | null;
+  /** Votes received by the candidate. `Int64` */
+  votes?: number | bigint | null;
+  /** True when that vote elected the candidate; null for the 14 candidates of the 2007 Veterans vote on contributors. `Boolean` */
+  inducted?: boolean | null;
+  /** What the candidate was considered as, such as Player or Manager. `String` */
+  category?: string | null;
+  /** Note about the threshold or the record in special votes. `String` */
+  needed_note?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanCollegePlaying` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_college_playing`). */
+export interface LoadMlbLahmanCollegePlayingRow {
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** School id (schoolID). Joins schools. `String` (an id) */
+  school_id?: string | null;
+  /** Year the player played for the school; null when unknown, as for the Negro Leagues. `Int64` (an id) */
+  year_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanSchools` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_schools`). */
+export interface LoadMlbLahmanSchoolsRow {
+  /** School id (schoolID). An older name of a school adds the first year it was used, such as illinoisst1857. `String` (an id) */
+  school_id?: string | null;
+  /** Full name of the school. `String` */
+  name_full?: string | null;
+  /** City the school is in. `String` */
+  city?: string | null;
+  /** State or province. `String` */
+  state?: string | null;
+  /** Country, as an abbreviation. `String` */
+  country?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mlb.loadMlbLahmanSalaries` (`mlb_lahman`; sdv-py loader schema `load_mlb_lahman_salaries`). */
+export interface LoadMlbLahmanSalariesRow {
+  /** Season, as a year (yearID). `Int64` (an id) */
+  year_id?: string | null;
+  /** Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. `String` (an id) */
+  team_id?: string | null;
+  /** League (lgID): AL or NL. `String` (an id) */
+  lg_id?: string | null;
+  /** Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. `String` (an id) */
+  player_id?: string | null;
+  /** Salary for the season in US dollars, not adjusted for inflation. `Int64` */
+  salary?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

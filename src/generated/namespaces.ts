@@ -9,11 +9,15 @@
 import type { LeagueParam, ParsedTables, Row, SectionedWrapper, Wrapper } from "../core/types.js";
 import type {
   AsaGamesRow,
-  AsaPlayersGoalsAddedRow,
+  AsaPlayersGoalsAddedActionsRow,
+  AsaPlayersGoalsAddedSummaryRow,
+  AsaPlayersGoalsAddedTables,
   AsaPlayersRow,
   AsaPlayersSalariesRow,
   AsaPlayersXgoalsRow,
-  AsaTeamsGoalsAddedRow,
+  AsaTeamsGoalsAddedActionsRow,
+  AsaTeamsGoalsAddedSummaryRow,
+  AsaTeamsGoalsAddedTables,
   AsaTeamsRow,
   MlbAllStarBallotRow,
   MlbAllStarFinalVoteRow,
@@ -49,6 +53,8 @@ import type {
   MlbSportPlayersRow,
   MlbSportRow,
   MlbSportsRow,
+  MlbStatcastLeaderboardFieldingRunValueRow,
+  MlbStatcastLeaderboardParkFactorsRow,
   MlbStatcastScheduleRow,
   MlbTeamAffiliatesRow,
   MlbTeamAlumniRow,
@@ -66,11 +72,20 @@ import type {
   MlsApiCompetitionSeasonsRow,
   MlsApiCompetitionsRow,
   MlsApiContentSeasonsRow,
-  MlsApiMatchRow,
+  MlsApiMatchEnvironmentRow,
+  MlsApiMatchLastMatchesRow,
+  MlsApiMatchMatchInformationRow,
+  MlsApiMatchPlayersRow,
+  MlsApiMatchRefereesRow,
+  MlsApiMatchStaffRow,
+  MlsApiMatchTables,
+  MlsApiMatchTeamsRow,
   MlsApiSeasonMatchesRow,
   MlsApiSportapiClubPlayersRow,
   MlsApiSportapiMatchRow,
-  MlsApiStandingsRow,
+  MlsApiStandingsEntriesRow,
+  MlsApiStandingsTables,
+  MlsApiStandingsTablesRow,
   NbaStatsAlltimeleadersgridsASTLeadersRow,
   NbaStatsAlltimeleadersgridsBLKLeadersRow,
   NbaStatsAlltimeleadersgridsDREBLeadersRow,
@@ -635,7 +650,10 @@ import type {
   NhlStatsRestTeamReportRow,
   NhlStatsRestTeamRow,
   NwslApiCompetitionsRow,
-  NwslApiMatchLineupsRow,
+  NwslApiMatchLineupsPlayersRow,
+  NwslApiMatchLineupsStaffRow,
+  NwslApiMatchLineupsTables,
+  NwslApiMatchLineupsTeamsRow,
   NwslApiPlayerStatsRow,
   NwslApiSeasonMatchesRow,
   NwslApiTeamStatsRow,
@@ -1073,6 +1091,9 @@ import type {
   WnbaStatsTeamvsplayerVsPlayerOverallRow,
   WnbaStatsTeamyearbyyearstatsRow,
   WnbaStatsVideostatusRow,
+  YahooTennisMatchesByDateRow,
+  YahooTennisTournamentRow,
+  YahooTennisTournamentsByDateRow,
 } from "./rows/index.js";
 import type {
   AsaControls,
@@ -1183,6 +1204,7 @@ import type {
   EspnAthleteContractsParams,
   EspnAthleteCoreParams,
   EspnAthleteEventlogParams,
+  EspnAthleteFightsParams,
   EspnAthleteGamelogParams,
   EspnAthleteHotzonesParams,
   EspnAthleteInfoParams,
@@ -1190,6 +1212,7 @@ import type {
   EspnAthleteNewsParams,
   EspnAthleteNotesParams,
   EspnAthleteOverviewParams,
+  EspnAthleteRecordParams,
   EspnAthleteRecordsParams,
   EspnAthleteSeasonsParams,
   EspnAthleteSplitsParams,
@@ -1205,6 +1228,8 @@ import type {
   EspnCdnRankingsParams,
   EspnCdnScheduleParams,
   EspnCdnScoreboardParams,
+  EspnCircuitParams,
+  EspnCircuitsParams,
   EspnCoachParams,
   EspnCoachRecordParams,
   EspnCoachSeasonParams,
@@ -1212,12 +1237,14 @@ import type {
   EspnDraftParams,
   EspnEventBroadcastsParams,
   EspnEventCompetitionParams,
+  EspnEventCompetitionsParams,
   EspnEventCompetitorLeadersParams,
   EspnEventCompetitorLinescoresParams,
   EspnEventCompetitorParams,
   EspnEventCompetitorRecordParams,
   EspnEventCompetitorRosterParams,
   EspnEventCompetitorStatisticsParams,
+  EspnEventCompetitorStatusParams,
   EspnEventCompetitorsParams,
   EspnEventLeadersParams,
   EspnEventOddsParams,
@@ -1233,6 +1260,7 @@ import type {
   EspnEventPropbetsParams,
   EspnEventScoringplaysParams,
   EspnEventSituationParams,
+  EspnEventStatisticsParams,
   EspnEventStatusParams,
   EspnEventsParams,
   EspnFpiParams,
@@ -1253,6 +1281,9 @@ import type {
   EspnRecruitingRankingsParams,
   EspnRecruitingYearsParams,
   EspnScoreboardParams,
+  EspnSeasonAthleteEventlogParams,
+  EspnSeasonAthleteParams,
+  EspnSeasonAthleteStatisticsParams,
   EspnSeasonAthletesParams,
   EspnSeasonAwardsParams,
   EspnSeasonCoachesParams,
@@ -1266,6 +1297,8 @@ import type {
   EspnSeasonGroupTeamsParams,
   EspnSeasonGroupsParams,
   EspnSeasonInfoParams,
+  EspnSeasonManufacturerParams,
+  EspnSeasonManufacturersParams,
   EspnSeasonPointerParams,
   EspnSeasonPowerindexLeadersParams,
   EspnSeasonPowerindexParams,
@@ -1277,10 +1310,13 @@ import type {
   EspnSeasonTypeCorrectionsParams,
   EspnSeasonTypeLeadersParams,
   EspnSeasonTypeParams,
+  EspnSeasonTypeStandingParams,
+  EspnSeasonTypeStandingsParams,
   EspnSeasonTypesParams,
   EspnSeasonWeekEventsParams,
   EspnSeasonWeekParams,
   EspnSeasonWeekPowerindexParams,
+  EspnSeasonWeekRankingParams,
   EspnSeasonWeekRankingsParams,
   EspnSeasonWeeksParams,
   EspnSeasonsParams,
@@ -1302,7 +1338,11 @@ import type {
   EspnTeamTransactionsParams,
   EspnTeamsCoreParams,
   EspnTeamsSiteParams,
+  EspnTournamentParams,
+  EspnTournamentSeasonParams,
+  EspnTournamentSeasonsParams,
   EspnTournamentsParams,
+  EspnTourscheduleParams,
   EspnTransactionsParams,
   EspnVenueParams,
   EspnVenuesParams,
@@ -1622,6 +1662,7 @@ import type {
   NbaStatsPlayergamelogsParams,
   NbaStatsPlayergamestreakfinderParams,
   NbaStatsPlayerindexParams,
+  NbaStatsPlayernextngamesParams,
   NbaStatsPlayerprofilev2Params,
   NbaStatsPlayervsplayerParams,
   NbaStatsPlayoffpictureParams,
@@ -2319,6 +2360,8 @@ import type * as loaders_nba from "./loaders/nba.js";
 import type * as loaders_nfl from "./loaders/nfl.js";
 import type * as loaders_nhl from "./loaders/nhl.js";
 import type * as loaders_pwhl from "./loaders/pwhl.js";
+import type * as loaders_soccer from "./loaders/soccer.js";
+import type * as loaders_venues from "./loaders/venues.js";
 import type * as loaders_wbb from "./loaders/wbb.js";
 import type * as loaders_wnba from "./loaders/wnba.js";
 
@@ -2337,7 +2380,7 @@ export interface AsaWrappers {
   /** American Soccer Analysis — players. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players` */
   asa_players: Wrapper<AsaPlayersRow[], AsaPlayersParams>;
   /** American Soccer Analysis — players goals added. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/goals-added` */
-  asa_players_goals_added: SectionedWrapper<AsaPlayersGoalsAddedRow[], { summary: AsaPlayersGoalsAddedRow[] }, AsaPlayersGoalsAddedParams>;
+  asa_players_goals_added: SectionedWrapper<AsaPlayersGoalsAddedSummaryRow[], AsaPlayersGoalsAddedTables, AsaPlayersGoalsAddedParams>;
   /** American Soccer Analysis — players salaries. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/salaries` */
   asa_players_salaries: Wrapper<AsaPlayersSalariesRow[], AsaPlayersSalariesParams>;
   /** American Soccer Analysis — players xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/xgoals` */
@@ -2351,7 +2394,7 @@ export interface AsaWrappers {
   /** American Soccer Analysis — teams. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams` */
   asa_teams: Wrapper<AsaTeamsRow[], AsaTeamsParams>;
   /** American Soccer Analysis — teams goals added. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/goals-added` */
-  asa_teams_goals_added: SectionedWrapper<AsaTeamsGoalsAddedRow[], { summary: AsaTeamsGoalsAddedRow[] }, AsaTeamsGoalsAddedParams>;
+  asa_teams_goals_added: SectionedWrapper<AsaTeamsGoalsAddedSummaryRow[], AsaTeamsGoalsAddedTables, AsaTeamsGoalsAddedParams>;
   /** American Soccer Analysis — teams xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/xgoals` */
   asa_teams_xgoals: Wrapper<Row[], AsaTeamsXgoalsParams>;
   /** American Soccer Analysis — teams xpass. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/xpass` */
@@ -2369,7 +2412,7 @@ export interface AsaWrappers {
   /** American Soccer Analysis — players. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players` */
   asaPlayers: Wrapper<AsaPlayersRow[], AsaPlayersParams>;
   /** American Soccer Analysis — players goals added. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/goals-added` */
-  asaPlayersGoalsAdded: SectionedWrapper<AsaPlayersGoalsAddedRow[], { summary: AsaPlayersGoalsAddedRow[] }, AsaPlayersGoalsAddedParams>;
+  asaPlayersGoalsAdded: SectionedWrapper<AsaPlayersGoalsAddedSummaryRow[], AsaPlayersGoalsAddedTables, AsaPlayersGoalsAddedParams>;
   /** American Soccer Analysis — players salaries. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/salaries` */
   asaPlayersSalaries: Wrapper<AsaPlayersSalariesRow[], AsaPlayersSalariesParams>;
   /** American Soccer Analysis — players xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/players/xgoals` */
@@ -2383,11 +2426,159 @@ export interface AsaWrappers {
   /** American Soccer Analysis — teams. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams` */
   asaTeams: Wrapper<AsaTeamsRow[], AsaTeamsParams>;
   /** American Soccer Analysis — teams goals added. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/goals-added` */
-  asaTeamsGoalsAdded: SectionedWrapper<AsaTeamsGoalsAddedRow[], { summary: AsaTeamsGoalsAddedRow[] }, AsaTeamsGoalsAddedParams>;
+  asaTeamsGoalsAdded: SectionedWrapper<AsaTeamsGoalsAddedSummaryRow[], AsaTeamsGoalsAddedTables, AsaTeamsGoalsAddedParams>;
   /** American Soccer Analysis — teams xgoals. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/xgoals` */
   asaTeamsXgoals: Wrapper<Row[], AsaTeamsXgoalsParams>;
   /** American Soccer Analysis — teams xpass. `GET https://app.americansocceranalysis.com/api/v1/{league_slug}/teams/xpass` */
   asaTeamsXpass: Wrapper<Row[], AsaTeamsXpassParams>;
+}
+
+/** The generated wrappers of `sdv.australian_football` (and their deprecated pre-v4 names). */
+export interface AustralianFootballWrappers {
+  /** AUSTRALIAN_FOOTBALL — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}` */
+  espn_australian_football_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_australian_football_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/leaders` */
+  espn_australian_football_game_leaders: Wrapper<Row[], EspnEventLeadersParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  espn_australian_football_game_play: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  espn_australian_football_game_plays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_australian_football_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_australian_football_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game team leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/leaders` */
+  espn_australian_football_game_team_leaders: Wrapper<Row[], EspnEventCompetitorLeadersParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espn_australian_football_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  espn_australian_football_game_team_roster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_australian_football_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events` */
+  espn_australian_football_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}` */
+  espn_australian_football_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/news` */
+  espn_australian_football_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — position (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/positions/{position_id}` */
+  espn_australian_football_position: Wrapper<Row[], EspnPositionParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — positions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/positions` */
+  espn_australian_football_positions: Wrapper<Row[], EspnPositionsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/scoreboard` */
+  espn_australian_football_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}` */
+  espn_australian_football_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/season` */
+  espn_australian_football_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espn_australian_football_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/teams` */
+  espn_australian_football_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_australian_football_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/types` */
+  espn_australian_football_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` */
+  espn_australian_football_season_week: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season week games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events` */
+  espn_australian_football_season_week_games: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/types/{season_type}/weeks` */
+  espn_australian_football_season_weeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons` */
+  espn_australian_football_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/australian-football/{league}/standings` */
+  espn_australian_football_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/summary` */
+  espn_australian_football_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/teams/{team_id}` */
+  espn_australian_football_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/teams/{team_id}` */
+  espn_australian_football_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/teams/{team_id}/schedule` */
+  espn_australian_football_team_schedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/teams` */
+  espn_australian_football_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/teams` */
+  espn_australian_football_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/venues/{venue_id}` */
+  espn_australian_football_venue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/venues` */
+  espn_australian_football_venues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}` */
+  espnAustralianFootballGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnAustralianFootballGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/leaders` */
+  espnAustralianFootballGameLeaders: Wrapper<Row[], EspnEventLeadersParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  espnAustralianFootballGamePlay: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  espnAustralianFootballGamePlays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events` */
+  espnAustralianFootballGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnAustralianFootballGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnAustralianFootballGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game team leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/leaders` */
+  espnAustralianFootballGameTeamLeaders: Wrapper<Row[], EspnEventCompetitorLeadersParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espnAustralianFootballGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  espnAustralianFootballGameTeamRoster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnAustralianFootballGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}` */
+  espnAustralianFootballLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/news` */
+  espnAustralianFootballNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — position (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/positions/{position_id}` */
+  espnAustralianFootballPosition: Wrapper<Row[], EspnPositionParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — positions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/positions` */
+  espnAustralianFootballPositions: Wrapper<Row[], EspnPositionsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/scoreboard` */
+  espnAustralianFootballScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}` */
+  espnAustralianFootballSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/season` */
+  espnAustralianFootballSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons` */
+  espnAustralianFootballSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espnAustralianFootballSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/teams` */
+  espnAustralianFootballSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnAustralianFootballSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/types` */
+  espnAustralianFootballSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` */
+  espnAustralianFootballSeasonWeek: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season week games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events` */
+  espnAustralianFootballSeasonWeekGames: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/seasons/{season}/types/{season_type}/weeks` */
+  espnAustralianFootballSeasonWeeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/australian-football/{league}/standings` */
+  espnAustralianFootballStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/summary` */
+  espnAustralianFootballSummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/teams/{team_id}` */
+  espnAustralianFootballTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/teams/{team_id}` */
+  espnAustralianFootballTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/teams/{team_id}/schedule` */
+  espnAustralianFootballTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/teams` */
+  espnAustralianFootballTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/australian-football/{league}/teams` */
+  espnAustralianFootballTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/venues/{venue_id}` */
+  espnAustralianFootballVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** AUSTRALIAN_FOOTBALL — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/australian-football/leagues/{league}/venues` */
+  espnAustralianFootballVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
 }
 
 /** The generated wrappers of `sdv.bundesliga` (and their deprecated pre-v4 names). */
@@ -8226,6 +8417,126 @@ export interface FibaWrappers {
   espnFibaVenues: Wrapper<Row[], EspnVenuesParams>;
 }
 
+/** The generated wrappers of `sdv.field_hockey` (and their deprecated pre-v4 names). */
+export interface FieldHockeyWrappers {
+  /** FIELD_HOCKEY — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/groups` */
+  espn_field_hockey_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** FIELD_HOCKEY — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}` */
+  espn_field_hockey_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** FIELD_HOCKEY — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espn_field_hockey_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** FIELD_HOCKEY — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_field_hockey_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** FIELD_HOCKEY — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_field_hockey_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** FIELD_HOCKEY — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_field_hockey_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** FIELD_HOCKEY — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espn_field_hockey_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** FIELD_HOCKEY — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_field_hockey_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** FIELD_HOCKEY — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events` */
+  espn_field_hockey_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** FIELD_HOCKEY — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}` */
+  espn_field_hockey_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** FIELD_HOCKEY — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/news` */
+  espn_field_hockey_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** FIELD_HOCKEY — rankings (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/rankings` */
+  espn_field_hockey_rankings: Wrapper<Row[], EspnRankingsParams & LeagueParam>;
+  /** FIELD_HOCKEY — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/scoreboard` */
+  espn_field_hockey_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** FIELD_HOCKEY — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espn_field_hockey_season_group: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** FIELD_HOCKEY — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espn_field_hockey_season_group_children: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** FIELD_HOCKEY — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espn_field_hockey_season_groups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** FIELD_HOCKEY — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}` */
+  espn_field_hockey_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** FIELD_HOCKEY — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/season` */
+  espn_field_hockey_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** FIELD_HOCKEY — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espn_field_hockey_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** FIELD_HOCKEY — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/teams` */
+  espn_field_hockey_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** FIELD_HOCKEY — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_field_hockey_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** FIELD_HOCKEY — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types` */
+  espn_field_hockey_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** FIELD_HOCKEY — season week rankings (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings` */
+  espn_field_hockey_season_week_rankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam>;
+  /** FIELD_HOCKEY — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons` */
+  espn_field_hockey_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** FIELD_HOCKEY — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/summary` */
+  espn_field_hockey_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** FIELD_HOCKEY — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/teams/{team_id}` */
+  espn_field_hockey_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** FIELD_HOCKEY — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/teams/{team_id}` */
+  espn_field_hockey_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** FIELD_HOCKEY — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/teams/{team_id}/schedule` */
+  espn_field_hockey_team_schedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** FIELD_HOCKEY — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/teams` */
+  espn_field_hockey_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** FIELD_HOCKEY — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/groups` */
+  espnFieldHockeyConferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** FIELD_HOCKEY — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}` */
+  espnFieldHockeyGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** FIELD_HOCKEY — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espnFieldHockeyGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** FIELD_HOCKEY — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnFieldHockeyGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** FIELD_HOCKEY — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events` */
+  espnFieldHockeyGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** FIELD_HOCKEY — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnFieldHockeyGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** FIELD_HOCKEY — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnFieldHockeyGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** FIELD_HOCKEY — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espnFieldHockeyGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** FIELD_HOCKEY — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnFieldHockeyGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** FIELD_HOCKEY — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}` */
+  espnFieldHockeyLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** FIELD_HOCKEY — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/news` */
+  espnFieldHockeyNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** FIELD_HOCKEY — rankings (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/rankings` */
+  espnFieldHockeyRankings: Wrapper<Row[], EspnRankingsParams & LeagueParam>;
+  /** FIELD_HOCKEY — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/scoreboard` */
+  espnFieldHockeyScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** FIELD_HOCKEY — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espnFieldHockeySeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** FIELD_HOCKEY — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espnFieldHockeySeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** FIELD_HOCKEY — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espnFieldHockeySeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** FIELD_HOCKEY — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}` */
+  espnFieldHockeySeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** FIELD_HOCKEY — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/season` */
+  espnFieldHockeySeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** FIELD_HOCKEY — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons` */
+  espnFieldHockeySeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** FIELD_HOCKEY — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espnFieldHockeySeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** FIELD_HOCKEY — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/teams` */
+  espnFieldHockeySeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** FIELD_HOCKEY — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnFieldHockeySeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** FIELD_HOCKEY — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types` */
+  espnFieldHockeySeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** FIELD_HOCKEY — season week rankings (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings` */
+  espnFieldHockeySeasonWeekRankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam>;
+  /** FIELD_HOCKEY — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/summary` */
+  espnFieldHockeySummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** FIELD_HOCKEY — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/teams/{team_id}` */
+  espnFieldHockeyTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** FIELD_HOCKEY — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/teams/{team_id}` */
+  espnFieldHockeyTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** FIELD_HOCKEY — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/field-hockey/{league}/teams/{team_id}/schedule` */
+  espnFieldHockeyTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** FIELD_HOCKEY — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/field-hockey/leagues/{league}/teams` */
+  espnFieldHockeyTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+}
+
 /** The generated wrappers of `sdv.fox` (and their deprecated pre-v4 names). */
 export interface FoxWrappers {
   /** Fox Sports — event data. `GET https://api.foxsports.com/bifrost/v1/{sport}/event/{event_id}/data` */
@@ -13447,7 +13758,7 @@ export interface MlbWrappers {
   /** Baseball Savant / Statcast — leaderboard expected stats. `GET https://baseballsavant.mlb.com/leaderboard/expected_statistics` */
   mlb_statcast_leaderboard_expected_stats: Wrapper<Row[], MlbStatcastLeaderboardExpectedStatsParams>;
   /** Baseball Savant / Statcast — leaderboard fielding run value. `GET https://baseballsavant.mlb.com/leaderboard/fielding-run-value` */
-  mlb_statcast_leaderboard_fielding_run_value: Wrapper<Row[], MlbStatcastLeaderboardFieldingRunValueParams>;
+  mlb_statcast_leaderboard_fielding_run_value: Wrapper<MlbStatcastLeaderboardFieldingRunValueRow[], MlbStatcastLeaderboardFieldingRunValueParams>;
   /** Baseball Savant / Statcast — leaderboard home runs. `GET https://baseballsavant.mlb.com/leaderboard/home-runs` */
   mlb_statcast_leaderboard_home_runs: Wrapper<Row[], MlbStatcastLeaderboardHomeRunsParams>;
   /** Baseball Savant / Statcast — leaderboard outfield directional oaa. `GET https://baseballsavant.mlb.com/leaderboard/outfield_directional_outs_above_average` */
@@ -13457,7 +13768,7 @@ export interface MlbWrappers {
   /** Baseball Savant / Statcast — leaderboard outs above average. `GET https://baseballsavant.mlb.com/leaderboard/outs_above_average` */
   mlb_statcast_leaderboard_outs_above_average: Wrapper<Row[], MlbStatcastLeaderboardOutsAboveAverageParams>;
   /** Baseball Savant / Statcast — leaderboard park factors. `GET https://baseballsavant.mlb.com/leaderboard/statcast-park-factors` */
-  mlb_statcast_leaderboard_park_factors: Wrapper<Row[], MlbStatcastLeaderboardParkFactorsParams>;
+  mlb_statcast_leaderboard_park_factors: Wrapper<MlbStatcastLeaderboardParkFactorsRow[], MlbStatcastLeaderboardParkFactorsParams>;
   /** Baseball Savant / Statcast — leaderboard percentile rankings. `GET https://baseballsavant.mlb.com/leaderboard/percentile-rankings` */
   mlb_statcast_leaderboard_percentile_rankings: Wrapper<Row[], MlbStatcastLeaderboardPercentileRankingsParams>;
   /** Baseball Savant / Statcast — leaderboard pitch arsenal stats. `GET https://baseballsavant.mlb.com/leaderboard/pitch-arsenal-stats` */
@@ -13837,7 +14148,7 @@ export interface MlbWrappers {
   /** Baseball Savant / Statcast — leaderboard expected stats. `GET https://baseballsavant.mlb.com/leaderboard/expected_statistics` */
   mlbStatcastLeaderboardExpectedStats: Wrapper<Row[], MlbStatcastLeaderboardExpectedStatsParams>;
   /** Baseball Savant / Statcast — leaderboard fielding run value. `GET https://baseballsavant.mlb.com/leaderboard/fielding-run-value` */
-  mlbStatcastLeaderboardFieldingRunValue: Wrapper<Row[], MlbStatcastLeaderboardFieldingRunValueParams>;
+  mlbStatcastLeaderboardFieldingRunValue: Wrapper<MlbStatcastLeaderboardFieldingRunValueRow[], MlbStatcastLeaderboardFieldingRunValueParams>;
   /** Baseball Savant / Statcast — leaderboard home runs. `GET https://baseballsavant.mlb.com/leaderboard/home-runs` */
   mlbStatcastLeaderboardHomeRuns: Wrapper<Row[], MlbStatcastLeaderboardHomeRunsParams>;
   /** Baseball Savant / Statcast — leaderboard outfield directional oaa. `GET https://baseballsavant.mlb.com/leaderboard/outfield_directional_outs_above_average` */
@@ -13847,7 +14158,7 @@ export interface MlbWrappers {
   /** Baseball Savant / Statcast — leaderboard outs above average. `GET https://baseballsavant.mlb.com/leaderboard/outs_above_average` */
   mlbStatcastLeaderboardOutsAboveAverage: Wrapper<Row[], MlbStatcastLeaderboardOutsAboveAverageParams>;
   /** Baseball Savant / Statcast — leaderboard park factors. `GET https://baseballsavant.mlb.com/leaderboard/statcast-park-factors` */
-  mlbStatcastLeaderboardParkFactors: Wrapper<Row[], MlbStatcastLeaderboardParkFactorsParams>;
+  mlbStatcastLeaderboardParkFactors: Wrapper<MlbStatcastLeaderboardParkFactorsRow[], MlbStatcastLeaderboardParkFactorsParams>;
   /** Baseball Savant / Statcast — leaderboard percentile rankings. `GET https://baseballsavant.mlb.com/leaderboard/percentile-rankings` */
   mlbStatcastLeaderboardPercentileRankings: Wrapper<Row[], MlbStatcastLeaderboardPercentileRankingsParams>;
   /** Baseball Savant / Statcast — leaderboard pitch arsenals. `GET https://baseballsavant.mlb.com/leaderboard/pitch-arsenals` */
@@ -14575,7 +14886,7 @@ export interface MlsWrappers {
   /** MLS web API — content seasons. `GET https://dapi.mlssoccer.com/v2/content/en-us/seasons` */
   mls_content_seasons: Wrapper<MlsApiContentSeasonsRow[], MlsContentSeasonsParams>;
   /** MLS web API — match. `GET https://stats-api.mlssoccer.com/matches/{match_id}` */
-  mls_match: SectionedWrapper<MlsApiMatchRow[], { match_information: MlsApiMatchRow[] }, MlsMatchParams>;
+  mls_match: SectionedWrapper<MlsApiMatchMatchInformationRow[], MlsApiMatchTables, MlsMatchParams>;
   /** MLS web API — season matches. `GET https://stats-api.mlssoccer.com/matches/seasons/{season_id}` */
   mls_season_matches: Wrapper<MlsApiSeasonMatchesRow[], MlsSeasonMatchesParams>;
   /** MLS web API — sportapi club players. `GET https://sportapi.mlssoccer.com/api/players/byClub/{club_id}` */
@@ -14587,7 +14898,7 @@ export interface MlsWrappers {
   /** MLS web API — sportapi matches by sportec ids. `GET https://sportapi.mlssoccer.com/api/matches/bySportecIds/{ids}` */
   mls_sportapi_matches_by_sportec_ids: Wrapper<Row[], MlsSportapiMatchesBySportecIdsParams>;
   /** MLS web API — standings. `GET https://stats-api.mlssoccer.com/competitions/{competition_id}/seasons/{season_id}/standings` */
-  mls_standings: SectionedWrapper<MlsApiStandingsRow[], { entries: MlsApiStandingsRow[] }, MlsStandingsParams>;
+  mls_standings: SectionedWrapper<MlsApiStandingsEntriesRow[], MlsApiStandingsTables, MlsStandingsParams>;
   /** MLS web API — club. `GET https://stats-api.mlssoccer.com/clubs/{club_id}` */
   mlsClub: Wrapper<MlsApiClubRow[], MlsClubParams>;
   /** MLS web API — competitions. `GET https://stats-api.mlssoccer.com/competitions` */
@@ -14599,7 +14910,7 @@ export interface MlsWrappers {
   /** MLS web API — content seasons. `GET https://dapi.mlssoccer.com/v2/content/en-us/seasons` */
   mlsContentSeasons: Wrapper<MlsApiContentSeasonsRow[], MlsContentSeasonsParams>;
   /** MLS web API — match. `GET https://stats-api.mlssoccer.com/matches/{match_id}` */
-  mlsMatch: SectionedWrapper<MlsApiMatchRow[], { match_information: MlsApiMatchRow[] }, MlsMatchParams>;
+  mlsMatch: SectionedWrapper<MlsApiMatchMatchInformationRow[], MlsApiMatchTables, MlsMatchParams>;
   /** MLS web API — season matches. `GET https://stats-api.mlssoccer.com/matches/seasons/{season_id}` */
   mlsSeasonMatches: Wrapper<MlsApiSeasonMatchesRow[], MlsSeasonMatchesParams>;
   /** MLS web API — sportapi club players. `GET https://sportapi.mlssoccer.com/api/players/byClub/{club_id}` */
@@ -14611,7 +14922,131 @@ export interface MlsWrappers {
   /** MLS web API — sportapi matches by sportec ids. `GET https://sportapi.mlssoccer.com/api/matches/bySportecIds/{ids}` */
   mlsSportapiMatchesBySportecIds: Wrapper<Row[], MlsSportapiMatchesBySportecIdsParams>;
   /** MLS web API — standings. `GET https://stats-api.mlssoccer.com/competitions/{competition_id}/seasons/{season_id}/standings` */
-  mlsStandings: SectionedWrapper<MlsApiStandingsRow[], { entries: MlsApiStandingsRow[] }, MlsStandingsParams>;
+  mlsStandings: SectionedWrapper<MlsApiStandingsEntriesRow[], MlsApiStandingsTables, MlsStandingsParams>;
+}
+
+/** The generated wrappers of `sdv.mma` (and their deprecated pre-v4 names). */
+export interface MmaWrappers {
+  /** MMA — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}` */
+  espn_mma_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** MMA — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espn_mma_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** MMA — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_mma_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** MMA — game competitions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions` */
+  espn_mma_game_competitions: Wrapper<Row[], EspnEventCompetitionsParams & LeagueParam>;
+  /** MMA — game odds (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/odds` */
+  espn_mma_game_odds: Wrapper<Row[], EspnEventOddsParams & LeagueParam>;
+  /** MMA — game official detail (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/officials/{official_id}` */
+  espn_mma_game_official_detail: Wrapper<Row[], EspnEventOfficialDetailParams & LeagueParam>;
+  /** MMA — game officials (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/officials` */
+  espn_mma_game_officials: Wrapper<Row[], EspnEventOfficialsParams & LeagueParam>;
+  /** MMA — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  espn_mma_game_play: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+  /** MMA — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  espn_mma_game_plays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+  /** MMA — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_mma_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** MMA — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_mma_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** MMA — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espn_mma_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** MMA — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espn_mma_game_team_statistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** MMA — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_mma_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** MMA — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events` */
+  espn_mma_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** MMA — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}` */
+  espn_mma_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** MMA — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/mma/{league}/news` */
+  espn_mma_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** MMA — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/athletes/{athlete_id}` */
+  espn_mma_player_core: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** MMA — player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/athletes/{athlete_id}/eventlog` */
+  espn_mma_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams & LeagueParam>;
+  /** MMA — player fights (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/mma/{league}/athletes/{athlete_id}` */
+  espn_mma_player_fights: Wrapper<Row[], EspnAthleteFightsParams & LeagueParam>;
+  /** MMA — player record (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/athletes/{athlete_id}/records` */
+  espn_mma_player_record: Wrapper<Row[], EspnAthleteRecordParams & LeagueParam>;
+  /** MMA — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/mma/{league}/scoreboard` */
+  espn_mma_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** MMA — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}` */
+  espn_mma_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** MMA — season player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog` */
+  espn_mma_season_player_eventlog: Wrapper<Row[], EspnSeasonAthleteEventlogParams & LeagueParam>;
+  /** MMA — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}/athletes` */
+  espn_mma_season_players: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+  /** MMA — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/season` */
+  espn_mma_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** MMA — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_mma_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** MMA — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}/types` */
+  espn_mma_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** MMA — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons` */
+  espn_mma_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** MMA — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/venues/{venue_id}` */
+  espn_mma_venue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** MMA — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}` */
+  espnMmaGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** MMA — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espnMmaGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** MMA — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnMmaGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** MMA — game competitions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions` */
+  espnMmaGameCompetitions: Wrapper<Row[], EspnEventCompetitionsParams & LeagueParam>;
+  /** MMA — game odds (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/odds` */
+  espnMmaGameOdds: Wrapper<Row[], EspnEventOddsParams & LeagueParam>;
+  /** MMA — game official detail (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/officials/{official_id}` */
+  espnMmaGameOfficialDetail: Wrapper<Row[], EspnEventOfficialDetailParams & LeagueParam>;
+  /** MMA — game officials (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/officials` */
+  espnMmaGameOfficials: Wrapper<Row[], EspnEventOfficialsParams & LeagueParam>;
+  /** MMA — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  espnMmaGamePlay: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+  /** MMA — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  espnMmaGamePlays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+  /** MMA — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events` */
+  espnMmaGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** MMA — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnMmaGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** MMA — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnMmaGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** MMA — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espnMmaGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** MMA — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnMmaGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** MMA — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espnMmaGameTeamStatistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** MMA — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}` */
+  espnMmaLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** MMA — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/mma/{league}/news` */
+  espnMmaNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** MMA — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/athletes/{athlete_id}` */
+  espnMmaPlayerCore: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** MMA — player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/athletes/{athlete_id}/eventlog` */
+  espnMmaPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams & LeagueParam>;
+  /** MMA — player fights (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/mma/{league}/athletes/{athlete_id}` */
+  espnMmaPlayerFights: Wrapper<Row[], EspnAthleteFightsParams & LeagueParam>;
+  /** MMA — player record (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/athletes/{athlete_id}/records` */
+  espnMmaPlayerRecord: Wrapper<Row[], EspnAthleteRecordParams & LeagueParam>;
+  /** MMA — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/mma/{league}/scoreboard` */
+  espnMmaScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** MMA — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}` */
+  espnMmaSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** MMA — season player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog` */
+  espnMmaSeasonPlayerEventlog: Wrapper<Row[], EspnSeasonAthleteEventlogParams & LeagueParam>;
+  /** MMA — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}/athletes` */
+  espnMmaSeasonPlayers: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+  /** MMA — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/season` */
+  espnMmaSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** MMA — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons` */
+  espnMmaSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** MMA — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnMmaSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** MMA — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/seasons/{season}/types` */
+  espnMmaSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** MMA — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/venues/{venue_id}` */
+  espnMmaVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
 }
 
 /** The generated wrappers of `sdv.nba` (and their deprecated pre-v4 names). */
@@ -15468,6 +15903,8 @@ export interface NbaWrappers {
   nba_stats_playergamestreakfinder: SectionedWrapper<NbaStatsPlayergamestreakfinderRow[] | ParsedTables, {}, NbaStatsPlayergamestreakfinderParams>;
   /** NBA Stats API (stats.nba.com) — playerindex. `GET https://stats.nba.com/stats/playerindex` */
   nba_stats_playerindex: SectionedWrapper<NbaStatsPlayerindexRow[] | ParsedTables, {}, NbaStatsPlayerindexParams>;
+  /** NBA Stats API (stats.nba.com) — playernextngames. `GET https://stats.nba.com/stats/playernextngames` */
+  nba_stats_playernextngames: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsPlayernextngamesParams>;
   /** NBA Stats API (stats.nba.com) — playerprofilev2. `GET https://stats.nba.com/stats/playerprofilev2` */
   nba_stats_playerprofilev2: SectionedWrapper<NbaStatsPlayerprofilev2Tables | Row[], NbaStatsPlayerprofilev2Tables, NbaStatsPlayerprofilev2Params>;
   /** NBA Stats API (stats.nba.com) — playervsplayer. `GET https://stats.nba.com/stats/playervsplayer` */
@@ -15738,6 +16175,8 @@ export interface NbaWrappers {
   nbaStatsPlayergamestreakfinder: SectionedWrapper<NbaStatsPlayergamestreakfinderRow[] | ParsedTables, {}, NbaStatsPlayergamestreakfinderParams>;
   /** NBA Stats API (stats.nba.com) — playerindex. `GET https://stats.nba.com/stats/playerindex` */
   nbaStatsPlayerindex: SectionedWrapper<NbaStatsPlayerindexRow[] | ParsedTables, {}, NbaStatsPlayerindexParams>;
+  /** NBA Stats API (stats.nba.com) — playernextngames. `GET https://stats.nba.com/stats/playernextngames` */
+  nbaStatsPlayernextngames: SectionedWrapper<Row[] | ParsedTables, {}, NbaStatsPlayernextngamesParams>;
   /** NBA Stats API (stats.nba.com) — playerprofilev2. `GET https://stats.nba.com/stats/playerprofilev2` */
   nbaStatsPlayerprofilev2: SectionedWrapper<NbaStatsPlayerprofilev2Tables | Row[], NbaStatsPlayerprofilev2Tables, NbaStatsPlayerprofilev2Params>;
   /** NBA Stats API (stats.nba.com) — playervsplayer. `GET https://stats.nba.com/stats/playervsplayer` */
@@ -22571,7 +23010,7 @@ export interface NwslWrappers {
   /** NWSL (StatsPerform SDP) — competitions. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/competitions` */
   nwsl_competitions: Wrapper<NwslApiCompetitionsRow[], NwslCompetitionsParams>;
   /** NWSL (StatsPerform SDP) — match lineups. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/matches/{match_id}/lineups` */
-  nwsl_match_lineups: SectionedWrapper<NwslApiMatchLineupsRow[], { players: NwslApiMatchLineupsRow[] }, NwslMatchLineupsParams>;
+  nwsl_match_lineups: SectionedWrapper<NwslApiMatchLineupsPlayersRow[], NwslApiMatchLineupsTables, NwslMatchLineupsParams>;
   /** NWSL (StatsPerform SDP) — matchdays. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/matchdays` */
   nwsl_matchdays: Wrapper<Row[], NwslMatchdaysParams>;
   /** NWSL (StatsPerform SDP) — player stats. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/stats/players` */
@@ -22591,7 +23030,7 @@ export interface NwslWrappers {
   /** NWSL (StatsPerform SDP) — matchdays. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/matchdays` */
   nwslMatchdays: Wrapper<Row[], NwslMatchdaysParams>;
   /** NWSL (StatsPerform SDP) — match lineups. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/matches/{match_id}/lineups` */
-  nwslMatchLineups: SectionedWrapper<NwslApiMatchLineupsRow[], { players: NwslApiMatchLineupsRow[] }, NwslMatchLineupsParams>;
+  nwslMatchLineups: SectionedWrapper<NwslApiMatchLineupsPlayersRow[], NwslApiMatchLineupsTables, NwslMatchLineupsParams>;
   /** NWSL (StatsPerform SDP) — player stats. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/{season_id}/stats/players` */
   nwslPlayerStats: Wrapper<NwslApiPlayerStatsRow[], NwslPlayerStatsParams>;
   /** NWSL (StatsPerform SDP) — season matches. `GET https://api-sdp.nwslsoccer.com/v1/nwsl/football/seasons/multipleSeasonMatches` */
@@ -23888,6 +24327,166 @@ export interface On3Wrappers {
 
 /** The generated wrappers of `sdv.pwhl` (and their deprecated pre-v4 names). */
 export interface PwhlWrappers {
+  /** PWHL — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/pwhl/scoreboard` */
+  espn_pwhl_scoreboard: Wrapper<Row[], EspnScoreboardParams>;
+  /** PWHL — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings` */
+  espn_pwhl_standings: Wrapper<Row[], EspnStandingsParams>;
+  /** PWHL — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/pwhl/summary` */
+  espn_pwhl_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams>;
+  /** PWHL — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/pwhl/teams` */
+  espn_pwhl_teams_site: Wrapper<Row[], EspnTeamsSiteParams>;
+  /** PWHL — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/pwhl/scoreboard` */
+  espnPwhlScoreboard: Wrapper<Row[], EspnScoreboardParams>;
+  /** PWHL — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/hockey/pwhl/standings` */
+  espnPwhlStandings: Wrapper<Row[], EspnStandingsParams>;
+  /** PWHL — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/pwhl/summary` */
+  espnPwhlSummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams>;
+  /** PWHL — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/hockey/pwhl/teams` */
+  espnPwhlTeamsSite: Wrapper<Row[], EspnTeamsSiteParams>;
+}
+
+/** The generated wrappers of `sdv.racing` (and their deprecated pre-v4 names). */
+export interface RacingWrappers {
+  /** RACING — circuit (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/circuits/{circuit_id}` */
+  espn_racing_circuit: Wrapper<Row[], EspnCircuitParams & LeagueParam>;
+  /** RACING — circuits (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/circuits` */
+  espn_racing_circuits: Wrapper<Row[], EspnCircuitsParams & LeagueParam>;
+  /** RACING — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}` */
+  espn_racing_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** RACING — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espn_racing_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** RACING — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_racing_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** RACING — game competitions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions` */
+  espn_racing_game_competitions: Wrapper<Row[], EspnEventCompetitionsParams & LeagueParam>;
+  /** RACING — game statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/statistics` */
+  espn_racing_game_statistics: Wrapper<Row[], EspnEventStatisticsParams & LeagueParam>;
+  /** RACING — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_racing_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** RACING — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_racing_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** RACING — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espn_racing_game_team_statistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** RACING — game team status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/status` */
+  espn_racing_game_team_status: Wrapper<Row[], EspnEventCompetitorStatusParams & LeagueParam>;
+  /** RACING — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_racing_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** RACING — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events` */
+  espn_racing_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** RACING — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}` */
+  espn_racing_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** RACING — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/racing/{league}/news` */
+  espn_racing_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** RACING — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/athletes/{athlete_id}` */
+  espn_racing_player_core: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** RACING — player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/athletes/{athlete_id}/eventlog` */
+  espn_racing_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams & LeagueParam>;
+  /** RACING — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/racing/{league}/scoreboard` */
+  espn_racing_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** RACING — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}` */
+  espn_racing_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** RACING — season manufacturer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/manufacturers/{manufacturer_id}` */
+  espn_racing_season_manufacturer: Wrapper<Row[], EspnSeasonManufacturerParams & LeagueParam>;
+  /** RACING — season manufacturers (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/manufacturers` */
+  espn_racing_season_manufacturers: Wrapper<Row[], EspnSeasonManufacturersParams & LeagueParam>;
+  /** RACING — season player (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/athletes/{athlete_id}` */
+  espn_racing_season_player: Wrapper<Row[], EspnSeasonAthleteParams & LeagueParam>;
+  /** RACING — season player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog` */
+  espn_racing_season_player_eventlog: Wrapper<Row[], EspnSeasonAthleteEventlogParams & LeagueParam>;
+  /** RACING — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/athletes` */
+  espn_racing_season_players: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+  /** RACING — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/season` */
+  espn_racing_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** RACING — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_racing_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** RACING — season type standing (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/types/{season_type}/standings/{standings_id}` */
+  espn_racing_season_type_standing: Wrapper<Row[], EspnSeasonTypeStandingParams & LeagueParam>;
+  /** RACING — season type standings (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/types/{season_type}/standings` */
+  espn_racing_season_type_standings: Wrapper<Row[], EspnSeasonTypeStandingsParams & LeagueParam>;
+  /** RACING — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/types` */
+  espn_racing_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** RACING — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons` */
+  espn_racing_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** RACING — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/racing/{league}/standings` */
+  espn_racing_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** RACING — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/teams` */
+  espn_racing_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** RACING — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/racing/{league}/teams` */
+  espn_racing_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** RACING — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/venues/{venue_id}` */
+  espn_racing_venue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** RACING — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/venues` */
+  espn_racing_venues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** RACING — circuit (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/circuits/{circuit_id}` */
+  espnRacingCircuit: Wrapper<Row[], EspnCircuitParams & LeagueParam>;
+  /** RACING — circuits (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/circuits` */
+  espnRacingCircuits: Wrapper<Row[], EspnCircuitsParams & LeagueParam>;
+  /** RACING — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}` */
+  espnRacingGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** RACING — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espnRacingGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** RACING — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnRacingGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** RACING — game competitions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions` */
+  espnRacingGameCompetitions: Wrapper<Row[], EspnEventCompetitionsParams & LeagueParam>;
+  /** RACING — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events` */
+  espnRacingGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** RACING — game statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/statistics` */
+  espnRacingGameStatistics: Wrapper<Row[], EspnEventStatisticsParams & LeagueParam>;
+  /** RACING — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnRacingGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** RACING — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnRacingGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** RACING — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnRacingGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** RACING — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espnRacingGameTeamStatistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** RACING — game team status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/status` */
+  espnRacingGameTeamStatus: Wrapper<Row[], EspnEventCompetitorStatusParams & LeagueParam>;
+  /** RACING — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}` */
+  espnRacingLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** RACING — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/racing/{league}/news` */
+  espnRacingNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** RACING — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/athletes/{athlete_id}` */
+  espnRacingPlayerCore: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** RACING — player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/athletes/{athlete_id}/eventlog` */
+  espnRacingPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams & LeagueParam>;
+  /** RACING — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/racing/{league}/scoreboard` */
+  espnRacingScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** RACING — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}` */
+  espnRacingSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** RACING — season manufacturer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/manufacturers/{manufacturer_id}` */
+  espnRacingSeasonManufacturer: Wrapper<Row[], EspnSeasonManufacturerParams & LeagueParam>;
+  /** RACING — season manufacturers (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/manufacturers` */
+  espnRacingSeasonManufacturers: Wrapper<Row[], EspnSeasonManufacturersParams & LeagueParam>;
+  /** RACING — season player (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/athletes/{athlete_id}` */
+  espnRacingSeasonPlayer: Wrapper<Row[], EspnSeasonAthleteParams & LeagueParam>;
+  /** RACING — season player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog` */
+  espnRacingSeasonPlayerEventlog: Wrapper<Row[], EspnSeasonAthleteEventlogParams & LeagueParam>;
+  /** RACING — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/athletes` */
+  espnRacingSeasonPlayers: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+  /** RACING — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/season` */
+  espnRacingSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** RACING — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons` */
+  espnRacingSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** RACING — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnRacingSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** RACING — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/types` */
+  espnRacingSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** RACING — season type standing (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/types/{season_type}/standings/{standings_id}` */
+  espnRacingSeasonTypeStanding: Wrapper<Row[], EspnSeasonTypeStandingParams & LeagueParam>;
+  /** RACING — season type standings (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/seasons/{season}/types/{season_type}/standings` */
+  espnRacingSeasonTypeStandings: Wrapper<Row[], EspnSeasonTypeStandingsParams & LeagueParam>;
+  /** RACING — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/racing/{league}/standings` */
+  espnRacingStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** RACING — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/teams` */
+  espnRacingTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** RACING — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/racing/{league}/teams` */
+  espnRacingTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** RACING — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/venues/{venue_id}` */
+  espnRacingVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** RACING — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/racing/leagues/{league}/venues` */
+  espnRacingVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
 }
 
 /** The generated wrappers of `sdv.recruiting` (and their deprecated pre-v4 names). */
@@ -24092,6 +24691,338 @@ export interface RecruitingWrappers {
   sports247UnrankedTransfers: Wrapper<Row[], RecruitingUnrankedTransfersParams>;
   /** Pre-v4 name of `recruitingYear`: forwards to it and warns once per process. @deprecated Renamed `recruitingYear` in v4. */
   sports247Year: Wrapper<Row[], RecruitingYearParams>;
+}
+
+/** The generated wrappers of `sdv.rugby` (and their deprecated pre-v4 names). */
+export interface RugbyWrappers {
+  /** RUGBY — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/groups` */
+  espn_rugby_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** RUGBY — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/franchises/{franchise_id}` */
+  espn_rugby_franchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+  /** RUGBY — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/franchises` */
+  espn_rugby_franchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+  /** RUGBY — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}` */
+  espn_rugby_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** RUGBY — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_rugby_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** RUGBY — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  espn_rugby_game_play: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+  /** RUGBY — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  espn_rugby_game_plays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+  /** RUGBY — game situation (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/situation` */
+  espn_rugby_game_situation: Wrapper<Row[], EspnEventSituationParams & LeagueParam>;
+  /** RUGBY — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_rugby_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** RUGBY — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_rugby_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** RUGBY — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espn_rugby_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** RUGBY — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  espn_rugby_game_team_roster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+  /** RUGBY — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espn_rugby_game_team_statistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** RUGBY — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_rugby_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** RUGBY — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events` */
+  espn_rugby_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** RUGBY — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}` */
+  espn_rugby_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** RUGBY — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/news` */
+  espn_rugby_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** RUGBY — position (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/positions/{position_id}` */
+  espn_rugby_position: Wrapper<Row[], EspnPositionParams & LeagueParam>;
+  /** RUGBY — positions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/positions` */
+  espn_rugby_positions: Wrapper<Row[], EspnPositionsParams & LeagueParam>;
+  /** RUGBY — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/scoreboard` */
+  espn_rugby_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** RUGBY — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espn_rugby_season_group: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** RUGBY — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espn_rugby_season_group_children: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** RUGBY — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espn_rugby_season_groups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** RUGBY — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}` */
+  espn_rugby_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** RUGBY — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/season` */
+  espn_rugby_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** RUGBY — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espn_rugby_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** RUGBY — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/teams` */
+  espn_rugby_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** RUGBY — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_rugby_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** RUGBY — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/types` */
+  espn_rugby_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** RUGBY — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons` */
+  espn_rugby_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** RUGBY — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/rugby/{league}/standings` */
+  espn_rugby_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** RUGBY — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/summary` */
+  espn_rugby_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** RUGBY — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/teams/{team_id}` */
+  espn_rugby_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** RUGBY — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/teams/{team_id}` */
+  espn_rugby_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** RUGBY — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/teams` */
+  espn_rugby_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** RUGBY — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/teams` */
+  espn_rugby_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** RUGBY — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/venues/{venue_id}` */
+  espn_rugby_venue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** RUGBY — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/venues` */
+  espn_rugby_venues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** RUGBY — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/groups` */
+  espnRugbyConferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** RUGBY — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/franchises/{franchise_id}` */
+  espnRugbyFranchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+  /** RUGBY — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/franchises` */
+  espnRugbyFranchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+  /** RUGBY — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}` */
+  espnRugbyGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** RUGBY — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnRugbyGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** RUGBY — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  espnRugbyGamePlay: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+  /** RUGBY — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  espnRugbyGamePlays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+  /** RUGBY — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events` */
+  espnRugbyGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** RUGBY — game situation (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/situation` */
+  espnRugbyGameSituation: Wrapper<Row[], EspnEventSituationParams & LeagueParam>;
+  /** RUGBY — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnRugbyGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** RUGBY — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnRugbyGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** RUGBY — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espnRugbyGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** RUGBY — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  espnRugbyGameTeamRoster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+  /** RUGBY — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnRugbyGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** RUGBY — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espnRugbyGameTeamStatistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** RUGBY — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}` */
+  espnRugbyLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** RUGBY — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/news` */
+  espnRugbyNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** RUGBY — position (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/positions/{position_id}` */
+  espnRugbyPosition: Wrapper<Row[], EspnPositionParams & LeagueParam>;
+  /** RUGBY — positions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/positions` */
+  espnRugbyPositions: Wrapper<Row[], EspnPositionsParams & LeagueParam>;
+  /** RUGBY — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/scoreboard` */
+  espnRugbyScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** RUGBY — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espnRugbySeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** RUGBY — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espnRugbySeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** RUGBY — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espnRugbySeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** RUGBY — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}` */
+  espnRugbySeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** RUGBY — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/season` */
+  espnRugbySeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** RUGBY — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons` */
+  espnRugbySeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** RUGBY — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espnRugbySeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** RUGBY — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/teams` */
+  espnRugbySeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** RUGBY — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnRugbySeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** RUGBY — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/seasons/{season}/types` */
+  espnRugbySeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** RUGBY — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/rugby/{league}/standings` */
+  espnRugbyStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** RUGBY — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/summary` */
+  espnRugbySummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** RUGBY — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/teams/{team_id}` */
+  espnRugbyTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** RUGBY — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/teams/{team_id}` */
+  espnRugbyTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** RUGBY — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/teams` */
+  espnRugbyTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** RUGBY — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby/{league}/teams` */
+  espnRugbyTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** RUGBY — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/venues/{venue_id}` */
+  espnRugbyVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** RUGBY — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/venues` */
+  espnRugbyVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+}
+
+/** The generated wrappers of `sdv.rugby_league` (and their deprecated pre-v4 names). */
+export interface RugbyLeagueWrappers {
+  /** RUGBY_LEAGUE — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/groups` */
+  espn_rugby_league_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** RUGBY_LEAGUE — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/franchises/{franchise_id}` */
+  espn_rugby_league_franchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+  /** RUGBY_LEAGUE — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/franchises` */
+  espn_rugby_league_franchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}` */
+  espn_rugby_league_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_rugby_league_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  espn_rugby_league_game_play: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  espn_rugby_league_game_plays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game situation (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/situation` */
+  espn_rugby_league_game_situation: Wrapper<Row[], EspnEventSituationParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_rugby_league_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_rugby_league_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espn_rugby_league_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  espn_rugby_league_game_team_roster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espn_rugby_league_game_team_statistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_rugby_league_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events` */
+  espn_rugby_league_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}` */
+  espn_rugby_league_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** RUGBY_LEAGUE — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/news` */
+  espn_rugby_league_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/athletes/{athlete_id}` */
+  espn_rugby_league_player_core: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** RUGBY_LEAGUE — position (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/positions/{position_id}` */
+  espn_rugby_league_position: Wrapper<Row[], EspnPositionParams & LeagueParam>;
+  /** RUGBY_LEAGUE — positions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/positions` */
+  espn_rugby_league_positions: Wrapper<Row[], EspnPositionsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/scoreboard` */
+  espn_rugby_league_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espn_rugby_league_season_group: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espn_rugby_league_season_group_children: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espn_rugby_league_season_groups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}` */
+  espn_rugby_league_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/athletes` */
+  espn_rugby_league_season_players: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/season` */
+  espn_rugby_league_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espn_rugby_league_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/teams` */
+  espn_rugby_league_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_rugby_league_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types` */
+  espn_rugby_league_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` */
+  espn_rugby_league_season_week: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season week games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events` */
+  espn_rugby_league_season_week_games: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/weeks` */
+  espn_rugby_league_season_weeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+  /** RUGBY_LEAGUE — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons` */
+  espn_rugby_league_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/rugby-league/{league}/standings` */
+  espn_rugby_league_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/summary` */
+  espn_rugby_league_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** RUGBY_LEAGUE — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/teams/{team_id}` */
+  espn_rugby_league_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** RUGBY_LEAGUE — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/teams/{team_id}` */
+  espn_rugby_league_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** RUGBY_LEAGUE — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/teams` */
+  espn_rugby_league_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** RUGBY_LEAGUE — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/teams` */
+  espn_rugby_league_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** RUGBY_LEAGUE — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/venues/{venue_id}` */
+  espn_rugby_league_venue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** RUGBY_LEAGUE — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/venues` */
+  espn_rugby_league_venues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** RUGBY_LEAGUE — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/groups` */
+  espnRugbyLeagueConferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** RUGBY_LEAGUE — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/franchises/{franchise_id}` */
+  espnRugbyLeagueFranchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+  /** RUGBY_LEAGUE — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/franchises` */
+  espnRugbyLeagueFranchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}` */
+  espnRugbyLeagueGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnRugbyLeagueGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  espnRugbyLeagueGamePlay: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  espnRugbyLeagueGamePlays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+  /** RUGBY_LEAGUE — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events` */
+  espnRugbyLeagueGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game situation (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/situation` */
+  espnRugbyLeagueGameSituation: Wrapper<Row[], EspnEventSituationParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnRugbyLeagueGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnRugbyLeagueGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espnRugbyLeagueGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  espnRugbyLeagueGameTeamRoster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnRugbyLeagueGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espnRugbyLeagueGameTeamStatistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}` */
+  espnRugbyLeagueLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** RUGBY_LEAGUE — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/news` */
+  espnRugbyLeagueNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/athletes/{athlete_id}` */
+  espnRugbyLeaguePlayerCore: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** RUGBY_LEAGUE — position (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/positions/{position_id}` */
+  espnRugbyLeaguePosition: Wrapper<Row[], EspnPositionParams & LeagueParam>;
+  /** RUGBY_LEAGUE — positions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/positions` */
+  espnRugbyLeaguePositions: Wrapper<Row[], EspnPositionsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/scoreboard` */
+  espnRugbyLeagueScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espnRugbyLeagueSeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espnRugbyLeagueSeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espnRugbyLeagueSeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}` */
+  espnRugbyLeagueSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/athletes` */
+  espnRugbyLeagueSeasonPlayers: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/season` */
+  espnRugbyLeagueSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** RUGBY_LEAGUE — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons` */
+  espnRugbyLeagueSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espnRugbyLeagueSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/teams` */
+  espnRugbyLeagueSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnRugbyLeagueSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types` */
+  espnRugbyLeagueSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` */
+  espnRugbyLeagueSeasonWeek: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season week games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/events` */
+  espnRugbyLeagueSeasonWeekGames: Wrapper<Row[], EspnSeasonWeekEventsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/seasons/{season}/types/{season_type}/weeks` */
+  espnRugbyLeagueSeasonWeeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+  /** RUGBY_LEAGUE — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/rugby-league/{league}/standings` */
+  espnRugbyLeagueStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** RUGBY_LEAGUE — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/summary` */
+  espnRugbyLeagueSummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** RUGBY_LEAGUE — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/teams/{team_id}` */
+  espnRugbyLeagueTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** RUGBY_LEAGUE — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/teams/{team_id}` */
+  espnRugbyLeagueTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** RUGBY_LEAGUE — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/teams` */
+  espnRugbyLeagueTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** RUGBY_LEAGUE — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/rugby-league/{league}/teams` */
+  espnRugbyLeagueTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** RUGBY_LEAGUE — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/venues/{venue_id}` */
+  espnRugbyLeagueVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** RUGBY_LEAGUE — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/rugby-league/leagues/{league}/venues` */
+  espnRugbyLeagueVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
 }
 
 /** The generated wrappers of `sdv.seriea` (and their deprecated pre-v4 names). */
@@ -25572,6 +26503,146 @@ export interface Sports247Wrappers {
   sports247TransferPortalTeamFeed: Wrapper<Sports247Sports247TransferPortalTeamFeedRow[], Sports247TransferPortalTeamFeedParams>;
   /** 247Sports RDB — transfers. `GET https://ipa.247sports.com/rdb/v1/transfers/` */
   sports247Transfers: Wrapper<Sports247Sports247TransfersRow[], Sports247TransfersParams>;
+}
+
+/** The generated wrappers of `sdv.tennis` (and their deprecated pre-v4 names). */
+export interface TennisWrappers {
+  /** TENNIS — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}` */
+  espn_tennis_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** TENNIS — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espn_tennis_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** TENNIS — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_tennis_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** TENNIS — game competitions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions` */
+  espn_tennis_game_competitions: Wrapper<Row[], EspnEventCompetitionsParams & LeagueParam>;
+  /** TENNIS — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_tennis_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** TENNIS — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_tennis_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** TENNIS — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espn_tennis_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** TENNIS — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  espn_tennis_game_team_roster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+  /** TENNIS — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_tennis_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** TENNIS — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events` */
+  espn_tennis_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** TENNIS — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}` */
+  espn_tennis_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** TENNIS — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/tennis/{league}/news` */
+  espn_tennis_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** TENNIS — player career stats (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/athletes/{athlete_id}/statistics[/{stat_type}]` */
+  espn_tennis_player_career_stats: Wrapper<Row[], EspnAthleteCareerStatsParams & LeagueParam>;
+  /** TENNIS — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/athletes/{athlete_id}` */
+  espn_tennis_player_core: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** TENNIS — player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/athletes/{athlete_id}/eventlog` */
+  espn_tennis_player_eventlog: Wrapper<Row[], EspnAthleteEventlogParams & LeagueParam>;
+  /** TENNIS — players index (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/athletes` */
+  espn_tennis_players_index: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
+  /** TENNIS — rankings (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/tennis/{league}/rankings` */
+  espn_tennis_rankings: Wrapper<Row[], EspnRankingsParams & LeagueParam>;
+  /** TENNIS — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/tennis/{league}/scoreboard` */
+  espn_tennis_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** TENNIS — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}` */
+  espn_tennis_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** TENNIS — season player (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/athletes/{athlete_id}` */
+  espn_tennis_season_player: Wrapper<Row[], EspnSeasonAthleteParams & LeagueParam>;
+  /** TENNIS — season player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog` */
+  espn_tennis_season_player_eventlog: Wrapper<Row[], EspnSeasonAthleteEventlogParams & LeagueParam>;
+  /** TENNIS — season player statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types/{season_type}/athletes/{athlete_id}/statistics` */
+  espn_tennis_season_player_statistics: Wrapper<Row[], EspnSeasonAthleteStatisticsParams & LeagueParam>;
+  /** TENNIS — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/athletes` */
+  espn_tennis_season_players: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+  /** TENNIS — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/season` */
+  espn_tennis_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** TENNIS — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_tennis_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** TENNIS — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types` */
+  espn_tennis_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** TENNIS — season week ranking (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings/{ranking_id}` */
+  espn_tennis_season_week_ranking: Wrapper<Row[], EspnSeasonWeekRankingParams & LeagueParam>;
+  /** TENNIS — season week rankings (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings` */
+  espn_tennis_season_week_rankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam>;
+  /** TENNIS — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons` */
+  espn_tennis_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** TENNIS — tournament (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments/{tournament_id}` */
+  espn_tennis_tournament: Wrapper<Row[], EspnTournamentParams & LeagueParam>;
+  /** TENNIS — tournament season (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments/{tournament_id}/seasons/{season}` */
+  espn_tennis_tournament_season: Wrapper<Row[], EspnTournamentSeasonParams & LeagueParam>;
+  /** TENNIS — tournament seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments/{tournament_id}/seasons` */
+  espn_tennis_tournament_seasons: Wrapper<Row[], EspnTournamentSeasonsParams & LeagueParam>;
+  /** TENNIS — tournaments (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments` */
+  espn_tennis_tournaments: Wrapper<Row[], EspnTournamentsParams & LeagueParam>;
+  /** TENNIS — tourschedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/tennis/{league}/tourschedule` */
+  espn_tennis_tourschedule: Wrapper<Row[], EspnTourscheduleParams & LeagueParam>;
+  /** TENNIS — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}` */
+  espnTennisGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** TENNIS — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espnTennisGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** TENNIS — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnTennisGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** TENNIS — game competitions (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions` */
+  espnTennisGameCompetitions: Wrapper<Row[], EspnEventCompetitionsParams & LeagueParam>;
+  /** TENNIS — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events` */
+  espnTennisGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** TENNIS — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnTennisGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** TENNIS — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnTennisGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** TENNIS — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espnTennisGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** TENNIS — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  espnTennisGameTeamRoster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+  /** TENNIS — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnTennisGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** TENNIS — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}` */
+  espnTennisLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** TENNIS — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/tennis/{league}/news` */
+  espnTennisNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** TENNIS — player career stats (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/athletes/{athlete_id}/statistics[/{stat_type}]` */
+  espnTennisPlayerCareerStats: Wrapper<Row[], EspnAthleteCareerStatsParams & LeagueParam>;
+  /** TENNIS — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/athletes/{athlete_id}` */
+  espnTennisPlayerCore: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** TENNIS — player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/athletes/{athlete_id}/eventlog` */
+  espnTennisPlayerEventlog: Wrapper<Row[], EspnAthleteEventlogParams & LeagueParam>;
+  /** TENNIS — players index (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/athletes` */
+  espnTennisPlayersIndex: Wrapper<Row[], EspnAthletesIndexParams & LeagueParam>;
+  /** TENNIS — rankings (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/tennis/{league}/rankings` */
+  espnTennisRankings: Wrapper<Row[], EspnRankingsParams & LeagueParam>;
+  /** TENNIS — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/tennis/{league}/scoreboard` */
+  espnTennisScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** TENNIS — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}` */
+  espnTennisSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** TENNIS — season player (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/athletes/{athlete_id}` */
+  espnTennisSeasonPlayer: Wrapper<Row[], EspnSeasonAthleteParams & LeagueParam>;
+  /** TENNIS — season player eventlog (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/athletes/{athlete_id}/eventlog` */
+  espnTennisSeasonPlayerEventlog: Wrapper<Row[], EspnSeasonAthleteEventlogParams & LeagueParam>;
+  /** TENNIS — season players (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/athletes` */
+  espnTennisSeasonPlayers: Wrapper<Row[], EspnSeasonAthletesParams & LeagueParam>;
+  /** TENNIS — season player statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types/{season_type}/athletes/{athlete_id}/statistics` */
+  espnTennisSeasonPlayerStatistics: Wrapper<Row[], EspnSeasonAthleteStatisticsParams & LeagueParam>;
+  /** TENNIS — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/season` */
+  espnTennisSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** TENNIS — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons` */
+  espnTennisSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** TENNIS — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnTennisSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** TENNIS — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types` */
+  espnTennisSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** TENNIS — season week ranking (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings/{ranking_id}` */
+  espnTennisSeasonWeekRanking: Wrapper<Row[], EspnSeasonWeekRankingParams & LeagueParam>;
+  /** TENNIS — season week rankings (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings` */
+  espnTennisSeasonWeekRankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam>;
+  /** TENNIS — tournament (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments/{tournament_id}` */
+  espnTennisTournament: Wrapper<Row[], EspnTournamentParams & LeagueParam>;
+  /** TENNIS — tournaments (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments` */
+  espnTennisTournaments: Wrapper<Row[], EspnTournamentsParams & LeagueParam>;
+  /** TENNIS — tournament season (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments/{tournament_id}/seasons/{season}` */
+  espnTennisTournamentSeason: Wrapper<Row[], EspnTournamentSeasonParams & LeagueParam>;
+  /** TENNIS — tournament seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/tennis/leagues/{league}/tournaments/{tournament_id}/seasons` */
+  espnTennisTournamentSeasons: Wrapper<Row[], EspnTournamentSeasonsParams & LeagueParam>;
+  /** TENNIS — tourschedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/tennis/{league}/tourschedule` */
+  espnTennisTourschedule: Wrapper<Row[], EspnTourscheduleParams & LeagueParam>;
 }
 
 /** The generated wrappers of `sdv.torvik` (and their deprecated pre-v4 names). */
@@ -27524,6 +28595,290 @@ export interface UflWrappers {
   espnUflVenue: Wrapper<Row[], EspnVenueParams>;
   /** UFL — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/football/leagues/ufl/venues` */
   espnUflVenues: Wrapper<Row[], EspnVenuesParams>;
+}
+
+/** The generated wrappers of `sdv.venues` (and their deprecated pre-v4 names). */
+export interface VenuesWrappers {
+}
+
+/** The generated wrappers of `sdv.volleyball` (and their deprecated pre-v4 names). */
+export interface VolleyballWrappers {
+  /** VOLLEYBALL — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/groups` */
+  espn_volleyball_conferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** VOLLEYBALL — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/franchises/{franchise_id}` */
+  espn_volleyball_franchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+  /** VOLLEYBALL — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/franchises` */
+  espn_volleyball_franchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+  /** VOLLEYBALL — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}` */
+  espn_volleyball_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** VOLLEYBALL — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espn_volleyball_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** VOLLEYBALL — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_volleyball_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** VOLLEYBALL — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  espn_volleyball_game_play: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+  /** VOLLEYBALL — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  espn_volleyball_game_plays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+  /** VOLLEYBALL — game situation (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/situation` */
+  espn_volleyball_game_situation: Wrapper<Row[], EspnEventSituationParams & LeagueParam>;
+  /** VOLLEYBALL — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_volleyball_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** VOLLEYBALL — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_volleyball_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** VOLLEYBALL — game team leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/leaders` */
+  espn_volleyball_game_team_leaders: Wrapper<Row[], EspnEventCompetitorLeadersParams & LeagueParam>;
+  /** VOLLEYBALL — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espn_volleyball_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** VOLLEYBALL — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  espn_volleyball_game_team_roster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+  /** VOLLEYBALL — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espn_volleyball_game_team_statistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** VOLLEYBALL — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_volleyball_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** VOLLEYBALL — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events` */
+  espn_volleyball_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** VOLLEYBALL — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}` */
+  espn_volleyball_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** VOLLEYBALL — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/news` */
+  espn_volleyball_news: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** VOLLEYBALL — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/athletes/{athlete_id}` */
+  espn_volleyball_player_core: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** VOLLEYBALL — player overview (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/volleyball/{league}/athletes/{athlete_id}/overview` */
+  espn_volleyball_player_overview: Wrapper<Row[], EspnAthleteOverviewParams & LeagueParam>;
+  /** VOLLEYBALL — rankings (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/rankings` */
+  espn_volleyball_rankings: Wrapper<Row[], EspnRankingsParams & LeagueParam>;
+  /** VOLLEYBALL — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/scoreboard` */
+  espn_volleyball_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** VOLLEYBALL — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espn_volleyball_season_group: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** VOLLEYBALL — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espn_volleyball_season_group_children: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** VOLLEYBALL — season group teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/teams` */
+  espn_volleyball_season_group_teams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam>;
+  /** VOLLEYBALL — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espn_volleyball_season_groups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** VOLLEYBALL — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}` */
+  espn_volleyball_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** VOLLEYBALL — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/season` */
+  espn_volleyball_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** VOLLEYBALL — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espn_volleyball_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** VOLLEYBALL — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/teams` */
+  espn_volleyball_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** VOLLEYBALL — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_volleyball_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** VOLLEYBALL — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types` */
+  espn_volleyball_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** VOLLEYBALL — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` */
+  espn_volleyball_season_week: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
+  /** VOLLEYBALL — season week rankings (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings` */
+  espn_volleyball_season_week_rankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam>;
+  /** VOLLEYBALL — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/weeks` */
+  espn_volleyball_season_weeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+  /** VOLLEYBALL — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons` */
+  espn_volleyball_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** VOLLEYBALL — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/volleyball/{league}/standings` */
+  espn_volleyball_standings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** VOLLEYBALL — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/summary` */
+  espn_volleyball_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** VOLLEYBALL — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/teams/{team_id}` */
+  espn_volleyball_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** VOLLEYBALL — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/teams/{team_id}` */
+  espn_volleyball_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** VOLLEYBALL — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/teams/{team_id}/schedule` */
+  espn_volleyball_team_schedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** VOLLEYBALL — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/teams` */
+  espn_volleyball_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** VOLLEYBALL — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/teams` */
+  espn_volleyball_teams_site: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** VOLLEYBALL — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/venues/{venue_id}` */
+  espn_volleyball_venue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** VOLLEYBALL — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/venues` */
+  espn_volleyball_venues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+  /** VOLLEYBALL — conferences (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/groups` */
+  espnVolleyballConferences: Wrapper<Row[], EspnConferencesParams & LeagueParam>;
+  /** VOLLEYBALL — franchise (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/franchises/{franchise_id}` */
+  espnVolleyballFranchise: Wrapper<Row[], EspnFranchiseParams & LeagueParam>;
+  /** VOLLEYBALL — franchises (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/franchises` */
+  espnVolleyballFranchises: Wrapper<Row[], EspnFranchisesParams & LeagueParam>;
+  /** VOLLEYBALL — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}` */
+  espnVolleyballGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** VOLLEYBALL — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espnVolleyballGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** VOLLEYBALL — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnVolleyballGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** VOLLEYBALL — game play (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}` */
+  espnVolleyballGamePlay: Wrapper<Row[], EspnEventPlayParams & LeagueParam>;
+  /** VOLLEYBALL — game plays (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/plays` */
+  espnVolleyballGamePlays: Wrapper<Row[], EspnEventPlaysParams & LeagueParam>;
+  /** VOLLEYBALL — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events` */
+  espnVolleyballGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** VOLLEYBALL — game situation (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/situation` */
+  espnVolleyballGameSituation: Wrapper<Row[], EspnEventSituationParams & LeagueParam>;
+  /** VOLLEYBALL — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnVolleyballGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** VOLLEYBALL — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnVolleyballGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** VOLLEYBALL — game team leaders (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/leaders` */
+  espnVolleyballGameTeamLeaders: Wrapper<Row[], EspnEventCompetitorLeadersParams & LeagueParam>;
+  /** VOLLEYBALL — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espnVolleyballGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** VOLLEYBALL — game team roster (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/roster` */
+  espnVolleyballGameTeamRoster: Wrapper<Row[], EspnEventCompetitorRosterParams & LeagueParam>;
+  /** VOLLEYBALL — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnVolleyballGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** VOLLEYBALL — game team statistics (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics` */
+  espnVolleyballGameTeamStatistics: Wrapper<Row[], EspnEventCompetitorStatisticsParams & LeagueParam>;
+  /** VOLLEYBALL — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}` */
+  espnVolleyballLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** VOLLEYBALL — news (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/news` */
+  espnVolleyballNews: Wrapper<Row[], EspnNewsParams & LeagueParam>;
+  /** VOLLEYBALL — player core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/athletes/{athlete_id}` */
+  espnVolleyballPlayerCore: Wrapper<Row[], EspnAthleteCoreParams & LeagueParam>;
+  /** VOLLEYBALL — player overview (ESPN site.web.api.espn.com (web v3)). `GET https://site.web.api.espn.com/apis/common/v3/sports/volleyball/{league}/athletes/{athlete_id}/overview` */
+  espnVolleyballPlayerOverview: Wrapper<Row[], EspnAthleteOverviewParams & LeagueParam>;
+  /** VOLLEYBALL — rankings (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/rankings` */
+  espnVolleyballRankings: Wrapper<Row[], EspnRankingsParams & LeagueParam>;
+  /** VOLLEYBALL — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/scoreboard` */
+  espnVolleyballScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** VOLLEYBALL — season group (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}` */
+  espnVolleyballSeasonGroup: Wrapper<Row[], EspnSeasonGroupParams & LeagueParam>;
+  /** VOLLEYBALL — season group children (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/children` */
+  espnVolleyballSeasonGroupChildren: Wrapper<Row[], EspnSeasonGroupChildrenParams & LeagueParam>;
+  /** VOLLEYBALL — season groups (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/groups` */
+  espnVolleyballSeasonGroups: Wrapper<Row[], EspnSeasonGroupsParams & LeagueParam>;
+  /** VOLLEYBALL — season group teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/groups/{group_id}/teams` */
+  espnVolleyballSeasonGroupTeams: Wrapper<Row[], EspnSeasonGroupTeamsParams & LeagueParam>;
+  /** VOLLEYBALL — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}` */
+  espnVolleyballSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** VOLLEYBALL — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/season` */
+  espnVolleyballSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** VOLLEYBALL — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons` */
+  espnVolleyballSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** VOLLEYBALL — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espnVolleyballSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** VOLLEYBALL — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/teams` */
+  espnVolleyballSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** VOLLEYBALL — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnVolleyballSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** VOLLEYBALL — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types` */
+  espnVolleyballSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** VOLLEYBALL — season week (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}` */
+  espnVolleyballSeasonWeek: Wrapper<Row[], EspnSeasonWeekParams & LeagueParam>;
+  /** VOLLEYBALL — season week rankings (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/weeks/{week}/rankings` */
+  espnVolleyballSeasonWeekRankings: Wrapper<Row[], EspnSeasonWeekRankingsParams & LeagueParam>;
+  /** VOLLEYBALL — season weeks (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/seasons/{season}/types/{season_type}/weeks` */
+  espnVolleyballSeasonWeeks: Wrapper<Row[], EspnSeasonWeeksParams & LeagueParam>;
+  /** VOLLEYBALL — standings (ESPN site.api.espn.com (v2)). `GET https://site.api.espn.com/apis/v2/sports/volleyball/{league}/standings` */
+  espnVolleyballStandings: Wrapper<Row[], EspnStandingsParams & LeagueParam>;
+  /** VOLLEYBALL — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/summary` */
+  espnVolleyballSummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** VOLLEYBALL — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/teams/{team_id}` */
+  espnVolleyballTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** VOLLEYBALL — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/teams/{team_id}` */
+  espnVolleyballTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** VOLLEYBALL — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/teams/{team_id}/schedule` */
+  espnVolleyballTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** VOLLEYBALL — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/teams` */
+  espnVolleyballTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** VOLLEYBALL — teams site (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/volleyball/{league}/teams` */
+  espnVolleyballTeamsSite: Wrapper<Row[], EspnTeamsSiteParams & LeagueParam>;
+  /** VOLLEYBALL — venue (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/venues/{venue_id}` */
+  espnVolleyballVenue: Wrapper<Row[], EspnVenueParams & LeagueParam>;
+  /** VOLLEYBALL — venues (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/volleyball/leagues/{league}/venues` */
+  espnVolleyballVenues: Wrapper<Row[], EspnVenuesParams & LeagueParam>;
+}
+
+/** The generated wrappers of `sdv.water_polo` (and their deprecated pre-v4 names). */
+export interface WaterPoloWrappers {
+  /** WATER_POLO — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}` */
+  espn_water_polo_game: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** WATER_POLO — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espn_water_polo_game_broadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** WATER_POLO — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espn_water_polo_game_competition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** WATER_POLO — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espn_water_polo_game_status: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** WATER_POLO — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espn_water_polo_game_team: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** WATER_POLO — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espn_water_polo_game_team_linescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** WATER_POLO — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espn_water_polo_game_teams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** WATER_POLO — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events` */
+  espn_water_polo_games: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** WATER_POLO — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}` */
+  espn_water_polo_league_root: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** WATER_POLO — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/water-polo/{league}/scoreboard` */
+  espn_water_polo_scoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** WATER_POLO — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons/{season}` */
+  espn_water_polo_season_info: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** WATER_POLO — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/season` */
+  espn_water_polo_season_pointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** WATER_POLO — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espn_water_polo_season_team: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** WATER_POLO — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons/{season}/teams` */
+  espn_water_polo_season_teams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** WATER_POLO — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espn_water_polo_season_type: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** WATER_POLO — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons/{season}/types` */
+  espn_water_polo_season_types: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** WATER_POLO — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons` */
+  espn_water_polo_seasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** WATER_POLO — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/water-polo/{league}/summary` */
+  espn_water_polo_summary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** WATER_POLO — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/water-polo/{league}/teams/{team_id}` */
+  espn_water_polo_team: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** WATER_POLO — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/teams/{team_id}` */
+  espn_water_polo_team_core: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** WATER_POLO — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/water-polo/{league}/teams/{team_id}/schedule` */
+  espn_water_polo_team_schedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** WATER_POLO — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/teams` */
+  espn_water_polo_teams_core: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
+  /** WATER_POLO — game (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}` */
+  espnWaterPoloGame: Wrapper<Row[], EspnEventParams & LeagueParam>;
+  /** WATER_POLO — game broadcasts (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts` */
+  espnWaterPoloGameBroadcasts: Wrapper<Row[], EspnEventBroadcastsParams & LeagueParam>;
+  /** WATER_POLO — game competition (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}` */
+  espnWaterPoloGameCompetition: Wrapper<Row[], EspnEventCompetitionParams & LeagueParam>;
+  /** WATER_POLO — games (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events` */
+  espnWaterPoloGames: Wrapper<Row[], EspnEventsParams & LeagueParam>;
+  /** WATER_POLO — game status (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}/status` */
+  espnWaterPoloGameStatus: Wrapper<Row[], EspnEventStatusParams & LeagueParam>;
+  /** WATER_POLO — game team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}` */
+  espnWaterPoloGameTeam: Wrapper<Row[], EspnEventCompetitorParams & LeagueParam>;
+  /** WATER_POLO — game team linescores (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores` */
+  espnWaterPoloGameTeamLinescores: Wrapper<Row[], EspnEventCompetitorLinescoresParams & LeagueParam>;
+  /** WATER_POLO — game teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/events/{event_id}/competitions/{cid}/competitors` */
+  espnWaterPoloGameTeams: Wrapper<Row[], EspnEventCompetitorsParams & LeagueParam>;
+  /** WATER_POLO — league root (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}` */
+  espnWaterPoloLeagueRoot: Wrapper<Row[], EspnLeagueRootParams & LeagueParam>;
+  /** WATER_POLO — scoreboard (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/water-polo/{league}/scoreboard` */
+  espnWaterPoloScoreboard: Wrapper<Row[], EspnScoreboardParams & LeagueParam>;
+  /** WATER_POLO — season info (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons/{season}` */
+  espnWaterPoloSeasonInfo: Wrapper<Row[], EspnSeasonInfoParams & LeagueParam>;
+  /** WATER_POLO — season pointer (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/season` */
+  espnWaterPoloSeasonPointer: Wrapper<Row[], EspnSeasonPointerParams & LeagueParam>;
+  /** WATER_POLO — seasons (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons` */
+  espnWaterPoloSeasons: Wrapper<Row[], EspnSeasonsParams & LeagueParam>;
+  /** WATER_POLO — season team (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons/{season}/teams/{team_id}` */
+  espnWaterPoloSeasonTeam: Wrapper<Row[], EspnSeasonTeamParams & LeagueParam>;
+  /** WATER_POLO — season teams (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons/{season}/teams` */
+  espnWaterPoloSeasonTeams: Wrapper<Row[], EspnSeasonTeamsParams & LeagueParam>;
+  /** WATER_POLO — season type (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons/{season}/types/{season_type}` */
+  espnWaterPoloSeasonType: Wrapper<Row[], EspnSeasonTypeParams & LeagueParam>;
+  /** WATER_POLO — season types (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/seasons/{season}/types` */
+  espnWaterPoloSeasonTypes: Wrapper<Row[], EspnSeasonTypesParams & LeagueParam>;
+  /** WATER_POLO — summary (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/water-polo/{league}/summary` */
+  espnWaterPoloSummary: SectionedWrapper<ParsedTables, {}, EspnSummaryParams & LeagueParam>;
+  /** WATER_POLO — team (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/water-polo/{league}/teams/{team_id}` */
+  espnWaterPoloTeam: Wrapper<Row[], EspnTeamParams & LeagueParam>;
+  /** WATER_POLO — team core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/teams/{team_id}` */
+  espnWaterPoloTeamCore: Wrapper<Row[], EspnTeamCoreParams & LeagueParam>;
+  /** WATER_POLO — team schedule (ESPN site.api.espn.com). `GET https://site.api.espn.com/apis/site/v2/sports/water-polo/{league}/teams/{team_id}/schedule` */
+  espnWaterPoloTeamSchedule: Wrapper<Row[], EspnTeamScheduleParams & LeagueParam>;
+  /** WATER_POLO — teams core (ESPN sports.core.api.espn.com (core v2)). `GET https://sports.core.api.espn.com/v2/sports/water-polo/leagues/{league}/teams` */
+  espnWaterPoloTeamsCore: Wrapper<Row[], EspnTeamsCoreParams & LeagueParam>;
 }
 
 /** The generated wrappers of `sdv.wbb` (and their deprecated pre-v4 names). */
@@ -32333,13 +33688,13 @@ export interface YahooWrappers {
   /** Pre-v4 name of `yahoo_teams_basic`: forwards to it and warns once per process. @deprecated Renamed `yahoo_teams_basic` in v4. */
   yahoo_shangrila_teams_basic: Wrapper<Row[], YahooTeamsBasicParams>;
   /** Pre-v4 name of `yahoo_tennis_matches_by_date`: forwards to it and warns once per process. @deprecated Renamed `yahoo_tennis_matches_by_date` in v4. */
-  yahoo_shangrila_tennis_matches_by_date: Wrapper<Row[], YahooTennisMatchesByDateParams>;
+  yahoo_shangrila_tennis_matches_by_date: Wrapper<YahooTennisMatchesByDateRow[], YahooTennisMatchesByDateParams>;
   /** Pre-v4 name of `yahoo_tennis_tournament`: forwards to it and warns once per process. @deprecated Renamed `yahoo_tennis_tournament` in v4. */
-  yahoo_shangrila_tennis_tournament: Wrapper<Row[], YahooTennisTournamentParams>;
+  yahoo_shangrila_tennis_tournament: Wrapper<YahooTennisTournamentRow[], YahooTennisTournamentParams>;
   /** Pre-v4 name of `yahoo_tennis_tournaments`: forwards to it and warns once per process. @deprecated Renamed `yahoo_tennis_tournaments` in v4. */
   yahoo_shangrila_tennis_tournaments: Wrapper<Row[], YahooTennisTournamentsParams>;
   /** Pre-v4 name of `yahoo_tennis_tournaments_by_date`: forwards to it and warns once per process. @deprecated Renamed `yahoo_tennis_tournaments_by_date` in v4. */
-  yahoo_shangrila_tennis_tournaments_by_date: Wrapper<Row[], YahooTennisTournamentsByDateParams>;
+  yahoo_shangrila_tennis_tournaments_by_date: Wrapper<YahooTennisTournamentsByDateRow[], YahooTennisTournamentsByDateParams>;
   /** Pre-v4 name of `yahoo_trending_event_ids`: forwards to it and warns once per process. @deprecated Renamed `yahoo_trending_event_ids` in v4. */
   yahoo_shangrila_trending_event_ids: Wrapper<Row[], YahooTrendingEventIdsParams>;
   /** Pre-v4 name of `yahoo_trending_game_ids`: forwards to it and warns once per process. @deprecated Renamed `yahoo_trending_game_ids` in v4. */
@@ -32361,13 +33716,13 @@ export interface YahooWrappers {
   /** Yahoo Sports — teams basic. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/teamsBasic` */
   yahoo_teams_basic: Wrapper<Row[], YahooTeamsBasicParams>;
   /** Yahoo Sports — tennis matches by date. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisMatchesByDate` */
-  yahoo_tennis_matches_by_date: Wrapper<Row[], YahooTennisMatchesByDateParams>;
+  yahoo_tennis_matches_by_date: Wrapper<YahooTennisMatchesByDateRow[], YahooTennisMatchesByDateParams>;
   /** Yahoo Sports — tennis tournament. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournament` */
-  yahoo_tennis_tournament: Wrapper<Row[], YahooTennisTournamentParams>;
+  yahoo_tennis_tournament: Wrapper<YahooTennisTournamentRow[], YahooTennisTournamentParams>;
   /** Yahoo Sports — tennis tournaments. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournaments` */
   yahoo_tennis_tournaments: Wrapper<Row[], YahooTennisTournamentsParams>;
   /** Yahoo Sports — tennis tournaments by date. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournamentsByDate` */
-  yahoo_tennis_tournaments_by_date: Wrapper<Row[], YahooTennisTournamentsByDateParams>;
+  yahoo_tennis_tournaments_by_date: Wrapper<YahooTennisTournamentsByDateRow[], YahooTennisTournamentsByDateParams>;
   /** Yahoo Sports — trending event ids. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/trendingEventIds` */
   yahoo_trending_event_ids: Wrapper<Row[], YahooTrendingEventIdsParams>;
   /** Yahoo Sports — trending game ids. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/trendingGameIds` */
@@ -32761,13 +34116,13 @@ export interface YahooWrappers {
   /** Pre-v4 name of `yahooTeamTransactions`: forwards to it and warns once per process. @deprecated Renamed `yahooTeamTransactions` in v4. */
   yahooShangrilaTeamTransactions: Wrapper<Row[], YahooTeamTransactionsParams>;
   /** Pre-v4 name of `yahooTennisMatchesByDate`: forwards to it and warns once per process. @deprecated Renamed `yahooTennisMatchesByDate` in v4. */
-  yahooShangrilaTennisMatchesByDate: Wrapper<Row[], YahooTennisMatchesByDateParams>;
+  yahooShangrilaTennisMatchesByDate: Wrapper<YahooTennisMatchesByDateRow[], YahooTennisMatchesByDateParams>;
   /** Pre-v4 name of `yahooTennisTournament`: forwards to it and warns once per process. @deprecated Renamed `yahooTennisTournament` in v4. */
-  yahooShangrilaTennisTournament: Wrapper<Row[], YahooTennisTournamentParams>;
+  yahooShangrilaTennisTournament: Wrapper<YahooTennisTournamentRow[], YahooTennisTournamentParams>;
   /** Pre-v4 name of `yahooTennisTournaments`: forwards to it and warns once per process. @deprecated Renamed `yahooTennisTournaments` in v4. */
   yahooShangrilaTennisTournaments: Wrapper<Row[], YahooTennisTournamentsParams>;
   /** Pre-v4 name of `yahooTennisTournamentsByDate`: forwards to it and warns once per process. @deprecated Renamed `yahooTennisTournamentsByDate` in v4. */
-  yahooShangrilaTennisTournamentsByDate: Wrapper<Row[], YahooTennisTournamentsByDateParams>;
+  yahooShangrilaTennisTournamentsByDate: Wrapper<YahooTennisTournamentsByDateRow[], YahooTennisTournamentsByDateParams>;
   /** Pre-v4 name of `yahooTrendingEventIds`: forwards to it and warns once per process. @deprecated Renamed `yahooTrendingEventIds` in v4. */
   yahooShangrilaTrendingEventIds: Wrapper<Row[], YahooTrendingEventIdsParams>;
   /** Pre-v4 name of `yahooTrendingGameIds`: forwards to it and warns once per process. @deprecated Renamed `yahooTrendingGameIds` in v4. */
@@ -32789,13 +34144,13 @@ export interface YahooWrappers {
   /** Yahoo Sports — team transactions. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/teamTransactions` */
   yahooTeamTransactions: Wrapper<Row[], YahooTeamTransactionsParams>;
   /** Yahoo Sports — tennis matches by date. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisMatchesByDate` */
-  yahooTennisMatchesByDate: Wrapper<Row[], YahooTennisMatchesByDateParams>;
+  yahooTennisMatchesByDate: Wrapper<YahooTennisMatchesByDateRow[], YahooTennisMatchesByDateParams>;
   /** Yahoo Sports — tennis tournament. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournament` */
-  yahooTennisTournament: Wrapper<Row[], YahooTennisTournamentParams>;
+  yahooTennisTournament: Wrapper<YahooTennisTournamentRow[], YahooTennisTournamentParams>;
   /** Yahoo Sports — tennis tournaments. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournaments` */
   yahooTennisTournaments: Wrapper<Row[], YahooTennisTournamentsParams>;
   /** Yahoo Sports — tennis tournaments by date. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/tennisTournamentsByDate` */
-  yahooTennisTournamentsByDate: Wrapper<Row[], YahooTennisTournamentsByDateParams>;
+  yahooTennisTournamentsByDate: Wrapper<YahooTennisTournamentsByDateRow[], YahooTennisTournamentsByDateParams>;
   /** Yahoo Sports — trending event ids. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/trendingEventIds` */
   yahooTrendingEventIds: Wrapper<Row[], YahooTrendingEventIdsParams>;
   /** Yahoo Sports — trending game ids. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/trendingGameIds` */
@@ -32806,6 +34161,8 @@ export interface YahooWrappers {
 export interface GeneratedNamespaces {
   /** `sdv.asa`. */
   asa: AsaWrappers;
+  /** `sdv.australian_football`. */
+  australian_football: AustralianFootballWrappers;
   /** `sdv.bundesliga`. */
   bundesliga: BundesligaWrappers;
   /** `sdv.cbs`. */
@@ -32824,6 +34181,8 @@ export interface GeneratedNamespaces {
   epl: EplWrappers;
   /** `sdv.fiba`. */
   fiba: FibaWrappers;
+  /** `sdv.field_hockey`. */
+  field_hockey: FieldHockeyWrappers;
   /** `sdv.fox`. */
   fox: FoxWrappers;
   /** `sdv.golf`. */
@@ -32846,6 +34205,8 @@ export interface GeneratedNamespaces {
   mlb: MlbWrappers & typeof loaders_mlb;
   /** `sdv.mls`. */
   mls: MlsWrappers;
+  /** `sdv.mma`. */
+  mma: MmaWrappers;
   /** `sdv.nba`. */
   nba: NbaWrappers & typeof loaders_nba;
   /** `sdv.nbagl`. */
@@ -32880,14 +34241,22 @@ export interface GeneratedNamespaces {
   on3: On3Wrappers;
   /** `sdv.pwhl`. */
   pwhl: PwhlWrappers & typeof loaders_pwhl;
+  /** `sdv.racing`. */
+  racing: RacingWrappers;
   /** `sdv.recruiting`. */
   recruiting: RecruitingWrappers;
+  /** `sdv.rugby`. */
+  rugby: RugbyWrappers;
+  /** `sdv.rugby_league`. */
+  rugby_league: RugbyLeagueWrappers;
   /** `sdv.seriea`. */
   seriea: SerieaWrappers;
   /** `sdv.soccer`. */
-  soccer: SoccerWrappers;
+  soccer: SoccerWrappers & typeof loaders_soccer;
   /** `sdv.sports247`. */
   sports247: Sports247Wrappers;
+  /** `sdv.tennis`. */
+  tennis: TennisWrappers;
   /** `sdv.torvik`. */
   torvik: TorvikWrappers;
   /** `sdv.ucl`. */
@@ -32896,6 +34265,12 @@ export interface GeneratedNamespaces {
   uel: UelWrappers;
   /** `sdv.ufl`. */
   ufl: UflWrappers;
+  /** `sdv.venues`. */
+  venues: VenuesWrappers & typeof loaders_venues;
+  /** `sdv.volleyball`. */
+  volleyball: VolleyballWrappers;
+  /** `sdv.water_polo`. */
+  water_polo: WaterPoloWrappers;
   /** `sdv.wbb`. */
   wbb: WbbWrappers & typeof loaders_wbb;
   /** `sdv.wc`. */
