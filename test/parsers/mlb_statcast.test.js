@@ -218,6 +218,21 @@ describe('parsers/mlb_statcast: parse_mlb_statcast_html_leaderboard (HTML-embedd
     rows[0].should.have.property('value_runs', 7); // nested flatten value.runs -> value_runs
   });
 
+  it('types text columns as sdv-py _numeric_text does: "" is null, any other text leaves the column as read', () => {
+    const col = (name, ...cells) =>
+      parse_mlb_statcast_html_leaderboard(`<script>const data = ${JSON.stringify(cells.map((v) => ({ [name]: v })))};</script>`).map((r) => r[name]);
+    // expected values: sdv-py parse_mlb_statcast_html_leaderboard at the vendor pin
+    col('index_hr', '105', '').should.eql([105, null]);
+    col('index_hr', ' 105 ', '98.5').should.eql([105, 98.5]);
+    col('index_hr', '105', null).should.eql([105, null]);
+    col('index_hr', '', '').should.eql([null, null]);
+    col('index_hr', '105', '  ').should.eql(['105', '  ']);
+    col('index_hr', ' ', ' ').should.eql([' ', ' ']);
+    col('index_hr', '105', 'NA').should.eql(['105', 'NA']);
+    col('venue_id', '3', '').should.eql(['3', null]); // the v4 id rule: ids stay strings
+    col('venue_id', '3', '  ').should.eql(['3', '  ']);
+  });
+
   it('returns [] when no data array is present / input not a string', () => {
     parse_mlb_statcast_html_leaderboard('<html>no script here</html>').should.eql([]);
     parse_mlb_statcast_html_leaderboard('').should.eql([]);

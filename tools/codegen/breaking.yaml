@@ -291,3 +291,21 @@ entries:
       bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as
       data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`).
     changelog_anchor: an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror
+  - version: Unreleased
+    surface: flat:yahoo
+    title: "Yahoo tennis and golf tournament calls parsed: matches and events, not wrapper rows"
+    note: >-
+      One row per match for `yahoo_tennis_matches_by_date`, `yahoo_tennis_tournament` and `yahoo_tennis_tournaments_by_date` (they gave one row per tournament, matches as JSON text), and the tournament itself for `yahoo_playbook_golf_tournament` (it gave a stat definition). Mirrors sdv-py #1879 and #1881. Raw mode is unchanged.
+    changelog_anchor: yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows
+  - version: Unreleased
+    surface: [flat:asa, flat:mls_api, flat:nwsl_api]
+    title: "Five row types of ASA, MLS and NWSL are renamed after their table"
+    note: >-
+      TypeScript only; the rows do not change. `AsaPlayersGoalsAddedRow` and `AsaTeamsGoalsAddedRow` end in `SummaryRow`, `MlsApiMatchRow` is `MlsApiMatchMatchInformationRow`, `MlsApiStandingsRow` is `MlsApiStandingsEntriesRow` and `NwslApiMatchLineupsRow` is `NwslApiMatchLineupsPlayersRow`.
+    changelog_anchor: five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table
+  - version: Unreleased
+    surface: flat:mlb_statcast
+    title: "Baseball Savant park factors: counts and indexes are numbers, not text"
+    note: >-
+      `mlb_statcast_leaderboard_park_factors({ parsed: true })` returns `n_pa`, `index_*` and `key_*` year columns as numbers (they were text, as the page writes them); an empty cell is `null`. Mirrors sdv-py #1879. Ids and raw mode are unchanged.
+    changelog_anchor: baseball-savant-park-factors-counts-and-indexes-are-numbers-not-text

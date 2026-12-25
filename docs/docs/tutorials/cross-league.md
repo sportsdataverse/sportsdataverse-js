@@ -166,17 +166,17 @@ Output of `node examples/13_discover_and_utilities.mjs` (offline, against the co
 ## Largest namespaces (functionCount)
 | namespace | functions |
 | --------- | --------- |
-| sdv.mlb   | 420       |
-| sdv.nba   | 382       |
+| sdv.mlb   | 448       |
+| sdv.nba   | 386       |
 | sdv.nhl   | 374       |
-| sdv.nfl   | 356       |
-| sdv.wnba  | 340       |
+| sdv.nfl   | 357       |
+| sdv.wnba  | 343       |
 | sdv.cfb   | 292       |
-| sdv.mbb   | 259       |
-| sdv.wbb   | 227       |
+| sdv.mbb   | 264       |
+| sdv.wbb   | 231       |
 | sdv.yahoo | 214       |
 | sdv.cbs   | 180       |
-(55 rows, first 10 shown)
+(64 rows, first 10 shown)
 
 ## sdv.nhl functions matching "shot" (11)
 | name                       |
@@ -198,7 +198,7 @@ Output of `node examples/13_discover_and_utilities.mjs` (offline, against the co
 | -- | ------------ | -------------- | ------ | -------------- |
 | 2  | BOS          | Boston Celtics | 008348 | boston-celtics |
 (1 rows, all shown)
-PARSERS: 136 flat parsers registered; parseEndpoint('espn', 'scoreboard', raw) â†’ 10 rows, 50 columns
+PARSERS: 137 flat parsers registered; parseEndpoint('espn', 'scoreboard', raw) â†’ 10 rows, 50 columns
 
 ## parseEndpoint("espn", "scoreboard", raw) on a saved payload
 | game_id   | short_name | status_type_description | home_score | away_score |
@@ -209,7 +209,7 @@ PARSERS: 136 flat parsers registered; parseEndpoint('espn', 'scoreboard', raw) â
 | 401704874 | NO @ NY    | Final                   | 118        | 85         |
 (10 rows, first 4 shown)
 
-## LEAGUES (42 entries)
+## LEAGUES (52 entries)
 | prefix       | sport      | league                     | scopes    |
 | ------------ | ---------- | -------------------------- | --------- |
 | nba          | basketball | nba                        | universal |
@@ -220,7 +220,7 @@ PARSERS: 136 flat parsers registered; parseEndpoint('espn', 'scoreboard', raw) â
 | olympics_mbk | basketball | mens-olympics-basketball   | universal |
 | olympics_wbk | basketball | womens-olympics-basketball | universal |
 | nbasl_lv     | basketball | nba-summer-las-vegas       | universal |
-(42 rows, first 8 shown)
+(52 rows, first 8 shown)
 ```
 
 <!-- /inject -->

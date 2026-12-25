@@ -6,11 +6,15 @@
 export type {
   AsaGamesRow,
   AsaPlayersRow,
-  AsaPlayersGoalsAddedRow,
+  AsaPlayersGoalsAddedSummaryRow,
+  AsaPlayersGoalsAddedActionsRow,
+  AsaPlayersGoalsAddedTables,
   AsaPlayersSalariesRow,
   AsaPlayersXgoalsRow,
   AsaTeamsRow,
-  AsaTeamsGoalsAddedRow,
+  AsaTeamsGoalsAddedSummaryRow,
+  AsaTeamsGoalsAddedActionsRow,
+  AsaTeamsGoalsAddedTables,
 } from "./asa.js";
 
 export type {
@@ -63,6 +67,8 @@ export type {
 } from "./mlb.js";
 
 export type {
+  MlbStatcastLeaderboardFieldingRunValueRow,
+  MlbStatcastLeaderboardParkFactorsRow,
   MlbStatcastScheduleRow,
 } from "./mlb_statcast.js";
 
@@ -71,11 +77,20 @@ export type {
   MlsApiCompetitionSeasonsRow,
   MlsApiCompetitionsRow,
   MlsApiContentSeasonsRow,
-  MlsApiMatchRow,
+  MlsApiMatchMatchInformationRow,
+  MlsApiMatchEnvironmentRow,
+  MlsApiMatchTeamsRow,
+  MlsApiMatchPlayersRow,
+  MlsApiMatchStaffRow,
+  MlsApiMatchRefereesRow,
+  MlsApiMatchLastMatchesRow,
+  MlsApiMatchTables,
   MlsApiSeasonMatchesRow,
   MlsApiSportapiClubPlayersRow,
   MlsApiSportapiMatchRow,
-  MlsApiStandingsRow,
+  MlsApiStandingsTablesRow,
+  MlsApiStandingsEntriesRow,
+  MlsApiStandingsTables,
 } from "./mls_api.js";
 
 export type {
@@ -658,7 +673,10 @@ export type {
 
 export type {
   NwslApiCompetitionsRow,
-  NwslApiMatchLineupsRow,
+  NwslApiMatchLineupsTeamsRow,
+  NwslApiMatchLineupsPlayersRow,
+  NwslApiMatchLineupsStaffRow,
+  NwslApiMatchLineupsTables,
   NwslApiPlayerStatsRow,
   NwslApiSeasonMatchesRow,
   NwslApiTeamStatsRow,
@@ -1106,3 +1124,9 @@ export type {
   WnbaStatsTeamyearbyyearstatsRow,
   WnbaStatsVideostatusRow,
 } from "./wnba_stats.js";
+
+export type {
+  YahooTennisMatchesByDateRow,
+  YahooTennisTournamentRow,
+  YahooTennisTournamentsByDateRow,
+} from "./yahoo.js";

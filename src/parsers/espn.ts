@@ -1152,6 +1152,13 @@ export function parse_event_plays(payload: any): ParserRow[] {
   const listed = payload.items || payload.plays;
   const items = Array.isArray(listed) ? listed.filter(isPlainObject) : [];
   if (!items.length) return [];
+  const pages = int(payload.pageCount);
+  if (pages !== null && pages > 1) {
+    warn(
+      `ESPN returned page ${payload.pageIndex ?? "?"} of ${pages} (${items.length} of ${payload.count ?? "?"} plays); pass { page: n } to fetch the rest`,
+      ESPN_PAGE_TRUNCATED_CODE,
+    );
+  }
 
   // Drop keys that are too deeply nested or too large for a flat frame.
   const skip = new Set(["participants", "athletesInvolved", "drive"]);
@@ -1320,6 +1327,7 @@ export function parse_summary_boxscore_player(payload: any): ParserRow[] {
   const bs = payload.boxscore || {};
   const teams = bs.players || [];
   if (!Array.isArray(teams) || !teams.length) return [];
+  const teamStats = objects(bs.teams).flatMap((t) => objects(t.statistics));
 
   const rows: Record<string, any>[] = [];
   for (const entry of teams) {
@@ -1331,7 +1339,7 @@ export function parse_summary_boxscore_player(payload: any): ParserRow[] {
       team_location: team.location,
     };
     for (const statBlock of entry.statistics || []) {
-      const keys: string[] = statBlock.keys || statBlock.names || [];
+      const keys: string[] = [statBlock.keys, statBlock.names].find((k) => k?.length) ?? labelKeys(statBlock, teamStats);
       for (const athleteRow of statBlock.athletes || []) {
         const ath = athleteRow.athlete || {};
         const row: Record<string, any> = {
@@ -1350,6 +1358,10 @@ export function parse_summary_boxscore_player(payload: any): ParserRow[] {
         const stats = athleteRow.stats || [];
         const n = Math.min(keys.length, stats.length);
         for (let i = 0; i < n; i++) row[keys[i]] = stats[i];
+        // rugby union and league: named statistics in the athlete's own blocks
+        for (const block of objects(athleteRow.statistics)) {
+          for (const s of objects(block.stats)) if (s.name) row[s.name] = s.value ?? null;
+        }
         rows.push(row);
       }
     }
@@ -1357,6 +1369,19 @@ export function parse_summary_boxscore_player(payload: any): ParserRow[] {
 
   if (!rows.length) return [];
   return normalize(rows);
+}
+
+/**
+ * Column names for a player block with `labels` and `descriptions` but no `keys` (the AFL; sdv-py `_label_keys`):
+ * the team statistic's name for the same abbreviation or label (`K` -> `kicks`), else the description (`free_kicks_against`).
+ */
+function labelKeys(block: any, teamStats: any[]): string[] {
+  const named = new Map<string, string>();
+  for (const k of ["label", "abbreviation"]) for (const s of teamStats) if (s.name) named.set(String(s[k]), String(s.name));
+  return (Array.isArray(block.labels) ? block.labels : []).map((label: unknown, i: number) => {
+    const text = String(block.descriptions?.[i] ?? label);
+    return named.get(String(label)) ?? named.get(text) ?? text.trim().toLowerCase().replaceAll(" ", "_");
+  });
 }
 
 /** Extract per-team boxscore stats from `boxscore.teams`. */
@@ -1376,11 +1401,14 @@ export function parse_summary_boxscore_team(payload: any): ParserRow[] {
       home_away: entry.homeAway,
       display_order: entry.displayOrder,
     };
-    for (const stat of entry.statistics || []) {
+    let stats = entry.statistics || [];
+    // rugby union and league: one `general` group holds the list
+    if (stats.length === 1 && stats[0]?.name === "general") stats = stats[0].stats || [];
+    for (const stat of stats) {
       rows.push({
         ...teamRowBase,
         stat_name: stat.name,
-        stat_label: stat.label,
+        stat_label: stat.label || stat.shortDisplayName,
         stat_display_value: stat.displayValue,
         stat_value: stat.value,
       });
@@ -2000,6 +2028,71 @@ export function parse_leaderboard(payload: any): ParserRow[] {
   return rows;
 }
 
+// ---------------------------------------------------------------------------
+// Tennis (scope: tennis). Port of sdv-py `tennis_espn_parsers.parse_tennis_tourschedule`
+// (registry entry `parse_tourschedule`).
+// ---------------------------------------------------------------------------
+
+const TENNIS_DRAWS = ["mens-singles", "womens-singles", "mens-doubles", "womens-doubles", "mixed-doubles"];
+/** A non-blank string, trimmed, else null (ESPN writes a missing label as `""`). */
+const label = (v: any): string | null => (typeof v === "string" ? v.trim() || null : null);
+
+/** The five draws' champions, every column present. The junior and senior draws older majors list have none. */
+function tennisChampions(entries: unknown, kind: string): Record<string, string | null> {
+  const out: Record<string, string | null> = {};
+  for (const draw of TENNIS_DRAWS) {
+    const name = `${draw.replace("-", "_")}_${kind}`;
+    for (const suffix of draw.endsWith("doubles") ? ["", "_partner"] : [""]) {
+      out[`${name}${suffix}`] = null;
+      out[`${name}${suffix}_id`] = null;
+    }
+  }
+  for (const entry of objects(entries)) {
+    // `defendingChampions` sends no slug, only the text: "Women's Singles"
+    const type = golfObj(entry.competitionType);
+    const draw = label(type.slug) ?? (label(type.text) ?? "").toLowerCase().replace(/'/g, "").replace(/ /g, "-");
+    if (!TENNIS_DRAWS.includes(draw)) continue;
+    const won = entry.competitors;
+    // one athlete for a singles title; `[{ athlete }, { athlete }]` for a doubles pair
+    const people = Array.isArray(won) ? objects(won).map((p) => golfObj(p.athlete)) : [golfObj(won)];
+    const name = `${draw.replace("-", "_")}_${kind}`;
+    people.slice(0, draw.endsWith("doubles") ? 2 : 1).forEach((person, i) => {
+      const col = i ? `${name}_partner` : name;
+      out[col] = label(person.displayName);
+      out[`${col}_id`] = intText(person.id);
+    });
+  }
+  return out;
+}
+
+/**
+ * Tennis `tourschedule` (tour calendar) payload -> one row per tournament of a season, with each
+ * draw's champion and defending champion (`mens_singles_champion`, its `_id`, and for doubles its
+ * `_partner` / `_partner_id`); a draw not held or not finished is null. `event_id` is ESPN's text id
+ * (`"189-2026"`), `tournament_id` its first part. Never throws; `[]` for a malformed payload.
+ */
+export function parse_tourschedule(payload: any): ParserRow[] {
+  return objects(golfObj(payload).seasons).flatMap((season) =>
+    objects(season.events).map((event): ParserRow => {
+      const eventId = label(event.id);
+      const places: string[] = Array.isArray(event.locations) ? event.locations.filter((p: unknown) => typeof p === "string") : [];
+      return {
+        season: intCell(season.year),
+        event_id: eventId,
+        tournament_id: intText(eventId?.split("-")[0]),
+        event_name: label(event.label),
+        start_date: event.startDate ?? null,
+        end_date: event.endDate ?? null,
+        location: label(places.map((p) => p.replace(/\s+/g, " ")).join(" / ")), // ESPN writes "Brisbane,  Australia"
+        major: bool(event.isMajor),
+        event_status: golfObj(golfObj(event.fullStatus).type).name ?? null,
+        ...tennisChampions(event.winners, "champion"),
+        ...tennisChampions(event.defendingChampions, "defending_champion"),
+      };
+    })
+  );
+}
+
 // Maps the *short name* used in the ESPN cross-league wrapper tables to the
 // parser that turns its raw payload into tidy rows. Mirrors the Python
 // `ENDPOINT_PARSERS` registry verbatim. Most short names map to
@@ -2012,6 +2105,28 @@ export const ESPN_ENDPOINT_PARSERS: Record<string, ParserFn | typeof parse_summa
   scoreboard: parse_scoreboard,
   // golf-only (scope: golf): the golf field-of-players parser
   leaderboard: parse_leaderboard,
+  // tennis-only (scope: tennis), or tennis, MMA and racing (scope: individual); sdv-py runs a
+  // per-sport parser on most of these (see ESPN_SPORT_PARSER_OVERRIDES), these are its generic ones
+  tourschedule: parse_tourschedule,
+  event_competitions: parse_items,
+  tournament: parse_single_entity,
+  tournament_seasons: parse_items,
+  tournament_season: parse_single_entity,
+  season_week_ranking: parse_single_entity,
+  season_athlete: parse_single_entity,
+  season_athlete_eventlog: parse_athlete_eventlog,
+  season_athlete_statistics: parse_athlete_career_stats,
+  // racing-only (scope: racing) and MMA-only (scope: mma)
+  circuits: parse_items,
+  circuit: parse_single_entity,
+  season_manufacturers: parse_items,
+  season_manufacturer: parse_single_entity,
+  season_type_standings: parse_items,
+  season_type_standing: parse_single_entity,
+  event_statistics: parse_event_competitor_statistics,
+  event_competitor_status: parse_single_entity,
+  athlete_fights: parse_single_entity,
+  athlete_record: parse_items,
   teams_site: parse_teams,
   // summary is the dispatcher — returns an object of sub-frames by default
   summary: parse_summary,
@@ -2181,8 +2296,8 @@ export const SECTIONED_ENDPOINTS: ReadonlySet<string> = new Set(
 /**
  * Per-sport parser overrides, applied before `ESPN_ENDPOINT_PARSERS` (sdv-py
  * `generate._SPORT_PARSER_OVERRIDES`). A golf event is a field of players, so golf's
- * `scoreboard` and `leaderboard` both parse with `parse_leaderboard`. sdv-py's
- * soccer and cricket overrides are not ported yet: those sports use the generic parsers.
+ * `scoreboard` and `leaderboard` both parse with `parse_leaderboard`. sdv-py's soccer,
+ * cricket, tennis, racing and MMA overrides are not ported yet: those sports use the generic parsers.
  */
 export const ESPN_SPORT_PARSER_OVERRIDES: Readonly<Record<string, Readonly<Record<string, ParserFn>>>> = {
   golf: { scoreboard: parse_leaderboard, leaderboard: parse_leaderboard },

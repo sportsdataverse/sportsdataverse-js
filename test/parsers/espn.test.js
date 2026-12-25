@@ -144,6 +144,14 @@ describe('parsers/espn: dedicated parsers (real fixtures)', () => {
     rows[0].should.have.property('athlete_id');
   });
 
+  it('parse_summary_boxscore_player skips an empty keys / names list, as sdv-py does', () => {
+    const row = (block) =>
+      parse_summary_boxscore_player({ boxscore: { players: [{ team: { id: '9' }, statistics: [{ ...block, athletes: [{ athlete: { id: '1' }, stats: ['7'] }] }] }] } })[0];
+    row({ keys: ['x'], names: ['a'] }).should.have.property('x', '7');
+    row({ keys: [], names: ['a'] }).should.have.property('a', '7');
+    row({ keys: [], names: [], labels: ['K'], descriptions: ['Kicks'] }).should.have.property('kicks', '7');
+  });
+
   it('parse_summary_plays -> one row per play', () => {
     const rows = parse_summary_plays(load('summary_nba'));
     rows.length.should.be.above(100);
@@ -244,9 +252,9 @@ describe('parsers/espn: parse_leaders + parse_event_plays (inline payloads)', ()
 });
 
 describe('parsers/espn: ESPN_ENDPOINT_PARSERS registry', () => {
-  it('has exactly 134 entries, all functions', () => {
+  it('has exactly 153 entries, all functions', () => {
     const entries = Object.entries(ESPN_ENDPOINT_PARSERS);
-    entries.length.should.equal(134); // + the 5 CDN shorts (sdv-py #681), + golf leaderboard, league_calendar and season_draft_rounds
+    entries.length.should.equal(153); // + the 5 CDN shorts (sdv-py #681), + golf leaderboard, league_calendar and season_draft_rounds
     for (const [, fn] of entries) (typeof fn).should.equal('function');
   });
 

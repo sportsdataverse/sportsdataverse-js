@@ -169,9 +169,9 @@ export interface MlsApiContentSeasonsRow {
 }
 
 /**
- * One row of `sdv.mls.mls_match({ parsed: true })` (returns schema `native/mls_api/match`, verified on a real sdv-py capture).
+ * One row of the `match_information` table of `sdv.mls.mls_match({ parsed: true })` (returns schema `native/mls_api/match`, verified on a real sdv-py capture).
  */
-export interface MlsApiMatchRow {
+export interface MlsApiMatchMatchInformationRow {
   /** Sportec competition id Schema `character` (an id). */
   competition_id?: string | null;
   /** Competition display name Schema `character`. */
@@ -204,21 +204,21 @@ export interface MlsApiMatchRow {
   competition_label?: string | null;
   /** Series type (e.g. regular) Schema `character`. */
   series_type?: string | null;
-  /** First-half elapsed seconds Schema `integer`. */
+  /** Elapsed time of the first half, in milliseconds. Schema `integer`. */
   total_time_first_half?: number | null;
-  /** Second-half elapsed seconds Schema `integer`. */
+  /** Elapsed time of the second half, in milliseconds. Schema `integer`. */
   total_time_second_half?: number | null;
-  /** First-half playing seconds Schema `integer`. */
+  /** Time the ball was in play in the first half, in milliseconds. Schema `integer`. */
   playing_time_first_half?: number | null;
-  /** Second-half playing seconds Schema `integer`. */
+  /** Time the ball was in play in the second half, in milliseconds. Schema `integer`. */
   playing_time_second_half?: number | null;
-  /** First-half stoppage seconds Schema `integer`. */
+  /** Stoppage time of the first half. Schema `integer`. */
   total_time_first_half_extra?: number | null;
-  /** Second-half stoppage seconds Schema `integer`. */
+  /** Stoppage time of the second half. Schema `integer`. */
   total_time_second_half_extra?: number | null;
-  /** Penalty-shootout total seconds Schema `integer`. */
+  /** Elapsed time of the penalty shootout. Schema `integer`. */
   total_time_penalty?: number | null;
-  /** Penalty-shootout playing seconds Schema `integer`. */
+  /** Playing time of the penalty shootout. Schema `integer`. */
   playing_time_penalty?: number | null;
   /** Free-form notes Schema `character`. */
   other_information?: string | null;
@@ -240,6 +240,207 @@ export interface MlsApiMatchRow {
   match_status?: string | null;
   /** Current minute (live) Schema `character`. */
   minute_of_play?: string | null;
+}
+
+/**
+ * One row of the `environment` table of `sdv.mls.mls_match({ parsed: true })` (returns schema `native/mls_api/match`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchEnvironmentRow {
+  /** Relative humidity at the stadium, in percent. Schema `integer`. */
+  air_humidity?: number | null;
+  /** Air pressure at the stadium, in hPa. Schema `integer`. */
+  air_pressure?: number | null;
+  /** Country Schema `character`. */
+  country?: string | null;
+  /** Whether the floodlights were on (on or off). Schema `character`. */
+  floodlight?: string | null;
+  /** Reported wear of the pitch, e.g. none. Schema `character`. */
+  pitch_erosion?: string | null;
+  /** Pitch length in meters. Schema `numeric`. */
+  pitch_x?: number | null;
+  /** Pitch width in meters. Schema `numeric`. */
+  pitch_y?: number | null;
+  /** Rain or snow during the match, e.g. none. Schema `character`. */
+  precipitation?: string | null;
+  /** State of the stadium roof, e.g. open. Schema `character`. */
+  roof?: string | null;
+  /** Whether the match was sold out. Schema `logical`. */
+  sold_out?: boolean | null;
+  /** Stadium: street address of the stadium. Schema `character`. */
+  stadium_address?: string | null;
+  /** Stadium: seating capacity of the stadium. Schema `integer`. */
+  stadium_capacity?: number | null;
+  /** Stadium id Schema `character` (an id). */
+  stadium_id?: string | null;
+  /** Stadium name Schema `character`. */
+  stadium_name?: string | null;
+  /** Air temperature at the stadium, in degrees Celsius. Schema `integer`. */
+  temperature?: number | null;
+  /** Attendance. Schema `integer`. */
+  number_of_spectators?: number | null;
+  /** Street number of the stadium's address. Schema `character`. */
+  house_number?: string | null;
+  /** Street of the stadium's address. Schema `character`. */
+  street?: string | null;
+  /** Home city Schema `character`. */
+  city?: string | null;
+}
+
+/**
+ * One row of the `teams` table of `sdv.mls.mls_match({ parsed: true })` (returns schema `native/mls_api/match`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchTeamsRow {
+  /** home or away. Schema `character`. */
+  side?: string | null;
+  /** Starting formation (e.g. `4-3-3`) Schema `character`. */
+  initial_line_up?: string | null;
+  /** Current formation Schema `character`. */
+  latest_line_up?: string | null;
+  /** Kit main color Schema `character`. */
+  player_shirt_main_color?: string | null;
+  /** Kit number color Schema `character`. */
+  player_shirt_number_color?: string | null;
+  /** Kit secondary color Schema `character`. */
+  player_shirt_secondary_color?: string | null;
+  /** Kit type Schema `character`. */
+  player_shirt_type?: string | null;
+  /** `home` / `away` Schema `character`. */
+  role?: string | null;
+  /** Sportec club id Schema `character` (an id). */
+  team_id?: string | null;
+  /** Club name Schema `character`. */
+  team_name?: string | null;
+  /** Short club name Schema `character`. */
+  team_short_name?: string | null;
+  /** 3-letter club code Schema `character`. */
+  team_three_letter_code?: string | null;
+  /** Officials listed with the team, stringified; null when the feed sends none. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  official_staff?: unknown;
+}
+
+/**
+ * One row of the `players` table of `sdv.mls.mls_match({ parsed: true })` (returns schema `native/mls_api/match`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchPlayersRow {
+  /** home or away. Schema `character`. */
+  side?: string | null;
+  /** Sportec club id Schema `character` (an id). */
+  team_id?: string | null;
+  /** Club name Schema `character`. */
+  team_name?: string | null;
+  /** First name Schema `character`. */
+  first_name?: string | null;
+  /** Last name Schema `character`. */
+  last_name?: string | null;
+  /** Sportec id of the person (MLS-OBJ-...). Schema `character` (an id). */
+  person_id?: string | null;
+  /** Position code in the lineup, e.g. CDM. Schema `character`. */
+  playing_position?: string | null;
+  /** Shirt number. Schema `integer`. */
+  shirt_number?: number | null;
+  /** Short name Schema `character`. */
+  short_name?: string | null;
+  /** Whether the player started, as the text true or false. Schema `character`. */
+  starting?: string | null;
+  /** Whether the player is the captain. Schema `logical`. */
+  team_leader?: boolean | null;
+  /** Whether the player is on the field, as the text true or false. Schema `character`. */
+  is_on_field?: string | null;
+}
+
+/**
+ * One row of the `staff` table of `sdv.mls.mls_match({ parsed: true })` (returns schema `native/mls_api/match`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchStaffRow {
+  /** home or away. Schema `character`. */
+  side?: string | null;
+  /** Sportec club id Schema `character` (an id). */
+  team_id?: string | null;
+  /** Club name Schema `character`. */
+  team_name?: string | null;
+  /** Group the staff member belongs to, e.g. trainer_staff. Schema `character`. */
+  staff_group?: string | null;
+  /** First name Schema `character`. */
+  first_name?: string | null;
+  /** Last name Schema `character`. */
+  last_name?: string | null;
+  /** Sportec id of the person (MLS-OBJ-...). Schema `character` (an id). */
+  person_id?: string | null;
+  /** Job of the staff member, e.g. headcoach. Schema `character`. */
+  role?: string | null;
+  /** Short name Schema `character`. */
+  short_name?: string | null;
+}
+
+/**
+ * One row of the `referees` table of `sdv.mls.mls_match({ parsed: true })` (returns schema `native/mls_api/match`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchRefereesRow {
+  /** First name Schema `character`. */
+  first_name?: string | null;
+  /** Last name Schema `character`. */
+  last_name?: string | null;
+  /** Sportec id of the person (MLS-OBJ-...). Schema `character` (an id). */
+  person_id?: string | null;
+  /** Job of the official, e.g. videoRefereeAssistant. Schema `character`. */
+  role?: string | null;
+  /** Short name Schema `character`. */
+  short_name?: string | null;
+}
+
+/**
+ * One row of the `last_matches` table of `sdv.mls.mls_match({ parsed: true })` (returns schema `native/mls_api/match`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchLastMatchesRow {
+  /** Date of the match (YYYY-MM-DD). Schema `character`. */
+  match_date?: string | null;
+  /** Home Sportec club id Schema `character` (an id). */
+  home_team_id?: string | null;
+  /** Home club name Schema `character`. */
+  home_team_name?: string | null;
+  /** Home short name Schema `character`. */
+  home_team_short_name?: string | null;
+  /** Home 3-letter code Schema `character`. */
+  home_team_three_letter_code?: string | null;
+  /** Away Sportec club id Schema `character` (an id). */
+  away_team_id?: string | null;
+  /** Away club name Schema `character`. */
+  away_team_name?: string | null;
+  /** Away short name Schema `character`. */
+  away_team_short_name?: string | null;
+  /** Away 3-letter code Schema `character`. */
+  away_team_three_letter_code?: string | null;
+  /** Home goals Schema `integer`. */
+  home_team_goals?: number | null;
+  /** Away goals Schema `integer`. */
+  away_team_goals?: number | null;
+  /** Sportec match id (MLS-MAT-*) Schema `character` (an id). */
+  match_id?: string | null;
+  /** Sportec season id Schema `character` (an id). */
+  season_id?: string | null;
+  /** Sportec competition id Schema `character` (an id). */
+  competition_id?: string | null;
+}
+
+/**
+ * The tables of `sdv.mls.mls_match({ parsed: true })`, keyed by section (returns schema `native/mls_api/match`, verified on a real sdv-py capture). Without `section` it returns the
+ * `match_information` table; `section` picks one table.
+ */
+export interface MlsApiMatchTables {
+  /** The `match_information` table. */
+  match_information: MlsApiMatchMatchInformationRow[];
+  /** The `environment` table. */
+  environment: MlsApiMatchEnvironmentRow[];
+  /** The `teams` table. */
+  teams: MlsApiMatchTeamsRow[];
+  /** The `players` table. */
+  players: MlsApiMatchPlayersRow[];
+  /** The `staff` table. */
+  staff: MlsApiMatchStaffRow[];
+  /** The `referees` table. */
+  referees: MlsApiMatchRefereesRow[];
+  /** The `last_matches` table. */
+  last_matches: MlsApiMatchLastMatchesRow[];
 }
 
 /**
@@ -426,7 +627,7 @@ export interface MlsApiSportapiMatchRow {
   home_club_rank?: string | null;
   /** Away club: club's standings rank at the time of the request. Schema `character`. */
   away_club_rank?: string | null;
-  /** Schema `integer`. */
+  /** Round number; 0 for a regular-season match. Schema `integer`. */
   round_number?: number | null;
   /** Group label within the round (tournaments). Schema `character`. */
   round_group?: string | null;
@@ -450,7 +651,7 @@ export interface MlsApiSportapiMatchRow {
   home_slug?: string | null;
   /** Home club: short name Schema `character`. */
   home_short_name?: string | null;
-  /** Home club: short team abbreviation (e.g., "MTL"). Schema `character`. */
+  /** Home club abbreviation, e.g. MTL. Schema `character`. */
   home_abbreviation?: string | null;
   /** Home club: brand background color (hex). Schema `character`. */
   home_background_color?: string | null;
@@ -474,7 +675,7 @@ export interface MlsApiSportapiMatchRow {
   away_slug?: string | null;
   /** Away club: short name Schema `character`. */
   away_short_name?: string | null;
-  /** Away club: short team abbreviation (e.g., "TOR"). Schema `character`. */
+  /** Away club abbreviation, e.g. TOR. Schema `character`. */
   away_abbreviation?: string | null;
   /** Away club: brand background color (hex). Schema `character`. */
   away_background_color?: string | null;
@@ -547,16 +748,44 @@ export interface MlsApiSportapiMatchRow {
 }
 
 /**
- * One row of `sdv.mls.mls_standings({ parsed: true })` (returns schema `native/mls_api/standings`, verified on a real sdv-py capture).
+ * One row of the `tables` table of `sdv.mls.mls_standings({ parsed: true })` (returns schema `native/mls_api/standings`, verified on a real sdv-py capture).
  */
-export interface MlsApiStandingsRow {
+export interface MlsApiStandingsTablesRow {
+  /** Type discriminator for the record. Schema `character`. */
+  type?: string | null;
+  /** Sportec competition id Schema `character` (an id). */
+  competition_id?: string | null;
+  /** Name of the competition. Schema `character`. */
+  competition?: string | null;
+  /** Conference or group the table ranks, e.g. EASTERN CONFERENCE. Schema `character`. */
+  group?: string | null;
+  /** Leagues Cup group; empty outside that competition. Schema `character`. */
+  leagues_cup_group?: string | null;
+  /** Kind of table, e.g. conference. Schema `character`. */
+  category?: string | null;
+  /** Whether the table is live or a past match day's, e.g. live. Schema `character`. */
+  time_scope?: string | null;
+  /** Sportec season id Schema `character` (an id). */
+  season_id?: string | null;
+  /** Season year Schema `integer`. */
+  season?: number | null;
+  /** Sportec matchday id Schema `character` (an id). */
+  match_day_id?: string | null;
+  /** Matchday / round number Schema `integer`. */
+  match_day?: number | null;
+}
+
+/**
+ * One row of the `entries` table of `sdv.mls.mls_standings({ parsed: true })` (returns schema `native/mls_api/standings`, verified on a real sdv-py capture).
+ */
+export interface MlsApiStandingsEntriesRow {
   /** Sportec competition id Schema `character` (an id). */
   competition_id?: string | null;
   /** Sportec season id Schema `character` (an id). */
   season_id?: string | null;
-  /** Group name (tournaments) Schema `character`. */
+  /** Conference or group the club is ranked in, e.g. EASTERN CONFERENCE. Schema `character`. */
   group?: string | null;
-  /** Schema `character`. */
+  /** Kind of table, e.g. conference. Schema `character`. */
   category?: string | null;
   /** Type discriminator for the record. Schema `character`. */
   type?: string | null;
@@ -602,4 +831,15 @@ export interface MlsApiStandingsRow {
   goals_against_per_game?: number | null;
   /** Goal-diff per game Schema `numeric`. */
   goals_difference_per_game?: number | null;
+}
+
+/**
+ * The tables of `sdv.mls.mls_standings({ parsed: true })`, keyed by section (returns schema `native/mls_api/standings`, verified on a real sdv-py capture). Without `section` it returns the
+ * `entries` table; `section` picks one table.
+ */
+export interface MlsApiStandingsTables {
+  /** The `tables` table. */
+  tables: MlsApiStandingsTablesRow[];
+  /** The `entries` table. */
+  entries: MlsApiStandingsEntriesRow[];
 }

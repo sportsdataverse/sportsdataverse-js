@@ -6330,7 +6330,7 @@ export interface NbaStatsLeaguestandingsRow {
   str_current_road_streak?: string | null;
   /** NBA or WNBA Stats value for currentstreak in the leaguestandings result set. Schema `integer`. */
   current_streak?: number | null;
-  /** Schema `character`. */
+  /** Team's current winning or losing streak as text, with W for wins or L for losses followed by the number of games, such as `W 2`. Schema `character`. */
   str_current_streak?: string | null;
   /** NBA or WNBA Stats value for conferencegamesback in the leaguestandings result set. Schema `numeric`. */
   conference_games_back?: number | null;

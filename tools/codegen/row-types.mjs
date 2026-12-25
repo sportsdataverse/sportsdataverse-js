@@ -104,6 +104,7 @@ export function renderRowsModule(api, defs, { coverage, schemasDir, sectionsOf, 
     }
     source += "}\n";
   };
+  const refs = defs.filter((def) => verified[def.short]).map((def) => def.returnsSchema);
   for (const def of defs.slice().sort((a, b) => a.short.localeCompare(b.short))) {
     const v = verified[def.short];
     if (!v) continue;
@@ -113,7 +114,9 @@ export function renderRowsModule(api, defs, { coverage, schemasDir, sectionsOf, 
     if (schema.frames_by) throw new Error(`row types: ${api}.${def.short}: a frames_by schema is never verified`);
     const unexercised = new Set(v.unexercised_columns);
     const ref = def.returnsSchema;
-    const base = pascal(ref.split("/").slice(-2).join("_"));
+    // named by its schema; by its endpoint when several share one (each has its own unexercised columns)
+    const shared = refs.filter((r) => r === ref).length > 1;
+    const base = pascal(shared ? `${api}_${def.short}` : ref.split("/").slice(-2).join("_"));
     const snake = snakeOf(def);
     const call = `\`sdv.${nsOf(def)}.${snake}({ parsed: true })\``;
     const sec = sectionsOf(def);

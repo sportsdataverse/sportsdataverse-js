@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import should from 'should';
 import { parse_leaderboard, ESPN_ENDPOINT_PARSERS } from '../../dist/parsers/espn.js';
+import { isIdColumn } from '../../dist/core/id_columns.js';
 import sdv from '../../dist/index.js';
 import { configure, resetConfig } from '../../dist/core/config.js';
 
@@ -33,7 +34,9 @@ describe('golf: parse_leaderboard matches sdv-py parse_golf_leaderboard', () => 
       got.forEach((row, i) => {
         Object.keys(row).should.eql(want.columns, `${file} row ${i} columns`);
         for (const col of want.columns) {
-          should(row[col]).eql(want.rows[i][col], `${file} row ${i} ${col}`);
+          const py = want.rows[i][col];
+          // sdv-py types ids Int64; here they are decimal strings (the v4 id rule)
+          should(row[col]).eql(isIdColumn(col) && py !== null ? String(py) : py, `${file} row ${i} ${col}`);
         }
       });
     });

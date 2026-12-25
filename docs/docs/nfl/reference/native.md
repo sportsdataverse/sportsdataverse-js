@@ -56,13 +56,6 @@ Flat (non-ESPN) wrappers for the NFL.com "Shield" data API. Host: `https://api.n
 |---|---|---|
 | `id` | character | NFL.com Shield GUID for the combine profile. |
 | `year` | integer | Combine / draft class year. |
-| `person_id` | character | NFL.com Shield GUID of the prospect. |
-| `person_display_name` | character | Prospect's full display name. |
-| `person_esb_id` | character | Prospect's Elias Sports Bureau (ESB) identifier. |
-| `person_first_name` | character | Prospect's first name. |
-| `person_last_name` | character | Prospect's last name. |
-| `person_hometown` | character | Prospect's hometown (city, state). |
-| `person_college_names` | character | JSON-stringified array of the prospect's college(s). |
 | `arm_length` | numeric | Arm length measured at the combine, in inches. |
 | `athleticism_score` | numeric | Composite athleticism score. |
 | `bench_press` | numeric | Bench-press measurement object (flattened; null when no measurement). |
@@ -73,9 +66,9 @@ Flat (non-ESPN) wrappers for the NFL.com "Shield" data API. Host: `https://api.n
 | `draft_projection` | character | Draft projection text (e.g. "Priority free agent"). |
 | `forty_yard_dash` | numeric | 40-yard-dash measurement object (flattened; null when no measurement). |
 | `grade` | numeric | Overall prospect grade. |
-| `hand_size` | integer | Hand size measured at the combine, in inches. |
+| `hand_size` | numeric | Hand size measured at the combine, in inches. |
 | `headshot` | character | Templated URL of the prospect's headshot image. |
-| `height` | integer | Prospect height, in inches. |
+| `height` | numeric | Prospect height, in inches. |
 | `nfl_comparison` | character | Player the prospect is most comparable to. |
 | `overview` | character | HTML scouting overview of the prospect. |
 | `production_score` | numeric | Composite college-production score. |
@@ -93,19 +86,26 @@ Flat (non-ESPN) wrappers for the NFL.com "Shield" data API. Host: `https://api.n
 | `position` | character | Prospect's position abbreviation (e.g. "CB"). |
 | `position_group` | character | Prospect's position group (e.g. "DB"). |
 | `vertical_jump` | numeric | Vertical-jump measurement object (flattened; null when no measurement). |
-| `weight` | integer | Prospect weight, in pounds. |
+| `weight` | numeric | Prospect weight, in pounds. |
+| `person_id` | character | NFL.com Shield GUID of the prospect. |
+| `person_display_name` | character | Prospect's full display name. |
+| `person_esb_id` | character | Prospect's Elias Sports Bureau (ESB) identifier. |
+| `person_first_name` | character | Prospect's first name. |
+| `person_last_name` | character | Prospect's last name. |
+| `person_hometown` | character | Prospect's hometown (city, state). |
+| `person_college_names` | character | JSON-stringified array of the prospect's college(s). |
 | `pro_forty_yard_dash_designation` | character | Designation for the pro-day 40-yard dash (OFFICIAL or UNOFFICIAL). |
 | `pro_forty_yard_dash_seconds` | numeric | Pro-day 40-yard-dash time, in seconds. |
 | `bench_press_designation` | character | Designation for the bench-press result (OFFICIAL or UNOFFICIAL). |
 | `bench_press_repetitions` | integer | Number of 225 lb bench-press repetitions. |
 | `broad_jump_designation` | character | Designation for the broad-jump result (OFFICIAL or UNOFFICIAL). |
-| `broad_jump_inches` | integer | Broad-jump distance, in inches. |
+| `broad_jump_inches` | numeric | Broad-jump distance, in inches. |
 | `forty_yard_dash_designation` | character | Designation for the 40-yard-dash result (OFFICIAL or UNOFFICIAL). |
 | `forty_yard_dash_seconds` | numeric | 40-yard-dash time, in seconds. |
 | `ten_yard_split_designation` | character | Designation for the 10-yard-split result (OFFICIAL or UNOFFICIAL). |
 | `ten_yard_split_seconds` | numeric | 10-yard-split time, in seconds. |
 | `vertical_jump_designation` | character | Designation for the vertical-jump result (OFFICIAL or UNOFFICIAL). |
-| `vertical_jump_inches` | integer | Vertical-jump height, in inches. |
+| `vertical_jump_inches` | numeric | Vertical-jump height, in inches. |
 | `three_cone_drill_designation` | character | Designation for the three-cone-drill result (OFFICIAL or UNOFFICIAL). |
 | `three_cone_drill_seconds` | numeric | Three-cone-drill time, in seconds. |
 | `twenty_yard_shuttle_designation` | character | Designation for the 20-yard-shuttle result (OFFICIAL or UNOFFICIAL). |
@@ -178,6 +178,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `season` | integer | Season (year) of the injury report. |
 | `season_type` | character | Season type code (PRE, REG, or POST). |
 | `week` | integer | Week number of the injury report. |
+| `injuries` | character | JSON-stringified array of detailed injury objects (empty when not specified). |
+| `injury_status` | character | Game-status designation (e.g. OUT, DOUBTFUL, QUESTIONABLE). |
+| `practices` | character | JSON-stringified array of practice-participation notes. |
+| `practice_days` | character | JSON-stringified array of per-day practice status objects (date, status). |
+| `practice_status` | character | Most recent practice-participation status (e.g. FULL, LIMITED, DNP). |
+| `position` | character | Player's position abbreviation (e.g. "DE"). |
 | `team_id` | character | NFL.com Shield GUID of the player's team. |
 | `team_current_logo` | character | Templated URL of the team's current logo. |
 | `team_full_name` | character | Full team name (e.g. "Atlanta Falcons"). |
@@ -188,12 +194,6 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `person_display_name` | character | Player's full display name. |
 | `person_gsis_id` | character | Player's NFL GSIS identifier (e.g. "00-0036948"). |
 | `person_headshot` | character | Templated URL of the player's headshot image. |
-| `injuries` | character | JSON-stringified array of detailed injury objects (empty when not specified). |
-| `injury_status` | character | Game-status designation (e.g. OUT, DOUBTFUL, QUESTIONABLE). |
-| `practices` | character | JSON-stringified array of practice-participation notes. |
-| `practice_days` | character | JSON-stringified array of per-day practice status objects (date, status). |
-| `practice_status` | character | Most recent practice-participation status (e.g. FULL, LIMITED, DNP). |
-| `position` | character | Player's position abbreviation (e.g. "DE"). |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -203,6 +203,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `season` | integer | Season (year) of the roster. |
 | `season_type` | character | Season type code (PRE, REG, or POST). |
+| `persons` | character | JSON-stringified array of roster player objects for the team. |
 | `team_id` | character | NFL.com Shield GUID for the team. |
 | `team_abbreviation` | character | Team abbreviation (e.g. "ARI"). |
 | `team_full_name` | character | Full team name (e.g. "Arizona Cardinals"). |
@@ -214,7 +215,6 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_location` | character | Team location / city (e.g. "Arizona"). |
 | `team_nick_name` | character | Team nickname (e.g. "Cardinals"). |
 | `team_venues` | character | JSON-stringified array of the team's venue objects (id, name, etc.). |
-| `persons` | character | JSON-stringified array of roster player objects for the team. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -325,28 +325,13 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `id` | character | NFL.com Shield GUID for the game. |
-| `home_team_id` | character | NFL.com Shield GUID of the home team. |
-| `home_team_current_logo` | character | Templated URL of the home team's current logo. |
-| `home_team_full_name` | character | Full home-team name (e.g. "Kansas City Chiefs"). |
-| `away_team_id` | character | NFL.com Shield GUID of the away team. |
-| `away_team_current_logo` | character | Templated URL of the away team's current logo. |
-| `away_team_full_name` | character | Full away-team name (e.g. "Baltimore Ravens"). |
 | `category` | character | Game category / window (e.g. SNF, MNF, TNF). |
+| `hide_category` | logical | Whether NFL.com hides the category label. |
 | `date` | character | Game date (YYYY-MM-DD). |
 | `time` | character | ISO 8601 kickoff timestamp. |
-| `broadcast_info_home_network_channels` | character | JSON-stringified array of broadcast channels in the home market. |
-| `broadcast_info_away_network_channels` | character | JSON-stringified array of broadcast channels in the away market. |
-| `broadcast_info_international_watch_options` | character | JSON-stringified array of international broadcaster options by country. |
-| `broadcast_info_streaming_networks` | character | JSON-stringified array of streaming-network objects. |
-| `broadcast_info_territory` | character | Broadcast territory designation (e.g. NATIONAL, REGIONAL). |
-| `broadcast_info_audio_networks` | character | JSON-stringified array of audio-broadcast network objects. |
 | `game_type` | character | Game type classification (e.g. UNSPECIFIED, REG, WC). |
 | `international` | logical | Whether the game is played at an international venue. |
 | `neutral_site` | logical | Whether the game is played at a neutral site. |
-| `venue_id` | character | NFL.com Shield GUID of the venue. |
-| `venue_name` | character | Venue name (e.g. "GEHA Field at Arrowhead Stadium"). |
-| `venue_city` | character | Venue city. |
-| `venue_country` | character | Venue country. |
 | `season` | integer | Season (year) of the game. |
 | `season_type` | character | Season type code (PRE, REG, or POST). |
 | `status` | character | Game status (e.g. SCHEDULED, INGAME, FINAL). |
@@ -357,6 +342,26 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `ticket_vendors` | character | JSON-stringified array of ticket-vendor objects (vendor name, URL). |
 | `extensions` | character | JSON-stringified array of extension objects (empty when none). |
 | `version` | integer | Record version number. |
+| `replays` | character | JSON-stringified array of replay objects (populated only when include_replays=true). |
+| `tagged_videos` | character | JSON-stringified array of tagged-video objects (populated only when include_tagged_videos=true). |
+| `away_team_standings` | character | JSON-stringified away-team standings object (populated only when include_standings=true). |
+| `home_team_standings` | character | JSON-stringified home-team standings object (populated only when include_standings=true). |
+| `home_team_id` | character | NFL.com Shield GUID of the home team. |
+| `home_team_current_logo` | character | Templated URL of the home team's current logo. |
+| `home_team_full_name` | character | Full home-team name (e.g. "Kansas City Chiefs"). |
+| `away_team_id` | character | NFL.com Shield GUID of the away team. |
+| `away_team_current_logo` | character | Templated URL of the away team's current logo. |
+| `away_team_full_name` | character | Full away-team name (e.g. "Baltimore Ravens"). |
+| `broadcast_info_home_network_channels` | character | JSON-stringified array of broadcast channels in the home market. |
+| `broadcast_info_away_network_channels` | character | JSON-stringified array of broadcast channels in the away market. |
+| `broadcast_info_international_watch_options` | character | JSON-stringified array of international broadcaster options by country. |
+| `broadcast_info_streaming_networks` | character | JSON-stringified array of streaming-network objects. |
+| `broadcast_info_territory` | character | Broadcast territory designation (e.g. NATIONAL, REGIONAL). |
+| `broadcast_info_audio_networks` | character | JSON-stringified array of audio-broadcast network objects. |
+| `venue_id` | character | NFL.com Shield GUID of the venue. |
+| `venue_name` | character | Venue name (e.g. "GEHA Field at Arrowhead Stadium"). |
+| `venue_city` | character | Venue city. |
+| `venue_country` | character | Venue country. |
 | `summary_game_id` | character | NFL.com Shield GUID for the game (from the embedded live summary). |
 | `summary_offset` | integer | Live-feed sequence offset for the embedded summary snapshot. |
 | `summary_attendance` | integer | Announced game attendance (from the embedded summary). |
@@ -396,10 +401,6 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `drive_chart_drives` | character | JSON-stringified array of drive objects (sequence, team, result, etc.). |
 | `drive_chart_plays` | character | JSON-stringified array of play objects within the drive chart. |
 | `drive_chart_scoring_summaries` | character | JSON-stringified array of scoring-summary objects (sequence, scores, clock). |
-| `replays` | character | JSON-stringified array of replay objects (populated only when include_replays=true). |
-| `tagged_videos` | character | JSON-stringified array of tagged-video objects (populated only when include_tagged_videos=true). |
-| `away_team_standings` | character | JSON-stringified away-team standings object (populated only when include_standings=true). |
-| `home_team_standings` | character | JSON-stringified home-team standings object (populated only when include_standings=true). |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -11042,11 +11043,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `final_score` | character | Final score as 'own-opponent' (e.g. '19-32' for a 32-19 loss). |
 | `game_result` | character | Result from the player's team's side: 'W', 'L' or 'T'. |
 | `o_snap` | integer | Offensive snaps played. |
-| `o_snap3rd` | integer |  |
+| `o_snap3rd` | integer | Offensive snaps played on third down. |
 | `o_tm_snap` | integer | Offensive snaps the player's team played; the denominator of pt_pct. |
 | `o_snap_pg` | integer | Offensive snaps per game (o_snap / gp). |
 | `pt_pct` | double | Playing-time share: offensive snaps played over the team's offensive snaps (o_snap / o_tm_snap). |
-| `pt_pct3rd` | double |  |
+| `pt_pct3rd` | double | Third-down playing-time share as a fraction from 0 to 1: third-down offensive snaps played over the team's third-down offensive snaps. |
 | `pass_cmp` | integer | Pass completions. |
 | `pass_att` | integer | Pass attempts in the game. |
 | `pass_yd` | integer | Passing yards in the game. |
@@ -11240,11 +11241,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `gp` | integer | Games played in the season (and season type) -- the denominator of every ``*_pg`` per-game column. |
 | `gs` | integer | Games started in the season. |
 | `o_snap` | integer | Offensive snaps played. |
-| `o_snap3rd` | integer |  |
+| `o_snap3rd` | integer | Offensive snaps the player played on third down. |
 | `o_tm_snap` | integer | Offensive snaps the player's team played; the denominator of pt_pct. |
 | `o_snap_pg` | double | Offensive snaps per game (o_snap / gp). |
 | `pt_pct` | double | Playing-time share: offensive snaps played over the team's offensive snaps (o_snap / o_tm_snap). |
-| `pt_pct3rd` | double |  |
+| `pt_pct3rd` | double | Third-down playing-time share as a fraction from 0 to 1: the player's third-down offensive snaps over the team's third-down offensive snaps. |
 | `pass_cmp` | integer | Pass completions. |
 | `pass_att` | integer | Pass attempts, season total. |
 | `pass_yd` | integer | Passing yards, season total. |
@@ -11527,8 +11528,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `epa` | double | Total expected points added on the passer's dropbacks. |
 | `epa_db` | double | Expected points added per dropback (epa / db). |
 | `avg_ttt` | double | Average time to throw in seconds, snap to release, per Next Gen Stats (nflverse ``avg_time_to_throw``). |
-| `avg_ttp` | double |  |
-| `avg_tts` | double |  |
+| `avg_ttp` | double | Average time to pressure in seconds on the passer's pressured dropbacks in the game. |
+| `avg_tts` | double | Average time to sack in seconds on the plays where the passer was sacked in the game. |
 | `qbp` | integer | Dropbacks on which the passer was pressured in the game. |
 | `qbp_r` | double | Pressure rate: share of dropbacks on which the passer was pressured (qbp / db). |
 | `blitz_r` | double | Blitz rate: share of the passer's dropbacks on which the defense blitzed, per Next Gen Stats. |

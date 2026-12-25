@@ -22,7 +22,7 @@ const {
   parse_event_competitor_statistics, parse_event_play_personnel, parse_league_calendar, parse_season_qbr,
   parse_site_draft, parse_statistics_league, parse_team_depthcharts, ESPN_ENDPOINT_PARSERS,
 } = espn;
-const captures = Object.keys(oracle).filter((k) => k !== '_provenance');
+const captures = Object.keys(oracle).filter((k) => !k.startsWith('_'));
 const PARSERS = Object.fromEntries(captures.map((f) => [oracle[f].parser, espn[oracle[f].parser]]));
 /** A parser's result (or its oracle) as named tables: `{ '': rows }` for a one-table parser. */
 const tablesOf = (out) => (Array.isArray(out) ? { '': out } : out);
@@ -136,12 +136,38 @@ describe('ESPN Core v2 parsers match sdv-py (athlete career stats / eventlog, se
     const api = (f) => parseYaml(readFileSync(new URL(`../../tools/codegen/vendor/upstream/endpoints/${f}`, import.meta.url), 'utf8'));
     const files = readdirSync(new URL('../../tools/codegen/vendor/upstream/endpoints/', import.meta.url)).filter((f) => /^espn_.*\.yaml$/.test(f));
     const all = files.flatMap((f) => api(f).endpoints ?? []).filter((ep) => ep.short);
-    all.length.should.equal(129);
+    all.length.should.equal(148);
     // season_week_powerindex: vendor.yaml maps parse_weekly_powerindex to parse_items
     all.filter((ep) => ESPN_ENDPOINT_PARSERS[ep.short] !== espn[ep.parser]).map((ep) => ep.short).should.eql(['season_week_powerindex']);
     ESPN_ENDPOINT_PARSERS.event_competitor_record.should.equal(espn.parse_items); // one row per record, not one entity
     const records = load('event_competitor_record_nba.json.gz');
     espn.parse_items(records).length.should.equal(records.items.length);
+  });
+
+  it('the summary box score names every stat where the block ships no keys (AFL, rugby union, rugby league)', () => {
+    const summaries = Object.entries(oracle._summary_boxscore);
+    summaries.length.should.equal(3);
+    for (const [file, sides] of summaries) {
+      for (const [side, py] of Object.entries(sides)) {
+        const rows = espn[`parse_summary_boxscore_${side}`](load(file));
+        rows.length.should.equal(py.rows.length, `${file} ${side} rows`).and.be.above(0);
+        rows.forEach((row, i) => {
+          Object.keys(row).should.eql(py.columns, `${file} ${side} row ${i} columns`);
+          for (const col of py.columns) {
+            const cell = py.rows[i][col];
+            should(row[col] ?? null).eql(ID.test(col) && cell !== null ? String(cell) : cell, `${file} ${side} row ${i} ${col}`);
+          }
+        });
+      }
+    }
+  });
+
+  it('a page of plays out of several warns and names the page param; one page is silent', () => {
+    const items = [{ id: '1' }];
+    withWarnings(() => espn.parse_event_plays({ items, pageCount: 1, pageIndex: 1, count: 1 }))[1].should.eql([]);
+    const [rows, warned] = withWarnings(() => espn.parse_event_plays({ items, pageCount: 2, pageIndex: 1, count: 1600 }));
+    rows.length.should.equal(1);
+    warned.should.eql(['SDV_ESPN_PAGE_TRUNCATED: ESPN returned page 1 of 2 (1 of 1600 plays); pass { page: n } to fetch the rest']);
   });
 
   it('a one-page QBR answer is silent; a page of several warns and names the limit param', () => {

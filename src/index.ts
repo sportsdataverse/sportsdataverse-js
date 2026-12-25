@@ -327,6 +327,7 @@ export type {
   ReleaseColumns,
   ReleaseLoaderOptions,
   SeasonLoaderOptions,
+  LeagueSeasonLoaderOptions,
   SeasonLoader,
   AssetLoader,
 } from './core/releases.js';

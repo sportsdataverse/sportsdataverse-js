@@ -84,6 +84,13 @@ function fullTeamName(team: Row | null): string | null {
 
 // ---- row builders (sdv-py `_fox_layout.parse_*`) --------------------------
 
+/**
+ * `section_label`: the week (or day) of a scoreboard section. Fox titles only a segment's first
+ * section; every one carries the text in `menuTitlePrefix` (`"WEEK 10 - "`).
+ */
+const sectionLabel = (s: Row): string | null =>
+  String(s.title || s.menuTitlePrefix || s.subtitlePrefix || "").replace(/\s*-\s*$/, "") || null;
+
 /** `parse_segment_events`: scores-segment / topevents segment -> one row per game. */
 function segmentEvents(raw: Row): Row[] {
   const rows: Row[] = [];
@@ -106,7 +113,7 @@ function segmentEvents(raw: Row): Row[] {
       rows.push({
         segment_id: null,
         section_id: s.id ?? null,
-        section_title: s.title ?? null,
+        section_title: sectionLabel(s),
         game_id: tokens.id || uriId(ev.contentUri),
         chip_id: ev.id ?? null,
         league: ev.league ?? null,

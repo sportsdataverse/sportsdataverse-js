@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 43 dataset loaders for `sdv.wnba`: each reads a published
+// 46 dataset loaders for `sdv.wnba`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -12,6 +12,7 @@ import {
 } from "../../core/releases.js";
 import type {
   LoadWnbaPbpRow,
+  LoadWnbaPercentilesRow,
   LoadWnbaPlayerBoxscoreRow,
   LoadWnbaScheduleRow,
   LoadWnbaTeamBoxscoreRow,
@@ -25,6 +26,7 @@ import type {
   LoadWnbaTeamSeasonStatsRow,
   LoadWnbaPlayerCrosswalkRow,
   LoadWnbaScheduleCrosswalkRow,
+  LoadWnbaTeamPowerIndexRow,
   LoadWnbaTeamCrosswalkRow,
   LoadWnbaPlayerCoreRow,
   LoadWnbaPlayerImpactRow,
@@ -54,6 +56,7 @@ import type {
   LoadWnbaTeamAliasesRow,
   LoadWnbaPlayerAliasesRow,
   LoadWnbaStatsShotQualityRow,
+  LoadWnbaStatsTeamStrengthRow,
 } from "../loader_rows/wnba.js";
 
 const LOAD_WNBA_PBP: ReleaseLoaderDef = {"fn":"load_wnba_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_pbp/play_by_play_{season}.parquet","minSeason":2002};
@@ -62,6 +65,8 @@ const LOAD_WNBA_PBP: ReleaseLoaderDef = {"fn":"load_wnba_pbp","url":"https://git
  * Load `espn_wnba_pbp` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wnba_pbp
+ *
+ * Note: ESPN sends made free throws with score_value 0 in every season from 2013 to 2019 and on a fifth of them in 2012; those files keep the 0 until they are next rebuilt, so count a made free throw as 1 there. ESPN also left some baskets and free throws out of its feed, so the plays can stop short of the final score: in 16 (2003) and 9 (2013) of 40 sampled games. Files from 2006 to 2022 also carry older column names not listed here (lag_game_half, lead_game_half).
  *
  * @param opts.seasons - a season or a list of seasons (>= 2002); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -77,6 +82,30 @@ const LOAD_WNBA_PBP: ReleaseLoaderDef = {"fn":"load_wnba_pbp","url":"https://git
 export const loadWnbaPbp = seasonLoader<LoadWnbaPbpRow>(LOAD_WNBA_PBP);
 /** snake_case alias of {@link loadWnbaPbp} (py/R parity). */
 export const load_wnba_pbp = loadWnbaPbp;
+
+const LOAD_WNBA_PERCENTILES: ReleaseLoaderDef = {"fn":"load_wnba_percentiles","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_percentiles/percentiles_{season}.parquet","minSeason":2004};
+
+/**
+ * Load `espn_wnba_percentiles` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wnba_percentiles
+ *
+ * Note: The 1st to 99th percentile of a season's WNBA team-games (regular season and playoffs): 99 rows a season, one per percentile, one column per team-game rate, built by sportsdataverse.analytics.basketball_percentiles.basketball_percentiles. Each column is ranked on its own, so a row is not one team's game, and a high rung of tov_pct is a turnover-prone game. The rates are the game page's own. The All-Star games and the Commissioner's Cup final are left out. Season is the year of play.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2004); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2004.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wnba.loadWnbaPercentiles({ seasons: 2026 });
+ */
+export const loadWnbaPercentiles = seasonLoader<LoadWnbaPercentilesRow>(LOAD_WNBA_PERCENTILES);
+/** snake_case alias of {@link loadWnbaPercentiles} (py/R parity). */
+export const load_wnba_percentiles = loadWnbaPercentiles;
 
 const LOAD_WNBA_PLAYER_BOXSCORE: ReleaseLoaderDef = {"fn":"load_wnba_player_boxscore","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_player_boxscores/player_box_{season}.parquet","minSeason":2002};
 
@@ -236,22 +265,22 @@ export const loadWnbaPlayerSeasonStats = seasonLoader<LoadWnbaPlayerSeasonStatsR
 /** snake_case alias of {@link loadWnbaPlayerSeasonStats} (py/R parity). */
 export const load_wnba_player_season_stats = loadWnbaPlayerSeasonStats;
 
-const LOAD_WNBA_ROSTERS: ReleaseLoaderDef = {"fn":"load_wnba_rosters","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_rosters/rosters_{season}.parquet","minSeason":2024};
+const LOAD_WNBA_ROSTERS: ReleaseLoaderDef = {"fn":"load_wnba_rosters","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_rosters/rosters_{season}.parquet","minSeason":2002};
 
 /**
  * Load `espn_wnba_rosters` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wnba_rosters
  *
- * Note: ESPN serves only current rosters; load_wnba_stats_rosters covers 1997 onward, keyed on WNBA Stats ids, and load_wnba_player_crosswalk maps them to ESPN athlete ids.
+ * Note: ESPN serves only current rosters, so past seasons come from its box scores: a row per team and player listed for a game, with age, experience and status null. roster_source marks those rows; the 2024 to 2026 files lack that column (2024 and 2025 are box-score rosters too). load_wnba_stats_rosters covers 1997 onward, keyed on WNBA Stats ids, and load_wnba_player_crosswalk maps them to ESPN athlete ids.
  *
- * @param opts.seasons - a season or a list of seasons (>= 2024); one with no published asset is skipped with a warning.
+ * @param opts.seasons - a season or a list of seasons (>= 2002); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
  * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
  * @param opts.timeoutMs - download timeout in ms (default 300000).
  * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
- * @throws SeasonNotFoundError if a season is below 2024.
+ * @throws SeasonNotFoundError if a season is below 2002.
  * @throws SdvError if the data is over `maxCells` (checked before decoding).
  * @throws AssetFetchError if a download fails (never reported as an empty season).
  * @example await sdv.wnba.loadWnbaRosters({ seasons: 2024 });
@@ -373,6 +402,30 @@ const LOAD_WNBA_SCHEDULE_CROSSWALK: ReleaseLoaderDef = {"fn":"load_wnba_schedule
 export const loadWnbaScheduleCrosswalk = seasonLoader<LoadWnbaScheduleCrosswalkRow>(LOAD_WNBA_SCHEDULE_CROSSWALK);
 /** snake_case alias of {@link loadWnbaScheduleCrosswalk} (py/R parity). */
 export const load_wnba_schedule_crosswalk = loadWnbaScheduleCrosswalk;
+
+const LOAD_WNBA_TEAM_POWER_INDEX: ReleaseLoaderDef = {"fn":"load_wnba_team_power_index","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_team_power_index/team_power_index_{season}.parquet","minSeason":2023,"idInt64":["team_id"]};
+
+/**
+ * Load `espn_wnba_team_power_index` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wnba_team_power_index
+ *
+ * Note: ESPN's WNBA Basketball Power Index table, one row per team and read date (as_of_date): the rating, its offense and defense parts, projected record, playoff odds and draft slot. Seasons to 2025 were read once and hold the last table ESPN computed; from 2026 a row per team is added every day, so keep the last as_of_date for the newest table. last_updated says when ESPN computed it.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2023); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2023.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wnba.loadWnbaTeamPowerIndex({ seasons: 2025 });
+ */
+export const loadWnbaTeamPowerIndex = seasonLoader<LoadWnbaTeamPowerIndexRow>(LOAD_WNBA_TEAM_POWER_INDEX);
+/** snake_case alias of {@link loadWnbaTeamPowerIndex} (py/R parity). */
+export const load_wnba_team_power_index = loadWnbaTeamPowerIndex;
 
 const LOAD_WNBA_TEAM_CROSSWALK: ReleaseLoaderDef = {"fn":"load_wnba_team_crosswalk","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_crosswalk/wnba_team_crosswalk_{season}.parquet","minSeason":2002,"idInt64":["wnba_team_id"]};
 
@@ -683,6 +736,8 @@ const LOAD_WNBA_STATS_POSSESSIONS: ReleaseLoaderDef = {"fn":"load_wnba_stats_pos
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_possessions
  *
+ * Note: Read possessions from here, not from the wehoop-wnba-stats-data repository: the files committed there are older than this release.
+ *
  * @param opts.seasons - a season or a list of seasons (>= 1997); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
@@ -838,6 +893,8 @@ const LOAD_WNBA_STATS_SHOTS: ReleaseLoaderDef = {"fn":"load_wnba_stats_shots","u
  * Load `wnba_stats_shots` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_shots
+ *
+ * Note: Through 2010 the feed files a shot whose location was not recorded at x_legacy = y_legacy = 0 with shot_distance 0 (19 to 30% of a season's shots; none in the seasons just after). By sub_type 95 to 99.8% of a season's were at the rim; the others are jumpers, hooks, threes and a few untyped shots with no known spot. add_shot_zones and the shot-zone profiles handle both; a model on distance should drop them.
  *
  * @param opts.seasons - a season or a list of seasons (>= 1997); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -1038,3 +1095,27 @@ const LOAD_WNBA_STATS_SHOT_QUALITY: ReleaseLoaderDef = {"fn":"load_wnba_stats_sh
 export const loadWnbaStatsShotQuality = seasonLoader<LoadWnbaStatsShotQualityRow>(LOAD_WNBA_STATS_SHOT_QUALITY);
 /** snake_case alias of {@link loadWnbaStatsShotQuality} (py/R parity). */
 export const load_wnba_stats_shot_quality = loadWnbaStatsShotQuality;
+
+const LOAD_WNBA_STATS_TEAM_STRENGTH: ReleaseLoaderDef = {"fn":"load_wnba_stats_team_strength","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wnba_stats_team_strength/team_strength_{season}.parquet","minSeason":1997};
+
+/**
+ * Load `wnba_stats_team_strength` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wnba_stats_team_strength
+ *
+ * Note: One row per (season, team), regular season only: possession-adjusted offensive, defensive and net ratings (a ridge regression with a home-court term), strength of schedule and of victory, pace and the four factors for and against, built by sportsdataverse.wnba.wnba_team_strength from the WNBA Stats possessions and schedules. Every metric carries _rank (1 = best), _pct (percentile) and _n (its sample). season is the calendar year. The current season is as of the last nightly refresh.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1997); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1997.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wnba.loadWnbaStatsTeamStrength({ seasons: 2026 });
+ */
+export const loadWnbaStatsTeamStrength = seasonLoader<LoadWnbaStatsTeamStrengthRow>(LOAD_WNBA_STATS_TEAM_STRENGTH);
+/** snake_case alias of {@link loadWnbaStatsTeamStrength} (py/R parity). */
+export const load_wnba_stats_team_strength = loadWnbaStatsTeamStrength;

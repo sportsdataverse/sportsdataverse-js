@@ -121,6 +121,9 @@ const FIRST_ROWS = new Map<string, [month: number, lag: number]>([
   ["10 playoffs", [10, 0]], // WNBA playoffs: from mid-September
   ["00 allstar", [3, 1]], // NBA All-Star: mid-February of the season's second year
   ["10 allstar", [8, 0]], // WNBA All-Star: mid-to-late July
+  // Games not played yet: the season to ask for is the coming one, not the latest one with results.
+  ["playernextngames", [8, 0]], // NBA and G League: the finished season has none left
+  ["10 playernextngames", [1, 0]], // WNBA: its season is the calendar year
 ]);
 
 /**
@@ -141,8 +144,10 @@ const FIRST_ROWS = new Map<string, [month: number, lag: number]>([
  * @returns `"YYYY-YY"` for the NBA, G League and Summer League; `"YYYY"` for the WNBA and for
  *   `drafthistory` in any league.
  * @remarks The first-rows month and year lag per (league, endpoint) were measured on
- *   stats.nba.com 2026-10-05; the lookup order is endpoint alone, then `"<league> <endpoint>"`,
- *   then the league. A lockout or pandemic calendar needs an explicit season.
+ *   stats.nba.com 2026-10-05; the lookup order is `"<league> <endpoint>"`, then the endpoint
+ *   alone, then the league. `playernextngames` lists games not played yet, so it gets the coming
+ *   season: from August for the NBA and G League, from January for the WNBA. A lockout or
+ *   pandemic calendar needs an explicit season.
  * @example
  * ```ts
  * import { latestSeason } from "./transforms.js";
@@ -165,7 +170,7 @@ export function latestSeason(
     endpoint = "draftcombine";
   }
   const [month, lag] =
-    FIRST_ROWS.get(endpoint) ?? FIRST_ROWS.get(`${leagueId} ${endpoint}`) ?? FIRST_ROWS.get(leagueId) ?? FIRST_ROWS.get("00")!;
+    FIRST_ROWS.get(`${leagueId} ${endpoint}`) ?? FIRST_ROWS.get(endpoint) ?? FIRST_ROWS.get(leagueId) ?? FIRST_ROWS.get("00")!;
   const start = today.getFullYear() - lag - (today.getMonth() + 1 < month ? 1 : 0);
   return leagueId === "10" || endpoint === "drafthistory" ? String(start) : `${start}-${String(start + 1).slice(2)}`;
 }

@@ -12,6 +12,8 @@ import * as nbaLoaders from "./nba.js";
 import * as nflLoaders from "./nfl.js";
 import * as nhlLoaders from "./nhl.js";
 import * as pwhlLoaders from "./pwhl.js";
+import * as soccerLoaders from "./soccer.js";
+import * as venuesLoaders from "./venues.js";
 import * as wbbLoaders from "./wbb.js";
 import * as wnbaLoaders from "./wnba.js";
 
@@ -23,6 +25,8 @@ export const WRITTEN_LOADERS: Record<string, Record<string, unknown>> = {
   nfl: nflLoaders,
   nhl: nhlLoaders,
   pwhl: pwhlLoaders,
+  soccer: soccerLoaders,
+  venues: venuesLoaders,
   wbb: wbbLoaders,
   wnba: wnbaLoaders,
 };

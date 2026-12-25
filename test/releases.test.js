@@ -27,7 +27,7 @@ import {
   seasonLoader,
 } from '../dist/core/releases.js';
 import { _int64Warned } from '../dist/core/int64.js';
-import { loadReleaseLoaders } from '../tools/codegen/render-loaders.mjs';
+import { leagueFirstSeasons, loadReleaseLoaders } from '../tools/codegen/render-loaders.mjs';
 import { loaderRowName } from '../tools/codegen/loader-types.mjs';
 
 // No-network tests for the generated release loaders (src/generated/loaders/,
@@ -77,7 +77,7 @@ describe('release loaders', () => {
 
   describe('release loaders: surface', () => {
     it('generates one loader per releases.yaml entry on its league namespace (camel + snake)', () => {
-      MANIFEST.loaders.length.should.equal(441);
+      MANIFEST.loaders.length.should.equal(495);
       for (const ld of MANIFEST.loaders) {
         const camel = ld.fn.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase());
         should(sdv[ld.league]).be.ok();
@@ -255,7 +255,8 @@ describe('release loaders', () => {
 
     it('on_missing: the generated defs raise exactly where releases.yaml says (others skip)', () => {
       const raise = MANIFEST.loaders.filter((ld) => ld.on_missing === 'raise').map((ld) => ld.fn).sort();
-      raise.length.should.equal(58);
+      raise.length.should.equal(59);
+      raise.should.containEql('load_nfl_team_power_index');
       raise.should.containEql('load_nfl_usage_players');
       raise.should.containEql('load_nfl_coach_tendencies');
       const views = loadReleaseLoaders(new URL('../tools/codegen/endpoints/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
@@ -302,6 +303,45 @@ describe('release loaders', () => {
         'load_cfb_ratings: seasonType must be one of "regular", got'
       );
       t.calls.length.should.equal(5);
+    });
+
+    it("reads each league's first season from the manifest's note, or fails codegen", () => {
+      const read = (first, min_season = 2002) =>
+        leagueFirstSeasons({ fn: 'x', min_season, notes: `One file per league (nba, wbb, nhl) and season. First seasons: ${first}. More.` });
+      read('2002 nba, 2009 nhl and wbb').should.eql({ nba: 2002, wbb: 2009, nhl: 2009 });
+      (() => read('2002 nba, 2009 nhl')).should.throw(/first season/); // wbb has none
+      (() => read('2002 nba, 2009 nhl and wbb', 2001)).should.throw(/min_season/);
+    });
+
+    it('a per-league loader fills {league} from its required `league` option, and rejects before a fetch without one', async () => {
+      const t = releasesTransport(() => 404);
+      use(t);
+      (await sdv.venues.loadGameLocations({ league: 'nba', seasons: [2024, 2025] })).should.eql([]);
+      t.calls.map((c) => c.url).should.eql([2024, 2025].map((y) => `${SDV}game_locations/nba_game_locations_${y}.parquet`));
+      warnings.should.eql(["load_game_locations: no data for season(s) 2024, 2025 (league='nba'; skipped)"]);
+      for (const league of [undefined, null, '', 'NBA', 'xfl', 'constructor', '../nba', 3]) {
+        const err = await sdv.venues.loadGameLocations({ league, seasons: 2025 }).catch((e) => e);
+        err.should.be.instanceOf(SdvError);
+        err.message.should.startWith('load_game_locations: league must be one of "nba", "wnba", "mbb", "wbb", "cfb", "nfl", "nhl", "mlb", got');
+      }
+      // each league has its own first season (sdv-py FIRST_SEASONS); the loader's 2001 is only the earliest
+      const early = await sdv.venues.loadGameLocations({ league: 'wbb', seasons: [2012, 2011] }).catch((e) => e);
+      early.should.be.instanceOf(SeasonNotFoundError);
+      early.message.should.equal('load_game_locations: season cannot be less than 2012 for league "wbb" (got 2011)');
+      t.calls.length.should.equal(2);
+      const src = readFileSync(new URL('../src/generated/loaders/venues.ts', import.meta.url), 'utf8');
+      src.should.containEql("@example await sdv.venues.loadGameLocations({ league: 'nba', seasons: 2025 });");
+      src.should.containEql('seasonLoader<LoadGameLocationsRow, LeagueSeasonLoaderOptions>');
+      // no loader is generated with a token nothing fills (it would 404 on every call)
+      const dir = mkdtempSync(join(tmpdir(), 'sdv-releases-'));
+      try {
+        for (const url of ['a_{team}_{season}.parquet', 'a_{league}.parquet']) {
+          writeFileSync(join(dir, 'releases.yaml'), stringify({ bases: { b: 'https://x/' }, loaders: [{ fn: 'load_x_stuff', league: 'x', base: 'b', url, tag: 't' }] }));
+          (() => loadReleaseLoaders(dir)).should.throw(/token no loader option fills/);
+        }
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
     });
 
     it('codegen emits season_types as absolute urls, documents them, and fails closed on a bad map (sdv-py spec._season_types)', () => {
@@ -750,6 +790,10 @@ describe('release loaders', () => {
         castIdInt64(rows, 'id');
         rows.map((r) => r.id).should.eql(['1', bad]);
       }
+      // a DOUBLE past 2^53 is already rounded: never cast to digits that look exact
+      const rounded = [{ id: 5 }, { id: 401628319101849900 }];
+      castIdInt64(rounded, 'id');
+      rounded.map((r) => r.id).should.eql([5, 401628319101849900]);
     });
   });
 });

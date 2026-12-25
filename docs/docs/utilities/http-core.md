@@ -51,6 +51,7 @@ Request pipeline, transports, auth providers, family auth helpers and the wrappe
 | [`ReleaseColumns`](#releasecolumns) | type | `src/core/releases.ts` |
 | [`ReleaseLoaderOptions`](#releaseloaderoptions) | type | `src/core/releases.ts` |
 | [`SeasonLoaderOptions`](#seasonloaderoptions) | type | `src/core/releases.ts` |
+| [`LeagueSeasonLoaderOptions`](#leagueseasonloaderoptions) | type | `src/core/releases.ts` |
 | [`SeasonLoader`](#seasonloader) | type | `src/core/releases.ts` |
 | [`AssetLoader`](#assetloader) | type | `src/core/releases.ts` |
 | [`LeagueConfig`](#leagueconfig) | type | `src/core/types.ts` |
@@ -300,6 +301,14 @@ The options of a per-season loader — `seasons` plus `ReleaseLoaderOptions`.
 
 ```ts
 export interface SeasonLoaderOptions extends ReleaseLoaderOptions
+```
+
+### `LeagueSeasonLoaderOptions`
+
+The options of a per-season loader with one file per league — `league` plus `SeasonLoaderOptions`.
+
+```ts
+export interface LeagueSeasonLoaderOptions extends SeasonLoaderOptions
 ```
 
 ### `SeasonLoader`

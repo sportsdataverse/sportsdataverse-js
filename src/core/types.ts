@@ -2,7 +2,16 @@
 export type EspnFamily = "site_v2" | "site_v2_alt" | "web_v3" | "core_v2" | "fitt_v3" | "cdn";
 
 /** Which wrapper tables apply to a league (mirrors sdv-py's scope flags). */
-export type Scope = "universal" | "ncaa" | "football" | "mlb" | "golf";
+export type Scope =
+  | "universal"
+  | "ncaa"
+  | "football"
+  | "mlb"
+  | "golf"
+  | "individual"
+  | "mma"
+  | "racing"
+  | "tennis";
 
 /**
  * A league's binding into the ESPN core: the ESPN `(sport, league)` slugs plus

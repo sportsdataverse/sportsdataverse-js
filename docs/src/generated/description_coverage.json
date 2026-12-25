@@ -3,8 +3,8 @@
   "_doc": "Returns-table column descriptions filled per family after resolving each cell through tools/codegen/descriptions.mjs (schema text -> manual_column_descriptions.yaml -> r_column_descriptions.yaml). One count per table and league.",
   "families": {
     "asa": {
-      "filled": 156,
-      "total": 156,
+      "filled": 178,
+      "total": 178,
       "rate": 1
     },
     "cbs": {
@@ -13,9 +13,9 @@
       "rate": 0.9946
     },
     "espn": {
-      "filled": 14190,
-      "total": 16532,
-      "rate": 0.8583
+      "filled": 15126,
+      "total": 17595,
+      "rate": 0.8597
     },
     "fox": {
       "filled": 193,
@@ -28,54 +28,54 @@
       "rate": 1
     },
     "loaders": {
-      "filled": 19188,
-      "total": 19302,
-      "rate": 0.9941
+      "filled": 20712,
+      "total": 20804,
+      "rate": 0.9956
     },
     "mlb": {
-      "filled": 1605,
+      "filled": 1615,
       "total": 1615,
-      "rate": 0.9938
+      "rate": 1
     },
     "mlb_statcast": {
-      "filled": 1481,
-      "total": 1481,
+      "filled": 1486,
+      "total": 1486,
       "rate": 1
     },
     "mls_api": {
-      "filled": 386,
-      "total": 392,
-      "rate": 0.9847
+      "filled": 479,
+      "total": 480,
+      "rate": 0.9979
     },
     "nba_stats": {
-      "filled": 11018,
-      "total": 11225,
-      "rate": 0.9816
+      "filled": 11032,
+      "total": 11238,
+      "rate": 0.9817
     },
     "nfl_api": {
-      "filled": 304,
-      "total": 304,
+      "filled": 305,
+      "total": 305,
       "rate": 1
     },
     "nfl_pro": {
-      "filled": 1006,
+      "filled": 1012,
       "total": 1036,
-      "rate": 0.971
+      "rate": 0.9768
     },
     "nhl_api_web": {
-      "filled": 1057,
+      "filled": 1062,
       "total": 1074,
-      "rate": 0.9842
+      "rate": 0.9888
     },
     "nhl_edge": {
-      "filled": 1108,
+      "filled": 1182,
       "total": 1182,
-      "rate": 0.9374
+      "rate": 1
     },
     "nhl_records": {
-      "filled": 916,
+      "filled": 934,
       "total": 935,
-      "rate": 0.9797
+      "rate": 0.9989
     },
     "nhl_stats_rest": {
       "filled": 229,
@@ -83,9 +83,9 @@
       "rate": 0.9957
     },
     "nwsl_api": {
-      "filled": 267,
-      "total": 272,
-      "rate": 0.9816
+      "filled": 295,
+      "total": 298,
+      "rate": 0.9899
     },
     "odds_api": {
       "filled": 109,
@@ -128,20 +128,20 @@
       "rate": 0.9813
     },
     "yahoo": {
-      "filled": 574,
-      "total": 906,
-      "rate": 0.6336
+      "filled": 652,
+      "total": 965,
+      "rate": 0.6756
     },
     "yahoo_scores": {
-      "filled": 112,
+      "filled": 113,
       "total": 137,
-      "rate": 0.8175
+      "rate": 0.8248
     }
   },
   "totals": {
-    "filled": 74851,
-    "total": 78277,
-    "rate": 0.9562
+    "filled": 77666,
+    "total": 81056,
+    "rate": 0.9582
   },
-  "breaking_pages": 271
+  "breaking_pages": 306
 }

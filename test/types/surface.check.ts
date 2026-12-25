@@ -4,8 +4,10 @@
 // types differ; each `@ts-expect-error` fails when the line stops being an error.
 import sdv from "../../dist/index.js";
 import type {
-  AsaPlayersGoalsAddedRow,
+  AsaPlayersGoalsAddedActionsRow,
+  AsaPlayersGoalsAddedSummaryRow,
   EspnTeamRosterParams,
+  LoadCfbPbpRRow,
   LoadNflPbpRow,
   LoadNhlGroupsRow,
   MlbAwardsRow,
@@ -36,7 +38,9 @@ type _records = [
   Expect<Equal<NhlRecordsAllTimeRecordVsFranchiseRow["id"], string | null | undefined>>,
   Expect<Equal<NhlRecordsAllTimeRecordVsFranchiseRow["home_losses"], number | null | undefined>>,
   // a DOUBLE id (pandas' Float64 of an id with nulls): a string, or the number a value past 2^53 stays
-  Expect<Equal<MlbAwardsRow["sport_id"], string | number | null | undefined>>,
+  Expect<Equal<LoadCfbPbpRRow["drive_id"], string | number | null | undefined>>,
+  // sdv-py now types this one Int64, nulls and all
+  Expect<Equal<MlbAwardsRow["sport_id"], string | null | undefined>>,
   // a column null in every capture: unknown
   Expect<Equal<NbaStatsBoxscoredefensivev2TeamStatsRow["minutes"], unknown>>,
 ];
@@ -61,9 +65,9 @@ const ga = p(sdv.asa.asaPlayersGoalsAdded({ league_slug: "mls", parsed: true }))
 const gaSummary = p(sdv.asa.asaPlayersGoalsAdded({ league_slug: "mls", parsed: true, section: "summary" }));
 const gaActions = p(sdv.asa.asaPlayersGoalsAdded({ leagueSlug: "mls", parsed: true, section: "actions" }));
 type _ga = [
-  Expect<Equal<typeof ga, AsaPlayersGoalsAddedRow[]>>,
-  Expect<Equal<typeof gaSummary, AsaPlayersGoalsAddedRow[]>>,
-  Expect<Equal<typeof gaActions, Row[]>>,
+  Expect<Equal<typeof ga, AsaPlayersGoalsAddedSummaryRow[]>>,
+  Expect<Equal<typeof gaSummary, AsaPlayersGoalsAddedSummaryRow[]>>,
+  Expect<Equal<typeof gaActions, AsaPlayersGoalsAddedActionsRow[]>>,
 ];
 
 // Unverified (ESPN): Row; the summary dispatcher: every sub-frame, or one with `section`.

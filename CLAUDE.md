@@ -35,9 +35,9 @@ roster, standings, odds, and many other surfaces across the major leagues.
 As of **v4.0.0** the package is a **cross-league ESPN client _plus_ a native
 (non-ESPN) live-API client** with a tidy parser layer:
 
-- **129 ESPN endpoint short names** generated for **42 leagues**,
+- **148 ESPN endpoint short names** generated for **52 leagues**,
   exposed as `espn_<league>_<short>` (snake) + `espn<League><Short>` (camelCase).
-- **1080 flat-API wrappers across 27 families** — 14 merged onto a league namespace
+- **1081 flat-API wrappers across 27 families** — 14 merged onto a league namespace
   and 13 on standalone provider namespaces (see
   [Flat-API families](#flat-api-families-native--providers)). `npm run codegen` prints
   the current counts; take numbers from it, not from this file.
@@ -264,7 +264,7 @@ endpoints carry an `include_prefixes` league allowlist and a family `fixed_param
 `src/generated/wrappers.ts`. The pattern is **one core, parameterized on
 `(sport, league)` slugs**, wrapped once per URL family.
 
-- **129 distinct short names** are exposed across **42 leagues** (`leagues.yaml`).
+- **148 distinct short names** are exposed across **52 leagues** (`leagues.yaml`).
 - Each wrapper is registered under BOTH its sdv-py snake_case name (py/R parity)
   and the camelCase form (idiomatic JS) — both resolve to the same function.
 - **v4 names are sdv-py's.** `tools/codegen/generate.mjs` ports py's emit-time rename
@@ -299,7 +299,7 @@ endpoints carry an `include_prefixes` league allowlist and a family `fixed_param
 ### Flat-API families (native + providers)
 
 Non-ESPN, absolute-host live APIs are generated into a **separate** `FLAT_WRAPPERS`
-table (so the ESPN table stays untouched). **1080 flat-API wrappers across 27
+table (so the ESPN table stays untouched). **1081 flat-API wrappers across 27
 families** (YAML stems; `npm run codegen` prints the counts):
 
 **14 league families** — merged onto their league namespace:
@@ -422,14 +422,14 @@ transform is what made the provider families largely mechanical to add.
   default; passing `{ parsed: true }` runs the registered parser. Omitting the kwarg
   preserves the raw return for every existing caller. This mirrors
   `sportsdataverse-py`'s `return_parsed=True`.
-- ESPN parsed dispatch is a port of py's `_common_espn_parsers` — **42 parsers**
+- ESPN parsed dispatch is a port of py's `_common_espn_parsers` — **43 parsers**
   (scoreboard / standings / rosters / leaders / athlete deep-dives / FPI / the
   21-sub-frame `summary` dispatcher + two generics for Core v2 list + single-resource,
   plus 4 for the ESPN CDN pages: `parse_cdn_game` runs `summary` on a game page's
   `gamepackageJSON`, so `cdn_playbyplay` / `cdn_boxscore` honour `section` like
   `summary` (`SECTIONED_ENDPOINTS`); `parse_cdn_scoreboard` / `parse_cdn_schedule`
   run the scoreboard parser on `content.sbData` / `content.schedule`;
-  `parse_cdn_rankings` gives one row per poll entry). All 129 ESPN shorts route
+  `parse_cdn_rankings` gives one row per poll entry). All 148 ESPN shorts route
   through these (`ESPN_ENDPOINT_PARSERS`).
 - The browser-safe barrel is `src/parsers/browser.ts`. It transitively imports
   only `_normalize`, sibling parser modules, and `papaparse` (all browser-safe —

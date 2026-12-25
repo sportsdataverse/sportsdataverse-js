@@ -12,11 +12,20 @@ import type {
   MlsApiCompetitionSeasonsRow,
   MlsApiCompetitionsRow,
   MlsApiContentSeasonsRow,
-  MlsApiMatchRow,
+  MlsApiMatchTables,
+  MlsApiMatchMatchInformationRow,
+  MlsApiMatchEnvironmentRow,
+  MlsApiMatchTeamsRow,
+  MlsApiMatchPlayersRow,
+  MlsApiMatchStaffRow,
+  MlsApiMatchRefereesRow,
+  MlsApiMatchLastMatchesRow,
   MlsApiSeasonMatchesRow,
   MlsApiSportapiClubPlayersRow,
   MlsApiSportapiMatchRow,
-  MlsApiStandingsRow,
+  MlsApiStandingsTables,
+  MlsApiStandingsTablesRow,
+  MlsApiStandingsEntriesRow,
 } from "../rows/mls_api.js";
 import type {
   MlsClubParams,
@@ -225,11 +234,11 @@ const MATCH_DEF: WrapperDef = {
  * @param params.match_id - `number | string` — the `{match_id}` path segment.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `match_information`, `environment`, `teams`, `players`, `staff`, `referees`, `last_matches`. Default: `match_information`; an unknown name throws, listing the valid ones.
- * @returns `Promise<MlsApiMatchRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlsApiMatchMatchInformationRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mls.mlsMatch({ match_id: '…' });
  * @see https://js.sportsdataverse.org/docs/mls/reference/native#native-api--mls-web-api
  */
-export const mlsMatch: SectionedWrapper<MlsApiMatchRow[], { match_information: MlsApiMatchRow[] }, MlsMatchParams> = (params: WrapperParams = {}) => callFlat(MATCH_DEF, params);
+export const mlsMatch: SectionedWrapper<MlsApiMatchMatchInformationRow[], MlsApiMatchTables, MlsMatchParams> = (params: WrapperParams = {}) => callFlat(MATCH_DEF, params);
 /** snake_case alias of {@link mlsMatch} (py/R parity). */
 export const mls_match = mlsMatch;
 
@@ -482,10 +491,10 @@ const STANDINGS_DEF: WrapperDef = {
  * @param params.is_live - `boolean` — Include live in-progress results.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
  * @param params.section - `string` — (with `parsed: true`) the table to return: `tables`, `entries`. Default: `entries`; an unknown name throws, listing the valid ones.
- * @returns `Promise<MlsApiStandingsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
+ * @returns `Promise<MlsApiStandingsEntriesRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
  * @example await sdv.mls.mlsStandings({ competition_id: '…', season_id: '…' });
  * @see https://js.sportsdataverse.org/docs/mls/reference/native#native-api--mls-web-api
  */
-export const mlsStandings: SectionedWrapper<MlsApiStandingsRow[], { entries: MlsApiStandingsRow[] }, MlsStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
+export const mlsStandings: SectionedWrapper<MlsApiStandingsEntriesRow[], MlsApiStandingsTables, MlsStandingsParams> = (params: WrapperParams = {}) => callFlat(STANDINGS_DEF, params);
 /** snake_case alias of {@link mlsStandings} (py/R parity). */
 export const mls_standings = mlsStandings;

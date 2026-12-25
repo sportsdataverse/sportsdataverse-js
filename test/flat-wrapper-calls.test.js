@@ -94,10 +94,10 @@ const given = (v) => (v === undefined || v === null || v === '' ? undefined : v)
 const lookup = (params, name) => given(params[name]) ?? given(params[toCamel(name)]);
 
 // sdv-py sends a declared `""` default (nba_stats_runtime.py strips only None); sdv-js drops it (flat.ts `lookup`
-// treats `""` as missing, `cleanQuery` drops `""`). The one divergence, named and counted: 1,539 declared
-// extra_params across 122 endpoints (nba_stats 69 endpoints / 867 params, wnba_stats 53 / 672). Whether
+// treats `""` as missing, `cleanQuery` drops `""`). The one divergence, named and counted: 1,580 declared
+// extra_params across 122 endpoints (nba_stats 69 endpoints / 908 params, wnba_stats 53 / 672). Whether
 // stats.nba.com needs the empty keys is not decided here.
-const JS_DROPS_EMPTY_DEFAULTS = { params: 1539, endpoints: 122, endpointsByApi: { nba_stats: 69, wnba_stats: 53 } };
+const JS_DROPS_EMPTY_DEFAULTS = { params: 1580, endpoints: 122, endpointsByApi: { nba_stats: 69, wnba_stats: 53 } };
 const dropEmptyDefaults = (query) => {
   const kept = {};
   const dropped = [];
@@ -160,7 +160,7 @@ const POST_REQUEST_ERRORS = { hockeytech: 16, nfl_pro: 16 };
 // Untransformed extra_params are swept with a sentinel in the second call. These are not: HockeyTech's `league`
 // picks the host and key (FAMILY_ARGS), so a sentinel would aim the request at no league.
 const SWEEP_SKIPS = { hockeytech: ['league'] };
-const SWEEP_SKIPPED_TRANSFORMS = 180; // declared extra_params with a `transform`, checked against resolveFlat only
+const SWEEP_SKIPPED_TRANSFORMS = 181; // declared extra_params with a `transform`, checked against resolveFlat only
 
 const sentinel = (name) => `x_${name}`;
 /** `params` plus every untransformed extra_param (except a SWEEP_SKIPS one) set to its sentinel. */

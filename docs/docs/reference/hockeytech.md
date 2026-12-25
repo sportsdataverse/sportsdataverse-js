@@ -1,7 +1,7 @@
 ---
 title: hockeytech
 sidebar_label: hockeytech
-sidebar_position: 50
+sidebar_position: 60
 toc_max_heading_level: 2
 ---
 

@@ -20,7 +20,7 @@ sidebar_position: 50
 
 # `sdv.mlb` — dataset loaders
 
-41 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+69 loaders reading the published sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -55,6 +55,7 @@ sidebar_position: 50
 | [`loadNcaaBaseballLinescore`](#loadncaabaseballlinescore) | [ncaa_baseball_linescore](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_linescore) | 2012+ |
 | [`loadNcaaBaseballTeamStats`](#loadncaabaseballteamstats) | [ncaa_baseball_team_stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_team_stats) | 2012+ |
 | [`loadNcaaBaseballPlayerStats`](#loadncaabaseballplayerstats) | [ncaa_baseball_player_stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_player_stats) | 2012+ |
+| [`loadNcaaBaseballPlayerBattingFromPbp`](#loadncaabaseballplayerbattingfrompbp) | [ncaa_baseball_player_batting_from_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_player_batting_from_pbp) | 2013+ |
 | [`loadNcaaBaseballSituationalStats`](#loadncaabaseballsituationalstats) | [ncaa_baseball_situational_stats](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_situational_stats) | 2012+ |
 | [`loadNcaaBaseballGames`](#loadncaabaseballgames) | [ncaa_baseball_games](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_games) | 2012+ |
 | [`loadMlbGroups`](#loadmlbgroups) | [mlb_groups](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_groups) | one asset |
@@ -70,6 +71,33 @@ sidebar_position: 50
 | [`loadMlbDepthCharts`](#loadmlbdepthcharts) | [espn_mlb_depthcharts](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mlb_depthcharts) | 2026+ |
 | [`loadNcaaSoftballEspnTeamCrosswalk`](#loadncaasoftballespnteamcrosswalk) | [ncaa_softball_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_softball_crosswalk) | one asset |
 | [`loadNcaaSoftballEspnSchools`](#loadncaasoftballespnschools) | [ncaa_softball_crosswalk](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_softball_crosswalk) | one asset |
+| [`loadMlbLahmanPeople`](#loadmlblahmanpeople) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanTeams`](#loadmlblahmanteams) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanTeamsFranchises`](#loadmlblahmanteamsfranchises) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanTeamsHalf`](#loadmlblahmanteamshalf) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanParks`](#loadmlblahmanparks) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanHomeGames`](#loadmlblahmanhomegames) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanBatting`](#loadmlblahmanbatting) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanPitching`](#loadmlblahmanpitching) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanFielding`](#loadmlblahmanfielding) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanFieldingOf`](#loadmlblahmanfieldingof) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanFieldingOfSplit`](#loadmlblahmanfieldingofsplit) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanAppearances`](#loadmlblahmanappearances) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanManagers`](#loadmlblahmanmanagers) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanManagersHalf`](#loadmlblahmanmanagershalf) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanBattingPost`](#loadmlblahmanbattingpost) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanPitchingPost`](#loadmlblahmanpitchingpost) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanFieldingPost`](#loadmlblahmanfieldingpost) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanSeriesPost`](#loadmlblahmanseriespost) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanAllStar`](#loadmlblahmanallstar) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanAwardsPlayers`](#loadmlblahmanawardsplayers) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanAwardsManagers`](#loadmlblahmanawardsmanagers) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanAwardsSharePlayers`](#loadmlblahmanawardsshareplayers) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanAwardsShareManagers`](#loadmlblahmanawardssharemanagers) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanHallOfFame`](#loadmlblahmanhalloffame) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanCollegePlaying`](#loadmlblahmancollegeplaying) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanSchools`](#loadmlblahmanschools) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
+| [`loadMlbLahmanSalaries`](#loadmlblahmansalaries) | [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) | one asset |
 
 ## `loadMlbRe24Matrix`
 
@@ -146,7 +174,7 @@ const rows = await sdv.mlb.loadMlbWeTable({ seasons: 2024 });
 Release: [mlb_game_state](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_game_state/mlb_wpa_{season}.parquet`
 
 :::caution[Coverage]
-One row per plate appearance plus one terminal row per game. Each value is the change in home win expectancy read from that season's own load_mlb_we_table; the producer takes each game's result from its own play-by-play, so every play's bucket is in that table and no value falls back to the prior (the published files have no nulls).
+One row per plate appearance, each value on its own play. Files downloaded before December 23, 2026 were wrong: each value sat one plate appearance late, with an extra closing row per game, so download them again (a cached copy too). game_id is text here and is the game_pk of the other MLB tables: cast it to Int64 before joining them.
 :::
 
 | option | type | required | description |
@@ -170,7 +198,7 @@ const rows = await sdv.mlb.loadMlbWpa({ seasons: 2024 });
 |---|---|---|
 | `game_id` | `string` | Unique ESPN game/event identifier. |
 | `at_bat_index` | `number \| bigint` | Zero-based index of the at-bat within the game. |
-| `wpa` | `number` | Change in the home team's win expectancy on the play, read from that season's win-expectancy table (e.g., 0.0216). One row per plate appearance plus one terminal row per game, with no nulls. |
+| `wpa` | `number` | Change in the home team's win expectancy (e.g., 0.0216). In files published up to December 2026 the value belongs to the plate appearance before the row it sits on; rebuilt files carry it on its own plate appearance. |
 | `season` | `number \| bigint` | Season year. |
 
 ## `loadMlbLeverageIndex`
@@ -214,6 +242,10 @@ const rows = await sdv.mlb.loadMlbLeverageIndex({ seasons: 2024 });
 
 Release: [mlb_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pbp) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pbp/mlb_pbp_{season}.parquet`
 
+:::caution[Coverage]
+The JS loader returns the release as published; sdv-py also post-processes it in Python (`_attach_game_type`).
+:::
+
 | option | type | required | description |
 |---|---|---|---|
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 1988) |
@@ -252,10 +284,15 @@ const rows = await sdv.mlb.loadMlbPbp({ seasons: 2024, columns: ['game_pk', 'inn
 | `post_on_first_id` | `string` | Person id on first base after the plate appearance; null when unoccupied. |
 | `post_on_second_id` | `string` | Person id on second base after the plate appearance; null when unoccupied. |
 | `post_on_third_id` | `string` | Person id on third base after the plate appearance; null when unoccupied. |
+| `game_type` | `string` | JS omits this property if the Parquet file lacks the column. Reading it then returns `undefined`. statsapi game-type code (`R` regular season, `F` wild card, `D` division series, `L` league championship series, `W` World Series). |
 
 ## `loadMlbPitches`
 
 Release: [mlb_pitches](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_pitches) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pitches/mlb_pitches_{season}.parquet`
+
+:::caution[Coverage]
+Some games of 1988-1999 have made-up pitches from MLB's own feed: one for a ball in play, three swinging strikes for a strikeout, four balls for a walk. In about 1,080 games nearly every plate appearance is like that, and about 270 more (mostly 1999) have a long stretch of it or extra innings like that. is_placeholder marks them: leave those rows out of pitch counts. It is a SportsDataverse rule, not an MLB field, and False means the rule did not find the pitch, not that the pitch is real. No pitch from 2000 on is marked.
+:::
 
 | option | type | required | description |
 |---|---|---|---|
@@ -301,6 +338,7 @@ const rows = await sdv.mlb.loadMlbPitches({ seasons: 2024 });
 | `total_distance` | `number` | Batted-ball distance traveled in feet. statsapi `hitData`, Statcast-era and batted balls only: null before 2015 and ~17% populated after, which is the share of pitches put in play rather than a coverage gap. |
 | `trajectory` | `string` | Batted-ball trajectory (`ground_ball`, `line_drive`, `fly_ball`, `popup`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
 | `hardness` | `string` | Scorer's contact-quality grade (`soft`, `medium`, `hard`). Legacy scorer field, batted balls only: ~20% populated in every season back to 1988, and present long before Statcast. |
+| `is_placeholder` | `boolean` | True for each pitch of a plate appearance whose pitches look made up in MLB's own feed, 1988 to 1999 only: one for a ball in play, three swinging strikes for a strikeout, four balls for a walk, in a long run of such plate appearances or through a 1999 game's extra innings. Intentional walks and hit batters among them are marked too. A SportsDataverse rule, not an MLB field; False means the rule did not find it. Leave these rows out of pitch counts. |
 
 ## `loadMlbOfficials`
 
@@ -670,7 +708,7 @@ const rows = await sdv.mlb.loadMlbBatterProjection({ seasons: 2024 });
 Release: [mlb_fielding_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_{season}.parquet`
 
 :::caution[Coverage]
-Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. fielder_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables.
 :::
 
 | option | type | required | description |
@@ -704,7 +742,7 @@ const rows = await sdv.mlb.loadMlbOaa({ seasons: 2024 });
 Release: [mlb_fielding_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_oaa_direction_{season}.parquet`
 
 :::caution[Coverage]
-Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. fielder_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables.
 :::
 
 | option | type | required | description |
@@ -739,7 +777,7 @@ const rows = await sdv.mlb.loadMlbOaaDirection({ seasons: 2026 });
 Release: [mlb_fielding_models](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_fielding_models/mlb_catcher_framing_{season}.parquet`
 
 :::caution[Coverage]
-Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither.
+Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. catcher_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables.
 :::
 
 | option | type | required | description |
@@ -872,6 +910,10 @@ const rows = await sdv.mlb.loadMlbCommandPlus({ seasons: 2024 });
 
 Release: [ncaa_baseball_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_pbp) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_pbp/ncaa_baseball_pbp_{season}.parquet`
 
+:::caution[Coverage]
+All seasons were classified again from the play text on 2026-12-23. That was before a fix to scoring_runners and runs_scored in a few hundred plays. The 1,687 games with no play text (1,641 in 2019, 46 in 2017) have one row each and no plays. In 2023, more than 1,000 games appear twice, under two contest_id values. To parse them again with the installed version, pass one game's rows at a time to decompose_college_baseball_plays: it judges the page's tense from the whole list.
+:::
+
 | option | type | required | description |
 |---|---|---|---|
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 2012) |
@@ -891,25 +933,25 @@ const rows = await sdv.mlb.loadNcaaBaseballPbp({ seasons: 2023, columns: ['conte
 
 | col_name | type | description |
 |---|---|---|
-| `contest_id` | `string` | stats.ncaa.org contest (game) identifier. |
-| `inning` | `number \| bigint` | Inning number. |
-| `inning_top_bot` | `string` | Half-inning ("top" or "bot"). |
-| `batting` | `string` | Whether the situation applies to batting stats. |
-| `fielding` | `string` | Whether the situation applies to fielding stats. |
-| `play_number` | `number \| bigint` |  |
+| `contest_id` | `string` | NCAA contest identifier for the game the play belongs to, holding the same value as `game_key`. |
+| `inning` | `number \| bigint` | Inning in which the play occurred, starting at 1 and going above 9 in extra innings. |
+| `inning_top_bot` | `string` | Half of the inning in which the play occurred: `top` or `bot` (bottom). |
+| `batting` | `string` | Name of the team at bat on the play. |
+| `fielding` | `string` | Name of the team in the field on the play. |
+| `play_number` | `number \| bigint` | Sequence number of the play within the game. |
 | `score_away` | `number \| bigint` |  |
 | `score_home` | `number \| bigint` |  |
 | `batter` | `string` | MLBAM player id of the batter. |
 | `play_type` | `string` | Play category the NCAA baseball parser classified from the play text: single, double, triple, home_run, strikeout, walk, hit_by_pitch, groundout, flyout, lineout, out, double_play, fielders_choice, reached_on_error, stolen_base, wild_pitch, passed_ball, runner_advance, substitution, other, or unknown when the clause could not be classified. |
 | `hit_trajectory` | `string` | Batted-ball trajectory: one of ground, line, fly, pop, foul. |
-| `fielded_position` | `string` | Free-text description of where/how the ball was fielded or the runner advanced, as written by the scorer. |
+| `fielded_position` | `string` | Fielder who starts the play as a short code (e.g. 'ss', 'cf'), or where the ball went when the text names no fielder (e.g. 'left field'); nearly always null when the batter reached on an error, whose fielder is in error_position. |
 | `is_hit` | `boolean` | Whether the plate appearance resulted in a hit. |
 | `is_out` | `boolean` | Whether the play recorded at least one out. |
 | `strikeout_type` | `string` | How the strikeout ended: 'swinging' or 'looking'. |
 | `is_sacrifice` | `boolean` | Whether the play was scored as a sacrifice. |
 | `sac_type` | `string` | Kind of sacrifice when one was scored: 'fly' or 'bunt'. |
 | `is_double_play` | `boolean` | Whether the play resulted in a double play. |
-| `rbi` | `number \| bigint` | Runs batted in. |
+| `rbi` | `number \| bigint` | Runs batted in credited to the batter on the play. |
 | `count_balls` | `number \| bigint` | Ball count when the plate appearance resolved. |
 | `count_strikes` | `number \| bigint` | Strike count when the plate appearance resolved. |
 | `pitch_sequence` | `string` | Per-pitch result string for the plate appearance (e.g. 'BBKKS'), one character per pitch. |
@@ -962,7 +1004,7 @@ const rows = await sdv.mlb.loadNcaaBaseballSchedule({ seasons: 2023 });
 | `outcome` | `string` | Result for the team the row is keyed to: 'W', 'L' or 'T'. |
 | `team_score` | `number \| bigint` | Team's score / final score. |
 | `opponent_score` | `number \| bigint` | Opponent score. |
-| `contest_id` | `string` | stats.ncaa.org contest (game) identifier. |
+| `contest_id` | `string` | Unique identifier for the game, issued by the NCAA. |
 | `attendance` | `number \| bigint` | Reported attendance (NA on the redesigned page). |
 | `division` | `number \| bigint` | NCAA division (1, 2, 3). |
 | `season` | `number \| bigint` | Season year. |
@@ -1031,7 +1073,7 @@ const rows = await sdv.mlb.loadNcaaBaseballRosters({ seasons: 2025 });
 | `hometown` | `string` |  |
 | `high_school` | `string` | High school the player attended, as listed on the roster (e.g., "East Ridge"); sometimes includes the city and state, and null when not reported. |
 | `games_played` | `number \| bigint` | Games played. |
-| `games_started` | `number \| bigint` | Games started. |
+| `games_started` | `number \| bigint` | Games the player started in the season. |
 | `season` | `number \| bigint` | Season year. |
 
 ## `loadNcaaBaseballLinescore`
@@ -1057,14 +1099,14 @@ const rows = await sdv.mlb.loadNcaaBaseballLinescore({ seasons: 2025 });
 
 | col_name | type | description |
 |---|---|---|
-| `contest_id` | `string` | stats.ncaa.org contest (game) identifier. |
+| `contest_id` | `string` | NCAA contest identifier for the game, the same value as `game_key`. |
 | `team` | `string` | Team. |
 | `home_away` | `string` | Venue label for the team ('home' or 'away'). |
-| `inning` | `string` | Inning number. |
-| `runs` | `number \| bigint` | Runs scored. |
+| `inning` | `string` | Inning that the row's `runs` value covers, stored as text. |
+| `runs` | `number \| bigint` | Runs the team scored in the inning given by `inning`. |
 | `runs_total` | `number \| bigint` | Total runs scored by the team across the whole game. |
-| `hits` | `number \| bigint` | Hits. |
-| `errors` | `number \| bigint` | Fielding errors. |
+| `hits` | `number \| bigint` | Total hits by the team across the whole game, not just the row's inning. |
+| `errors` | `number \| bigint` | Total errors charged to the team across the whole game, not just the row's inning. |
 | `game_date` | `string` | Game date (YYYY-MM-DD). |
 | `venue` | `string` |  |
 | `attendance` | `number \| bigint` | Reported attendance (NA on the redesigned page). |
@@ -1097,7 +1139,7 @@ const rows = await sdv.mlb.loadNcaaBaseballTeamStats({ seasons: 2025, columns: [
 
 | col_name | type | description |
 |---|---|---|
-| `contest_id` | `string` | stats.ncaa.org contest (game) identifier. |
+| `contest_id` | `string` | NCAA contest identifier for the game the row belongs to, matching `game_key`. |
 | `category` | `string` | Category label. |
 | `stat` | `string` |  |
 | `period` | `string` | Inning number. |
@@ -1136,24 +1178,24 @@ const rows = await sdv.mlb.loadNcaaBaseballPlayerStats({ seasons: 2025 });
 
 | col_name | type | description |
 |---|---|---|
-| `contest_id` | `string` | stats.ncaa.org contest (game) identifier. |
+| `contest_id` | `string` | NCAA contest identifier for the game the row belongs to, the same id as `game_key`. |
 | `team_id` | `string` | Unique ESPN team identifier. |
 | `number` | `string` | Jersey number. |
 | `name` | `string` | Display name. |
 | `position` | `string` | Position the NCAA baseball feed reports for the player. |
-| `r` | `string` | Runs scored. |
-| `ab` | `string` | At-bats. |
-| `h` | `string` | Hits. |
+| `r` | `string` | Runs scored by the batter on batting rows, or runs allowed by the pitcher on pitching rows. |
+| `ab` | `string` | At-bats by the batter. |
+| `h` | `string` | Hits by the batter on batting rows, or hits allowed by the pitcher on pitching rows. |
 | `2b` | `string` | Doubles hit by the batter. |
 | `3b` | `string` | Triples hit by the batter. |
 | `tb` | `string` | Total bases accumulated by the batter. |
 | `hr` | `string` | Home runs hit by the batter over the covered sample. |
-| `rbi` | `string` | Runs batted in. |
-| `bb` | `string` | Bases on balls (walks). |
+| `rbi` | `string` | Runs batted in by the batter. |
+| `bb` | `string` | Bases on balls (walks) drawn by the batter on batting rows, or allowed by the pitcher on pitching rows. |
 | `hbp` | `string` | Times the batter was hit by a pitch. |
 | `sf` | `string` | Sacrifice flies hit by the batter. |
 | `sh` | `string` | Sacrifice hits (bunts) laid down by the batter. |
-| `k` | `string` | Strikeouts. |
+| `k` | `string` | Strikeouts by the batter. |
 | `opp_dp` | `string` | Double plays turned by the opposing defense against this side. |
 | `cs` | `string` | Times the baserunner was caught stealing. |
 | `picked` | `string` | Times the baserunner was picked off. |
@@ -1167,8 +1209,8 @@ const rows = await sdv.mlb.loadNcaaBaseballPlayerStats({ seasons: 2025 });
 | `game_date` | `string` | Game date (YYYY-MM-DD). |
 | `location` | `string` | Team city/region (e.g. "Los Angeles"). |
 | `attendance` | `number \| bigint` | Reported attendance (NA on the redesigned page). |
-| `ip` | `string` | Innings pitched. |
-| `er` | `string` | Earned runs. |
+| `ip` | `string` | Innings pitched by the pitcher, where the digit after the decimal point counts outs, such as 1.1 for one and a third innings. |
+| `er` | `string` | Earned runs allowed by the pitcher. |
 | `so` | `string` | Strikeouts: the batter's strikeouts on the batting line, the pitcher's strikeouts recorded on the pitching line. |
 | `bf` | `string` | Batters faced by the pitcher. |
 | `2b_a` | `string` | Doubles allowed by the pitcher. |
@@ -1182,7 +1224,7 @@ const rows = await sdv.mlb.loadNcaaBaseballPlayerStats({ seasons: 2025 });
 | `sha` | `string` | Sacrifice hits allowed by the pitcher. |
 | `sfa` | `string` | Sacrifice flies allowed by the pitcher. |
 | `tuer` | `string` | Team unearned runs scored while this pitcher was in the game. |
-| `pickoffs` | `string` | Pickoffs. |
+| `pickoffs` | `string` | Baserunners picked off by the pitcher. |
 | `po` | `string` | Putouts recorded by the fielder. |
 | `a` | `string` | Fielding assists credited to the player. |
 | `tc` | `string` | Total chances for the fielder (putouts + assists + errors). |
@@ -1195,6 +1237,57 @@ const rows = await sdv.mlb.loadNcaaBaseballPlayerStats({ seasons: 2025 });
 | `tp` | `string` | Triple plays the player took part in. |
 | `sbapct` | `string` | Stolen-base success rate allowed by the catcher, as a PROPORTION on 0-1 (e.g. 0.625), not a percentage. |
 | `season` | `number \| bigint` | Season year. |
+
+## `loadNcaaBaseballPlayerBattingFromPbp`
+
+Release: [ncaa_baseball_player_batting_from_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_player_batting_from_pbp) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_player_batting_from_pbp/ncaa_baseball_player_batting_from_pbp_{season}.parquet`
+
+:::caution[Coverage]
+Not official statistics: batting lines added up from the plays, for the seasons whose stats.ncaa.org box pages list the players but no numbers (2013 and 2015-2023; 2014 has official lines in load_ncaa_baseball_player_stats). One row per listed player with a batting play in the game. A batter whose name in the plays fits no listed player, or fits two teammates, has no row (1.4-3.1% of plate appearances a season), and games without plays are absent: the file covers 25-42% of the games in 2013, 2015 and 2016, so do not read season totals there, 91% in 2017, 98% in 2019 and all of them in the other seasons. Stolen bases and caught stealing are undercounted (when a player had one, 84-86% and 91-93% match); pitching and fielding are not included.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2013) |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadNcaaBaseballPlayerBattingFromPbp({ seasons: 2023, columns: ['contest_id', 'team', 'name', 'pa', 'h'] });
+// snake_case alias (py/R parity): sdv.mlb.load_ncaa_baseball_player_batting_from_pbp(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNcaaBaseballPlayerBattingFromPbpRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `contest_id` | `string` | stats.ncaa.org contest id of the game. |
+| `game_date` | `string` | Date of the game as the NCAA page writes it. |
+| `team` | `string` | School name as the play-by-play writes it. |
+| `team_id` | `string` | stats.ncaa.org id of the team that season. |
+| `number` | `string` | Uniform number the box page lists for the player. |
+| `name` | `string` | Player name the box page lists. |
+| `position` | `string` | Position the box page lists for the player. |
+| `pa` | `number \| bigint` | Plate appearances found in the plays. |
+| `ab` | `number \| bigint` | At bats found in the plays. |
+| `r` | `number \| bigint` | Runs scored by the player in the plays. |
+| `h` | `number \| bigint` | Hits found in the plays. |
+| `2b` | `number \| bigint` | Doubles hit by the batter. |
+| `3b` | `number \| bigint` | Triples hit by the batter. |
+| `hr` | `number \| bigint` | Home runs hit by the batter. |
+| `rbi` | `number \| bigint` | Runs batted in credited in the play text. |
+| `bb` | `number \| bigint` | Walks drawn by the batter. |
+| `hbp` | `number \| bigint` | Times the batter was hit by a pitch. |
+| `k` | `number \| bigint` | Times the batter struck out. |
+| `sf` | `number \| bigint` | Sacrifice flies hit by the batter. |
+| `sh` | `number \| bigint` | Sacrifice hits (bunts) laid down by the batter. |
+| `sb` | `number \| bigint` | Stolen bases on plays of their own; steals inside another play are missed. |
+| `cs` | `number \| bigint` | Times the runner was caught stealing; undercounted, because one inside another play is missed. |
+| `season` | `number \| bigint` | Calendar year the season was played in. |
 
 ## `loadNcaaBaseballSituationalStats`
 
@@ -1219,7 +1312,7 @@ const rows = await sdv.mlb.loadNcaaBaseballSituationalStats({ seasons: 2025 });
 
 | col_name | type | description |
 |---|---|---|
-| `contest_id` | `string` | stats.ncaa.org contest (game) identifier. |
+| `contest_id` | `string` | NCAA contest identifier for the game the row belongs to, stored as a string such as `6317419`. |
 | `team_seq` | `number \| bigint` | Side indicator for the row: 0 and 1 distinguish the two teams in the contest. |
 | `player` | `string` |  |
 | `position` | `string` | Position the NCAA baseball feed reports for the player. |
@@ -1277,7 +1370,7 @@ const rows = await sdv.mlb.loadNcaaBaseballGames({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `game_key` | `string` | NCAA contest identifier for the game the row belongs to; the join key to the other ncaa_baseball_* tables. |
-| `contest_id` | `string` | stats.ncaa.org contest (game) identifier. |
+| `contest_id` | `string` | NCAA contest identifier for the game, issued by the NCAA and holding the same kind of id as `game_key`. |
 | `game_pbp_id` | `string` | stats.ncaa.org play-by-play (contest) identifier. |
 | `season` | `number \| bigint` | Season year. |
 | `source` | `string` | Source. |
@@ -1617,7 +1710,7 @@ const rows = await sdv.mlb.loadMlbTeamAliases();
 Release: [mlb_parks](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_parks) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_parks/mlb_park_dimensions.parquet`
 
 :::caution[Coverage]
-One season-less file, seasons 2001 on: one row per MLB venue per season (regular-season, spring-training, neutral and international sites) from the MLB Stats API venues endpoint, with fence distances in feet at MLB's seven markers, capacity, turf, roof, azimuth, elevation and coordinates as of that season. venue_id is a string (the MLB Stats API venue id, venue.id in game feeds); venue_name is the name in use that season. The API lags or misses some fence moves: cited corrections (Camden Yards, Petco Park, T-Mobile Park, Comerica Park, 2022 Rate Field and Progressive Field) are applied and described in notes, which is null on uncorrected rows.
+One season-less file, seasons 2001 on: one row per MLB venue per season (regular-season, spring-training, neutral and international sites) from the MLB Stats API venues endpoint, with fence distances in feet at MLB's seven markers, capacity, turf, roof, azimuth, elevation and coordinates as of that season. venue_id is the MLB Stats API venue id (venue.id in game feeds), a whole number as in load_mlb_schedule; venue_name is the name in use that season. The API lags or misses some fence moves: cited corrections (Camden Yards, Petco Park, T-Mobile Park, Comerica Park, 2022 Rate Field and Progressive Field) are applied and described in notes, which is null on uncorrected rows.
 :::
 
 | option | type | required | description |
@@ -1640,7 +1733,7 @@ const rows = await sdv.mlb.loadMlbParkDimensions();
 |---|---|---|
 | `league` | `string` | League code of the table ("mlb"). |
 | `season` | `number` | Season the row describes (calendar year, 2001 on). |
-| `venue_id` | `string` | MLB Stats API venue id (venue.id in MLB game feeds and schedules), published as a string. |
+| `venue_id` | `string` | MLB Stats API venue id (venue.id in MLB game feeds and schedules); joins load_mlb_schedule on season and venue_id. |
 | `venue_name` | `string` | Venue name as of that season (e.g. PacBell Park 2001-03, SBC Park 2004-05, AT&T Park 2006-18, Oracle Park 2019-), not today's name. |
 | `retro_park_id` | `string` | Retrosheet park id (e.g. "BOS07") from the MLB Stats API's cross-reference; null for most spring-training and minor-league parks. |
 | `left_line_ft` | `number` | Distance in feet from home plate to the fence at the left-field foul pole. |
@@ -1776,5 +1869,1106 @@ const rows = await sdv.mlb.loadNcaaSoftballEspnSchools();
 | `last_season` | `number \| bigint` | Last D-I softball season of the school in the crosswalk (spring year, Int64); 2025 for a current D-I program, as the crosswalk ends at 2025. |
 | `espn_team_id` | `string` | The school's ESPN college-softball team id (Int64, cast from the published numeric string), e.g. 560 for Alabama; null for the 9 schools with no ESPN match. |
 | `espn_display_name` | `string` | ESPN's display name for that team (e.g. 'Abilene Christian Wildcats'), from ESPN's college-softball team list snapshot (2026-11-02); null when unmatched. |
+
+## `loadMlbLahmanPeople`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/people.parquet`
+
+:::caution[Coverage]
+One season-less file: every person in the database, with birth, death, size, hands and career dates, and their Retrosheet and Baseball Reference ids. For MLB player ids, join load_mlb_chadwick_register() with left_on='retro_id', right_on='key_retro'. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanPeople();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_people(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanPeopleRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `id` | `string` | Row number in the source; no other table uses it. |
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. One row each: players, managers and others with a Hall of Fame vote or award. |
+| `birth_year` | `number \| bigint` | Year of birth; null when unknown. |
+| `birth_month` | `number \| bigint` | Month of birth; null when unknown. |
+| `birth_day` | `number \| bigint` | Day of birth; null when unknown. |
+| `birth_city` | `string` | City of birth; null when unknown. |
+| `birth_country` | `string` | Country of birth; null when unknown. |
+| `birth_state` | `string` | State of birth; null when unknown. |
+| `death_year` | `number \| bigint` | Year of death; null for the living or unknown. |
+| `death_month` | `number \| bigint` | Month of death; null for the living or unknown. |
+| `death_day` | `number \| bigint` | Day of death; null for the living or unknown. |
+| `death_country` | `string` | Country of death; null for the living or unknown. |
+| `death_state` | `string` | State of death; null for the living or unknown. |
+| `death_city` | `string` | City of death; null for the living or unknown. |
+| `name_first` | `string` | First name the player used. |
+| `name_last` | `string` | Last name, with no suffix split off. |
+| `name_given` | `string` | Given names, usually first and middle. |
+| `weight` | `number \| bigint` | Playing weight in pounds. |
+| `height` | `number \| bigint` | Height in inches. |
+| `bats` | `string` | Batting hand: R, L or B for both. |
+| `throws` | `string` | Throwing hand: R or L; B or S, on six people, for both. |
+| `debut` | `Date` | Date of the first major league game; null for people who never played in one, and for nearly all who played only in the Negro Leagues. |
+| `bbref_id` | `string` | Baseball Reference id (bbrefID). Joins key_bbref in load_mlb_chadwick_register(). 12 ids sit on two people each. |
+| `final_game` | `Date` | Date of the last major league game (finalGame); null for players still active, for many last seen in 2023 or 2024, and for nearly everyone without a debut date. |
+| `retro_id` | `string` | Retrosheet id (retroID). Joins the load_mlb_retrosheet_* player ids, and key_retro in load_mlb_chadwick_register(), whose key_mlbam is MLB's id. 21 ids sit on two people each, so check a join for repeated rows. |
+
+## `loadMlbLahmanTeams`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/teams.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per team and season, 1871 on, with standings, team batting, pitching and fielding totals, attendance and park factors. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanTeams();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_teams(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanTeamsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `year_id` | `string` | Season, as a year (yearID). |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. With year_id it is the key of the other tables' team columns. |
+| `franch_id` | `string` | Franchise id (franchID), the same across a team's moves and renames. Joins teams to teams_franchises. |
+| `div_id` | `string` | Division: E, C or W; null in a season without divisions. |
+| `rank` | `number \| bigint` | Position in the division's or league's final standings. |
+| `g` | `number \| bigint` | Games played by the team. |
+| `g_home` | `number \| bigint` | Home games played (Ghome). |
+| `w` | `number \| bigint` | Wins. For Negro League teams, only games within the league, while player statistics cover all major league opponents; for independent teams, all games. |
+| `l` | `number \| bigint` | Losses. For Negro League teams, only games within the league; for independent teams, all games. |
+| `div_win` | `boolean` | True for a division winner; null in a season without division winners, 1994 included. |
+| `wc_win` | `boolean` | True for a wild card team; null in a season without wild cards. |
+| `lg_win` | `boolean` | True for the league champion; null where the source has no answer. |
+| `ws_win` | `boolean` | True for the World Series winner; null where the source has no answer, as in a season without one. |
+| `r` | `number \| bigint` | Runs scored, not runs allowed. |
+| `ab` | `number \| bigint` | Official at bats. |
+| `h` | `number \| bigint` | Hits by the team's batters. |
+| `doubles` | `number \| bigint` | Doubles (2B in the source). |
+| `triples` | `number \| bigint` | Triples (3B in the source). |
+| `hr` | `number \| bigint` | Home runs by the team's batters. |
+| `bb` | `number \| bigint` | Walks drawn by the team's batters. |
+| `so` | `number \| bigint` | Strikeouts by the team's batters. |
+| `sb` | `number \| bigint` | Bases stolen by the batter or team. |
+| `cs` | `number \| bigint` | Times the team was caught stealing. |
+| `hbp` | `number \| bigint` | Times the team's batters were hit by a pitch. Null for AL and NL teams from 1876 to 1886 and 1911 to 1969; for 1911 on, sum the batting table. |
+| `sf` | `number \| bigint` | Sacrifice flies by the team's batters. Null for AL and NL teams before 1970; for 1954 to 1969, sum the batting table. |
+| `ra` | `number \| bigint` | Runs scored by opponents. |
+| `er` | `number \| bigint` | Earned runs allowed. |
+| `era` | `number` | Team earned run average. |
+| `cg` | `number \| bigint` | Complete games by the team's pitchers. |
+| `sho` | `number \| bigint` | Shutouts by the team's pitchers. |
+| `sv` | `number \| bigint` | Saves by the team's pitchers. |
+| `ip_outs` | `number \| bigint` | Outs pitched, innings times 3 (IPouts). |
+| `ha` | `number \| bigint` | Hits allowed by the team. |
+| `hra` | `number \| bigint` | Home runs allowed by the team. |
+| `bba` | `number \| bigint` | Walks allowed by the team. |
+| `soa` | `number \| bigint` | Strikeouts by the team's pitchers. |
+| `e` | `number \| bigint` | Errors by the team. |
+| `dp` | `number \| bigint` | Double plays turned by the team. |
+| `fp` | `number` | Team fielding percentage. |
+| `name` | `string` | Team's full name that season. |
+| `park` | `string` | Name of the team's home ballpark. |
+| `attendance` | `number \| bigint` | Home attendance for the season. |
+| `bpf` | `number \| bigint` | Three-year park factor for batters; 100 is neutral. |
+| `ppf` | `number \| bigint` | Three-year park factor for pitchers; 100 is neutral. |
+| `team_id_br` | `string` | Team id used by Baseball Reference (teamIDBR). |
+| `team_id_lahman45` | `string` | Team id used in version 4.5 of this database (teamIDlahman45). |
+| `team_id_retro` | `string` | Team id used by Retrosheet (teamIDretro). Joins the load_mlb_retrosheet_* team columns. |
+
+## `loadMlbLahmanTeamsFranchises`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/teams_franchises.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per franchise, tying together the team ids it has used. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanTeamsFranchises();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_teams_franchises(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanTeamsFranchisesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `franch_id` | `string` | Franchise id (franchID), the same across a team's moves and renames. Joins teams to teams_franchises. |
+| `franch_name` | `string` | Franchise name (franchName). |
+| `active` | `string` | Y for a franchise still playing, N for one that is not, NA for a National Association franchise. |
+| `na_assoc` | `string` | Franchise id on the other side of the National Association (NAassoc): on an Association franchise the later one it became, such as ATL for BNA, and on the later one the Association franchise. |
+
+## `loadMlbLahmanTeamsHalf`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/teams_half.parquet`
+
+:::caution[Coverage]
+One season-less file: team records by half for the split seasons, 1892 to 1981. Negro League rows cover only the half's first-place team, without a record. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanTeamsHalf();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_teams_half(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanTeamsHalfRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `year_id` | `string` | Season, as a year (yearID). |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `half` | `number \| bigint` | Half of the split season: 1 or 2. |
+| `div_id` | `string` | Division: E, C or W; null in a season without divisions. |
+| `div_win` | `boolean` | The source holds only N (false) and blank here. |
+| `rank` | `number \| bigint` | Position in the half's standings. |
+| `g` | `number \| bigint` | Games played in the half. |
+| `w` | `number \| bigint` | Wins in the half. |
+| `l` | `number \| bigint` | Losses in the half. |
+
+## `loadMlbLahmanParks`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/parks.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per major league ballpark. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanParks();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_parks(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanParksRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `id` | `string` | Id in the source, from 256 up; no other table uses it. |
+| `park_alias` | `string` | Other names of the ballpark, separated by semicolons. |
+| `park_key` | `string` | Ballpark id (parkkey), such as NYC16. Joins home_games, and parkid in load_mlb_retrosheet_ballparks() for all but 30 parks. |
+| `park_name` | `string` | Name of the ballpark. |
+| `city` | `string` | City the ballpark is in. |
+| `state` | `string` | State or province. |
+| `country` | `string` | Country, as an abbreviation. |
+
+## `loadMlbLahmanHomeGames`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/home_games.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per team, season and ballpark: home games played there, with dates and attendance. AL, NL, FL and the 19th-century leagues, without the Negro Leagues. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanHomeGames();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_home_games(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanHomeGamesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `year_id` | `string` | Season, as a year (yearkey in the source). |
+| `lg_id` | `string` | League (leaguekey in the source). NA is the National Association, not a missing value. |
+| `team_id` | `string` | Lahman team id for that season (teamkey in the source). Join teams on year_id and team_id. |
+| `park_key` | `string` | Ballpark id (parkkey), such as NYC16. Joins home_games to parks. |
+| `span_first` | `Date` | Date of the team's first home game at the park that season. |
+| `span_last` | `Date` | Date of the team's last home game at the park that season. |
+| `games` | `number \| bigint` | Home games the team played at the park. |
+| `openings` | `number \| bigint` | Dates with attendance; fewer than games when there were doubleheaders. 0 on 190 rows up to 1911 means unknown. |
+| `attendance` | `number \| bigint` | Total attendance at the park for the team's games. 0 on 190 rows up to 1911 means unknown; the zeros of 2020 are real. |
+
+## `loadMlbLahmanBatting`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/batting.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per player, season and stint with a team, 1871 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanBatting();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_batting(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanBattingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `stint` | `number \| bigint` | Order of the player's stints in the season, from 1: a player traded once has stints 1 and 2. 298 player seasons, all in the Negro Leagues or with independent teams, have no stint 1. |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `g` | `number \| bigint` | Games played in the season with that team. |
+| `ab` | `number \| bigint` | Official at bats. |
+| `r` | `number \| bigint` | Runs scored, not runs allowed. |
+| `h` | `number \| bigint` | Hits by the batter. |
+| `doubles` | `number \| bigint` | Doubles (2B in the source). |
+| `triples` | `number \| bigint` | Triples (3B in the source). |
+| `hr` | `number \| bigint` | Home runs by the batter. |
+| `rbi` | `number \| bigint` | Runs batted in (RBI). |
+| `sb` | `number \| bigint` | Bases stolen by the batter or team. |
+| `cs` | `number \| bigint` | Times caught stealing. |
+| `bb` | `number \| bigint` | Walks, intentional ones included. |
+| `so` | `number \| bigint` | Strikeouts by the batter. |
+| `ibb` | `number \| bigint` | Intentional walks received. |
+| `hbp` | `number \| bigint` | Times hit by a pitch. |
+| `sh` | `number \| bigint` | Sacrifice hits (bunts). |
+| `sf` | `number \| bigint` | Sacrifice flies; null before the statistic was kept. |
+| `gidp` | `number \| bigint` | Times grounded into a double play. |
+
+## `loadMlbLahmanPitching`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/pitching.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per pitcher, season and stint with a team, 1871 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanPitching();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_pitching(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanPitchingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `stint` | `number \| bigint` | Order of the player's stints in the season, from 1: a player traded once has stints 1 and 2. 298 player seasons, all in the Negro Leagues or with independent teams, have no stint 1. |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `w` | `number \| bigint` | Wins credited to the pitcher. |
+| `l` | `number \| bigint` | Losses charged to the pitcher. |
+| `g` | `number \| bigint` | Games the pitcher appeared in. |
+| `gs` | `number \| bigint` | Games started as pitcher. |
+| `cg` | `number \| bigint` | Complete games pitched. |
+| `sho` | `number \| bigint` | Shutouts pitched. |
+| `sv` | `number \| bigint` | Saves credited to the pitcher. |
+| `ip_outs` | `number \| bigint` | Outs recorded, innings pitched times 3 (IPouts). |
+| `h` | `number \| bigint` | Hits allowed by the pitcher. |
+| `er` | `number \| bigint` | Earned runs allowed. |
+| `hr` | `number \| bigint` | Home runs allowed. |
+| `bb` | `number \| bigint` | Walks issued by the pitcher. |
+| `so` | `number \| bigint` | Strikeouts by the pitcher. |
+| `ba_opp` | `number` | Opponents' batting average (BAOpp), as published. 9.99, on 173 Federal League rows of 1914 and 1915, stands for missing; four 1925 Negro League values above 1 are errors. |
+| `era` | `number` | Earned run average, as published; null when no out was recorded. |
+| `ibb` | `number \| bigint` | Intentional walks issued. |
+| `wp` | `number \| bigint` | Wild pitches thrown. |
+| `hbp` | `number \| bigint` | Batters hit by a pitch. |
+| `bk` | `number \| bigint` | Balks committed. |
+| `bfp` | `number \| bigint` | Batters faced by the pitcher (BFP). 0 on 68 Federal League rows of 1914 and 1915 whose pitcher recorded outs: unknown there. |
+| `gf` | `number \| bigint` | Games finished in relief. |
+| `r` | `number \| bigint` | Runs allowed, earned or not. |
+| `sh` | `number \| bigint` | Sacrifice hits by opposing batters. |
+| `sf` | `number \| bigint` | Sacrifice flies by opposing batters. |
+| `gidp` | `number \| bigint` | Double plays grounded into by opposing batters. |
+
+## `loadMlbLahmanFielding`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/fielding.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per player, season, stint and position, 1871 on. Outfield positions are one row, OF: see load_mlb_lahman_fielding_of_split. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanFielding();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_fielding(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanFieldingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `stint` | `number \| bigint` | Order of the player's stints in the season, from 1: a player traded once has stints 1 and 2. 298 player seasons, all in the Negro Leagues or with independent teams, have no stint 1. |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `pos` | `string` | Position: P, C, 1B, 2B, 3B, SS or OF, with a few PH and PR rows in the Negro Leagues. |
+| `g` | `number \| bigint` | Games at the position. |
+| `gs` | `number \| bigint` | Games started at the position. |
+| `inn_outs` | `number \| bigint` | Time in the field as outs, innings times 3 (InnOuts). Null when unknown; so is 0 on most 1925 rows of the NNL and ECL. |
+| `po` | `number \| bigint` | Putouts in the field. |
+| `a` | `number \| bigint` | Assists in the field. |
+| `e` | `number \| bigint` | Errors in the field. |
+| `dp` | `number \| bigint` | Double plays taken part in. |
+| `pb` | `number \| bigint` | Passed balls, for catchers. |
+| `wp` | `number \| bigint` | Wild pitches while catching; 0 or null at other positions. |
+| `sb` | `number \| bigint` | Bases stolen against the catcher. |
+| `cs` | `number \| bigint` | Runners caught stealing by the catcher. |
+| `zr` | `number \| bigint` | Zone rating (ZR). The source fills it only for some catchers, 1954 to 1969. |
+
+## `loadMlbLahmanFieldingOf`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/fielding_of.parquet`
+
+:::caution[Coverage]
+One season-less file: games by outfield position, 1871 to 1955, without the Negro Leagues. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanFieldingOf();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_fielding_of(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanFieldingOfRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `stint` | `number \| bigint` | Order of the player's stints in the season, from 1: a player traded once has stints 1 and 2. 298 player seasons, all in the Negro Leagues or with independent teams, have no stint 1. |
+| `g_lf` | `number \| bigint` | Games in left field (Glf). |
+| `g_cf` | `number \| bigint` | Games in center field (Gcf). |
+| `g_rf` | `number \| bigint` | Games in right field (Grf). |
+
+## `loadMlbLahmanFieldingOfSplit`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/fielding_of_split.parquet`
+
+:::caution[Coverage]
+One season-less file: fielding at LF, CF and RF, 1891 on, for the seasons in which the position is known: AL and NL from 1954, Negro Leagues and independent teams 1891 to 1948. For earlier AL and NL seasons see load_mlb_lahman_fielding_of. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanFieldingOfSplit();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_fielding_of_split(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanFieldingOfSplitRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `stint` | `number \| bigint` | Order of the player's stints in the season, from 1: a player traded once has stints 1 and 2. 298 player seasons, all in the Negro Leagues or with independent teams, have no stint 1. |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `pos` | `string` | Outfield position: LF, CF or RF. |
+| `g` | `number \| bigint` | Games at the position. |
+| `gs` | `number \| bigint` | Games started at the position. |
+| `inn_outs` | `number \| bigint` | Time in the field as outs, innings times 3 (InnOuts). 0 means unknown on most 1925 rows of the NNL and ECL. |
+| `po` | `number \| bigint` | Putouts in the field. |
+| `a` | `number \| bigint` | Assists in the field. |
+| `e` | `number \| bigint` | Errors in the field. |
+| `dp` | `number \| bigint` | Double plays taken part in. |
+| `pb` | `number \| bigint` | Always 0 or null: a catcher's column. |
+| `wp` | `number \| bigint` | Always null: the source has the column but no value. |
+| `sb` | `number \| bigint` | Nearly always 0 or null: a catcher's column. |
+| `cs` | `number \| bigint` | Always 0 or null: a catcher's column. |
+| `zr` | `number \| bigint` | Always null: the source has the column but no value. |
+
+## `loadMlbLahmanAppearances`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/appearances.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per player, season and team: games at each position. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanAppearances();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_appearances(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanAppearancesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `year_id` | `string` | Season, as a year (yearID). |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `g_all` | `number \| bigint` | Total games played. |
+| `gs` | `number \| bigint` | Games started at any position. |
+| `g_batting` | `number \| bigint` | Games in which the player batted. |
+| `g_defense` | `number \| bigint` | Games in which the player played in the field. |
+| `g_p` | `number \| bigint` | Games as pitcher. |
+| `g_c` | `number \| bigint` | Games as catcher. |
+| `g_1b` | `number \| bigint` | Games as first baseman. |
+| `g_2b` | `number \| bigint` | Games as second baseman. |
+| `g_3b` | `number \| bigint` | Games as third baseman. |
+| `g_ss` | `number \| bigint` | Games as shortstop. |
+| `g_lf` | `number \| bigint` | Games as left fielder. |
+| `g_cf` | `number \| bigint` | Games as center fielder. |
+| `g_rf` | `number \| bigint` | Games as right fielder. |
+| `g_of` | `number \| bigint` | Games as an outfielder; a game at two outfield positions counts once. |
+| `g_dh` | `number \| bigint` | Games as designated hitter. |
+| `g_ph` | `number \| bigint` | Games as pinch hitter. |
+| `g_pr` | `number \| bigint` | Games as pinch runner. |
+
+## `loadMlbLahmanManagers`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/managers.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per manager, team and season, in order of service. A few Negro League teams have no known manager. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanManagers();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_managers(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanManagersRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman id (playerID) of the manager. Joins people. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `inseason` | `number \| bigint` | Order of the managers within the team's season, from 1. |
+| `g` | `number \| bigint` | Games managed with the team. |
+| `w` | `number \| bigint` | Games won as manager. |
+| `l` | `number \| bigint` | Games lost as manager. |
+| `rank` | `number \| bigint` | Team's position in the final standings. |
+| `plyr_mgr` | `boolean` | True for a player-manager (plyrMgr); null for three managers. |
+
+## `loadMlbLahmanManagersHalf`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/managers_half.parquet`
+
+:::caution[Coverage]
+One season-less file: manager records by half for the split seasons, 1892 to 1981. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanManagersHalf();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_managers_half(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanManagersHalfRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman id (playerID) of the manager. Joins people. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `inseason` | `number \| bigint` | Order of the managers within the team's season, from 1. |
+| `half` | `number \| bigint` | Half of the split season: 1 or 2. |
+| `g` | `number \| bigint` | Games managed in the half. |
+| `w` | `number \| bigint` | Games won in the half. |
+| `l` | `number \| bigint` | Games lost in the half. |
+| `rank` | `number \| bigint` | Team's position in the half's standings. |
+
+## `loadMlbLahmanBattingPost`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/batting_post.parquet`
+
+:::caution[Coverage]
+One season-less file: postseason batting, one row per player, team and round, 1884 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanBattingPost();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_batting_post(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanBattingPostRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `year_id` | `string` | Season, as a year (yearID). |
+| `round` | `string` | Postseason round code: WS, ALCS, NLCS, ALDS1, NLWC and so on, with Negro League rounds such as NWS (Negro World Series). |
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `g` | `number \| bigint` | Games played in the round. |
+| `ab` | `number \| bigint` | Official at bats. |
+| `r` | `number \| bigint` | Runs scored, not runs allowed. |
+| `h` | `number \| bigint` | Hits by the batter. |
+| `doubles` | `number \| bigint` | Doubles (2B in the source). |
+| `triples` | `number \| bigint` | Triples (3B in the source). |
+| `hr` | `number \| bigint` | Home runs by the batter. |
+| `rbi` | `number \| bigint` | Runs batted in (RBI). |
+| `sb` | `number \| bigint` | Bases stolen by the batter or team. |
+| `cs` | `number \| bigint` | Times caught stealing. |
+| `bb` | `number \| bigint` | Walks, intentional ones included. |
+| `so` | `number \| bigint` | Strikeouts by the batter. |
+| `ibb` | `number \| bigint` | Intentional walks received. |
+| `hbp` | `number \| bigint` | Times hit by a pitch. |
+| `sh` | `number \| bigint` | Sacrifice hits (bunts). |
+| `sf` | `number \| bigint` | Sacrifice flies; null before the statistic was kept. |
+| `gidp` | `number \| bigint` | Times grounded into a double play. |
+
+## `loadMlbLahmanPitchingPost`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/pitching_post.parquet`
+
+:::caution[Coverage]
+One season-less file: postseason pitching, one row per pitcher, team and round, 1884 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanPitchingPost();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_pitching_post(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanPitchingPostRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `round` | `string` | Postseason round code: WS, ALCS, NLCS, ALDS1, NLWC and so on, with Negro League rounds such as NWS (Negro World Series). |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `w` | `number \| bigint` | Wins credited to the pitcher. |
+| `l` | `number \| bigint` | Losses charged to the pitcher. |
+| `g` | `number \| bigint` | Games pitched in the round. |
+| `gs` | `number \| bigint` | Games started as pitcher. |
+| `cg` | `number \| bigint` | Complete games pitched. |
+| `sho` | `number \| bigint` | Shutouts pitched. |
+| `sv` | `number \| bigint` | Saves credited to the pitcher. |
+| `ip_outs` | `number \| bigint` | Outs recorded, innings pitched times 3 (IPouts). |
+| `h` | `number \| bigint` | Hits allowed by the pitcher. |
+| `er` | `number \| bigint` | Earned runs allowed. |
+| `hr` | `number \| bigint` | Home runs allowed. |
+| `bb` | `number \| bigint` | Walks issued by the pitcher. |
+| `so` | `number \| bigint` | Strikeouts by the pitcher. |
+| `ba_opp` | `number` | Opponents' batting average (BAOpp), as published. |
+| `era` | `number` | Earned run average, as published; null when no out was recorded. |
+| `ibb` | `number \| bigint` | Intentional walks issued. |
+| `wp` | `number \| bigint` | Wild pitches thrown. |
+| `hbp` | `number \| bigint` | Batters hit by a pitch. |
+| `bk` | `number \| bigint` | Balks committed. |
+| `bfp` | `number \| bigint` | Batters faced by the pitcher (BFP). |
+| `gf` | `number \| bigint` | Games finished in relief. |
+| `r` | `number \| bigint` | Runs allowed, earned or not. |
+| `sh` | `number \| bigint` | Sacrifice hits by opposing batters. |
+| `sf` | `number \| bigint` | Sacrifice flies by opposing batters. |
+| `gidp` | `number \| bigint` | Double plays grounded into by opposing batters. |
+
+## `loadMlbLahmanFieldingPost`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/fielding_post.parquet`
+
+:::caution[Coverage]
+One season-less file: postseason fielding, one row per player, team, round and position, 1903 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanFieldingPost();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_fielding_post(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanFieldingPostRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL, NL, earlier major leagues and Negro Leagues. NA is the National Association, not a missing value. |
+| `round` | `string` | Postseason round code: WS, ALCS, NLCS, ALDS1, NLWC and so on, with Negro League rounds such as NWS (Negro World Series). |
+| `pos` | `string` | Position: P, C, 1B, 2B, 3B, SS, LF, CF or RF. |
+| `g` | `number \| bigint` | Games at the position. |
+| `gs` | `number \| bigint` | Games started at the position. |
+| `inn_outs` | `number \| bigint` | Time in the field as outs, innings times 3 (InnOuts). |
+| `po` | `number \| bigint` | Putouts in the field. |
+| `a` | `number \| bigint` | Assists in the field. |
+| `e` | `number \| bigint` | Errors in the field. |
+| `dp` | `number \| bigint` | Double plays taken part in. |
+| `tp` | `number \| bigint` | Triple plays taken part in. |
+| `pb` | `number \| bigint` | Passed balls, for catchers. |
+| `sb` | `number \| bigint` | Bases stolen against the catcher. |
+| `cs` | `number \| bigint` | Runners caught stealing by the catcher. |
+
+## `loadMlbLahmanSeriesPost`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/series_post.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per postseason series, 1884 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanSeriesPost();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_series_post(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanSeriesPostRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `year_id` | `string` | Season, as a year (yearID). |
+| `round` | `string` | Postseason round code: WS, ALCS, NLCS, ALDS1, NLWC and so on, with Negro League rounds such as NWS (Negro World Series). |
+| `team_id_winner` | `string` | Lahman team id of the series winner (teamIDwinner). |
+| `lg_id_winner` | `string` | League of the series winner (lgIDwinner). |
+| `team_id_loser` | `string` | Lahman team id of the series loser (teamIDloser). |
+| `lg_id_loser` | `string` | League of the series loser (lgIDloser). |
+| `wins` | `number \| bigint` | Games the series winner won. |
+| `losses` | `number \| bigint` | Games the series winner lost. |
+| `ties` | `number \| bigint` | Tied games in the series. |
+
+## `loadMlbLahmanAllStar`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/all_star.parquet`
+
+:::caution[Coverage]
+One season-less file: All-Star rosters, 1933 on, East-West and other Negro League All-Star games included. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanAllStar();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_all_star(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanAllStarRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `year_id` | `string` | Season of the All-Star game (yearID). |
+| `game_num` | `number \| bigint` | Game number; 0 when one game was played that season, null in the Negro Leagues, whose rows sum the season's games. |
+| `game_id` | `string` | Retrosheet game id, such as ALS195607100; null for the Negro League games and for 1945, when no game was played. |
+| `team_id` | `string` | Lahman team id (teamID). Join teams on year_id and team_id; five rows of the 1937 and 1939 North-South games are not there. |
+| `lg_id` | `string` | League the player represented, East, West, North and South sides included. |
+| `gp` | `number \| bigint` | 1 when the player got into the game, 0 when not; up to 2 in a Negro League row, which sums the season's games. |
+| `starting_pos` | `string` | Position number of a starter (1 pitcher to 9 right field, 10 for DH). Text, since a row can list several: one per game in the Negro Leagues, such as 8;8, and 1;10 for Ohtani in 2021. |
+
+## `loadMlbLahmanAwardsPlayers`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/awards_players.parquet`
+
+:::caution[Coverage]
+One season-less file: awards won by players: MVP, Cy Young, Gold Glove, Silver Slugger, player of the week and many more. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanAwardsPlayers();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_awards_players(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanAwardsPlayersRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `award_id` | `string` | Name of the award (awardID), such as Most Valuable Player. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `lg_id` | `string` | League (lgID): AL or NL, ML for an award given across both, or AA for the American Association on two rows of the 1880s. |
+| `tie` | `boolean` | True when the award was shared; null otherwise. The source marks only ties. |
+| `notes` | `string` | Position for a fielding or batting award given by position, or the month or week of a periodic one. |
+
+## `loadMlbLahmanAwardsManagers`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/awards_managers.parquet`
+
+:::caution[Coverage]
+One season-less file: awards won by managers. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanAwardsManagers();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_awards_managers(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanAwardsManagersRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman id (playerID) of the manager. Joins people. |
+| `award_id` | `string` | Name of the award (awardID), such as BBWAA Manager of the Year. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `lg_id` | `string` | League (lgID): AL or NL, or ML for an award given across both. |
+| `tie` | `boolean` | True when the award was shared; null otherwise. The source marks only ties. |
+| `notes` | `string` | Notes about the award. |
+
+## `loadMlbLahmanAwardsSharePlayers`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/awards_share_players.parquet`
+
+:::caution[Coverage]
+One season-less file: voting results for player awards, one row per candidate. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanAwardsSharePlayers();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_awards_share_players(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanAwardsSharePlayersRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `award_id` | `string` | Name of the award (awardID), such as Most Valuable Player. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `lg_id` | `string` | League (lgID): AL or NL, or ML for an award given across both. |
+| `player_id` | `string` | Lahman player id (playerID) of the candidate. Joins people. |
+| `points_won` | `number \| bigint` | Points received in the voting. |
+| `points_max` | `number \| bigint` | Most points a candidate could receive. |
+| `votes_first` | `number \| bigint` | First-place votes received. |
+
+## `loadMlbLahmanAwardsShareManagers`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/awards_share_managers.parquet`
+
+:::caution[Coverage]
+One season-less file: voting results for manager awards, one row per candidate. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanAwardsShareManagers();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_awards_share_managers(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanAwardsShareManagersRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `award_id` | `string` | Name of the award (awardID), such as BBWAA Manager of the Year. |
+| `year_id` | `string` | Season, as a year (yearID). |
+| `lg_id` | `string` | League (lgID): AL or NL. |
+| `player_id` | `string` | Lahman id (playerID) of the manager voted on. Joins people. |
+| `points_won` | `number \| bigint` | Points received in the voting. |
+| `points_max` | `number \| bigint` | Most points a candidate could receive. |
+| `votes_first` | `number \| bigint` | First-place votes received. |
+
+## `loadMlbLahmanHallOfFame`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/hall_of_fame.parquet`
+
+:::caution[Coverage]
+One season-less file: Hall of Fame voting, one row per candidate and ballot, 1936 on. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanHallOfFame();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_hall_of_fame(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanHallOfFameRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID) of the candidate. Joins people. |
+| `year_id` | `string` | Year of the ballot (yearid in the source). |
+| `voted_by` | `string` | Body that voted, such as BBWAA or Veterans (votedBy). |
+| `ballots` | `number \| bigint` | Ballots cast in that vote. |
+| `needed` | `number \| bigint` | Votes needed for election. |
+| `votes` | `number \| bigint` | Votes received by the candidate. |
+| `inducted` | `boolean` | True when that vote elected the candidate; null for the 14 candidates of the 2007 Veterans vote on contributors. |
+| `category` | `string` | What the candidate was considered as, such as Player or Manager. |
+| `needed_note` | `string` | Note about the threshold or the record in special votes. |
+
+## `loadMlbLahmanCollegePlaying`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/college_playing.parquet`
+
+:::caution[Coverage]
+One season-less file: the colleges players played for. Seasons end in 2014; colleges of Negro League players have no year. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanCollegePlaying();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_college_playing(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanCollegePlayingRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `school_id` | `string` | School id (schoolID). Joins schools. |
+| `year_id` | `string` | Year the player played for the school; null when unknown, as for the Negro Leagues. |
+
+## `loadMlbLahmanSchools`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/schools.parquet`
+
+:::caution[Coverage]
+One season-less file: one row per college. load_mlb_lahman_college_playing uses all but 165 of the 1,287. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanSchools();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_schools(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanSchoolsRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `school_id` | `string` | School id (schoolID). An older name of a school adds the first year it was used, such as illinoisst1857. |
+| `name_full` | `string` | Full name of the school. |
+| `city` | `string` | City the school is in. |
+| `state` | `string` | State or province. |
+| `country` | `string` | Country, as an abbreviation. |
+
+## `loadMlbLahmanSalaries`
+
+Release: [mlb_lahman](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_lahman) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_lahman/salaries.parquet`
+
+:::caution[Coverage]
+One season-less file: player salaries by season, 1985 to 2016, where the source stopped. From the Lahman Baseball Database (https://sabr.org/lahman-database/), copyright SABR, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/): credit SABR, and share anything you adapt from the data under the same license.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.mlb.loadMlbLahmanSalaries();
+// snake_case alias (py/R parity): sdv.mlb.load_mlb_lahman_salaries(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadMlbLahmanSalariesRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `year_id` | `string` | Season, as a year (yearID). |
+| `team_id` | `string` | Lahman team id for that season (teamID), such as NYA. Join teams on year_id and team_id. |
+| `lg_id` | `string` | League (lgID): AL or NL. |
+| `player_id` | `string` | Lahman player id (playerID), such as ruthba01. Joins every Lahman player table; people has the ids of other sources. |
+| `salary` | `number \| bigint` | Salary for the season in US dollars, not adjusted for inflation. |
 
 _Generated by tools/codegen/generate.mjs from tools/codegen/endpoints/releases.yaml (vendored from sdv-py) — see [How this library is built](/docs/architecture/loaders)._

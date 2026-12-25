@@ -20,7 +20,7 @@ sidebar_position: 50
 
 # `sdv.nfl` — dataset loaders
 
-64 loaders reading the published nflverse data releases / sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
+65 loaders reading the published nflverse data releases / sportsdataverse-data releases (parquet) — the JS mirror of sportsdataverse-py's `load_*` functions. Each is a camelCase export plus its snake_case alias and resolves to an array of plain row objects (or `{ [column]: values[] }` with `format: "columns"`).
 
 - **Size:** row objects cost ~60-100 bytes per cell on the heap, so before decoding each season a loader adds its rows × columns (from the parquet footer) to a running total and checks it against `maxCells` — by default heap limit / 100 for rows (≈45M cells on Node's default 4 GB heap) and heap limit / 30 for `format: "columns"` — and throws a catchable `SdvError` instead of running out of memory. Play-by-play is the usual case: pass `columns`, use `format: "columns"`, or raise the heap (`node --max-old-space-size=8192`).
 - **Seasons:** `seasons` takes one season or a list. A season with no published asset (HTTP 404) is skipped with a warning (loaders marked so in their `seasons` row — sdv-py's hand-written ones — throw `NoDataError` instead); any other failure raises `AssetFetchError` (a failed download is never an empty season); a season below the loader's floor raises `SeasonNotFoundError` before anything is fetched. Multi-season results union the columns, null-filling gaps, and cast a column whose type changed between seasons to the common type (an integer id that became a string → strings, "123" not "123.0"), as sdv-py's `diagonal_relaxed` concat does.
@@ -52,6 +52,7 @@ sidebar_position: 50
 | [`loadNflUsageStReturners`](#loadnflusagestreturners) | [espn_nfl_usage_st_returners](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_st_returners) | 2002+ |
 | [`loadNflUsageStBlocks`](#loadnflusagestblocks) | [espn_nfl_usage_st_blocks](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_st_blocks) | 2002+ |
 | [`loadNflUsageStTeam`](#loadnflusagestteam) | [espn_nfl_usage_st_team](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_usage_st_team) | 2002+ |
+| [`loadNflTeamPowerIndex`](#loadnflteampowerindex) | [espn_nfl_team_power_index](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_team_power_index) | 2015+ |
 | [`loadNflTeamTendencies`](#loadnflteamtendencies) | [espn_nfl_team_tendencies](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_team_tendencies) | 2002+ |
 | [`loadNflCoachTendencies`](#loadnflcoachtendencies) | [espn_nfl_coach_tendencies](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_coach_tendencies) | 2002+ |
 | [`loadNflCoachCareers`](#loadnflcoachcareers) | [espn_nfl_coach_careers](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_coach_careers) | one asset |
@@ -2100,6 +2101,76 @@ const rows = await sdv.nfl.loadNflUsageStTeam({ seasons: 2024 });
 | `punt_return_avg_allowed` | `number` | punt_return_yards_allowed / punt_returns_allowed; null with no returns allowed. |
 | `kick_return_avg` | `number` | kick_return_yards / kick_returns; null with no kickoff returns. |
 | `punt_return_avg` | `number` | punt_return_yards / punt_returns; null with no punt returns. |
+
+## `loadNflTeamPowerIndex`
+
+Release: [espn_nfl_team_power_index](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nfl_team_power_index) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_team_power_index/team_power_index_{season}.parquet`
+
+:::caution[Coverage]
+ESPN's Football Power Index table, one row per team and read date (as_of_date): the rating, its offense, defense and special teams parts, efficiencies, schedule ranks and season odds. Seasons to 2025 were read once and hold the last table ESPN computed; from 2026 a row per team is added every day, so keep the last as_of_date for the newest table. last_updated says when ESPN computed it, and that is not always the end of a season: 2015 to 2019 were all computed in October 2020 and 2022 says December 2022. For college football use load_cfb_fpi_weekly.
+:::
+
+| option | type | required | description |
+|---|---|---|---|
+| `seasons` | `number \| number[]` | yes | season(s) to load (>= 2015); a season with no published asset throws `NoDataError` |
+| `columns` | `string[]` | no | read only these columns |
+| `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |
+| `maxCells` | `number` | no | size guard; default scales with the heap, `Infinity` disables |
+| `timeoutMs` | `number` | no | download timeout in ms (default 300000) |
+
+```js
+const rows = await sdv.nfl.loadNflTeamPowerIndex({ seasons: 2024 });
+// snake_case alias (py/R parity): sdv.nfl.load_nfl_team_power_index(...)
+```
+
+**Returns** (one row per record; every column optional and nullable):
+
+**Row type:** `LoadNflTeamPowerIndexRow` (exported from the package root).
+
+| col_name | type | description |
+|---|---|---|
+| `as_of_date` | `Date` | UTC date the table was read from ESPN. The current season has one read a day; a season finished before daily reads began has one. Use `last_updated` for the age of the ratings. |
+| `league` | `string` | League of the table, always `nfl` here. |
+| `season` | `number \| bigint` | Season, named by the year it starts. |
+| `last_updated` | `Date` | UTC time ESPN stamps on the table. It can predate the rest of the row: NFL 2022 and NBA 2022 say December 2022 beside a full-season record. |
+| `team_id` | `string` | ESPN team identifier, the same id as the league's ESPN schedule and roster loaders. |
+| `team_uid` | `string` | ESPN composite unique identifier for the team, combining the sport, league and team ids. |
+| `team_abbreviation` | `string` | ESPN's team abbreviation. |
+| `team_display_name` | `string` | Full team name including location. |
+| `team_short_display_name` | `string` | Shortened team name ESPN uses where space is tight. |
+| `team_nickname` | `string` | Nickname label ESPN carries for the team. |
+| `fpi` | `number` | Football Power Index: expected point margin against an average opponent on a neutral field. |
+| `epaoffense` | `number` | Offensive part of `fpi`, in points. |
+| `epadefense` | `number` | Defensive part of `fpi`, in points, where a higher value is a better defense. |
+| `epaspecialteams` | `number` | Special teams part of `fpi`, in points. |
+| `fpirank` | `number` | Rank by `fpi` among the 32 teams, 1 the strongest. |
+| `accomplishmentrank` | `number` | Strength of record rank: how hard the team's record would be for a strong team to match against the same schedule. |
+| `avgsosrank` | `number` | Rank of the schedule played so far by difficulty, 1 the hardest. |
+| `sosremainingrank` | `number` | Rank of the schedule still to play by difficulty, 1 the hardest. Null in every finished season but 2022. |
+| `gamecontrolrank` | `number` | Game control rank: how hard it would be for a strong team to control games from start to end the way this one did. |
+| `avgingamewprank` | `number` | Rank by average in-game win probability. |
+| `rankchange7days` | `number` | Change in FPI rank from the previous week. |
+| `numwins` | `number` | Wins in the team's record, playoffs included. |
+| `numlosses` | `number` | Losses in the team's record, playoffs included. |
+| `numties` | `number` | Ties in the team's record. |
+| `projectedw` | `number` | Projected overall wins: results to date plus FPI projections of the games left. |
+| `projectedl` | `number` | Projected overall losses: results to date plus FPI projections of the games left. |
+| `probwinout` | `number` | Chance to win every remaining game, as a percentage. |
+| `probwinconf` | `number` | Chance to win the conference, as a percentage. Null from 2021 on and 0 before; use `probmaketitlegame`. |
+| `probwindiv` | `number` | Chance to win the division, as a percentage. |
+| `probmakeplayoffs` | `number` | Chance to make the playoffs, as a percentage. |
+| `probmakedivplayoffs` | `number` | Chance to reach the divisional round, as a percentage. |
+| `probmaketitlegame` | `number` | Chance to reach the Super Bowl, as a percentage. |
+| `probwintitle` | `number` | Chance to win the Super Bowl, as a percentage. |
+| `probmakeconfchamp` | `number` | Chance to reach the conference championship game, as a percentage. |
+| `totefficiency` | `number` | Overall efficiency, 0 to 100: offense, defense and special teams per play, adjusted for opponents. |
+| `totefficiencyrank` | `number` | Rank by `totefficiency` among the 32 teams. |
+| `offefficiency` | `number` | Offensive efficiency per play, 0 to 100, adjusted for the defenses faced. |
+| `offefficiencyrank` | `number` | Rank by `offefficiency` among the 32 teams. |
+| `defefficiency` | `number` | Defensive efficiency per play, 0 to 100, adjusted for the offenses faced; higher is better. |
+| `defefficiencyrank` | `number` | Rank by `defefficiency` among the 32 teams. |
+| `stefficiency` | `number` | Special teams efficiency per play, 0 to 100, adjusted for the units faced. |
+| `stefficiencyrank` | `number` | Rank by `stefficiency` among the 32 teams. |
 
 ## `loadNflTeamTendencies`
 

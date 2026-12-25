@@ -1,4 +1,4 @@
-# VENDORED from sportsdataverse/sportsdataverse-py@3fa88e8fe803ecd8bad145dc05a7e02247d70789
+# VENDORED from sportsdataverse/sportsdataverse-py@4a8bc29cd5ca9ee38d16bfec758a5428505e203d
 # tools/codegen/endpoints/mlb_statcast.yaml by tools/codegen/vendor.mjs.
 # DO NOT EDIT: run `npm run vendor`. JS-only endpoints / patches go in
 # tools/codegen/overlay/mlb_statcast.yaml; shared changes land in sdv-py first.
@@ -660,7 +660,7 @@ endpoints:
   parser: parse_mlb_statcast_leaderboard
   returns_schema: native/mlb_statcast/leaderboard_timer_infractions
 - short: leaderboard_custom
-  summary: "GET /leaderboard/custom — build-your-own metric leaderboard (comma-separated selections)."
+  summary: "GET /leaderboard/custom — build-your-own metric leaderboard. Each metric named in `selections` (comma-separated) adds its own column; without it only the player columns come back."
   path: /leaderboard/custom
   extra_params:
   - name: type

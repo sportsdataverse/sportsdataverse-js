@@ -836,6 +836,7 @@ const rows = await sdv.cfb.loadCfbRatings({ seasons: 2024 });
 | `fei_off_rank` | `number \| bigint` | Dense rank of fei_off in descending order, so rank 1 is the season's most efficient drive offense. |
 | `fei_def_rank` | `number \| bigint` | Dense rank of fei_def in ascending order, so rank 1 is the season's stingiest drive defense. |
 | `fei_net_rank` | `number \| bigint` | Dense rank of fei_net in descending order, so rank 1 is the season's strongest overall drive-efficiency team. |
+| `ratings_engine` | `string` | Identifier of the efficiency model used for this snapshot. Older releases may omit this column. |
 
 ## `loadCfbRecruitingProj`
 
@@ -2043,12 +2044,15 @@ const rows = await sdv.cfb.loadCfbBetting({ seasons: 2024 });
 | `game_id` | `string` | ESPN game identifier. |
 | `season` | `number \| bigint` | Season (4-digit year). |
 | `week` | `number \| bigint` | Game week of the season. |
-| `game_spread` | `number` |  |
+| `game_spread` | `number` | Point spread for the game in points, signed from the home team's side, so a positive value means the home team is the underdog. |
 | `over_under` | `number` | Pre-game over/under total from the selected provider. |
 | `home_favorite` | `boolean` | `TRUE` if the home team is the favorite. |
 | `home_team_spread` | `number` | Point spread for the game expressed from the home team's side, in points (e.g., -13.5). |
-| `game_spread_available` | `boolean` |  |
+| `game_spread_available` | `boolean` | True when a point spread was available for the game from an odds source. |
+| `over_under_available` | `boolean` | True for a market total and false for a defaulted or missing total. |
 | `odds_source` | `string` | Provenance of the spread and over/under used for the game: summary_pickcenter when ESPN's own pickcenter carried them, core_odds_api when they came from the live odds endpoint, default when neither resolved, injected when supplied by an offline rebuild. |
+| `odds_provider` | `string` | Pregame book selected from ESPN core odds. Older releases may omit this column. |
+| `odds_line_type` | `string` | Selected core quote period (close, current or open). Older releases may omit this column. |
 
 ## `loadCfbFpiWeekly`
 
@@ -2299,7 +2303,7 @@ const rows = await sdv.cfb.loadCfbAdvPassing({ seasons: 2024 });
 | `YPA` | `number` | Yards per pass attempt. |
 | `EPA` | `number` | Expected Points Added on the play (cfbfastR EPA model output). |
 | `EPA_per_Play` | `number` | EPA per play on the passer's plays. |
-| `WPA` | `number` |  |
+| `WPA` | `number` | Win Probability Added summed over the passer's plays in the game, on a scale where 1 is a full win; negative values mean the plays lowered the team's chance of winning. |
 | `SR` | `number` | Success rate on the passer's plays. |
 | `Sck` | `number \| bigint` | Times the passer was sacked. |
 | `CompPct` | `number` | Completion percentage from the advanced box score. |
@@ -2398,7 +2402,7 @@ const rows = await sdv.cfb.loadCfbAdvReceiving({ seasons: 2024 });
 | `YPT` | `number` | Receiving yards per target, the mean of receiving yardage over every target rather than over receptions only. |
 | `EPA` | `number` | Expected Points Added on the play (cfbfastR EPA model output). |
 | `EPA_per_Play` | `number` | EPA per play on the passer's plays. |
-| `WPA` | `number` |  |
+| `WPA` | `number` | Win Probability Added summed over the plays on which the player was the targeted receiver; positive values mean the team's chance of winning rose. |
 | `SR` | `number` | Success rate on the passer's plays. |
 | `Fum` | `number \| bigint` | Count of the receiver's targeted pass plays whose text mentions a fumble; it is a play-level flag, not a fumble charged to this player. |
 | `Fum_Lost` | `number \| bigint` | Count of the receiver's targeted plays on which a fumble was lost to the opponent. |
@@ -2786,7 +2790,7 @@ const rows = await sdv.cfb.loadCfbModelPbp({ seasons: 2024, columns: ['game_id',
 | `wp_after` | `number` | Win probability for the possession team after the play (0-1). |
 | `wpa` | `number` | Win Probability Added on the play (cfbfastR WP model output). |
 | `completion_prob` | `number` | Modeled probability the pass is completed. |
-| `cpoe` | `number` |  |
+| `cpoe` | `number` | Completion percentage over expected on the pass, the completion result (1 or 0) minus the modeled completion probability, as a fraction where higher is better. |
 | `model_pbp_version` | `string` | Version of the model-scored play-by-play build. |
 | `cp_model_version` | `string` | Version of the completion-probability model that scored the play. |
 | `ep_model_version` | `string` | Version of the expected-points model that scored the play. |
@@ -4161,6 +4165,7 @@ const rows = await sdv.cfb.loadCfbRatingsWeekly({ seasons: 2024 });
 | `fei_off_rank` | `number \| bigint` | National rank of fei_off at the snapshot week: dense rank, descending, 1 = highest offensive drive-efficiency rating. |
 | `fei_def_rank` | `number \| bigint` | National rank of fei_def at the snapshot week: dense rank, ascending -- fewer drive EPA allowed ranks better, 1 = best defense. |
 | `fei_net_rank` | `number \| bigint` | National rank of fei_net at the snapshot week: dense rank, descending, 1 = highest net drive-efficiency rating. |
+| `ratings_engine` | `string` | Identifier of the efficiency model used for this snapshot. Older releases may omit this column. |
 | `through_week` | `number` | Regular-season week the snapshot runs through; the ratings were refit using only games kicking off on or before that week's final kickoff date. |
 
 ## `loadCfbTeamSummariesWeekly`
@@ -7760,6 +7765,10 @@ const rows = await sdv.cfb.loadCfbCoachCareers();
 
 Release: [cfbfastR_cfb_pbp](https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/cfbfastR_cfb_pbp) · asset `https://github.com/sportsdataverse/sportsdataverse-data/releases/download/cfbfastR_cfb_pbp/play_by_play_{season}.parquet`
 
+:::caution[Coverage]
+The JS loader returns the release as published; sdv-py also post-processes it in Python (`_id_play_int64`).
+:::
+
 | option | type | required | description |
 |---|---|---|---|
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 2014) |
@@ -7902,12 +7911,12 @@ const rows = await sdv.cfb.loadCfbPbpR({ seasons: 2024, columns: ['game_id', 'pl
 | `completed` | `boolean` | `TRUE` if the game is complete. |
 | `home_team_id` | `string` | ESPN home team id (parsed from `home_team_ref`). |
 | `home_team` | `string` | Home team name. |
-| `home_team_division` | `string` |  |
+| `home_team_division` | `string` | NCAA football division of the home team, such as `fbs` or `fcs`. |
 | `home_team_conference` | `string` | Conference name of the home team. |
 | `home_team_pregame_elo` | `number` | Home team's pregame Elo rating, carried on the cfbfastR-shaped schema. |
 | `away_team_id` | `string` | ESPN away team id (parsed from `away_team_ref`). |
 | `away_team` | `string` | Away team name. |
-| `away_team_division` | `string` |  |
+| `away_team_division` | `string` | NCAA football division of the away team: `fbs`, `fcs`, `ii` (Division II) or `iii` (Division III). |
 | `away_team_conference` | `string` | Conference name of the away team. |
 | `away_team_pregame_elo` | `number` | Away team's pregame Elo rating, carried on the cfbfastR-shaped schema. |
 | `season` | `number` | Season (4-digit year). |
@@ -8166,19 +8175,19 @@ const rows = await sdv.cfb.loadNcaaMfbPbp({ seasons: 2024, columns: ['contest_id
 | col_name | type | description |
 |---|---|---|
 | `contest_id` | `string` | NCAA contest identifier for the game, as a numeric string (e.g., "5336664"). |
-| `drive_number` | `number \| bigint` | Sequential drive number within the game (1-indexed). |
-| `play_number` | `number \| bigint` | Sequential play number within the game (1-indexed). |
-| `offense` | `string` | Full name of the offense (team in possession) on the play. |
-| `drive_result` | `string` | Drive result code (`drive_`-prefixed; every drive-level column is carried with this prefix). |
+| `drive_number` | `number \| bigint` | Sequence number of the drive within the game, starting at 1 and counting both teams' possessions. |
+| `play_number` | `number \| bigint` | Sequence number of the play within its drive, starting at 1. |
+| `offense` | `string` | Name of the team in possession on the drive, such as Boise St. |
+| `drive_result` | `string` | Short code for how the drive containing the play ended, such as TD, PUNT or DOWNS. |
 | `drive_scored` | `boolean` | Whether the possession containing this play ended in points for the offense. |
-| `down` | `number \| bigint` | Down of the play (1-4). |
+| `down` | `number \| bigint` | Down on which the play was run, from 1 to 4. |
 | `distance` | `number \| bigint` | Yards to gain for a first down (or to the goal line in goal-to-go situations). |
-| `yard_line` | `string` | Field-position yard line at the start of the play (0-50 scale from the offense's side). |
+| `yard_line` | `string` | Ball position at the snap, written as the abbreviation of the team whose side it is on plus the yard line, such as BSU42. |
 | `yard_line_side` | `string` | Which team's territory the ball was on at the snap ('OFF' own side, 'DEF' opponent side); pairs with yard_line_number for absolute field position. |
 | `yard_line_number` | `number \| bigint` | Yard line at the snap (0-50); pairs with yard_line_side for absolute field position. |
 | `play_type` | `string` | CFBD play type label (e.g. "Rush", "Pass Reception", "Field Goal Good"). |
 | `clock` | `string` | Game clock display value at the play (`MM:SS`). |
-| `yards_gained` | `number \| bigint` | Net yards gained by the offense on the play. |
+| `yards_gained` | `number \| bigint` | Yards gained by the offense on the play, negative for a loss. |
 | `formation` | `string` | Offensive formation or personnel grouping reported for the play (e.g. 'Shotgun', 'I-Formation'), when the source narrative names it. |
 | `passer` | `string` | Name of the player who threw the pass on the play, usually in "Last,First" form (e.g., "Rourke,Kurtis"). |
 | `rusher` | `string` | Name of the ball carrier on a rushing play, usually in "Last,First" form (e.g., "Joseph,Lexington"). |
@@ -8203,22 +8212,22 @@ const rows = await sdv.cfb.loadNcaaMfbPbp({ seasons: 2024, columns: ['contest_id
 | `return_yards` | `number \| bigint` | Return yards on a kickoff or punt, parsed from the play text's "return N yards"; null on all other plays (interception and fumble returns are not captured) and on kicks with no return. |
 | `punt_yards` | `number \| bigint` | Gross yards traveled on a punt, before any return. |
 | `fg_distance` | `number \| bigint` | Distance in yards of a field goal attempt. |
-| `fg_made` | `boolean` | TRUE when the field goal attempt was successful. |
+| `fg_made` | `boolean` | True when the play was a successful field goal. |
 | `is_first_down` | `boolean` | Whether the play resulted in a first down for the offense. |
 | `is_touchdown` | `boolean` | Whether the play resulted in a touchdown. |
 | `is_safety` | `boolean` | Whether the play resulted in a safety. |
 | `is_fumble` | `boolean` | Whether a fumble occurred on the play, regardless of which team recovered it. |
-| `is_turnover` | `boolean` | `TRUE` if the play was a turnover. |
+| `is_turnover` | `boolean` | True when the play resulted in a turnover. |
 | `turnover_type` | `string` | Kind of turnover on the play, if any (e.g. 'interception', 'fumble lost'); null when no turnover occurred. |
 | `out_of_bounds` | `boolean` | True when the play text mentions "out of bounds", false otherwise; null on non-play rows (drive starts, period markers, timeouts, coin tosses). |
 | `no_play` | `boolean` | Whether the play was negated (e.g. by a penalty on the preceding down) and is excluded from drive/stat totals. |
 | `fair_catch` | `boolean` | Whether the returner called a fair catch on a kickoff or punt. |
-| `penalty_flag` | `boolean` | TRUE when a penalty was flagged on the play. |
+| `penalty_flag` | `boolean` | True when a penalty was called on the play. |
 | `penalty_team` | `string` | Abbreviation of the penalized team (e.g., "IND"); null when no penalty was recorded. |
 | `penalty_type` | `string` | Name of the penalty called on the play (e.g., "False Start", "Personal Foul"); null when no penalty occurred. |
 | `penalty_player` | `string` | Name of the player penalized on the play, when a penalty occurred. |
 | `penalty_yards` | `number \| bigint` | Yards assessed for the penalty on the play; null when no penalty occurred. |
-| `end_yard_line` | `string` | Yard line at the end of the play. |
+| `end_yard_line` | `string` | Ball position at the end of the play, written as the abbreviation of the team whose side it is on plus the yard line, such as BSU34. |
 | `play_text` | `string` | Free-form text description of the play from the CFBD feed. |
 | `espn_game_id` | `string` |  |
 | `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
@@ -8247,12 +8256,12 @@ const rows = await sdv.cfb.loadNcaaMfbPbpCfbfastr({ seasons: 2024, columns: ['ga
 | col_name | type | description |
 |---|---|---|
 | `game_id` | `string` | ESPN game identifier. |
-| `id_play` | `string` | Unique CFBD play identifier (concatenates game_id and play index). |
-| `drive_id` | `string` | CFBD drive identifier the play belongs to. |
+| `id_play` | `string` | Unique play identifier, made of the `game_id` followed by the `game_play_number` padded to four digits. |
+| `drive_id` | `string` | Unique drive identifier, made of the `game_id` followed by the `drive_number` padded to two digits. |
 | `game_play_number` | `number \| bigint` | Sequential play number within the game (excludes timeouts/end markers). |
-| `half_play_number` | `number \| bigint` | Sequential play number within the current half. |
-| `drive_play_number` | `number \| bigint` | Sequential play number within the current drive. |
-| `drive_number` | `number \| bigint` | Sequential drive number within the game (1-indexed). |
+| `half_play_number` | `number \| bigint` | Sequential play number within the half. |
+| `drive_play_number` | `number \| bigint` | Sequential play number within the drive. |
+| `drive_number` | `number \| bigint` | Sequential drive number within the game, counting both teams' drives. |
 | `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
 | `year` | `number \| bigint` | Four-digit season year (e.g. 2019). |
 | `week` | `number \| bigint` | Game week of the season. |
@@ -8260,75 +8269,75 @@ const rows = await sdv.cfb.loadNcaaMfbPbpCfbfastr({ seasons: 2024, columns: ['ga
 | `half` | `number \| bigint` | Half indicator (1 or 2). |
 | `clock.minutes` | `number \| bigint` | Minutes remaining on the game clock at the start of the play (cfbfastR schema column). |
 | `clock.seconds` | `number \| bigint` | Seconds remaining within the current minute on the game clock at the start of the play (cfbfastR schema column). |
-| `TimeSecsRem` | `number \| bigint` | Seconds remaining in the half at the start of the play. |
+| `TimeSecsRem` | `number \| bigint` | Seconds remaining in regulation at the start of the play, counting down from 3600 across all four quarters. |
 | `Under_two` | `boolean` | TRUE when under two minutes remain in the half. |
-| `pos_team` | `string` | Team name in possession at the start of the play (offense, kickoff-aware). |
-| `def_pos_team` | `string` | Team name on defense at the start of the play. |
-| `offense_play` | `string` | Offensive team name as labeled by CFBD on the play. |
-| `defense_play` | `string` | Defensive team name as labeled by CFBD on the play. |
+| `pos_team` | `string` | Name of the team with possession on the play. |
+| `def_pos_team` | `string` | Name of the team defending against the team with possession (`pos_team`). |
+| `offense_play` | `string` | Name of the team on offense for the play. |
+| `defense_play` | `string` | Name of the team on defense for the play. |
 | `home` | `string` | Home team name. |
 | `away` | `string` | Away team name. |
-| `pos_team_score` | `number \| bigint` | Score for the team in possession at the start of the play. |
-| `def_pos_team_score` | `number \| bigint` | Score for the defensive team at the start of the play. |
-| `offense_score` | `number \| bigint` | Offense team score at the start of the play. |
-| `defense_score` | `number \| bigint` | Defense team score at the start of the play. |
-| `pos_score_diff` | `number \| bigint` | Score differential from the possession team's perspective. |
-| `score_pts` | `number \| bigint` | Points scored on the play. |
+| `pos_team_score` | `number \| bigint` | Game score of the team with possession (`pos_team`). |
+| `def_pos_team_score` | `number \| bigint` | Game score of the team defending against the team with possession (`def_pos_team`). |
+| `offense_score` | `number \| bigint` | Game score of the team on offense (`offense_play`). |
+| `defense_score` | `number \| bigint` | Game score of the team on defense (`defense_play`). |
+| `pos_score_diff` | `number \| bigint` | Score margin for the team with possession, `pos_team_score` minus `def_pos_team_score`, negative when it trails. |
+| `score_pts` | `number \| bigint` | Net points on the play for the team in `pos_team`, its points minus the opponent's, such as 6, 3 or 1. Negative when the opponent scores, as on a defensive touchdown or a safety, and 0 when neither team scores. |
 | `scoring_play` | `boolean` | `TRUE` if the play resulted in a score. |
 | `scoring` | `boolean` | TRUE when the play results in a score (TD, FG, safety, two-point conversion). |
-| `down` | `number \| bigint` | Down of the play (1-4). |
+| `down` | `number \| bigint` | Down of the play, from 1 to 4. |
 | `distance` | `number \| bigint` | Yards to gain for a first down (or to the goal line in goal-to-go situations). |
-| `yard_line` | `string` | Field-position yard line at the start of the play (0-50 scale from the offense's side). |
-| `yards_to_goal` | `number \| bigint` | Distance in yards from the offense's spot to the opponent's goal line (0-100). |
-| `yards_to_goal_end` | `number \| bigint` | Yards to opponent end zone at the end of the play. |
-| `Goal_To_Go` | `boolean` | TRUE when the offense is in a goal-to-go situation. |
-| `log_ydstogo` | `number` | Natural log of distance-to-go (model feature). |
-| `yards_gained` | `number \| bigint` | Net yards gained by the offense on the play. |
+| `yard_line` | `string` | Field position at the start of the play, as the abbreviation of the team whose side of the field it is on plus the yard line, such as ISU35. |
+| `yards_to_goal` | `number \| bigint` | Yards from the line of scrimmage to the opponent's goal line at the start of the play. |
+| `yards_to_goal_end` | `number \| bigint` | Yards remaining to the goal line at the end of the play. |
+| `Goal_To_Go` | `boolean` | True when the play is a goal-to-go situation. |
+| `log_ydstogo` | `number` | Natural logarithm of the yards to go, so 0.0 means 1 yard to go. |
+| `yards_gained` | `number \| bigint` | Yards gained on the play, negative for a loss. |
 | `play_type` | `string` | CFBD play type label (e.g. "Rush", "Pass Reception", "Field Goal Good"). |
-| `orig_play_type` | `string` | Original CFBD play type label before cfbfastR cleaning. |
+| `orig_play_type` | `string` | Play type as a lowercase category label, such as `rush`, `extra_point` or `period_marker`. |
 | `play_text` | `string` | Free-form text description of the play from the CFBD feed. |
-| `rush` | `boolean` | Binary flag for a rushing play. |
-| `rush_td` | `boolean` | Binary flag for a rushing touchdown. |
-| `pass` | `boolean` | Binary flag for a passing play (includes sacks). |
-| `pass_td` | `boolean` | Binary flag for a passing touchdown. |
-| `pass_attempt` | `boolean` | Binary flag for a pass attempt. |
-| `completion` | `boolean` | Binary flag for a completed pass. |
-| `target` | `boolean` | Binary flag for a targeted receiver on the play. |
-| `sack` | `boolean` | Binary flag for a sack (duplicate of sack_vec for downstream use). |
+| `rush` | `boolean` | True when the play is a rush. |
+| `rush_td` | `boolean` | True when the play is a rushing touchdown. |
+| `pass` | `boolean` | True when the play is a pass play. |
+| `pass_td` | `boolean` | True when the play is a passing touchdown. |
+| `pass_attempt` | `boolean` | True when the play counts as a pass attempt. |
+| `completion` | `boolean` | True when the play is a completed pass. |
+| `target` | `boolean` | True when the play has a pass target, meaning a pass thrown to a receiver. |
+| `sack` | `boolean` | True when the quarterback was sacked on the play. |
 | `sack_vec` | `boolean` | Binary flag for a sack play. |
-| `int` | `boolean` | Binary flag for an interception. |
-| `int_td` | `boolean` | Binary flag for an interception returned for a touchdown. |
-| `turnover_vec` | `boolean` | Binary flag for any play classified as a turnover. |
-| `downs_turnover` | `boolean` | Binary flag for a turnover on downs. |
-| `touchdown` | `boolean` | Binary flag for a touchdown (duplicate of td_play for downstream use). |
-| `td_play` | `boolean` | Binary flag for a touchdown play. |
-| `safety` | `boolean` | Binary flag for a safety. |
-| `fumble_vec` | `boolean` | Binary flag for a play involving a fumble. |
-| `punt` | `boolean` | Binary flag for a punt play. |
-| `punt_play` | `boolean` | Binary flag for any punt-related play (includes blocks/returns). |
-| `kickoff_play` | `boolean` | Binary flag for a kickoff play. |
+| `int` | `boolean` | True when a pass was intercepted on the play. |
+| `int_td` | `boolean` | True when the play had both an interception and a touchdown. Which team scored is not checked. |
+| `turnover_vec` | `boolean` | True when the play is flagged as a turnover. |
+| `downs_turnover` | `boolean` | True when the play ended in a turnover on downs. |
+| `touchdown` | `boolean` | True when a touchdown was scored on the play. |
+| `td_play` | `boolean` | True when a touchdown was scored on the play. |
+| `safety` | `boolean` | True when the play resulted in a safety. |
+| `fumble_vec` | `boolean` | True when there was a fumble on the play. |
+| `punt` | `boolean` | True when the play was a punt. |
+| `punt_play` | `boolean` | True when the play was a punting play. |
+| `kickoff_play` | `boolean` | True when the play was a kickoff. |
 | `kick_play` | `boolean` | Binary flag for any kicking play (kickoff or field goal). |
-| `fg_inds` | `boolean` | Binary flag for a field goal attempt. |
-| `fg_made` | `boolean` | TRUE when the field goal attempt was successful. |
-| `punt_blocked` | `boolean` | Binary flag for a blocked punt. |
-| `punt_fair_catch` | `boolean` | Binary flag for a punt fair catch. |
-| `firstD_by_yards` | `boolean` | Binary flag for a new first down via yards gained. |
-| `firstD_by_penalty` | `boolean` | Binary flag for a new first down via penalty. |
-| `penalty_flag` | `boolean` | TRUE when a penalty was flagged on the play. |
-| `penalty_no_play` | `boolean` | TRUE when the penalty nullified the play (no play counted). |
-| `penalty_declined` | `boolean` | TRUE when the penalty was declined. |
-| `penalty_offset` | `boolean` | TRUE when offsetting penalties were called. |
-| `penalty_text` | `string` | TRUE when penalty information is detectable in the play text. |
-| `yds_penalty` | `number \| bigint` | Yardage assessed on the penalty. |
-| `rusher_player_name` | `string` | Name of the rusher on a rushing play. |
-| `passer_player_name` | `string` | Name of the passer on a passing play. |
-| `receiver_player_name` | `string` | Name of the receiver on a passing play. |
-| `interception_player_name` | `string` | Name of the defender credited with the interception. |
-| `punter_player_name` | `string` | Name of the punter. |
-| `punt_returner_player_name` | `string` | Name of the punt returner. |
-| `fg_kicker_player_name` | `string` | Name of the field goal kicker. |
-| `kickoff_player_name` | `string` | Name of the kickoff specialist. |
-| `kickoff_returner_player_name` | `string` | Name of the kickoff returner. |
+| `fg_inds` | `boolean` | True when the play was a field goal attempt. |
+| `fg_made` | `boolean` | True when the field goal attempt was good, and False when it was not. |
+| `punt_blocked` | `boolean` | True when the punt was blocked. |
+| `punt_fair_catch` | `boolean` | True when the punt was fielded with a fair catch. |
+| `firstD_by_yards` | `boolean` | True when the play was a first down and no penalty was flagged on it. |
+| `firstD_by_penalty` | `boolean` | True when the play was a first down and a penalty was flagged on it. Whether the penalty caused the first down is not checked. |
+| `penalty_flag` | `boolean` | True when a penalty was called on the play. |
+| `penalty_no_play` | `boolean` | True when a penalty caused the down to be ruled no play. |
+| `penalty_declined` | `boolean` | True when a penalty on the play was declined. |
+| `penalty_offset` | `boolean` | True when penalties on the play offset each other. |
+| `penalty_text` | `string` | Name of the penalty called on the play, such as Pass Interference. |
+| `yds_penalty` | `number \| bigint` | Length of the penalty on the play, in yards. |
+| `rusher_player_name` | `string` | Player who ran the ball on the play, as First Last. |
+| `passer_player_name` | `string` | Player who threw the pass on the play, as First Last. |
+| `receiver_player_name` | `string` | Receiver the play text names on a pass play, as First Last. |
+| `interception_player_name` | `string` | Defender who intercepted the pass, as First Last. |
+| `punter_player_name` | `string` | Player who punted the ball, as First Last. |
+| `punt_returner_player_name` | `string` | Player named as the returner on a punt, as First Last; can be filled when `yds_punt_return` is null. |
+| `fg_kicker_player_name` | `string` | Kicker on a field goal attempt, as First Last; can also be filled on rows where `yds_fg` is null. |
+| `kickoff_player_name` | `string` | Player who kicked off, as First Last. |
+| `kickoff_returner_player_name` | `string` | Player named as the returner on a kickoff, as First Last. |
 | `solo_tackle_1_player_name` | `string` | The tackler, when the text names exactly one on a non-sack play, as "First Last" (ESPN's CFB encoding of a solo tackle). |
 | `assist_tackle_1_player_name` | `string` | First of two tacklers the text names on a non-sack play ("First Last"). ESPN's CFB feed encodes a shared tackle as two assisted tackles, so two names fill assist_tackle_1/2 and leave solo_tackle_1 null. |
 | `assist_tackle_2_player_name` | `string` | Second of two tacklers the text names on a non-sack play ("First Last"); see assist_tackle_1_player_name. |
@@ -8343,27 +8352,27 @@ const rows = await sdv.cfb.loadNcaaMfbPbpCfbfastr({ seasons: 2024, columns: ['ga
 | `long_snapper_player_name` | `string` | Long snapper on a kick try or field goal, from the text's "(H: ..., LS: ...)" note, as "First Last". |
 | `formation` | `string` | The page's own formation label at the start of the play text ('Shotgun', 'No Huddle-Shotgun', 'Wildcat', 'Pistol', ...); null when the text names none. |
 | `out_of_bounds` | `boolean` | Whether the play text says the ball carrier went out of bounds. |
-| `yds_rushed` | `number \| bigint` | Rushing yards gained on the play. |
-| `yds_receiving` | `number \| bigint` | Receiving yards gained on the play. |
-| `yds_sacked` | `number \| bigint` | Yards lost on the sack. |
-| `yds_punted` | `number \| bigint` | Yards the ball traveled on the punt. |
+| `yds_rushed` | `number \| bigint` | Yards gained on the rush, negative when the play lost yardage. |
+| `yds_receiving` | `number \| bigint` | Receiving yards gained on the play, negative when the catch lost yardage. |
+| `yds_sacked` | `number \| bigint` | Yards lost on the sack, given as a positive number. |
+| `yds_punted` | `number \| bigint` | Distance of the punt in yards, separate from any return yardage in `yds_punt_return`. |
 | `yds_punt_return` | `number \| bigint` | Yards gained on the punt return. |
-| `yds_kickoff` | `number \| bigint` | Yards the ball traveled on the kickoff. |
+| `yds_kickoff` | `number \| bigint` | Distance of the kickoff in yards, separate from any return yardage in `yds_kickoff_return`. |
 | `yds_kickoff_return` | `number \| bigint` | Yards gained on the kickoff return. |
-| `yds_int_return` | `number \| bigint` | Yards gained on an interception return. |
+| `yds_int_return` | `number \| bigint` | Yards gained on the interception return. |
 | `yds_fg` | `number \| bigint` | Distance of the field goal attempt in yards. |
-| `drive_result` | `string` | Drive result code (`drive_`-prefixed; every drive-level column is carried with this prefix). |
-| `drive_scoring` | `boolean` | Binary flag for a scoring drive. |
+| `drive_result` | `string` | Short code for how the drive ended, such as PUNT, TD or DOWNS. |
+| `drive_scoring` | `boolean` | True when the drive ended in a score. |
 | `ot_synthesized` | `boolean` | Whether this row's overtime clock/period fields were synthesized rather than sourced directly -- stats.ncaa.org reports no running clock in overtime, so OT plays are assigned a synthetic countdown. |
 | `game_completed` | `boolean` | Whether the game is over, repeated on every row - the score is not tied and the page printed "End of game" in the fourth quarter or later (pages from 2021 also print it at halftime, which does not count) or, without that line, its last printed clock reads 0:00 in the fourth quarter or later with no touchdown waiting on its try. In overtime the line that ended regulation makes it true as soon as the overtime score is untied, even while overtime goes on. add_ep_wp reads it. |
-| `lag_pos_team` | `string` | Possession team on the previous play (lag value). |
-| `lead_pos_team` | `string` | Possession team on the next play (lead value). |
-| `lag_play_type` | `string` | Play type on the previous play (lag value). |
-| `lead_play_type` | `string` | Play type on the next play (lead value). |
-| `lag_play_text` | `string` | Play text from the previous play (lag value). |
-| `lead_play_text` | `string` | Play text from the next play (lead value). |
+| `lag_pos_team` | `string` | Team in possession on the previous play, the prior row's `pos_team`. |
+| `lead_pos_team` | `string` | Name of the team in `pos_team` on the next play. |
+| `lag_play_type` | `string` | Play type description of the previous play, such as Pass Reception. |
+| `lead_play_type` | `string` | Play type description of the next play, such as Pass Incompletion. |
+| `lag_play_text` | `string` | Play description text of the previous play. |
+| `lead_play_text` | `string` | Play description text of the next play. |
 | `change_of_pos_team` | `boolean` | Binary flag for change of possession-team on the play. |
-| `play_after_turnover` | `boolean` | Binary flag indicating the play immediately following a turnover. |
+| `play_after_turnover` | `boolean` | True when the play comes right after a turnover. |
 | `n_plays_in_game` | `number` | Total number of plays in the game this row belongs to, repeated on every row for convenience. |
 | `espn_game_id` | `string` |  |
 
@@ -8391,20 +8400,20 @@ const rows = await sdv.cfb.loadNcaaMfbDrives({ seasons: 2024 });
 | col_name | type | description |
 |---|---|---|
 | `contest_id` | `string` | NCAA contest identifier of the game the drive belongs to, stored as a string (e.g., "5336664"). |
-| `drive_number` | `number \| bigint` | Sequential drive number within the game (1-indexed). |
+| `drive_number` | `number \| bigint` | Sequence number of the drive within the game, counted across both teams and starting at 1. |
 | `quarter` | `number \| bigint` | Quarter in which the drive started (1-4 for regulation, 5+ for overtime periods). |
 | `period` | `number \| bigint` | Period (quarter) number. |
 | `team` | `string` | Team name. |
-| `start_period` | `number \| bigint` | Period (quarter) in which the drive starts. |
+| `start_period` | `number \| bigint` | Period of the game in which the drive started, with 1-4 for the four quarters. |
 | `start_how` | `string` | How the drive began (e.g. 'Kickoff', 'Interception', 'Fumble', 'Downs', 'Punt'). |
-| `start_clock` | `string` | Game clock display value at the start of the drive. |
-| `start_yard_line` | `string` | Yard line at the start of the play. |
-| `end_period` | `number \| bigint` | Period (quarter) in which the drive ends. |
+| `start_clock` | `string` | Game clock when the drive started, as time remaining in the period in MM:SS format. |
+| `start_yard_line` | `string` | Field position where the drive started, as a team abbreviation for the side of the field followed by the yard line, such as MSU25. |
+| `end_period` | `number \| bigint` | Period of the game in which the drive ended, with 1-4 for the four quarters. |
 | `end_how` | `string` | How the drive ended (e.g. 'Touchdown', 'Punt', 'Interception', 'Fumble', 'End of Half'). |
-| `end_clock` | `string` | Game clock display value at the end of the drive. |
-| `end_yard_line` | `string` | Yard line at the end of the play. |
+| `end_clock` | `string` | Game clock when the drive ended, as time remaining in the period in MM:SS format. |
+| `end_yard_line` | `string` | Field position where the drive ended, as a team abbreviation for the side of the field followed by the yard line, such as DUQ31. |
 | `n_plays` | `number \| bigint` | Number of plays run during the drive. |
-| `yards` | `number \| bigint` | Total yards gained on the drive. |
+| `yards` | `number \| bigint` | Net yards gained on the drive, negative when the team lost ground. |
 | `espn_game_id` | `string` |  |
 | `season` | `number \| bigint` | Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. |
 
@@ -8614,10 +8623,10 @@ const rows = await sdv.cfb.loadNcaaMfbPlayerStats({ seasons: 2024 });
 | `ko_ret_yds` | `string` | Kickoff return yards. |
 | `kick_ret_tds` | `string` | Touchdowns scored on kick returns. |
 | `long_kor` | `string` | Longest kickoff return, in yards. |
-| `sacks` | `string` | Team sacks. |
+| `sacks` | `string` | Sacks credited on defense in the game, with half sacks counted as 0.5. |
 | `solo_tack` | `string` | Solo (unassisted) tackles. |
 | `asst_tack` | `string` | Assisted tackles. |
-| `tackles` | `string` | Team tackles. |
+| `tackles` | `string` | Tackles recorded in the game, with solo and assisted tackles also listed separately in `solo_tack` and `asst_tack`. |
 | `fgm` | `string` |  |
 | `fga` | `string` |  |
 | `fg_blocks_allowed` | `string` | Field goals blocked against the player's unit. |

@@ -9,6 +9,7 @@ toc_max_heading_level: 2
 
 - **18 Baseball Savant leaderboards take one `year` or `type` per call** — A list rejects with `InvalidParameterError`, where Savant ignored it and answered with the current season or its default group (sdv-py #1677). Make one call per season; `swing_take`, `home_runs` and `year_to_year` take one `type`. ([changelog](/CHANGELOG#18-baseball-savant-leaderboards-take-one-year-or-type-per-call))
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
+- **Baseball Savant park factors: counts and indexes are numbers, not text** — `mlb_statcast_leaderboard_park_factors({ parsed: true })` returns `n_pa`, `index_*` and `key_*` year columns as numbers (they were text, as the page writes them); an empty cell is `null`. Mirrors sdv-py #1879. Ids and raw mode are unchanged. ([changelog](/CHANGELOG#baseball-savant-park-factors-counts-and-indexes-are-numbers-not-text))
 
 :::
 
@@ -164,7 +165,7 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `pitch_hand_code` | character | Throwing hand code (L/R). |
 | `pitch_hand_description` | character | Throwing hand description. |
 | `birth_state_province` | character | State or province of birth. |
-| `draft_year` | double | Year the player was drafted. |
+| `draft_year` | integer | Year the player was drafted. |
 | `name_title` | character | Name title. |
 | `name_suffix` | character | Name suffix (e.g. Jr., Sr., III). |
 
@@ -219,7 +220,7 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `name_title` | character | Name title. |
 | `name_suffix` | character | Name suffix (e.g. Jr., Sr., III). |
 | `middle_name` | character | Player middle name. |
-| `draft_year` | double | Year the player was drafted. |
+| `draft_year` | integer | Year the player was drafted. |
 | `last_played_date` | character | Date of last MLB game played. |
 
 **Row type:** `MlbAllStarFinalVoteRow` (exported from the package root).
@@ -264,7 +265,7 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `pitch_hand_code` | character | Throwing hand code (L/R). |
 | `pitch_hand_description` | character | Throwing hand description. |
 | `primary_number` | character | Player uniform number. |
-| `draft_year` | double | Year the player was drafted. |
+| `draft_year` | integer | Year the player was drafted. |
 | `middle_name` | character | Player middle name. |
 | `name_matrilineal` | character | Maternal family name. |
 | `last_played_date` | character | Date of last MLB game played. |
@@ -303,7 +304,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_primary_position_type` | character | Participant primary position type (e.g. 'Hitter'). |
 | `player_primary_position_abbreviation` | character | Participant primary position abbreviation (e.g. 'DH'). |
 | `player_name_first_last` | character | Participant name in first-last order. |
-| `votes` | double | Number of votes received. |
+| `votes` | integer | Number of votes received. |
 
 **Row type:** `MlbAwardRecipientsRow` (exported from the package root).
 
@@ -314,11 +315,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `id` | character | Id. |
 | `name` | character | Display name. |
 | `description` | character | Long-form description text. |
-| `sort_order` | double | Display sort order for the sport. |
+| `sort_order` | integer | Display sort order for the sport. |
 | `active` | logical | Whether the player is currently active. |
-| `sport_id` | double | Sport MLBAM ID. |
+| `sport_id` | integer | Sport MLBAM ID. |
 | `sport_link` | character | API link to the sport. |
-| `league_id` | double | League MLBAM ID. |
+| `league_id` | integer | League MLBAM ID. |
 | `league_link` | character | API link to the league. |
 | `notes` | character | Notes. |
 
@@ -328,7 +329,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `team_side` | character |  |
+| `team_side` | character | Whether the player's team was the home or away side in the game, given as `home` or `away`. |
 | `team_id` | integer | Unique ESPN team identifier. |
 | `team_name` | character | Team name. |
 | `jersey_number` | character | Jersey number worn (often blank for non-uniformed roles). |
@@ -346,47 +347,47 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `status_code` | character | Status code identifier (e.g. 'S', 'P', 'I', 'F'). |
 | `status_description` | character | Roster status description (e.g. 'Active'). |
 | `stats_batting_summary` | character | Condensed text summary of the batter's performance line (e.g., '2-4, HR, 2 RBI') for display purposes. |
-| `stats_batting_games_played` | double | Number of games played indicator for this batter's boxscore row (typically 1 for a standard game appearance). |
-| `stats_batting_fly_outs` | double | Number of outs recorded by the batter on fly balls in this game. |
-| `stats_batting_ground_outs` | double | Number of outs recorded by the batter on ground balls in this game. |
-| `stats_batting_air_outs` | double | Number of outs recorded by the batter on balls hit in the air during this game. |
-| `stats_batting_runs` | double | Number of runs scored by the batter in this game. |
-| `stats_batting_doubles` | double | Number of doubles hit by the batter in this game. |
-| `stats_batting_triples` | double | Number of triples hit by the batter in this game. |
-| `stats_batting_home_runs` | double | Number of home runs hit by the batter in this game. |
-| `stats_batting_strike_outs` | double | Number of times the batter struck out in this game. |
-| `stats_batting_base_on_balls` | double | Number of walks (bases on balls) drawn by the batter in this game, including intentional walks. |
-| `stats_batting_intentional_walks` | double | Number of intentional walks issued to the batter in this game. |
-| `stats_batting_hits` | double | Total number of hits recorded by the batter in this game. |
-| `stats_batting_hit_by_pitch` | double | Number of times the batter was hit by a pitch in this game. |
-| `stats_batting_at_bats` | double | Number of official at-bats for the batter in this game. |
-| `stats_batting_caught_stealing` | double | Number of times the batter was caught stealing in this game. |
-| `stats_batting_stolen_bases` | double | Number of stolen bases recorded by the batter in this game. |
+| `stats_batting_games_played` | integer | Number of games played indicator for this batter's boxscore row (typically 1 for a standard game appearance). |
+| `stats_batting_fly_outs` | integer | Number of outs recorded by the batter on fly balls in this game. |
+| `stats_batting_ground_outs` | integer | Number of outs recorded by the batter on ground balls in this game. |
+| `stats_batting_air_outs` | integer | Number of outs recorded by the batter on balls hit in the air during this game. |
+| `stats_batting_runs` | integer | Number of runs scored by the batter in this game. |
+| `stats_batting_doubles` | integer | Number of doubles hit by the batter in this game. |
+| `stats_batting_triples` | integer | Number of triples hit by the batter in this game. |
+| `stats_batting_home_runs` | integer | Number of home runs hit by the batter in this game. |
+| `stats_batting_strike_outs` | integer | Number of times the batter struck out in this game. |
+| `stats_batting_base_on_balls` | integer | Number of walks (bases on balls) drawn by the batter in this game, including intentional walks. |
+| `stats_batting_intentional_walks` | integer | Number of intentional walks issued to the batter in this game. |
+| `stats_batting_hits` | integer | Total number of hits recorded by the batter in this game. |
+| `stats_batting_hit_by_pitch` | integer | Number of times the batter was hit by a pitch in this game. |
+| `stats_batting_at_bats` | integer | Number of official at-bats for the batter in this game. |
+| `stats_batting_caught_stealing` | integer | Number of times the batter was caught stealing in this game. |
+| `stats_batting_stolen_bases` | integer | Number of stolen bases recorded by the batter in this game. |
 | `stats_batting_stolen_base_percentage` | character | Percentage of stolen base attempts that were successful for the batter in this game. |
-| `stats_batting_ground_into_double_play` | double | Number of times the batter grounded into a double play in this game. |
-| `stats_batting_ground_into_triple_play` | double | Number of times the batter grounded into a triple play in this game. |
-| `stats_batting_plate_appearances` | double | Total number of plate appearances for the batter in this game. |
-| `stats_batting_total_bases` | double | Total number of bases accumulated by the batter on hits in this game. |
-| `stats_batting_rbi` | double | Number of runs batted in (RBI) credited to the batter in this game. |
-| `stats_batting_left_on_base` | double | Number of runners left on base when the batter made an out or the inning ended in this game. |
-| `stats_batting_sac_bunts` | double | Number of sacrifice bunts executed by the batter in this game. |
-| `stats_batting_sac_flies` | double | Number of sacrifice flies hit by the batter that scored a run in this game. |
-| `stats_batting_catchers_interference` | double | Number of times the batter reached base due to catcher's interference in this game. |
-| `stats_batting_pickoffs` | double | Number of times the batter was picked off base in this game. |
+| `stats_batting_ground_into_double_play` | integer | Number of times the batter grounded into a double play in this game. |
+| `stats_batting_ground_into_triple_play` | integer | Number of times the batter grounded into a triple play in this game. |
+| `stats_batting_plate_appearances` | integer | Total number of plate appearances for the batter in this game. |
+| `stats_batting_total_bases` | integer | Total number of bases accumulated by the batter on hits in this game. |
+| `stats_batting_rbi` | integer | Number of runs batted in (RBI) credited to the batter in this game. |
+| `stats_batting_left_on_base` | integer | Number of runners left on base when the batter made an out or the inning ended in this game. |
+| `stats_batting_sac_bunts` | integer | Number of sacrifice bunts executed by the batter in this game. |
+| `stats_batting_sac_flies` | integer | Number of sacrifice flies hit by the batter that scored a run in this game. |
+| `stats_batting_catchers_interference` | integer | Number of times the batter reached base due to catcher's interference in this game. |
+| `stats_batting_pickoffs` | integer | Number of times the batter was picked off base in this game. |
 | `stats_batting_at_bats_per_home_run` | character | At-bats per home run ratio for the batter in this game. |
-| `stats_batting_pop_outs` | double | Number of outs recorded by the batter on infield pop-ups in this game. |
-| `stats_batting_line_outs` | double | Number of outs recorded by the batter on line drives caught in this game. |
-| `stats_fielding_caught_stealing` | double | Number of baserunners caught stealing by the player (typically a catcher) in this game. |
-| `stats_fielding_stolen_bases` | double | Number of stolen bases allowed by the player while fielding in this game. |
+| `stats_batting_pop_outs` | integer | Number of outs recorded by the batter on infield pop-ups in this game. |
+| `stats_batting_line_outs` | integer | Number of outs recorded by the batter on line drives caught in this game. |
+| `stats_fielding_caught_stealing` | integer | Number of baserunners caught stealing by the player (typically a catcher) in this game. |
+| `stats_fielding_stolen_bases` | integer | Number of stolen bases allowed by the player while fielding in this game. |
 | `stats_fielding_stolen_base_percentage` | character | Percentage of stolen base attempts against the player (catcher perspective) that were successful in this game. |
 | `stats_fielding_caught_stealing_percentage` | character | Percentage of stolen base attempts that the player threw out in this game. |
-| `stats_fielding_assists` | double | Number of fielding assists recorded by the player in this game. |
-| `stats_fielding_put_outs` | double | Number of putouts recorded by the player in this game. |
-| `stats_fielding_errors` | double | Number of fielding errors committed by the player in this game. |
-| `stats_fielding_chances` | double | Total fielding chances for the player in this game (putouts + assists + errors). |
+| `stats_fielding_assists` | integer | Number of fielding assists recorded by the player in this game. |
+| `stats_fielding_put_outs` | integer | Number of putouts recorded by the player in this game. |
+| `stats_fielding_errors` | integer | Number of fielding errors committed by the player in this game. |
+| `stats_fielding_chances` | integer | Total fielding chances for the player in this game (putouts + assists + errors). |
 | `stats_fielding_fielding` | character | Fielding percentage for the player in this game, calculated as (putouts + assists) / total chances. |
-| `stats_fielding_passed_ball` | double | Number of passed balls charged to the player (catcher-specific) in this game. |
-| `stats_fielding_pickoffs` | double | Number of pickoffs credited to the player as a fielder in this game. |
+| `stats_fielding_passed_ball` | integer | Number of passed balls charged to the player (catcher-specific) in this game. |
+| `stats_fielding_pickoffs` | integer | Number of pickoffs credited to the player as a fielder in this game. |
 | `season_stats_batting_games_played` | integer | Season-to-date number of games in which the batter appeared. |
 | `season_stats_batting_fly_outs` | integer | Season-to-date number of outs recorded by the batter on fly balls caught in the outfield. |
 | `season_stats_batting_ground_outs` | integer | Season-to-date number of outs recorded by the batter on ground balls. |
@@ -501,62 +502,62 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `game_status_is_current_pitcher` | logical | Indicates whether the player is currently pitching at the moment the boxscore was captured. |
 | `game_status_is_on_bench` | logical | Indicates whether the player is currently on the bench (not in the active lineup) at time of capture. |
 | `game_status_is_substitute` | logical | Indicates whether the player entered the game as a substitute for another player. |
-| `stats_fielding_games_started` | double | Indicator of whether the player started at a fielding position in this game. |
-| `season_stats_fielding_games_started` | double | Season-to-date number of games in which the player started at a fielding position. |
-| `season_stats_pitching_pitches_thrown` | double | Season-to-date total pitches thrown by the pitcher (may differ from number_of_pitches if strikes/balls are tracked separately). |
+| `stats_fielding_games_started` | integer | Indicator of whether the player started at a fielding position in this game. |
+| `season_stats_fielding_games_started` | integer | Season-to-date number of games in which the player started at a fielding position. |
+| `season_stats_pitching_pitches_thrown` | integer | Season-to-date total pitches thrown by the pitcher (may differ from number_of_pitches if strikes/balls are tracked separately). |
 | `stats_pitching_summary` | character | Condensed text summary of the pitcher's performance line (e.g., '6.0 IP, 2 ER, 8 K') for display purposes. |
-| `stats_pitching_games_played` | double | Number of games the pitcher appeared in for this boxscore row (typically 1). |
-| `stats_pitching_games_started` | double | Indicator of whether the pitcher was the starting pitcher in this game. |
-| `stats_pitching_fly_outs` | double | Number of outs recorded by the pitcher on fly balls in this game. |
-| `stats_pitching_ground_outs` | double | Number of outs recorded by the pitcher on ground balls in this game. |
-| `stats_pitching_air_outs` | double | Number of outs recorded by the pitcher on balls hit in the air in this game. |
-| `stats_pitching_runs` | double | Total runs (earned and unearned) allowed by the pitcher in this game. |
-| `stats_pitching_doubles` | double | Number of doubles allowed by the pitcher in this game. |
-| `stats_pitching_triples` | double | Number of triples allowed by the pitcher in this game. |
-| `stats_pitching_home_runs` | double | Number of home runs allowed by the pitcher in this game. |
-| `stats_pitching_strike_outs` | double | Number of batters struck out by the pitcher in this game. |
-| `stats_pitching_base_on_balls` | double | Number of walks (bases on balls) issued by the pitcher in this game, including intentional walks. |
-| `stats_pitching_intentional_walks` | double | Number of intentional walks (IBB) issued by the pitcher in this game. |
-| `stats_pitching_hits` | double | Number of hits allowed by the pitcher in this game. |
-| `stats_pitching_hit_by_pitch` | double | Number of hit-by-pitch events while the pitcher was pitching in this game (alternate field for hit_batsmen). |
-| `stats_pitching_at_bats` | double | Number of at-bats faced by the pitcher (excluding walks, HBP, and sacrifices) in this game. |
-| `stats_pitching_caught_stealing` | double | Number of baserunners caught stealing while the pitcher was on the mound in this game. |
-| `stats_pitching_stolen_bases` | double | Number of stolen bases allowed while the pitcher was pitching in this game. |
+| `stats_pitching_games_played` | integer | Number of games the pitcher appeared in for this boxscore row (typically 1). |
+| `stats_pitching_games_started` | integer | Indicator of whether the pitcher was the starting pitcher in this game. |
+| `stats_pitching_fly_outs` | integer | Number of outs recorded by the pitcher on fly balls in this game. |
+| `stats_pitching_ground_outs` | integer | Number of outs recorded by the pitcher on ground balls in this game. |
+| `stats_pitching_air_outs` | integer | Number of outs recorded by the pitcher on balls hit in the air in this game. |
+| `stats_pitching_runs` | integer | Total runs (earned and unearned) allowed by the pitcher in this game. |
+| `stats_pitching_doubles` | integer | Number of doubles allowed by the pitcher in this game. |
+| `stats_pitching_triples` | integer | Number of triples allowed by the pitcher in this game. |
+| `stats_pitching_home_runs` | integer | Number of home runs allowed by the pitcher in this game. |
+| `stats_pitching_strike_outs` | integer | Number of batters struck out by the pitcher in this game. |
+| `stats_pitching_base_on_balls` | integer | Number of walks (bases on balls) issued by the pitcher in this game, including intentional walks. |
+| `stats_pitching_intentional_walks` | integer | Number of intentional walks (IBB) issued by the pitcher in this game. |
+| `stats_pitching_hits` | integer | Number of hits allowed by the pitcher in this game. |
+| `stats_pitching_hit_by_pitch` | integer | Number of hit-by-pitch events while the pitcher was pitching in this game (alternate field for hit_batsmen). |
+| `stats_pitching_at_bats` | integer | Number of at-bats faced by the pitcher (excluding walks, HBP, and sacrifices) in this game. |
+| `stats_pitching_caught_stealing` | integer | Number of baserunners caught stealing while the pitcher was on the mound in this game. |
+| `stats_pitching_stolen_bases` | integer | Number of stolen bases allowed while the pitcher was pitching in this game. |
 | `stats_pitching_stolen_base_percentage` | character | Percentage of stolen base attempts that were successful while the pitcher was on the mound in this game. |
-| `stats_pitching_number_of_pitches` | double | Total number of pitches thrown by the pitcher in this game. |
+| `stats_pitching_number_of_pitches` | integer | Total number of pitches thrown by the pitcher in this game. |
 | `stats_pitching_innings_pitched` | character | Total innings pitched by the pitcher in this game, expressed as a decimal (each out counts as one-third of an inning). |
-| `stats_pitching_wins` | double | Indicator of whether the pitcher was credited with the win in this game. |
-| `stats_pitching_losses` | double | Indicator of whether the pitcher was charged with the loss in this game. |
-| `stats_pitching_saves` | double | Indicator of whether the pitcher recorded a save in this game. |
-| `stats_pitching_save_opportunities` | double | Number of save opportunities the pitcher entered in this game. |
-| `stats_pitching_holds` | double | Number of holds recorded by the pitcher in this game. |
-| `stats_pitching_blown_saves` | double | Number of blown save opportunities for the pitcher in this game. |
-| `stats_pitching_earned_runs` | double | Number of earned runs allowed by the pitcher in this game. |
-| `stats_pitching_batters_faced` | double | Total number of batters faced by the pitcher in this game. |
-| `stats_pitching_outs` | double | Total number of outs recorded by the pitcher in this game. |
-| `stats_pitching_games_pitched` | double | Number of pitching appearances for the pitcher in this game (typically 1). |
-| `stats_pitching_complete_games` | double | Indicator of whether the pitcher threw a complete game in this appearance. |
-| `stats_pitching_shutouts` | double | Indicator of whether the pitcher recorded a complete-game shutout in this game. |
-| `stats_pitching_pitches_thrown` | double | Total pitches thrown by the pitcher in this game (may differ from number_of_pitches depending on tracking method). |
-| `stats_pitching_balls` | double | Number of ball calls recorded against the pitcher in this game. |
-| `stats_pitching_strikes` | double | Total number of strikes thrown by the pitcher in this game. |
+| `stats_pitching_wins` | integer | Indicator of whether the pitcher was credited with the win in this game. |
+| `stats_pitching_losses` | integer | Indicator of whether the pitcher was charged with the loss in this game. |
+| `stats_pitching_saves` | integer | Indicator of whether the pitcher recorded a save in this game. |
+| `stats_pitching_save_opportunities` | integer | Number of save opportunities the pitcher entered in this game. |
+| `stats_pitching_holds` | integer | Number of holds recorded by the pitcher in this game. |
+| `stats_pitching_blown_saves` | integer | Number of blown save opportunities for the pitcher in this game. |
+| `stats_pitching_earned_runs` | integer | Number of earned runs allowed by the pitcher in this game. |
+| `stats_pitching_batters_faced` | integer | Total number of batters faced by the pitcher in this game. |
+| `stats_pitching_outs` | integer | Total number of outs recorded by the pitcher in this game. |
+| `stats_pitching_games_pitched` | integer | Number of pitching appearances for the pitcher in this game (typically 1). |
+| `stats_pitching_complete_games` | integer | Indicator of whether the pitcher threw a complete game in this appearance. |
+| `stats_pitching_shutouts` | integer | Indicator of whether the pitcher recorded a complete-game shutout in this game. |
+| `stats_pitching_pitches_thrown` | integer | Total pitches thrown by the pitcher in this game (may differ from number_of_pitches depending on tracking method). |
+| `stats_pitching_balls` | integer | Number of ball calls recorded against the pitcher in this game. |
+| `stats_pitching_strikes` | integer | Total number of strikes thrown by the pitcher in this game. |
 | `stats_pitching_strike_percentage` | character | Percentage of all pitches thrown that were strikes in this game. |
-| `stats_pitching_hit_batsmen` | double | Number of batters hit by a pitch thrown by the pitcher in this game. |
-| `stats_pitching_balks` | double | Number of balks called against the pitcher in this game. |
-| `stats_pitching_wild_pitches` | double | Number of wild pitches thrown by the pitcher in this game. |
-| `stats_pitching_pickoffs` | double | Number of pickoffs executed by the pitcher in this game. |
-| `stats_pitching_rbi` | double | Number of RBI allowed (runs batted in by opposing batters off this pitcher) in this game. |
-| `stats_pitching_games_finished` | double | Indicator of whether the pitcher was the last pitcher used by their team in this game. |
+| `stats_pitching_hit_batsmen` | integer | Number of batters hit by a pitch thrown by the pitcher in this game. |
+| `stats_pitching_balks` | integer | Number of balks called against the pitcher in this game. |
+| `stats_pitching_wild_pitches` | integer | Number of wild pitches thrown by the pitcher in this game. |
+| `stats_pitching_pickoffs` | integer | Number of pickoffs executed by the pitcher in this game. |
+| `stats_pitching_rbi` | integer | Number of RBI allowed (runs batted in by opposing batters off this pitcher) in this game. |
+| `stats_pitching_games_finished` | integer | Indicator of whether the pitcher was the last pitcher used by their team in this game. |
 | `stats_pitching_runs_scored_per9` | character | Total runs (including unearned) allowed per nine innings rate for the pitcher in this game. |
 | `stats_pitching_home_runs_per9` | character | Home runs allowed per nine innings rate for the pitcher in this game. |
-| `stats_pitching_inherited_runners` | double | Number of baserunners already on base when the pitcher entered the game. |
-| `stats_pitching_inherited_runners_scored` | double | Number of inherited runners who scored while or after the pitcher was pitching in this game. |
-| `stats_pitching_catchers_interference` | double | Number of catcher's interference calls that occurred while the pitcher was pitching in this game. |
-| `stats_pitching_sac_bunts` | double | Number of sacrifice bunts allowed by the pitcher in this game. |
-| `stats_pitching_sac_flies` | double | Number of sacrifice flies allowed by the pitcher in this game. |
-| `stats_pitching_passed_ball` | double | Number of passed balls that occurred while the pitcher was pitching in this game. |
-| `stats_pitching_pop_outs` | double | Number of outs recorded by the pitcher on infield pop-ups in this game. |
-| `stats_pitching_line_outs` | double | Number of outs recorded by the pitcher on line drives caught in this game. |
+| `stats_pitching_inherited_runners` | integer | Number of baserunners already on base when the pitcher entered the game. |
+| `stats_pitching_inherited_runners_scored` | integer | Number of inherited runners who scored while or after the pitcher was pitching in this game. |
+| `stats_pitching_catchers_interference` | integer | Number of catcher's interference calls that occurred while the pitcher was pitching in this game. |
+| `stats_pitching_sac_bunts` | integer | Number of sacrifice bunts allowed by the pitcher in this game. |
+| `stats_pitching_sac_flies` | integer | Number of sacrifice flies allowed by the pitcher in this game. |
+| `stats_pitching_passed_ball` | integer | Number of passed balls that occurred while the pitcher was pitching in this game. |
+| `stats_pitching_pop_outs` | integer | Number of outs recorded by the pitcher on infield pop-ups in this game. |
+| `stats_pitching_line_outs` | integer | Number of outs recorded by the pitcher on line drives caught in this game. |
 | `stats_pitching_note` | character | Supplementary note or annotation attached to the pitcher's boxscore line (e.g., indicating a special circumstance). |
 | `stats_batting_note` | character | Supplementary note or annotation attached to the batter's boxscore line (e.g., indicating a special circumstance). |
 
@@ -571,7 +572,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `link` | character | API link to the game feed. |
 | `abbreviation` | character | Short abbreviation. |
 | `has_wildcard` | logical | Whether the season has a wild card round. |
-| `name_short` | character |  |
+| `name_short` | character | Short name of the conference, such as PCL American. |
 | `league_id` | integer | League MLBAM ID. |
 | `league_link` | character | API link to the league. |
 | `sport_id` | integer | Sport MLBAM ID. |
@@ -588,7 +589,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `link` | character | API link to the game feed. |
 | `abbreviation` | character | Short abbreviation of the conference or division group. |
 | `has_wildcard` | logical | Whether the season has a wild card round. |
-| `name_short` | character |  |
+| `name_short` | character | Short name of the conference, such as PCL American. |
 | `league_id` | integer | League MLBAM ID. |
 | `league_link` | character | API link to the league. |
 | `sport_id` | integer | Sport MLBAM ID. |
@@ -720,7 +721,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_id` | integer | stats.ncaa.org player identifier. |
 | `player_full_name` | character | Player full name. |
 | `player_link` | character | API relative link to the player. |
-| `original_team_id` | double | Team id the player left. |
+| `original_team_id` | integer | Team id the player left. |
 | `original_team_name` | character | Name of the team the player left. |
 | `original_team_link` | character | API relative link to the original team. |
 | `new_team_link` | character | API relative link to the new team. |
@@ -729,9 +730,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `position_type` | character | Position category (e.g. 'Pitcher', 'Infielder'). |
 | `position_abbreviation` | character | Position abbreviation. |
 | `date_signed` | character | Date the player signed a new contract (YYYY-MM-DD). |
-| `new_team_id` | double | Team id the player signed with. |
+| `new_team_id` | integer | Team id the player signed with. |
 | `new_team_name` | character | Name of the team the player signed with. |
-| `sort_order` | double | Display sort order for the sport. |
+| `sort_order` | integer | Display sort order for the sport. |
 
 **Row type:** `MlbFreeAgentsRow` (exported from the package root).
 
@@ -759,8 +760,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `scheduled_innings` | integer | Scheduled number of innings. |
 | `reverse_home_away_status` | logical | Whether home/away teams are reversed. |
 | `inning_break_length` | integer | Length of inning breaks in seconds. |
-| `games_in_series` | double | Number of games in the series. |
-| `series_game_number` | double | Game number within the series. |
+| `games_in_series` | integer | Number of games in the series. |
+| `series_game_number` | integer | Game number within the series. |
 | `series_description` | character | Description of the series. |
 | `record_source` | character | Source of the schedule record. |
 | `if_necessary` | character | Whether the game is played only if necessary. |
@@ -781,7 +782,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `teams_away_score` | integer | Away team score. |
 | `teams_away_is_winner` | logical | Whether the away team won. |
 | `teams_away_split_squad` | logical | Whether the away team is a split squad. |
-| `teams_away_series_number` | double | Away team's series number. |
+| `teams_away_series_number` | integer | Away team's series number. |
 | `teams_home_team_id` | integer | Home team MLBAM ID. |
 | `teams_home_team_name` | character | Home team name. |
 | `teams_home_team_link` | character | API link to the home team. |
@@ -792,7 +793,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `teams_home_score` | integer | Home team score. |
 | `teams_home_is_winner` | logical | Whether the home team won. |
 | `teams_home_split_squad` | logical | Whether the home team is a split squad. |
-| `teams_home_series_number` | double | Home team's series number. |
+| `teams_home_series_number` | integer | Home team's series number. |
 | `venue_id` | integer | MLBAM venue ID. |
 | `venue_name` | character | Venue name. |
 | `venue_link` | character | API link to the venue. |
@@ -853,7 +854,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `total_pitches` | integer | Total pitches thrown. |
 | `total_games` | integer | Total games on the date. |
 | `total7_inn_games` | integer | Total number of seven-inning games played (including doubleheader games). |
-| `total9_inn_games` | double | Total number of nine-inning games played in the sample period. |
+| `total9_inn_games` | integer | Total number of nine-inning games played in the sample period. |
 | `total_extra_inn_games` | integer | Total extra-inning games. |
 | `time_per_game` | character | Average time per game (HH:MM:SS). |
 | `time_per_pitch` | character | Average time per pitch (HH:MM:SS). |
@@ -865,7 +866,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `total_extra_inn_time` | character | Total extra-inning time (HHH:MM:SS). |
 | `time_per7_inn_game_without_extra_inn` | character | Average elapsed clock time per seven-inning game excluding games that went to extra innings. |
 | `total9_inn_games_completed_early` | integer | Number of nine-inning games that were called or suspended before completing nine full innings. |
-| `total9_inn_games_without_extra_inn` | double | Number of nine-inning games completed without requiring extra innings. |
+| `total9_inn_games_without_extra_inn` | integer | Number of nine-inning games completed without requiring extra innings. |
 | `total9_inn_games_scheduled` | integer | Total number of nine-inning games that were scheduled in the sample period. |
 | `hits_per_run` | double | Hits per run. |
 | `pitches_per_pitcher` | double | Pitches per pitcher. |
@@ -874,15 +875,15 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `sport_code` | character | Short sport code (e.g. 'mlb', 'aaa'). |
 | `sport_link` | character | API link to the sport. |
 | `pr_portal_calculated_fields_total7_inn_games` | integer | Calculated total count of seven-inning games as tallied by the MLB Stats API pace portal. |
-| `pr_portal_calculated_fields_total9_inn_games` | double | Calculated total count of nine-inning games as tallied by the MLB Stats API pace portal. |
+| `pr_portal_calculated_fields_total9_inn_games` | integer | Calculated total count of nine-inning games as tallied by the MLB Stats API pace portal. |
 | `pr_portal_calculated_fields_total_extra_inn_games` | integer | Portal-calculated total extra-inning games. |
 | `pr_portal_calculated_fields_time_per7_inn_game` | character | Calculated average game time per seven-inning game as produced by the MLB Stats API pace portal. |
 | `pr_portal_calculated_fields_time_per9_inn_game` | character | Calculated average game time per nine-inning game as produced by the MLB Stats API pace portal. |
 | `pr_portal_calculated_fields_time_per_extra_inn_game` | character | Portal-calculated time per extra-inning game. |
 | `time_per7_inn_game` | character | Average elapsed clock time per seven-inning game formatted as hours and minutes. |
-| `total7_inn_games_scheduled` | double | Total number of seven-inning games that were scheduled in the sample period. |
-| `total7_inn_games_without_extra_inn` | double | Number of seven-inning games completed without requiring extra innings. |
-| `total7_inn_games_completed_early` | double | Number of seven-inning games that were called or completed before the full seven innings were played. |
+| `total7_inn_games_scheduled` | integer | Total number of seven-inning games that were scheduled in the sample period. |
+| `total7_inn_games_without_extra_inn` | integer | Number of seven-inning games completed without requiring extra innings. |
+| `total7_inn_games_completed_early` | integer | Number of seven-inning games that were called or completed before the full seven innings were played. |
 
 **Row type:** `MlbGamePaceRow` (exported from the package root).
 
@@ -945,9 +946,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `gender` | character | Player gender. |
 | `is_player` | logical | Whether the person is a player. |
 | `is_verified` | logical | Whether the player profile is verified. |
-| `draft_year` | double | Year the player was drafted. |
+| `draft_year` | integer | Year the player was drafted. |
 | `pronunciation` | character | Phonetic name pronunciation. |
-| `stats` | character |  |
+| `stats` | character | Nested list of the player's stat blocks, each labeled with a stat type and stat group, such as metric averages for hitting. |
 | `mlb_debut_date` | character | MLB debut date (YYYY-MM-DD). |
 | `name_first_last` | character | Name in first-last order. |
 | `name_slug` | character | URL-friendly name slug. |
@@ -959,7 +960,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `full_lfm_name` | character | Full name (last-first-middle). |
 | `strike_zone_top` | double | Top of the player's strike zone (feet). |
 | `strike_zone_bottom` | double | Bottom of the player's strike zone (feet). |
-| `current_team_spring_league_id` | double | The MLB Stats API numeric identifier for the spring training league of the player's current team. |
+| `current_team_spring_league_id` | integer | The MLB Stats API numeric identifier for the spring training league of the player's current team. |
 | `current_team_spring_league_name` | character | The full name of the spring training league (e.g., 'Cactus League') for the player's current team. |
 | `current_team_spring_league_link` | character | The MLB Stats API relative URL linking to the spring training league resource for the player's current team. |
 | `current_team_spring_league_abbreviation` | character | The abbreviation for the Cactus League or Grapefruit League in which the player's current team participates during spring training. |
@@ -971,7 +972,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `current_team_venue_id` | integer | The MLB Stats API numeric identifier for the regular-season home ballpark of the player's current team. |
 | `current_team_venue_name` | character | The official name of the regular-season home ballpark for the player's current team. |
 | `current_team_venue_link` | character | The MLB Stats API relative URL linking to the regular-season venue resource for the player's current team. |
-| `current_team_spring_venue_id` | double | The MLB Stats API numeric identifier for the spring training ballpark used by the player's current team. |
+| `current_team_spring_venue_id` | integer | The MLB Stats API numeric identifier for the spring training ballpark used by the player's current team. |
 | `current_team_spring_venue_link` | character | The MLB Stats API relative URL linking to the spring training venue resource for the player's current team. |
 | `current_team_team_code` | character | The three-letter internal team code used by MLB in legacy data systems and some API references. |
 | `current_team_file_code` | character | The lowercase alphabetic file code used by MLB for identifying the team in media and data assets. |
@@ -982,7 +983,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `current_team_league_id` | integer | The MLB Stats API numeric identifier for the league (American League or National League) of the player's current team. |
 | `current_team_league_name` | character | The full name of the league (e.g., 'American League') in which the player's current team competes. |
 | `current_team_league_link` | character | The MLB Stats API relative URL linking to the league resource for the player's current team. |
-| `current_team_division_id` | double | The MLB Stats API numeric identifier for the division in which the player's current team competes. |
+| `current_team_division_id` | integer | The MLB Stats API numeric identifier for the division in which the player's current team competes. |
 | `current_team_division_name` | character | The full name of the division in which the player's current team competes (e.g., 'American League East'). |
 | `current_team_division_link` | character | The MLB Stats API relative URL linking to the division resource for the player's current team. |
 | `current_team_sport_id` | integer | The MLB Stats API numeric identifier for the sport classification (e.g., 1 for MLB) of the player's current team. |
@@ -1003,7 +1004,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `last_played_date` | character | Date of last MLB game played. |
 | `name_matrilineal` | character | Maternal family name. |
 | `current_team_parent_org_name` | character | The name of the parent major-league organization for the player's current team. |
-| `current_team_parent_org_id` | double | The MLB Stats API numeric identifier for the parent organization (major-league affiliate) of the player's current team. |
+| `current_team_parent_org_id` | integer | The MLB Stats API numeric identifier for the parent organization (major-league affiliate) of the player's current team. |
 
 **Row type:** `MlbHomeRunDerbyRow` (exported from the package root).
 
@@ -1033,9 +1034,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `gender` | character | Player gender. |
 | `is_player` | logical | Whether the person is a player. |
 | `is_verified` | logical | Whether the player profile is verified. |
-| `draft_year` | double | Year the player was drafted. |
+| `draft_year` | integer | Year the player was drafted. |
 | `pronunciation` | character | Phonetic name pronunciation. |
-| `stats` | character |  |
+| `stats` | character | Nested list of the player's stat entries, labeled by stat type and stat group, such as type `metricAverages` in group `hitting`. |
 | `mlb_debut_date` | character | MLB debut date (YYYY-MM-DD). |
 | `name_first_last` | character | Name in first-last order. |
 | `name_slug` | character | URL-friendly name slug. |
@@ -1047,7 +1048,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `full_lfm_name` | character | Full name (last-first-middle). |
 | `strike_zone_top` | double | Top of the player's strike zone (feet). |
 | `strike_zone_bottom` | double | Bottom of the player's strike zone (feet). |
-| `current_team_spring_league_id` | double | MLB Stats API identifier for the spring training league of the participant's current team. |
+| `current_team_spring_league_id` | integer | MLB Stats API identifier for the spring training league of the participant's current team. |
 | `current_team_spring_league_name` | character | Full name of the spring training league the participant's team belongs to. |
 | `current_team_spring_league_link` | character | Relative URL path to the spring training league resource in the MLB Stats API. |
 | `current_team_spring_league_abbreviation` | character | Abbreviation for the spring training league the participant's team belongs to (e.g., Cactus, Grapefruit). |
@@ -1059,7 +1060,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `current_team_venue_id` | integer | MLB Stats API identifier for the participant's current team's regular-season home ballpark. |
 | `current_team_venue_name` | character | Name of the participant's current team's regular-season home ballpark. |
 | `current_team_venue_link` | character | Relative URL path to the current team's home venue resource in the MLB Stats API. |
-| `current_team_spring_venue_id` | double | MLB Stats API identifier for the spring training ballpark used by the participant's team. |
+| `current_team_spring_venue_id` | integer | MLB Stats API identifier for the spring training ballpark used by the participant's team. |
 | `current_team_spring_venue_link` | character | Relative URL path to the spring training venue resource in the MLB Stats API. |
 | `current_team_team_code` | character | Short internal code used by MLB to identify the participant's current team in system contexts. |
 | `current_team_file_code` | character | Lowercase file-system-safe code used by MLB to identify the participant's current team. |
@@ -1070,7 +1071,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `current_team_league_id` | integer | MLB Stats API identifier for the league (American or National) of the participant's current team. |
 | `current_team_league_name` | character | Full name of the league the participant's current team belongs to (e.g., National League). |
 | `current_team_league_link` | character | Relative URL path to the league resource for the participant's current team in the MLB Stats API. |
-| `current_team_division_id` | double | MLB Stats API identifier for the division the participant's current team belongs to. |
+| `current_team_division_id` | integer | MLB Stats API identifier for the division the participant's current team belongs to. |
 | `current_team_division_name` | character | Full name of the division the participant's current team belongs to (e.g., AL East). |
 | `current_team_division_link` | character | Relative URL path to the participant's current team's division resource in the MLB Stats API. |
 | `current_team_sport_id` | integer | MLB Stats API identifier for the sport classification of the participant's current team (MLB = 1). |
@@ -1091,7 +1092,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `last_played_date` | character | Date of last MLB game played. |
 | `name_matrilineal` | character | Maternal family name. |
 | `current_team_parent_org_name` | character | Name of the parent MLB organization for the participant's current team. |
-| `current_team_parent_org_id` | double | MLB Stats API identifier for the parent MLB organization of the participant's current team, relevant for minor league affiliates. |
+| `current_team_parent_org_id` | integer | MLB Stats API identifier for the parent MLB organization of the participant's current team, relevant for minor league affiliates. |
 
 **Row type:** `MlbHomeRunDerbyBracketRow` (exported from the package root).
 
@@ -1121,9 +1122,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `gender` | character | Player gender. |
 | `is_player` | logical | Whether the person is a player. |
 | `is_verified` | logical | Whether the player profile is verified. |
-| `draft_year` | double | Year the player was drafted. |
+| `draft_year` | integer | Year the player was drafted. |
 | `pronunciation` | character | Phonetic name pronunciation. |
-| `stats` | character |  |
+| `stats` | character | Nested list of the player's stat entries, each labeled with a stat type such as `metricAverages` and a stat group such as `hitting`. |
 | `mlb_debut_date` | character | MLB debut date (YYYY-MM-DD). |
 | `name_first_last` | character | Name in first-last order. |
 | `name_slug` | character | URL-friendly name slug. |
@@ -1135,7 +1136,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `full_lfm_name` | character | Full name (last-first-middle). |
 | `strike_zone_top` | double | Top of the player's strike zone (feet). |
 | `strike_zone_bottom` | double | Bottom of the player's strike zone (feet). |
-| `current_team_spring_league_id` | double | The MLB Stats API numeric identifier for the spring training league of the pool participant's current team. |
+| `current_team_spring_league_id` | integer | The MLB Stats API numeric identifier for the spring training league of the pool participant's current team. |
 | `current_team_spring_league_name` | character | The full name of the spring training league for the pool participant's current team. |
 | `current_team_spring_league_link` | character | The MLB Stats API relative URL linking to the spring training league resource for the pool participant's current team. |
 | `current_team_spring_league_abbreviation` | character | The abbreviation for the spring training league in which the pool participant's current team plays during spring training. |
@@ -1147,7 +1148,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `current_team_venue_id` | integer | The MLB Stats API numeric identifier for the regular-season home ballpark of the pool participant's current team. |
 | `current_team_venue_name` | character | The official name of the regular-season home ballpark for the pool participant's current team. |
 | `current_team_venue_link` | character | The MLB Stats API relative URL linking to the regular-season venue resource for the pool participant's current team. |
-| `current_team_spring_venue_id` | double | The MLB Stats API numeric identifier for the spring training ballpark used by the pool participant's current team. |
+| `current_team_spring_venue_id` | integer | The MLB Stats API numeric identifier for the spring training ballpark used by the pool participant's current team. |
 | `current_team_spring_venue_link` | character | The MLB Stats API relative URL linking to the spring training venue resource for the pool participant's current team. |
 | `current_team_team_code` | character | The three-letter internal team code used by MLB for the pool participant's team in legacy data systems. |
 | `current_team_file_code` | character | The lowercase alphabetic file code used by MLB for identifying the pool participant's team in media and data assets. |
@@ -1158,7 +1159,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `current_team_league_id` | integer | The MLB Stats API numeric identifier for the league of the pool participant's current team. |
 | `current_team_league_name` | character | The full name of the league (e.g., 'National League') in which the pool participant's current team competes. |
 | `current_team_league_link` | character | The MLB Stats API relative URL linking to the league resource for the pool participant's current team. |
-| `current_team_division_id` | double | The MLB Stats API numeric identifier for the division in which the pool participant's current team competes. |
+| `current_team_division_id` | integer | The MLB Stats API numeric identifier for the division in which the pool participant's current team competes. |
 | `current_team_division_name` | character | The full name of the division in which the pool participant's current team competes (e.g., 'National League West'). |
 | `current_team_division_link` | character | The MLB Stats API relative URL linking to the division resource for the pool participant's current team. |
 | `current_team_sport_id` | integer | The MLB Stats API numeric identifier for the sport classification of the pool participant's current team. |
@@ -1179,7 +1180,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `last_played_date` | character | Date of last MLB game played. |
 | `name_matrilineal` | character | Maternal family name. |
 | `current_team_parent_org_name` | character | The name of the parent major-league organization for the pool participant's current team. |
-| `current_team_parent_org_id` | double | The MLB Stats API numeric identifier for the parent organization of the pool participant's current team. |
+| `current_team_parent_org_id` | integer | The MLB Stats API numeric identifier for the parent organization of the pool participant's current team. |
 
 **Row type:** `MlbHomeRunDerbyPoolRow` (exported from the package root).
 
@@ -1205,18 +1206,18 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `name` | character | League display name as the source lists it (PFF: 'Pro Football'). |
 | `link` | character | API link to the game feed. |
 | `abbreviation` | character | League abbreviation as the source lists it (e.g. NFL). |
-| `name_short` | character |  |
+| `name_short` | character | Short form of the league name, such as American. |
 | `season_state` | character | A string describing the current phase of the league's season (e.g., 'inProgress', 'offseason', 'preseason'). |
 | `has_wild_card` | logical | Boolean flag indicating whether this league includes a wild card playoff format for postseason eligibility. |
 | `has_split_season` | logical | Boolean flag indicating whether this league divides its season into two halves with separate standings (as used historically in some minor leagues). |
-| `num_games` | double | The total number of regular-season games scheduled per team in this league for the given season. |
+| `num_games` | integer | The total number of regular-season games scheduled per team in this league for the given season. |
 | `has_playoff_points` | logical | Boolean flag indicating whether this league uses a playoff points system to determine postseason seeding. |
-| `num_teams` | double | Number of teams the player appeared for. |
-| `num_wildcard_teams` | double | The number of wild card berths available for postseason entry in this league for the given season. |
+| `num_teams` | integer | Number of teams the player appeared for. |
+| `num_wildcard_teams` | integer | The number of wild card berths available for postseason entry in this league for the given season. |
 | `season` | character | Season year. |
 | `org_code` | character | The organizational code identifying the parent body (e.g., 'MLB') governing this league within the MLB Stats API hierarchy. |
-| `conferences_in_use` | logical |  |
-| `divisions_in_use` | logical |  |
+| `conferences_in_use` | logical | True when the league uses conferences to group its teams. |
+| `divisions_in_use` | logical | True when the league uses divisions to group its teams. |
 | `sort_order` | integer | Display sort order for the sport. |
 | `active` | logical | Whether the player is currently active. |
 | `season_date_info_season_id` | character | Season identifier for the date info block. |
@@ -1239,7 +1240,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `season_date_info_game_level_gameday_type` | character | Game-level Gameday data type code. |
 | `season_date_info_qualifier_plate_appearances` | double | Plate appearances per game needed to qualify. |
 | `season_date_info_qualifier_outs_pitched` | double | Outs pitched per game needed to qualify. |
-| `sport_id` | double | Sport MLBAM ID. |
+| `sport_id` | integer | Sport MLBAM ID. |
 | `sport_link` | character | API link to the sport. |
 
 **Row type:** `MlbLeaguesRow` (exported from the package root).
@@ -1321,7 +1322,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pitch_hand_description` | character | Throwing hand description. |
 | `birth_state_province` | character | State or province of birth. |
 | `middle_name` | character | Player middle name. |
-| `draft_year` | double | Year the player was drafted. |
+| `draft_year` | integer | Year the player was drafted. |
 
 **Row type:** `MlbPeopleRow` (exported from the package root).
 
@@ -1376,7 +1377,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `total_splits` | double | Total number of splits in the leaderboard. |
+| `total_splits` | integer | Total number of splits in the leaderboard. |
 | `exemptions` | character | Serialized list of statistical exemptions or special-case flags applied to this player's game-log splits. |
 | `splits` | character | Splits. |
 | `type_display_name` | character | Stat type display name. |
@@ -1433,7 +1434,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `matchup_pitcher_link` | character | The MLB Stats API relative URL linking to the pitcher's player resource for this matchup. |
 | `matchup_pitch_hand_code` | character | A single-character code indicating the pitcher's throwing hand for this matchup (e.g., 'L' for left, 'R' for right). |
 | `matchup_pitch_hand_description` | character | The human-readable description of the pitcher's throwing arm for this matchup (e.g., 'Left', 'Right'). |
-| `matchup_post_on_first_id` | double | The MLB Stats API (MLBAM) numeric identifier for the runner on first base after the play concluded. |
+| `matchup_post_on_first_id` | integer | The MLB Stats API (MLBAM) numeric identifier for the runner on first base after the play concluded. |
 | `matchup_post_on_first_full_name` | character | The full name of the baserunner on first base after the play concluded, if applicable. |
 | `matchup_post_on_first_link` | character | The MLB Stats API relative URL linking to the player resource of the runner on first base after the play. |
 | `matchup_batter_hot_cold_zones` | character | A serialized representation of the batter's hot and cold zone effectiveness data for this matchup context. |
@@ -1441,16 +1442,16 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `matchup_splits_batter` | character | A string describing the batter's situational split relevant to this matchup (e.g., 'vs. Right' or 'vs. Left'). |
 | `matchup_splits_pitcher` | character | A string describing the pitcher's situational split relevant to this matchup (e.g., 'vs. Left' or 'vs. Right'). |
 | `matchup_splits_men_on_base` | character | A string describing the baserunner configuration applicable to the batter's situational split for this plate appearance. |
-| `matchup_post_on_second_id` | double | The MLB Stats API (MLBAM) numeric identifier for the runner on second base after the play concluded. |
+| `matchup_post_on_second_id` | integer | The MLB Stats API (MLBAM) numeric identifier for the runner on second base after the play concluded. |
 | `matchup_post_on_second_full_name` | character | The full name of the baserunner on second base after the play concluded, if applicable. |
 | `matchup_post_on_second_link` | character | The MLB Stats API relative URL linking to the player resource of the runner on second base after the play. |
-| `matchup_post_on_third_id` | double | The MLB Stats API (MLBAM) numeric identifier for the runner on third base after the play concluded. |
+| `matchup_post_on_third_id` | integer | The MLB Stats API (MLBAM) numeric identifier for the runner on third base after the play concluded. |
 | `matchup_post_on_third_full_name` | character | The full name of the baserunner on third base after the play concluded, if applicable. |
 | `matchup_post_on_third_link` | character | The MLB Stats API relative URL linking to the player resource of the runner on third base after the play. |
 | `review_details_is_overturned` | logical | Boolean flag indicating whether the original on-field call was reversed as a result of the replay review. |
 | `review_details_in_progress` | logical | Boolean flag indicating whether the umpire review of this play was still ongoing at the time of data capture. |
 | `review_details_review_type` | character | The type of review mechanism applied to this play (e.g., 'managerChallenge', 'umpireReview'). |
-| `review_details_challenge_team_id` | double | The MLB Stats API numeric identifier for the team that initiated the manager's challenge review on this play. |
+| `review_details_challenge_team_id` | integer | The MLB Stats API numeric identifier for the team that initiated the manager's challenge review on this play. |
 
 **Row type:** `MlbPlayByPlayRow` (exported from the package root).
 
@@ -1534,7 +1535,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `total_items` | integer | Total schedule items on the date. |
 | `total_games` | integer | Total games on the date. |
 | `total_games_in_progress` | integer | Games currently in progress on the date. |
-| `games` | character |  |
+| `games` | character | List of game records in the postseason series, stored as text, each with fields such as `gamePk`, `gameGuid` and `link`. |
 | `sort_order` | integer | Display sort order for the sport. |
 | `series_id` | character | Series identifier (e.g. 'W_1'). |
 | `series_sort_number` | integer | Sort number for the series. |
@@ -1702,7 +1703,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `gender` | character | Player gender. |
 | `is_player` | logical | Whether the person is a player. |
 | `is_verified` | logical | Whether the player profile is verified. |
-| `draft_year` | double | Year the player was drafted. |
+| `draft_year` | integer | Year the player was drafted. |
 | `mlb_debut_date` | character | MLB debut date (YYYY-MM-DD). |
 | `name_first_last` | character | Name in first-last order. |
 | `name_slug` | character | URL-friendly name slug. |
@@ -1813,26 +1814,26 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `franchise_name` | character | Franchise name. |
 | `club_name` | character | Club name. |
 | `active` | logical | Whether the player is currently active. |
-| `spring_league_id` | double | Spring league MLBAM ID. |
+| `spring_league_id` | integer | Spring league MLBAM ID. |
 | `spring_league_name` | character | Spring league name. |
 | `spring_league_link` | character | API link to the spring league. |
 | `spring_league_abbreviation` | character | Spring league abbreviation. |
 | `venue_id` | integer | MLBAM venue ID. |
 | `venue_name` | character | Venue name. |
 | `venue_link` | character | API link to the venue. |
-| `spring_venue_id` | double | Spring training venue MLBAM ID. |
+| `spring_venue_id` | integer | Spring training venue MLBAM ID. |
 | `spring_venue_link` | character | API link to the spring venue. |
-| `league_id` | double | League MLBAM ID. |
+| `league_id` | integer | League MLBAM ID. |
 | `league_name` | character | League name. |
 | `league_link` | character | API link to the league. |
-| `division_id` | double | Division MLBAM ID. |
+| `division_id` | integer | Division MLBAM ID. |
 | `division_name` | character | Division name. |
 | `division_link` | character | API link to the division. |
 | `sport_id` | integer | Sport MLBAM ID. |
 | `sport_link` | character | API link to the sport. |
 | `sport_name` | character | Sport name (e.g., Major League Baseball). |
 | `parent_org_name` | character | Parent organization name. |
-| `parent_org_id` | double | Parent organization MLBAM ID. |
+| `parent_org_id` | integer | Parent organization MLBAM ID. |
 
 **Row type:** `MlbTeamAffiliatesRow` (exported from the package root).
 
@@ -1883,7 +1884,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pitch_hand_code` | character | Throwing hand code (L/R). |
 | `pitch_hand_description` | character | Throwing hand description. |
 | `birth_state_province` | character | State or province of birth. |
-| `draft_year` | double | Year the player was drafted. |
+| `draft_year` | integer | Year the player was drafted. |
 | `last_played_date` | character | Date of last MLB game played. |
 | `name_matrilineal` | character | Maternal family name. |
 
@@ -1973,7 +1974,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `venue_id` | integer | MLBAM venue ID. |
 | `venue_name` | character | Venue name. |
 | `venue_link` | character | API link to the venue. |
-| `spring_venue_id` | double | Spring training venue MLBAM ID. |
+| `spring_venue_id` | integer | Spring training venue MLBAM ID. |
 | `spring_venue_link` | character | API link to the spring venue. |
 | `league_id` | integer | League MLBAM ID. |
 | `league_name` | character | League name. |
@@ -2104,7 +2105,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `matchup_pitcher_link` | character | The MLB Stats API relative URL linking to the pitcher's player resource for this win-probability row. |
 | `matchup_pitch_hand_code` | character | A single-character code indicating the pitcher's throwing hand for this win-probability matchup (e.g., 'L' or 'R'). |
 | `matchup_pitch_hand_description` | character | The human-readable description of the pitcher's throwing arm for this win-probability matchup row. |
-| `matchup_post_on_first_id` | double | The MLB Stats API (MLBAM) numeric identifier for the runner on first base after the play in this win-probability row. |
+| `matchup_post_on_first_id` | integer | The MLB Stats API (MLBAM) numeric identifier for the runner on first base after the play in this win-probability row. |
 | `matchup_post_on_first_full_name` | character | The full name of the runner occupying first base at the conclusion of the play in this win-probability row. |
 | `matchup_post_on_first_link` | character | The MLB Stats API relative URL linking to the player resource of the runner on first base after the play. |
 | `matchup_batter_hot_cold_zones` | character | A serialized representation of the batter's hot and cold zone data applicable to this win-probability matchup. |
@@ -2114,16 +2115,16 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `matchup_splits_men_on_base` | character | A string describing the baserunner configuration applicable to the batter's situational split in this win-probability row. |
 | `leverage_index` | double | Leverage index quantifying the importance of the at-bat situation. |
 | `drama_index` | double | A numeric score quantifying the dramatic significance of this play within the game, based on win-probability swing and game leverage. |
-| `matchup_post_on_second_id` | double | The MLB Stats API (MLBAM) numeric identifier for the runner on second base after the play in this win-probability row. |
+| `matchup_post_on_second_id` | integer | The MLB Stats API (MLBAM) numeric identifier for the runner on second base after the play in this win-probability row. |
 | `matchup_post_on_second_full_name` | character | The full name of the runner occupying second base at the conclusion of the play in this win-probability row. |
 | `matchup_post_on_second_link` | character | The MLB Stats API relative URL linking to the player resource of the runner on second base after the play. |
-| `matchup_post_on_third_id` | double | The MLB Stats API (MLBAM) numeric identifier for the runner on third base after the play in this win-probability row. |
+| `matchup_post_on_third_id` | integer | The MLB Stats API (MLBAM) numeric identifier for the runner on third base after the play in this win-probability row. |
 | `matchup_post_on_third_full_name` | character | The full name of the runner occupying third base at the conclusion of the play in this win-probability row. |
 | `matchup_post_on_third_link` | character | The MLB Stats API relative URL linking to the player resource of the runner on third base after the play. |
 | `review_details_is_overturned` | logical | Boolean flag indicating whether the original on-field ruling was reversed following the replay review for this play. |
 | `review_details_in_progress` | logical | Boolean flag indicating whether a replay review of this play was still underway at the time of data capture. |
 | `review_details_review_type` | character | The type of review mechanism applied to this play in the win-probability feed (e.g., 'managerChallenge', 'umpireReview'). |
-| `review_details_challenge_team_id` | double | The MLB Stats API numeric identifier for the team that initiated a replay challenge on this win-probability play. |
+| `review_details_challenge_team_id` | integer | The MLB Stats API numeric identifier for the team that initiated a replay challenge on this win-probability play. |
 
 **Row type:** `MlbWinProbabilityRow` (exported from the package root).
 
@@ -2180,15 +2181,15 @@ Flat (non-ESPN) wrappers for Baseball Savant (Statcast). Host: `https://baseball
 | `entity_name` | character | Player (or team) entity name. |
 | `entity_id` | integer | MLBAM id of the player/team entity. |
 | `pitch_hand` | character | Pitcher handedness (R/L). |
-| `active_spin_fourseam` | character | Active spin fourseam. |
+| `active_spin_fourseam` | numeric | Active spin fourseam. |
 | `active_spin_sinker` | numeric | Active spin sinker. |
 | `active_spin_cutter` | numeric | Active spin cutter. |
 | `active_spin_changeup` | numeric | Active spin changeup. |
-| `active_spin_splitter` | character | Active spin splitter. |
-| `active_spin_curve` | character | Active spin curve. |
+| `active_spin_splitter` | numeric | Active spin splitter. |
+| `active_spin_curve` | numeric | Active spin curve. |
 | `active_spin_slider` | numeric | Active spin slider. |
 | `active_spin_sweeper` | numeric | Active spin sweeper. |
-| `active_spin_slurve` | character | Active spin slurve. |
+| `active_spin_slurve` | numeric | Active spin slurve. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2230,14 +2231,14 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `total_throws_of` | integer | Total throws of. |
 | `max_arm_strength` | numeric | Max arm strength (mph). |
 | `arm_1b` | numeric | Arm 1b. |
-| `arm_2b` | character | Arm 2b. |
-| `arm_3b` | character | Arm 3b. |
-| `arm_ss` | character | Arm ss. |
-| `arm_lf` | character | Arm lf. |
-| `arm_cf` | character | Arm cf. |
-| `arm_rf` | character | Arm rf. |
-| `arm_inf` | character | Arm inf. |
-| `arm_of` | character | Arm of. |
+| `arm_2b` | numeric | Arm 2b. |
+| `arm_3b` | numeric | Arm 3b. |
+| `arm_ss` | numeric | Arm ss. |
+| `arm_lf` | numeric | Arm lf. |
+| `arm_cf` | numeric | Arm cf. |
+| `arm_rf` | numeric | Arm rf. |
+| `arm_inf` | numeric | Arm inf. |
+| `arm_of` | numeric | Arm of. |
 | `arm_overall` | numeric | Arm overall. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
@@ -2253,10 +2254,10 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `runner_runs` | numeric | Baserunning run value as a runner. |
 | `fielder_runs` | numeric | Run value from the defense's perspective. |
 | `runner_runs_advances` | numeric | Runner runs advances. |
-| `runner_runs_thrown_out` | integer | Runner runs thrown out. |
+| `runner_runs_thrown_out` | numeric | Runner runs thrown out. |
 | `runner_runs_hold` | numeric | Runner runs hold. |
 | `fielder_runs_advances` | numeric | Fielder runs advances. |
-| `fielder_runs_thrown_out` | integer | Fielder runs thrown out. |
+| `fielder_runs_thrown_out` | numeric | Fielder runs thrown out. |
 | `fielder_runs_hold` | numeric | Fielder runs hold. |
 | `n_opp_xb` | integer | Number of opp xb. |
 | `n_att_xb` | integer | Number of att xb. |
@@ -2266,7 +2267,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `n_out` | integer | Number of out. |
 | `n_safe` | integer | Number of safe. |
 | `rate_safe` | numeric | Rate safe. |
-| `rate_safe_per_attempt` | integer | Rate safe per attempt. |
+| `rate_safe_per_attempt` | numeric | Rate safe per attempt. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2284,7 +2285,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `runner_runs_sbx` | numeric | Runner runs sbx. |
 | `n_runner_moved` | integer | Number of runner moved. |
 | `runner_runs_xb_swipe` | numeric | Runner runs xb swipe. |
-| `runner_runs_xb_snipe` | integer | Runner runs xb snipe. |
+| `runner_runs_xb_snipe` | numeric | Runner runs xb snipe. |
 | `runner_runs_xb_freeze` | numeric | Runner runs xb freeze. |
 | `n_runner_moved_xb` | integer | Number of runner moved xb. |
 | `runner_runs_sb2` | numeric | Runner runs sb2. |
@@ -2307,7 +2308,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `key_target_base` | character | Key target base. |
 | `runs_stolen_on_running_act` | numeric | Runs stolen on running act. |
 | `n_init` | integer | Number of init. |
-| `rate_sbx` | integer | Rate sbx. |
+| `rate_sbx` | numeric | Rate sbx. |
 | `n_sb` | integer | Stolen bases allowed (count). |
 | `n_cs` | integer | Caught stealing (count). |
 | `n_pk` | integer | Number of pk. |
@@ -2320,9 +2321,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `r_primary_lead` | numeric | Average primary lead distance (ft). |
 | `r_secondary_lead` | numeric | Average secondary lead (ft). |
 | `r_sec_minus_prim_lead` | numeric | R sec minus prim lead. |
-| `r_primary_lead_sbx` | character | R primary lead sbx. |
-| `r_secondary_lead_sbx` | character | R secondary lead sbx. |
-| `r_sec_minus_prim_lead_sbx` | character | R sec minus prim lead sbx. |
+| `r_primary_lead_sbx` | numeric | R primary lead sbx. |
+| `r_secondary_lead_sbx` | numeric | R secondary lead sbx. |
+| `r_sec_minus_prim_lead_sbx` | numeric | R sec minus prim lead sbx. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2344,8 +2345,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `swing_length` | numeric | Swing length (ft, head travel). |
 | `swords` | integer | Swords. |
 | `batter_run_value` | numeric | Batter run value. |
-| `whiffs` | character | Whiffs. |
-| `whiff_per_swing` | character | Whiff per swing. |
+| `whiffs` | integer | Whiffs. |
+| `whiff_per_swing` | numeric | Whiff per swing. |
 | `batted_ball_events` | integer | Batted ball events. |
 | `batted_ball_event_per_swing` | numeric | Batted ball event per swing. |
 
@@ -2381,23 +2382,23 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `last_name, first_name` | character | Last name, first name. |
-| `player_id` | character | MLBAM player id. |
-| `oaa` | character | Outs Above Average. |
-| `n_fieldout_5stars` | character | 5-star (hardest) plays made. |
-| `n_opp_5stars` | character | 5-star play opportunities. |
-| `n_5star_percent` | character | Number of 5star rate. |
-| `n_fieldout_4stars` | character | Number of fieldout 4stars. |
-| `n_opp_4stars` | character | Number of opp 4stars. |
-| `n_4star_percent` | character | Number of 4star rate. |
-| `n_fieldout_3stars` | character | Number of fieldout 3stars. |
-| `n_opp_3stars` | character | Number of opp 3stars. |
-| `n_3star_percent` | character | Number of 3star rate. |
-| `n_fieldout_2stars` | character | Number of fieldout 2stars. |
-| `n_opp_2stars` | character | Number of opp 2stars. |
-| `n_2star_percent` | character | Number of 2star rate. |
-| `n_fieldout_1stars` | character | Number of fieldout 1stars. |
-| `n_opp_1stars` | character | Number of opp 1stars. |
-| `n_1star_percent` | character | Number of 1star rate. |
+| `player_id` | integer | MLBAM player id. |
+| `oaa` | integer | Outs Above Average. |
+| `n_fieldout_5stars` | integer | 5-star (hardest) plays made. |
+| `n_opp_5stars` | integer | 5-star play opportunities. |
+| `n_5star_percent` | double | Number of 5star rate. |
+| `n_fieldout_4stars` | integer | Number of fieldout 4stars. |
+| `n_opp_4stars` | integer | Number of opp 4stars. |
+| `n_4star_percent` | double | Number of 4star rate. |
+| `n_fieldout_3stars` | integer | Number of fieldout 3stars. |
+| `n_opp_3stars` | integer | Number of opp 3stars. |
+| `n_3star_percent` | double | Number of 3star rate. |
+| `n_fieldout_2stars` | integer | Number of fieldout 2stars. |
+| `n_opp_2stars` | integer | Number of opp 2stars. |
+| `n_2star_percent` | double | Number of 2star rate. |
+| `n_fieldout_1stars` | integer | Number of fieldout 1stars. |
+| `n_opp_1stars` | integer | Number of opp 1stars. |
+| `n_1star_percent` | double | Number of 1star rate. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2439,7 +2440,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `rv_12` | integer | Rv 12. |
 | `pct_12` | numeric | Pct 12. |
 | `rv_13` | integer | Rv 13. |
-| `pct_13` | integer | Pct 13. |
+| `pct_13` | numeric | Pct 13. |
 | `rv_14` | integer | Rv 14. |
 | `pct_14` | numeric | Pct 14. |
 | `rv_16` | integer | Rv 16. |
@@ -2479,7 +2480,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `n_xcs_with_accuracy_over_xcs` | numeric | Number of xcs with accuracy over xcs. |
 | `n_xcs_with_ground_other_over_xcs` | numeric | Number of xcs with ground other over xcs. |
 | `n_xcs_with_onfly_other_over_xcs` | numeric | Number of xcs with onfly other over xcs. |
-| `n_xcs_with_untracked_other_over_xcs` | integer | Number of xcs with untracked other over xcs. |
+| `n_xcs_with_untracked_other_over_xcs` | numeric | Number of xcs with untracked other over xcs. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2490,9 +2491,6 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `last_name, first_name` | character | Last name, first name. |
 | `player_id` | integer | MLBAM player id. |
 | `year` | integer | Season year. |
-| `xba` | numeric | Expected batting average. |
-| `xslg` | numeric | Expected slugging. |
-| `xwoba` | numeric | Expected wOBA. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2512,7 +2510,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `gb` | numeric | Gb. |
 | `max_distance` | integer | Max distance. |
 | `avg_distance` | integer | Avg distance. |
-| `avg_hr_distance` | integer | Avg hr distance. |
+| `avg_hr_distance` | numeric | Avg hr distance. |
 | `ev95plus` | integer | Ev95plus. |
 | `ev95percent` | numeric | Ev95percent. |
 | `barrels` | integer | Barrels. |
@@ -2547,16 +2545,19 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `total_runs` | numeric | Total runs. |
-| `inf_of_runs` | character | Inf of runs. |
-| `range_runs` | character | Range runs. |
-| `arm_runs` | character | Arm runs. |
-| `dp_runs` | character | Dp runs. |
+| `inf_of_runs` | numeric | Inf of runs. |
+| `range_runs` | numeric | Range runs. |
+| `arm_runs` | numeric | Arm runs. |
+| `dp_runs` | numeric | Dp runs. |
+| `fielding_runs_prevented_on_rec1b` | numeric | Runs prevented receiving throws at first base. |
 | `catching_runs` | numeric | Catching runs. |
 | `framing_runs` | numeric | Framing runs. |
 | `throwing_runs` | numeric | Throwing runs. |
 | `blocking_runs` | numeric | Blocking runs. |
+| `abs_runs` | numeric | Runs from ball-strike (ABS) challenges, for catchers. |
 | `outs_total` | integer | Outs total. |
-| `tot_pa` | integer | Tot pa. |
+| `tot_pa` | numeric | Tot pa. |
+| `max_pos` | integer | Highest-numbered position the player recorded an out at (2 = catcher to 9 = right field), not the main position. |
 | `outs_2` | integer | Outs 2. |
 | `outs_3` | integer | Outs 3. |
 | `outs_4` | integer | Outs 4. |
@@ -2571,7 +2572,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `n_teams` | integer | Number of teams. |
 | `team_name` | character | Team name. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardFieldingRunValueRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_home_runs` / `mlbStatcastLeaderboardHomeRuns`
 
@@ -2621,7 +2622,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `year` | integer | Season year. |
 | `outs_above_average` | integer | Outs Above Average. |
 | `outs_per_play` | numeric | Outs per play. |
-| `rel_league_burst_distance` | integer | Rel league burst distance. |
+| `rel_league_burst_distance` | numeric | Rel league burst distance. |
 | `rel_league_reaction_distance` | numeric | Rel league reaction distance. |
 | `rel_league_routing_distance` | numeric | Rel league routing distance. |
 | `rel_league_bootup_distance` | numeric | Rel league bootup distance. |
@@ -2636,18 +2637,18 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `last_name, first_name` | character | Last name, first name. |
-| `player_id` | character | MLBAM player id. |
+| `player_id` | integer | MLBAM player id. |
 | `display_team_name` | character | Team display name. |
-| `year` | character | Season year. |
+| `year` | integer | Season year. |
 | `primary_pos_formatted` | character | Primary position (formatted). |
-| `fielding_runs_prevented` | character | Fielding Run Value (runs). |
-| `outs_above_average` | character | Outs Above Average. |
-| `outs_above_average_infront` | character | Outs above average infront. |
-| `outs_above_average_lateral_toward3bline` | character | Outs above average lateral toward3bline. |
-| `outs_above_average_lateral_toward1bline` | character | Outs above average lateral toward1bline. |
-| `outs_above_average_behind` | character | Outs above average behind. |
-| `outs_above_average_rhh` | character | Outs above average rhh. |
-| `outs_above_average_lhh` | character | Outs above average lhh. |
+| `fielding_runs_prevented` | integer | Fielding Run Value (runs). |
+| `outs_above_average` | integer | Outs Above Average. |
+| `outs_above_average_infront` | integer | Outs above average infront. |
+| `outs_above_average_lateral_toward3bline` | integer | Outs above average lateral toward3bline. |
+| `outs_above_average_lateral_toward1bline` | integer | Outs above average lateral toward1bline. |
+| `outs_above_average_behind` | integer | Outs above average behind. |
+| `outs_above_average_rhh` | integer | Outs above average rhh. |
+| `outs_above_average_lhh` | integer | Outs above average lhh. |
 | `actual_success_rate_formatted` | character | Actual success rate formatted. |
 | `adj_estimated_success_rate_formatted` | character | Adj estimated success rate formatted. |
 | `diff_success_rate_formatted` | character | Diff success rate formatted. |
@@ -2662,6 +2663,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `key_is_year_rolling` | integer | Key is year rolling. |
 | `key_num_years_rolling` | integer | Key num years rolling. |
 | `key_year` | integer | Key year. |
+| `is_sport_mlb` | integer | 1 for a major-league park, 0 otherwise. |
+| `is_sport_milb` | integer | 1 for a minor-league park, 0 otherwise. |
+| `sport_id` | integer | MLB Stats API sport id (1 = MLB). |
 | `key_bat_side` | character | Key bat side. |
 | `venue_id` | integer | Venue id. |
 | `venue_name` | character | Ballpark name. |
@@ -2686,7 +2690,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `index_hr` | integer | Index hr. |
 | `year_range` | character | Year range. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `MlbStatcastLeaderboardParkFactorsRow` (exported from the package root).
 
 ### Returns — `mlb_statcast_leaderboard_percentile_rankings` / `mlbStatcastLeaderboardPercentileRankings`
 
@@ -2695,26 +2699,26 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_name` | character | Player name. |
 | `player_id` | integer | MLBAM player id. |
 | `year` | integer | Season year. |
-| `xwoba` | character | Expected wOBA. |
-| `xba` | character | Expected batting average. |
-| `xslg` | character | Expected slugging. |
-| `xiso` | character | Expected isolated power. |
-| `xobp` | character | Expected on-base percentage. |
-| `brl` | character | Barrels. |
-| `brl_percent` | character | Barrel rate (% of batted balls). |
-| `exit_velocity` | character | Exit velocity (mph). |
+| `xwoba` | integer | Expected wOBA. |
+| `xba` | integer | Expected batting average. |
+| `xslg` | integer | Expected slugging. |
+| `xiso` | integer | Expected isolated power. |
+| `xobp` | integer | Expected on-base percentage. |
+| `brl` | integer | Barrels. |
+| `brl_percent` | integer | Barrel rate (% of batted balls). |
+| `exit_velocity` | integer | Exit velocity (mph). |
 | `max_ev` | integer | Max ev. |
-| `hard_hit_percent` | character | Hard-hit rate (95+ mph EV). |
-| `k_percent` | character | Strikeout rate. |
-| `bb_percent` | character | Walk rate. |
-| `whiff_percent` | character | Whiff rate (swings and misses / swings). |
-| `chase_percent` | character | Chase rate. |
-| `arm_strength` | integer | Arm strength (mph, top throws). |
+| `hard_hit_percent` | integer | Hard-hit rate (95+ mph EV). |
+| `k_percent` | integer | Strikeout rate. |
+| `bb_percent` | integer | Walk rate. |
+| `whiff_percent` | integer | Whiff rate (swings and misses / swings). |
+| `chase_percent` | integer | Chase rate. |
+| `arm_strength` | double | Arm strength (mph, top throws). |
 | `sprint_speed` | integer | Sprint speed (ft/sec, top 50% of competitive runs). |
-| `oaa` | integer | Outs Above Average. |
-| `bat_speed` | character | Bat speed (mph). |
-| `squared_up_rate` | character | Squared up rate. |
-| `swing_length` | character | Swing length (ft, head travel). |
+| `oaa` | double | Outs Above Average. |
+| `bat_speed` | double | Bat speed (mph). |
+| `squared_up_rate` | double | Squared up rate. |
+| `swing_length` | double | Swing length (ft, head travel). |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2751,16 +2755,16 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `last_name, first_name` | character | Last name, first name. |
 | `pitcher` | integer | MLBAM id of the pitcher. |
-| `ff_batter` | character | Ff batter. |
-| `si_batter` | character | Si batter. |
-| `fc_batter` | character | Fc batter. |
-| `sl_batter` | character | Sl batter. |
-| `ch_batter` | character | Ch batter. |
-| `cu_batter` | character | Cu batter. |
-| `fs_batter` | character | Fs batter. |
-| `kn_batter` | character | Kn batter. |
-| `st_batter` | character | St batter. |
-| `sv_batter` | character | Sv batter. |
+| `ff_avg_speed` | numeric | Average speed of the four-seam fastball, in mph. |
+| `si_avg_speed` | numeric | Average speed of the sinker, in mph. |
+| `fc_avg_speed` | numeric | Average speed of the cutter, in mph. |
+| `sl_avg_speed` | numeric | Average speed of the slider, in mph. |
+| `ch_avg_speed` | numeric | Average speed of the changeup, in mph. |
+| `cu_avg_speed` | numeric | Average speed of the curveball, in mph. |
+| `fs_avg_speed` | numeric | Average speed of the splitter, in mph. |
+| `kn_avg_speed` | numeric | Average speed of the knuckleball, in mph. |
+| `st_avg_speed` | numeric | Average speed of the sweeper, in mph. |
+| `sv_avg_speed` | numeric | Average speed of the slurve, in mph. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2774,7 +2778,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `team_name` | character | Team name. |
 | `team_name_abbrev` | character | Team name abbrev. |
 | `pitch_hand` | character | Pitcher handedness (R/L). |
-| `avg_speed` | integer | Average pitch velocity (mph). |
+| `avg_speed` | numeric | Average pitch velocity (mph). |
 | `pitches_thrown` | integer | Pitches thrown. |
 | `total_pitches` | integer | Total pitches. |
 | `pitches_per_game` | numeric | Pitches per game. |
@@ -2804,9 +2808,11 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `entity_code` | character | Entity code. |
 | `team_id` | integer | MLBAM team id. |
 | `total_pitches` | integer | Total pitches. |
+| `total_pitches_1` | integer | Repeat of total_pitches (Savant names two columns the same). |
 | `total_pitches_empty` | integer | Total pitches empty. |
 | `median_seconds_empty` | numeric | Median tempo (s) with bases empty. |
 | `total_pitches_onbase` | integer | Total pitches onbase. |
+| `median_seconds_empty_1` | numeric | Repeat of median_seconds_empty (Savant names two columns the same). |
 | `freq_hot` | numeric | Freq hot. |
 | `freq_warm` | numeric | Freq warm. |
 | `freq_cold` | numeric | Freq cold. |
@@ -2946,7 +2952,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `position` | character | Position. |
 | `age` | integer | Player age. |
 | `competitive_runs` | integer | Competitive runs (qualifying sprint-speed runs). |
-| `bolts` | integer | Bolts. |
+| `bolts` | numeric | Bolts. |
 | `hp_to_1b` | numeric | Home-to-first time (s). |
 | `sprint_speed` | numeric | Sprint speed (ft/sec, top 50% of competitive runs). |
 
@@ -2976,17 +2982,17 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `year` | character | Season year. |
+| `year` | integer | Season year. |
 | `last_name, first_name` | character | Last name, first name. |
-| `player_id` | character | MLBAM player id. |
-| `team_id` | character | MLBAM team id. |
-| `pa` | character | Plate appearances. |
-| `pitches` | character | Pitches. |
-| `runs_all` | character | Runs all. |
-| `runs_heart` | character | Runs heart. |
-| `runs_shadow` | character | Runs shadow. |
-| `runs_chase` | character | Runs chase. |
-| `runs_waste` | character | Runs waste. |
+| `player_id` | integer | MLBAM player id. |
+| `team_id` | integer | MLBAM team id. |
+| `pa` | integer | Plate appearances. |
+| `pitches` | integer | Pitches. |
+| `runs_all` | double | Runs all. |
+| `runs_heart` | double | Runs heart. |
+| `runs_shadow` | double | Runs shadow. |
+| `runs_chase` | double | Runs chase. |
+| `runs_waste` | double | Runs waste. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -3027,16 +3033,16 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `entity_id` | character | MLBAM id of the player/team entity. |
+| `entity_id` | integer | MLBAM id of the player/team entity. |
 | `entity_name` | character | Player (or team) entity name. |
-| `year` | character | Season year. |
-| `pitches` | character | Pitches. |
-| `all_violations` | character | Pitch-timer violations (total). |
-| `pitcher_timer` | character | Pitcher timer. |
-| `batter_timer` | character | Batter timer. |
-| `batter_timeout` | character | Batter timeout. |
-| `catcher_timer` | character | Catcher timer. |
-| `defensive_shift` | character | Defensive shift. |
+| `year` | integer | Season year. |
+| `pitches` | integer | Pitches. |
+| `all_violations` | integer | Pitch-timer violations (total). |
+| `pitcher_timer` | integer | Pitcher timer. |
+| `batter_timer` | integer | Batter timer. |
+| `batter_timeout` | integer | Batter timeout. |
+| `catcher_timer` | integer | Catcher timer. |
+| `defensive_shift` | integer | Defensive shift. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -3046,29 +3052,29 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `name` | character | Player (or entity) name. |
 | `entity_id` | integer | MLBAM id of the player/team entity. |
-| `2015` | character | 2015. |
-| `2016` | character | 2016. |
-| `delta_2015_2016` | character | Delta 2015 2016. |
-| `2017` | character | 2017. |
-| `delta_2016_2017` | character | Delta 2016 2017. |
-| `2018` | character | 2018. |
-| `delta_2017_2018` | character | Delta 2017 2018. |
-| `2019` | character | 2019. |
-| `delta_2018_2019` | character | Delta 2018 2019. |
-| `2020` | character | 2020. |
-| `delta_2019_2020` | character | Delta 2019 2020. |
-| `2021` | character | 2021. |
-| `delta_2020_2021` | character | Delta 2020 2021. |
-| `2022` | character | 2022. |
-| `delta_2021_2022` | character | Delta 2021 2022. |
-| `2023` | character | 2023. |
-| `delta_2022_2023` | character | Delta 2022 2023. |
-| `2024` | character | 2024. |
-| `delta_2023_2024` | character | Delta 2023 2024. |
-| `2025` | character | 2025. |
-| `delta_2024_2025` | character | Delta 2024 2025. |
-| `2026` | character | 2026. |
-| `delta_2025_2026` | character | Delta 2025 2026. |
+| `2015` | double | 2015. |
+| `2016` | double | 2016. |
+| `delta_2015_2016` | double | Delta 2015 2016. |
+| `2017` | double | 2017. |
+| `delta_2016_2017` | double | Delta 2016 2017. |
+| `2018` | double | 2018. |
+| `delta_2017_2018` | double | Delta 2017 2018. |
+| `2019` | double | 2019. |
+| `delta_2018_2019` | double | Delta 2018 2019. |
+| `2020` | double | 2020. |
+| `delta_2019_2020` | double | Delta 2019 2020. |
+| `2021` | double | 2021. |
+| `delta_2020_2021` | double | Delta 2020 2021. |
+| `2022` | double | 2022. |
+| `delta_2021_2022` | double | Delta 2021 2022. |
+| `2023` | double | 2023. |
+| `delta_2022_2023` | double | Delta 2022 2023. |
+| `2024` | double | 2024. |
+| `delta_2023_2024` | double | Delta 2023 2024. |
+| `2025` | double | 2025. |
+| `delta_2024_2025` | double | Delta 2024 2025. |
+| `2026` | double | 2026. |
+| `delta_2025_2026` | double | Delta 2025 2026. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 

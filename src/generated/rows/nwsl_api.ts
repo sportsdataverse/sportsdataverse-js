@@ -14,27 +14,61 @@ export interface NwslApiCompetitionsRow {
   competition_id?: string | null;
   /** Underlying StatsPerform/Opta provider id (e.g. `opta:...`). Schema `character` (an id). */
   provider_id?: string | null;
-  /** Stage display name. Schema `character`. */
+  /** Competition name, e.g. Baltic Cup. Schema `character`. */
   name?: string | null;
-  /** Official team name. Schema `character`. */
+  /** Official name of the competition. Schema `character`. */
   official_name?: string | null;
-  /** Short team name. Schema `character`. */
+  /** Short name of the competition. Schema `character`. */
   short_name?: string | null;
-  /** 3-letter team code. Schema `character`. */
+  /** Acronym of the competition, e.g. NWSL; the full name where it has none. Schema `character`. */
   acronym_name?: string | null;
 }
 
 /**
- * One row of `sdv.nwsl.nwsl_match_lineups({ parsed: true })` (returns schema `native/nwsl_api/match_lineups`, verified on a real sdv-py capture).
+ * One row of the `teams` table of `sdv.nwsl.nwsl_match_lineups({ parsed: true })` (returns schema `native/nwsl_api/match_lineups`, verified on a real sdv-py capture).
  */
-export interface NwslApiMatchLineupsRow {
+export interface NwslApiMatchLineupsTeamsRow {
   /** Composite Match id (Utf8 join key). Schema `character` (an id). */
   match_id?: string | null;
-  /** Whether the row belongs to the home or away block of the match lineup (e.g., "home"). Schema `character`. */
+  /** home or away. Schema `character`. */
+  side?: string | null;
+  /** Underlying StatsPerform/Opta provider id (e.g. `opta:...`). Schema `character` (an id). */
+  provider_id?: string | null;
+  /** Composite Team id (Utf8 join key). Schema `character` (an id). */
+  team_id?: string | null;
+  /** Short team name. Schema `character`. */
+  short_name?: string | null;
+  /** Official team name. Schema `character`. */
+  official_name?: string | null;
+  /** 3-letter team code. Schema `character`. */
+  acronym_name?: string | null;
+  /** Localized 3-letter code. Schema `character`. */
+  acronym_name_localized?: string | null;
+  /** Media-style display name. Schema `character`. */
+  media_name?: string | null;
+  /** Short media-style display name. Schema `character`. */
+  media_short_name?: string | null;
+  /** Formation string, e.g. `4-3-3`. Schema `character`. */
+  tactical_formation?: string | null;
+  /** Main shirt color; empty when the feed sends none. Schema `character`. */
+  player_shirt_main_color?: string | null;
+  /** Second shirt color; empty when the feed sends none. Schema `character`. */
+  player_shirt_secondary_color?: string | null;
+  /** Shirt number color; empty when the feed sends none. Schema `character`. */
+  player_shirt_number_color?: string | null;
+}
+
+/**
+ * One row of the `players` table of `sdv.nwsl.nwsl_match_lineups({ parsed: true })` (returns schema `native/nwsl_api/match_lineups`, verified on a real sdv-py capture).
+ */
+export interface NwslApiMatchLineupsPlayersRow {
+  /** Composite Match id (Utf8 join key). Schema `character` (an id). */
+  match_id?: string | null;
+  /** home or away. Schema `character`. */
   side?: string | null;
   /** Composite Team id (Utf8 join key). Schema `character` (an id). */
   team_id?: string | null;
-  /** Lineup group the player was listed in, from the payload's fielded (starting) or benched (substitute) list (e.g., "fielded"). Schema `character`. */
+  /** Lineup list the player is on, e.g. fielded. Schema `character`. */
   selection?: string | null;
   /** Underlying StatsPerform/Opta provider id (e.g. `opta:...`). Schema `character` (an id). */
   provider_id?: string | null;
@@ -52,9 +86,9 @@ export interface NwslApiMatchLineupsRow {
   media_last_name?: string | null;
   /** Name printed on the shirt. Schema `character`. */
   shirt_name?: string | null;
-  /** Short team name. Schema `character`. */
+  /** Player's short name, e.g. T. Davidson. Schema `character`. */
   short_name?: string | null;
-  /** Display-name string for the player as supplied by the provider; frequently an empty string, so fall back to short_name or the media first and last names. Schema `character`. */
+  /** Display name; often empty, use short_name. Schema `character`. */
   display_name?: string | null;
   /** Nationality name. Schema `character`. */
   nationality?: string | null;
@@ -74,6 +108,49 @@ export interface NwslApiMatchLineupsRow {
   average_x_position?: unknown;
   /** Average pitch y-coordinate of the player over the match. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   average_y_position?: unknown;
+}
+
+/**
+ * One row of the `staff` table of `sdv.nwsl.nwsl_match_lineups({ parsed: true })` (returns schema `native/nwsl_api/match_lineups`, verified on a real sdv-py capture).
+ */
+export interface NwslApiMatchLineupsStaffRow {
+  /** Composite Match id (Utf8 join key). Schema `character` (an id). */
+  match_id?: string | null;
+  /** home or away. Schema `character`. */
+  side?: string | null;
+  /** Composite Team id (Utf8 join key). Schema `character` (an id). */
+  team_id?: string | null;
+  /** Underlying StatsPerform/Opta provider id (e.g. `opta:...`). Schema `character` (an id). */
+  provider_id?: string | null;
+  /** NWSL id of the staff member (nwsl::Football_Official::...). Schema `character` (an id). */
+  staff_id?: string | null;
+  /** Staff member's short name, e.g. C. Armas. Schema `character`. */
+  short_name?: string | null;
+  /** Display name; often empty, use short_name. Schema `character`. */
+  display_name?: string | null;
+  /** Media-style first name. Schema `character`. */
+  media_first_name?: string | null;
+  /** Media-style last name. Schema `character`. */
+  media_last_name?: string | null;
+  /** Job of the staff member, e.g. Team Manager. Schema `character`. */
+  role_label?: string | null;
+  /** Numeric code of the staff member's job, e.g. 103. Schema `integer`. */
+  role?: number | null;
+  /** In-match events attributed to the player (goals/cards/subs). Schema `character`. */
+  events?: string | null;
+}
+
+/**
+ * The tables of `sdv.nwsl.nwsl_match_lineups({ parsed: true })`, keyed by section (returns schema `native/nwsl_api/match_lineups`, verified on a real sdv-py capture). Without `section` it returns the
+ * `players` table; `section` picks one table.
+ */
+export interface NwslApiMatchLineupsTables {
+  /** The `teams` table. */
+  teams: NwslApiMatchLineupsTeamsRow[];
+  /** The `players` table. */
+  players: NwslApiMatchLineupsPlayersRow[];
+  /** The `staff` table. */
+  staff: NwslApiMatchLineupsStaffRow[];
 }
 
 /**
@@ -98,9 +175,9 @@ export interface NwslApiPlayerStatsRow {
   media_last_name?: string | null;
   /** Name printed on the shirt. Schema `character`. */
   shirt_name?: string | null;
-  /** Short team name. Schema `character`. */
+  /** Player's short name, e.g. L. LaBonta. Schema `character`. */
   short_name?: string | null;
-  /** Schema `character`. */
+  /** Display name; often empty, use short_name. Schema `character`. */
   display_name?: string | null;
   /** Nationality name. Schema `character`. */
   nationality?: string | null;
@@ -240,7 +317,7 @@ export interface NwslApiSeasonMatchesRow {
   group_id?: unknown;
   /** Sub-league label. Schema `character`. */
   sub_league?: string | null;
-  /** Schema `character`. */
+  /** Match time in minutes, not counting the stoppage time given separately in `additional_time`. Schema `character`. */
   time?: string | null;
   /** Stoppage time added, in minutes. Schema `character`. */
   additional_time?: string | null;
@@ -380,7 +457,7 @@ export interface NwslApiSeasonMatchesRow {
   match_set_match_set_id?: string | null;
   /** Match day (round): underlying StatsPerform/Opta provider id (e.g. `opta:...`). Schema `character` (an id). */
   match_set_provider_id?: string | null;
-  /** Match day (round): stage display name. Schema `character`. */
+  /** Name of the match day or round, e.g. Final. Schema `character`. */
   match_set_name?: string | null;
   /** Match day (round): Composite Season id (Utf8 join key). Schema `character` (an id). */
   match_set_season_id?: string | null;
@@ -392,7 +469,7 @@ export interface NwslApiSeasonMatchesRow {
   match_set_stage_id?: string | null;
   /** Match day (round): ordinal position of the match day within the season. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
   match_set_index?: unknown;
-  /** Match day (round): short team name. Schema `character`. */
+  /** Short name of the match day or round, e.g. Final. Schema `character`. */
   match_set_short_name?: string | null;
   /** Match day (round): identifier of the match-day format. Schema `character` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
   match_set_match_set_format_id?: unknown;

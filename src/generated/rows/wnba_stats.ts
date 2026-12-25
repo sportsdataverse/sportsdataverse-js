@@ -13975,15 +13975,15 @@ export interface WnbaStatsPlayerindexRow {
 export interface WnbaStatsPlayernextngamesRow {
   /** Unique game identifier. Schema `character` (an id). */
   game_id?: string | null;
-  /** Game date (YYYY-MM-DD). Schema `character`. */
+  /** Scheduled date as text, e.g. 'DEC 27, 2026'. Schema `character`. */
   game_date?: string | null;
   /** Unique identifier for the home team. Schema `integer` (an id). */
   home_team_id?: string | null;
   /** Unique identifier for visitor team. Schema `integer` (an id). */
   visitor_team_id?: string | null;
-  /** Home team name. Schema `character`. */
+  /** Home team's city, without the nickname (e.g. 'Cleveland'). Schema `character`. */
   home_team_name?: string | null;
-  /** Full name of the visiting team in the upcoming game. Schema `character`. */
+  /** Visiting team's city, without the nickname (e.g. 'Washington'). Schema `character`. */
   visitor_team_name?: string | null;
   /** Home team's three-letter tricode (e.g. 'LAL'). Schema `character`. */
   home_team_abbreviation?: string | null;
@@ -13995,9 +13995,9 @@ export interface WnbaStatsPlayernextngamesRow {
   visitor_team_nickname?: string | null;
   /** Game start time. Schema `character`. */
   game_time?: string | null;
-  /** Home team's win-loss record entering the upcoming game. Schema `character`. */
+  /** Home team's win-loss record at the time of the request, the same on every row of a team. Schema `character`. */
   home_wl?: string | null;
-  /** Visiting team's win-loss record entering the upcoming game. Schema `character`. */
+  /** Visiting team's win-loss record at the time of the request, the same on every row of a team. Schema `character`. */
   visitor_wl?: string | null;
 }
 

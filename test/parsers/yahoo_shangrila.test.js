@@ -224,9 +224,10 @@ describe('yahoo flat-API family metadata (flat-contract style)', () => {
 
   it('routes the stats queries to the dedicated stats parser', () => {
     const stats = family().filter((w) => w.parser === 'parse_yahoo_stats');
-    stats.length.should.equal(25);
+    stats.length.should.equal(26);
     stats.map((w) => w.short).should.containEql('league_stats_individual');
     stats.map((w) => w.short).should.containEql('season_team_stats_football_offense');
+    stats.map((w) => w.short).should.containEql('playbook_golf_tournament');
   });
 });
 

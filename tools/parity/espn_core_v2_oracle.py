@@ -65,6 +65,11 @@ def main() -> None:
         name = next(
             (fn for prefix, fn in PARSERS.items() if path.name.startswith(prefix)), None
         )
+        if path.name.startswith("summary_"):
+            raw = json.loads(gzip.decompress(path.read_bytes()))
+            result.setdefault("_summary_boxscore", {})[path.name] = {
+                side: table(getattr(parsers, f"parse_summary_boxscore_{side}")(raw)) for side in ("player", "team")
+            }
         if name is None:
             continue
         with warnings.catch_warnings(record=True) as caught:
@@ -83,7 +88,7 @@ def main() -> None:
     (ESPN / "core_v2_oracle.json.gz").write_bytes(
         gzip.compress(text.encode("utf-8"), compresslevel=9, mtime=0)
     )
-    print(f"core v2: {len(result) - 1} captures")
+    print(f"core v2: {sum(not k.startswith('_') for k in result)} captures, {len(result['_summary_boxscore'])} summaries")
 
 
 if __name__ == "__main__":
