@@ -11,6 +11,9 @@
      "competitions": [
       {
        "id": "11",
+       "type": {
+        "slug": "qualifying-singles"
+       },
        "competitors": [
         {
          "id": "101",
@@ -18,6 +21,19 @@
         },
         {
          "id": "102",
+         "order": 2
+        }
+       ]
+      },
+      {
+       "id": "13",
+       "competitors": [
+        {
+         "id": "105",
+         "order": 1
+        },
+        {
+         "id": "106",
          "order": 2
         }
        ]
