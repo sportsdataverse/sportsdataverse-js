@@ -2342,7 +2342,7 @@ export function parse_racing_results(payload: any): ParserRow[] {
   const node = dict(payload);
   const items = objects(node.items);
   // `event_competitions` items list their drivers and take `page`; `event_competitors` items are drivers and do not
-  if (items.length) pageInfo(node, items.length, "rows", Array.isArray(items[0].competitors));
+  if (items.length) pageInfo(node, items.length, "rows", items.some((i) => Array.isArray(i.competitors)));
   const sessions = items.length ? items : objects(node.competitions);
   return (sessions.length || !node.$ref ? sessions : [node]).flatMap((entry) => {
     const listed = Array.isArray(entry.competitors);

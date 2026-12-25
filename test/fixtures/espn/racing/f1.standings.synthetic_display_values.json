@@ -42,6 +42,11 @@
       "name": "AAA",
       "displayValue": "25",
       "id": "1"
+     },
+     {
+      "name": "BBB",
+      "displayValue": "-5",
+      "id": "2"
      }
     ]
    }

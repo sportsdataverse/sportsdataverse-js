@@ -176,6 +176,9 @@ describe('the page warning', () => {
     message(espn.parse_racing_results, { competitors: [] }).should.equal(`${start}rows); pass { page: n } to fetch the rest`);
     takesPage('event_competitors').should.equal(false);
     message(espn.parse_racing_results, {}).should.equal(`${start}rows); this wrapper takes no page param`);
+    // a first session with no drivers listed is still a page of sessions
+    const mixed = { items: [{}, { competitors: [] }], count: 40, pageIndex: 1, pageCount: 2 };
+    withWarnings(() => espn.parse_racing_results(mixed))[1][0][0].should.endWith('pass { page: n } to fetch the rest');
   });
 });
 

@@ -5595,7 +5595,7 @@ function parse_racing_scoreboard(payload) {
 function parse_racing_results(payload) {
   const node = dict(payload);
   const items = objects(node.items);
-  if (items.length) pageInfo(node, items.length, "rows", Array.isArray(items[0].competitors));
+  if (items.length) pageInfo(node, items.length, "rows", items.some((i) => Array.isArray(i.competitors)));
   const sessions = items.length ? items : objects(node.competitions);
   return (sessions.length || !node.$ref ? sessions : [node]).flatMap((entry) => {
     const listed = Array.isArray(entry.competitors);
