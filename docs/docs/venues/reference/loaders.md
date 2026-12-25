@@ -88,7 +88,7 @@ One file per league (nba, wnba, mbb, wbb, cfb, nfl, nhl, mlb) and season: team_g
 
 | option | type | required | description |
 |---|---|---|---|
-| `league` | `string` | yes | league to load (`"nba"`); the note lists the ones published |
+| `league` | `string` | yes | one of `"nba"` (from 2002), `"wnba"` (from 2002), `"mbb"` (from 2002), `"wbb"` (from 2012), `"cfb"` (from 2001), `"nfl"` (from 2006), `"nhl"` (from 2011), `"mlb"` (from 2001) |
 | `seasons` | `number \| number[]` | yes | season(s) to load (>= 2001) |
 | `columns` | `string[]` | no | read only these columns |
 | `format` | `"rows" \| "columns"` | no | row objects (default) or column arrays |

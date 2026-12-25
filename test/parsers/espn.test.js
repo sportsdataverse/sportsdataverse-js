@@ -144,6 +144,14 @@ describe('parsers/espn: dedicated parsers (real fixtures)', () => {
     rows[0].should.have.property('athlete_id');
   });
 
+  it('parse_summary_boxscore_player skips an empty keys / names list, as sdv-py does', () => {
+    const row = (block) =>
+      parse_summary_boxscore_player({ boxscore: { players: [{ team: { id: '9' }, statistics: [{ ...block, athletes: [{ athlete: { id: '1' }, stats: ['7'] }] }] }] } })[0];
+    row({ keys: ['x'], names: ['a'] }).should.have.property('x', '7');
+    row({ keys: [], names: ['a'] }).should.have.property('a', '7');
+    row({ keys: [], names: [], labels: ['K'], descriptions: ['Kicks'] }).should.have.property('kicks', '7');
+  });
+
   it('parse_summary_plays -> one row per play', () => {
     const rows = parse_summary_plays(load('summary_nba'));
     rows.length.should.be.above(100);

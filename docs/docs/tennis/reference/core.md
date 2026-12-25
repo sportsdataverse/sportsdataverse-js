@@ -190,7 +190,7 @@ TENNIS — game broadcasts (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
 | `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open) |
-| `{cid}` | `cid` | no | `number \| string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -218,7 +218,7 @@ TENNIS — game competition (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
 | `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open) |
-| `{cid}` | `cid` | no | `number \| string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -242,8 +242,8 @@ TENNIS — game team (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
 | `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open) |
-| `{team_id}` | `team_id` | yes | `number \| string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as `competitor_id` gives it |
-| `{cid}` | `cid` | no | `number \| string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
+| `{team_id}` | `team_id` | yes | `number \| string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as in `competitors[].id` of the match in the raw scoreboard |
+| `{cid}` | `cid` | no | `number \| string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -267,8 +267,8 @@ TENNIS — game team linescores (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
 | `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open) |
-| `{team_id}` | `team_id` | yes | `number \| string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as `competitor_id` gives it |
-| `{cid}` | `cid` | no | `number \| string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
+| `{team_id}` | `team_id` | yes | `number \| string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as in `competitors[].id` of the match in the raw scoreboard |
+| `{cid}` | `cid` | no | `number \| string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_event_competitor_linescores`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 50 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_event_competitor_linescores`](../../reference/espn-parsed-returns#parse_event_competitor_linescores) for the shared parser note.
@@ -292,8 +292,8 @@ TENNIS — game team roster (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
 | `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open) |
-| `{team_id}` | `team_id` | yes | `number \| string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as `competitor_id` gives it |
-| `{cid}` | `cid` | no | `number \| string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
+| `{team_id}` | `team_id` | yes | `number \| string` — Competitor id: a player's id, or a doubles pair's joined ids (`1627-2695`), as in `competitors[].id` of the match in the raw scoreboard |
+| `{cid}` | `cid` | no | `number \| string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_event_competitor_roster`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 45 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `tennis`, `rugby`, `rugby_league`, `australian_football`, `volleyball`) — see [`parse_event_competitor_roster`](../../reference/espn-parsed-returns#parse_event_competitor_roster) for the shared parser note.
@@ -317,7 +317,7 @@ TENNIS — game teams (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
 | `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open) |
-| `{cid}` | `cid` | no | `number \| string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -345,7 +345,7 @@ TENNIS — game status (ESPN sports.core.api.espn.com (core v2)).
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `atp`). `atp` (men) or `wta` (women): the two https://sports.core.api.espn.com/v2/sports/tennis/leagues lists. For a tournament both tours play, the scoreboard returns every draw under either; the `espn_tennis_game*` functions return the asked tour's draws and mixed doubles. |
 | `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id, `<tournament id>-<season>` (`189-2026` is the 2026 US Open) |
-| `{cid}` | `cid` | no | `number \| string` — Match (competition) id, from `espn_tennis_game_competitions` or the scoreboard's `match_id`. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Match (competition) id: `id` in an `espn_tennis_game_competitions` row, or `events[].groupings[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is no match; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.

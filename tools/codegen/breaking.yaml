@@ -303,3 +303,9 @@ entries:
     note: >-
       TypeScript only; the rows do not change. `AsaPlayersGoalsAddedRow` and `AsaTeamsGoalsAddedRow` end in `SummaryRow`, `MlsApiMatchRow` is `MlsApiMatchMatchInformationRow`, `MlsApiStandingsRow` is `MlsApiStandingsEntriesRow` and `NwslApiMatchLineupsRow` is `NwslApiMatchLineupsPlayersRow`.
     changelog_anchor: five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table
+  - version: Unreleased
+    surface: flat:mlb_statcast
+    title: "Baseball Savant park factors: counts and indexes are numbers, not text"
+    note: >-
+      `mlb_statcast_leaderboard_park_factors({ parsed: true })` returns `n_pa`, `index_*` and `key_*` year columns as numbers (they were text, as the page writes them); an empty cell is `null`. Mirrors sdv-py #1879. Ids and raw mode are unchanged.
+    changelog_anchor: baseball-savant-park-factors-counts-and-indexes-are-numbers-not-text

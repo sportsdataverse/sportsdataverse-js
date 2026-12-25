@@ -1452,10 +1452,10 @@ function parse_mlb_statcast_html_leaderboard(payload) {
 }
 function numericText(rows) {
   for (const col of new Set(rows.flatMap((r) => Object.keys(r)))) {
-    if (isIdColumn(col)) continue;
     const present = rows.map((r) => r[col]).filter((v) => v !== null && v !== void 0);
-    if (!present.length || !present.every((v) => typeof v === "string" && CSV_NUMBER.test(v.trim()))) continue;
-    for (const r of rows) if (typeof r[col] === "string") r[col] = csvNumber(r[col]);
+    if (!present.length || !present.every((v) => typeof v === "string" && (v === "" || CSV_NUMBER.test(v.trim())))) continue;
+    const id2 = isIdColumn(col);
+    for (const r of rows) if (typeof r[col] === "string") r[col] = r[col] === "" ? null : id2 ? r[col] : csvNumber(r[col]);
   }
   return rows;
 }
@@ -4847,7 +4847,7 @@ function parse_summary_boxscore_player(payload) {
       team_location: team.location
     };
     for (const statBlock of entry.statistics || []) {
-      const keys = statBlock.keys || statBlock.names || labelKeys(statBlock, teamStats);
+      const keys = [statBlock.keys, statBlock.names].find((k) => k?.length) ?? labelKeys(statBlock, teamStats);
       for (const athleteRow of statBlock.athletes || []) {
         const ath = athleteRow.athlete || {};
         const row = {

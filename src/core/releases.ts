@@ -103,6 +103,8 @@ export interface ReleaseLoaderDef {
    * `"regular"` asset; a season loader's `seasonType` option picks one of these.
    */
   seasonTypes?: Record<string, string>;
+  /** Required with a `{league}` token: each league published -> its first season (sdv-py `FIRST_SEASONS`). */
+  leagues?: Record<string, number>;
 }
 
 /** sdv-py `spec.DEFAULT_SEASON_TYPE`: the season type a loader's plain `url` holds. */
@@ -262,7 +264,7 @@ function describe(v: unknown): string {
 }
 
 /** Normalise `seasons` to integers and check them against `minSeason` (before any fetch). */
-function seasonList(def: ReleaseLoaderDef, seasons: unknown): number[] {
+function seasonList(def: ReleaseLoaderDef, seasons: unknown, league?: string): number[] {
   if (seasons === undefined || seasons === null) {
     throw new SdvError(`${def.fn}: \`seasons\` is required (a season or a list of seasons)`);
   }
@@ -282,10 +284,11 @@ function seasonList(def: ReleaseLoaderDef, seasons: unknown): number[] {
       `${def.fn}: each season must be an integer or a 4-digit year string, got ${describe(raw[badAt])}`
     );
   }
-  if (def.minSeason !== undefined) {
-    const low = list.find((s) => s < def.minSeason!);
+  const min = league === undefined ? def.minSeason : def.leagues![league];
+  if (min !== undefined) {
+    const low = list.find((s) => s < min);
     if (low !== undefined) {
-      throw new SeasonNotFoundError(`${def.fn}: season cannot be less than ${def.minSeason} (got ${low})`);
+      throw new SeasonNotFoundError(`${def.fn}: season cannot be less than ${min}${league === undefined ? "" : ` for league "${league}"`} (got ${low})`);
     }
   }
   return list;
@@ -844,7 +847,7 @@ async function load(
  *   `format`, `maxCells`, `timeoutMs`, `seasonType` optional) and resolving to row objects, or to
  *   column arrays with `format: "columns"`. Every error is a rejection, including a bad `seasons`.
  * @throws SdvError (rejected) when `seasons` is missing, or a season is not an integer / 4-digit
- *   year string; when the URL has a `{league}` token and `league` is not a league name (`"nba"`); when
+ *   year string; when the URL has a `{league}` token and `league` is not a key of `def.leagues`; when
  *   `seasonType` is neither `"regular"` nor a key of `def.seasonTypes`;
  *   when `format` is neither `"rows"` nor `"columns"`; when a season's cells would
  *   push the running total over `maxCells` (that season is not decoded; earlier ones already
@@ -872,18 +875,19 @@ export function seasonLoader<R extends object = ReleaseRow, O extends SeasonLoad
 ): SeasonLoader<R, O> {
   // async, so a bad `seasons` / `seasonType` / `league` rejects like every other loader error.
   return (async (opts: O) => {
-    const url = leagueUrl(def, seasonTypeUrl(def, opts?.seasonType), (opts as { league?: unknown } | undefined)?.league);
-    return load(url === def.url ? def : { ...def, url }, opts ?? {}, seasonList(def, opts?.seasons));
+    const league = def.url.includes("{league}") ? leagueOf(def, (opts as { league?: unknown } | undefined)?.league) : undefined;
+    const url = seasonTypeUrl(def, opts?.seasonType).replaceAll("{league}", league ?? "{league}");
+    return load(url === def.url ? def : { ...def, url }, opts ?? {}, seasonList(def, opts?.seasons, league));
   }) as SeasonLoader<R, O>;
 }
 
-/** `url` with its `{league}` token filled: without one the asset is a 404, read as an unpublished season. */
-function leagueUrl(def: ReleaseLoaderDef, url: string, league: unknown): string {
-  if (!url.includes("{league}")) return url;
-  if (typeof league !== "string" || !/^[a-z]+$/.test(league)) {
-    throw new SdvError(`${def.fn}: \`league\` is required, a league name such as "nba"; got ${describe(league)}`);
+/** `league` when `def` publishes it. Any other value would be a 404, read as an unpublished season. */
+function leagueOf(def: ReleaseLoaderDef, league: unknown): string {
+  const choices = Object.keys(def.leagues ?? {});
+  if (typeof league !== "string" || !choices.includes(league)) {
+    throw new SdvError(`${def.fn}: league must be one of ${choices.map((l) => `"${l}"`).join(", ")}, got ${describe(league)}`);
   }
-  return url.replaceAll("{league}", league);
+  return league;
 }
 
 /** sdv-py `season_type`: the URL of `seasonType`'s asset (`"regular"`, the default, is `def.url`). */

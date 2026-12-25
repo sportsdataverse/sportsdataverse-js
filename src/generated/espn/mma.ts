@@ -195,7 +195,7 @@ const EVENT_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGame({ event_id: '600061400' });
@@ -229,8 +229,8 @@ const EVENT_BROADCASTS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/broadcasts`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGameBroadcasts({ event_id: '600061400', cid: '401913646' });
@@ -264,8 +264,8 @@ const EVENT_COMPETITION_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGameCompetition({ event_id: '600061400', cid: '401913646' });
@@ -305,7 +305,7 @@ const EVENT_COMPETITIONS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
  * @param params.limit - `number | string` — Competitions per page; default `1000`.
  * @param params.page - `number | string` — Page of the competitions, from 1; default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
@@ -344,9 +344,9 @@ const EVENT_COMPETITOR_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
  * @param params.team_id - `number | string` — Fighter id, the same number as `athlete_id`.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGameTeam({ event_id: '600061400', team_id: '4049391', cid: '401913646' });
@@ -383,9 +383,9 @@ const EVENT_COMPETITOR_LINESCORES_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/linescores`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
  * @param params.team_id - `number | string` — Fighter id, the same number as `athlete_id`.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGameTeamLinescores({ event_id: '600061400', team_id: '4049391', cid: '401913646' });
@@ -422,9 +422,9 @@ const EVENT_COMPETITOR_STATISTICS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors/{team_id}/statistics`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
  * @param params.team_id - `number | string` — Fighter id, the same number as `athlete_id`.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGameTeamStatistics({ event_id: '600061400', team_id: '4049391', cid: '401913646' });
@@ -458,8 +458,8 @@ const EVENT_COMPETITORS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/competitors`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGameTeams({ event_id: '600061400', cid: '401913646' });
@@ -493,8 +493,8 @@ const EVENT_ODDS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/odds`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGameOdds({ event_id: '600061400', cid: '401913646' });
@@ -531,9 +531,9 @@ const EVENT_OFFICIAL_DETAIL_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/officials/{official_id}`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
  * @param params.official_id - `number | string` — Official id, from the bout's officials.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGameOfficialDetail({ event_id: '600061400', official_id: '2593952', cid: '401913646' });
@@ -567,8 +567,8 @@ const EVENT_OFFICIALS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/officials`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGameOfficials({ event_id: '600061400', cid: '401913646' });
@@ -605,9 +605,9 @@ const EVENT_PLAY_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/plays/{play_id}`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
  * @param params.play_id - `number | string` — Play id, from the bout's plays.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGamePlay({ event_id: '600061400', play_id: '26827', cid: '401913646' });
@@ -652,8 +652,8 @@ const EVENT_PLAYS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/plays`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.limit - `number | string` — the maximum number of items to return; default `1000`.
  * @param params.page - `number | string` — the page of a paginated Core v2 list (1-based); default `1`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
@@ -689,8 +689,8 @@ const EVENT_STATUS_DEF: WrapperDef = {
  * **Endpoint:** `GET https://sports.core.api.espn.com/v2/sports/mma/leagues/{league}/events/{event_id}/competitions/{cid}/status`
  *
  * @param params.league - ESPN league slug override (default `ufc`). `ufc` or `pfl`, or another promotion of https://sports.core.api.espn.com/v2/sports/mma/leagues (48 on 2026-12-22).
- * @param params.event_id - `number | string` — ESPN event id: one fight card, from the scoreboard's `event_id`.
- * @param params.cid - `number | string` — Bout (competition) id, from the scoreboard's `bout_id`. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
+ * @param params.event_id - `number | string` — ESPN event id: one fight card (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload).
+ * @param params.cid - `number | string` — Bout (competition) id: `id` in an `espn_mma_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. Always pass it: the default, `event_id`, is the card and not a bout; optional; default from `event_id`.
  * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's tidy.js parser and return rows instead of raw JSON.
  * @returns `Promise<Row[]>` with `{ parsed: true }` (untyped rows: ESPN parsers have no generated row type); the raw ESPN payload (`unknown`) otherwise.
  * @example await sdv.mma.espnMmaGameStatus({ event_id: '600061400', cid: '401913646' });

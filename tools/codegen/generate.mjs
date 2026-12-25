@@ -574,6 +574,43 @@ const LEAGUE_EXAMPLE_ARGS = new Map();
 /** Per-league param descriptions (sdv-py `league_param_docs`), docs only: `short` -> { league prefix -> { param -> text } }. */
 const LEAGUE_PARAM_DOCS = new Map();
 
+/**
+ * sdv-py's `league_param_docs` name the columns of its own MMA, racing and tennis parsers (`bout_id`, `session_id`,
+ * `match_id`). JS reads those sports with the shared parsers, so the text points at the payload field that holds the id.
+ * Drop a league here when its parsers are ported. A phrase no text has any more fails codegen.
+ */
+const LEAGUE_DOC_FIELDS = {
+  mma: {
+    ", from the scoreboard's ``event_id``": " (``game_id`` in a parsed scoreboard row, ``events[].id`` in the raw payload)",
+    ", from the scoreboard's ``bout_id``": ": ``id`` in an ``espn_mma_game_competitions`` row, or ``events[].competitions[].id`` in the raw scoreboard",
+  },
+  racing: {
+    ", from the scoreboard's ``event_id``": " (``game_id`` in a parsed scoreboard row, ``events[].id`` in the raw payload)",
+    ", from the scoreboard's ``session_id``": ": ``id`` in an ``espn_racing_game_competitions`` row, or ``events[].competitions[].id`` in the raw scoreboard",
+  },
+  tennis: {
+    ", from ``espn_tennis_game_competitions`` or the scoreboard's ``match_id``": ": ``id`` in an ``espn_tennis_game_competitions`` row, or ``events[].groupings[].competitions[].id`` in the raw scoreboard",
+    ", as ``competitor_id`` gives it": ", as in ``competitors[].id`` of the match in the raw scoreboard",
+  },
+};
+
+/** `docs` ({ league -> { param -> text } }) with {@link LEAGUE_DOC_FIELDS} applied; each phrase replaced is added to `used`. */
+const jsLeagueParamDocs = (docs, used) =>
+  Object.fromEntries(
+    Object.entries(docs).map(([league, params]) => [
+      league,
+      Object.fromEntries(
+        Object.entries(params).map(([name, text]) => {
+          for (const [from, to] of Object.entries(LEAGUE_DOC_FIELDS[league] ?? {})) {
+            if (text.includes(from)) used.add(`${league}: ${from}`);
+            text = text.replace(from, to);
+          }
+          return [name, text];
+        })
+      ),
+    ])
+  );
+
 /** What `validateLeagueKeys` checks, one record per ESPN endpoint (sdv-py spec.validate_league_keys). Filled by `loadWrappers`. */
 const ESPN_KEY_DECLS = [];
 
@@ -588,6 +625,7 @@ const LEAGUE_SLUG_DOC = new Map();
 
 function loadWrappers() {
   const wrappers = [];
+  const usedDocFields = new Set();
   for (const stem of FAMILY_FILES) {
     const doc = parse(readFileSync(join(endpointsDir, `${stem}.yaml`), "utf8"));
     const fileHost = doc.host;
@@ -605,7 +643,7 @@ function loadWrappers() {
       const leagueDefaults = Object.fromEntries(Object.entries(ep.league_defaults ?? {}).map(([p, v]) => [p, { ...(v ?? {}) }]));
       const leagueExampleArgs = Object.fromEntries(Object.entries(ep.league_example_args ?? {}).map(([p, v]) => [p, { ...(v ?? {}) }]));
       if (Object.keys(leagueExampleArgs).length) LEAGUE_EXAMPLE_ARGS.set(ep.short, leagueExampleArgs);
-      if (ep.league_param_docs) LEAGUE_PARAM_DOCS.set(ep.short, ep.league_param_docs);
+      if (ep.league_param_docs) LEAGUE_PARAM_DOCS.set(ep.short, jsLeagueParamDocs(ep.league_param_docs, usedDocFields));
       const related = parseRelated(ep.related, `${stem}.yaml ${ep.short}`);
       if (Object.keys(related).length) ESPN_RELATED.set(ep.short, related);
       const deprecated = parseDeprecated(ep.deprecated, `${stem}.yaml ${ep.short}`);
@@ -651,6 +689,8 @@ function loadWrappers() {
       if (deprecated) ESPN_DEPRECATED_DOC.set(ep.short, deprecated);
     }
   }
+  const staleFields = Object.entries(LEAGUE_DOC_FIELDS).flatMap(([l, m]) => Object.keys(m).map((k) => `${l}: ${k}`)).filter((k) => !usedDocFields.has(k));
+  if (staleFields.length) throw new Error(`LEAGUE_DOC_FIELDS phrases in no league_param_docs text: ${staleFields.join(" | ")}`);
   // The vendored notes as JS (pyToJsNote), each checked against the params of the wrapper it points at:
   // a related note against its sibling's, a deprecation note against its replacement's (its own when none).
   const byShort = new Map(wrappers.map((w) => [w.short, w]));

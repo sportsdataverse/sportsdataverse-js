@@ -1339,7 +1339,7 @@ export function parse_summary_boxscore_player(payload: any): ParserRow[] {
       team_location: team.location,
     };
     for (const statBlock of entry.statistics || []) {
-      const keys: string[] = statBlock.keys || statBlock.names || labelKeys(statBlock, teamStats);
+      const keys: string[] = [statBlock.keys, statBlock.names].find((k) => k?.length) ?? labelKeys(statBlock, teamStats);
       for (const athleteRow of statBlock.athletes || []) {
         const ath = athleteRow.athlete || {};
         const row: Record<string, any> = {

@@ -102,7 +102,7 @@ RACING — game (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend, from the scoreboard's `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -125,8 +125,8 @@ RACING — game broadcasts (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend, from the scoreboard's `event_id` |
-| `{cid}` | `cid` | no | `number \| string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
+| `{cid}` | `cid` | no | `number \| string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -153,8 +153,8 @@ RACING — game competition (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend, from the scoreboard's `event_id` |
-| `{cid}` | `cid` | no | `number \| string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
+| `{cid}` | `cid` | no | `number \| string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -177,9 +177,9 @@ RACING — game team (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend, from the scoreboard's `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
 | `{team_id}` | `team_id` | yes | `number \| string` — Driver id, the same number as `athlete_id` |
-| `{cid}` | `cid` | no | `number \| string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.
@@ -202,9 +202,9 @@ RACING — game team statistics (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend, from the scoreboard's `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
 | `{team_id}` | `team_id` | yes | `number \| string` — Driver id, the same number as `athlete_id` |
-| `{cid}` | `cid` | no | `number \| string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
+| `{cid}` | `cid` | no | `number \| string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_event_competitor_statistics`):
@@ -237,8 +237,8 @@ RACING — game teams (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend, from the scoreboard's `event_id` |
-| `{cid}` | `cid` | no | `number \| string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
+| `{cid}` | `cid` | no | `number \| string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns** (with `{ parsed: true }`, via `parse_items`):
@@ -265,8 +265,8 @@ RACING — game status (ESPN sports.core.api.espn.com (core v2)).
 | API param | JS | required | description |
 |---|---|---|---|
 | `league` | `league` | no | ESPN league slug override (default `f1`). `f1` (Formula 1), `irl` (IndyCar), `nascar-premier` (Cup Series), `nascar-secondary` (O'Reilly Series, formerly Xfinity) or `nascar-truck` (Truck Series). |
-| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend, from the scoreboard's `event_id` |
-| `{cid}` | `cid` | no | `number \| string` — Session (competition) id, from the scoreboard's `session_id`. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
+| `{event_id}` | `event_id` | yes | `number \| string` — ESPN event id: one race weekend (`game_id` in a parsed scoreboard row, `events[].id` in the raw payload) |
+| `{cid}` | `cid` | no | `number \| string` — Session (competition) id: `id` in an `espn_racing_game_competitions` row, or `events[].competitions[].id` in the raw scoreboard. The default, `event_id`, is right for NASCAR and IndyCar; Formula 1 needs it; optional; default from `event_id` |
 | — | `parsed` | no | `boolean` — return tidy rows instead of raw JSON |
 
 **Returns:** raw ESPN `Dict` by default. With `{ parsed: true }` the payload is routed through its parser (`parse_single_entity`); the column set varies by league and payload, so no fixed table is published. This endpoint is exposed on 51 leagues (`nba`, `wnba`, `nbagl`, `nbl`, `fiba`, `olympics_mbk`, `olympics_wbk`, `nbasl_lv`, `nbasl_ut`, `nbasl_ca`, `nbasl_sac`, `nbasl_orl`, `nbasl_gs`, `mbb`, `wbb`, `cfb`, `nfl`, `mlb`, `nhl`, `mch`, `wch`, `college_baseball`, `college_softball`, `ufl`, `xfl`, `cfl`, `soccer`, `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `mls`, `ligamx`, `ucl`, `uel`, `nwsl`, `wwc`, `wc`, `cricket`, `lacrosse`, `golf`, `tennis`, `racing`, `mma`, `rugby`, `rugby_league`, `australian_football`, `volleyball`, `water_polo`, `field_hockey`) — see [`parse_single_entity`](../../reference/espn-parsed-returns#parse_single_entity) for the shared parser note.

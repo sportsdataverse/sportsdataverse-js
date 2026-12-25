@@ -382,14 +382,15 @@ export function parse_mlb_statcast_html_leaderboard(payload: any): ParserRow[] {
 
 /**
  * A column whose every value is a numeric string, as numbers (sdv-py `_numeric_text`): the park-factors page
- * writes its counts and indexes as text (`"index_hr": "105"`). An id column keeps its strings.
+ * writes its counts and indexes as text (`"index_hr": "105"`). An empty string is null; any other text, a cell of
+ * spaces included, leaves the column as read. An id column keeps its strings.
  */
 function numericText(rows: Record<string, any>[]): Record<string, any>[] {
   for (const col of new Set(rows.flatMap((r) => Object.keys(r)))) {
-    if (isIdColumn(col)) continue;
     const present = rows.map((r) => r[col]).filter((v) => v !== null && v !== undefined);
-    if (!present.length || !present.every((v) => typeof v === "string" && CSV_NUMBER.test(v.trim()))) continue;
-    for (const r of rows) if (typeof r[col] === "string") r[col] = csvNumber(r[col]);
+    if (!present.length || !present.every((v) => typeof v === "string" && (v === "" || CSV_NUMBER.test(v.trim())))) continue;
+    const id = isIdColumn(col);
+    for (const r of rows) if (typeof r[col] === "string") r[col] = r[col] === "" ? null : id ? r[col] : csvNumber(r[col]);
   }
   return rows;
 }

@@ -311,11 +311,15 @@ describe('release loaders', () => {
       (await sdv.venues.loadGameLocations({ league: 'nba', seasons: [2024, 2025] })).should.eql([]);
       t.calls.map((c) => c.url).should.eql([2024, 2025].map((y) => `${SDV}game_locations/nba_game_locations_${y}.parquet`));
       warnings.should.eql(["load_game_locations: no data for season(s) 2024, 2025 (league='nba'; skipped)"]);
-      for (const league of [undefined, null, '', 'NBA', '../nba', 3]) {
+      for (const league of [undefined, null, '', 'NBA', 'xfl', 'constructor', '../nba', 3]) {
         const err = await sdv.venues.loadGameLocations({ league, seasons: 2025 }).catch((e) => e);
         err.should.be.instanceOf(SdvError);
-        err.message.should.startWith('load_game_locations: `league` is required, a league name such as "nba"; got');
+        err.message.should.startWith('load_game_locations: league must be one of "nba", "wnba", "mbb", "wbb", "cfb", "nfl", "nhl", "mlb", got');
       }
+      // each league has its own first season (sdv-py FIRST_SEASONS); the loader's 2001 is only the earliest
+      const early = await sdv.venues.loadGameLocations({ league: 'wbb', seasons: [2012, 2011] }).catch((e) => e);
+      early.should.be.instanceOf(SeasonNotFoundError);
+      early.message.should.equal('load_game_locations: season cannot be less than 2012 for league "wbb" (got 2011)');
       t.calls.length.should.equal(2);
       const src = readFileSync(new URL('../src/generated/loaders/venues.ts', import.meta.url), 'utf8');
       src.should.containEql("@example await sdv.venues.loadGameLocations({ league: 'nba', seasons: 2025 });");
