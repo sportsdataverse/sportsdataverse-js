@@ -17,10 +17,11 @@ season. The script also prints the same comparison by zone. Written to
 ![Orlando and Toronto, 2024-03-17: hexagons sized by attempts, coloured by FG% against the 2023-24 league](/examples/shots_vs_league.png)
 
 :::info[Versions]
-Needs `sportsdataverse` ≥ 4.0.0 and `@sportsdataverse/*` ≥ 0.1.0. Neither is on
-npm yet, so build both from source: see [the shot chart
-tutorial](./sdvplot-shot-chart#sdvplot-js-is-not-published-yet) for linking
-sdvplot-js.
+Needs `sportsdataverse` ≥ 4.0.0 and `@sportsdataverse/*` ≥ 0.3.0, both on npm.
+
+```sh
+npm install sportsdataverse @sportsdataverse/sdvplot @sportsdataverse/sporty @observablehq/plot jsdom @resvg/resvg-js
+```
 :::
 
 ## Sources used
@@ -33,8 +34,8 @@ sdvplot-js.
 
 Offline fixtures: `test/fixtures/espn/summary_nba.json` (Toronto at Orlando,
 2024-03-17) and `test/fixtures/releases/nba_shots_2024_spots.json` (the league
-baseline, below). The script also needs `@observablehq/plot` and `jsdom`, which
-`examples/_resolve.mjs` takes from the sdvplot-js checkout.
+baseline, below). The script also needs `@observablehq/plot`, `jsdom` and
+`@resvg/resvg-js`.
 
 ## The league baseline
 
@@ -128,7 +129,7 @@ colours.
 // release, counted per ESPN spot in a committed snapshot); `cellsVsLeague` +
 // `sizeCells` per team; `surface` + `shotCells` drawn with Observable Plot in
 // Node (jsdom), then rasterised by `toPNG` (resvg). Writes
-// examples/out/shots_vs_league.png. sdvplot-js is UNPUBLISHED (see README.md).
+// examples/out/shots_vs_league.png.
 //
 // Frame (fitted in 02_nba_pbp_shots.mjs, MAE 0.3 ft): ESPN `coordinate_x` is feet
 // across the court with the hoop at 25, `coordinate_y` feet toward half court with
@@ -281,9 +282,8 @@ printTable(zoneRows, ['team', 'zone', 'fga', 'fgm', 'fg_pct', 'league_fg_pct', '
 <!-- /inject -->
 
 :::note[No "Open in StackBlitz" for this one]
-This script imports the unpublished `@sportsdataverse/*` packages, and `toPNG`
-needs the native `@resvg/resvg-js`, which a WebContainer cannot load. Build
-sdvplot-js locally and run it from `examples/`.
+`toPNG` needs the native `@resvg/resvg-js`, which a WebContainer cannot load. Run
+the script on your machine.
 :::
 
 ## Output

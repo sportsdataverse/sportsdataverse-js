@@ -3,7 +3,7 @@
 // Shows: @sportsdataverse/sdvplot `headshotUrl(playerId, league)` (ESPN ids by
 // default) and `logoUrl` / `teamColors` to brand a plain HTML table. Written to
 // examples/out/roster.html. URLs are strings — nothing is fetched, so this runs
-// offline. The packages are UNPUBLISHED (see README.md).
+// offline.
 //
 // Sources: ESPN Site API v2 — site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13/roster
 // Offline fixture: test/fixtures/espn/team_roster_nba.json (Lakers).

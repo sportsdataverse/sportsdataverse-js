@@ -5,6 +5,8 @@ sidebar_position: 16
 description: An ESPN roster rendered as a branded HTML table — headshotUrl per player, logoUrl and teamColors for the header — with no image fetching.
 ---
 
+import OpenInStackBlitz from '@site/src/components/OpenInStackBlitz';
+
 # A roster table with headshots and the team logo
 
 **What you'll build:** a self-contained HTML page listing a team's roster with
@@ -21,8 +23,7 @@ Written to `examples/out/roster.html`
 | `@sportsdataverse/sdvplot` | (library; bundled index, no network) | `headshotUrl(athleteId, 'nba')`, `logoUrl(13, 'nba')`, `teamColors`, `onColor` |
 
 Offline fixture: `test/fixtures/espn/team_roster_nba.json` (the Lakers).
-sdvplot-js is unpublished — see the [shot chart tutorial](./sdvplot-shot-chart)
-for how to build and link it.
+Install: `npm install sportsdataverse @sportsdataverse/sdvplot`.
 
 ## The roster frame
 
@@ -66,7 +67,7 @@ Open `examples/out/roster.html` in a browser to see the images load.
 // Shows: @sportsdataverse/sdvplot `headshotUrl(playerId, league)` (ESPN ids by
 // default) and `logoUrl` / `teamColors` to brand a plain HTML table. Written to
 // examples/out/roster.html. URLs are strings — nothing is fetched, so this runs
-// offline. The packages are UNPUBLISHED (see README.md).
+// offline.
 //
 // Sources: ESPN Site API v2 — site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13/roster
 // Offline fixture: test/fixtures/espn/team_roster_nba.json (Lakers).
@@ -126,9 +127,7 @@ console.log(`wrote examples/out/roster.html (${players.length} players, primary 
 
 <!-- /inject -->
 
-:::note[No "Open in StackBlitz" for this one]
-This script imports `@sportsdataverse/sdvplot` / `@sportsdataverse/sporty`, which are not published to npm yet, so a sandbox cannot install them. Build sdvplot-js locally as described above and run it from `examples/`.
-:::
+<OpenInStackBlitz src="examples/92_sdvplot_roster_table.mjs" title="Roster table with headshots" />
 
 ## Output
 

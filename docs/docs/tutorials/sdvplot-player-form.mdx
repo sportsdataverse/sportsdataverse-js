@@ -16,10 +16,11 @@ the line. The script also prints his official per-game line. Written to
 ![LeBron James, 2023-24: points per game with a 10-game rolling mean and the season mean](/examples/lebron_2024_form.png)
 
 :::info[Versions]
-Needs `sportsdataverse` ≥ 4.0.0 and `@sportsdataverse/*` ≥ 0.1.0. Neither is on
-npm yet, so build both from source: see [the shot chart
-tutorial](./sdvplot-shot-chart#sdvplot-js-is-not-published-yet) for linking
-sdvplot-js.
+Needs `sportsdataverse` ≥ 4.0.0 and `@sportsdataverse/*` ≥ 0.3.0, both on npm.
+
+```sh
+npm install sportsdataverse @sportsdataverse/sdvplot @sportsdataverse/sporty @observablehq/plot jsdom @resvg/resvg-js
+```
 :::
 
 ## Sources used
@@ -32,8 +33,8 @@ sdvplot-js.
 Offline fixture: `test/fixtures/espn/athlete_gamelog_nba_1966_2024.json.gz`, the
 verbatim response captured on 2026-10-08 (787 KB, 25 KB gzipped).
 `test/tutorial-fixtures.test.js` checks its sha256 and re-derives the season
-below from it. The script also needs `@observablehq/plot` and `jsdom`, which
-`examples/_resolve.mjs` takes from the sdvplot-js checkout.
+below from it. The script also needs `@observablehq/plot`, `jsdom` and
+`@resvg/resvg-js`.
 
 ## Three parts, one row per game
 
@@ -108,7 +109,7 @@ margin.
 // 10-game rolling mean, and a chart drawn with Observable Plot in Node (jsdom):
 // `teamColors` for the line, sdvplot's `meanLines` for the season average,
 // `headshots` at the end of the line, `toPNG` (resvg, which downloads the
-// headshot). Writes examples/out/lebron_2024_form.png. sdvplot-js is UNPUBLISHED.
+// headshot). Writes examples/out/lebron_2024_form.png.
 //
 // Sources: ESPN web v3 — site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2024
 // Offline fixture: test/fixtures/espn/athlete_gamelog_nba_1966_2024.json.gz (verbatim, captured 2026-10-08).
@@ -120,7 +121,7 @@ import sdv from 'sportsdataverse';
 import { teamColors } from '@sportsdataverse/sdvplot';
 import { toPNG } from '@sportsdataverse/sdvplot/export';
 import { headshots, meanLines } from '@sportsdataverse/sdvplot/plot';
-import { setup } from './_offline.mjs';
+import { LIVE, setup } from './_offline.mjs';
 import { printTable, round } from './_util.mjs';
 
 setup();
@@ -199,7 +200,7 @@ const chart = Plot.plot({
   ],
 });
 mkdirSync(new URL('./out/', import.meta.url), { recursive: true });
-writeFileSync(new URL('./out/lebron_2024_form.png', import.meta.url), await toPNG(chart, { scale: 2 }));
+writeFileSync(new URL('./out/lebron_2024_form.png', import.meta.url), await toPNG(chart, { scale: 2, images: LIVE ? 'fetch' : 'skip' }));
 
 printTable([totals], ['games', 'pts', 'ppg', 'rpg', 'apg', 'mpg'], 1, `Regular season (ESPN listed ${games.length} games; ${extra.length} do not count)`);
 printTable(extra, ['date', 'opp', 'note', 'pts'], 2, 'Logged under Regular Season but not counted');
@@ -214,9 +215,8 @@ printTable(
 <!-- /inject -->
 
 :::note[No "Open in StackBlitz" for this one]
-This script imports the unpublished `@sportsdataverse/*` packages, and `toPNG`
-needs the native `@resvg/resvg-js`, which a WebContainer cannot load. Build
-sdvplot-js locally and run it from `examples/`.
+`toPNG` needs the native `@resvg/resvg-js`, which a WebContainer cannot load. Run
+the script on your machine.
 :::
 
 ## Output

@@ -2,9 +2,8 @@
 //
 // Shows: @sportsdataverse/sdvplot `palette` (team → hex, keyed by whatever you
 // passed — here ESPN team ids) and `logoUrl` (a CDN URL string, no fetch) laid
-// out as a plain SVG. Written to examples/out/standings.svg. The packages are
-// UNPUBLISHED (see README.md); colours come from sdvplot's bundled index, so
-// this runs offline.
+// out as a plain SVG. Written to examples/out/standings.svg. Colours come from
+// sdvplot's bundled index, so this runs offline.
 //
 // Sources: ESPN Site API v2 — site.api.espn.com/apis/v2/sports/basketball/wnba/standings?season=2025
 // Offline fixture: test/fixtures/espn/standings_wnba_2025.json (captured 2026-10-06).

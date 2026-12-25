@@ -6,8 +6,8 @@
 // points, point differential, streak, a cutline under the 7th seed), the two set
 // side by side by `gridTables`, and `htmlToPNG` from
 // @sportsdataverse/sdvtables/export. Writes examples/out/nfl_standings_2024.png.
-// sdvplot-js is UNPUBLISHED (see README.md); the PNG step also needs playwright and
-// its browser (`npx playwright install chromium`) and loads the logos over the network.
+// The PNG step needs playwright and its browser (`npx playwright install chromium`)
+// and loads the logos over the network.
 //
 // Sources: ESPN v2 standings — site.api.espn.com/apis/v2/sports/football/nfl/standings?season=2024
 // Offline fixture: test/fixtures/espn/standings_nfl_2024.json (32 teams, final 2024 regular season).

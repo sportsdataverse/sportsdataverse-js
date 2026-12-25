@@ -124,4 +124,4 @@ const out = new URL('./out/', import.meta.url);
 mkdirSync(out, { recursive: true });
 writeFileSync(new URL('rankings_ladder.png', out), png);
 writeFileSync(new URL('rankings_ladder.json', out), `${JSON.stringify({ poll: POLL, week, rows }, null, 2)}\n`);
-console.log(`\nwrote out/rankings_ladder.png (${rows.length} teams, ${png.length} bytes) + out/rankings_ladder.json`);
+console.log(`\nwrote out/rankings_ladder.png (${rows.length} teams) + out/rankings_ladder.json`);

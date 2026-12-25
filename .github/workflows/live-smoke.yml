@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: live-smoke
@@ -19,8 +18,12 @@ jobs:
   live:
     runs-on: ubuntu-latest
     timeout-minutes: 30 # a hung provider must not hold the default 6 h
+    outputs:
+      live: ${{ steps.live.outcome }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
         with:
           node-version: 22
@@ -31,10 +34,19 @@ jobs:
         id: live
         timeout-minutes: 25 # a hang fails this step, so it reaches the drift issue (a job timeout would not)
         run: SDV_LIVE=1 npm test
+  # Its own job, so the one that runs installed packages never holds the issue-writing token.
+  report:
+    needs: live
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
       # Only a failing LIVE step is drift. A failure before it (install, build) is a
       # broken checkout, not an upstream change: labelled separately.
       - name: Open or update the drift issue
-        if: failure() && steps.live.outcome == 'failure'
+        if: needs.live.outputs.live == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -48,7 +60,7 @@ jobs:
             gh issue create --repo "$GITHUB_REPOSITORY" --label live-tests:drift --title "Live smoke: upstream drift detected" --body "$body"
           fi
       - name: Open or update the build-failure issue
-        if: failure() && steps.live.outcome != 'failure'
+        if: needs.live.outputs.live != 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

@@ -12,18 +12,24 @@ import sources from '@site/src/generated/examples-source.json';
 // the browser, so the script runs live — the SDV_LIVE=1 path).
 //
 // The SDK is imported on click: it is browser-only and the page must SSR.
-// Not for the 9x sdvplot tutorials: they import the unpublished
-// @sportsdataverse/* packages, which StackBlitz cannot install.
+// The project installs the @sportsdataverse/* plotting packages the snippet
+// imports. Not for a script that needs a native module or a browser (resvg,
+// playwright: 93-97), which a WebContainer cannot run.
 
-// TODO(release): pin ^4 once published — npm `latest` is 3.0.0 today, whose
-// surface (method names, `parsed`) differs from these v4 snippets.
 const PACKAGE_JSON = {
   name: 'sportsdataverse-example',
   private: true,
   type: 'module',
   scripts: { start: 'node index.mjs' },
-  dependencies: { sportsdataverse: 'latest' },
+  dependencies: { sportsdataverse: '^4.0.0' },
 };
+
+const PLOTTING_VERSION = '^0.3.0'; // sdvplot, sporty and sdvtables share one version
+
+function packageJson(snippet) {
+  const plotting = [...snippet.matchAll(/from\s+['"](@sportsdataverse\/[^/'"]+)/g)].map((m) => [m[1], PLOTTING_VERSION]);
+  return { ...PACKAGE_JSON, dependencies: { ...PACKAGE_JSON.dependencies, ...Object.fromEntries(plotting) } };
+}
 
 const README = `# sportsdataverse example
 
@@ -51,7 +57,7 @@ export default function OpenInStackBlitz({ code, src, title = 'sportsdataverse e
     const sdk = (await import('@stackblitz/sdk')).default;
     const files = {
       'index.mjs': snippet,
-      'package.json': `${JSON.stringify(PACKAGE_JSON, null, 2)}\n`,
+      'package.json': `${JSON.stringify(packageJson(snippet), null, 2)}\n`,
       'README.md': README,
     };
     if (file) {

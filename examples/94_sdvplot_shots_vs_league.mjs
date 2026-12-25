@@ -7,7 +7,7 @@
 // release, counted per ESPN spot in a committed snapshot); `cellsVsLeague` +
 // `sizeCells` per team; `surface` + `shotCells` drawn with Observable Plot in
 // Node (jsdom), then rasterised by `toPNG` (resvg). Writes
-// examples/out/shots_vs_league.png. sdvplot-js is UNPUBLISHED (see README.md).
+// examples/out/shots_vs_league.png.
 //
 // Frame (fitted in 02_nba_pbp_shots.mjs, MAE 0.3 ft): ESPN `coordinate_x` is feet
 // across the court with the hoop at 25, `coordinate_y` feet toward half court with
