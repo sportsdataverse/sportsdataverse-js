@@ -128,9 +128,9 @@
       "rate": 0.9813
     },
     "yahoo": {
-      "filled": 652,
-      "total": 965,
-      "rate": 0.6756
+      "filled": 539,
+      "total": 828,
+      "rate": 0.651
     },
     "yahoo_scores": {
       "filled": 113,
@@ -139,9 +139,9 @@
     }
   },
   "totals": {
-    "filled": 77855,
-    "total": 81222,
-    "rate": 0.9585
+    "filled": 77742,
+    "total": 81085,
+    "rate": 0.9588
   },
   "breaking_pages": 307
 }

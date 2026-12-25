@@ -21,7 +21,7 @@ const PACKAGE_JSON = {
   private: true,
   type: 'module',
   scripts: { start: 'node index.mjs' },
-  dependencies: { sportsdataverse: '^4.0.0' },
+  dependencies: { sportsdataverse: '^5.0.0' },
 };
 
 const PLOTTING_VERSION = '^0.3.0'; // sdvplot, sporty and sdvtables share one version

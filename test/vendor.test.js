@@ -218,19 +218,14 @@ describe('vendor: transforms (offline, committed upstream copies)', () => {
     ep('teams_stats').parser.should.equal('parse_mlb_person_stats');
   });
 
-  it('yahoo: rewrites the stem; the editorial routes sdv-py retired are JS-owned overlay additions', () => {
+  it('yahoo: rewrites the stem; the editorial routes sdv-py retired are gone, overlay included', () => {
     const { doc, ep } = family('yahoo');
     doc.api.should.equal('yahoo');
     doc.host.should.equal('https://graphite-secure.sports.yahoo.com/v1/query/shangrila');
     doc.endpoints.some((e) => e.short.startsWith('editorial_')).should.be.false();
     ep('league_stats_individual').parser.should.equal('parse_yahoo_stats');
     const withOverlay = family('yahoo', overlay('yahoo'));
-    for (const short of ['editorial_boxscore', 'editorial_scoreboard']) {
-      const kind = short.replace('editorial_', '');
-      withOverlay.ep(short).host.should.equal('https://api-secure.sports.yahoo.com/v1/editorial/s');
-      withOverlay.ep(short).parser.should.equal(`parse_yahoo_scores_${kind}`);
-      withOverlay.ep(short).returns_schema.should.equal(`native/yahoo_scores/${kind}`);
-    }
+    withOverlay.doc.endpoints.map((e) => e.short).should.eql(doc.endpoints.map((e) => e.short));
   });
 
   it('marks every vendored file with a do-not-edit header naming the pin', () => {
@@ -946,6 +941,24 @@ describe('workflows: hardening', () => {
         job['timeout-minutes'].should.be.belowOrEqual(60, `${f}: ${name}`);
       }
     }
+  });
+
+  it('npm-publish: a release publishes only when its tag is `v` + package.json version', function () {
+    const { steps } = load('npm-publish.yml').jobs['publish-npm'];
+    const guard = steps.findIndex((s) => /tag/.test(s.name ?? ''));
+    const step = steps[guard];
+    guard.should.be.above(steps.findIndex((s) => s.uses?.startsWith('actions/checkout@')));
+    guard.should.be.below(steps.findIndex((s) => /^npm publish/.test(s.run ?? '')));
+    step.if.should.equal("github.event_name == 'release'"); // workflow_dispatch has no tag
+    step.env.should.eql({ TAG: '${{ github.event.release.tag_name }}' });
+    step.run.should.not.match(/\$\{\{/); // the tag is data from the event: never interpolated into the script
+    // A bare `bash` on Windows is often the WSL launcher, not the bash GitHub runs.
+    if (process.platform === 'win32') this.skip();
+    const { version } = JSON.parse(readFileSync(join(CODEGEN_DIR, '..', '..', 'package.json'), 'utf8'));
+    const status = (TAG) =>
+      spawnSync('bash', ['-e', '-c', step.run], { cwd: join(CODEGEN_DIR, '..', '..'), env: { ...process.env, TAG } }).status;
+    status(`v${version}`).should.equal(0);
+    for (const tag of [version, 'v0.0.0', `v${version}-rc.1`, '', '$(true)']) status(tag).should.equal(1, tag);
   });
 
   it('live-smoke serialises runs and labels a build failure apart from drift', () => {

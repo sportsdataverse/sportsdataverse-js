@@ -1241,8 +1241,6 @@ export type {
   YahooDraftProspectsParams,
   YahooDriverResultsParams,
   YahooDriverSplitsParams,
-  YahooEditorialBoxscoreParams,
-  YahooEditorialScoreboardParams,
   YahooFeaturedGameIdsParams,
   YahooGamePropBetsParams,
   YahooGameStatsLeadersParams,

@@ -26,8 +26,6 @@ import type {
   YahooDraftProspectsParams,
   YahooDriverResultsParams,
   YahooDriverSplitsParams,
-  YahooEditorialBoxscoreParams,
-  YahooEditorialScoreboardParams,
   YahooFeaturedGameIdsParams,
   YahooGamePropBetsParams,
   YahooGameStatsLeadersParams,
@@ -625,117 +623,6 @@ const DRIVER_SPLITS_DEF: WrapperDef = {
 export const yahooDriverSplits: Wrapper<Row[], YahooDriverSplitsParams> = (params: WrapperParams = {}) => callFlat(DRIVER_SPLITS_DEF, params);
 /** snake_case alias of {@link yahooDriverSplits} (py/R parity). */
 export const yahoo_driver_splits = yahooDriverSplits;
-
-const EDITORIAL_BOXSCORE_DEF: WrapperDef = {
-  "short": "editorial_boxscore",
-  "flat": true,
-  "api": "yahoo",
-  "host": "https://api-secure.sports.yahoo.com/v1/editorial/s",
-  "scope": "universal",
-  "path": "/boxscore/{game_id}",
-  "pathParams": [
-    {
-      "name": "game_id"
-    }
-  ],
-  "queryParams": [
-    {
-      "name": "v",
-      "queryKey": "v"
-    },
-    {
-      "name": "polling",
-      "queryKey": "polling"
-    }
-  ],
-  "parser": "parse_yahoo_scores_boxscore",
-  "returnsSchema": "native/yahoo_scores/boxscore",
-  "deprecated": "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0."
-};
-
-/**
- * Yahoo Sports — editorial boxscore.
- *
- * **Endpoint:** `GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}`
- *
- * @param params.game_id - `number | string` — the `{game_id}` path segment.
- * @param params.v - `number | string` — the `v` query parameter.
- * @param params.polling - `number | string` — the `polling` query parameter.
- * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.yahoo.yahooEditorialBoxscore({ game_id: '…' });
- * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports
- * @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
- */
-export const yahooEditorialBoxscore: Wrapper<Row[], YahooEditorialBoxscoreParams> = (params: WrapperParams = {}) => callFlat(EDITORIAL_BOXSCORE_DEF, params);
-/**
- * snake_case alias of {@link yahooEditorialBoxscore} (py/R parity).
- * @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
- */
-export const yahoo_editorial_boxscore = yahooEditorialBoxscore;
-
-const EDITORIAL_SCOREBOARD_DEF: WrapperDef = {
-  "short": "editorial_scoreboard",
-  "flat": true,
-  "api": "yahoo",
-  "host": "https://api-secure.sports.yahoo.com/v1/editorial/s",
-  "scope": "universal",
-  "path": "/scoreboard",
-  "pathParams": [],
-  "queryParams": [
-    {
-      "name": "leagues",
-      "queryKey": "leagues"
-    },
-    {
-      "name": "week",
-      "queryKey": "week"
-    },
-    {
-      "name": "season",
-      "queryKey": "season"
-    },
-    {
-      "name": "conferences",
-      "queryKey": "conferences"
-    },
-    {
-      "name": "count",
-      "queryKey": "count"
-    },
-    {
-      "name": "v",
-      "queryKey": "v"
-    }
-  ],
-  "parser": "parse_yahoo_scores_scoreboard",
-  "returnsSchema": "native/yahoo_scores/scoreboard",
-  "deprecated": "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0."
-};
-
-/**
- * Yahoo Sports — editorial scoreboard.
- *
- * **Endpoint:** `GET https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard`
- *
- * @param params.leagues - `number | string` — the `leagues` query parameter.
- * @param params.week - `number | string` — the `week` query parameter.
- * @param params.season - `number | string` — the `season` query parameter.
- * @param params.conferences - `number | string` — the `conferences` query parameter.
- * @param params.count - `number | string` — the `count` query parameter.
- * @param params.v - `number | string` — the `v` query parameter.
- * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
- * @returns `Promise<Row[]>` with `{ parsed: true }` (rows are untyped: not parity-verified yet); the raw response (`unknown`) otherwise.
- * @example await sdv.yahoo.yahooEditorialScoreboard({});
- * @see https://js.sportsdataverse.org/docs/reference/yahoo#native-api--yahoo-sports
- * @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
- */
-export const yahooEditorialScoreboard: Wrapper<Row[], YahooEditorialScoreboardParams> = (params: WrapperParams = {}) => callFlat(EDITORIAL_SCOREBOARD_DEF, params);
-/**
- * snake_case alias of {@link yahooEditorialScoreboard} (py/R parity).
- * @deprecated Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0.
- */
-export const yahoo_editorial_scoreboard = yahooEditorialScoreboard;
 
 const FEATURED_GAME_IDS_DEF: WrapperDef = {
   "short": "featured_game_ids",

@@ -60,8 +60,8 @@ export const STALE_NO_CAPTURE = {
 /**
  * family -> { short -> [capture paths relative to test/fixtures] }: the parity
  * manifest's cbs / fox / yahoo sections, plus the yahoo_scores family, whose
- * `boxscore` / `scoreboard` read the same editorial captures as yahoo's
- * `editorial_boxscore` / `editorial_scoreboard`.
+ * `boxscore` / `scoreboard` read the captures the manifest files under yahoo's
+ * `editorial_boxscore` / `editorial_scoreboard` (sdv-py's old names; 5.0.0 removed them here).
  */
 export function captureMap() {
   const manifest = parse(readFileSync(join(fixturesDir, "py", "manifest.yaml"), "utf8"));
@@ -136,8 +136,7 @@ async function main() {
     Object.values(families[family]?.parsers ?? {}).some((p) => p.js === parser && p.schema_compatible);
   let drift = 0;
   let written = 0;
-  // A schema file shared by two endpoints (yahoo.editorial_boxscore and
-  // yahoo_scores.boxscore both read native/yahoo_scores/boxscore) is written once,
+  // A schema file shared by several endpoints is written once,
   // from the union of both endpoints' captures, so the check is stable.
   const done = new Set();
   for (const family of CAPTURE_FAMILIES) {

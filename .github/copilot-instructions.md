@@ -1,7 +1,7 @@
 # GitHub Copilot instructions — `sportsdataverse` (Node.js)
 
 A TypeScript, ESM-only Node.js client (Node ≥ 20.18.1; developing needs ^20.19 / ≥ 22.12
-for mocha 12 + c8 12) for sports data: 148 ESPN endpoints on 52 leagues, 1081 flat-API
+for mocha 12 + c8 12) for sports data: 148 ESPN endpoints on 52 leagues, 1079 flat-API
 wrappers across 27 families (14 league families, 13 provider families), 495
 release-dataset loaders, one parser layer, one error vocabulary. Public names are
 sportsdataverse-py's. `CLAUDE.md` is the deep-dive; this file is the short version.
@@ -102,7 +102,7 @@ cd docs && npx docusaurus build   # for doc-affecting changes (onBrokenLinks: th
 - **Never add AI / assistant co-author trailers or "Generated with …" lines** to commits
   or PR bodies. The human author is the sole attributable contributor.
 - Regenerate and commit generated output in the same change as the YAML / renderer edit.
-- CHANGELOG: new work goes under `## Unreleased` (4.0.0 shipped 2026-10-09); a release renames that heading
+- CHANGELOG: new work goes under `## Unreleased` (5.0.0 shipped 2026-12-28); a release renames that heading
   to its version. A `tools/codegen/breaking.yaml` entry for it carries `version: Unreleased`;
   `test/breaking-changelog.test.js` fails when an entry's `version` or `changelog_anchor` no longer matches
   a CHANGELOG heading, so rename both together. `docs/src/pages/CHANGELOG.md` is a mirror of the root file.

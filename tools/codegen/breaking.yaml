@@ -204,21 +204,21 @@ entries:
   # owner's call). Renaming that heading to a version without renaming these entries fails
   # test/breaking-changelog.test.js, which resolves each `changelog_anchor` under the
   # `## <version>` heading equal to its `version`.
-  - version: Unreleased
+  - version: "5.0.0"
     surface: espn
     title: "Parsed `espn_<league>_teams_core` names its team URL column `$ref`"
     note: >-
       Not `team_$ref`: it reads the Core v2 team index with `parse_items` (sdv-py #1484). Read
       `row['$ref']`. Raw mode is unchanged.
     changelog_anchor: espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref
-  - version: Unreleased
+  - version: "5.0.0"
     surface: espn
     title: "`espn_<league>_player_injuries` requires `season`"
     note: >-
       It requests `/seasons/{season}/athletes/{athlete_id}/injuries` (sdv-py #1484). A call without
       `season` is a TypeScript type error; the old unseasoned route always answered 404.
     changelog_anchor: espn_league_player_injuries-requires-season
-  - version: Unreleased
+  - version: "5.0.0"
     surface: espn
     title: "`espn_<league>_player_injuries` is removed for ten leagues"
     note: >-
@@ -226,7 +226,7 @@ entries:
       #1508): the Core v2 route answered HTTP 500 for every athlete tried (CFL lists none). Every other
       league, `soccer` and `epl` included, keeps it.
     changelog_anchor: espn_league_player_injuries-is-removed-for-ten-leagues
-  - version: Unreleased
+  - version: "5.0.0"
     surface: espn
     title: "`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`"
     note: >-
@@ -234,7 +234,7 @@ entries:
       Without `groups` ESPN answers a short featured list, so a call that omitted it now returns the
       full Division I slate. Pass `groups` to choose another set, or `groups: null` to send none (`undefined` and `''` keep the default).
     changelog_anchor: espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50
-  - version: Unreleased
+  - version: "5.0.0"
     surface: espn
     title: "`espn_<league>_players_index`: `active: null` sends no `active`"
     note: >-
@@ -243,7 +243,7 @@ entries:
       active and inactive, as sdv-py does when `active` is `None`; it used to send `active` as `true`. Pass `active: true` or
       leave `active` out for the old result.
     changelog_anchor: espn_league_players_index-active-null-sends-no-active
-  - version: Unreleased
+  - version: "5.0.0"
     surface: espn
     title: "`espn_<league>_game_propbets` requires `provider_id`"
     note: >-
@@ -251,7 +251,7 @@ entries:
       DraftKings). A call without `provider_id` is a TypeScript type error; the old route always
       answered 404.
     changelog_anchor: espn_league_game_propbets-requires-provider_id
-  - version: Unreleased
+  - version: "5.0.0"
     surface: espn
     title: "`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat"
     note: >-
@@ -259,15 +259,16 @@ entries:
       (sdv-py #1676). The `splits_*`, `$ref` and `*_$ref` columns are gone: read `split_name`, `athlete_id` / `team_id`. Raw QBR keeps its
       shape and now sends a `limit` of 500, so it returns every passer, not 25.
     changelog_anchor: espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat
-  - version: Unreleased
+  - version: "5.0.0"
     surface: flat:kenpom
     title: "KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text"
     note: >-
       Read `row.jersey` where you read `row.column_0_rk` (box score) or `row.column_0` (roster). It is
       text; it was a number when every jersey in the table was numeric. Depth chart:
-      `player_id` and `number` are text (sdv-py #1676). Raw mode is unchanged.
+      `player_id` and `number` are text (sdv-py #1676). Any other zero-padded column stays text too, and pairs such as
+      `4-2` use a plain hyphen. Raw mode is unchanged.
     changelog_anchor: kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text
-  - version: Unreleased
+  - version: "5.0.0"
     surface: loaders
     title: "Four cfb usage loaders start later"
     note: >-
@@ -275,7 +276,7 @@ entries:
       `load_cfb_usage_position_group_tackles` accept seasons from 2014, `load_cfb_usage_st_blocks` from
       2008 (all took 2004; nothing earlier was published). A range that starts earlier now throws.
     changelog_anchor: four-cfb-usage-loaders-start-later
-  - version: Unreleased
+  - version: "5.0.0"
     surface: flat:mlb_statcast
     title: "18 Baseball Savant leaderboards take one `year` or `type` per call"
     note: >-
@@ -283,7 +284,7 @@ entries:
       season or its default group (sdv-py #1677). Make one call per season; `swing_take`, `home_runs` and
       `year_to_year` take one `type`.
     changelog_anchor: 18-baseball-savant-leaderboards-take-one-year-or-type-per-call
-  - version: Unreleased
+  - version: "5.0.0"
     surface: [espn, "flat:*", core]
     title: 'An error body or bare scalar on a 2xx rejects, and ESPN''s "not supported" 400 is `NoDataError`'
     note: >-
@@ -291,45 +292,99 @@ entries:
       bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as
       data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`).
     changelog_anchor: an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror
-  - version: Unreleased
+  - version: "5.0.0"
     surface: flat:yahoo
     title: "Yahoo tennis and golf tournament calls parsed: matches and events, not wrapper rows"
     note: >-
       One row per match for `yahoo_tennis_matches_by_date`, `yahoo_tennis_tournament` and `yahoo_tennis_tournaments_by_date` (they gave one row per tournament, matches as JSON text), and the tournament itself for `yahoo_playbook_golf_tournament` (it gave a stat definition). Mirrors sdv-py #1879 and #1881. Raw mode is unchanged.
     changelog_anchor: yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows
-  - version: Unreleased
+  - version: "5.0.0"
     surface: [flat:asa, flat:mls_api, flat:nwsl_api]
     title: "Five row types of ASA, MLS and NWSL are renamed after their table"
     note: >-
       TypeScript only; the rows do not change. `AsaPlayersGoalsAddedRow` and `AsaTeamsGoalsAddedRow` end in `SummaryRow`, `MlsApiMatchRow` is `MlsApiMatchMatchInformationRow`, `MlsApiStandingsRow` is `MlsApiStandingsEntriesRow` and `NwslApiMatchLineupsRow` is `NwslApiMatchLineupsPlayersRow`.
     changelog_anchor: five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table
-  - version: Unreleased
+  - version: "5.0.0"
     surface: flat:mlb_statcast
     title: "Baseball Savant park factors: counts and indexes are numbers, not text"
     note: >-
       `mlb_statcast_leaderboard_park_factors({ parsed: true })` returns `n_pa`, `index_*` and `key_*` year columns as numbers (they were text, as the page writes them); an empty cell is `null`. Mirrors sdv-py #1879. Ids and raw mode are unchanged.
     changelog_anchor: baseball-savant-park-factors-counts-and-indexes-are-numbers-not-text
-  - version: Unreleased
+  - version: "5.0.0"
     surface: hockeytech
     title: "HockeyTech play-by-play: `x_coord` and `y_coord` are rink feet"
     note: >-
       `x_coord` / `y_coord` are feet from center ice (-100 to 100, -42.5 to 42.5), not 600x300 canvas pixels; the pixels are `x_coord_original` / `y_coord_original`. `parse_pbp` alone still gives pixels.
     changelog_anchor: hockeytech-play-by-play-x_coord-and-y_coord-are-rink-feet
-  - version: Unreleased
+  - version: "5.0.0"
     surface: hockeytech
     title: "HockeyTech play-by-play: `clock` at whole minutes, later overtimes, and null meta ids"
     note: >-
       3:00 into a period reads `17:00` (was `16:00`); `sec_from_start`, `power_play` and `short_handed` are right from the third overtime on; an `"OT1"` play gets its on-ice players and counts in `<league>_game_corsi`; `home_team_id`, `away_team_id` and `game_season_id` are `null`, not `""`, without a game summary; a player id of `0` is `null`.
     changelog_anchor: hockeytech-play-by-play-clock-at-whole-minutes-later-overtimes-and-null-meta-ids
-  - version: Unreleased
+  - version: "5.0.0"
     surface: hockeytech
     title: "HockeyTech play-by-play: penalty shots, shootouts, blockers and second players are filled"
     note: >-
       `penaltyshot` and `shootout` rows carry the shooter, team, goalie and `goal` (they were null), so count goals with `event === "goal"`. `player_two_*` is the blocker, the visiting faceoff player or the player hit.
     changelog_anchor: hockeytech-play-by-play-penalty-shots-shootouts-blockers-and-second-players-are-filled
-  - version: Unreleased
+  - version: "5.0.0"
     surface: hockeytech
     title: "`resolveSeasonId('pwhl')` rejects with the fetch error when the seasons feed fails"
     note: >-
       For a season the built-in table lacks, a failed seasons feed rejects with its own error (`AssetFetchError`, or `NoDataError` for a 404), not `No pwhl season for ...`. A season it has still resolves, with a process warning. A 400 or 422 rejects with `InvalidParameterError` for every season.
     changelog_anchor: resolveseasonidpwhl-rejects-with-the-fetch-error-when-the-seasons-feed-fails
+  - version: "5.0.0"
+    surface: flat:yahoo
+    title: "`yahoo_editorial_boxscore` and `yahoo_editorial_scoreboard` are removed"
+    note: >-
+      Yahoo switched the feed off on 2026-11-20, so every call already failed. For a score use `yahoo_scoreboard_game` with the ids from `yahoo_league_game_ids_by_date`; the raw `yahoo_playbook_boxscore` payload has up to 12 headline stats a player.
+    changelog_anchor: yahoo_editorial_boxscore-and-yahoo_editorial_scoreboard-are-removed
+  - version: "5.0.0"
+    surface: [flat:nba_stats, flat:wnba_stats]
+    title: "NBA and WNBA Stats season and career highs parsed: the column is `stat_value`, not `stats_value`"
+    note: >-
+      In the `SeasonHighs` and `CareerHighs` tables of `playercareerstats` and `playerprofilev2` (sdv-py #1434). Read `row.stat_value` where you read `row.stats_value`. Raw mode is unchanged.
+    changelog_anchor: nba-and-wnba-stats-season-and-career-highs-parsed-the-column-is-stat_value-not-stats_value
+  - version: "5.0.0"
+    surface: [espn, legacy]
+    title: "CFB and NFL calls with a `week` send the regular season"
+    note: >-
+      The CDN schedule and scoreboard with a `week`, and `espnCfbCdnRankings` and `sdv.cfb.getRankings` with a week or a season, send season type 2 unless you pass another (sdv-py #1760). For the bowls or the final poll pass `season_type: 3` (`getRankings`: `seasontype: 3`) with `week: 1`.
+    changelog_anchor: cfb-and-nfl-calls-with-a-week-send-the-regular-season
+  - version: "5.0.0"
+    surface: loaders
+    title: "`load_cfb_pbp`: `yds_penalty` is a number, not text"
+    note: >-
+      The republished release holds it as an integer in every season (sdv-py #1544), so the row type is `number | bigint | null`, not `string | null`.
+    changelog_anchor: load_cfb_pbp-yds_penalty-is-a-number-not-text
+  - version: "5.0.0"
+    surface: loaders
+    title: "Six columns of three loader row types are retyped"
+    note: >-
+      TypeScript only. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are text, and `series` and `series_success` may be `bigint`. `LoadCfbModelPbpRow`: `sequenceNumber` is a number or `bigint`, not text. `LoadPwhlRostersRow`: `jersey_number` may be `bigint`.
+    changelog_anchor: six-columns-of-three-loader-row-types-are-retyped
+  - version: "5.0.0"
+    surface: flat:sports247_site_pages
+    title: "247Sports site pages parsed: jerseys, colors and postal codes are text"
+    note: >-
+      Columns ending in `jersey`, `color` or `postal_code`, and any zero-padded column, stay text (they were numbers when every value was numeric), and a (0, 0) location is `null` (sdv-py #928). Raw mode is unchanged.
+    changelog_anchor: 247sports-site-pages-parsed-jerseys-colors-and-postal-codes-are-text
+  - version: "5.0.0"
+    surface: espn
+    title: "Cricket defaults to the IPL, and `espn_<league>_player_awards` returns every award"
+    note: >-
+      `sdv.cricket` wrappers send `league: '8048'` (the default was a soccer slug). `player_awards` sends a `limit` of 500 by default, so it returns every award, not the first 25.
+    changelog_anchor: cricket-defaults-to-the-ipl-and-espn_league_player_awards-returns-every-award
+  - version: "5.0.0"
+    surface: [flat:mlb_statcast, flat:torvik, flat:bart_wbb]
+    title: "Baseball Savant and Torvik calls reject when the site answers with an error page"
+    note: >-
+      An HTML page from a CSV or JSON endpoint rejects with `AssetFetchError`; it used to come back as text, or as `[]` when parsed.
+    changelog_anchor: baseball-savant-and-torvik-calls-reject-when-the-site-answers-with-an-error-page
+  - version: "5.0.0"
+    surface: [espn, flat:fox, flat:mls_api]
+    title: 'Boolean query params read text: `"false"` is false, and other text rejects'
+    note: >-
+      `{ active: "false" }` sends `false` (any non-empty text sent `true`), and text other than true, false, 1 or 0 rejects the call.
+    changelog_anchor: boolean-query-params-read-text-false-is-false-and-other-text-rejects
