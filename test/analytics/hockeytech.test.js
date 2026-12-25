@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import sdv from '../../dist/index.js';
 import { configure, resetConfig } from '../../dist/core/config.js';
-import { AssetFetchError } from '../../dist/core/errors.js';
+import { AssetFetchError, InvalidParameterError, NoDataError } from '../../dist/core/errors.js';
 import { HOCKEYTECH_LEAGUES, resolveSeasonId, stripJsonp } from '../../dist/core/hockeytech_runtime.js';
 import * as FLAT from '../../dist/generated/flat/hockeytech.js';
 import * as A from '../../dist/analytics/hockeytech.js';
@@ -332,16 +332,19 @@ describe('hockeytech client + registry vs the oracle', () => {
   it('otPeriodLength of every league', () => {
     Object.fromEntries(Object.entries(HOCKEYTECH_LEAGUES).map(([lg, c]) => [lg, c.otPeriodLength])).should.eql(O.ot_period_length);
   });
-  it('resolveSeasonId("pwhl") when the seasons fetch fails: a warned table answer, or the fetch error', async () => {
-    configure({ retries: 0, transport: async (req) => ({ status: 200, headers: {}, data: '<html>oops</html>', url: req.url }) });
+  it('resolveSeasonId("pwhl") when the seasons fetch fails: a warned table answer, or the fetch error (a 400 / 422 always)', async () => {
+    let http;
+    configure({ retries: 0, transport: async (req) => ({ status: http, headers: {}, data: '<html>oops</html>', url: req.url }) });
+    const ERRORS = { AssetFetchError, NoDataError, ValueError: InvalidParameterError }; // py name -> JS class
     const warned = [];
     const onWarning = (w) => warned.push(w.code);
     process.on('warning', onWarning);
     try {
-      for (const { season, gameType, season_id, error, warnings } of O.resolve_pwhl_failed_fetch) {
+      for (const { status, season, gameType, season_id, error, warnings } of O.resolve_pwhl_failed_fetch) {
+        http = status;
         warned.length = 0;
         const got = resolveSeasonId('pwhl', { season, gameType });
-        if (error) await got.should.be.rejectedWith(AssetFetchError);
+        if (error) await got.should.be.rejectedWith(ERRORS[error]);
         else (await got).should.equal(season_id);
         await new Promise((r) => setImmediate(r)); // warnings are emitted on the next tick
         warned.should.eql(warnings.map(() => 'SDV_HOCKEYTECH_SEASON_FALLBACK'));

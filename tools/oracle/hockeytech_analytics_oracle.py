@@ -27,14 +27,15 @@ import gzip
 import json
 import math
 import sys
+import time
 import warnings
 from pathlib import Path
 
 import polars as pl
+import requests
 
 import sportsdataverse.hockeytech._client as HC
 import sportsdataverse.hockeytech._family as F
-from sportsdataverse.errors import AssetFetchError
 from sportsdataverse.hockeytech import _analytics as A
 from sportsdataverse.hockeytech import _leagues as L
 from sportsdataverse.hockeytech import _parsers as P
@@ -189,13 +190,25 @@ C["strip_jsonp"] = {"in": JSONP, "out": [HC._strip_jsonp(t) for t in JSONP]}
 C["ot_period_length"] = {code: cfg.ot_period_length for code, cfg in L.LEAGUES.items()}
 
 
-def failed_fetch(league):
-    raise AssetFetchError("seasons feed down")
+def answer(status):
+    """Answer every request with this status and an HTML body; nothing leaves the process."""
+
+    def send(self, request, **kwargs):
+        res = requests.Response()
+        res.status_code, res._content, res.url = status, b"<html>oops</html>", request.url
+        return res
+
+    requests.Session.send = send
 
 
-L._fetch_seasons_raw = failed_fetch
+time.sleep = lambda _: None  # no retry waits
 C["resolve_pwhl_failed_fetch"] = []
-for season, kind in [(2025, "regular"), (2026, "playoffs"), (2019, "regular"), (2027, "playoffs")]:
+for status, season, kind in [
+    (status, *want)
+    for status in (200, 500, 404, 400, 422)
+    for want in [(2025, "regular"), (2026, "playoffs"), (2019, "regular"), (2027, "playoffs")]
+]:
+    answer(status)
     with warnings.catch_warnings(record=True) as seen:
         warnings.simplefilter("always")
         try:
@@ -203,7 +216,9 @@ for season, kind in [(2025, "regular"), (2026, "playoffs"), (2019, "regular"), (
         except Exception as e:
             got = {"error": type(e).__name__}
     got["warnings"] = [w.category.__name__ for w in seen]
-    C["resolve_pwhl_failed_fetch"].append({"season": season, "gameType": kind, **got})
+    C["resolve_pwhl_failed_fetch"].append(
+        {"status": status, "season": season, "gameType": kind, **got}
+    )
 
 # --- synthetic edge cases ---------------------------------------------------
 SH_SCHEMA = {

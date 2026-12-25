@@ -106,6 +106,7 @@ _Mirrors sdv-py_
 
 - **HockeyTech:** in `<league>_pbp`, `hockeytech_enriched_pbp`, `enrich_pbp` and `add_clock_columns`, `clock` was a minute low for a play on a whole minute: 3:00 into a period read `16:00` and is `17:00`; 20:00 read `-1:00` and is `0:00`.
 - **HockeyTech:** `sec_from_start` counts every overtime. A play in the third or a later overtime (period 6 and up) used to count from its own period's start (0:42 of the third overtime was 42, now 6042). A period sent as `"OT1"` reads as period 4.
+- **HockeyTech:** a play whose period is sent as `"OT1"` or `"OT2"`, as sdv-py documents for overtime goals, gets its `on_ice_home` and `on_ice_away` from the shift chart; they were `null`. So `corsi_fenwick_on_ice` and `<league>_game_corsi` count it, and `corsi_*`, `fenwick_*` and `corsi_for_per60` change for such a game. A game whose periods are all numbers does not change.
 - **HockeyTech:** `home_team_id`, `away_team_id` and `game_season_id` are `null` when the game summary is missing, blank or not a number; they were `""` or the feed's text. `corsi_fenwick_on_ice` and `<league>_game_corsi` skip a play whose home team is unknown; a blank one counted every shot as the visitor's.
 - **HockeyTech:** a player id of `0` (the feed's "nobody", as on a bench minor) is `null` in the player and goalie id columns, and an empty `{}` event record gives no row.
 
@@ -120,7 +121,7 @@ _Mirrors sdv-py #1860 and #1889_
 
 _Mirrors sdv-py_
 
-- **HockeyTech:** `resolveSeasonId('pwhl', ...)` and `hockeytech_resolve_season_id` still answer from the built-in season table when the seasons feed fails, and now emit a `SDV_HOCKEYTECH_SEASON_FALLBACK` process warning. For a season the table lacks they reject with the feed's own error (`AssetFetchError`), not `No pwhl season for ...`: the season may exist, the feed did not say. Other leagues are unchanged.
+- **HockeyTech:** `resolveSeasonId('pwhl', ...)` and `hockeytech_resolve_season_id` still answer from the built-in season table when the seasons feed fails, and now emit a `SDV_HOCKEYTECH_SEASON_FALLBACK` process warning. For a season the table lacks they reject with the feed's own error, not `No pwhl season for ...`: `AssetFetchError` for an outage or an unreadable body, `NoDataError` for a 404. A 400 or 422 rejects with `InvalidParameterError` for every season, in the table or not. Other leagues are unchanged.
 
 ### Changed
 

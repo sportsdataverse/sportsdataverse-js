@@ -319,7 +319,7 @@ entries:
     surface: hockeytech
     title: "HockeyTech play-by-play: `clock` at whole minutes, later overtimes, and null meta ids"
     note: >-
-      3:00 into a period reads `17:00` (was `16:00`); `sec_from_start` is right from the third overtime on; `home_team_id`, `away_team_id` and `game_season_id` are `null`, not `""`, without a game summary; a player id of `0` is `null`.
+      3:00 into a period reads `17:00` (was `16:00`); `sec_from_start` is right from the third overtime on; an `"OT1"` play gets its on-ice players and counts in `<league>_game_corsi`; `home_team_id`, `away_team_id` and `game_season_id` are `null`, not `""`, without a game summary; a player id of `0` is `null`.
     changelog_anchor: hockeytech-play-by-play-clock-at-whole-minutes-later-overtimes-and-null-meta-ids
   - version: Unreleased
     surface: hockeytech
@@ -331,5 +331,5 @@ entries:
     surface: hockeytech
     title: "`resolveSeasonId('pwhl')` rejects with the fetch error when the seasons feed fails"
     note: >-
-      For a season the built-in table lacks, a failed seasons feed rejects with `AssetFetchError`, not `No pwhl season for ...`. A season it has still resolves, with a process warning.
+      For a season the built-in table lacks, a failed seasons feed rejects with its own error (`AssetFetchError`, or `NoDataError` for a 404), not `No pwhl season for ...`. A season it has still resolves, with a process warning. A 400 or 422 rejects with `InvalidParameterError` for every season.
     changelog_anchor: resolveseasonidpwhl-rejects-with-the-fetch-error-when-the-seasons-feed-fails

@@ -12,7 +12,7 @@
 // (src/leagues/_make_flat.ts).
 
 import { parse_hockeytech_seasons } from "../parsers/hockeytech.js";
-import { AssetFetchError, NoDataError, SdvError } from "./errors.js";
+import { AssetFetchError, InvalidParameterError, NoDataError, SdvError } from "./errors.js";
 import { request } from "./request.js";
 
 /** A HockeyTech league's web-client defaults (public, shipped in each site's JS). */
@@ -352,7 +352,7 @@ export async function mostRecentHockeytechSeason(league: string): Promise<number
  * Resolve an end-year `season` (e.g. 2025) to the integer HockeyTech `season_id`
  * — py `resolve_season_id`. An explicit `seasonId` short-circuits. PWHL falls
  * back to a hardcoded table if the live feed lacks the season, or if the feed fails (with a
- * `UserWarning` naming the failure; a season the table lacks rethrows the fetch error).
+ * `UserWarning` naming the failure; a season the table lacks, or a 400 / 422, rethrows the error).
  * Anything else unresolved throws.
  *
  * Of the rows with that `season_yr` and `game_type_label`, regular and playoff lookups drop
@@ -382,8 +382,8 @@ export async function resolveSeasonId(
   try {
     rows = await hockeytechSeasonId(league);
   } catch (err) {
-    // A failed fetch stays a failed fetch, never "no such season".
-    if (fallbackId === undefined || !(err instanceof SdvError)) throw err;
+    // A failed fetch stays a failed fetch, never "no such season". A 400 / 422 is our bad request, not an outage.
+    if (fallbackId === undefined || err instanceof InvalidParameterError || !(err instanceof SdvError)) throw err;
     if (typeof process !== "undefined" && process.emitWarning) {
       process.emitWarning(
         `HockeyTech pwhl: the seasons feed failed (${err.name}: ${err.message}); season_id ${fallbackId} for ` +
