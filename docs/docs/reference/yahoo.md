@@ -5,10 +5,12 @@ sidebar_position: 59
 toc_max_heading_level: 2
 ---
 
-:::danger Breaking in Unreleased
+:::danger Breaking in 5.0.0
 
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
 - **Yahoo tennis and golf tournament calls parsed: matches and events, not wrapper rows** — One row per match for `yahoo_tennis_matches_by_date`, `yahoo_tennis_tournament` and `yahoo_tennis_tournaments_by_date` (they gave one row per tournament, matches as JSON text), and the tournament itself for `yahoo_playbook_golf_tournament` (it gave a stat definition). Mirrors sdv-py #1879 and #1881. Raw mode is unchanged. ([changelog](/CHANGELOG#yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows))
+- **Yahoo college football odds parsed: one row per game** — `yahoo_playbook_league_odds({ league: 'ncaaf' })` gives one row per game, like the other leagues (it gave one row with every game as JSON text). Raw mode is unchanged. ([changelog](/CHANGELOG#yahoo-college-football-odds-parsed-one-row-per-game))
+- **`yahoo_editorial_boxscore` and `yahoo_editorial_scoreboard` are removed** — Yahoo switched the feed off on 2026-11-20, so every call already failed. For a score use `yahoo_scoreboard_game` with the ids from `yahoo_league_game_ids_by_date`; the raw `yahoo_playbook_boxscore` payload has up to 12 headline stats a player. ([changelog](/CHANGELOG#yahoo_editorial_boxscore-and-yahoo_editorial_scoreboard-are-removed))
 
 :::
 
@@ -30,7 +32,7 @@ toc_max_heading_level: 2
 
 - **namespace:** `sdv.yahoo` *(standalone — not an ESPN league)*
 - **families:** Yahoo Sports (scores), Yahoo Sports
-- **wrappers:** 109 native
+- **wrappers:** 107 native
 
 `yahoo` is a cross-sport provider namespace (no ESPN `{sport}`/`{league}` nesting). Every method is exposed under BOTH its snake_case name (`<family>_<endpoint>`, py/R parity) and a camelCase canonical name (`<family><Endpoint>`) on `sdv.yahoo`. Pass `{ parsed: true }` to any endpoint to get tidy rows instead of raw JSON.
 
@@ -218,14 +220,12 @@ Flat (non-ESPN) wrappers for the Yahoo Sports stats API. Host: `https://graphite
 | `yahoo_betting_disclaimer` / `yahooBettingDisclaimer` *(was `yahoo_shangrila_betting_disclaimer`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/bettingDisclaimer` | — | `betting_disclaimer_id` → `bettingDisclaimerId` | `parse_yahoo_list` | — |
 | `yahoo_combat_event_fights` / `yahooCombatEventFights` *(was `yahoo_shangrila_combat_event_fights`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/combatEventFights` | — | `event_group_id` → `eventGroupId`, `season`, `league` | `parse_yahoo_list` | — |
 | `yahoo_combat_schedule` / `yahooCombatSchedule` *(was `yahoo_shangrila_combat_schedule`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/combatSchedule` | — | `season`, `league` | `parse_yahoo_list` | — |
-| `yahoo_common_pills` / `yahooCommonPills` *(was `yahoo_shangrila_common_pills`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/common/pills` | — | `add_team_logos` → `addTeamLogos`, `date`, `team_ids` → `teamIds` | `parse_yahoo_list` | — |
-| `yahoo_consensus_rankings_php` / `yahooConsensusRankingsPhp` *(was `yahoo_shangrila_consensus_rankings_php`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/consensus-rankings.php` | — | `sport`, `position`, `filters`, `experts`, `scoring`, `type` | `parse_yahoo_list` | — |
+| `yahoo_common_pills` / `yahooCommonPills` *(was `yahoo_shangrila_common_pills`)* — **deprecated:** Yahoo answers HTTP 404 for ``common/pills`` (2026-12-23 and 2026-12-26). | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/common/pills` | — | `add_team_logos` → `addTeamLogos`, `date`, `team_ids` → `teamIds` | `parse_yahoo_list` | — |
+| `yahoo_consensus_rankings_php` / `yahooConsensusRankingsPhp` *(was `yahoo_shangrila_consensus_rankings_php`)* — **deprecated:** Yahoo answers HTTP 400, ``Unknown Query: consensus-rankings.php`` (2026-12-23 and 2026-12-26). | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/consensus-rankings.php` | — | `sport`, `position`, `filters`, `experts`, `scoring`, `type` | `parse_yahoo_list` | — |
 | `yahoo_draft` / `yahooDraft` *(was `yahoo_shangrila_draft`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/draft` | — | `league`, `season` | `parse_yahoo_list` | — |
 | `yahoo_draft_prospects` / `yahooDraftProspects` *(was `yahoo_shangrila_draft_prospects`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/draftProspects` | — | `league`, `season`, `image_height` → `imageHeight`, `image_width` → `imageWidth` | `parse_yahoo_list` | — |
 | `yahoo_driver_results` / `yahooDriverResults` *(was `yahoo_shangrila_driver_results`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/driverResults` | — | `player_id` → `playerId`, `season` | `parse_yahoo_list` | — |
 | `yahoo_driver_splits` / `yahooDriverSplits` *(was `yahoo_shangrila_driver_splits`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/driverSplits` | — | `player_id` → `playerId` | `parse_yahoo_list` | — |
-| `yahoo_editorial_boxscore` / `yahooEditorialBoxscore` — **deprecated:** Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0. | `https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}` | `game_id`\* | `v`, `polling` | `parse_yahoo_scores_boxscore` | — |
-| `yahoo_editorial_scoreboard` / `yahooEditorialScoreboard` — **deprecated:** Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0. | `https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard` | — | `leagues`, `week`, `season`, `conferences`, `count`, `v` | `parse_yahoo_scores_scoreboard` | — |
 | `yahoo_featured_game_ids` / `yahooFeaturedGameIds` *(was `yahoo_shangrila_featured_game_ids`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/featuredGameIds` | — | — | `parse_yahoo_list` | — |
 | `yahoo_game_prop_bets` / `yahooGamePropBets` *(was `yahoo_shangrila_game_prop_bets`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/gamePropBets` | — | `game_id` → `gameId` | `parse_yahoo_list` | — |
 | `yahoo_game_stats_leaders` / `yahooGameStatsLeaders` *(was `yahoo_shangrila_game_stats_leaders`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/gameStatsLeaders` | — | `game_id` → `gameId`, `season`, `season_phases` → `seasonPhases`, `qualified`, `count`, `is_pregame` → `isPregame`, `team_image_height` → `teamImageHeight`, `team_image_width` → `teamImageWidth`, `player_image_height` → `playerImageHeight`, `player_image_width` → `playerImageWidth`, `baseball_leader_sort_stat0` → `baseballLeaderSortStat0`, `baseball_leader_sort_stat1` → `baseballLeaderSortStat1`, `baseball_leader_sort_stat2` → `baseballLeaderSortStat2`, `baseball_leader_sort_stat3` → `baseballLeaderSortStat3`, `baseball_leader_sort_stat4` → `baseballLeaderSortStat4`, `baseball_leader_stat_ids0` → `baseballLeaderStatIds0`, `baseball_leader_stat_ids1` → `baseballLeaderStatIds1`, `baseball_leader_stat_ids2` → `baseballLeaderStatIds2`, `baseball_leader_stat_ids3` → `baseballLeaderStatIds3`, `baseball_leader_stat_ids4` → `baseballLeaderStatIds4`, `baseball_player_stat_ids0` → `baseballPlayerStatIds0`, `baseball_player_stat_ids1` → `baseballPlayerStatIds1`, `baseball_team_sort_stat0` → `baseballTeamSortStat0`, `baseball_team_sort_stat1` → `baseballTeamSortStat1`, `baseball_team_sort_stat2` → `baseballTeamSortStat2`, `baseball_team_sort_stat3` → `baseballTeamSortStat3`, `baseball_team_sort_stat4` → `baseballTeamSortStat4`, `baseball_team_sort_stat5` → `baseballTeamSortStat5`, `baseball_team_sort_stat6` → `baseballTeamSortStat6`, `baseball_team_sort_stat7` → `baseballTeamSortStat7`, `baseball_team_sort_stat8` → `baseballTeamSortStat8`, `baseball_team_sort_stat9` → `baseballTeamSortStat9`, `baseball_team_sort_stat10` → `baseballTeamSortStat10`, `baseball_team_sort_stat11` → `baseballTeamSortStat11`, `baseball_team_stat_ids0` → `baseballTeamStatIds0`, `baseball_team_stat_ids1` → `baseballTeamStatIds1`, `baseball_team_stat_ids2` → `baseballTeamStatIds2`, `baseball_team_stat_ids3` → `baseballTeamStatIds3`, `baseball_team_stat_ids4` → `baseballTeamStatIds4`, `baseball_team_stat_ids5` → `baseballTeamStatIds5`, `baseball_team_stat_ids6` → `baseballTeamStatIds6`, `baseball_team_stat_ids7` → `baseballTeamStatIds7`, `baseball_team_stat_ids8` → `baseballTeamStatIds8`, `baseball_team_stat_ids9` → `baseballTeamStatIds9`, `baseball_team_stat_ids10` → `baseballTeamStatIds10`, `baseball_team_stat_ids11` → `baseballTeamStatIds11`, `basketball_leader_sort_stat0` → `basketballLeaderSortStat0`, `basketball_leader_sort_stat1` → `basketballLeaderSortStat1`, `basketball_leader_sort_stat2` → `basketballLeaderSortStat2`, `basketball_leader_sort_stat3` → `basketballLeaderSortStat3`, `basketball_leader_sort_stat4` → `basketballLeaderSortStat4`, `basketball_leader_stat_ids0` → `basketballLeaderStatIds0`, `basketball_leader_stat_ids1` → `basketballLeaderStatIds1`, `basketball_leader_stat_ids2` → `basketballLeaderStatIds2`, `basketball_leader_stat_ids3` → `basketballLeaderStatIds3`, `basketball_leader_stat_ids4` → `basketballLeaderStatIds4`, `basketball_player_stat_ids0` → `basketballPlayerStatIds0`, `basketball_team_sort_stat0` → `basketballTeamSortStat0`, `basketball_team_sort_stat1` → `basketballTeamSortStat1`, `basketball_team_sort_stat2` → `basketballTeamSortStat2`, `basketball_team_sort_stat3` → `basketballTeamSortStat3`, `basketball_team_sort_stat4` → `basketballTeamSortStat4`, `basketball_team_sort_stat5` → `basketballTeamSortStat5`, `basketball_team_sort_stat6` → `basketballTeamSortStat6`, `basketball_team_sort_stat7` → `basketballTeamSortStat7`, `basketball_team_sort_stat8` → `basketballTeamSortStat8`, `basketball_team_sort_stat9` → `basketballTeamSortStat9`, `basketball_team_stat_ids0` → `basketballTeamStatIds0`, `basketball_team_stat_ids1` → `basketballTeamStatIds1`, `basketball_team_stat_ids2` → `basketballTeamStatIds2`, `basketball_team_stat_ids3` → `basketballTeamStatIds3`, `basketball_team_stat_ids4` → `basketballTeamStatIds4`, `basketball_team_stat_ids5` → `basketballTeamStatIds5`, `basketball_team_stat_ids6` → `basketballTeamStatIds6`, `basketball_team_stat_ids7` → `basketballTeamStatIds7`, `basketball_team_stat_ids8` → `basketballTeamStatIds8`, `basketball_team_stat_ids9` → `basketballTeamStatIds9`, `football_leader_sort_stat0` → `footballLeaderSortStat0`, `football_leader_sort_stat1` → `footballLeaderSortStat1`, `football_leader_sort_stat2` → `footballLeaderSortStat2`, `football_leader_sort_stat3` → `footballLeaderSortStat3`, `football_leader_stat_ids0` → `footballLeaderStatIds0`, `football_leader_stat_ids1` → `footballLeaderStatIds1`, `football_leader_stat_ids2` → `footballLeaderStatIds2`, `football_leader_stat_ids3` → `footballLeaderStatIds3`, `football_player_stat_ids0` → `footballPlayerStatIds0`, `football_player_stat_ids1` → `footballPlayerStatIds1`, `football_player_stat_ids2` → `footballPlayerStatIds2`, `football_player_stat_ids3` → `footballPlayerStatIds3`, `football_player_stat_ids4` → `footballPlayerStatIds4`, `football_player_stat_ids5` → `footballPlayerStatIds5`, `football_player_stat_ids6` → `footballPlayerStatIds6`, `football_player_stat_ids7` → `footballPlayerStatIds7`, `football_team_sort_stat0` → `footballTeamSortStat0`, `football_team_sort_stat1` → `footballTeamSortStat1`, `football_team_sort_stat2` → `footballTeamSortStat2`, `football_team_sort_stat3` → `footballTeamSortStat3`, `football_team_sort_stat4` → `footballTeamSortStat4`, `football_team_sort_stat5` → `footballTeamSortStat5`, `football_team_sort_stat6` → `footballTeamSortStat6`, `football_team_sort_stat7` → `footballTeamSortStat7`, `football_team_sort_stat8` → `footballTeamSortStat8`, `football_team_sort_stat9` → `footballTeamSortStat9`, `football_team_sort_stat10` → `footballTeamSortStat10`, `football_team_sort_stat11` → `footballTeamSortStat11`, `football_team_stat_ids0` → `footballTeamStatIds0`, `football_team_stat_ids1` → `footballTeamStatIds1`, `football_team_stat_ids2` → `footballTeamStatIds2`, `football_team_stat_ids3` → `footballTeamStatIds3`, `football_team_stat_ids4` → `footballTeamStatIds4`, `football_team_stat_ids5` → `footballTeamStatIds5`, `football_team_stat_ids6` → `footballTeamStatIds6`, `football_team_stat_ids7` → `footballTeamStatIds7`, `football_team_stat_ids8` → `footballTeamStatIds8`, `football_team_stat_ids9` → `footballTeamStatIds9`, `football_team_stat_ids10` → `footballTeamStatIds10`, `football_team_stat_ids11` → `footballTeamStatIds11`, `hockey_leader_sort_stat0` → `hockeyLeaderSortStat0`, `hockey_leader_sort_stat1` → `hockeyLeaderSortStat1`, `hockey_leader_sort_stat2` → `hockeyLeaderSortStat2`, `hockey_leader_sort_stat3` → `hockeyLeaderSortStat3`, `hockey_leader_stat_ids0` → `hockeyLeaderStatIds0`, `hockey_leader_stat_ids1` → `hockeyLeaderStatIds1`, `hockey_leader_stat_ids2` → `hockeyLeaderStatIds2`, `hockey_leader_stat_ids3` → `hockeyLeaderStatIds3`, `hockey_player_stat_ids0` → `hockeyPlayerStatIds0`, `hockey_player_stat_ids1` → `hockeyPlayerStatIds1`, `hockey_player_stat_ids2` → `hockeyPlayerStatIds2`, `hockey_team_sort_stat0` → `hockeyTeamSortStat0`, `hockey_team_sort_stat1` → `hockeyTeamSortStat1`, `hockey_team_sort_stat2` → `hockeyTeamSortStat2`, `hockey_team_sort_stat3` → `hockeyTeamSortStat3`, `hockey_team_sort_stat4` → `hockeyTeamSortStat4`, `hockey_team_sort_stat5` → `hockeyTeamSortStat5`, `hockey_team_sort_stat6` → `hockeyTeamSortStat6`, `hockey_team_stat_ids0` → `hockeyTeamStatIds0`, `hockey_team_stat_ids1` → `hockeyTeamStatIds1`, `hockey_team_stat_ids2` → `hockeyTeamStatIds2`, `hockey_team_stat_ids3` → `hockeyTeamStatIds3`, `hockey_team_stat_ids4` → `hockeyTeamStatIds4`, `hockey_team_stat_ids5` → `hockeyTeamStatIds5`, `hockey_team_stat_ids6` → `hockeyTeamStatIds6`, `soccer_player_stat_ids0` → `soccerPlayerStatIds0`, `soccer_player_stat_ids1` → `soccerPlayerStatIds1`, `soccer_player_stat_ids2` → `soccerPlayerStatIds2`, `soccer_player_stat_ids3` → `soccerPlayerStatIds3`, `soccer_player_stat_ids4` → `soccerPlayerStatIds4`, `soccer_team_sort_stat0` → `soccerTeamSortStat0`, `soccer_team_sort_stat1` → `soccerTeamSortStat1`, `soccer_team_sort_stat2` → `soccerTeamSortStat2`, `soccer_team_sort_stat3` → `soccerTeamSortStat3`, `soccer_team_sort_stat4` → `soccerTeamSortStat4`, `soccer_team_sort_stat5` → `soccerTeamSortStat5`, `soccer_team_stat_ids0` → `soccerTeamStatIds0`, `soccer_team_stat_ids1` → `soccerTeamStatIds1`, `soccer_team_stat_ids2` → `soccerTeamStatIds2`, `soccer_team_stat_ids3` → `soccerTeamStatIds3`, `soccer_team_stat_ids4` → `soccerTeamStatIds4`, `soccer_team_stat_ids5` → `soccerTeamStatIds5` | `parse_yahoo_stats` | — |
@@ -266,7 +266,7 @@ Flat (non-ESPN) wrappers for the Yahoo Sports stats API. Host: `https://graphite
 | `yahoo_playbook_game` / `yahooPlaybookGame` *(was `yahoo_shangrila_playbook_game`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGame` | — | `game_id` → `gameId`, `image_height` → `imageHeight`, `image_width` → `imageWidth` | `parse_yahoo_list` | — |
 | `yahoo_playbook_game_odds_poll` / `yahooPlaybookGameOddsPoll` *(was `yahoo_shangrila_playbook_game_odds_poll`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGameOddsPoll` | — | `game_id` → `gameId`, `event_state` → `eventState` | `parse_yahoo_list` | — |
 | `yahoo_playbook_golf_tournament` / `yahooPlaybookGolfTournament` *(was `yahoo_shangrila_playbook_golf_tournament`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGolfTournament` | — | `game_id` → `gameId`, `season`, `count`, `stat_ids` → `statIds`, `show_hole_results` → `showHoleResults` | `parse_yahoo_stats` | — |
-| `yahoo_playbook_league_odds` / `yahooPlaybookLeagueOdds` *(was `yahoo_shangrila_playbook_league_odds`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookLeagueOdds` | — | `league`, `dates`, `count`, `start_time_filter` → `startTimeFilter`, `range_start_date` → `rangeStartDate`, `range_end_date` → `rangeEndDate` | `parse_yahoo_list` | — |
+| `yahoo_playbook_league_odds` / `yahooPlaybookLeagueOdds` *(was `yahoo_shangrila_playbook_league_odds`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookLeagueOdds` | — | `league`, `dates`, `count`, `start_time_filter` → `startTimeFilter`, `range_start_date` → `rangeStartDate`, `range_end_date` → `rangeEndDate` | `parse_yahoo_league_odds` | — |
 | `yahoo_playbook_player` / `yahooPlaybookPlayer` *(was `yahoo_shangrila_playbook_player`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookPlayer` | — | `player_id` → `playerId`, `season_phases` → `seasonPhases` | `parse_yahoo_list` | — |
 | `yahoo_playbook_player_social_share` / `yahooPlaybookPlayerSocialShare` *(was `yahoo_shangrila_playbook_player_social_share`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookPlayerSocialShare` | — | `player_id` → `playerId` | `parse_yahoo_list` | — |
 | `yahoo_playbook_race` / `yahooPlaybookRace` *(was `yahoo_shangrila_playbook_race`)* | `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookRace` | — | `game_id` → `gameId`, `player_image_height` → `playerImageHeight`, `player_image_width` → `playerImageWidth` | `parse_yahoo_list` | — |
@@ -406,157 +406,6 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 |---|---|---|
 | `short_name` | character | Short name of the promotion, such as `UFC`. |
 | `full_name` | character | Yahoo's key for the league, such as `combat.l.ufc`. |
-
-_Rows are untyped `Row[]` (not parity-verified yet)._
-
-### Returns — `yahoo_editorial_boxscore` / `yahooEditorialBoxscore`
-
-| col_name | type | description |
-|---|---|---|
-| `entity_id` | character | Composite Yahoo id this editorial row was keyed under, surfaced from the collection map key (e.g., "ncaaf.g.202509200023" for a game, "ncaaf.t.29" for a team); always carried as Utf8. |
-| `sub_id` | character | Second-level key of an id-keyed editorial collection, present when one entity holds many sub-records — a play id, a scoring-play id, or a stat variation such as "ncaaf.stat_variation.2". |
-| `ncaaf_stat_type_102` | character | Value recorded for the "Completions" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.102, abbreviated "Comp"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_103` | character | Value recorded for the "Attempts" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.103, abbreviated "Att"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_105` | character | Value recorded for the "Yards" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.105, abbreviated "Yds"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_104` | character | Value recorded for the "Completion Percentage" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.104, abbreviated "Pct"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_106` | character | Value recorded for the "Yards per Attempt" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.106, abbreviated "Y/A"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_111` | character | Value recorded for the "Sacks" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.111, abbreviated "Sack"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_112` | character | Value recorded for the "Yards Lost" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.112, abbreviated "YdsL"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_108` | character | Value recorded for the "Touchdowns" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.108, abbreviated "TD"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_109` | character | Value recorded for the "Interceptions" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.109, abbreviated "Int"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_113` | character | Value recorded for the "QB Rating" statistic in Yahoo's Passing category (stat type ncaaf.stat_type.113, abbreviated "QBRat"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_202` | character | Value recorded for the "Rushes" statistic in Yahoo's Rushing category (stat type ncaaf.stat_type.202, abbreviated "Rush"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_203` | character | Value recorded for the "Yards" statistic in Yahoo's Rushing category (stat type ncaaf.stat_type.203, abbreviated "Yds"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_205` | character | Value recorded for the "Average" statistic in Yahoo's Rushing category (stat type ncaaf.stat_type.205, abbreviated "Avg"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_206` | character | Value recorded for the "Longest" statistic in Yahoo's Rushing category (stat type ncaaf.stat_type.206, abbreviated "Long"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_207` | character | Value recorded for the "Touchdowns" statistic in Yahoo's Rushing category (stat type ncaaf.stat_type.207, abbreviated "TD"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_411` | character | Value recorded for the "Extra Points Made" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.411, abbreviated "XPM"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_412` | character | Value recorded for the "Extra Points Attempted" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.412, abbreviated "XPA"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_407` | character | Value recorded for the "Total Made" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.407, abbreviated "FGM"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_408` | character | Value recorded for the "Total Attempted" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.408, abbreviated "FGA"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_410` | character | Value recorded for the "Long" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.410, abbreviated "Long"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_409` | character | Value recorded for the "Percent" statistic in Yahoo's Kicking category (stat type ncaaf.stat_type.409, abbreviated "Pct"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_502` | character | Value recorded for the "Kickoff Returns" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.502, abbreviated "KR"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_503` | character | Value recorded for the "Yards" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.503, abbreviated "Yds"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_505` | character | Value recorded for the "Average" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.505, abbreviated "Avg"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_506` | character | Value recorded for the "Longest" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.506, abbreviated "Long"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_507` | character | Value recorded for the "Touchdowns" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.507, abbreviated "TD"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_508` | character | Value recorded for the "Punt Returns" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.508, abbreviated "PR"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_509` | character | Value recorded for the "Yards" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.509, abbreviated "Yds"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_511` | character | Value recorded for the "Average" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.511, abbreviated "Avg"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_512` | character | Value recorded for the "Longest" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.512, abbreviated "Long"), for the player or team on this boxscore row. |
-| `ncaaf_stat_type_513` | character | Value recorded for the "Touchdowns" statistic in Yahoo's Returns category (stat type ncaaf.stat_type.513, abbreviated "TD"), for the player or team on this boxscore row. |
-
-_Rows are untyped `Row[]` (not parity-verified yet)._
-
-### Returns — `yahoo_editorial_scoreboard` / `yahooEditorialScoreboard`
-
-| col_name | type | description |
-|---|---|---|
-| `entity_id` | character | Composite Yahoo id this editorial row was keyed under, surfaced from the collection map key (e.g., "ncaaf.g.202509200023" for a game, "ncaaf.t.29" for a team); always carried as Utf8. |
-| `gameid` | character | Date-encoded Yahoo composite game id for this row (e.g., "ncaaf.g.202509200023"). |
-| `global_gameid` | character | Yahoo cross-provider game id, distinct from the date-encoded gameid (e.g., "ncaaf.g.13556882"). |
-| `start_time` | character |  |
-| `is_time_tba` | logical | Flag indicating that the scheduled start time has not yet been announced. |
-| `season_phase_id` | character | Identifier of the season phase the game falls in (e.g., "season.phase.season"). |
-| `game_type` | character |  |
-| `winning_team_id` | character | Composite Yahoo team id of the side that won the game (e.g., "ncaaf.t.29"). |
-| `is_rank_upset` | character | Flag indicating that the lower-ranked side won, judged against the teams' poll rankings. |
-| `is_spread_upset` | character | Flag indicating that the winning side was the betting underdog against the closing spread. |
-| `outcome_type` | character | Outcome classification for a completed game (e.g., "outcome.type.won", "outcome.type.tied"). |
-| `home_team_id` | character | Home team ESPN id. |
-| `away_team_id` | character | Away team ESPN id. |
-| `week_number` | character |  |
-| `sportacular_url` | character | Deep link into the Yahoo Sportacular mobile app for this game (a "ysportacular://" URL). |
-| `status_display_name` | character | Short game or event status as shown on the scoreboard (e.g., "Final", "12:00 pm ET"). |
-| `status_description` | character |  |
-| `status_type` | character |  |
-| `total_away_points` | character | Points scored by the away team in the game. |
-| `current_period_id` | character | Ordinal number of the period currently in progress, counting from 1. |
-| `total_home_points` | character | Points scored by the home team in the game. |
-| `total_away_shootout_points` | character | Shootout goals converted by the away team, populated only for sports that break ties by shootout. |
-| `total_home_shootout_points` | character | Shootout goals converted by the home team, populated only for sports that break ties by shootout. |
-| `home_team_stats` | character | JSON-encoded team-stat block for the home team, populated once the game is under way. |
-| `away_team_stats` | character | JSON-encoded team-stat block for the away team, populated once the game is under way. |
-| `game_period_balls` | character | Balls in the count for the at-bat in progress; baseball only. |
-| `game_period_strikes` | character | Strikes in the count for the at-bat in progress; baseball only. |
-| `game_period_outs` | character | Outs recorded so far in the current half-inning; baseball only. |
-| `yards_to_endzone` | character | Distance from the current ball spot to the opponent's goal line, in yards. |
-| `start_yardline` | character |  |
-| `distance` | character |  |
-| `down` | character |  |
-| `team_in_possession` | character | Yahoo team id of the side currently in possession of the ball. |
-| `power_play_strength_home` | character | Number of skaters the home team has on the ice during special-teams play; hockey only. |
-| `power_play_strength_away` | character | Number of skaters the away team has on the ice during special-teams play; hockey only. |
-| `game_time_elapsed` | character | Playing time elapsed in the game, in seconds. |
-| `game_time_elapsed_display` | character | Playing time elapsed formatted for display (e.g., "67:12"), used by sports whose clock counts up. |
-| `inning_status` | character | Half-inning indicator for a game in progress (e.g., "Top", "Bottom"); baseball only. |
-| `away_timeouts` | character |  |
-| `home_timeouts` | character |  |
-| `is_halftime` | character | Flag indicating that the game is currently stopped at halftime. |
-| `minimum_periods` | character | Number of periods a game of this sport runs before overtime is required (4 for football, 9 for baseball). |
-| `game_periods` | character | JSON-encoded list of the game's period nodes, each carrying a period number and its display names. |
-| `baserunners` | character | JSON-encoded baserunner occupancy for the game in progress; baseball only. |
-| `season` | character |  |
-| `subleague` | character | Sub-league the game belongs to, for leagues split into constituent circuits. |
-| `subleague_display_name` | character | Display name of the sub-league the game belongs to. |
-| `agg_score` | character | Aggregate score across the legs of a two-leg tie, populated only for competitions decided on aggregate. |
-| `leg_number` | character | Ordinal of this leg within a multi-leg tie, counting from 1. |
-| `tv_coverage` | character | Network carrying the game, as a short broadcast abbreviation (e.g., "CBS", "ESPN"). |
-| `seatgeek_id` | character | SeatGeek performer or event identifier used to build the ticket-purchase link. |
-| `last_updated` | logical |  |
-| `teams` | character |  |
-| `play_by_play` | character | JSON-encoded list of the game's plays. |
-| `pitches` | character | JSON-encoded data-island pointer to the game's pitch-level feed; baseball only. |
-| `at_bat` | character | JSON-encoded data-island pointer to the game's current at-bat feed; baseball only. |
-| `penalty_summary` | character |  |
-| `scoring_summary` | character |  |
-| `stat_categories` | character | JSON-encoded pointer to the stat-category dictionary that groups this feed's statistics. |
-| `stadium` | character |  |
-| `stadium_id` | character |  |
-| `stadium_image` | character | JSON-encoded data-island pointer to the venue photograph used on the game page. |
-| `attendance` | character | Reported attendance at the game, as an integer count of people (e.g., 45310). |
-| `lineups` | character | JSON-encoded data-island pointer to the game's lineup collection. |
-| `top_performer` | character | JSON-encoded data-island pointer to the game's top-performing players. |
-| `players` | character |  |
-| `byline` | character |  |
-| `highlight` | character | JSON-encoded data-island pointer to the game's highlight video. |
-| `highlights` | character |  |
-| `live_video` | character | JSON-encoded data-island pointer to the live video stream for the game. |
-| `odds` | character | JSON-encoded data-island pointer to the game's odds collection. |
-| `current_players` | character | JSON-encoded data-island pointer to the players currently on the field, ice or court. |
-| `last_play` | character | JSON-encoded last play of the game. |
-| `series_type` | character | JSON-encoded data-island pointer to the kind of series the game belongs to. |
-| `series_status` | character | JSON-encoded data-island pointer to the current state of the series the game belongs to. |
-| `games` | character |  |
-| `series_games` | character | JSON-encoded data-island pointer to the games making up the series. |
-| `game_details` | character | JSON-encoded data-island pointer to supplementary detail notes for the game. |
-| `section_notes` | character | JSON-encoded data-island pointer to editorial section notes attached to the game page. |
-| `articles` | character | JSON-encoded data-island pointer to the editorial articles attached to the game. |
-| `tweets` | character | JSON-encoded data-island pointer to the social posts attached to the game page. |
-| `playoff_round` | character |  |
-| `media_stream` | character | JSON-encoded data-island pointer to the game's media-stream collection. |
-| `playoff_series_status` | character | JSON-encoded data-island pointer to the current state of the playoff series the game belongs to. |
-| `playoff_series_details` | character | JSON-encoded data-island pointer to detail about the playoff series the game belongs to. |
-| `drives` | character | JSON-encoded data-island pointer to the game's drive collection; football only. |
-| `user_teams_game` | character | JSON-encoded data-island pointer to the viewer's followed-team context for the game. |
-| `page_metadata` | character | JSON-encoded data-island pointer to the SEO and page metadata for the entity. |
-| `penalty_box` | character | JSON-encoded data-island pointer to the game's penalty-box feed; hockey only. |
-| `starting_pitchers` | character | JSON-encoded data-island pointer to the game's announced starting pitchers; baseball only. |
-| `unrestricted_streams` | character | JSON-encoded data-island pointer to the streams viewable without a subscription. |
-| `tv_details` | character | JSON-encoded list of broadcast entries for the game, each carrying a network abbreviation and full channel name (e.g., [\{"abbr": "NBC", "name": "NBC/Peacock"\}]). |
-| `away_seed` | character |  |
-| `home_seed` | character |  |
-| `navigation_links_tickets_url` | character | Affiliate ticket-purchase URL for the game, pointing at the SeatGeek marketplace. |
-| `navigation_links_boxscore_url` | character | Site-relative URL of the game's boxscore page on sports.yahoo.com. |
-| `navigation_links_match_page_url` | character | Site-relative URL of the game's match page on sports.yahoo.com. |
-| `navigation_links_league_home_url` | character | Site-relative URL of the league's home page on sports.yahoo.com. |
-| `navigation_links_league_scores_url` | character | Site-relative URL of the league's scoreboard page on sports.yahoo.com. |
-| `provider_coverage_score_update_frequency_in_minutes` | character | How often, in minutes, the data provider refreshes the score for this game. |
-| `provider_coverage_has_plays` | character | Flag indicating that the data provider supplies play-by-play for this game. |
-| `provider_coverage_has_stats` | character | Flag indicating that the data provider supplies box-score statistics for this game. |
-| `provider_coverage_has_extended_stats` | character | Flag indicating that the data provider supplies extended statistics beyond the standard box score. |
-| `provider_coverage_has_final_stats` | character | Flag indicating that the data provider has published final, official statistics for the game. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -721,7 +570,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | col_name | type | description |
 |---|---|---|
 | `display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
-| `full_name` | character | Yahoo's key for the league, such as `nfl`. |
+| `full_name` | character |  |
 | `name` | character |  |
 | `current_week` | numeric | Week number within the league's current season phase, counting from 1. |
 | `current_game_season_phase` | character | Season phase of the games the league feed is currently serving. |
@@ -855,7 +704,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_display_abbr` | character | Compact league abbreviation used in dense UI alongside the game. |
 | `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `league_short_name` | character |  |
-| `league_sport` | character | Sport the league belongs to (e.g., "football"). |
+| `league_sport` | character |  |
 | `league_alias` | character | JSON-encoded Yahoo alias object for the league, carrying its site URL and path. |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 | `away_team_id` | character |  |
@@ -868,12 +717,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_team_abbreviation` | character |  |
 | `away_team_location` | character |  |
 | `away_team_gametime_ticket_url` | character | Gametime affiliate ticket-purchase URL for the away team's games. |
-| `away_team_alias` | character | JSON-encoded Yahoo alias object for the away team, carrying its site URL and path. |
+| `away_team_alias` | character |  |
 | `away_team_nickname` | character | Nickname of the away team, such as `Dodgers`. |
 | `away_team_last_games` | character | JSON-encoded list of the away team's most recently completed games. |
-| `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
-| `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
-| `away_team_team_standings` | character | JSON-encoded standings node for the away team, carrying its record, position and streak. |
+| `away_team_team_logo_white` | character |  |
+| `away_team_team_logo` | character |  |
+| `away_team_team_standings` | character |  |
 | `away_team_rank_polls` | character | JSON-encoded list of the poll rankings the away team currently holds. |
 | `away_team_playoff_seeds` | character | JSON-encoded list of the away team's playoff-seed entries for the season. |
 | `home_team_id` | character |  |
@@ -886,12 +735,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_team_abbreviation` | character |  |
 | `home_team_location` | character |  |
 | `home_team_gametime_ticket_url` | character | Gametime affiliate ticket-purchase URL for the home team's games. |
-| `home_team_alias` | character | JSON-encoded Yahoo alias object for the home team, carrying its site URL and path. |
+| `home_team_alias` | character |  |
 | `home_team_nickname` | character |  |
 | `home_team_last_games` | character | JSON-encoded list of the home team's most recently completed games. |
-| `home_team_team_logo_white` | character | JSON-encoded image node for the home team's white knockout logo, used on dark backgrounds. |
-| `home_team_team_logo` | character | JSON-encoded image node for the home team's standard logo. |
-| `home_team_team_standings` | character | JSON-encoded standings node for the home team, carrying its record, position and streak. |
+| `home_team_team_logo_white` | character |  |
+| `home_team_team_logo` | character |  |
+| `home_team_team_standings` | character |  |
 | `home_team_rank_polls` | character | JSON-encoded list of the poll rankings the home team currently holds. |
 | `home_team_playoff_seeds` | character | JSON-encoded list of the home team's playoff-seed entries for the season. |
 | `away_score` | numeric |  |
@@ -1029,14 +878,14 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_team_active` | character | True when Yahoo lists the away team as an active franchise. |
 | `away_team_primary_color` | character | Primary brand color of the away team, as a hex RGB string without the leading hash. |
 | `away_team_secondary_color` | character | Secondary brand color of the away team, as a hex RGB string without the leading hash. |
-| `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
-| `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
+| `away_team_team_logo_white` | character |  |
+| `away_team_team_logo` | character |  |
 | `home_team_active` | character | True when Yahoo lists the home team as an active franchise. |
 | `home_team_primary_color` | character | Primary brand color of the home team, as a hex RGB string without the leading hash. |
 | `home_team_secondary_color` | character | Secondary brand color of the home team, as a hex RGB string without the leading hash. |
-| `home_team_team_logo_white` | character | JSON-encoded image node for the home team's white knockout logo, used on dark backgrounds. |
-| `home_team_team_logo` | character | JSON-encoded image node for the home team's standard logo. |
-| `league_league_logo` | character | JSON-encoded image node for the league's logo. |
+| `home_team_team_logo_white` | character |  |
+| `home_team_team_logo` | character |  |
+| `league_league_logo` | character |  |
 | `start_time` | character |  |
 | `start_date` | character |  |
 
@@ -1052,7 +901,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
 | `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `league_short_name` | character |  |
-| `league_sport` | character | Sport the league belongs to (e.g., "football"). |
+| `league_sport` | character |  |
 | `league_alias` | character | JSON-encoded Yahoo alias object for the league, carrying its site URL and path. |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 | `away_team_id` | character |  |
@@ -1063,12 +912,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_team_display_name` | character | Short name of the away team, such as `Chi Cubs`. |
 | `away_team_abbreviation` | character |  |
 | `away_team_location` | character |  |
-| `away_team_alias` | character | JSON-encoded Yahoo alias object for the away team, carrying its site URL and path. |
+| `away_team_alias` | character |  |
 | `away_team_nickname` | character | Nickname of the away team, such as `Dodgers`. |
 | `away_team_last_games` | character | JSON-encoded list of the away team's most recently completed games. |
-| `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
-| `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
-| `away_team_team_standings` | character | JSON-encoded standings node for the away team, carrying its record, position and streak. |
+| `away_team_team_logo_white` | character |  |
+| `away_team_team_logo` | character |  |
+| `away_team_team_standings` | character |  |
 | `away_team_players` | character | JSON-encoded roster of away-team players attached to the game. |
 | `away_team_rank_polls` | character | JSON-encoded list of the poll rankings the away team currently holds. |
 | `away_team_playoff_seeds` | character | JSON-encoded list of the away team's playoff-seed entries for the season. |
@@ -1080,12 +929,12 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `home_team_display_name` | character | Short name of the home team, such as `Chi Cubs`. |
 | `home_team_abbreviation` | character |  |
 | `home_team_location` | character |  |
-| `home_team_alias` | character | JSON-encoded Yahoo alias object for the home team, carrying its site URL and path. |
+| `home_team_alias` | character |  |
 | `home_team_nickname` | character |  |
 | `home_team_last_games` | character | JSON-encoded list of the home team's most recently completed games. |
-| `home_team_team_logo_white` | character | JSON-encoded image node for the home team's white knockout logo, used on dark backgrounds. |
-| `home_team_team_logo` | character | JSON-encoded image node for the home team's standard logo. |
-| `home_team_team_standings` | character | JSON-encoded standings node for the home team, carrying its record, position and streak. |
+| `home_team_team_logo_white` | character |  |
+| `home_team_team_logo` | character |  |
+| `home_team_team_standings` | character |  |
 | `home_team_players` | character | JSON-encoded roster of home-team players attached to the game. |
 | `home_team_rank_polls` | character | JSON-encoded list of the poll rankings the home team currently holds. |
 | `home_team_playoff_seeds` | character | JSON-encoded list of the home team's playoff-seed entries for the season. |
@@ -1176,10 +1025,77 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 | col_name | type | description |
 |---|---|---|
-| `ncaaf_games` | list | JSON-encoded list of NCAAF game nodes carrying the pick or odds distribution for the slate. |
-| `conferences` | list | JSON-encoded list of the league's conference nodes, each carrying an id, a name and its member teams. |
+| `game_id` | character |  |
+| `status` | character |  |
+| `status_display_name` | character | Short game or event status as shown on the scoreboard (e.g., "Final", "12:00 pm ET"). |
+| `display_name` | character |  |
+| `start_date` | character |  |
+| `start_time` | character |  |
+| `away_team_id` | character |  |
+| `home_team_id` | character |  |
+| `away_score` | integer |  |
+| `home_score` | integer |  |
+| `game_notes` | character |  |
+| `season` | integer |  |
+| `season_phase` | character | Phase of the season the game falls in (e.g., "season.phase.season"). |
+| `tournament_id` | character |  |
+| `winning_team_id` | character | Composite Yahoo team id of the side that won the game (e.g., "ncaaf.t.29"). |
+| `broadcast_channels` | character | JSON-encoded list of the channels broadcasting the event. |
+| `bets` | character | JSON-encoded list of the betting markets offered on the event (spread, moneyline and total). |
+| `league_name` | character |  |
+| `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
+| `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
+| `league_short_name` | character |  |
+| `league_sport_name` | character | Sport the league plays, such as `Baseball`. |
+| `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
+| `away_team_full_name` | character |  |
+| `away_team_team_id` | character | Yahoo composite team id of the away team (e.g., "ncaaf.t.29"). |
+| `away_team_primary_color` | character | Primary brand color of the away team, as a hex RGB string without the leading hash. |
+| `away_team_secondary_color` | character | Secondary brand color of the away team, as a hex RGB string without the leading hash. |
+| `away_team_display_name` | character | Short name of the away team, such as `Chi Cubs`. |
+| `away_team_abbreviation` | character |  |
+| `away_team_location` | character |  |
+| `away_team_team_logo_white_url` | character | Image URL of the away team's white logo, for dark backgrounds. |
+| `away_team_team_logo_url` | character | Image URL of the away team's standard logo. |
+| `away_team_team_standings_team_record_wins` | integer | Wins in the away team's standings record. |
+| `away_team_team_standings_team_record_games_played` | integer | Games the away team has played in the standings' season. |
+| `away_team_team_standings_team_record_ties` | integer | Ties in the away team's standings record; null in a sport without ties. |
+| `away_team_team_standings_team_record_display_name` | character | The away team's record in the standings, such as `93-69`. |
+| `away_team_team_standings_team_record_league_id` | character | Yahoo's number for the league of the away team's standings record, such as 5. |
+| `away_team_team_standings_team_record_team_id` | character | Yahoo team id the away team's standings record belongs to. |
+| `away_team_team_standings_team_record_season` | integer | Season the away team's standings record covers. |
+| `away_team_team_standings_team_record_losses` | integer | Losses in the away team's standings record. |
+| `away_team_team_standings_team_record_played` | integer | Games the away team has played in the standings' season; Yahoo sends the count under this name too. |
+| `away_team_team_standings_team_record_win_pct` | character | Winning percentage of the away team's standings record, such as .574. |
+| `away_team_rank_polls` | character | JSON-encoded list of the poll rankings the away team currently holds. |
+| `away_team_playoff_seeds` | character | JSON-encoded list of the away team's playoff-seed entries for the season. |
+| `home_team_full_name` | character |  |
+| `home_team_team_id` | character | Yahoo composite team id of the home team (e.g., "ncaaf.t.29"). |
+| `home_team_primary_color` | character | Primary brand color of the home team, as a hex RGB string without the leading hash. |
+| `home_team_secondary_color` | character | Secondary brand color of the home team, as a hex RGB string without the leading hash. |
+| `home_team_display_name` | character | Short name of the home team, such as `Chi Cubs`. |
+| `home_team_abbreviation` | character |  |
+| `home_team_location` | character |  |
+| `home_team_team_logo_white_url` | character | Image URL of the home team's white logo, for dark backgrounds. |
+| `home_team_team_logo_url` | character | Image URL of the home team's standard logo. |
+| `home_team_team_standings_team_record_wins` | integer | Wins in the home team's standings record. |
+| `home_team_team_standings_team_record_games_played` | integer | Games the home team has played in the standings' season. |
+| `home_team_team_standings_team_record_ties` | integer | Ties in the home team's standings record; null in a sport without ties. |
+| `home_team_team_standings_team_record_display_name` | character | The home team's record in the standings, such as `93-69`. |
+| `home_team_team_standings_team_record_league_id` | character | Yahoo's number for the league of the home team's standings record, such as 5. |
+| `home_team_team_standings_team_record_team_id` | character | Yahoo team id the home team's standings record belongs to. |
+| `home_team_team_standings_team_record_season` | integer | Season the home team's standings record covers. |
+| `home_team_team_standings_team_record_losses` | integer | Losses in the home team's standings record. |
+| `home_team_team_standings_team_record_played` | integer | Games the home team has played in the standings' season; Yahoo sends the count under this name too. |
+| `home_team_team_standings_team_record_win_pct` | character | Winning percentage of the home team's standings record, such as .574. |
+| `home_team_rank_polls` | character | JSON-encoded list of the poll rankings the home team currently holds. |
+| `home_team_playoff_seeds` | character | JSON-encoded list of the home team's playoff-seed entries for the season. |
+| `game_odds_summary_pregame_odds_display` | character | Pregame line formatted for display (e.g., "MICH -6.5"). |
+| `game_odds_summary_favorite_id` | character | Yahoo composite team id of the pregame betting favorite. |
+| `game_odds_summary_underdog_team_predicted_score` | numeric | Projected final score for the betting underdog implied by the pregame line. |
+| `game_odds_summary_favorite_team_predicted_score` | numeric | Projected final score for the betting favorite implied by the pregame line. |
 
-_Rows are untyped `Row[]` (not parity-verified yet)._
+**Row type:** `YahooPlaybookLeagueOddsRow` (exported from the package root).
 
 ### Returns — `yahoo_playbook_player` / `yahooPlaybookPlayer`
 
@@ -1479,9 +1395,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `league_full_name` | character | Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. |
 | `league_display_short` | character | Short league label used in navigation and compact UI (e.g., "NCAA FB"). |
 | `league_short_name` | character | Short league code (e.g., "NCAAF"). |
-| `league_sport` | character | Sport the league belongs to (e.g., "football"). |
+| `league_sport` | character |  |
 | `league_alias` | character | JSON-encoded Yahoo alias object for the league, carrying its site URL and path. |
-| `league_league_logo` | character | JSON-encoded image node for the league's logo. |
+| `league_league_logo` | character |  |
 | `partner_url` | list | Partner or affiliate deep link associated with the scoreboard game. |
 | `alias_url` | character | Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). |
 | `away_team_id` | character | Yahoo composite team id of the away team as carried on the game node (e.g., "ncaaf.t.97"). |
@@ -1489,27 +1405,27 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `away_team_team_id` | character | Yahoo composite team id of the away team (e.g., "ncaaf.t.29"). |
 | `away_team_display_name` | character | Short display name of the away team as shown on the scoreboard (e.g., "Army"). |
 | `away_team_abbreviation` | character | Uppercase abbreviation of the away team (e.g., "ARMY"). |
-| `away_team_alias` | character | JSON-encoded Yahoo alias object for the away team, carrying its site URL and path. |
+| `away_team_alias` | character |  |
 | `away_team_nickname` | character | Nickname of the away team without its school or city (e.g., "Black Knights"). |
-| `away_team_team_logo_white` | character | JSON-encoded image node for the away team's white knockout logo, used on dark backgrounds. |
-| `away_team_team_logo` | character | JSON-encoded image node for the away team's standard logo. |
-| `away_team_team_standings` | character | JSON-encoded standings node for the away team, carrying its record, position and streak. |
+| `away_team_team_logo_white` | character |  |
+| `away_team_team_logo` | character |  |
+| `away_team_team_standings` | character |  |
 | `away_team_rank_polls` | character | JSON-encoded list of the poll rankings the away team currently holds. |
 | `away_team_playoff_seeds` | character | JSON-encoded list of the away team's playoff-seed entries for the season. |
-| `away_team_record` | character | JSON-encoded record node for the away team, carrying a win-loss display string (e.g., "1-3") and separate win and loss counts. |
+| `away_team_record` | character |  |
 | `home_team_id` | character | Yahoo composite team id of the home team as carried on the game node (e.g., "ncaaf.t.99"). |
 | `home_team_full_name` | character | Full name of the home team, school or city plus nickname (e.g., "East Carolina Pirates"). |
 | `home_team_team_id` | character | Yahoo composite team id of the home team (e.g., "ncaaf.t.29"). |
 | `home_team_display_name` | character | Short display name of the home team as shown on the scoreboard (e.g., "East Carolina"). |
 | `home_team_abbreviation` | character | Uppercase abbreviation of the home team (e.g., "ECU"). |
-| `home_team_alias` | character | JSON-encoded Yahoo alias object for the home team, carrying its site URL and path. |
+| `home_team_alias` | character |  |
 | `home_team_nickname` | character | Nickname of the home team without its school or city (e.g., "Pirates"). |
-| `home_team_team_logo_white` | character | JSON-encoded image node for the home team's white knockout logo, used on dark backgrounds. |
-| `home_team_team_logo` | character | JSON-encoded image node for the home team's standard logo. |
-| `home_team_team_standings` | character | JSON-encoded standings node for the home team, carrying its record, position and streak. |
+| `home_team_team_logo_white` | character |  |
+| `home_team_team_logo` | character |  |
+| `home_team_team_standings` | character |  |
 | `home_team_rank_polls` | character | JSON-encoded list of the poll rankings the home team currently holds. |
 | `home_team_playoff_seeds` | character | JSON-encoded list of the home team's playoff-seed entries for the season. |
-| `home_team_record` | character | JSON-encoded record node for the home team, carrying a win-loss display string (e.g., "3-2") and separate win and loss counts. |
+| `home_team_record` | character |  |
 | `current_period_overtime` | character | Flag indicating that the period in progress is an overtime period. |
 | `current_period_short_display_name` | character | Abbreviated label for the period in progress (e.g., "4th"). |
 | `away_score` | numeric | Points scored by the away team in the game so far, or its final total once the game is over. |
@@ -1522,7 +1438,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `full_status_display_name` | character | Long-form game status label including overtime and date context (e.g., "Final/OT"). |
 | `season` | numeric | Season year the game belongs to (e.g., 2025). |
 | `season_phase` | character | Phase of the season the game falls in (e.g., "season.phase.season"). |
-| `time_left` | character |  |
+| `time_left` | character | Time left in the period in progress; `0:00` or `:00.0` once the game is final. |
 | `tournament_id` | character |  |
 | `display_result` | character | Score line written away score first, then home score (e.g., "6-28"). |
 | `playoff_series` | character | JSON-encoded playoff-series node the game belongs to. |
@@ -1546,9 +1462,9 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `field_position_display_name` | character | Ball spot rendered the way a scoreboard shows it (e.g., "MICH 35"). |
 | `team_possessing_ball` | character | Yahoo team id of the side currently possessing the ball. |
 | `week` | numeric |  |
-| `passing_leader` | list | JSON-encoded leading passer for the game or team, with the statistics that earned the billing. |
-| `rushing_leader` | list | JSON-encoded leading rusher for the game or team, with the statistics that earned the billing. |
-| `receiving_leader` | list | JSON-encoded leading receiver for the game or team, with the statistics that earned the billing. |
+| `passing_leader` | list |  |
+| `rushing_leader` | list |  |
+| `receiving_leader` | list |  |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 

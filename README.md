@@ -27,7 +27,7 @@ parser layer, one error vocabulary and TypeScript types for every call.
 - **1081 flat-API wrappers across 27 families** — 14 league families on their league
   namespace (MLB Stats, Statcast, NHL ×4, NFL.com, stats.nba.com, …) and 13 provider
   families on their own (HockeyTech, The Odds API, CBS, Fox, Yahoo, 247Sports, On3, …).
-- **495 dataset loaders** (`load*`) that read the release parquet directly.
+- **612 dataset loaders** (`load*`) that read the release parquet directly.
 - `{ parsed: true }` on any wrapper → tidy, snake_cased rows, typed where verified.
 
 It is the Node.js sister to [`sportsdataverse-py`](https://py.sportsdataverse.org/) and the
@@ -66,19 +66,19 @@ and `playwright` (the NFL Pro email / password login).
 | NFL.com "Shield" | `api.nfl.com` | `nfl_api` 15 | `sdv.nfl` | anonymous bearer token, minted for you |
 | PFF Developer API | `api.pff.com` | `pff_api` 68 | `sdv.nfl` | your API key |
 | NFL Pro | `pro.nfl.com` | `nfl_pro` 16 | `sdv.nfl` | NFL+ token, or email / password login (`playwright`) |
-| stats.nba.com / stats.wnba.com | `stats.nba.com`, `stats.wnba.com` | `nba_stats` 135 · `wnba_stats` 113 | `sdv.nba`, `sdv.wnba` (G League + Summer League via `league_id`) | none; needs `impit` (hangs on datacenter IPs) |
+| stats.nba.com / stats.wnba.com | `stats.nba.com`, `stats.wnba.com` | `nba_stats` 136 · `wnba_stats` 113 | `sdv.nba`, `sdv.wnba` (G League + Summer League via `league_id`) | none; needs `impit` (hangs on datacenter IPs) |
 | KenPom | `kenpom.com` | `kenpom` 30 | `sdv.mbb` | subscription login; needs `impit` |
 | BartTorvik / T-Rank | `barttorvik.com` | `torvik` 5 · `bart_wbb` 1 | `sdv.torvik` | none |
-| MLS / NWSL stats | `stats-api.mlssoccer.com`, `api-sdp.nwslsoccer.com` | `mls_api` 12 · `nwsl_api` 9 | `sdv.mls`, `sdv.nwsl` | none (site `Referer` sent) |
+| MLS / NWSL stats | `stats-api.mlssoccer.com`, `api-sdp.nwslsoccer.com` | `mls_api` 14 · `nwsl_api` 9 | `sdv.mls`, `sdv.nwsl` | none (site `Referer` sent) |
 | American Soccer Analysis | `app.americansocceranalysis.com` | `asa` 16 | `sdv.asa` | none |
 | The Odds API | `api.the-odds-api.com` | `odds_api` 10 | `sdv.odds` | your `api_key` |
 | 247Sports | `ipa.247sports.com`, `247sports.com` | `sports247` 12 · `sports247_site_pages` 35 (`recruiting` 25, deprecated) | `sdv.sports247` (`sdv.recruiting`) | free guest JWT, minted for you; needs `impit` |
 | On3 | `api.on3.com` | `on3` 78 | `sdv.on3` | none |
 | CBS Sports | `api.cbssports.com/napi` | `cbs` 82 | `sdv.cbs` | none |
 | Fox Sports | `api.foxsports.com` | `fox` 38 | `sdv.fox` | public `apikey`, defaulted |
-| Yahoo Sports | `graphite-secure.sports.yahoo.com`, `api-secure.sports.yahoo.com` | `yahoo` 107 (2 deprecated) · `yahoo_scores` 2 (deprecated: the feed is off) | `sdv.yahoo` | none |
+| Yahoo Sports | `graphite-secure.sports.yahoo.com`, `api-secure.sports.yahoo.com` | `yahoo` 105 · `yahoo_scores` 2 (deprecated: the feed is off) | `sdv.yahoo` | none |
 | HockeyTech / LeagueStat | `lscluster.hockeytech.com` | `hockeytech` 16 + shifts / TOI / Corsi analytics | `sdv.hockeytech` (PWHL, AHL, OHL, WHL, QMJHL + 15 more: 20 leagues) | none (per-league public keys) |
-| Release datasets | GitHub release parquet (`sportsdataverse-data`, nflverse) | 495 `load*` loaders | `sdv.cfb` 97 · `mlb` 69 · `nba` 68 · `nfl` 65 · `wnba` 46 · `mbb` 41 · `wbb` 40 · `nhl` 38 · `pwhl` 21 · `soccer` 8 · `venues` 2 | none |
+| Release datasets | GitHub release parquet (`sportsdataverse-data`, nflverse) | 612 `load*` loaders | `sdv.cfb` 104 · `nba` 90 · `nfl` 84 · `mlb` 80 · `wnba` 58 · `nhl` 57 · `mbb` 55 · `wbb` 53 · `pwhl` 21 · `soccer` 8 · `venues` 2 | none |
 
 The same table, per league, is on each league's reference page; `npm run codegen` prints
 the counts. The pre-3.0 hand-written methods (`sdv.nba.getPlayByPlay(id)` and friends)
@@ -152,7 +152,7 @@ await sdv.fox.foxApiScoreboard({ parsed: true });
 
 ### Dataset loaders
 
-The 495 `load*` functions (one per entry of sportsdataverse-py's `releases.yaml`) read the
+The 612 `load*` functions (one per entry of sportsdataverse-py's `releases.yaml`) read the
 published parquet assets — play-by-play with EPA / WP, schedules, rosters, box scores,
 ratings, player value — and resolve to plain row objects with a `Load<Name>Row` type:
 

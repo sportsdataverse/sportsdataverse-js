@@ -20,6 +20,13 @@ import type {
   MlsApiMatchStaffRow,
   MlsApiMatchRefereesRow,
   MlsApiMatchLastMatchesRow,
+  MlsApiMatchCommentaryTables,
+  MlsApiMatchCommentaryMatchInfoRow,
+  MlsApiMatchCommentaryCommentaryRow,
+  MlsApiMatchEventsTables,
+  MlsApiMatchEventsMatchInfoRow,
+  MlsApiMatchEventsShotsRow,
+  MlsApiMatchEventsEventsRow,
   MlsApiSeasonMatchesRow,
   MlsApiSportapiClubPlayersRow,
   MlsApiSportapiMatchRow,
@@ -33,6 +40,8 @@ import type {
   MlsCompetitionsParams,
   MlsContentSeasonParams,
   MlsContentSeasonsParams,
+  MlsMatchCommentaryParams,
+  MlsMatchEventsParams,
   MlsMatchParams,
   MlsSeasonMatchesParams,
   MlsSportapiClubPlayersParams,
@@ -241,6 +250,98 @@ const MATCH_DEF: WrapperDef = {
 export const mlsMatch: SectionedWrapper<MlsApiMatchMatchInformationRow[], MlsApiMatchTables, MlsMatchParams> = (params: WrapperParams = {}) => callFlat(MATCH_DEF, params);
 /** snake_case alias of {@link mlsMatch} (py/R parity). */
 export const mls_match = mlsMatch;
+
+const MATCH_COMMENTARY_DEF: WrapperDef = {
+  "short": "match_commentary",
+  "publicName": "mls_match_commentary",
+  "flat": true,
+  "api": "mls_api",
+  "host": "https://stats-api.mlssoccer.com",
+  "scope": "universal",
+  "path": "/matches/{match_id}/commentary",
+  "pathParams": [
+    {
+      "name": "match_id"
+    }
+  ],
+  "queryParams": [
+    {
+      "name": "per_page",
+      "queryKey": "per_page",
+      "default": 1000
+    },
+    {
+      "name": "page_token",
+      "queryKey": "page_token"
+    }
+  ],
+  "parser": "parse_mls_match_commentary",
+  "returnsSchema": "native/mls_api/match_commentary"
+};
+
+/**
+ * MLS web API — match commentary.
+ *
+ * **Endpoint:** `GET https://stats-api.mlssoccer.com/matches/{match_id}/commentary`
+ *
+ * @param params.match_id - `number | string` — the `{match_id}` path segment.
+ * @param params.per_page - `number | string` — Items per page; 1000 returns a whole match; default `1000`.
+ * @param params.page_token - `number | string` — `next_page_token` of the previous page.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: `match_info`, `commentary`. Default: `commentary`; an unknown name throws, listing the valid ones.
+ * @returns `Promise<MlsApiMatchCommentaryCommentaryRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
+ * @example await sdv.mls.mlsMatchCommentary({ match_id: '…' });
+ * @see https://js.sportsdataverse.org/docs/mls/reference/native#native-api--mls-web-api
+ */
+export const mlsMatchCommentary: SectionedWrapper<MlsApiMatchCommentaryCommentaryRow[], MlsApiMatchCommentaryTables, MlsMatchCommentaryParams> = (params: WrapperParams = {}) => callFlat(MATCH_COMMENTARY_DEF, params);
+/** snake_case alias of {@link mlsMatchCommentary} (py/R parity). */
+export const mls_match_commentary = mlsMatchCommentary;
+
+const MATCH_EVENTS_DEF: WrapperDef = {
+  "short": "match_events",
+  "publicName": "mls_match_events",
+  "flat": true,
+  "api": "mls_api",
+  "host": "https://stats-api.mlssoccer.com",
+  "scope": "universal",
+  "path": "/matches/{match_id}/key_events",
+  "pathParams": [
+    {
+      "name": "match_id"
+    }
+  ],
+  "queryParams": [
+    {
+      "name": "per_page",
+      "queryKey": "per_page",
+      "default": 1000
+    },
+    {
+      "name": "page_token",
+      "queryKey": "page_token"
+    }
+  ],
+  "parser": "parse_mls_match_events",
+  "returnsSchema": "native/mls_api/match_events"
+};
+
+/**
+ * MLS web API — match events.
+ *
+ * **Endpoint:** `GET https://stats-api.mlssoccer.com/matches/{match_id}/key_events`
+ *
+ * @param params.match_id - `number | string` — the `{match_id}` path segment.
+ * @param params.per_page - `number | string` — Events per page; 1000 returns a whole match; default `1000`.
+ * @param params.page_token - `number | string` — `next_page_token` of the previous page.
+ * @param params.parsed - `boolean` — when `true`, route the payload through this endpoint's parser and return tidy rows instead of the raw response.
+ * @param params.section - `string` — (with `parsed: true`) the table to return: `match_info`, `shots`, `events`. Default: `events`; an unknown name throws, listing the valid ones.
+ * @returns `Promise<MlsApiMatchEventsEventsRow[]>` with `{ parsed: true }`; the raw response (`unknown`) otherwise.
+ * @example await sdv.mls.mlsMatchEvents({ match_id: '…' });
+ * @see https://js.sportsdataverse.org/docs/mls/reference/native#native-api--mls-web-api
+ */
+export const mlsMatchEvents: SectionedWrapper<MlsApiMatchEventsEventsRow[], MlsApiMatchEventsTables, MlsMatchEventsParams> = (params: WrapperParams = {}) => callFlat(MATCH_EVENTS_DEF, params);
+/** snake_case alias of {@link mlsMatchEvents} (py/R parity). */
+export const mls_match_events = mlsMatchEvents;
 
 const SEASON_MATCHES_DEF: WrapperDef = {
   "short": "season_matches",

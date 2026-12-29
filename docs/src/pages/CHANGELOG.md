@@ -1,8 +1,8 @@
 # ChangeLog
 
-## Unreleased
+## 5.0.0 (not yet on npm)
 
-> **Breaking changes in this minor release:** [`espn_<league>_teams_core` parsed: `$ref`, not `team_$ref`](#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref), [`espn_<league>_player_injuries` requires `season`](#espn_league_player_injuries-requires-season), [`espn_<league>_player_injuries` is removed for ten leagues](#espn_league_player_injuries-is-removed-for-ten-leagues), [`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`](#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50), [`espn_<league>_players_index`: `active: null` sends no `active`](#espn_league_players_index-active-null-sends-no-active), [`espn_<league>_game_propbets` requires `provider_id`](#espn_league_game_propbets-requires-provider_id), [`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat](#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat), [KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text](#kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text), [Four cfb usage loaders start later](#four-cfb-usage-loaders-start-later), [18 Baseball Savant leaderboards take one `year` or `type` per call](#18-baseball-savant-leaderboards-take-one-year-or-type-per-call), [An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`](#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror), [Yahoo tennis and golf tournament calls parsed: matches and events, not wrapper rows](#yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows), [Five row types of ASA, MLS and NWSL are renamed after their table](#five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table), [Baseball Savant park factors: counts and indexes are numbers, not text](#baseball-savant-park-factors-counts-and-indexes-are-numbers-not-text), [HockeyTech play-by-play: `x_coord` and `y_coord` are rink feet](#hockeytech-play-by-play-x_coord-and-y_coord-are-rink-feet), [HockeyTech play-by-play: `clock` at whole minutes, later overtimes, and null meta ids](#hockeytech-play-by-play-clock-at-whole-minutes-later-overtimes-and-null-meta-ids), [HockeyTech play-by-play: penalty shots, shootouts, blockers and second players are filled](#hockeytech-play-by-play-penalty-shots-shootouts-blockers-and-second-players-are-filled), [`resolveSeasonId('pwhl')` rejects with the fetch error when the seasons feed fails](#resolveseasonidpwhl-rejects-with-the-fetch-error-when-the-seasons-feed-fails).
+> **Breaking changes in this major release:** [`espn_<league>_teams_core` parsed: `$ref`, not `team_$ref`](#espn_league_teams_core-parsed-the-team-url-column-is-ref-not-team_ref), [`espn_<league>_player_injuries` requires `season`](#espn_league_player_injuries-requires-season), [`espn_<league>_player_injuries` is removed for ten leagues](#espn_league_player_injuries-is-removed-for-ten-leagues), [`espn_mbb_scoreboard` and `espn_wbb_scoreboard` default to `groups: 50`](#espn_mbb_scoreboard-and-espn_wbb_scoreboard-default-to-groups-50), [`espn_<league>_players_index`: `active: null` sends no `active`](#espn_league_players_index-active-null-sends-no-active), [`espn_<league>_game_propbets` requires `provider_id`](#espn_league_game_propbets-requires-provider_id), [`espn_<league>_season_qbr`, `_season_qbr_week` and `_player_vs_player` parsed: one row per stat](#espn_league_season_qbr-_season_qbr_week-and-_player_vs_player-parsed-one-row-per-stat), [KenPom parsed: the jersey column is `jersey`, and the depth chart's ids and jerseys are text](#kenpom-parsed-the-jersey-column-is-jersey-and-the-depth-charts-ids-and-jerseys-are-text), [Four cfb usage loaders start later](#four-cfb-usage-loaders-start-later), [18 Baseball Savant leaderboards take one `year` or `type` per call](#18-baseball-savant-leaderboards-take-one-year-or-type-per-call), [An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`](#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror), [Yahoo tennis and golf tournament calls parsed: matches and events, not wrapper rows](#yahoo-tennis-and-golf-tournament-calls-parsed-matches-and-events-not-wrapper-rows), [Yahoo college football odds parsed: one row per game](#yahoo-college-football-odds-parsed-one-row-per-game), [Five row types of ASA, MLS and NWSL are renamed after their table](#five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table), [Baseball Savant park factors: counts and indexes are numbers, not text](#baseball-savant-park-factors-counts-and-indexes-are-numbers-not-text), [HockeyTech play-by-play: `x_coord` and `y_coord` are rink feet](#hockeytech-play-by-play-x_coord-and-y_coord-are-rink-feet), [HockeyTech play-by-play: `clock` at whole minutes, later overtimes, and null meta ids](#hockeytech-play-by-play-clock-at-whole-minutes-later-overtimes-and-null-meta-ids), [HockeyTech play-by-play: penalty shots, shootouts, blockers and second players are filled](#hockeytech-play-by-play-penalty-shots-shootouts-blockers-and-second-players-are-filled), [`resolveSeasonId('pwhl')` rejects with the fetch error when the seasons feed fails](#resolveseasonidpwhl-rejects-with-the-fetch-error-when-the-seasons-feed-fails), [`yahoo_editorial_boxscore` and `yahoo_editorial_scoreboard` are removed](#yahoo_editorial_boxscore-and-yahoo_editorial_scoreboard-are-removed), [NBA and WNBA Stats season and career highs parsed: the column is `stat_value`, not `stats_value`](#nba-and-wnba-stats-season-and-career-highs-parsed-the-column-is-stat_value-not-stats_value), [CFB and NFL calls with a `week` send the regular season](#cfb-and-nfl-calls-with-a-week-send-the-regular-season), [`load_cfb_pbp`: `yds_penalty` is a number, not text](#load_cfb_pbp-yds_penalty-is-a-number-not-text), [Six columns of three loader row types are retyped](#six-columns-of-three-loader-row-types-are-retyped), [Two college play-by-play row types lose seven columns](#two-college-play-by-play-row-types-lose-seven-columns), [247Sports site pages parsed: jerseys, colors and postal codes are text](#247sports-site-pages-parsed-jerseys-colors-and-postal-codes-are-text), [Cricket defaults to the IPL, and `espn_<league>_player_awards` returns every award](#cricket-defaults-to-the-ipl-and-espn_league_player_awards-returns-every-award), [Baseball Savant and Torvik calls reject when the site answers with an error page](#baseball-savant-and-torvik-calls-reject-when-the-site-answers-with-an-error-page), [Boolean query params read text: `"false"` is false, and other text rejects](#boolean-query-params-read-text-false-is-false-and-other-text-rejects).
 
 ### BREAKING
 
@@ -53,6 +53,7 @@ _Mirrors sdv-py #1676_
 _Mirrors sdv-py #1676_
 
 - **KenPom:** with `{ parsed: true }`, the unnamed jersey column is `jersey`: it was `column_0_rk` in the box-score player tables (their `column_0`, height, weight and class, is unchanged) and `column_0` in the roster table. It is now text, where a column of all-numeric jerseys came back as numbers (`"00"` and `"0"` both read as `0`), so compare it as a string. The depth chart's `player_id` and `number` are text (they were numbers), as every other id column is since 4.0.0. Raw mode is unchanged.
+- **KenPom:** with `{ parsed: true }`, any other column with a zero-padded value stays text too, and box-score pairs use a plain hyphen (`"4-2"`), so a comparison against KenPom's non-breaking hyphen no longer matches.
 
 #### Four cfb usage loaders start later
 
@@ -77,6 +78,12 @@ _Mirrors sdv-py #1879 and #1881_
 
 - **Yahoo:** with `{ parsed: true }`, `yahoo_tennis_matches_by_date`, `yahoo_tennis_tournament` and `yahoo_tennis_tournaments_by_date` return one row per match (`match_id`, `round`, `winner`, and each side's name, partner, seed, sets won, and games and tiebreak points per set). They returned one row per tournament with the matches as JSON text in one column. Read `row.match_id` where you parsed `row.events`; the tournament is in `tournament_id` and `tournament_name`. The rows are typed (`YahooTennisMatchesByDateRow`, `YahooTennisTournamentRow`, `YahooTennisTournamentsByDateRow`).
 - **Yahoo:** `yahoo_playbook_golf_tournament` with `{ parsed: true }` returns the tournament (22 columns: dates, courses, purse, field). It returned a row of the payload's stat definitions. Raw mode is unchanged for all four.
+
+#### Yahoo college football odds parsed: one row per game
+
+_Mirrors sdv-py_
+
+- **Yahoo:** `yahoo_playbook_league_odds({ league: 'ncaaf', parsed: true })` returns one row per game with the odds in columns, like the other leagues. It returned one row with every game as JSON text in one column. Raw mode is unchanged.
 
 #### Five row types of ASA, MLS and NWSL are renamed after their table
 
@@ -119,6 +126,69 @@ _Mirrors sdv-py_
 
 - **HockeyTech:** `resolveSeasonId('pwhl', ...)` and `hockeytech_resolve_season_id` still answer from the built-in season table when the seasons feed fails, and now emit a `SDV_HOCKEYTECH_SEASON_FALLBACK` process warning. For a season the table lacks they reject with the feed's own error, not `No pwhl season for ...`: `AssetFetchError` for an outage or an unreadable body, `NoDataError` for a 404. A 400 or 422 rejects with `InvalidParameterError` for every season, in the table or not. Other leagues are unchanged.
 
+#### `yahoo_editorial_boxscore` and `yahoo_editorial_scoreboard` are removed
+
+_sdv-py #1250_
+
+- **Yahoo:** `yahoo_editorial_boxscore` and `yahoo_editorial_scoreboard`, and their camelCase twins `yahooEditorialBoxscore` and `yahooEditorialScoreboard`, no longer exist on `sdv.yahoo`, nor do the types `YahooEditorialBoxscoreParams` and `YahooEditorialScoreboardParams`. Yahoo switched the editorial API off on 2026-11-20 and every call has failed since, so no working call breaks. For a score use `yahoo_scoreboard_game`, one `game_id` a call, with the ids from `yahoo_league_game_ids_by_date`. Yahoo no longer serves the full box score: the raw `yahoo_playbook_boxscore` payload has up to 12 headline stats a player. `yahoo_scores_boxscore` and `yahoo_scores_scoreboard`, on the same feed, are still there but deprecated.
+
+#### NBA and WNBA Stats season and career highs parsed: the column is `stat_value`, not `stats_value`
+
+_Mirrors sdv-py #1434_
+
+- **stats.nba.com / stats.wnba.com:** the `SeasonHighs` and `CareerHighs` tables of `playercareerstats` and `playerprofilev2`, with `{ parsed: true }` or through `parse_nba_stats_result_sets`, name the value `stat_value` whichever header the API sends. An older layout's `STATS_VALUE` came back as `stats_value`: read `row.stat_value`. A table that sends both headers keeps both. Raw mode is unchanged.
+
+#### CFB and NFL calls with a `week` send the regular season
+
+_Mirrors sdv-py #1760_
+
+- **CFB and NFL:** `espnCfbCdnSchedule`, `espnCfbCdnScoreboard`, `espnNflCdnSchedule` and `espnNflCdnScoreboard` called with a `week`, and `espnCfbCdnRankings` called with a `week` or `season`, now send the regular season (`seasontype=2`) unless you pass `season_type`. Without it ESPN looks the week up in the current season phase: checked for cfb in bowl season, week 1 was the bowls (rankings: the final poll) and week 5 was 0 games or a web page. **If you relied on a bare `week: 1` for the bowls or the final poll, pass `season_type: 3`.** Calls without a `week` (rankings: or `season`) are unchanged.
+- **CFB:** `sdv.cfb.getRankings({ year, week })` does the same: pass `seasontype: 3` with `week: 1` for the postseason poll. Week 0 throws a `RangeError`; it returned ESPN's latest poll.
+
+#### `load_cfb_pbp`: `yds_penalty` is a number, not text
+
+_Mirrors sdv-py #1544_
+
+- **CFB:** `load_cfb_pbp` returns `yds_penalty` as a number, and its row type is `number | bigint | null` (4.0.0: `string | null`). The `espn_cfb_pbp` release republished 2026-12-14 holds it as INT64 in all 23 seasons (2004-2026). Drop the string handling (`row.yds_penalty?.trim()`, `Number(...)`).
+
+#### Six columns of three loader row types are retyped
+
+_Mirrors sdv-py's re-captured schemas; TypeScript only_
+
+- **TypeScript:** the loaders return each release as published; only the row types change. `LoadNflModelPbpRow`: `drive_start_yard_line` and `drive_end_yard_line` are `string | null` (they were `number | bigint | null`), and `series` and `series_success` are `number | bigint | null` (`number | null`). `LoadCfbModelPbpRow`: `sequenceNumber` is `number | bigint | null` (`string | null`). `LoadPwhlRostersRow`: `jersey_number` is `number | bigint | null` (`number | null`). Wrap a `bigint` in `Number(...)` before arithmetic.
+
+#### Two college play-by-play row types lose seven columns
+
+_Mirrors sdv-py's re-captured schemas; TypeScript only_
+
+- **TypeScript:** `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` no longer list `assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance` and `turnover_type`: the published `ncaa_mbb_pbp` and `ncaa_wbb_pbp` files do not carry them. `load_ncaa_mbb_pbp` and `load_ncaa_wbb_pbp` return each file as published, as before.
+
+#### 247Sports site pages parsed: jerseys, colors and postal codes are text
+
+_Mirrors sdv-py #928_
+
+- **247Sports:** `parse_sports247_site_page`, and the site-page wrappers with `{ parsed: true }`, return every column whose name ends in `jersey`, `color` or `postal_code` as text: `"3"` and `"32605"`, where a column of all-numeric text or a JSON number came back as numbers. Any other column with a zero-padded value (`"007"`) stays text. Compare them as strings. A latitude / longitude pair of exactly (0, 0), 247's no-location mark, is `null`. Raw mode is unchanged.
+
+#### Cricket defaults to the IPL, and `espn_<league>_player_awards` returns every award
+
+_Mirrors sdv-py #1487 and #1676_
+
+- **Cricket:** every `sdv.cricket` ESPN wrapper defaults to `league: '8048'` (the IPL). The default was `'eng.1'`, a soccer slug. Pass `league` for another competition.
+- **ESPN:** `espn_<league>_player_awards` sends `limit=500` by default, so a call returns every award, not ESPN's first page of 25. Pass `limit: 25` for the old page.
+- **NBA and WNBA Stats:** `leagueseasonmatchups` sends `DefTeamID` and `OffTeamID` empty by default, as sdv-py does; the default was `0`.
+
+#### Baseball Savant and Torvik calls reject when the site answers with an error page
+
+_Mirrors sdv-py_
+
+- **Baseball Savant and Torvik:** an HTML page from an endpoint that serves CSV or JSON is the site's error or outage page. The call now rejects with `AssetFetchError`; it used to return the page's text, or `[]` when parsed. Catch the error where you checked for an empty result.
+
+#### Boolean query params read text: `"false"` is false, and other text rejects
+
+_Mirrors sdv-py's `bool_str`_
+
+- **ESPN, FOX and MLS:** `{ active: "false" }` and the other boolean query params given as text now send `false`; any non-empty text used to send `true`. `"true"`, `"1"`, `"false"` and `"0"` are read in any case. Other text rejects the call before the request; use `true` or `false`.
+
 ### Changed
 
 #### League defaults and league examples (sdv-py `league_defaults`, `league_example_args`)
@@ -132,6 +202,15 @@ _Mirrors sdv-py_
 - Every generated ESPN wrapper's TSDoc ends with `@see {@link <sibling>} — <note>` rows, and its reference-page block with a **See also** list linking each sibling's block: the siblings its endpoint names in sdv-py's new `related:` (Site v2 vs Core v2 twins such as `espnNbaTeam` / `espnNbaTeamCore`, `standings` / `standings_core`, `teams_site` / `teams_core`, `leaders` / `season_type_leaders`, and the league-wide `injuries` vs one player's `player_injuries`). The rule is sdv-py's `_see_also_fns`: a row appears only when the league emits the sibling and the sibling does not warn (a `deprecated_apis` family or a deprecated endpoint), so cricket, which deprecates Core v2, gets no Core v2 rows; a deprecated wrapper names only its replacement. A note written for Python reads as JS, through one rewrite (`pyToJsNote`) that the TSDoc, the reference pages and the runtime warning share: "pass `return_parsed=False`" becomes "leave `parsed` off", and `params={'k': v}` becomes `{ k: v }` only when the wrapper the note points at declares `k`; otherwise that sentence is dropped for JS and codegen prints why. Today that drops one sentence, the `team_news` tip "The league feed takes `params={'team': <team_id>}`", because `news` declares only `limit`; sdv-py #1540 adds `team` to `news`, and the re-vendor after it brings the sentence back as `{ team: <team_id> }`. A `name=value` keyword argument becomes `{ name: value }` only for a declared param; any other name (`return_as_pandas`, an endpoint summary's `how="diagonal"`), a value holding `,`, or `None` fails codegen.
 - The `league` param of a `league_param` family (`soccer`, `cricket`, `lacrosse`, `golf`) documents where a valid slug comes from (sdv-py's new `slug_doc:` in `leagues.yaml`), in its `@param params.league` TSDoc and the reference-page param table. The param keeps its JS meaning: an override of the league's default slug.
 - `tools/codegen/see-also.mjs` ports sdv-py's checks: a `related` sibling must be another endpoint, carry a one-line note and list this endpoint back, and neither side may be deprecated; a `deprecated` block takes only `replacement` / `note`, and its replacement must be another endpoint that is not deprecated itself; `slug_doc` is required for, and only for, a `league_param` family. Each fails codegen with sdv-py's wording.
+
+#### Vendor sync to sportsdataverse-py `22e0d82e80` (fixes the weekly vendor sync, #170)
+
+- The vendored sdv-py codegen YAML, returns schemas and `releases.yaml` follow sportsdataverse-py@22e0d82e802a3c459563a4f01de827145c26b249 (was 4a8bc29cd5ca). No function, parameter or loader is removed.
+- 117 new release loaders with row types (612 in all): 22 nba, 19 nfl, 19 nhl, 14 mbb, 13 wbb, 12 wnba, 11 mlb and 7 cfb. Among them are ESPN's NFL play-by-play (`load_nfl_espn_pbp`, 2002 onward), game stints, lineup units, on/off and player and team splits for the NBA and WNBA, college adjusted breakdowns and coaches, NHL EDGE season tables, player props and futures, event odds, injuries, transactions and officials.
+- `mls_match_events` and `mls_match_commentary` / `mlsMatchEvents` and `mlsMatchCommentary`: one MLS match's key events (shots with location and xG, fouls, cards, substitutions) and its text commentary. With `{ parsed: true }` they return every event or commentary item; `section: 'shots'` and `section: 'match_info'` return the other tables. The `parse_mls_match_events_tables` and `parse_mls_match_commentary_tables` exports of `sportsdataverse/parsers` return them all. MLS's terms allow personal, noncommercial use and forbid building a database from it.
+- New optional parameters: `game_types` and `series_number` on `mlb_schedule_postseason`, `timecode` on `mlb_game_context_metrics` and `mlb_win_probability`, `venue_ids` on `mlb_venues`, `sport_id` and `date` on `mlb_umpires`, `sit_codes` on `mlb_teams_stats`, and `sport_key`, `year` or `abr` on eight On3 draft and NIL endpoints.
+- Loader row types follow the published files. Two college play-by-play row types lose seven columns (see BREAKING), and the air-yards columns of `LoadNflAdvPlayerUsageRow` and `LoadNflAdvPositionGroupUsageRow` are numbers (they were `unknown`). Other rows only gain columns.
+- `load_game_locations` takes `league: 'pwhl'` as well, the ninth league it publishes.
 
 #### Vendor sync to sportsdataverse-py `4a8bc29cd5` (sdv-py #1800, #1808, #1858, #1879, #1880, #1881, #1891, #1902, #1912, #1919)
 
@@ -156,7 +235,7 @@ _Mirrors sdv-py_
 - Eight ESPN endpoints that returned `[]` with `{ parsed: true }` now give rows, through ports of sdv-py's parsers: `draft` (one row per pick; it takes `season`), `statistics_league` (one per category and leader), `team_depthcharts` (one per slot), `transactions` (one per transaction), `leaders_core`, `game_leaders` and `game_team_leaders` (one per category and leader), and `game_play_personnel` (one per player). The Core v2 leaders rows gain `event_id` and `active`.
 - `espn_<league>_player_bio` reads `site.web.api.espn.com` (the Site v2 route answers 404), and `{ parsed: true }` gives `{ team_history, awards }` (its TypeScript type is `ParsedTables`, not `Row[]`). `espn_<league>_game_team_record` reads `/records` (`/record` answers 404) and gives one row per record. `espn_<league>_coach_season` reads `/seasons/{season}/coaches/{coach_id}` (the old path answered 404).
 - Two new ESPN endpoints (129 in all): `espn_<league>_league_calendar` (`{ dates, sections }`: the listed dates, and each season type's weeks) and `espn_<league>_season_draft_rounds` (one row per pick).
-- `espn_nfl_season_qbr` and `espn_cfb_season_qbr` default `group_id` to 9 and 80, since ESPN answers 404 without a group; `group_id: null` sends none. `player_awards`, `season_qbr` and `season_qbr_week` take `limit` (default 500; ESPN's page is 25), so `player_awards` returns every award.
+- `espn_nfl_season_qbr` and `espn_cfb_season_qbr` default `group_id` to 9 and 80, since ESPN answers 404 without a group; `group_id: null` sends none. `player_awards`, `season_qbr` and `season_qbr_week` take `limit` (default 500; ESPN's page is 25), so `player_awards` returns every award (see BREAKING).
 - `nba_stats_iststandings` / `nbaStatsIststandings`: the NBA Cup standings, one row per team, from 2023-24 (sdv-py #1769).
 - `kenpom_win_probability({ parsed: true })` gives `{ winprob_dataset, game_data, runs }`, read from the page's script (a port of sdv-py's `parse_kenpom_win_probability`, exported next to `parse_kenpom_page`); it gave `{}`.
 - 71 new release loaders with row types (441 in all): 18 for cfb (the 11 `load_cfb_adv_*` box-score tables, and defense-vs-position, league averages, metric curves, poll analytics, poll week summary, rolling windows and team opponent splits), 32 for nfl (the `load_nfl_adv_*` tables and the rest of the published stats and reference tables), 7 `load_nba_stats_*`, `load_wnba_stats_shot_quality`, MLB depth charts and officials, 2 college softball tables, NHL depth charts, and 8 college hockey group tables. The 32 nfl loaders reject with `NoDataError` for a season with no published asset; the others skip it with a warning.
@@ -175,14 +254,13 @@ _Mirrors sdv-py_
 - 16 new release loaders with row types: `load_cfb_injuries`, `load_cfb_player_war`, `load_mlb_oaa_direction`, `load_nba_current_impact`, `load_nba_play_context_lineup`, `load_nba_play_context_player`, `load_nba_play_context_shots`, `load_nba_play_context_team`, `load_nba_playtype`, `load_nba_shot_value`, `load_nba_shot_xfg`, `load_nba_tracking_value`, `load_wnba_current_impact`, `load_wnba_playtype_impact`, `load_wnba_shot_value_players` and `load_wnba_shot_value_teams`.
 - Release loaders port sdv-py's `season_types` (#1621): the eight MLB model loaders that publish a postseason asset take `seasonType: "regular" | "postseason"` (default `"regular"`, also for `null`; each reads its own per-season asset, a missing one is skipped with a warning). Any other value, or a non-`"regular"` value on a loader with no `season_types`, rejects with `SdvError` before a fetch. `ReleaseLoaderDef.seasonTypes` and `SeasonLoaderOptions.seasonType` are new optional fields, and codegen fails closed on a `season_types` map sdv-py's `spec._season_types` would reject.
 - `{ parsed: true }` on Core v2 `espn_<league>_season_type_leaders`, `espn_<league>_player_career_stats` and `espn_<league>_player_eventlog` now gives rows instead of an empty frame: ports of sdv-py's `parse_core_leaders` (one row per category and leader, with `season`, `season_type`, `sort_order`, the athlete and team ids and links), `parse_athlete_career_stats` (one row per stat, with `athlete_id`) and `parse_athlete_eventlog` (one row per game, with the event, competition and team ids and links; a later page warns and names the `page` param) (#1540). `espn_<league>_player_eventlog` takes `page` (JS-owned `tools/codegen/overlay/espn_core_v2.yaml`: ESPN serves 25 games a page, and sdv-py reaches the next through its raw `params=` passthrough). They match sdv-py's output cell for cell on five real captures (`tools/parity/espn_core_v2_oracle.py`). `parse_event_competitor_statistics` no longer throws on Core v2's single-object `splits`, and gives no rows for an error envelope, a non-object body or `{}` (sdv-py `_zero_rows_unless_dict`).
-- The `cfb_pbp` row type's `yds_penalty` is `number | bigint | null` (4.0.0: `string | null`): sdv-py #1544 types it Int64, and the `espn_cfb_pbp` release republished 2026-12-14 holds it as INT64 in all 23 seasons (2004-2026), so `load_cfb_pbp` returns numbers; TypeScript that handled the column as a string (`row.yds_penalty?.trim()`) now reads a number. JS-owned `tools/codegen/overlay/loader_schemas.yaml` can record a dtype a published release still holds ahead of its republish (`also`; the row type is then the union, as `yds_penalty` was between the vendor sync and the republish). Codegen fails if an entry's loader or column is gone, and `test/types/loader-agreement.test.js` fails once no committed release fixture still holds that dtype. The `cfb_pbp` 2013 and 2024 release fixtures are re-taken from the republish (632 and 639 columns, was 499 and 506).
+- `load_cfb_pbp`'s `yds_penalty` is a number (see BREAKING). JS-owned `tools/codegen/overlay/loader_schemas.yaml` can record a dtype a published release still holds ahead of its republish (`also`; the row type is then the union, as `yds_penalty` was between the vendor sync and the republish). Codegen fails if an entry's loader or column is gone, and `test/types/loader-agreement.test.js` fails once no committed release fixture still holds that dtype. The `cfb_pbp` 2013 and 2024 release fixtures are re-taken from the republish (632 and 639 columns, was 499 and 506).
 - Column descriptions and returns schemas from sdv-py's new datasets and model columns (the possession, matchup-stint and play-context tables, the football WAR, excitement and per-play flags, the NCAA EP/WP columns).
 - The ESPN parsed returns page and each league's reference page give the columns of `parse_core_leaders`, `parse_athlete_career_stats` and `parse_athlete_eventlog`. The JS-owned `tools/codegen/schemas/espn/{core_leaders,athlete_career_stats,athlete_eventlog}.yaml` hold sdv-py's columns at the pin and are tested against the parsers on the captures. `parse_fpi` gets the section it lacked; its columns vary by league (FPI for cfb, BPI elsewhere). Codegen fails if a parser in `espn_parser_map.yaml` has no section on that page.
 - A later `player_eventlog` page warns with code `SDV_ESPN_PAGE_TRUNCATED`, so `process.on("warning")` can filter on it.
 - The `bool_str` param transform (ESPN `active` and the other boolean query params) parses a string, as sdv-py's `bool_str` does: `"true"`/`"1"` and `"false"`/`"0"`, in any case. `{ active: "false" }` now sends `active=false`; it used to send `active=true`, because a non-empty string is truthy. Any other string rejects the call with an `Error` naming the param before the request (sdv-py raises `ValueError`); an empty string still counts as omitted. The docs playground resolver does the same.
 - A season loader with season types names the type in its skipped-season warning, as sdv-py does: `load_mlb_expected_stats: no data for season(s) 2023 (season_type='postseason'; skipped)`.
 - `load_nba_schedule` and `load_wnba_schedule` gain sdv-py's `_retype_exhibitions` `post_hook`, which types the All-Star games and Rising Stars games that ESPN files as STD as ALLSTAR. The JS loaders return the release as published. Each loader whose sdv-py version runs a Python `post_hook` (these two, `load_cfb_pbp`, the four cfb season-type loaders and the football usage loaders) now says so in its JSDoc and on the loaders page.
-- TypeScript-only widenings from the re-captured schemas: the Int32 to Int64 retypes of `nfl_model_pbp` `series` / `series_success` and the PWHL `jersey_number`, which add `bigint` to those row types.
 
 #### Vendor sync to sportsdataverse-py `40159bbf64` (sdv-py #1519)
 
@@ -200,7 +278,7 @@ _Mirrors sdv-py_
 #### Vendor sync to sportsdataverse-py `867313aa54`
 
 - The vendored sdv-py codegen YAML, returns schemas and `releases.yaml` follow sportsdataverse-py@867313aa541f5bc333c475c3253ba399448e2ff9 (was c8151bdea148).
-- Cricket's league is the IPL, `8048` (was the soccer slug `eng.1`, mirrors sdv-py #1487): every `sdv.cricket` ESPN wrapper defaults to `league: '8048'`, and the cricket docs page example names it. ESPN's Site v2 answered scoreboard, news, player news and standings for 8048 (2026-12-03); the cricket scoreboard ignores `dates`. The live scoreboard smoke (`SDV_LIVE=1`) no longer skips cricket.
+- Cricket's league is the IPL, `8048` (was the soccer slug `eng.1`, mirrors sdv-py #1487; see BREAKING): every `sdv.cricket` ESPN wrapper defaults to `league: '8048'`, and the cricket docs page example names it. ESPN's Site v2 answered scoreboard, news, player news and standings for 8048 (2026-12-03); the cricket scoreboard ignores `dates`. The live scoreboard smoke (`SDV_LIVE=1`) no longer skips cricket.
 - `espn_<league>_player_injuries` (Core v2) requests `/seasons/{season}/athletes/{athlete_id}/injuries` with a required `season`, and takes `limit` (default 1000) and `page`; the unseasoned `/athletes/{athlete_id}/injuries` answered 404 (`NoDataError`). TypeScript: a call without `season` is now a type error (see BREAKING). With `{ parsed: true }` it reads the injury items with `parse_items`, `espn_<league>_teams_core` its team `$ref` index with `parse_items`, and `espn_<league>_standings_core` its single standings `$ref` with `parse_single_entity` (mirrors sdv-py #1484). The Site v2 `parse_injuries` and `parse_standings` that `player_injuries` and `standings_core` used found no rows in these Core v2 payloads; the Site v2 `parse_teams` that `teams_core` used did return the index, as a `team_$ref` column, which is now `$ref` (see BREAKING).
 - The football usage loaders' schemas list sdv-py's new `rush_epa`, `target_epa`, `epa_per_rush` and `epa_per_target` (sdv-py #1486). sdv-py computes them in a Python `post_hook`, which the JS loaders do not run, as for the other `post_hook` columns.
 
@@ -222,8 +300,7 @@ _Mirrors sdv-py_
 - Two new ESPN leagues (42 in all): `sdv.lacrosse` and `sdv.golf`. Each exposes only the wrappers sdv-py's `leagues.yaml` lists for it (`League.endpoints`), now carried on `LeagueConfig.endpoints`. Golf adds the `golf` scope and its `leaderboard` short (127 shorts in all), which sends the tour as `?league=` (sdv-py `league_query`; `{ league: 'lpga' }` picks another tour). With `{ parsed: true }`, golf's `scoreboard` and `leaderboard` both give one row per player per event through a port of sdv-py's `parse_golf_leaderboard` (`parse_leaderboard`, chosen by the new per-sport `ESPN_SPORT_PARSER_OVERRIDES`; `parserForEndpoint` takes an optional `sport`).
 - 11 new NHL api-web wrappers (`nhl_partner_game_odds`, `nhl_playoff_bracket`, `nhl_playoff_carousel`, `nhl_ppt_replay`, `nhl_ppt_replay_goal`, `nhl_team_prospects`, `nhl_tv_schedule`, `nhl_where_to_watch`, `nhl_postal_lookup`, `nhl_location`, `nhl_smartlinks`) with ports of their sdv-py parsers.
 - A vendored query param with no `query_key` now sends its own name, as sdv-py's `spec.py` does.
-- `parse_nba_stats_result_sets` renames the older `STATS_VALUE` header of the `SeasonHighs` / `CareerHighs` sets to the documented `stat_value` (mirrors sdv-py #1434); a set that sends both keeps both.
-- sdv-py removed its Yahoo editorial wrappers (#1250: Yahoo switched the editorial API off on 2026-11-20). `yahoo_editorial_boxscore` and `yahoo_editorial_scoreboard` stay in 4.x as JS-owned overlay additions, so no published name disappears; both are marked deprecated (every call fails against the dead API) and will be removed in the next major. Their column descriptions now live in the JS-owned `yahoo_scores` schemas.
+- sdv-py removed its Yahoo editorial wrappers (#1250: Yahoo switched the editorial API off on 2026-11-20), and so does this release (see BREAKING). The feed's column descriptions live in the JS-owned `yahoo_scores` schemas.
 - The browser bundle and the docs playground follow the same routing: `parseEndpoint` takes an optional `sport` (golf payloads go through `parse_leaderboard`), the playground lists only a league's allowlisted wrappers and sends golf's `?league=`. The golf `leaderboard` returns table is published in the parsed-returns reference.
 - The ported NHL api-web parsers treat sdv-py's error envelope (a body of exactly `{code, message}` with a 4xx/5xx code) and an empty object as no row, in every single-row parser as sdv-py's `_as_dict` does; the lookup parsers drop `{}` rows, and partner odds keep a missing price as `null`.
 
@@ -232,15 +309,23 @@ _Mirrors sdv-py_
 - The vendored sdv-py codegen YAML, returns schemas and `releases.yaml` follow sportsdataverse-py@162457499026b2cf06ab979302a7ffc34b1f357e (was b4229f1ceda5).
 - 15 new release loaders (341 in all): `load_nba_stats_injury_report`, and team and player alias tables for nfl, cfb, nba, wnba, mbb, wbb, mlb and nhl (`load_<lg>_team_aliases`, `load_<lg>_player_aliases`).
 
+#### The default User-Agent names 5.x
+
+- Requests send `Mozilla/5.0 (compatible; sportsdataverse-js/5.x)` (was `4.x`); `configure({ userAgent })` still overrides it.
+
 #### Plotting examples use the published packages
 
 - **Docs and examples:** the sdvplot tutorials install `@sportsdataverse/sdvplot`, `sporty` and `sdvtables` 0.3.0 from npm, where they said the packages were not published. The shot chart, standings and roster tutorials have an **Open in StackBlitz** button, and every StackBlitz project installs `sportsdataverse` ^4.0.0. The two GitHub Actions templates install sdvplot ^0.3.0. CI now runs these examples and checks their pages.
 
 ### Deprecated
 
+#### Two Yahoo queries that no longer answer (mirrors sdv-py)
+
+- `yahoo_common_pills` (HTTP 404) and `yahoo_consensus_rankings_php` (HTTP 400) are deprecated: each warns once. No replacement is known.
+
 #### The Yahoo scoreboard and box score on the retired feed
 
-- `yahoo_scores_scoreboard` and `yahoo_scores_boxscore` are marked deprecated, like `yahoo_editorial_*` on the same feed: Yahoo switched it off on 2026-11-20 and every league answers 404. Use `yahoo_scoreboard_game` for one game's score, with the ids from `yahoo_league_game_ids_by_date`. The raw `yahoo_playbook_boxscore` payload has up to 12 headline stats a player; Yahoo no longer serves the full box. The playground preset for the feed is gone, and the playground now shows a deprecated endpoint's notice above its call.
+- `yahoo_scores_scoreboard` and `yahoo_scores_boxscore` are marked deprecated: Yahoo switched the feed off on 2026-11-20 and every league answers 404. Use `yahoo_scoreboard_game` for one game's score, with the ids from `yahoo_league_game_ids_by_date`. The raw `yahoo_playbook_boxscore` payload has up to 12 headline stats a player; Yahoo no longer serves the full box. The two `yahoo_editorial_*` names on the same feed are removed (see BREAKING). The playground preset for the feed is gone, and the playground now shows a deprecated endpoint's notice above its call.
 
 #### Dead ESPN, MLB and NHL routes (mirrors sdv-py #1676)
 
@@ -263,6 +348,7 @@ _Mirrors sdv-py_
 
 ### Fixed
 
+- **MLB:** `mlb_pbp`, `mlb_draft`, `mlb_game_content`, `mlb_game_context_metrics` and `mlb_meta` return rows with `{ parsed: true }`; they returned `[]`. `mlb_pbp` is one row per pitch, pickoff throw, substitution or other event, with the count, outs and runners before it, and the same columns for every level and season. The parsers are ports of sdv-py's.
 - **HockeyTech:** goalie-change rows name the goalie going out in the new columns `goalie_out_id`, `goalie_out_first` and `goalie_out_last` (mirrors sdv-py #1889).
 - **HockeyTech:** `HOCKEYTECH_LEAGUES[league].otPeriodLength` is right for three leagues (mirrors sdv-py): 300 seconds for `pwhl` (was 600), 420 for `echl` (was 300) and 600 for `bchl` (was 300). `stripJsonp` drops a trailing `;`.
 - **stats.nba.com / stats.wnba.com:** `playergamelogs` and `teamgamelogs` send the opponent filter as `OpponentTeamID`, the API's name for it (mirrors sdv-py #1919); they sent `OppTeamID`.
@@ -271,12 +357,11 @@ _Mirrors sdv-py_
 - **Baseball Savant:** `year` and `type` now reach every leaderboard (mirrors sdv-py #1677). 18 boards name those params differently, and Savant ignored ours and answered with the current season or its default group. A list for a renamed param now throws (see BREAKING). The docs playground sends the same names.
 - **Baseball Savant and Torvik:** an HTML page from an endpoint that serves CSV or JSON is the site's error or outage page: it now rejects with `AssetFetchError`, as in sdv-py, instead of parsing to `[]` or coming back as text.
 - **NBA Stats:** `{ parsed: true }` on `playbyplayv3` and the Inside the Game endpoints reads their payloads; it returned `[]`. `nba_stats_cumestatsteam` sends its default `GameIDs` with the leading zeros (`0022201094`).
-- **KenPom:** a logged-in account whose subscription has lapsed raises an error that says so, instead of returning empty tables (mirrors sdv-py #1676). Box-score pairs use a plain hyphen (`"4-2"`; a comparison against KenPom's non-breaking hyphen no longer matches), zero-padded columns stay text, and a cell holding only an unterminated `&nbsp` is `null` (it was the text `"&nbsp"`).
+- **KenPom:** a logged-in account whose subscription has lapsed raises an error that says so, instead of returning empty tables (mirrors sdv-py #1676). Box-score pairs use a plain hyphen (`"4-2"`; a comparison against KenPom's non-breaking hyphen no longer matches), zero-padded columns stay text (see BREAKING for both), and a cell holding only an unterminated `&nbsp` is `null` (it was the text `"&nbsp"`).
 - **NHL Records:** `skater_career_stats` reads `/skater-career-scoring-regular-season`; the old route answers 404 (mirrors sdv-py #1676). Its returns table gains 27 columns.
 - **NHL Edge:** the returns tables of `goalie_edge_save_pctg_top_10` and `goalie_shot_location_top_10` (22 columns each), `skater_shot_location_top_10` (17) and `team_shot_location_top_10` (12) list columns they left out.
 - **Docs:** the reference index computes its ESPN endpoint and parser counts; it still said 116 endpoints and 22 parsers.
-- **CFB:** `sdv.cfb.getRankings({ year, week })` returns data again. Without `seasontype` ESPN looks the week up in the current season phase, so in bowl season week 1 was the final poll and other weeks were a web page (an `AssetFetchError`). The method sends the regular season by default and takes `seasontype: 3` with `week: 1` for the postseason poll. Week 0 throws a `RangeError`: ESPN has no such poll and would send its latest one.
-- **CFB and NFL:** `espnCfbCdnSchedule`, `espnCfbCdnScoreboard`, `espnNflCdnSchedule` and `espnNflCdnScoreboard` called with a `week`, and `espnCfbCdnRankings` called with a `week` or `season`, now send the regular season (`seasontype=2`) unless you pass `season_type` (mirrors sdv-py #1760). Without it ESPN looks the week up in the current season phase: checked for cfb in bowl season, week 1 was the bowls (rankings: the final poll) and week 5 was 0 games or a web page. **If you relied on a bare `week: 1` for the bowls or the final poll, pass `season_type: 3`.** Calls without a `week` (rankings: or `season`) are unchanged.
+- **CFB:** `sdv.cfb.getRankings({ year, week })` returns data again. Without `seasontype` ESPN looks the week up in the current season phase, so in bowl season week 1 was the final poll and other weeks were a web page (an `AssetFetchError`). The method sends the regular season by default (see BREAKING).
 - **Codegen:** `league_defaults` may name a path param, as in sdv-py (season QBR: ESPN group 9 for `nfl`, 80 for `cfb`). Before, the generator rejected it and the weekly sdv-py sync stopped. The league's value replaces the param's own default; a caller's value wins; an explicit `null` drops the optional segment (sdv-py `group_id=None`). The `3fa88e8fe8` sync uses it for `season_qbr`.
 #### Cricket win probability: sync the Python refit (#133)
 
@@ -284,11 +369,16 @@ _Mirrors sdv-py_
 
 #### 247Sports site pages: labels stay text, the (0, 0) location is null (mirrors sdv-py #928)
 
-- `parse_sports247_site_page` keeps a jersey, colour or postal-code column as text whatever it holds (`postal_code` `"32605"`, `primary_color` `"000000"`); one 247 ships as a JSON number becomes text from the integer (`"3"`). Any other zero-padded column (`"007"`) stays text, so a cast never loses its zeros; id columns keep the v4 id rule. A latitude / longitude pair that is exactly (0, 0), 247's no-location sentinel, is `null`; a lone 0 is kept.
+- `parse_sports247_site_page` keeps a jersey, colour or postal-code column as text whatever it holds (`postal_code` `"32605"`, `primary_color` `"000000"`); one 247 ships as a JSON number becomes text from the integer (`"3"`). Any other zero-padded column (`"007"`) stays text, so a cast never loses its zeros; id columns keep the v4 id rule. A latitude / longitude pair that is exactly (0, 0), 247's no-location sentinel, is `null`; a lone 0 is kept (see BREAKING).
 
 #### ESPN Site v2 rankings parse (mirrors sdv-py #732)
 
 - `espn_{cfb,mbb,wbb,mch,wch}_rankings({ parsed: true })` returned `[]` on the live payload: the `rankings` short was registered to `parse_items`, which reads a Core v2 `items` list, but the Site v2 payload keeps its polls in a top-level `rankings` list. A new `parse_rankings` (a port of sdv-py's) gives one row per ranked or vote-receiving team per poll: on the 2026-10-08 captures, cfb 208 rows over 5 polls, mbb 77, wbb 75, mch 35, wch 20. `poll_id` and `team_id` are decimal strings; `week` is the poll's week within its `season_type` (`occurrence.value`); `rank` is `null` on the vote-receiving rows. The college baseball and softball wrappers route through it too, but ESPN answers their rankings URL with a 404.
+
+### Security
+
+- Runtime dependencies patched: `axios` `^1.20.0` → `^1.23.0` (an uncaught exception in its fetch adapter, and a redirect past a slash-only `baseURL`) and `papaparse` `^5.7.0` → `^5.7.2` (slow parsing of crafted quoted CSV). No API change.
+- `cheerio` 1.2.0, the latest release, still brings in `parse5`, `domutils` and `css-what` versions with denial-of-service advisories, and no cheerio release has the fixes yet. `SECURITY.md` says how far they reach.
 
 ## 4.0.0 (2026-10-07)
 

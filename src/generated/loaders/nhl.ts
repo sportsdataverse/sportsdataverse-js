@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 38 dataset loaders for `sdv.nhl`: each reads a published
+// 57 dataset loaders for `sdv.nhl`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -49,6 +49,25 @@ import type {
   LoadNcaaWhockeyGroupSeasonsRow,
   LoadNcaaWhockeyGroupAliasesRow,
   LoadNcaaWhockeyTeamGroupSeasonsRow,
+  LoadNhlFuturesRow,
+  LoadNhlEdgeSkaterSeasonRow,
+  LoadNhlEdgeGoalieSeasonRow,
+  LoadNhlEdgeTeamSeasonRow,
+  LoadNhlEdgeSkatingValueRow,
+  LoadNhlCoachesRow,
+  LoadNhlEventOddsRow,
+  LoadNhlInjuriesRow,
+  LoadNhlTransactionsRow,
+  LoadNhlUnitRatingsRow,
+  LoadNhlTotalGoalsDistributionRow,
+  LoadNhlTeamRatingsRow,
+  LoadNhlSpecialTeamsValueRow,
+  LoadNhlSkaterWarRow,
+  LoadNhlSkaterRapmRow,
+  LoadNhlScoreDistributionRow,
+  LoadNhlPlayerPropsRow,
+  LoadNhlGoalieGsaxRow,
+  LoadNhlGamePredictionsRow,
 } from "../loader_rows/nhl.js";
 
 const LOAD_NHL_PBP: ReleaseLoaderDef = {"fn":"load_nhl_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_pbp_full/play_by_play_{season}.parquet","minSeason":2010};
@@ -912,3 +931,459 @@ const LOAD_NCAA_WHOCKEY_TEAM_GROUP_SEASONS: ReleaseLoaderDef = {"fn":"load_ncaa_
 export const loadNcaaWhockeyTeamGroupSeasons = seasonLoader<LoadNcaaWhockeyTeamGroupSeasonsRow>(LOAD_NCAA_WHOCKEY_TEAM_GROUP_SEASONS);
 /** snake_case alias of {@link loadNcaaWhockeyTeamGroupSeasons} (py/R parity). */
 export const load_ncaa_whockey_team_group_seasons = loadNcaaWhockeyTeamGroupSeasons;
+
+const LOAD_NHL_FUTURES: ReleaseLoaderDef = {"fn":"load_nhl_futures","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_futures/futures_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `espn_nhl_futures` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_futures
+ *
+ * Note: ESPN's NHL futures board as captured daily: one row per (snapshot day, market, sportsbook, player or team). Every price so far is DraftKings'. A market still open repeats on every as_of_date, so filter to one snapshot before counting. season is the END year like the other NHL loaders, so 2027 is the 2026-27 season and the first one published. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlFutures({ seasons: 2027 });
+ */
+export const loadNhlFutures = seasonLoader<LoadNhlFuturesRow>(LOAD_NHL_FUTURES);
+/** snake_case alias of {@link loadNhlFutures} (py/R parity). */
+export const load_nhl_futures = loadNhlFutures;
+
+const LOAD_NHL_EDGE_SKATER_SEASON: ReleaseLoaderDef = {"fn":"load_nhl_edge_skater_season","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_edge_skater_season/nhl_edge_skater_season_{season}.parquet","minSeason":2022};
+
+/**
+ * Load `nhl_edge_skater_season` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_skater_season
+ *
+ * Note: One row per (skater, game type): skating speed, bursts and distance, shot speed, zone time, zone starts, and shots by distance. Built from the public NHL EDGE pages. EDGE starts in 2021-22, and season is the END year like the other NHL loaders, so 2022 is the first season. game_type is 2 for the regular season and 3 for the playoffs: filter on it before adding or ranking rows. current_team_abbrev is the club EDGE lists for the player today, not the season's club. Percentiles are among the season's forwards or defensemen, whichever the skater is. Speeds are in km/h, while burst and shot-speed bands are in mph. The live source is nhl_edge_season.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2022); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2022.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlEdgeSkaterSeason({ seasons: 2024 });
+ */
+export const loadNhlEdgeSkaterSeason = seasonLoader<LoadNhlEdgeSkaterSeasonRow>(LOAD_NHL_EDGE_SKATER_SEASON);
+/** snake_case alias of {@link loadNhlEdgeSkaterSeason} (py/R parity). */
+export const load_nhl_edge_skater_season = loadNhlEdgeSkaterSeason;
+
+const LOAD_NHL_EDGE_GOALIE_SEASON: ReleaseLoaderDef = {"fn":"load_nhl_edge_goalie_season","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_edge_goalie_season/nhl_edge_goalie_season_{season}.parquet","minSeason":2022};
+
+/**
+ * Load `nhl_edge_goalie_season` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_goalie_season
+ *
+ * Note: One row per (goalie, game type): save percentage overall, at five on five and by shot distance, with EDGE percentiles among the season's goalies. Built from the public NHL EDGE pages. EDGE starts in 2021-22, and season is the END year like the other NHL loaders, so 2022 is the first season. game_type is 2 for the regular season and 3 for the playoffs: filter on it before adding or ranking rows. current_team_abbrev is the club EDGE lists for the player today, not the season's club. For a few goalies EDGE's goals_against is one off the league's official total. The live source is nhl_edge_season with kind='goalie'.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2022); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2022.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlEdgeGoalieSeason({ seasons: 2024 });
+ */
+export const loadNhlEdgeGoalieSeason = seasonLoader<LoadNhlEdgeGoalieSeasonRow>(LOAD_NHL_EDGE_GOALIE_SEASON);
+/** snake_case alias of {@link loadNhlEdgeGoalieSeason} (py/R parity). */
+export const load_nhl_edge_goalie_season = loadNhlEdgeGoalieSeason;
+
+const LOAD_NHL_EDGE_TEAM_SEASON: ReleaseLoaderDef = {"fn":"load_nhl_edge_team_season","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_edge_team_season/nhl_edge_team_season_{season}.parquet","minSeason":2022};
+
+/**
+ * Load `nhl_edge_team_season` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_team_season
+ *
+ * Note: One row per (team, game type): the team's skating, shot speed, zone time and shots by distance, with EDGE's ranks. Built from the public NHL EDGE pages. EDGE starts in 2021-22, and season is the END year like the other NHL loaders, so 2022 is the first season. game_type is 2 for the regular season and 3 for the playoffs: filter on it before adding or ranking rows. The live source is nhl_edge_season with kind='team'.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2022); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2022.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlEdgeTeamSeason({ seasons: 2024 });
+ */
+export const loadNhlEdgeTeamSeason = seasonLoader<LoadNhlEdgeTeamSeasonRow>(LOAD_NHL_EDGE_TEAM_SEASON);
+/** snake_case alias of {@link loadNhlEdgeTeamSeason} (py/R parity). */
+export const load_nhl_edge_team_season = loadNhlEdgeTeamSeason;
+
+const LOAD_NHL_EDGE_SKATING_VALUE: ReleaseLoaderDef = {"fn":"load_nhl_edge_skating_value","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_edge_skating_value/nhl_edge_skating_value_{season}.parquet","minSeason":2022};
+
+/**
+ * Load `nhl_edge_skating_value` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_edge_skating_value
+ *
+ * Note: One row per skater of the regular season: nhl_edge_skating_value over load_nhl_edge_skater_season, an equal-weight composite of top speed, distance, bursts of 20 to 22 mph and offensive-zone time. Built from the public NHL EDGE pages. EDGE starts in 2021-22, and season is the END year like the other NHL loaders, so 2022 is the first season. Scores are relative to every skater with a game, few or many, so a skater with little ice time scores low on distance: join games_played from load_nhl_edge_skater_season to set a floor.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2022); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2022.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlEdgeSkatingValue({ seasons: 2024 });
+ */
+export const loadNhlEdgeSkatingValue = seasonLoader<LoadNhlEdgeSkatingValueRow>(LOAD_NHL_EDGE_SKATING_VALUE);
+/** snake_case alias of {@link loadNhlEdgeSkatingValue} (py/R parity). */
+export const load_nhl_edge_skating_value = loadNhlEdgeSkatingValue;
+
+const LOAD_NHL_COACHES: ReleaseLoaderDef = {"fn":"load_nhl_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_coaches/coaches_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `espn_nhl_coaches` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_coaches
+ *
+ * Note: ESPN's NHL head coaches as captured daily: one row per (snapshot day, coach), 32 a day. team_id is null on every row so far, because ESPN's coach record for this league names no team. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. season is the END year like the other NHL loaders, so 2027 is the 2026-27 season and the first one published.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlCoaches({ seasons: 2027 });
+ */
+export const loadNhlCoaches = seasonLoader<LoadNhlCoachesRow>(LOAD_NHL_COACHES);
+/** snake_case alias of {@link loadNhlCoaches} (py/R parity). */
+export const load_nhl_coaches = loadNhlCoaches;
+
+const LOAD_NHL_EVENT_ODDS: ReleaseLoaderDef = {"fn":"load_nhl_event_odds","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_event_odds/event_odds_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `espn_nhl_event_odds` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_event_odds
+ *
+ * Note: ESPN's NHL pregame betting lines as captured daily: one row per (snapshot day, game, sportsbook) with the moneyline, puck line and total, each as opened and as it stood at the snapshot. Every line so far is DraftKings'. A game still to be played repeats on every as_of_date. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. seasons is the END year, so 2027 is the 2026-27 season and the first one published; the file has no season column.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlEventOdds({ seasons: 2027 });
+ */
+export const loadNhlEventOdds = seasonLoader<LoadNhlEventOddsRow>(LOAD_NHL_EVENT_ODDS);
+/** snake_case alias of {@link loadNhlEventOdds} (py/R parity). */
+export const load_nhl_event_odds = loadNhlEventOdds;
+
+const LOAD_NHL_INJURIES: ReleaseLoaderDef = {"fn":"load_nhl_injuries","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_injuries/injuries_{season}.parquet","minSeason":2026};
+
+/**
+ * Load `espn_nhl_injuries` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_injuries
+ *
+ * Note: ESPN's NHL injury list as captured daily: one row per (snapshot day, athlete). A player still listed repeats on every as_of_date, so filter to one snapshot for the current list. Snapshots start on September 8, 2026 and are only added to: ESPN lists the present, not the past. season is the END year like the other NHL loaders; the 2026 file holds only the September 8 to 14, 2026 snapshots, taken before ESPN moved to the new season, and 2027 starts on September 15.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlInjuries({ seasons: 2026 });
+ */
+export const loadNhlInjuries = seasonLoader<LoadNhlInjuriesRow>(LOAD_NHL_INJURIES);
+/** snake_case alias of {@link loadNhlInjuries} (py/R parity). */
+export const load_nhl_injuries = loadNhlInjuries;
+
+const LOAD_NHL_TRANSACTIONS: ReleaseLoaderDef = {"fn":"load_nhl_transactions","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_transactions/transactions_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `espn_nhl_transactions` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nhl_transactions
+ *
+ * Note: ESPN's NHL transactions feed as captured daily since December 16, 2026: one row per team and day of moves, each kept once (unique transaction_key). ESPN's feed reached back to the start of January 2026 at the first capture, so moves of the season before are in the file too: go by transaction_date. The file is named by the season's END year (2027 is 2026-27).
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlTransactions({ seasons: 2027 });
+ */
+export const loadNhlTransactions = seasonLoader<LoadNhlTransactionsRow>(LOAD_NHL_TRANSACTIONS);
+/** snake_case alias of {@link loadNhlTransactions} (py/R parity). */
+export const load_nhl_transactions = loadNhlTransactions;
+
+const LOAD_NHL_UNIT_RATINGS: ReleaseLoaderDef = {"fn":"load_nhl_unit_ratings","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_unit_ratings/nhl_unit_ratings_{season}.parquet","minSeason":2010};
+
+/**
+ * Load `nhl_unit_ratings` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_unit_ratings
+ *
+ * Note: One row per forward line or defense pair, team and season with at least 20 minutes together at 5v5: ice time, expected goals for and against, and a rating shrunk toward the team's average. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2010.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlUnitRatings({ seasons: 2026 });
+ */
+export const loadNhlUnitRatings = seasonLoader<LoadNhlUnitRatingsRow>(LOAD_NHL_UNIT_RATINGS);
+/** snake_case alias of {@link loadNhlUnitRatings} (py/R parity). */
+export const load_nhl_unit_ratings = loadNhlUnitRatings;
+
+const LOAD_NHL_TOTAL_GOALS_DISTRIBUTION: ReleaseLoaderDef = {"fn":"load_nhl_total_goals_distribution","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_total_goals_distribution/nhl_total_goals_distribution_{season}.parquet","minSeason":2010};
+
+/**
+ * Load `nhl_total_goals_distribution` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_total_goals_distribution
+ *
+ * Note: One row per game and total of goals: the probability that the final score adds up to it, from the pregame expected goals. A game's rows sum to 1. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2010.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlTotalGoalsDistribution({ seasons: 2026 });
+ */
+export const loadNhlTotalGoalsDistribution = seasonLoader<LoadNhlTotalGoalsDistributionRow>(LOAD_NHL_TOTAL_GOALS_DISTRIBUTION);
+/** snake_case alias of {@link loadNhlTotalGoalsDistribution} (py/R parity). */
+export const load_nhl_total_goals_distribution = loadNhlTotalGoalsDistribution;
+
+const LOAD_NHL_TEAM_RATINGS: ReleaseLoaderDef = {"fn":"load_nhl_team_ratings","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_team_ratings/nhl_team_ratings_{season}.parquet","minSeason":2010};
+
+/**
+ * Load `nhl_team_ratings` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_team_ratings
+ *
+ * Note: One row per team and game date: opponent-adjusted expected goals and goals for and against, from the games played before that day, with ranks. Filter to one as_of_date for a table of the league. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2010.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlTeamRatings({ seasons: 2026 });
+ */
+export const loadNhlTeamRatings = seasonLoader<LoadNhlTeamRatingsRow>(LOAD_NHL_TEAM_RATINGS);
+/** snake_case alias of {@link loadNhlTeamRatings} (py/R parity). */
+export const load_nhl_team_ratings = loadNhlTeamRatings;
+
+const LOAD_NHL_SPECIAL_TEAMS_VALUE: ReleaseLoaderDef = {"fn":"load_nhl_special_teams_value","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_special_teams_value/nhl_special_teams_value_{season}.parquet","minSeason":2010};
+
+/**
+ * Load `nhl_special_teams_value` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_special_teams_value
+ *
+ * Note: One row per skater and season with ice time on the power play or penalty kill: minutes and goals above average in each. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2010.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlSpecialTeamsValue({ seasons: 2026 });
+ */
+export const loadNhlSpecialTeamsValue = seasonLoader<LoadNhlSpecialTeamsValueRow>(LOAD_NHL_SPECIAL_TEAMS_VALUE);
+/** snake_case alias of {@link loadNhlSpecialTeamsValue} (py/R parity). */
+export const load_nhl_special_teams_value = loadNhlSpecialTeamsValue;
+
+const LOAD_NHL_SKATER_WAR: ReleaseLoaderDef = {"fn":"load_nhl_skater_war","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_war/nhl_skater_war_{season}.parquet","minSeason":2010};
+
+/**
+ * Load `nhl_skater_war` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_skater_war
+ *
+ * Note: One row per skater and season: goals and wins above replacement, split into even-strength offense and defense, power play, penalty kill, penalties and faceoffs. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2010.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlSkaterWar({ seasons: 2026 });
+ */
+export const loadNhlSkaterWar = seasonLoader<LoadNhlSkaterWarRow>(LOAD_NHL_SKATER_WAR);
+/** snake_case alias of {@link loadNhlSkaterWar} (py/R parity). */
+export const load_nhl_skater_war = loadNhlSkaterWar;
+
+const LOAD_NHL_SKATER_RAPM: ReleaseLoaderDef = {"fn":"load_nhl_skater_rapm","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_rapm/nhl_skater_rapm_{season}.parquet","minSeason":2010};
+
+/**
+ * Load `nhl_skater_rapm` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_skater_rapm
+ *
+ * Note: One row per skater and season: the regularized adjusted plus-minus in expected goals per 60 minutes at 5v5, offense and defense. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2010.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlSkaterRapm({ seasons: 2026 });
+ */
+export const loadNhlSkaterRapm = seasonLoader<LoadNhlSkaterRapmRow>(LOAD_NHL_SKATER_RAPM);
+/** snake_case alias of {@link loadNhlSkaterRapm} (py/R parity). */
+export const load_nhl_skater_rapm = loadNhlSkaterRapm;
+
+const LOAD_NHL_SCORE_DISTRIBUTION: ReleaseLoaderDef = {"fn":"load_nhl_score_distribution","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_score_distribution/nhl_score_distribution_{season}.parquet","minSeason":2010};
+
+/**
+ * Load `nhl_score_distribution` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_score_distribution
+ *
+ * Note: One row per game and final score: the probability of each of the game's ten most likely scores, from the pregame expected goals. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2010.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlScoreDistribution({ seasons: 2026 });
+ */
+export const loadNhlScoreDistribution = seasonLoader<LoadNhlScoreDistributionRow>(LOAD_NHL_SCORE_DISTRIBUTION);
+/** snake_case alias of {@link loadNhlScoreDistribution} (py/R parity). */
+export const load_nhl_score_distribution = loadNhlScoreDistribution;
+
+const LOAD_NHL_PLAYER_PROPS: ReleaseLoaderDef = {"fn":"load_nhl_player_props","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_player_props/nhl_player_props_{season}.parquet","minSeason":2010};
+
+/**
+ * Load `nhl_player_props` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_player_props
+ *
+ * Note: One row per player, game and statistic: the pregame projection of shots on goal and of points, with its standard deviation. No market line is attached, so line and p_over are null. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2010.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlPlayerProps({ seasons: 2026 });
+ */
+export const loadNhlPlayerProps = seasonLoader<LoadNhlPlayerPropsRow>(LOAD_NHL_PLAYER_PROPS);
+/** snake_case alias of {@link loadNhlPlayerProps} (py/R parity). */
+export const load_nhl_player_props = loadNhlPlayerProps;
+
+const LOAD_NHL_GOALIE_GSAX: ReleaseLoaderDef = {"fn":"load_nhl_goalie_gsax","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_gsax/nhl_goalie_gsax_{season}.parquet","minSeason":2010};
+
+/**
+ * Load `nhl_goalie_gsax` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_goalie_gsax
+ *
+ * Note: One row per goalie and season: unblocked shots faced, expected goals against, goals allowed and goals saved above expected. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2010.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlGoalieGsax({ seasons: 2026 });
+ */
+export const loadNhlGoalieGsax = seasonLoader<LoadNhlGoalieGsaxRow>(LOAD_NHL_GOALIE_GSAX);
+/** snake_case alias of {@link loadNhlGoalieGsax} (py/R parity). */
+export const load_nhl_goalie_gsax = loadNhlGoalieGsax;
+
+const LOAD_NHL_GAME_PREDICTIONS: ReleaseLoaderDef = {"fn":"load_nhl_game_predictions","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_game_predictions/nhl_game_predictions_{season}.parquet","minSeason":2010};
+
+/**
+ * Load `nhl_game_predictions` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_game_predictions
+ *
+ * Note: One row per game: pregame expected goals, win and regulation-tie probabilities from the two teams' ratings on that day. The first games of a season, before a team has a rating, are null. Built by fastRhockey-nhl-data from the NHL's play-by-play and shift charts. season is the END year, 2010 on.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2010.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.nhl.loadNhlGamePredictions({ seasons: 2026 });
+ */
+export const loadNhlGamePredictions = seasonLoader<LoadNhlGamePredictionsRow>(LOAD_NHL_GAME_PREDICTIONS);
+/** snake_case alias of {@link loadNhlGamePredictions} (py/R parity). */
+export const load_nhl_game_predictions = loadNhlGamePredictions;

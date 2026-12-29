@@ -1,6 +1,6 @@
 {
   "name": "sportsdataverse",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "type": "module",
   "description": "Node.js client which retrieves sports data from the ESPN API as well as from the NCAA website, with support for NBA, NFL, NHL, MLB, WNBA, men's and women's college basketball, and college football.",
   "main": "./dist/index.js",
@@ -32,11 +32,11 @@
   },
   "dependencies": {
     "@tidyjs/tidy": "^2.6.1",
-    "axios": "^1.20.0",
+    "axios": "^1.23.0",
     "cheerio": "^1.2.0",
     "hyparquet": "^1.31.2",
     "hyparquet-compressors": "^1.1.2",
-    "papaparse": "^5.7.0",
+    "papaparse": "^5.7.2",
     "tabletojson": "^4.1.15"
   },
   "devDependencies": {

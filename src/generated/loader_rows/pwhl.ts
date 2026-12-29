@@ -29,7 +29,7 @@ export interface LoadPhfPbpRow {
   home_nickname?: string | null;
   /** Home team abbreviation. `String` */
   home_abbreviation?: string | null;
-  /** Home team's cumulative score after the play. `Int32` */
+  /** Home team's final score, repeated on every play of the game; `home_goals` holds the running score. `Int32` */
   home_score_total?: number | null;
   /** Away team name. `String` */
   away_team?: string | null;
@@ -39,19 +39,19 @@ export interface LoadPhfPbpRow {
   away_nickname?: string | null;
   /** Away team abbreviation. `String` */
   away_abbreviation?: string | null;
-  /** Away team's cumulative score after the play. `Int32` */
+  /** Away team's final score, repeated on every play of the game; `away_goals` holds the running score. `Int32` */
   away_score_total?: number | null;
   /** Name of the away goalie on the ice. `String` */
   away_goalie?: string | null;
   /** Jersey number of the away goaltender on the ice. `String` */
   away_goalie_jersey?: string | null;
-  /** True when the play records a goaltender change. `String` */
+  /** Goaltender change on the play: "Starting", "Pulled" or "Returned"; null on other plays. `String` */
   goalie_change?: string | null;
   /** Indicator equal to 1 when the play is a penalty and 0 otherwise. `Int32` */
   penalty?: number | null;
   /** Strength situation on the ice for the play (e.g. even strength, power play). `String` */
   on_ice_situation?: string | null;
-  /** Final score string. `String` */
+  /** Score after the play with the leading team's abbreviation, for example "2 - 1 MET". `String` */
   score?: string | null;
   /** Minute mark of the period when the event started. `Int32` */
   minute_start?: number | null;
@@ -59,15 +59,15 @@ export interface LoadPhfPbpRow {
   second_start?: number | null;
   /** Game clock time remaining (MM:SS). `String` */
   clock?: string | null;
-  /** Team leading the game at this point in the play sequence. `String` */
+  /** Abbreviation of the team in the lead after the play; "T" when the score is tied. `String` */
   leader?: string | null;
-  /** Away goals in the period. `String` */
+  /** Goals the away team has at this point in the game, as text. `String` */
   away_goals?: string | null;
-  /** Home goals in the period. `String` */
+  /** Goals the home team has at this point in the game, as text. `String` */
   home_goals?: string | null;
   /** Seconds elapsed since the start of the game. `Int32` */
   sec_from_start?: number | null;
-  /** Elapsed seconds of the power play at this play. `Int32` */
+  /** Length in seconds of the penalty called on the play (for example 120 for a minor); 0 on other plays. `Int32` */
   power_play_seconds?: number | null;
   /** Game-clock time elapsed in the period at the play, as an "MM:SS" string (e.g., "00:27"). `String` */
   time_elapsed?: string | null;
@@ -97,11 +97,11 @@ export interface LoadPhfPbpRow {
   penalty_type?: string | null;
   /** Severity classification of the penalty (e.g. minor, major). `String` */
   penalty_level?: string | null;
-  /** Penalty length in minutes. `String` */
+  /** Length of the penalty as text, for example "2 mins". `String` */
   penalty_length?: string | null;
-  /** True on the play where a power play begins. `Int32` */
+  /** Seconds from the start of the game to the latest penalty called; null before the first one. `Int32` */
   start_power_play?: number | null;
-  /** True on the play where a power play ends. `Int32` */
+  /** Seconds from the start of the game to the end of the latest penalty (`start_power_play` plus the penalty's length); null before the first one. `Int32` */
   end_power_play?: number | null;
   /** Name of the player in slot 3 of the play's participant list. `String` */
   player_name_3?: string | null;
@@ -187,7 +187,7 @@ export interface LoadPhfPlayerBoxscoresRow {
   penalty_minutes?: number | null;
   /** Plus/minus rating. `Int32` */
   plus_minus?: number | null;
-  /** Shots on goal. `Int32` */
+  /** Shots that were saved or scored. `Int32` */
   shots_on_goal?: number | null;
   /** Blocks credited to the skater in the game (the box score's skater-table "Blk" column, separate from shots_blocked); null on goalie rows, which come from the goalie table. `Int32` */
   blocks?: number | null;
@@ -201,15 +201,15 @@ export interface LoadPhfPlayerBoxscoresRow {
   faceoffs_win_pct?: number | null;
   /** Goals the player scored on the power play. `Int32` */
   powerplay_goals?: number | null;
-  /** Shorthanded goals. `Int32` */
+  /** Goals the player scored while the team was shorthanded. `Int32` */
   shorthanded_goals?: number | null;
   /** Shots on goal. `Int32` */
   shots?: number | null;
   /** Shots the player blocked. `Int32` */
   shots_blocked?: number | null;
-  /** Faceoffs won in the season. `Int32` */
+  /** Faceoffs the player won in the game. `Int32` */
   faceoffs_won?: number | null;
-  /** Faceoffs lost in the season. `Int32` */
+  /** Faceoffs the player lost in the game. `Int32` */
   faceoffs_lost?: number | null;
   /** Team name. `String` */
   team?: string | null;
@@ -219,7 +219,7 @@ export interface LoadPhfPlayerBoxscoresRow {
   player_id?: string | null;
   /** Unique game identifier. `Int32` (an id) */
   game_id?: string | null;
-  /** Minutes played. `String` */
+  /** Time the goalie played as minutes and seconds, for example "58:40"; null for skaters. `String` */
   minutes_played?: string | null;
   /** Shots faced. `Int32` */
   shots_against?: number | null;
@@ -239,19 +239,19 @@ export interface LoadPhfPlayerBoxscoresRow {
 
 /** One row of `sdv.pwhl.loadPhfSchedules` (`phf_schedules`; sdv-py loader schema `load_phf_schedules`). */
 export interface LoadPhfSchedulesRow {
-  /** Competitor type (e.g. "team"). `String` */
+  /** Kind of record the league lists; "game" for every row. `String` */
   type?: string | null;
   /** Unique player identifier. `String` (an id) */
   id?: string | null;
-  /** League identifier of the team. `Int32` (an id) */
+  /** The league's own id in its schedule feed. `Int32` (an id) */
   league_id?: string | null;
-  /** Season identifier. `Int32` (an id) */
+  /** The league's own id for the season; use `season` for the year. `Int32` (an id) */
   season_id?: string | null;
-  /** ESPN tournament id parsed from the `$ref` URL. `Boolean` (an id) */
+  /** The league's id for a tournament; null when the game belongs to none. `Boolean` (an id) */
   tournament_id?: boolean | null;
   /** Unique game identifier. `Int32` (an id) */
   game_id?: string | null;
-  /** Week number as returned by the API. `Int32` */
+  /** The league's number for the game within the season. `Int32` */
   number?: number | null;
   /** Scheduled start of the game as a timestamp. `Datetime(time_unit='us', time_zone='UTC')` */
   datetime?: Date | null;
@@ -307,7 +307,7 @@ export interface LoadPhfSchedulesRow {
   away_team_logo_url_200?: string | null;
   /** League identifier for the home team's division. `Int32` (an id) */
   home_division_id?: string | null;
-  /** Home team division. `String` */
+  /** Division of the home team as the league labels it. `String` */
   home_division?: string | null;
   /** League identifier for the away team's division. `Int32` (an id) */
   away_division_id?: string | null;
@@ -317,9 +317,9 @@ export interface LoadPhfSchedulesRow {
   home_score?: number | null;
   /** Away team final score. `Int32` */
   away_score?: number | null;
-  /** Home team shots in the period. `Int32` */
+  /** Shots by the home team in the game. `Int32` */
   home_shots?: number | null;
-  /** Away team shots in the period. `Int32` */
+  /** Shots by the away team in the game. `Int32` */
   away_shots?: number | null;
   /** Penalty minutes assessed to the home team. `Int32` */
   home_penalty_minutes?: number | null;
@@ -339,15 +339,15 @@ export interface LoadPhfSchedulesRow {
   rink_id?: boolean | null;
   /** Name of the rink within the facility. `Boolean` */
   rink?: boolean | null;
-  /** Game type the row belongs to. `String` */
+  /** Season phase: Exhibition, Regular Season or Playoffs. `String` */
   game_type?: string | null;
-  /** Notes flag for the pick. `String` */
+  /** The league's note on the game, for example "Championship Game"; empty when there is none. `String` */
   notes?: string | null;
-  /** Status string (e.g. captain markers). `String` */
+  /** Status of the game, "Final" once it is over. `String` */
   status?: string | null;
   /** True when the game went to overtime. `Boolean` */
   overtime?: boolean | null;
-  /** Whether shootout data is available. `Boolean` */
+  /** True when the game went to a shootout. `Boolean` */
   shootout?: boolean | null;
   /** League flag for whether player-level detail is published for the game. `Boolean` */
   allow_players?: boolean | null;
@@ -391,7 +391,7 @@ export interface LoadPhfTeamBoxscoresRow {
   total_scoring?: number | null;
   /** Number of power plays on which the team scored. `Float64` */
   successful_power_play?: number | null;
-  /** Power play opportunities. `Float64` */
+  /** Power plays the team had in the game. `Float64` */
   power_play_opportunities?: number | null;
   /** Share of the team's power plays that produced a goal. `Float64` */
   power_play_percent?: number | null;
@@ -577,7 +577,7 @@ export interface LoadPwhlGoalieBoxscoresRow {
   league?: string | null;
   /** Time on ice. `String` */
   toi?: string | null;
-  /** Time on ice in seconds. `Float64` */
+  /** Time on ice in minutes, as a decimal. `Float64` */
   time_on_ice?: number | null;
   /** Saves made. `Int64` */
   saves?: number | bigint | null;
@@ -593,13 +593,13 @@ export interface LoadPwhlGoalieBoxscoresRow {
   points?: number | bigint | null;
   /** Penalty minutes. `Int64` */
   penalty_minutes?: number | bigint | null;
-  /** Faceoff attempts. `Int64` */
+  /** Faceoffs taken. `Int64` */
   faceoff_attempts?: number | bigint | null;
-  /** Faceoff wins. `Int64` */
+  /** Faceoffs credited to the goalie as won in the game, normally 0. `Int64` */
   faceoff_wins?: number | bigint | null;
-  /** Faceoff losses. `Int64` */
+  /** Faceoffs credited to the goalie as lost in the game, normally 0. `Int64` */
   faceoff_losses?: number | bigint | null;
-  /** Faceoff win percentage. `Null` */
+  /** Share of faceoffs won (0-1); null without a faceoff. `Null` */
   faceoff_pct?: unknown;
   /** Whether the player started the game. `Int64` */
   starting?: number | bigint | null;
@@ -637,9 +637,9 @@ export interface LoadPwhlPbpRow {
   period_of_game?: string | null;
   /** Elapsed time within the period (MM:SS). `String` */
   time_of_period?: string | null;
-  /** Transformed x-coordinate of the event (feet scale). `Float64` */
+  /** Horizontal rink coordinate in feet, -100 to 100, center ice at 0. `Float64` */
   x_coord?: number | null;
-  /** Transformed y-coordinate of the event (feet scale). `Float64` */
+  /** Vertical rink coordinate in feet, -42.5 to 42.5, center ice at 0. `Float64` */
   y_coord?: number | null;
   /** Unique player identifier. `Int64` (an id) */
   player_id?: string | null;
@@ -657,7 +657,7 @@ export interface LoadPwhlPbpRow {
   goalie_first?: string | null;
   /** Goalie last name. `String` */
   goalie_last?: string | null;
-  /** Whether the home player won the faceoff. `String` */
+  /** "1" when the home player won the faceoff, "0" when not; null on other events. `String` */
   home_win?: string | null;
   /** Unique team identifier of the primary player. `String` (an id) */
   player_team_id?: string | null;
@@ -789,13 +789,13 @@ export interface LoadPwhlPbpRow {
   away_team?: string | null;
   /** Away team identifier. `String` (an id) */
   away_team_id?: string | null;
-  /** Original raw x-coordinate from the feed. `Int64` */
+  /** Horizontal coordinate in the feed's own units, 0 to 600. `Int64` */
   x_coord_original?: number | bigint | null;
-  /** Original raw y-coordinate from the feed. `Int64` */
+  /** Vertical coordinate in the feed's own units, 0 to 300, measured from the top. `Int64` */
   y_coord_original?: number | bigint | null;
-  /** Neutral-zone-centered x-coordinate. `Int64` */
+  /** Horizontal coordinate in the feed's own units, moved so center ice is 0. `Int64` */
   x_coord_neutral?: number | bigint | null;
-  /** Neutral-zone-centered y-coordinate. `Int64` */
+  /** Vertical coordinate in the feed's own units, moved so center ice is 0. `Int64` */
   y_coord_neutral?: number | bigint | null;
   /** Fixed-orientation x-coordinate. `Float64` */
   x_coord_fixed?: number | null;
@@ -835,6 +835,12 @@ export interface LoadPwhlPbpRow {
   strength_state?: string | null;
   /** True when both shift-derived skater counts are between 3 and 6 inclusive; false when a count falls outside that range; null when a count is unavailable. `Boolean` */
   strength_state_valid?: boolean | null;
+  /** Identifier of the goalie leaving the ice on a goalie change; the goalie coming in is `goalie_id`. `Int64` (an id) */
+  goalie_out_id?: string | null;
+  /** First name of the goalie leaving the ice on a goalie change. `String` */
+  goalie_out_first?: string | null;
+  /** Last name of the goalie leaving the ice on a goalie change. `String` */
+  goalie_out_last?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -859,9 +865,9 @@ export interface LoadPwhlXgPbpRow {
   sec_from_start?: number | null;
   /** Game clock time remaining (MM:SS). `String` */
   clock?: string | null;
-  /** Transformed x-coordinate of the event (feet scale). `Float64` */
+  /** Horizontal rink coordinate in feet, -100 to 100, center ice at 0. `Float64` */
   x_coord?: number | null;
-  /** Transformed y-coordinate of the event (feet scale). `Float64` */
+  /** Vertical rink coordinate in feet, -42.5 to 42.5, center ice at 0. `Float64` */
   y_coord?: number | null;
   /** Distance of the shot from the net. `Float64` */
   shot_distance?: number | null;
@@ -951,7 +957,7 @@ export interface LoadPwhlPlayerBoxscoresRow {
   league?: string | null;
   /** Time on ice. `String` */
   toi?: string | null;
-  /** Time on ice in seconds. `Float64` */
+  /** Time on ice in minutes, as a decimal. `Float64` */
   time_on_ice?: number | null;
   /** Goals scored. `Int64` */
   goals?: number | bigint | null;
@@ -963,19 +969,19 @@ export interface LoadPwhlPlayerBoxscoresRow {
   shots?: number | bigint | null;
   /** Hits. `Int64` */
   hits?: number | bigint | null;
-  /** Blocked shots. `Int64` */
+  /** Opponents' shot attempts blocked by the player. `Int64` */
   blocked_shots?: number | bigint | null;
   /** Penalty minutes. `Int64` */
   penalty_minutes?: number | bigint | null;
   /** Plus/minus rating. `Int64` */
   plus_minus?: number | bigint | null;
-  /** Faceoff attempts. `Int64` */
+  /** Faceoffs taken. `Int64` */
   faceoff_attempts?: number | bigint | null;
-  /** Faceoff wins. `Int64` */
+  /** Faceoffs the player won in the game. `Int64` */
   faceoff_wins?: number | bigint | null;
-  /** Faceoff losses. `Int64` */
+  /** Faceoffs the player lost in the game. `Int64` */
   faceoff_losses?: number | bigint | null;
-  /** Faceoff win percentage. `Float64` */
+  /** Share of faceoffs won (0-1); null without a faceoff. `Float64` */
   faceoff_pct?: number | null;
   /** Whether the player started the game. `Int64` */
   starting?: number | bigint | null;
@@ -1009,7 +1015,7 @@ export interface LoadPwhlRostersRow {
   first_name?: string | null;
   /** Player last name. `String` */
   last_name?: string | null;
-  /** Jersey number. `Int64` */
+  /** Number the player wears. `Int64` */
   jersey_number?: number | bigint | null;
   /** Player position. `String` */
   position?: string | null;
@@ -1047,7 +1053,7 @@ export interface LoadPwhlSchedulesRow {
   winner?: string | null;
   /** Venue where the game was played. `String` */
   venue?: string | null;
-  /** URL for the venue. `String` */
+  /** Web address of the arena. `String` */
   venue_url?: string | null;
   /** Game type the row belongs to. `String` */
   game_type?: string | null;
@@ -1079,7 +1085,7 @@ export interface LoadPwhlSchedulesRow {
   officials?: boolean | null;
   /** Whether shots-by-period data is available. `Boolean` */
   shots_by_period?: boolean | null;
-  /** Whether shootout data is available. `Boolean` */
+  /** True when shootout data is available for the game. `Boolean` */
   shootout?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -1111,7 +1117,7 @@ export interface LoadPwhlScoringSummaryRow {
   scorer_first?: string | null;
   /** Scorer last name. `String` */
   scorer_last?: string | null;
-  /** Scorer position. `String` */
+  /** Playing position of the goal scorer. `String` */
   scorer_position?: string | null;
   /** Primary assist player identifier. `Int64` (an id) */
   assist_1_id?: string | null;
@@ -1209,7 +1215,7 @@ export interface LoadPwhlSkaterBoxscoresRow {
   league?: string | null;
   /** Time on ice. `String` */
   toi?: string | null;
-  /** Time on ice in seconds. `Float64` */
+  /** Time on ice in minutes, as a decimal. `Float64` */
   time_on_ice?: number | null;
   /** Goals scored. `Int64` */
   goals?: number | bigint | null;
@@ -1221,19 +1227,19 @@ export interface LoadPwhlSkaterBoxscoresRow {
   shots?: number | bigint | null;
   /** Hits. `Int64` */
   hits?: number | bigint | null;
-  /** Blocked shots. `Int64` */
+  /** Opponents' shot attempts blocked by the player. `Int64` */
   blocked_shots?: number | bigint | null;
   /** Penalty minutes. `Int64` */
   penalty_minutes?: number | bigint | null;
   /** Plus/minus rating. `Int64` */
   plus_minus?: number | bigint | null;
-  /** Faceoff attempts. `Int64` */
+  /** Faceoffs taken. `Int64` */
   faceoff_attempts?: number | bigint | null;
-  /** Faceoff wins. `Int64` */
+  /** Faceoffs the player won in the game. `Int64` */
   faceoff_wins?: number | bigint | null;
-  /** Faceoff losses. `Int64` */
+  /** Faceoffs the player lost in the game. `Int64` */
   faceoff_losses?: number | bigint | null;
-  /** Faceoff win percentage. `Float64` */
+  /** Share of faceoffs won (0-1); null without a faceoff. `Float64` */
   faceoff_pct?: number | null;
   /** Whether the player started the game. `Int64` */
   starting?: number | bigint | null;
@@ -1263,19 +1269,19 @@ export interface LoadPwhlTeamBoxscoresRow {
   pp_goals?: number | bigint | null;
   /** Power-play opportunities. `Int64` */
   pp_opportunities?: number | bigint | null;
-  /** Total goals recorded. `Int64` */
+  /** Goals scored by the team. `Int64` */
   goal_count?: number | bigint | null;
-  /** Total assists recorded. `Int64` */
+  /** Assists credited to the team. `Int64` */
   assist_count?: number | bigint | null;
   /** Penalty minutes. `Int64` */
   penalty_minutes?: number | bigint | null;
-  /** Number of infractions. `Int64` */
+  /** Penalties called on the team. `Int64` */
   infraction_count?: number | bigint | null;
-  /** Faceoff attempts. `Int64` */
+  /** Faceoffs taken. `Int64` */
   faceoff_attempts?: number | bigint | null;
-  /** Faceoff wins. `Int64` */
+  /** Faceoffs the team won in the game. `Int64` */
   faceoff_wins?: number | bigint | null;
-  /** Faceoff win percentage. `Float64` */
+  /** Percentage of faceoffs won, on a 0-100 scale. `Float64` */
   faceoff_win_pct?: number | null;
   /** Season wins entering/after the game. `Int64` */
   season_wins?: number | bigint | null;

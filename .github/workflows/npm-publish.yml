@@ -47,6 +47,17 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org/
+      # npm publishes package.json's version whatever the release is called.
+      - name: The release tag is v + package.json's version
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          EXPECTED="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$EXPECTED" ]; then
+            echo "::error::the release tag must be $EXPECTED (package.json's version)"
+            exit 1
+          fi
       - run: npm install -g npm@^11.5.1
       - run: npm ci
       - run: npm publish --access public

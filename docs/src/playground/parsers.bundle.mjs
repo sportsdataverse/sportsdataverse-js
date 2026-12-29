@@ -41,7 +41,7 @@ var require_papaparse_min = __commonJS({
       }
       function u(e) {
         this._handle = null, this._finished = false, this._completed = false, this._halted = false, this._input = null, this._baseIndex = 0, this._partialLine = "", this._rowCount = 0, this._start = 0, this._nextChunk = null, this.isFirstChunk = true, this._completeResults = { data: [], errors: [], meta: {} }, function(e2) {
-          var t = v(e2);
+          var t = E(e2);
           t.chunkSize = parseInt(t.chunkSize), e2.step || e2.chunk || (t.chunkSize = null);
           this._handle = new i(t), (this._handle.streamer = this)._config = t;
         }.call(this, e), this.parseChunk = function(t, e2) {
@@ -198,12 +198,12 @@ var require_papaparse_min = __commonJS({
             var s3, a3, o3, h3;
             n3 = n3 || [",", "	", "|", ";", w.RECORD_SEP, w.UNIT_SEP];
             for (var u3 = 0; u3 < n3.length; u3++) {
-              for (var d3, l3 = n3[u3], f3 = 0, c3 = 0, p3 = 0, _3 = (o3 = void 0, new E({ comments: r4, delimiter: l3, newline: t3, preview: 10 }).parse(e3)), g3 = 0; g3 < _3.data.length; g3++) i4 && y(_3.data[g3]) ? p3++ : (d3 = _3.data[g3].length, c3 += d3, void 0 === o3 ? o3 = d3 : 0 < d3 && (f3 += Math.abs(d3 - o3), o3 = d3));
+              for (var d3, l3 = n3[u3], f3 = 0, c3 = 0, p3 = 0, _3 = (o3 = void 0, new b({ comments: r4, delimiter: l3, newline: t3, preview: 10 }).parse(e3)), g3 = 0; g3 < _3.data.length; g3++) i4 && y(_3.data[g3]) ? p3++ : (d3 = _3.data[g3].length, c3 += d3, void 0 === o3 ? o3 = d3 : 0 < d3 && (f3 += Math.abs(d3 - o3), o3 = d3));
               0 < _3.data.length && (c3 /= _3.data.length - p3), 1.99 < c3 && (void 0 === a3 || f3 < a3 || f3 === a3 && h3 < c3) && (a3 = f3, s3 = l3, h3 = c3);
             }
             return { successful: !!(m2.delimiter = s3), bestDelimiter: s3 };
-          })(e2, m2.newline, m2.skipEmptyLines, m2.comments, m2.delimitersToGuess)).successful ? m2.delimiter = r3.bestDelimiter : (a2 = true, m2.delimiter = w.DefaultDelimiter), p2.meta.delimiter = m2.delimiter), v(m2));
-          return r3.header = g2(), m2.preview && m2.header && r3.preview++, n2 = e2, s2 = new E(r3), p2 = s2.parse(n2, t2, i3), _2(), f2 ? { meta: { paused: true } } : p2 || { meta: { paused: false } };
+          })(e2, m2.newline, m2.skipEmptyLines, m2.comments, m2.delimitersToGuess)).successful ? m2.delimiter = r3.bestDelimiter : (a2 = true, m2.delimiter = w.DefaultDelimiter), p2.meta.delimiter = m2.delimiter), E(m2));
+          return r3.header = g2(), m2.preview && m2.header && r3.preview++, n2 = e2, s2 = new b(r3), p2 = s2.parse(n2, t2, i3), _2(), f2 ? { meta: { paused: true } } : p2 || { meta: { paused: false } };
         }, this.paused = function() {
           return f2;
         }, this.pause = function() {
@@ -225,72 +225,72 @@ var require_papaparse_min = __commonJS({
       function P(e) {
         return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       }
-      function E(C) {
+      function b(C) {
         var S = (C = C || {}).delimiter, O = C.newline, x = C.comments, T = C.step, I = C.preview, A = C.fastMode, D = null, L = false, F = null == C.quoteChar ? '"' : C.quoteChar, z = F;
-        if (void 0 !== C.escapeChar && (z = C.escapeChar), ("string" != typeof S || -1 < w.BAD_DELIMITERS.indexOf(S)) && (S = ","), x === S) throw new Error("Comment character same as delimiter");
+        if (void 0 !== C.escapeChar && (z = C.escapeChar), ("string" != typeof S || "" === S || -1 < w.BAD_DELIMITERS.indexOf(S)) && (S = ","), x === S) throw new Error("Comment character same as delimiter");
         true === x ? x = "#" : ("string" != typeof x || -1 < w.BAD_DELIMITERS.indexOf(x)) && (x = false), "\n" !== O && "\r" !== O && "\r\n" !== O && (O = "\n");
         var M = 0, j = false;
         this.parse = function(i2, t, r2) {
           if ("string" != typeof i2) throw new Error("Input must be a string");
           var n2 = i2.length, e = S.length, s2 = O.length, a2 = x.length, o2 = U(T), h2 = [], u2 = [], d2 = [], l2 = M = 0;
-          if (!i2) return b();
+          if (!i2) return v();
           if (A || false !== A && -1 === i2.indexOf(F)) {
             for (var f2 = i2.split(O), c2 = 0; c2 < f2.length; c2++) {
               if (d2 = f2[c2], M += d2.length, c2 !== f2.length - 1) M += O.length;
-              else if (r2) return b();
+              else if (r2) return v();
               if (!x || d2.substring(0, a2) !== x) {
                 if (o2) {
-                  if (h2 = [], k(d2.split(S)), R(), j) return b();
+                  if (h2 = [], k(d2.split(S)), R(), j) return v();
                 } else k(d2.split(S));
-                if (I && I <= c2) return h2 = h2.slice(0, I), b(true);
+                if (I && I <= c2) return h2 = h2.slice(0, I), v(true);
               }
             }
-            return b();
+            return v();
           }
           for (var p2 = i2.indexOf(S, M), _2 = i2.indexOf(O, M), g2 = new RegExp(P(z) + P(F), "g"), m2 = i2.indexOf(F, M); ; ) if (i2[M] === F) for (m2 = M, M++; ; ) {
-            if (-1 === (m2 = i2.indexOf(F, m2 + 1))) return r2 || u2.push({ type: "Quotes", code: "MissingQuotes", message: "Quoted field unterminated", row: h2.length, index: M }), E2();
-            if (m2 === n2 - 1) return E2(i2.substring(M, m2).replace(g2, F));
+            if (-1 === (m2 = i2.indexOf(F, m2 + 1))) return r2 || u2.push({ type: "Quotes", code: "MissingQuotes", message: "Quoted field unterminated", row: h2.length, index: M }), b2();
+            if (m2 === n2 - 1) return b2(i2.substring(M, m2).replace(g2, F));
             if (F === z && i2[m2 + 1] === z) m2++;
             else if (F === z || 0 === m2 || i2[m2 - 1] !== z) {
               -1 !== p2 && p2 < m2 + 1 && (p2 = i2.indexOf(S, m2 + 1));
               var y = w2(-1 === (_2 = -1 !== _2 && _2 < m2 + 1 ? i2.indexOf(O, m2 + 1) : _2) ? p2 : Math.min(p2, _2));
               if (i2.substr(m2 + 1 + y, e) === S) {
-                d2.push(i2.substring(M, m2).replace(g2, F)), i2[M = m2 + 1 + y + e] !== F && (m2 = i2.indexOf(F, M)), p2 = i2.indexOf(S, M), _2 = i2.indexOf(O, M);
+                d2.push(i2.substring(M, m2).replace(g2, F)), i2[M = m2 + 1 + y + e] !== F && (m2 = i2.indexOf(F, M)), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M)), -1 !== _2 && _2 < M && (_2 = i2.indexOf(O, M));
                 break;
               }
               y = w2(_2);
               if (i2.substring(m2 + 1 + y, m2 + 1 + y + s2) === O) {
-                if (d2.push(i2.substring(M, m2).replace(g2, F)), v2(m2 + 1 + y + s2), p2 = i2.indexOf(S, M), m2 = i2.indexOf(F, M), o2 && (R(), j)) return b();
-                if (I && h2.length >= I) return b(true);
+                if (d2.push(i2.substring(M, m2).replace(g2, F)), E2(m2 + 1 + y + s2), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M)), m2 = i2.indexOf(F, M), o2 && (R(), j)) return v();
+                if (I && h2.length >= I) return v(true);
                 break;
               }
               u2.push({ type: "Quotes", code: "InvalidQuotes", message: "Trailing quote on quoted field is malformed", row: h2.length, index: M }), m2++;
             }
           }
           else if (x && 0 === d2.length && i2.substring(M, M + a2) === x) {
-            if (-1 === _2) return b();
-            M = _2 + s2, _2 = i2.indexOf(O, M), p2 = i2.indexOf(S, M);
+            if (-1 === _2) return v();
+            M = _2 + s2, _2 = i2.indexOf(O, M), -1 !== p2 && p2 < M && (p2 = i2.indexOf(S, M));
           } else if (-1 !== p2 && (p2 < _2 || -1 === _2)) d2.push(i2.substring(M, p2)), M = p2 + e, p2 = i2.indexOf(S, M);
           else {
             if (-1 === _2) break;
-            if (d2.push(i2.substring(M, _2)), v2(_2 + s2), o2 && (R(), j)) return b();
-            if (I && h2.length >= I) return b(true);
+            if (d2.push(i2.substring(M, _2)), E2(_2 + s2), o2 && (R(), j)) return v();
+            if (I && h2.length >= I) return v(true);
           }
-          return E2();
+          return b2();
           function k(e2) {
             h2.push(e2), l2 = M;
           }
           function w2(e2) {
             var t2 = 0;
-            return t2 = -1 !== e2 && (e2 = i2.substring(m2 + 1, e2)) && "" === e2.trim() ? e2.length : t2;
+            return t2 = -1 !== e2 && (e2 = i2.substring(m2 + 1, e2)) && "" === e2.trimStart() ? e2.length : t2;
+          }
+          function b2(e2) {
+            return r2 || (void 0 === e2 && (e2 = i2.substring(M)), d2.push(e2), M = n2, k(d2), o2 && R()), v();
           }
           function E2(e2) {
-            return r2 || (void 0 === e2 && (e2 = i2.substring(M)), d2.push(e2), M = n2, k(d2), o2 && R()), b();
-          }
-          function v2(e2) {
             M = e2, k(d2), d2 = [], _2 = i2.indexOf(O, M);
           }
-          function b(e2) {
+          function v(e2) {
             if (C.header && !t && h2.length && !L) {
               var s3 = h2[0], a3 = /* @__PURE__ */ Object.create(null), o3 = new Set(s3);
               let n3 = false;
@@ -299,7 +299,7 @@ var require_papaparse_min = __commonJS({
                 if (a3[i3 = U(C.transformHeader) ? C.transformHeader(i3, r3) : i3]) {
                   let e3, t2 = a3[i3];
                   for (; e3 = i3 + "_" + t2, t2++, o3.has(e3); ) ;
-                  o3.add(e3), s3[r3] = e3, a3[i3]++, n3 = true, (D = null === D ? {} : D)[e3] = i3;
+                  o3.add(e3), s3[r3] = e3, a3[i3] = t2, n3 = true, (D = null === D ? {} : D)[e3] = i3;
                 } else a3[i3] = 1, s3[r3] = i3;
                 o3.add(i3);
               }
@@ -308,7 +308,7 @@ var require_papaparse_min = __commonJS({
             return { data: h2, errors: u2, meta: { delimiter: S, linebreak: O, aborted: j, truncated: !!e2, cursor: l2 + (t || 0), renamedHeaders: D } };
           }
           function R() {
-            T(b()), h2 = [], u2 = [];
+            T(v()), h2 = [], u2 = [];
           }
         }, this.abort = function() {
           j = true;
@@ -337,10 +337,10 @@ var require_papaparse_min = __commonJS({
       function g() {
         throw new Error("Not implemented.");
       }
-      function v(e) {
+      function E(e) {
         if ("object" != typeof e || null === e) return e;
         var t, i2 = Array.isArray(e) ? [] : {};
-        for (t in e) i2[t] = v(e[t]);
+        for (t in e) i2[t] = E(e[t]);
         return i2;
       }
       function m(e, t) {
@@ -381,7 +381,8 @@ var require_papaparse_min = __commonJS({
         })(), new RegExp(P(a2), "g"));
         "string" == typeof e && (e = JSON.parse(e));
         if (Array.isArray(e)) {
-          if (!e.length || Array.isArray(e[0])) return n2(null, e, i2);
+          if (!e.length) return n2(r2, e, i2);
+          if (Array.isArray(e[0])) return n2(null, e, i2);
           if ("object" == typeof e[0]) return n2(r2 || Object.keys(e[0]), e, i2);
         } else if ("object" == typeof e) return "string" == typeof e.data && (e.data = JSON.parse(e.data)), Array.isArray(e.data) && (e.fields || (e.fields = e.meta && e.meta.fields || r2), e.fields || (e.fields = Array.isArray(e.data[0]) ? e.fields : "object" == typeof e.data[0] ? Object.keys(e.data[0]) : []), Array.isArray(e.data[0]) || "object" == typeof e.data[0] || (e.data = [e.data])), n2(e.fields || [], e.data || [], i2);
         throw new Error("Unable to serialize unrecognized input");
@@ -393,7 +394,7 @@ var require_papaparse_min = __commonJS({
           }
           for (var o3 = 0; o3 < t2.length; o3++) {
             var h3 = (n3 ? e2 : t2[o3]).length, u3 = false, d2 = n3 ? 0 === Object.keys(t2[o3]).length : 0 === t2[o3].length;
-            if (i3 && !n3 && (u3 = "greedy" === i3 ? "" === t2[o3].join("").trim() : 1 === t2[o3].length && 0 === t2[o3][0].length), "greedy" === i3 && n3) {
+            if (i3 && !n3 && (u3 = "greedy" === i3 ? "" === t2[o3].join("").trim() : 1 === t2[o3].length && (null == t2[o3][0] || 0 === t2[o3][0].length)), "greedy" === i3 && n3) {
               for (var l2 = [], f2 = 0; f2 < h3; f2++) {
                 var c2 = s3 ? e2[f2] : f2;
                 l2.push(t2[o3][c2]);
@@ -413,12 +414,12 @@ var require_papaparse_min = __commonJS({
         }
         function k(e2, t2) {
           var i3, r3, n3;
-          return null == e2 ? "" : e2.constructor === Date ? isNaN(e2.getTime()) ? "" : e2.toISOString() : (n3 = false, h2 && "string" == typeof e2 && h2.test(e2) && (e2 = "'" + e2, n3 = true), r3 = (i3 = e2.toString()).replace(u2, o2), (n3 = n3 || true === s2 || "function" == typeof s2 && s2(e2, t2) || Array.isArray(s2) && s2[t2] || ((e3, t3) => {
+          return null == e2 ? "" : e2.constructor === Date ? isNaN(e2.getTime()) ? "" : e2.toISOString() : (n3 = false, i3 = e2.toString(), h2 && "number" != typeof e2 && "bigint" != typeof e2 && "boolean" != typeof e2 && h2.test(i3) && (e2 = i3 = "'" + i3, n3 = true), r3 = i3.replace(u2, o2), (n3 = n3 || true === s2 || "function" == typeof s2 && s2(e2, t2) || Array.isArray(s2) && s2[t2] || ((e3, t3) => {
             for (var i4 = 0; i4 < t3.length; i4++) if (-1 < e3.indexOf(t3[i4])) return true;
             return false;
           })(r3, w.BAD_DELIMITERS) || -1 < r3.indexOf(m2) || -1 < i3.indexOf(a2) || " " === r3.charAt(0) || " " === r3.charAt(r3.length - 1)) ? a2 + r3 + a2 : r3);
         }
-      }, w.RECORD_SEP = String.fromCharCode(30), w.UNIT_SEP = String.fromCharCode(31), w.BYTE_ORDER_MARK = "\uFEFF", w.BAD_DELIMITERS = ["\r", "\n", '"', w.BYTE_ORDER_MARK], w.WORKERS_SUPPORTED = !s && !!n.Worker, w.NODE_STREAM_INPUT = 1, w.LocalChunkSize = 10485760, w.RemoteChunkSize = 5242880, w.DefaultDelimiter = ",", w.Parser = E, w.ParserHandle = i, w.NetworkStreamer = d, w.FileStreamer = l, w.StringStreamer = f, w.ReadableStreamStreamer = c, a && (n.onmessage = function(e) {
+      }, w.RECORD_SEP = String.fromCharCode(30), w.UNIT_SEP = String.fromCharCode(31), w.BYTE_ORDER_MARK = "\uFEFF", w.BAD_DELIMITERS = ["\r", "\n", '"', w.BYTE_ORDER_MARK], w.WORKERS_SUPPORTED = !s && !!n.Worker, w.NODE_STREAM_INPUT = 1, w.LocalChunkSize = 10485760, w.RemoteChunkSize = 5242880, w.DefaultDelimiter = ",", w.Parser = b, w.ParserHandle = i, w.NetworkStreamer = d, w.FileStreamer = l, w.StringStreamer = f, w.ReadableStreamStreamer = c, a && (n.onmessage = function(e) {
         e = e.data;
         void 0 === w.WORKER_ID && e && (w.WORKER_ID = e.workerId);
         "string" == typeof e.input ? n.postMessage({ workerId: w.WORKER_ID, results: w.parse(e.input, e.config), finished: true }) : (n.File && e.input instanceof File || e.input instanceof Object) && (e = w.parse(e.input, e.config)) && n.postMessage({ workerId: w.WORKER_ID, results: e, finished: true });
@@ -542,131 +543,6 @@ function isErrorEnvelope(payload) {
   return keys.length === 2 && "code" in payload && "message" in payload && Number.isInteger(payload.code) && payload.code >= 400 && payload.code <= 599;
 }
 
-// src/parsers/mlb.ts
-function isPlainObject2(v) {
-  return v !== null && typeof v === "object" && !Array.isArray(v);
-}
-var LIST_KEYS = [
-  "teams",
-  "venues",
-  "sports",
-  "leagues",
-  "divisions",
-  "seasons",
-  "awards",
-  "awardRecipients",
-  "umpires",
-  "people",
-  "players",
-  "items",
-  "records",
-  "conferences",
-  "roster",
-  "highLowResults",
-  "leagueLeaders",
-  "freeAgents",
-  "stats",
-  "series"
-];
-function parse_mlb_list(raw) {
-  if (!isPlainObject2(raw)) return [];
-  for (const key of LIST_KEYS) {
-    const candidate = raw[key];
-    if (Array.isArray(candidate) && candidate.length > 0 && isPlainObject2(candidate[0])) {
-      return normalize(candidate);
-    }
-  }
-  return [];
-}
-function parse_mlb_teams(raw) {
-  return normalize(raw?.teams ?? []);
-}
-function parse_mlb_schedule(raw) {
-  const dates = raw?.dates;
-  if (!Array.isArray(dates) || dates.length === 0) return [];
-  const rows = dates.flatMap(
-    (d) => (d?.games ?? []).map((g) => ({ schedule_date: d?.date, ...g }))
-  );
-  return normalize(rows);
-}
-function parse_mlb_team_roster(raw) {
-  return normalize(raw?.roster ?? []);
-}
-function parse_mlb_standings(raw) {
-  if (!isPlainObject2(raw)) return [];
-  const records2 = raw.records;
-  if (!Array.isArray(records2) || records2.length === 0) return [];
-  const rows = [];
-  for (const div of records2) {
-    if (!isPlainObject2(div)) continue;
-    const base = {
-      standings_type: div.standingsType,
-      standings_league_id: div.league?.id,
-      standings_league_name: div.league?.name,
-      standings_division_id: div.division?.id,
-      standings_division_name: div.division?.name,
-      standings_last_updated: div.lastUpdated
-    };
-    for (const teamRow of div.teamRecords ?? []) {
-      rows.push({ ...base, ...teamRow ?? {} });
-    }
-  }
-  return normalize(rows);
-}
-function parse_mlb_person_stats(raw) {
-  if (!isPlainObject2(raw)) return [];
-  const stats = raw.stats;
-  if (!Array.isArray(stats) || stats.length === 0) return [];
-  const rows = [];
-  for (const block of stats) {
-    if (!isPlainObject2(block)) continue;
-    const base = {
-      stats_type: block.type?.displayName,
-      stats_group: block.group?.displayName
-    };
-    for (const split of block.splits ?? []) {
-      rows.push({ ...base, ...split ?? {} });
-    }
-  }
-  return normalize(rows);
-}
-function parse_mlb_boxscore(raw) {
-  if (!isPlainObject2(raw)) return [];
-  const teams = raw.teams ?? {};
-  const rows = [];
-  for (const side of ["home", "away"]) {
-    const sideData = teams[side] ?? {};
-    const team = sideData.team ?? {};
-    const base = { team_side: side, team_id: team.id, team_name: team.name };
-    const players = sideData.players ?? {};
-    for (const player of Object.values(players)) {
-      rows.push({ ...base, ...player ?? {} });
-    }
-  }
-  return normalize(rows);
-}
-function parse_mlb_linescore(raw) {
-  if (!isPlainObject2(raw)) return [];
-  return normalize(raw.innings ?? []);
-}
-function parse_mlb_play_by_play(raw) {
-  if (!isPlainObject2(raw)) return [];
-  return normalize(raw.allPlays ?? []);
-}
-function parse_mlb_win_probability(raw) {
-  if (!Array.isArray(raw)) return [];
-  return normalize(raw);
-}
-function parse_mlb_draft_latest(raw) {
-  if (!isPlainObject2(raw) || Object.keys(raw).length === 0) return [];
-  const { copyright, ...row } = raw;
-  return normalize([row]);
-}
-function parse_mlb_timecodes(raw) {
-  if (!Array.isArray(raw) || raw.length === 0) return [];
-  return normalize(raw.map((t) => ({ timecode: t })));
-}
-
 // src/parsers/_frames.ts
 function pyUnderscore(word) {
   return word.replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2").replace(/([a-z\d])([A-Z])/g, "$1_$2").replace(/-/g, "_").toLowerCase();
@@ -677,7 +553,7 @@ function pyJson(v) {
     (_m, str, sep) => str !== void 0 ? str : `${sep} `
   ).replace(/[\u007f-￿]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
 }
-function isPlainObject3(v) {
+function isPlainObject2(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v);
 }
 function flatten(obj3, prefix, out) {
@@ -685,7 +561,7 @@ function flatten(obj3, prefix, out) {
   const nested = [];
   for (const [k, v] of Object.entries(obj3)) {
     const key = top ? k : `${prefix}_${k}`;
-    if (!isPlainObject3(v)) out.push([key, v]);
+    if (!isPlainObject2(v)) out.push([key, v]);
     else if (top) nested.push([key, v]);
     else flatten(v, key, out);
   }
@@ -695,16 +571,16 @@ function idString(v) {
   if (v === null || v === void 0) return null;
   if (typeof v === "string") return v;
   if (Array.isArray(v)) return v.map((x) => String(x)).join(",");
-  if (isPlainObject3(v)) return pyJson(v);
+  if (isPlainObject2(v)) return pyJson(v);
   return String(v);
 }
 function rowsToFrame(rows, opts = {}) {
   const kept = (rows ?? []).filter((r) => !(opts.dropNull && (r === null || r === void 0)));
   if (kept.length === 0) return [];
-  if (!kept.some(isPlainObject3)) return kept.map((r) => ({ value: String(r) }));
+  if (!kept.some(isPlainObject2)) return kept.map((r) => ({ value: String(r) }));
   const records2 = kept.map((r) => {
     const pairs = [];
-    flatten(isPlainObject3(r) ? r : { value: r }, "", pairs);
+    flatten(isPlainObject2(r) ? r : { value: r }, "", pairs);
     return pairs;
   });
   const finalName = /* @__PURE__ */ new Map();
@@ -724,10 +600,10 @@ function rowsToFrame(rows, opts = {}) {
     for (const c of columns) row[c] = null;
     for (const [path, v] of pairs) {
       const name = finalName.get(path);
-      let cell = v === void 0 ? null : v;
-      if (opts.ids && isIdColumn(name)) cell = idString(cell);
-      else if (Array.isArray(cell) || isPlainObject3(cell)) cell = pyJson(cell);
-      row[name] = cell;
+      let cell2 = v === void 0 ? null : v;
+      if (opts.ids && isIdColumn(name)) cell2 = idString(cell2);
+      else if (Array.isArray(cell2) || isPlainObject2(cell2)) cell2 = pyJson(cell2);
+      row[name] = cell2;
     }
     return row;
   });
@@ -735,7 +611,7 @@ function rowsToFrame(rows, opts = {}) {
 }
 function asRows(raw) {
   if (Array.isArray(raw)) return raw;
-  if (isPlainObject3(raw) && Object.keys(raw).length > 0) return [raw];
+  if (isPlainObject2(raw) && Object.keys(raw).length > 0) return [raw];
   return [];
 }
 var MULTI_TABLE_SECTIONS = {
@@ -745,6 +621,8 @@ var MULTI_TABLE_SECTIONS = {
     default: "match_information",
     sections: ["match_information", "environment", "teams", "players", "staff", "referees", "last_matches"]
   },
+  parse_mls_match_events: { default: "events", sections: ["match_info", "shots", "events"] },
+  parse_mls_match_commentary: { default: "commentary", sections: ["match_info", "commentary"] },
   parse_nwsl_lineups: { default: "players", sections: ["teams", "players", "staff"] },
   parse_nhl_web_club_stats: { default: "skaters", sections: ["skaters", "goalies"] },
   parse_nhl_web_right_rail: {
@@ -787,6 +665,353 @@ function pickSection(parser, tables2, section) {
     throw sectionError(parser, name, valid, spec.default);
   }
   return tables2[name];
+}
+
+// src/parsers/mlb_pbp.ts
+var words = (s) => s.trim().split(/\s+/);
+var EVENT_FIELDS = {
+  int: `index pitchNumber player.id details.awayScore details.homeScore details.disengagementNum base
+    count.balls count.strikes count.outs pitchData.zone pitchData.breaks.spinRate pitchData.breaks.spinDirection
+    replacedPlayer.id umpire.id details.violation.player.id reviewDetails.challengeTeamId reviewDetails.player.id`,
+  text: `startTime endTime type playId pfxId actionPlayId battingOrder injuryType details.description details.event
+    details.eventType details.code details.call.code details.call.description details.type.code
+    details.type.description details.ballColor details.trailColor details.violation.type
+    details.violation.description details.violation.player.fullName hitData.trajectory hitData.hardness
+    hitData.location position.code position.name position.type position.abbreviation reviewDetails.reviewType
+    reviewDetails.player.fullName`,
+  bool: `isPitch isBaseRunningPlay isSubstitution details.isInPlay details.isStrike details.isBall details.isOut
+    details.isScoringPlay details.hasReview details.fromCatcher details.runnerGoing reviewDetails.isOverturned
+    reviewDetails.inProgress`,
+  real: `pitchData.startSpeed pitchData.endSpeed pitchData.strikeZoneTop pitchData.strikeZoneBottom
+    pitchData.strikeZoneWidth pitchData.strikeZoneDepth pitchData.typeConfidence pitchData.plateTime
+    pitchData.extension pitchData.coordinates.aX pitchData.coordinates.aY pitchData.coordinates.aZ
+    pitchData.coordinates.pfxX pitchData.coordinates.pfxZ pitchData.coordinates.pX pitchData.coordinates.pZ
+    pitchData.coordinates.vX0 pitchData.coordinates.vY0 pitchData.coordinates.vZ0 pitchData.coordinates.x
+    pitchData.coordinates.y pitchData.coordinates.x0 pitchData.coordinates.y0 pitchData.coordinates.z0
+    pitchData.breaks.breakAngle pitchData.breaks.breakLength pitchData.breaks.breakY
+    pitchData.breaks.breakVertical pitchData.breaks.breakVerticalInduced pitchData.breaks.breakHorizontal
+    hitData.launchSpeed hitData.launchAngle hitData.totalDistance hitData.coordinates.coordX
+    hitData.coordinates.coordY`
+};
+var PLAY_FIELDS = {
+  int: `result.rbi result.awayScore result.homeScore about.inning about.captivatingIndex matchup.batter.id
+    matchup.pitcher.id matchup.postOnFirst.id matchup.postOnSecond.id matchup.postOnThird.id`,
+  text: `result.type result.event result.eventType result.description about.halfInning about.startTime about.endTime
+    matchup.batter.fullName matchup.batSide.code matchup.batSide.description matchup.pitcher.fullName
+    matchup.pitchHand.code matchup.pitchHand.description matchup.splits.batter matchup.splits.pitcher
+    matchup.splits.menOnBase matchup.postOnFirst.fullName matchup.postOnSecond.fullName
+    matchup.postOnThird.fullName`,
+  bool: `result.isOut about.isTopInning about.isComplete about.isScoringPlay about.hasReview about.hasOut`
+};
+var REVIEW_FIELDS = {
+  int: "reviewDetails.challengeTeamId reviewDetails.player.id",
+  text: "reviewDetails.reviewType reviewDetails.player.fullName",
+  bool: "reviewDetails.isOverturned reviewDetails.inProgress"
+};
+var TEAM_FIELDS = {
+  team: { path: ["name"], kind: "text" },
+  team_id: { path: ["id"], kind: "int" },
+  level_id: { path: ["sport", "id"], kind: "int" },
+  level_name: { path: ["sport", "name"], kind: "text" },
+  parent_org_id: { path: ["parentOrgId"], kind: "int" },
+  parent_org_name: { path: ["parentOrgName"], kind: "text" },
+  league_id: { path: ["league", "id"], kind: "int" },
+  league_name: { path: ["league", "name"], kind: "text" }
+};
+var BASES = ["1B", "2B", "3B"];
+var POST = { "1B": "postOnFirst", "2B": "postOnSecond", "3B": "postOnThird" };
+var PLACED = [["1st", "1B"], ["2nd", "2B"], ["3rd", "3B"]];
+var PARTS = ["balls", "strikes", "outs"];
+var SIDES = ["home", "away"];
+function named(fields, prefix = "") {
+  const out = {};
+  for (const [kind, paths] of Object.entries(fields)) {
+    for (const path of words(paths)) {
+      out[prefix + pyUnderscore(path).replace(/\./g, "_")] = { path: path.split("."), kind };
+    }
+  }
+  return out;
+}
+var EVENT = named(EVENT_FIELDS);
+var PLAY = { ...named(PLAY_FIELDS), ...named(REVIEW_FIELDS, "play_") };
+var SCHEMA = { game_pk: "int", game_date: "text", at_bat_index: "int" };
+for (const [name, f] of Object.entries(EVENT)) SCHEMA[name] = f.kind;
+for (const when of ["start", "end"]) for (const part of PARTS) SCHEMA[`count_${part}_${when}`] = "int";
+for (const base of BASES) SCHEMA[`pre_on_${base.toLowerCase()}`] = "int";
+SCHEMA.last_pitch_of_ab = "bool";
+for (const [name, f] of Object.entries(PLAY)) SCHEMA[name] = f.kind;
+SCHEMA.batting_team = "text";
+SCHEMA.fielding_team = "text";
+for (const side of SIDES) for (const [name, f] of Object.entries(TEAM_FIELDS)) SCHEMA[`${side}_${name}`] = f.kind;
+var asObj = (v) => isPlainObject2(v) ? v : {};
+var objs = (v) => Array.isArray(v) ? v.filter(isPlainObject2) : [];
+var nil = (v) => v === null || v === void 0;
+function at(node, path) {
+  for (const key of path) {
+    if (!isPlainObject2(node)) return null;
+    node = node[key];
+  }
+  return node ?? null;
+}
+function cell(value, kind) {
+  if (nil(value)) return null;
+  if (kind === "text") return typeof value === "object" ? null : String(value);
+  if (kind === "bool") return typeof value === "boolean" ? value : null;
+  const n = typeof value === "number" ? value : typeof value === "string" && value.trim() ? Number(value) : NaN;
+  if (!Number.isFinite(n)) return null;
+  return kind === "int" ? Math.trunc(n) : n;
+}
+function movements(play) {
+  const out = [];
+  for (const runner of objs(play.runners)) {
+    const move = asObj(runner.movement);
+    const details = asObj(runner.details);
+    if (nil(details.playIndex)) continue;
+    out.push({
+      index: details.playIndex,
+      runner: at(details, ["runner", "id"]),
+      start: move.start ?? null,
+      end: move.isOut ? null : move.end ?? null
+    });
+  }
+  return out.sort((a, b) => a.index - b.index);
+}
+var Bases = class {
+  on = { "1B": null, "2B": null, "3B": null };
+  /** Move every runner of `batch` at once: all leave their bases, then each stands where he ended. */
+  move(batch) {
+    for (const { start } of batch) if (start in this.on) this.on[start] = null;
+    const last = new Map(batch.map((m) => [m.runner, m.end]));
+    for (const [runner, end] of last) if (end in this.on) this.on[end] = runner;
+  }
+  /** A pinch runner, or the runner an extra inning opens with: neither is a movement in the feed. */
+  change(event) {
+    const player = at(event, ["player", "id"]);
+    const details = asObj(event.details);
+    if (details.eventType === "runner_placed") {
+      const text4 = String(details.description);
+      this.on[PLACED.find(([word]) => text4.includes(word))?.[1] ?? "2B"] = player;
+    } else if (event.isSubstitution) {
+      const replaced = at(event, ["replacedPlayer", "id"]);
+      for (const base of BASES) if (this.on[base] !== null && this.on[base] === replaced) this.on[base] = player;
+    }
+  }
+  /** Take the feed's own word for the bases after the plate appearance. */
+  settle(play) {
+    for (const base of BASES) this.on[base] = at(play, ["matchup", POST[base], "id"]);
+  }
+};
+function playRows(play, bases, outs) {
+  const listed = objs(play.playEvents);
+  const events = listed.length ? listed : [{}];
+  const shared = {};
+  for (const [name, f] of Object.entries(PLAY)) shared[name] = at(play, f.path);
+  const final = asObj(play.count);
+  for (const part of PARTS) shared[`count_${part}_end`] = final[part];
+  shared.at_bat_index = at(play, ["about", "atBatIndex"]) ?? play.atBatIndex;
+  const lastPitch = events.filter((e) => e.isPitch).at(-1)?.index;
+  const count = { balls: 0, strikes: 0, outs };
+  let waiting = movements(play);
+  const rows = [];
+  for (const event of events) {
+    const index = event.index;
+    if (!nil(index)) {
+      bases.move(waiting.filter((m) => m.index < index));
+      waiting = waiting.filter((m) => m.index >= index);
+    }
+    const row = {};
+    for (const [name, f] of Object.entries(EVENT)) row[name] = at(event, f.path);
+    for (const part of PARTS) row[`count_${part}_start`] = count[part];
+    for (const base of BASES) row[`pre_on_${base.toLowerCase()}`] = bases.on[base];
+    row.last_pitch_of_ab = event.isPitch ? index === lastPitch : null;
+    rows.push({ ...row, ...shared });
+    bases.change(event);
+    for (const part of PARTS) count[part] = row[`count_${part}`] ?? count[part];
+  }
+  return rows;
+}
+function gameColumns(payload) {
+  const data = asObj(payload.gameData);
+  const when = asObj(data.datetime);
+  const out = { game_pk: payload.gamePk, game_date: when.officialDate || when.originalDate };
+  for (const side of SIDES) {
+    const team = at(data, ["teams", side]);
+    for (const [name, f] of Object.entries(TEAM_FIELDS)) out[`${side}_${name}`] = at(team, f.path);
+  }
+  return out;
+}
+function parse_mlb_pbp(raw) {
+  const payload = asObj(raw);
+  const live = at(payload, ["liveData", "plays"]);
+  const plays = isPlainObject2(live) && Object.keys(live).length ? live : payload;
+  const game = gameColumns(payload);
+  const rows = [];
+  let half = "";
+  let bases = new Bases();
+  let outs = 0;
+  for (const play of objs(plays.allPlays)) {
+    const about = asObj(play.about);
+    const now = JSON.stringify([about.inning ?? null, about.halfInning ?? null]);
+    if (now !== half) {
+      half = now;
+      bases = new Bases();
+      outs = 0;
+    }
+    const [batting, fielding] = about.halfInning === "bottom" ? ["home", "away"] : ["away", "home"];
+    const sides = { batting_team: game[`${batting}_team`], fielding_team: game[`${fielding}_team`] };
+    for (const row of playRows(play, bases, outs)) rows.push({ ...game, ...row, ...sides });
+    bases.settle(play);
+    outs = at(play, ["count", "outs"]) || 0;
+  }
+  return idColumnsToStrings(
+    rows.map((row) => Object.fromEntries(Object.entries(SCHEMA).map(([name, kind]) => [name, cell(row[name], kind)])))
+  );
+}
+
+// src/parsers/mlb.ts
+function isPlainObject3(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+var LIST_KEYS = [
+  "teams",
+  "venues",
+  "sports",
+  "leagues",
+  "divisions",
+  "seasons",
+  "awards",
+  "awardRecipients",
+  "umpires",
+  "people",
+  "players",
+  "items",
+  "records",
+  "conferences",
+  "roster",
+  "highLowResults",
+  "leagueLeaders",
+  "freeAgents",
+  "stats",
+  "series"
+];
+function parse_mlb_list(raw) {
+  if (!isPlainObject3(raw)) return [];
+  for (const key of LIST_KEYS) {
+    const candidate = raw[key];
+    if (Array.isArray(candidate) && candidate.length > 0 && isPlainObject3(candidate[0])) {
+      return normalize(candidate);
+    }
+  }
+  return [];
+}
+function parse_mlb_teams(raw) {
+  return normalize(raw?.teams ?? []);
+}
+function parse_mlb_schedule(raw) {
+  const dates = raw?.dates;
+  if (!Array.isArray(dates) || dates.length === 0) return [];
+  const rows = dates.flatMap(
+    (d) => (d?.games ?? []).map((g) => ({ schedule_date: d?.date, ...g }))
+  );
+  return normalize(rows);
+}
+function parse_mlb_team_roster(raw) {
+  return normalize(raw?.roster ?? []);
+}
+function parse_mlb_standings(raw) {
+  if (!isPlainObject3(raw)) return [];
+  const records2 = raw.records;
+  if (!Array.isArray(records2) || records2.length === 0) return [];
+  const rows = [];
+  for (const div of records2) {
+    if (!isPlainObject3(div)) continue;
+    const base = {
+      standings_type: div.standingsType,
+      standings_league_id: div.league?.id,
+      standings_league_name: div.league?.name,
+      standings_division_id: div.division?.id,
+      standings_division_name: div.division?.name,
+      standings_last_updated: div.lastUpdated
+    };
+    for (const teamRow of div.teamRecords ?? []) {
+      rows.push({ ...base, ...teamRow ?? {} });
+    }
+  }
+  return normalize(rows);
+}
+function parse_mlb_person_stats(raw) {
+  if (!isPlainObject3(raw)) return [];
+  const stats = raw.stats;
+  if (!Array.isArray(stats) || stats.length === 0) return [];
+  const rows = [];
+  for (const block of stats) {
+    if (!isPlainObject3(block)) continue;
+    const base = {
+      stats_type: block.type?.displayName,
+      stats_group: block.group?.displayName
+    };
+    for (const split of block.splits ?? []) {
+      rows.push({ ...base, ...split ?? {} });
+    }
+  }
+  return normalize(rows);
+}
+function parse_mlb_boxscore(raw) {
+  if (!isPlainObject3(raw)) return [];
+  const teams = raw.teams ?? {};
+  const rows = [];
+  for (const side of ["home", "away"]) {
+    const sideData = teams[side] ?? {};
+    const team = sideData.team ?? {};
+    const base = { team_side: side, team_id: team.id, team_name: team.name };
+    const players = sideData.players ?? {};
+    for (const player of Object.values(players)) {
+      rows.push({ ...base, ...player ?? {} });
+    }
+  }
+  return normalize(rows);
+}
+function parse_mlb_linescore(raw) {
+  if (!isPlainObject3(raw)) return [];
+  return normalize(raw.innings ?? []);
+}
+function parse_mlb_play_by_play(raw) {
+  if (!isPlainObject3(raw)) return [];
+  return normalize(raw.allPlays ?? []);
+}
+function parse_mlb_win_probability(raw) {
+  if (!Array.isArray(raw)) return [];
+  return normalize(raw);
+}
+function parse_mlb_draft_latest(raw) {
+  if (!isPlainObject3(raw) || Object.keys(raw).length === 0) return [];
+  const { copyright, ...row } = raw;
+  return normalize([row]);
+}
+var objects = (v) => Array.isArray(v) ? v.filter(isPlainObject3) : [];
+function parse_mlb_draft(raw) {
+  const drafts = isPlainObject3(raw) ? raw.drafts : void 0;
+  return normalize(objects(drafts?.rounds).flatMap((round) => objects(round.picks)));
+}
+function parse_mlb_game_content(raw) {
+  const media = isPlainObject3(raw) ? raw.media : void 0;
+  return normalize(
+    objects(media?.epg).flatMap((group) => objects(group.items).map((item) => ({ epg_title: group.title ?? null, ...item })))
+  );
+}
+function parse_mlb_game_context_metrics(raw) {
+  if (!isPlainObject3(raw)) return [];
+  const { copyright, game, ...rest } = raw;
+  const chances = Object.entries(rest).filter(([, v]) => !(isPlainObject3(v) && Object.keys(v).length === 0));
+  const row = { ...isPlainObject3(game) ? game : {}, ...Object.fromEntries(chances) };
+  return Object.keys(row).length ? normalize([row]) : [];
+}
+function parse_mlb_meta(raw) {
+  return normalize(objects(raw));
+}
+function parse_mlb_timecodes(raw) {
+  if (!Array.isArray(raw) || raw.length === 0) return [];
+  return normalize(raw.map((t) => ({ timecode: t })));
 }
 
 // src/parsers/nhl_api_web.ts
@@ -1258,11 +1483,11 @@ function jsonRows(rows) {
   });
   return idColumnsToStrings(flat);
 }
-function csvToRowsRaw(text3) {
-  if (typeof text3 !== "string" || !text3.trim()) return [];
+function csvToRowsRaw(text4) {
+  if (typeof text4 !== "string" || !text4.trim()) return [];
   let parsed;
   try {
-    parsed = import_papaparse.default.parse(text3, {
+    parsed = import_papaparse.default.parse(text4, {
       header: true,
       dynamicTyping: false,
       skipEmptyLines: true
@@ -1362,8 +1587,8 @@ function typedCsvRows(rows) {
   }
   return out;
 }
-function csvToRows(text3) {
-  return typedCsvRows(csvToRowsRaw(text3));
+function csvToRows(text4) {
+  return typedCsvRows(csvToRowsRaw(text4));
 }
 function htmlDecodeVar(html, varName) {
   if (!html || typeof html !== "string") return null;
@@ -1381,15 +1606,15 @@ function htmlDecodeVar(html, varName) {
   }
   return null;
 }
-function decodeJsonAt(text3, pos) {
-  const open = text3[pos];
+function decodeJsonAt(text4, pos) {
+  const open = text4[pos];
   if (open !== "{" && open !== "[") return void 0;
   const close = open === "{" ? "}" : "]";
   let depth = 0;
   let inStr = false;
   let escaped = false;
-  for (let i = pos; i < text3.length; i++) {
-    const ch = text3[i];
+  for (let i = pos; i < text4.length; i++) {
+    const ch = text4[i];
     if (inStr) {
       if (escaped) escaped = false;
       else if (ch === "\\") escaped = true;
@@ -1404,7 +1629,7 @@ function decodeJsonAt(text3, pos) {
       depth--;
       if (depth === 0) {
         try {
-          return JSON.parse(text3.slice(pos, i + 1));
+          return JSON.parse(text4.slice(pos, i + 1));
         } catch {
           return void 0;
         }
@@ -1692,7 +1917,7 @@ function parse_sports247_site_page(raw) {
 var ERROR_KEYS = ["error", "errors", "warnings"];
 var isErrorEnvelope2 = (obj3) => ERROR_KEYS.some((k) => k in obj3);
 function unwrapData(raw) {
-  if (isPlainObject3(raw)) {
+  if (isPlainObject2(raw)) {
     if ("data" in raw) return raw.data;
     if (isErrorEnvelope2(raw)) return null;
   }
@@ -1720,24 +1945,24 @@ var LIST_KEYS4 = [
 function firstListIn(obj3) {
   for (const key of LIST_KEYS4) {
     const c = obj3[key];
-    if (Array.isArray(c) && c.length > 0 && isPlainObject3(c[0])) return c;
+    if (Array.isArray(c) && c.length > 0 && isPlainObject2(c[0])) return c;
   }
   for (const v of Object.values(obj3)) {
-    if (Array.isArray(v) && v.length > 0 && isPlainObject3(v[0])) return v;
+    if (Array.isArray(v) && v.length > 0 && isPlainObject2(v[0])) return v;
   }
   return null;
 }
 function envelopeRows(raw) {
   if (Array.isArray(raw)) return raw;
-  if (!isPlainObject3(raw) || Object.keys(raw).length === 0) return [];
+  if (!isPlainObject2(raw) || Object.keys(raw).length === 0) return [];
   if ("data" in raw) {
     const data = raw.data;
     if (Array.isArray(data)) return data;
-    return isPlainObject3(data) && Object.keys(data).length > 0 ? [data] : [];
+    return isPlainObject2(data) && Object.keys(data).length > 0 ? [data] : [];
   }
   if (isErrorEnvelope2(raw)) return [];
   const values = Object.values(raw);
-  if (values.every(isPlainObject3)) {
+  if (values.every(isPlainObject2)) {
     return Object.entries(raw).map(([key, value]) => ({ key, ...value }));
   }
   return [raw];
@@ -1822,14 +2047,14 @@ var DRIVE_INT_COLUMNS = /* @__PURE__ */ new Set([
 var PLAY_BOOL_COLUMNS = /* @__PURE__ */ new Set(["score_on_play", "under_review"]);
 var DRIVE_BOOL_COLUMNS = /* @__PURE__ */ new Set(["score_on_drive", "inside_the_20"]);
 function flatSubplays(subplays) {
-  let events = isPlainObject3(subplays) ? subplays.subplay : subplays;
-  if (isPlainObject3(events)) events = [events];
+  let events = isPlainObject2(subplays) ? subplays.subplay : subplays;
+  if (isPlainObject2(events)) events = [events];
   const out = [];
   for (const event of Array.isArray(events) ? events : []) {
-    if (!isPlainObject3(event)) continue;
+    if (!isPlainObject2(event)) continue;
     const flat = {};
     for (const [key, value] of Object.entries(event)) {
-      if (isPlainObject3(value)) Object.assign(flat, value);
+      if (isPlainObject2(value)) Object.assign(flat, value);
       else flat[key] = value;
     }
     out.push(flat);
@@ -1844,11 +2069,11 @@ function scoringCell(column, v, ints, bools) {
     return isIdColumn(column) ? String(BigInt(s)) : Number(s);
   }
   if (bools.has(column)) return String(v) === "Yes";
-  return Array.isArray(v) || isPlainObject3(v) ? pyJson(v) : v;
+  return Array.isArray(v) || isPlainObject2(v) ? pyJson(v) : v;
 }
 function scoringRows(raw, key, order, ints, bools) {
   const list2 = raw[key];
-  const records2 = Array.isArray(list2) ? list2.filter(isPlainObject3) : [];
+  const records2 = Array.isArray(list2) ? list2.filter(isPlainObject2) : [];
   if (records2.length === 0) return [];
   let subplays = [];
   if (key === "plays") {
@@ -1865,7 +2090,7 @@ function scoringRows(raw, key, order, ints, bools) {
   return idColumnsToStrings(rows);
 }
 function parse_cbs_list(raw) {
-  if (isPlainObject3(raw)) {
+  if (isPlainObject2(raw)) {
     const keys = Object.keys(raw);
     if (keys.length === 1 && keys[0] === "plays") return scoringRows(raw, "plays", PLAY_COLUMNS, PLAY_INT_COLUMNS, PLAY_BOOL_COLUMNS);
     if (keys.length === 1 && keys[0] === "drives") return scoringRows(raw, "drives", DRIVE_COLUMNS, DRIVE_INT_COLUMNS, DRIVE_BOOL_COLUMNS);
@@ -1875,7 +2100,7 @@ function parse_cbs_list(raw) {
 function parse_cbs_scoreboard(raw) {
   const data = unwrapData(raw);
   if (Array.isArray(data)) return normalize(data);
-  if (!isPlainObject3(data)) return [];
+  if (!isPlainObject2(data)) return [];
   for (const key of ["games", "scoreboard", "scores", "events"]) {
     const c = data[key];
     if (Array.isArray(c)) return normalize(c);
@@ -1886,13 +2111,13 @@ function parse_cbs_scoreboard(raw) {
   return [];
 }
 function parse_cbs_standings(raw) {
-  if (!isPlainObject3(raw) || Object.keys(raw).length === 0 || isErrorEnvelope2(raw)) return [];
+  if (!isPlainObject2(raw) || Object.keys(raw).length === 0 || isErrorEnvelope2(raw)) return [];
   const numericYears = Object.keys(raw).every((y) => /^\d+$/.test(y));
   const rows = [];
   for (const [year, byType] of Object.entries(raw)) {
-    if (!isPlainObject3(byType)) continue;
+    if (!isPlainObject2(byType)) continue;
     for (const [seasonType, block] of Object.entries(byType)) {
-      if (!isPlainObject3(block)) continue;
+      if (!isPlainObject2(block)) continue;
       rows.push({ season_year: numericYears ? Number(year) : year, season_type: String(seasonType), ...block });
     }
   }
@@ -1904,7 +2129,7 @@ function parse_cbs_odds(raw) {
   let markets = null;
   if (Array.isArray(data)) {
     markets = data;
-  } else if (isPlainObject3(data)) {
+  } else if (isPlainObject2(data)) {
     for (const key of ["markets", "odds", "lines"]) {
       if (Array.isArray(data[key])) {
         markets = data[key];
@@ -1917,12 +2142,12 @@ function parse_cbs_odds(raw) {
   if (!Array.isArray(markets)) return [];
   const rows = [];
   for (const mk of markets) {
-    if (!isPlainObject3(mk)) continue;
+    if (!isPlainObject2(mk)) continue;
     const { books, lines, quotes, ...marketCols } = mk;
     const inner = [books, lines, quotes].find((x) => Array.isArray(x) && x.length > 0);
     if (Array.isArray(inner)) {
       for (const b of inner) {
-        if (isPlainObject3(b)) rows.push({ ...marketCols, ...b });
+        if (isPlainObject2(b)) rows.push({ ...marketCols, ...b });
       }
     } else {
       rows.push(mk);
@@ -1939,14 +2164,14 @@ function uriId(uri) {
   return m ? m[1] : null;
 }
 var clean = (name) => String(name).replace(/[^\p{L}\p{N}_]+/gu, "_").replace(/^_+|_+$/g, "").toLowerCase() || "v";
-var nil = (v) => v === null || v === void 0;
+var nil2 = (v) => v === null || v === void 0;
 var list = (v) => Array.isArray(v) ? v : [];
 var obj = (v) => isPlainObject(v) ? v : {};
 function tableRows(tbl, extra = {}) {
   if (!tbl || !isPlainObject(tbl)) return [];
   const t = tbl;
   const headers = cells(obj(list(t.headers)[0]).columns);
-  const names = headers.map((h, i) => nil(h) || h === "" ? `v${i}` : clean(h));
+  const names = headers.map((h, i) => nil2(h) || h === "" ? `v${i}` : clean(h));
   const out = [];
   for (const r of list(t.rows)) {
     const row = { ...extra };
@@ -2031,12 +2256,12 @@ function polls(raw) {
       for (let i = 0; i < Math.min(built.length, raws.length); i++) {
         const row = built[i];
         const cols = list(obj(raws[i]).columns).map((c) => isPlainObject(c) ? c : { text: c });
-        const cell = chg >= 0 && chg < cols.length ? cols[chg] : {};
-        const sign = MOVE_SIGN[cell.subType || ""];
-        const text3 = cell.text;
+        const cell2 = chg >= 0 && chg < cols.length ? cols[chg] : {};
+        const sign = MOVE_SIGN[cell2.subType || ""];
+        const text4 = cell2.text;
         if (ent >= 0 && ent < cols.length) row.team = cols[ent].text ?? null;
         if (!("team" in row)) row.team = null;
-        const decimal = typeof text3 === "string" && /^\d+$/.test(text3) ? text3 : null;
+        const decimal = typeof text4 === "string" && /^\d+$/.test(text4) ? text4 : null;
         row.rank_change = sign && decimal ? sign * Number(decimal) : null;
         rows.push(row);
       }
@@ -2139,7 +2364,7 @@ function roster(raw) {
     const grp = obj(g);
     const headers = cells(obj(list(grp.headers)[0]).columns);
     const groupLabel = grp.title || (headers.length ? headers[0] : null);
-    const names = ["player", ...headers.slice(1).map((h) => nil(h) ? "none" : String(h).toLowerCase())];
+    const names = ["player", ...headers.slice(1).map((h) => nil2(h) ? "none" : String(h).toLowerCase())];
     for (const r of list(grp.rows)) {
       const uri = obj(obj(r).entityLink).contentUri;
       if (!uri || typeof uri !== "string" || !uri.includes("athletes/")) continue;
@@ -2335,6 +2560,15 @@ function parse_yahoo_list(raw) {
   const first = tables(raw).values().next();
   return first.done ? [] : first.value;
 }
+function parse_yahoo_league_odds(raw) {
+  const data = isPlainObject(raw) ? raw.data : void 0;
+  const leagues = isPlainObject(data) && Array.isArray(data.leagues) ? data.leagues.filter(isPlainObject) : [];
+  return pyFrame(
+    leagues.flatMap(
+      (league) => Object.entries(league).flatMap(([key, rows]) => key.endsWith("Games") && Array.isArray(rows) ? rows : [])
+    )
+  );
+}
 function parse_yahoo_stats(raw) {
   const t = tables(raw);
   for (const main of ["leagues", "events"]) {
@@ -2345,13 +2579,13 @@ function parse_yahoo_stats(raw) {
 }
 var TENNIS_SETS = [1, 2, 3, 4, 5];
 var obj2 = (v) => isPlainObject(v) ? v : {};
-var objs = (v) => Array.isArray(v) ? v.filter(isPlainObject) : [];
+var objs2 = (v) => Array.isArray(v) ? v.filter(isPlainObject) : [];
 var text = (v) => typeof v === "string" ? v.trim() || null : null;
 var int = (v) => typeof v === "number" ? Number.isInteger(v) ? v : null : typeof v === "string" && /^\d+$/.test(v) ? Number(v) : null;
 var id = (v) => Number.isInteger(v) ? String(v) : text(v);
 function tennisSide(match, side) {
-  const scores = objs(match.setScores);
-  const [first = {}, second = {}] = objs(match[`side${side}Players`]);
+  const scores = objs2(match.setScores);
+  const [first = {}, second = {}] = objs2(match[`side${side}Players`]);
   let setsWon = int(match[`side${side}SetsWon`]);
   if (setsWon === null && match.status === "FINAL" && scores.length) {
     const games = (s, n) => int(s[`side${n}Score`]) ?? 0;
@@ -2379,14 +2613,14 @@ function tennisSide(match, side) {
 }
 function tennisWinner(match) {
   const won = Array.isArray(match.winnerIds) ? match.winnerIds : [];
-  const has2 = (side) => objs(match[`side${side}Players`]).some((p) => p.playerId != null && won.includes(p.playerId));
+  const has2 = (side) => objs2(match[`side${side}Players`]).some((p) => p.playerId != null && won.includes(p.playerId));
   return has2(1) ? 1 : has2(2) ? 2 : null;
 }
 function parse_yahoo_tennis_matches(raw) {
-  return objs(obj2(obj2(raw).data).tennisTournaments).flatMap((tournament) => {
+  return objs2(obj2(obj2(raw).data).tennisTournaments).flatMap((tournament) => {
     const venue = obj2(tournament.venue);
-    return objs(tournament.events).flatMap(
-      (event) => objs(event.matches).map((match) => ({
+    return objs2(tournament.events).flatMap(
+      (event) => objs2(event.matches).map((match) => ({
         tournament_id: id(event.tournamentId) ?? id(tournament.tournamentId),
         tournament_name: text(tournament.displayName),
         tournament_status: text(tournament.tournamentStatus),
@@ -2659,11 +2893,11 @@ function cleanKeys(row) {
   }
   return out;
 }
-function parseHeaderCsv(text3) {
-  if (typeof text3 !== "string" || !text3.trim()) return [];
+function parseHeaderCsv(text4) {
+  if (typeof text4 !== "string" || !text4.trim()) return [];
   let parsed;
   try {
-    parsed = import_papaparse2.default.parse(text3, {
+    parsed = import_papaparse2.default.parse(text4, {
       header: true,
       dynamicTyping: false,
       skipEmptyLines: true
@@ -2675,11 +2909,11 @@ function parseHeaderCsv(text3) {
   if (!Array.isArray(data) || data.length === 0) return [];
   return data.map((row) => cleanKeys(row));
 }
-function parsePositionalCsv(text3, cols) {
-  if (typeof text3 !== "string" || !text3.trim()) return [];
+function parsePositionalCsv(text4, cols) {
+  if (typeof text4 !== "string" || !text4.trim()) return [];
   let parsed;
   try {
-    parsed = import_papaparse2.default.parse(text3, {
+    parsed = import_papaparse2.default.parse(text4, {
       header: false,
       dynamicTyping: false,
       skipEmptyLines: true
@@ -2874,17 +3108,17 @@ var GAME_SCHEDULE_COLS = [
   "t2fun",
   "results"
 ];
-function parse_torvik_ratings(text3) {
-  return parseHeaderCsv(text3);
+function parse_torvik_ratings(text4) {
+  return parseHeaderCsv(text4);
 }
-function parse_torvik_team_factors(text3) {
-  return parseHeaderCsv(text3);
+function parse_torvik_team_factors(text4) {
+  return parseHeaderCsv(text4);
 }
 function parse_torvik_game_stats(input) {
   return parsePositionalJson(input, GAME_STATS_COLS);
 }
-function parse_torvik_player_stats(text3) {
-  return parsePositionalCsv(text3, PLAYER_STATS_COLS);
+function parse_torvik_player_stats(text4) {
+  return parsePositionalCsv(text4, PLAYER_STATS_COLS);
 }
 function parse_torvik_game_schedule(input) {
   return parsePositionalJson(input, GAME_SCHEDULE_COLS);
@@ -3214,7 +3448,7 @@ function parse_nfl_pro_stats(payload) {
 function parse_on3_rdb(raw) {
   let rows = [];
   if (Array.isArray(raw)) rows = raw;
-  else if (isPlainObject3(raw)) {
+  else if (isPlainObject2(raw)) {
     rows = Array.isArray(raw.list) ? raw.list : Object.keys(raw).length ? [raw] : [];
   }
   return rowsToFrame(rows);
@@ -3227,14 +3461,14 @@ function parse_asa(raw) {
   return rowsToFrame(asRows(raw), OPTS);
 }
 function parse_asa_goals_added_tables(raw) {
-  const rows = asRows(raw).filter(isPlainObject3);
+  const rows = asRows(raw).filter(isPlainObject2);
   const summary = rows.map(({ data: _data, ...rest }) => rest);
   const actions = [];
   for (const row of rows) {
     const keys = {};
     for (const k of GOALS_ADDED_KEYS) if (k in row) keys[k] = row[k];
     for (const action of Array.isArray(row.data) ? row.data : []) {
-      if (isPlainObject3(action)) actions.push({ ...keys, ...action });
+      if (isPlainObject2(action)) actions.push({ ...keys, ...action });
     }
   }
   return { summary: rowsToFrame(summary, OPTS), actions: rowsToFrame(actions, OPTS) };
@@ -3249,25 +3483,25 @@ var META_KEYS2 = /* @__PURE__ */ new Set(["meta", "pagination", "next_page_token
 function rowsKey(raw) {
   for (const [key, value] of Object.entries(raw)) {
     if (META_KEYS2.has(key) || !Array.isArray(value) || value.length === 0) continue;
-    if (value.every(isPlainObject3)) return value;
+    if (value.every(isPlainObject2)) return value;
   }
   return void 0;
 }
 function parse_mls_api(raw) {
   let rows = [];
   if (Array.isArray(raw)) rows = raw;
-  else if (isPlainObject3(raw) && Object.keys(raw).length) rows = rowsKey(raw) ?? [raw];
+  else if (isPlainObject2(raw) && Object.keys(raw).length) rows = rowsKey(raw) ?? [raw];
   return rowsToFrame(rows, OPTS2);
 }
 function parse_mls_entity(raw) {
   let rows = [];
   if (Array.isArray(raw)) rows = raw;
-  else if (isPlainObject3(raw) && Object.keys(raw).length) rows = [raw];
+  else if (isPlainObject2(raw) && Object.keys(raw).length) rows = [raw];
   return rowsToFrame(rows, OPTS2);
 }
 function parse_mls_standings_tables(raw) {
-  const rawTables = isPlainObject3(raw) ? raw.tables : Array.isArray(raw) ? raw : null;
-  const tables2 = (Array.isArray(rawTables) ? rawTables : []).filter(isPlainObject3);
+  const rawTables = isPlainObject2(raw) ? raw.tables : Array.isArray(raw) ? raw : null;
+  const tables2 = (Array.isArray(rawTables) ? rawTables : []).filter(isPlainObject2);
   const meta = tables2.map(({ entries: _entries, ...rest }) => rest);
   const entries = [];
   for (const table of tables2) {
@@ -3276,7 +3510,7 @@ function parse_mls_standings_tables(raw) {
       if (k in table) keys[k] = table[k];
     }
     for (const entry of Array.isArray(table.entries) ? table.entries : []) {
-      if (isPlainObject3(entry)) entries.push({ ...keys, ...entry });
+      if (isPlainObject2(entry)) entries.push({ ...keys, ...entry });
     }
   }
   return { tables: rowsToFrame(meta, OPTS2), entries: rowsToFrame(entries, OPTS2) };
@@ -3294,37 +3528,37 @@ var MATCH_TABLES = [
   "last_matches"
 ];
 function parse_mls_match_tables(raw) {
-  const match = isPlainObject3(raw) ? raw : {};
+  const match = isPlainObject2(raw) ? raw : {};
   const teams = [];
   const players = [];
   const staff = [];
   for (const side of ["home", "away"]) {
     const block = match[side];
-    if (!isPlainObject3(block)) continue;
+    if (!isPlainObject2(block)) continue;
     const scalars = {};
     for (const [k, v] of Object.entries(block)) {
-      if (!Array.isArray(v) && !isPlainObject3(v)) scalars[k] = v;
+      if (!Array.isArray(v) && !isPlainObject2(v)) scalars[k] = v;
     }
     teams.push({ side, ...scalars });
     const keys = { side, team_id: block.team_id, team_name: block.team_name };
-    for (const person of Array.isArray(block.players) ? block.players : []) {
-      if (isPlainObject3(person)) players.push({ ...keys, ...person });
+    for (const person2 of Array.isArray(block.players) ? block.players : []) {
+      if (isPlainObject2(person2)) players.push({ ...keys, ...person2 });
     }
     for (const group of ["trainer_staff", "official_staff"]) {
-      for (const person of Array.isArray(block[group]) ? block[group] : []) {
-        if (isPlainObject3(person)) staff.push({ ...keys, staff_group: group, ...person });
+      for (const person2 of Array.isArray(block[group]) ? block[group] : []) {
+        if (isPlainObject2(person2)) staff.push({ ...keys, staff_group: group, ...person2 });
       }
     }
   }
-  const objs2 = (v) => Array.isArray(v) ? v.filter(isPlainObject3) : [];
+  const objs4 = (v) => Array.isArray(v) ? v.filter(isPlainObject2) : [];
   const blocks = {
-    match_information: isPlainObject3(match.match_information) ? [match.match_information] : [],
-    environment: isPlainObject3(match.environment) ? [match.environment] : [],
+    match_information: isPlainObject2(match.match_information) ? [match.match_information] : [],
+    environment: isPlainObject2(match.environment) ? [match.environment] : [],
     teams,
     players,
     staff,
-    referees: objs2(match.referees),
-    last_matches: objs2(match.last_matches)
+    referees: objs4(match.referees),
+    last_matches: objs4(match.last_matches)
   };
   const out = {};
   for (const name of MATCH_TABLES) out[name] = rowsToFrame(blocks[name], OPTS2);
@@ -3334,55 +3568,289 @@ function parse_mls_match(raw, section) {
   return pickSection("parse_mls_match", parse_mls_match_tables(raw), section);
 }
 
-// src/parsers/nwsl_api.ts
+// src/parsers/mls_match_feed.ts
 var OPTS3 = { ids: true, dropNull: true };
+var PITCH_LENGTH = 105;
+var PITCH_WIDTH = 68;
+var EVENT_COLUMNS = [
+  "event_id",
+  "event_type",
+  "sub_type",
+  "game_section",
+  "minute",
+  "stoppage_minute",
+  "event_time",
+  "side",
+  "team_id",
+  "team_name",
+  "player_id",
+  "player_name",
+  "other_player_id",
+  "other_player_name",
+  "card_color",
+  "foul_type",
+  "corner_side",
+  "result"
+];
+var SHOT_COLUMNS = [
+  "event_id",
+  "game_section",
+  "minute",
+  "stoppage_minute",
+  "event_time",
+  "side",
+  "team_id",
+  "team_name",
+  "player_id",
+  "player_name",
+  "assist_player_id",
+  "assist_player_name",
+  "second_assist_player_id",
+  "second_assist_player_name",
+  "assist_type",
+  "shot_type",
+  "origin",
+  "chance_evaluation",
+  "shot_result",
+  "is_goal",
+  "is_penalty",
+  "is_shootout",
+  "xg",
+  "x",
+  "y",
+  "distance_to_goal",
+  "inside_box",
+  "goal_mouth_y",
+  "goal_mouth_z",
+  "woodwork_location",
+  "shot_speed",
+  "position_x",
+  "position_y",
+  "result"
+];
+var COMMENTARY_COLUMNS = [
+  "event_id",
+  "event_type",
+  "sub_type",
+  "game_section",
+  "minute",
+  "stoppage_minute",
+  "clock_seconds",
+  "event_time",
+  "team_id",
+  "team_name",
+  "team_abbreviation",
+  "player_id",
+  "other_player_id",
+  "commentary"
+];
+var EVENT_PEOPLE = {
+  substitutions: ["player_in_", "player_out_"],
+  fouls: ["fouler_", "fouled_"],
+  shot_at_goals: ["player_", "assist_player_"],
+  penalties: ["player_", "causing_player_"]
+};
+var objs3 = (v) => Array.isArray(v) ? v.filter(isPlainObject2) : [];
+var text2 = (v) => v === null || v === void 0 || v === "" ? null : String(v);
+var number = (v) => typeof v === "number" ? v : null;
+var digits = (s) => s && /^\d+$/.test(s) ? Number(s) : null;
+var round2 = (v) => Number(v.toFixed(2));
+function person(event, prefix) {
+  const id2 = prefix ? event[`${prefix}id`] : event.person_id;
+  const names = ["first_name", "last_name"].map((part) => text2(event[prefix + part])).filter((n) => n !== null);
+  return [text2(id2), names.join(" ") || text2(event[`${prefix}alias`])];
+}
+function minutes(event) {
+  const played = String(event.minute_of_play || "").replace(/'/g, "");
+  const plus = played.indexOf("+");
+  return plus < 0 ? [digits(played), null] : [digits(played.slice(0, plus)), digits(played.slice(plus + 1))];
+}
+function eventBase(event, team = "team") {
+  const [minute, stoppage] = minutes(event);
+  const role = text2(event[`${team}_role`]);
+  return {
+    event_id: text2(event.event_id),
+    game_section: text2(event.game_section),
+    minute,
+    stoppage_minute: stoppage,
+    event_time: text2(event.event_time),
+    side: role === "guest" ? "away" : role,
+    team_id: text2(event[`${team}_id`]),
+    team_name: text2(event[`${team}_name`]),
+    result: text2(event.result || event.final_result)
+  };
+}
+function eventRow(record, event) {
+  const kind = record.type;
+  const [main, other] = EVENT_PEOPLE[String(kind)] ?? ["player_", null];
+  const [playerId, playerName] = person(event, kind === "card_coaches" ? "" : main);
+  const [otherId, otherName] = other ? person(event, other) : [null, null];
+  return {
+    ...eventBase(event, kind === "fouls" ? "team_fouler" : "team"),
+    event_type: text2(kind),
+    sub_type: text2(record.sub_type),
+    player_id: playerId,
+    player_name: playerName,
+    other_player_id: otherId,
+    other_player_name: otherName,
+    card_color: text2(event.card_color),
+    foul_type: text2(event.foul_type),
+    corner_side: kind === "corner_kicks" ? text2(event.side) : null
+  };
+}
+function shotRow(record, shot) {
+  const [playerId, playerName] = person(shot, "player_");
+  const [assistId, assistName] = person(shot, "assist_player_");
+  const [secondId, secondName] = person(shot, "second_assist_player_");
+  let mouth = [number(shot.target_position_y), number(shot.target_position_z)];
+  if (mouth[0] === 0 && mouth[1] === 0) mouth = [null, null];
+  const inside = text2(shot.inside_box);
+  return {
+    ...eventBase(shot),
+    player_id: playerId,
+    player_name: playerName,
+    assist_player_id: assistId,
+    assist_player_name: assistName,
+    second_assist_player_id: secondId,
+    second_assist_player_name: secondName,
+    assist_type: text2(shot.assist_type_shot_at_goal),
+    shot_type: text2(shot.type_of_shot),
+    origin: text2(shot.origin),
+    chance_evaluation: text2(shot.chance_evaluation),
+    shot_result: text2(shot.shot_result),
+    is_goal: record.sub_type === "goals",
+    is_penalty: record.type === "penalties",
+    is_shootout: shot.game_section === "penalty",
+    xg: number(shot.xG),
+    distance_to_goal: number(shot.distance_to_goal),
+    inside_box: inside === null ? null : inside.toLowerCase() === "true",
+    goal_mouth_y: mouth[0],
+    goal_mouth_z: mouth[1],
+    woodwork_location: text2(shot.woodwork_location),
+    shot_speed: number(shot.shot_speed),
+    position_x: number(shot.position_x),
+    position_y: number(shot.position_y)
+  };
+}
+function attacksHighX(shot) {
+  const offCenter = shot.position_y - PITCH_WIDTH / 2;
+  const toHigh = Math.hypot(PITCH_LENGTH - shot.position_x, offCenter);
+  const toLow = Math.hypot(shot.position_x, offCenter);
+  const distance = shot.distance_to_goal;
+  return distance === null ? toHigh < toLow : Math.abs(toHigh - distance) < Math.abs(toLow - distance);
+}
+function turnToOneGoal(shots) {
+  const votes = /* @__PURE__ */ new Map();
+  const located = shots.filter((s) => s.position_x !== null && s.position_y !== null);
+  const key = (s) => JSON.stringify([s.game_section, s.side]);
+  for (const s of located) votes.set(key(s), (votes.get(key(s)) ?? 0) + (attacksHighX(s) ? 1 : -1));
+  for (const s of located) {
+    const high = (votes.get(key(s)) ?? 0) >= 0;
+    s.x = high ? s.position_x : round2(PITCH_LENGTH - s.position_x);
+    s.y = high ? s.position_y : round2(PITCH_WIDTH - s.position_y);
+  }
+}
+function timed(rows, columns) {
+  const when = (r) => r.event_time ?? "";
+  return [...rows].sort((a, b) => when(a) < when(b) ? -1 : when(a) > when(b) ? 1 : 0).map((r) => Object.fromEntries(columns.map((c) => [c, r[c] ?? null])));
+}
+var matchInfo = (body) => rowsToFrame(isPlainObject2(body.match_info) && Object.keys(body.match_info).length ? [body.match_info] : [], OPTS3);
+function parse_mls_match_events_tables(raw) {
+  const body = isPlainObject2(raw) ? raw : {};
+  const events = [];
+  const shots = [];
+  for (const record of objs3(body.events)) {
+    let event = record.event;
+    if (!isPlainObject2(event)) continue;
+    if (record.type === "penalties" && isPlainObject2(event.shot_at_goal)) event = { ...event, ...event.shot_at_goal };
+    events.push(eventRow(record, event));
+    if (record.type === "shot_at_goals" || record.type === "penalties") shots.push(shotRow(record, event));
+  }
+  turnToOneGoal(shots);
+  return { match_info: matchInfo(body), shots: timed(shots, SHOT_COLUMNS), events: timed(events, EVENT_COLUMNS) };
+}
+function parse_mls_match_events(raw, section) {
+  return pickSection("parse_mls_match_events", parse_mls_match_events_tables(raw), section);
+}
+function commentaryRow(item) {
+  const [minute, stoppage] = minutes(item);
+  const [min, sec] = [number(item.minute), number(item.second)];
+  return {
+    event_id: text2(item.event_id),
+    event_type: text2(item.type),
+    sub_type: text2(item.sub_type),
+    game_section: text2(item.game_section),
+    minute,
+    stoppage_minute: stoppage,
+    clock_seconds: min === null || sec === null ? null : Math.trunc(min * 60 + sec),
+    event_time: text2(item.event_time),
+    team_id: text2(item.team_id),
+    team_name: text2(item.team_short_name),
+    team_abbreviation: text2(item.team_three_letter_code),
+    player_id: text2(item.player_id),
+    other_player_id: text2(item.second_player_id),
+    commentary: text2(item.commentary)
+  };
+}
+function parse_mls_match_commentary_tables(raw) {
+  const body = isPlainObject2(raw) ? raw : {};
+  const last = (r) => r.event_type === "MatchEnd" ? 1 : 0;
+  const rows = objs3(body.commentary).map(commentaryRow).sort((a, b) => last(a) - last(b) || (digits(a.event_id) ?? 0) - (digits(b.event_id) ?? 0));
+  return { match_info: matchInfo(body), commentary: timed(rows, COMMENTARY_COLUMNS) };
+}
+function parse_mls_match_commentary(raw, section) {
+  return pickSection("parse_mls_match_commentary", parse_mls_match_commentary_tables(raw), section);
+}
+
+// src/parsers/nwsl_api.ts
+var OPTS4 = { ids: true, dropNull: true };
 var ROWS_KEYS = ["matches", "matchdays", "stages", "standings", "players", "teams", "competitions"];
 var META_KEYS3 = /* @__PURE__ */ new Set(["apiCallRequestTime", "competition", "pagination"]);
 function envelopeRows2(raw) {
   if (Array.isArray(raw)) return raw;
-  if (!isPlainObject3(raw)) return [];
+  if (!isPlainObject2(raw)) return [];
   for (const key of ROWS_KEYS) {
     const v = raw[key];
     if (Array.isArray(v) && v.length) return v;
   }
   for (const [key, v] of Object.entries(raw)) {
     if (META_KEYS3.has(key) || !Array.isArray(v) || v.length === 0) continue;
-    if (v.every(isPlainObject3)) return v;
+    if (v.every(isPlainObject2)) return v;
   }
   return [];
 }
-var statCells = (row) => (Array.isArray(row.stats) ? row.stats : []).filter(isPlainObject3);
+var statCells = (row) => (Array.isArray(row.stats) ? row.stats : []).filter(isPlainObject2);
 var withoutStats = ({ stats: _stats, ...rest }) => rest;
-var scalar = (v) => Array.isArray(v) || isPlainObject3(v) ? pyJson(v) : v;
+var scalar = (v) => Array.isArray(v) || isPlainObject2(v) ? pyJson(v) : v;
 function parse_nwsl_sdp(raw) {
-  return rowsToFrame(envelopeRows2(raw), OPTS3);
+  return rowsToFrame(envelopeRows2(raw), OPTS4);
 }
 function parse_nwsl_standings(raw) {
-  const splits = isPlainObject3(raw) ? raw.standings : raw;
+  const splits = isPlainObject2(raw) ? raw.standings : raw;
   const rows = [];
   for (const split of Array.isArray(splits) ? splits : []) {
-    if (!isPlainObject3(split)) continue;
+    if (!isPlainObject2(split)) continue;
     for (const club of Array.isArray(split.teams) ? split.teams : []) {
-      if (!isPlainObject3(club)) continue;
+      if (!isPlainObject2(club)) continue;
       const row = { split_type: split.type, ...withoutStats(club) };
-      for (const cell of statCells(club)) {
-        if (cell.statsId) row[pyUnderscore(String(cell.statsId))] = scalar(cell.statsValue);
+      for (const cell2 of statCells(club)) {
+        if (cell2.statsId) row[pyUnderscore(String(cell2.statsId))] = scalar(cell2.statsValue);
       }
       rows.push(row);
     }
   }
-  return rowsToFrame(rows, OPTS3);
+  return rowsToFrame(rows, OPTS4);
 }
 function parse_nwsl_stats(raw) {
   const rows = [];
   for (const entity of envelopeRows2(raw)) {
-    if (!isPlainObject3(entity)) continue;
+    if (!isPlainObject2(entity)) continue;
     const identity = withoutStats(entity);
-    for (const cell of statCells(entity)) {
-      rows.push({ ...identity, ...cell, statsValue: scalar(cell.statsValue) });
+    for (const cell2 of statCells(entity)) {
+      rows.push({ ...identity, ...cell2, statsValue: scalar(cell2.statsValue) });
     }
   }
-  return rowsToFrame(rows, OPTS3).map((r) => {
+  return rowsToFrame(rows, OPTS4).map((r) => {
     if ("stats_value" in r && r.stats_value !== null && typeof r.stats_value !== "string") {
       r.stats_value = String(r.stats_value);
     }
@@ -3390,33 +3858,33 @@ function parse_nwsl_stats(raw) {
   });
 }
 function parse_nwsl_lineups_tables(raw) {
-  const body = isPlainObject3(raw) ? raw : {};
+  const body = isPlainObject2(raw) ? raw : {};
   const matchId = body.matchId;
   const teams = [];
   const players = [];
   const staff = [];
   for (const side of ["home", "away"]) {
     const block = body[side];
-    if (!isPlainObject3(block)) continue;
+    if (!isPlainObject2(block)) continue;
     const scalars = {};
     for (const [k, v] of Object.entries(block)) {
-      if (!Array.isArray(v) && !isPlainObject3(v)) scalars[k] = v;
+      if (!Array.isArray(v) && !isPlainObject2(v)) scalars[k] = v;
     }
     teams.push({ matchId, side, ...scalars });
     const keys = { matchId, side, teamId: block.teamId };
     for (const selection of ["fielded", "benched"]) {
-      for (const person of Array.isArray(block[selection]) ? block[selection] : []) {
-        if (isPlainObject3(person)) players.push({ ...keys, selection, ...person });
+      for (const person2 of Array.isArray(block[selection]) ? block[selection] : []) {
+        if (isPlainObject2(person2)) players.push({ ...keys, selection, ...person2 });
       }
     }
-    for (const person of Array.isArray(block.staff) ? block.staff : []) {
-      if (isPlainObject3(person)) staff.push({ ...keys, ...person });
+    for (const person2 of Array.isArray(block.staff) ? block.staff : []) {
+      if (isPlainObject2(person2)) staff.push({ ...keys, ...person2 });
     }
   }
   return {
-    teams: rowsToFrame(teams, OPTS3),
-    players: rowsToFrame(players, OPTS3),
-    staff: rowsToFrame(staff, OPTS3)
+    teams: rowsToFrame(teams, OPTS4),
+    players: rowsToFrame(players, OPTS4),
+    staff: rowsToFrame(staff, OPTS4)
   };
 }
 function parse_nwsl_lineups(raw, section) {
@@ -3714,6 +4182,11 @@ var PARSERS = {
   parse_mlb_win_probability,
   parse_mlb_draft_latest,
   parse_mlb_timecodes,
+  parse_mlb_pbp,
+  parse_mlb_draft,
+  parse_mlb_game_content,
+  parse_mlb_game_context_metrics,
+  parse_mlb_meta,
   // ---- NHL api-web (modern game-feed) ----
   parse_nhl_web_pbp,
   parse_nhl_web_boxscore,
@@ -3818,6 +4291,7 @@ var PARSERS = {
   parse_yahoo_scores_boxscore,
   // ---- Yahoo Sports stats stats-graph (graphite-secure.sports.yahoo.com) ----
   // Generic GraphQL-envelope flattener (default) + nested stat-array unroller.
+  parse_yahoo_league_odds,
   parse_yahoo_list,
   parse_yahoo_stats,
   parse_yahoo_tennis_matches,
@@ -3867,6 +4341,8 @@ var PARSERS = {
   parse_mls_entity,
   parse_mls_standings,
   parse_mls_match,
+  parse_mls_match_events,
+  parse_mls_match_commentary,
   parse_nwsl_sdp,
   parse_nwsl_standings,
   parse_nwsl_stats,
@@ -4338,18 +4814,18 @@ function parse_event_competitor_roster(payload) {
   }
   return normalize(rows);
 }
-var objects = (v) => Array.isArray(v) ? v.filter(isPlainObject14) : [];
+var objects2 = (v) => Array.isArray(v) ? v.filter(isPlainObject14) : [];
 function splitStatRows(payload) {
   const raw = payload.splits;
   let splits = isPlainObject14(raw) && Object.keys(raw).length ? [raw] : Array.isArray(raw) ? raw : [];
   if (!splits.length && Array.isArray(payload.categories) && payload.categories.length)
     splits = [{ name: null, categories: payload.categories }];
   const rows = [];
-  for (const split of objects(splits)) {
+  for (const split of objects2(splits)) {
     const splitName = split.name || split.displayName || null;
-    for (const cat of objects(split.categories)) {
+    for (const cat of objects2(split.categories)) {
       const catName = cat.name || cat.displayName || null;
-      for (const stat of objects(cat.stats)) {
+      for (const stat of objects2(cat.stats)) {
         rows.push({
           split_name: splitName,
           category_name: catName,
@@ -4374,10 +4850,10 @@ function parse_event_competitor_statistics(payload) {
   return normalize(rows);
 }
 var refUrl = (node) => isPlainObject14(node) && typeof node.$ref === "string" ? node.$ref : null;
-var digits = (d) => d.replace(/^0+(?=\d)/, "");
+var digits2 = (d) => d.replace(/^0+(?=\d)/, "");
 function refId(node, segment) {
   const m = refUrl(node)?.match(new RegExp(`/${segment}/(\\d+)`));
-  return m ? digits(m[1]) : null;
+  return m ? digits2(m[1]) : null;
 }
 function refSeason(payload) {
   const ref = refUrl(payload) ?? "";
@@ -4388,10 +4864,10 @@ function refSeason(payload) {
 var num = (v) => typeof v === "number" && Number.isFinite(v) ? v : null;
 var int2 = (v) => Number.isInteger(v) ? v : null;
 var bool = (v) => typeof v === "boolean" ? v : null;
-var intText = (v) => typeof v === "string" ? /^\d+$/.test(v.trim()) ? digits(v.trim()) : null : Number.isInteger(v) ? String(v) : null;
+var intText = (v) => typeof v === "string" ? /^\d+$/.test(v.trim()) ? digits2(v.trim()) : null : Number.isInteger(v) ? String(v) : null;
 var intCell = (v) => {
-  const text3 = intText(v);
-  return text3 === null ? null : Number(text3);
+  const text4 = intText(v);
+  return text4 === null ? null : Number(text4);
 };
 var ESPN_PAGE_TRUNCATED_CODE = "SDV_ESPN_PAGE_TRUNCATED";
 function warn2(message, code) {
@@ -4399,7 +4875,7 @@ function warn2(message, code) {
   if (proc?.emitWarning) proc.emitWarning(message, { type: "UserWarning", code });
   else console.warn(message);
 }
-var typedStatRows = (payload) => splitStatRows(payload).map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, k === "stat_value" ? num(v) : text2(v)])));
+var typedStatRows = (payload) => splitStatRows(payload).map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, k === "stat_value" ? num(v) : text3(v)])));
 function parse_athlete_career_stats(payload) {
   if (noData(payload)) return [];
   const athleteId = refId(payload.athlete, "athletes");
@@ -4408,7 +4884,7 @@ function parse_athlete_career_stats(payload) {
 function parse_athlete_eventlog(payload) {
   if (noData(payload)) return [];
   const events = isPlainObject14(payload.events) ? payload.events : {};
-  const items = objects(events.items);
+  const items = objects2(events.items);
   const pages = int2(events.pageCount);
   const index = int2(events.pageIndex);
   if (items.length && pages !== null && index !== null && index < pages) {
@@ -4424,7 +4900,7 @@ function parse_athlete_eventlog(payload) {
       season,
       event_id: refId(it.event, "events"),
       competition_id: refId(it.competition, "competitions"),
-      team_id: (typeof it.teamId === "number" || typeof it.teamId === "string") && /^\d+$/.test(String(it.teamId)) ? digits(String(it.teamId)) : null,
+      team_id: (typeof it.teamId === "number" || typeof it.teamId === "string") && /^\d+$/.test(String(it.teamId)) ? digits2(String(it.teamId)) : null,
       played: bool(it.played),
       event_ref: refUrl(it.event),
       competition_ref: refUrl(it.competition),
@@ -4439,22 +4915,22 @@ function parse_core_leaders(payload) {
   const [season, seasonType] = refSeason(payload);
   const eventId = refId(payload, "events");
   const rows = [];
-  for (const cat of objects(payload.categories)) {
-    objects(cat.leaders).forEach(
+  for (const cat of objects2(payload.categories)) {
+    objects2(cat.leaders).forEach(
       (leader, i) => rows.push({
         season,
         season_type: seasonType,
         event_id: eventId,
-        category_name: text2(cat.name),
-        category_display_name: text2(cat.displayName),
-        category_short_display_name: text2(cat.shortDisplayName),
-        category_abbreviation: text2(cat.abbreviation),
+        category_name: text3(cat.name),
+        category_display_name: text3(cat.displayName),
+        category_short_display_name: text3(cat.shortDisplayName),
+        category_abbreviation: text3(cat.abbreviation),
         sort_order: i + 1,
         athlete_id: refId(leader.athlete, "athletes"),
         team_id: refId(leader.team, "teams"),
         value: num(leader.value),
-        display_value: text2(leader.displayValue),
-        short_display_value: text2(leader.shortDisplayValue),
+        display_value: text3(leader.displayValue),
+        short_display_value: text3(leader.shortDisplayValue),
         active: bool(leader.active),
         athlete_ref: refUrl(leader.athlete),
         team_ref: refUrl(leader.team),
@@ -4483,7 +4959,7 @@ function parse_season_qbr(payload) {
     );
   }
   return normalize(
-    objects(payload.items).flatMap((item) => {
+    objects2(payload.items).flatMap((item) => {
       const ids = { athlete_id: refId(item.athlete, "athletes"), team_id: refId(item.team, "teams") };
       return typedStatRows(item).map((r) => ({ ...ids, ...r }));
     })
@@ -4497,9 +4973,9 @@ function parse_event_play_personnel(payload) {
     play_id: refId(payload, "plays")
   };
   return normalize(
-    objects(payload.playPersonnel).flatMap((side) => {
+    objects2(payload.playPersonnel).flatMap((side) => {
       const teamId = refId(side.competitor, "competitors");
-      return objects(side.entries).map((entry) => {
+      return objects2(side.entries).map((entry) => {
         const where = rec(entry.whereabouts);
         return {
           ...play,
@@ -4507,8 +4983,8 @@ function parse_event_play_personnel(payload) {
           athlete_id: refId(entry.athlete, "athletes"),
           position_id: refId(entry.position, "positions"),
           whereabouts_id: intText(where.id),
-          whereabouts_name: text2(where.name),
-          whereabouts_description: text2(where.description),
+          whereabouts_name: text3(where.name),
+          whereabouts_description: text3(where.description),
           athlete_ref: refUrl(entry.athlete),
           statistics_ref: refUrl(entry.statistics)
         };
@@ -4520,31 +4996,31 @@ function parse_league_calendar(payload) {
   if (noData(payload)) return { dates: [], sections: [] };
   const eventDate = rec(payload.eventDate);
   const window2 = {
-    calendar_type: text2(eventDate.type),
-    start_date: text2(payload.startDate),
-    end_date: text2(payload.endDate)
+    calendar_type: text3(eventDate.type),
+    start_date: text3(payload.startDate),
+    end_date: text3(payload.endDate)
   };
   const dates = (Array.isArray(eventDate.dates) ? eventDate.dates : []).filter((d) => d !== null);
   const season = intCell(refId(payload.season, "seasons"));
   return {
     dates: normalize(dates.map((d) => ({ date: String(d), ...window2 }))),
     sections: normalize(
-      objects(payload.sections).flatMap((sec) => {
+      objects2(payload.sections).flatMap((sec) => {
         const type = refId(sec.seasonType, "types");
-        const weeks = objects(sec.entries);
+        const weeks = objects2(sec.entries);
         return (weeks.length ? weeks : [{}]).map((w) => ({
           season,
           season_type: Number(type) || intCell(sec.value),
-          section_label: text2(sec.label),
-          section_detail: text2(sec.detail),
-          section_start_date: text2(sec.startDate),
-          section_end_date: text2(sec.endDate),
+          section_label: text3(sec.label),
+          section_detail: text3(sec.detail),
+          section_start_date: text3(sec.startDate),
+          section_end_date: text3(sec.endDate),
           week: intCell(w.value),
-          week_label: text2(w.label),
-          week_alternate_label: text2(w.alternateLabel),
-          week_detail: text2(w.detail),
-          week_start_date: text2(w.startDate),
-          week_end_date: text2(w.endDate)
+          week_label: text3(w.label),
+          week_alternate_label: text3(w.alternateLabel),
+          week_detail: text3(w.detail),
+          week_start_date: text3(w.startDate),
+          week_end_date: text3(w.endDate)
         }));
       })
     )
@@ -4553,18 +5029,18 @@ function parse_league_calendar(payload) {
 function parse_draft_rounds(payload) {
   if (noData(payload)) return [];
   return normalize(
-    objects(payload.items).flatMap(
-      (rnd) => objects(rnd.picks).map((pick) => {
+    objects2(payload.items).flatMap(
+      (rnd) => objects2(rnd.picks).map((pick) => {
         const status = rec(pick.status);
         return {
           round_number: intCell(rnd.number),
           pick: intCell(pick.pick),
           overall: intCell(pick.overall),
           traded: bool(pick.traded),
-          trade_note: text2(pick.tradeNote),
+          trade_note: text3(pick.tradeNote),
           status_id: intText(status.id),
-          status_name: text2(status.name),
-          status_description: text2(status.description),
+          status_name: text3(status.name),
+          status_description: text3(status.description),
           "athlete_$ref": refUrl(pick.athlete),
           "team_$ref": refUrl(pick.team)
         };
@@ -4578,30 +5054,30 @@ function parse_statistics_league(payload) {
   const stats = payload.stats;
   const split = rec(stats);
   return normalize(
-    objects(Array.isArray(stats) ? stats : split.categories).flatMap(
-      (cat) => objects(cat.leaders).map((leader, i) => {
+    objects2(Array.isArray(stats) ? stats : split.categories).flatMap(
+      (cat) => objects2(cat.leaders).map((leader, i) => {
         const athlete = rec(leader.athlete);
         const ownTeam = rec(leader.team);
         const team = Object.keys(ownTeam).length ? ownTeam : rec(athlete.team);
         return {
           season: intCell(season.year),
           season_type: intCell(season.type),
-          split_name: text2(split.name),
-          category_name: text2(cat.name),
-          category_display_name: text2(cat.displayName),
-          category_short_display_name: text2(cat.shortDisplayName),
-          category_abbreviation: text2(cat.abbreviation),
+          split_name: text3(split.name),
+          category_name: text3(cat.name),
+          category_display_name: text3(cat.displayName),
+          category_short_display_name: text3(cat.shortDisplayName),
+          category_abbreviation: text3(cat.abbreviation),
           sort_order: i + 1,
           athlete_id: intText(athlete.id),
-          athlete_display_name: text2(athlete.displayName),
-          athlete_short_name: text2(athlete.shortName),
-          athlete_jersey: text2(athlete.jersey),
+          athlete_display_name: text3(athlete.displayName),
+          athlete_short_name: text3(athlete.shortName),
+          athlete_jersey: text3(athlete.jersey),
           team_id: intText(team.id),
-          team_abbreviation: text2(team.abbreviation),
-          team_display_name: text2(team.displayName),
+          team_abbreviation: text3(team.abbreviation),
+          team_display_name: text3(team.displayName),
           value: num(leader.value),
-          display_value: text2(leader.displayValue),
-          short_display_value: text2(leader.shortDisplayValue)
+          display_value: text3(leader.displayValue),
+          short_display_value: text3(leader.shortDisplayValue)
         };
       })
     )
@@ -4609,40 +5085,40 @@ function parse_statistics_league(payload) {
 }
 function parse_site_draft(payload) {
   if (noData(payload)) return [];
-  const byId = (list2) => new Map(objects(list2).map((o) => [String(o.id), o]));
+  const byId = (list2) => new Map(objects2(list2).map((o) => [String(o.id), o]));
   const teams = byId(payload.teams);
   const positions = byId(payload.positions);
   return normalize(
-    objects(payload.picks).map((pick) => {
+    objects2(payload.picks).map((pick) => {
       const athlete = rec(pick.athlete);
       const prior = rec(athlete.team);
       const positionId = rec(athlete.position).id;
       const team = rec(teams.get(String(pick.teamId)));
       const alternativeId = intText(athlete.alternativeId);
       const uid = typeof athlete.uid === "string" ? athlete.uid.match(/~a:(\d+)/) : null;
-      const attrs = new Map(objects(athlete.attributes).map((a) => [a.name, intCell(a.displayValue)]));
+      const attrs = new Map(objects2(athlete.attributes).map((a) => [a.name, intCell(a.displayValue)]));
       return {
         year: intCell(payload.year),
         round: intCell(pick.round),
         pick: intCell(pick.pick),
         overall: intCell(pick.overall),
         team_id: intText(pick.teamId),
-        team_abbreviation: text2(team.abbreviation),
-        team_display_name: text2(team.displayName),
+        team_abbreviation: text3(team.abbreviation),
+        team_display_name: text3(team.displayName),
         traded: bool(pick.traded),
-        trade_note: text2(pick.tradeNote),
-        pick_status: text2(pick.status),
-        athlete_id: alternativeId && alternativeId !== "0" ? alternativeId : uid ? digits(uid[1]) : null,
+        trade_note: text3(pick.tradeNote),
+        pick_status: text3(pick.status),
+        athlete_id: alternativeId && alternativeId !== "0" ? alternativeId : uid ? digits2(uid[1]) : null,
         prospect_id: intText(athlete.id),
-        athlete_display_name: text2(athlete.displayName),
+        athlete_display_name: text3(athlete.displayName),
         position_id: intText(positionId),
-        position_abbreviation: text2(rec(positions.get(String(positionId))).abbreviation),
-        athlete_height: text2(athlete.displayHeight),
-        athlete_weight: text2(athlete.displayWeight),
-        prior_team_abbreviation: text2(prior.abbreviation),
-        prior_team_location: text2(prior.location),
-        prior_team_name: text2(prior.name),
-        league_affiliation: text2(athlete.leagueAffiliation),
+        position_abbreviation: text3(rec(positions.get(String(positionId))).abbreviation),
+        athlete_height: text3(athlete.displayHeight),
+        athlete_weight: text3(athlete.displayWeight),
+        prior_team_abbreviation: text3(prior.abbreviation),
+        prior_team_location: text3(prior.location),
+        prior_team_name: text3(prior.name),
+        league_affiliation: text3(athlete.leagueAffiliation),
         position_rank: attrs.get("rank") ?? null,
         overall_rank: attrs.get("overall") ?? null,
         grade: attrs.get("grade") ?? null
@@ -4654,16 +5130,16 @@ function espnId(v) {
   if (typeof v === "string") return /^-?(?:0|[1-9]\d*)$/.test(v.trim()) ? v.trim() : null;
   return Number.isInteger(v) ? String(v) : null;
 }
-var text2 = (v) => v === null || v === void 0 ? null : typeof v === "object" ? JSON.stringify(v) : String(v);
+var text3 = (v) => v === null || v === void 0 ? null : typeof v === "object" ? JSON.stringify(v) : String(v);
 function depthChartAthleteId(athlete) {
   const direct = espnId(athlete.id);
   if (direct !== null) return direct;
-  for (const link of objects(athlete.links)) {
+  for (const link of objects2(athlete.links)) {
     const m = /\/id\/(\d+)/.exec(String(link.href ?? ""));
-    if (m) return digits(m[1]);
+    if (m) return digits2(m[1]);
   }
   const shot = /\/(\d+)\.png/.exec(String(rec(athlete.headshot).href ?? ""));
-  return shot ? digits(shot[1]) : null;
+  return shot ? digits2(shot[1]) : null;
 }
 function parse_team_depthcharts(payload) {
   if (noData(payload)) return [];
@@ -4673,11 +5149,11 @@ function parse_team_depthcharts(payload) {
     season: intCell(season.year),
     season_type: intCell(season.type),
     team_id: espnId(team.id),
-    team_display_name: text2(team.displayName),
-    team_abbreviation: text2(team.abbreviation)
+    team_display_name: text3(team.displayName),
+    team_abbreviation: text3(team.abbreviation)
   };
   const rows = [];
-  for (const group of objects(payload.depthchart)) {
+  for (const group of objects2(payload.depthchart)) {
     for (const [slot, value] of Object.entries(rec(group.positions))) {
       const position = rec(rec(value).position);
       const athletes = rec(value).athletes;
@@ -4686,16 +5162,16 @@ function parse_team_depthcharts(payload) {
         rows.push({
           ...head,
           group_id: espnId(group.id),
-          group_name: text2(group.name),
+          group_name: text3(group.name),
           position_slot: slot,
           position_id: espnId(position.id),
-          position_abbreviation: text2(position.abbreviation),
-          position_name: text2(position.displayName),
+          position_abbreviation: text3(position.abbreviation),
+          position_name: text3(position.displayName),
           depth_rank: i + 1,
           athlete_id: depthChartAthleteId(athlete),
-          athlete_display_name: text2(athlete.displayName),
-          athlete_short_name: text2(athlete.shortName),
-          espn_timestamp: text2(payload.timestamp)
+          athlete_display_name: text3(athlete.displayName),
+          athlete_short_name: text3(athlete.shortName),
+          espn_timestamp: text3(payload.timestamp)
         });
       });
     }
@@ -4704,7 +5180,7 @@ function parse_team_depthcharts(payload) {
 }
 function parse_athlete_bio(payload) {
   const body = noData(payload) ? {} : payload;
-  return { team_history: rowPerItem(objects(body.teamHistory)), awards: rowPerItem(objects(body.awards)) };
+  return { team_history: rowPerItem(objects2(body.teamHistory)), awards: rowPerItem(objects2(body.awards)) };
 }
 function parse_event_competitor_linescores(payload) {
   if (!payload) return [];
@@ -4782,7 +5258,7 @@ function parse_items(payload) {
   return normalize(rows);
 }
 function parse_transactions(payload) {
-  return normalize(objects(isPlainObject14(payload) ? payload.transactions : null));
+  return normalize(objects2(isPlainObject14(payload) ? payload.transactions : null));
 }
 function parse_team_schedule(payload) {
   if (!payload || !isPlainObject14(payload)) return [];
@@ -4836,7 +5312,7 @@ function parse_summary_boxscore_player(payload) {
   const bs = payload.boxscore || {};
   const teams = bs.players || [];
   if (!Array.isArray(teams) || !teams.length) return [];
-  const teamStats = objects(bs.teams).flatMap((t) => objects(t.statistics));
+  const teamStats = objects2(bs.teams).flatMap((t) => objects2(t.statistics));
   const rows = [];
   for (const entry of teams) {
     const team = (entry || {}).team || {};
@@ -4866,8 +5342,8 @@ function parse_summary_boxscore_player(payload) {
         const stats = athleteRow.stats || [];
         const n = Math.min(keys.length, stats.length);
         for (let i = 0; i < n; i++) row[keys[i]] = stats[i];
-        for (const block of objects(athleteRow.statistics)) {
-          for (const s of objects(block.stats)) if (s.name) row[s.name] = s.value ?? null;
+        for (const block of objects2(athleteRow.statistics)) {
+          for (const s of objects2(block.stats)) if (s.name) row[s.name] = s.value ?? null;
         }
         rows.push(row);
       }
@@ -4877,11 +5353,11 @@ function parse_summary_boxscore_player(payload) {
   return normalize(rows);
 }
 function labelKeys(block, teamStats) {
-  const named = /* @__PURE__ */ new Map();
-  for (const k of ["label", "abbreviation"]) for (const s of teamStats) if (s.name) named.set(String(s[k]), String(s.name));
+  const named2 = /* @__PURE__ */ new Map();
+  for (const k of ["label", "abbreviation"]) for (const s of teamStats) if (s.name) named2.set(String(s[k]), String(s.name));
   return (Array.isArray(block.labels) ? block.labels : []).map((label2, i) => {
-    const text3 = String(block.descriptions?.[i] ?? label2);
-    return named.get(String(label2)) ?? named.get(text3) ?? text3.trim().toLowerCase().replaceAll(" ", "_");
+    const text4 = String(block.descriptions?.[i] ?? label2);
+    return named2.get(String(label2)) ?? named2.get(text4) ?? text4.trim().toLowerCase().replaceAll(" ", "_");
   });
 }
 function parse_summary_boxscore_team(payload) {
@@ -5276,9 +5752,9 @@ var GOLF_ROUND_KEYS = Array.from({ length: GOLF_ROUNDS }, (_, i) => `round_${i +
 var dict = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
 function golfToPar(display) {
   if (typeof display !== "string") return null;
-  const text3 = display.trim();
-  if (text3.toUpperCase() === "E") return 0;
-  return /^[+-]?\d+$/.test(text3) ? parseInt(text3.replace(/^\+/, ""), 10) : null;
+  const text4 = display.trim();
+  if (text4.toUpperCase() === "E") return 0;
+  return /^[+-]?\d+$/.test(text4) ? parseInt(text4.replace(/^\+/, ""), 10) : null;
 }
 function golfRounds(linescores) {
   const out = {};
@@ -5372,7 +5848,7 @@ function parse_leaderboard(payload) {
 var label = (v) => typeof v === "string" ? v.trim() || null : null;
 var refPart = (node, segment) => refUrl(node)?.match(new RegExp(`/${segment}/([^/?]+)`))?.[1] ?? null;
 var refInt = (node, segment) => intText(refPart(node, segment));
-var twoSides = (match) => objects(match.competitors).filter((c) => c.order === 1 || c.order === 2);
+var twoSides = (match) => objects2(match.competitors).filter((c) => c.order === 1 || c.order === 2);
 var sideOf = (sides, n) => dict(sides.filter((c) => c.order === n).at(-1));
 function sideRow(sides, n, render) {
   const row = {};
@@ -5401,25 +5877,25 @@ function widen(pairs) {
 var MMA_METHODS = /* @__PURE__ */ new Map([["Decision", "decision"], ["Kotko", "ko_tko"], ["Submission", "submission"]]);
 function mmaMethod(bout) {
   const prefix = "Unofficial Winner ";
-  const plays = objects(bout.details).map((d) => label(dict(d.type).text) ?? "");
-  const named = new Set(plays.filter((p) => p.startsWith(prefix)).map((p) => MMA_METHODS.get(p.slice(prefix.length)) ?? null));
-  return named.size === 1 ? [...named][0] : null;
+  const plays = objects2(bout.details).map((d) => label(dict(d.type).text) ?? "");
+  const named2 = new Set(plays.filter((p) => p.startsWith(prefix)).map((p) => MMA_METHODS.get(p.slice(prefix.length)) ?? null));
+  return named2.size === 1 ? [...named2][0] : null;
 }
 function mmaFighter(fighter, side) {
   const athlete = dict(fighter.athlete);
-  const judges = objects(fighter.linescores).flatMap((line) => objects(line.linescores));
+  const judges = objects2(fighter.linescores).flatMap((line) => objects2(line.linescores));
   const col = `fighter_${side}`;
   return {
     [`${col}_id`]: intText(fighter.id),
     [`${col}_name`]: label(athlete.displayName),
     [`${col}_country`]: label(dict(athlete.flag).alt),
-    [`${col}_record`]: label(objects(fighter.records).find((r) => r.type === "total")?.summary),
+    [`${col}_record`]: label(objects2(fighter.records).find((r) => r.type === "total")?.summary),
     ...Object.fromEntries([1, 2, 3].map((n) => [`${col}_judge_${n}`, judges[n - 1] && intCell(judges[n - 1].value)]))
   };
 }
 function parse_mma_scoreboard(payload) {
-  return objects(dict(payload).events).flatMap(
-    (event) => objects(event.competitions).map((bout) => {
+  return objects2(dict(payload).events).flatMap(
+    (event) => objects2(event.competitions).map((bout) => {
       const status = dict(bout.status);
       const venue = dict(bout.venue);
       const address = dict(venue.address);
@@ -5459,10 +5935,10 @@ function parse_mma_scoreboard(payload) {
 }
 function parse_mma_bouts(payload) {
   const node = dict(payload);
-  const items = objects(node.items);
+  const items = objects2(node.items);
   if (items.length) pageInfo(node, items.length, "bouts");
-  const card = items.length ? items : objects(node.competitions);
-  return (card.length || !objects(node.competitors).length ? card : [node]).map((bout) => {
+  const card = items.length ? items : objects2(node.competitions);
+  return (card.length || !objects2(node.competitors).length ? card : [node]).map((bout) => {
     const regulation = dict(dict(bout.format).regulation);
     const fighters = twoSides(bout);
     return {
@@ -5485,8 +5961,8 @@ function parse_mma_bouts(payload) {
   });
 }
 function parse_mma_scorecard(payload) {
-  const rows = objects(dict(payload).items).flatMap(
-    (line) => objects(line.linescores).map((judge) => ({
+  const rows = objects2(dict(payload).items).flatMap(
+    (line) => objects2(line.linescores).map((judge) => ({
       judge: intCell(judge.order),
       official_id: refInt(judge.official, "officials"),
       score: intCell(judge.value),
@@ -5545,8 +6021,8 @@ var MMA_RECORD_STATS = {
   title_draws: "titleDraws"
 };
 function parse_mma_record(payload) {
-  return objects(dict(payload).items).map((item) => {
-    const stats = new Map(objects(item.stats).map((s) => [s.name, s.value]));
+  return objects2(dict(payload).items).map((item) => {
+    const stats = new Map(objects2(item.stats).map((s) => [s.name, s.value]));
     return {
       athlete_id: refInt(item, "athletes"),
       record_type: label(item.type),
@@ -5558,11 +6034,11 @@ function parse_mma_record(payload) {
   });
 }
 function parse_racing_scoreboard(payload) {
-  return objects(dict(payload).events).flatMap((event) => {
+  return objects2(dict(payload).events).flatMap((event) => {
     const circuit = dict(event.circuit);
-    return objects(event.competitions).flatMap((session) => {
+    return objects2(event.competitions).flatMap((session) => {
       const status = dict(session.status);
-      const drivers = objects(session.competitors);
+      const drivers = objects2(session.competitors);
       return (drivers.length ? drivers : [{}]).map((driver) => ({
         event_id: intText(event.id),
         event_name: label(event.name),
@@ -5594,12 +6070,12 @@ function parse_racing_scoreboard(payload) {
 }
 function parse_racing_results(payload) {
   const node = dict(payload);
-  const items = objects(node.items);
+  const items = objects2(node.items);
   if (items.length) pageInfo(node, items.length, "rows", items.some((i) => Array.isArray(i.competitors)));
-  const sessions = items.length ? items : objects(node.competitions);
+  const sessions = items.length ? items : objects2(node.competitions);
   return (sessions.length || !node.$ref ? sessions : [node]).flatMap((entry) => {
     const listed = Array.isArray(entry.competitors);
-    const drivers = listed ? objects(entry.competitors) : refInt(entry, "competitors") !== null ? [entry] : [];
+    const drivers = listed ? objects2(entry.competitors) : refInt(entry, "competitors") !== null ? [entry] : [];
     return drivers.map((driver) => {
       const vehicle = dict(driver.vehicle);
       return {
@@ -5632,16 +6108,16 @@ function racePoints(stat) {
 }
 function parse_racing_standings(payload) {
   const node = dict(payload);
-  const children = objects(node.children);
+  const children = objects2(node.children);
   return widen(
     (children.length ? children : [node]).flatMap((child) => {
       const table = dict(child.standings);
-      return objects(table.entries).map((entry) => {
+      return objects2(table.entries).map((entry) => {
         const athlete = dict(entry.athlete);
         const team = dict(entry.team);
         const totals = {};
         const races = {};
-        for (const stat of objects(entry.stats)) {
+        for (const stat of objects2(entry.stats)) {
           const column = RACING_TOTALS.get(stat.name);
           const points = racePoints(stat);
           if (column) totals[column] = column === "points" ? points : intCell(points);
@@ -5673,7 +6149,7 @@ function parse_racing_standings(payload) {
 function parse_racing_standings_table(payload) {
   const node = dict(payload);
   return widen(
-    objects(node.standings).map((entry) => {
+    objects2(node.standings).map((entry) => {
       const team = refInt(entry.team, "teams");
       const keys = {
         season: intCell(refPart(node, "seasons")),
@@ -5684,7 +6160,7 @@ function parse_racing_standings_table(payload) {
         team_id: team !== null && team !== "0" ? team : refInt(entry.manufacturer, "manufacturers")
       };
       const stats = {};
-      for (const stat of objects(entry.records).flatMap((r) => objects(r.stats))) {
+      for (const stat of objects2(entry.records).flatMap((r) => objects2(r.stats))) {
         const column = typeof stat.name === "string" ? pyUnderscore(stat.name) : null;
         if (column !== null && !Object.hasOwn(keys, column)) stats[column] = num(stat.value);
       }
@@ -5702,24 +6178,24 @@ function tennisChampions(entries, kind) {
       out[`${name}${suffix}_id`] = null;
     }
   }
-  for (const entry of objects(entries)) {
+  for (const entry of objects2(entries)) {
     const type = dict(entry.competitionType);
     const draw = label(type.slug) ?? (label(type.text) ?? "").toLowerCase().replace(/'/g, "").replace(/ /g, "-");
     if (!TENNIS_DRAWS.includes(draw)) continue;
     const won = entry.competitors;
-    const people = Array.isArray(won) ? objects(won).map((p) => dict(p.athlete)) : [dict(won)];
+    const people = Array.isArray(won) ? objects2(won).map((p) => dict(p.athlete)) : [dict(won)];
     const name = `${draw.replace("-", "_")}_${kind}`;
-    people.slice(0, draw.endsWith("doubles") ? 2 : 1).forEach((person, i) => {
+    people.slice(0, draw.endsWith("doubles") ? 2 : 1).forEach((person2, i) => {
       const col = i ? `${name}_partner` : name;
-      out[col] = label(person.displayName);
-      out[`${col}_id`] = intText(person.id);
+      out[col] = label(person2.displayName);
+      out[`${col}_id`] = intText(person2.id);
     });
   }
   return out;
 }
 function parse_tourschedule(payload) {
-  return objects(dict(payload).seasons).flatMap(
-    (season) => objects(season.events).map((event) => {
+  return objects2(dict(payload).seasons).flatMap(
+    (season) => objects2(season.events).map((event) => {
       const places = Array.isArray(event.locations) ? event.locations.filter((p) => typeof p === "string") : [];
       return {
         season: intCell(season.year),
@@ -5747,17 +6223,17 @@ var tennisMatchKey = (node) => ({
   match_id: refInt(node, "competitions")
 });
 function tennisPair(competitorId) {
-  const m = /^(\d+)(?:-(\d+))?$/.exec(text2(competitorId) ?? "");
-  const player = (d) => d && Number(d) ? digits(d) : null;
+  const m = /^(\d+)(?:-(\d+))?$/.exec(text3(competitorId) ?? "");
+  const player = (d) => d && Number(d) ? digits2(d) : null;
   return [player(m?.[1]), player(m?.[2])];
 }
-var tennisScore = (match) => objects(match.notes).map((n) => label(n.text)).find((t) => t !== null) ?? null;
+var tennisScore = (match) => objects2(match.notes).map((n) => label(n.text)).find((t) => t !== null) ?? null;
 function tennisScoreboardSide(side, n) {
   const [playerId, partnerId] = tennisPair(side.id);
-  const pair = objects(dict(side.roster).athletes);
+  const pair = objects2(dict(side.roster).athletes);
   const first = pair[0] ?? dict(side.athlete);
   const second = dict(pair[1]);
-  const lines = objects(side.linescores);
+  const lines = objects2(side.linescores);
   const col = `player_${n}`;
   return {
     [`${col}_id`]: playerId,
@@ -5773,9 +6249,9 @@ function tennisScoreboardSide(side, n) {
   };
 }
 function parse_tennis_scoreboard(payload) {
-  return objects(dict(payload).events).flatMap(
-    (event) => objects(event.groupings).flatMap(
-      (grouping) => objects(grouping.competitions).map((match) => {
+  return objects2(dict(payload).events).flatMap(
+    (event) => objects2(event.groupings).flatMap(
+      (grouping) => objects2(grouping.competitions).map((match) => {
         const sides = twoSides(match);
         return {
           ...tennisEventKey(event.id),
@@ -5808,7 +6284,7 @@ function parse_tennis_scoreboard(payload) {
 }
 function pageItems(payload) {
   const body = dict(payload);
-  return "items" in body ? objects(body.items) : (body.id ?? null) !== null ? [body] : [];
+  return "items" in body ? objects2(body.items) : (body.id ?? null) !== null ? [body] : [];
 }
 function parse_tennis_matches(payload) {
   const items = pageItems(payload);
@@ -5849,7 +6325,7 @@ function parse_tennis_competitors(payload) {
     const [playerId, partnerId] = tennisPair(side.id);
     return {
       ...tennisMatchKey(side),
-      competitor_id: text2(side.id),
+      competitor_id: text3(side.id),
       player_id: playerId,
       partner_id: partnerId,
       order: intCell(side.order),
@@ -5861,7 +6337,7 @@ function parse_tennis_competitors(payload) {
 }
 function parse_tennis_roster(payload) {
   const body = dict(payload);
-  return objects(body.entries).map((entry) => ({
+  return objects2(body.entries).map((entry) => ({
     ...tennisMatchKey(body),
     competitor_id: refPart(body, "competitors"),
     player_id: intText(entry.playerId),
@@ -5871,7 +6347,7 @@ function parse_tennis_roster(payload) {
 function parse_tennis_eventlog(payload) {
   const body = dict(payload);
   const events = dict(body.events);
-  const items = objects(events.items);
+  const items = objects2(events.items);
   const page = pageInfo(events, items.length, "matches");
   const athleteId = refInt(body, "athletes");
   return items.map((item) => {
@@ -5896,8 +6372,8 @@ var tennisRank = (rank) => ({
   trend: label(rank.trend)
 });
 function parse_tennis_rankings(payload) {
-  return objects(dict(payload).rankings).flatMap(
-    (ranking) => objects(ranking.ranks).map((rank) => {
+  return objects2(dict(payload).rankings).flatMap(
+    (ranking) => objects2(ranking.ranks).map((rank) => {
       const athlete = dict(rank.athlete);
       return {
         ranking_id: intText(ranking.id),
@@ -5917,7 +6393,7 @@ function parse_tennis_rankings(payload) {
 }
 function parse_tennis_week_ranking(payload) {
   const body = dict(payload);
-  return objects(body.ranks).map((rank) => ({
+  return objects2(body.ranks).map((rank) => ({
     season: intCell(dict(body.season).year),
     week: intCell(dict(body.occurrence).number),
     ranking_id: intText(body.id),
@@ -5929,7 +6405,7 @@ function parse_tennis_week_ranking(payload) {
 }
 function parse_tennis_tournament_season(payload) {
   const body = dict(payload);
-  return objects(body.winners).map((w) => ({
+  return objects2(body.winners).map((w) => ({
     season: intCell(refPart(body.season, "seasons")),
     event_id: refPart(body.event, "events"),
     tournament_id: intText(body.id),
@@ -5957,7 +6433,7 @@ function parse_tennis_event(payload) {
       season: intCell(refPart(body.season, "seasons")),
       city: label(dict(body.location).city),
       country: label(dict(body.location).country),
-      matches: objects(body.competitions).length
+      matches: objects2(body.competitions).length
     }
   ];
 }
@@ -6215,6 +6691,8 @@ export {
   normalize,
   parseEndpoint,
   parse_asa_goals_added_tables,
+  parse_mls_match_commentary_tables,
+  parse_mls_match_events_tables,
   parse_mls_match_tables,
   parse_mls_standings_tables,
   parse_nfl_pro_stats,
@@ -6233,7 +6711,7 @@ export {
 papaparse/papaparse.min.js:
   (* @license
   Papa Parse
-  v5.7.0
+  v5.7.2
   https://github.com/mholt/PapaParse
   License: MIT
   *)

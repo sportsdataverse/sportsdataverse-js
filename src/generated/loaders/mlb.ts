@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 69 dataset loaders for `sdv.mlb`: each reads a published
+// 80 dataset loaders for `sdv.mlb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -50,6 +50,7 @@ import type {
   LoadNcaaBaseballTeamGroupSeasonsRow,
   LoadMlbTeamAliasesRow,
   LoadMlbParkDimensionsRow,
+  LoadMlbParkOutlinesRow,
   LoadMlbDepthChartsRow,
   LoadNcaaSoftballEspnTeamCrosswalkRow,
   LoadNcaaSoftballEspnSchoolsRow,
@@ -80,6 +81,16 @@ import type {
   LoadMlbLahmanCollegePlayingRow,
   LoadMlbLahmanSchoolsRow,
   LoadMlbLahmanSalariesRow,
+  LoadNcaaSoftballGroupsRow,
+  LoadNcaaSoftballGroupSeasonsRow,
+  LoadNcaaSoftballGroupAliasesRow,
+  LoadNcaaSoftballTeamGroupSeasonsRow,
+  LoadMlbCoachesRow,
+  LoadMlbFuturesRow,
+  LoadMlbInjuriesRow,
+  LoadMlbTransactionsRow,
+  LoadNcaaBaseballEspnTeamCrosswalkRow,
+  LoadNcaaBaseballEspnSchoolsRow,
 } from "../loader_rows/mlb.js";
 
 const LOAD_MLB_RE24_MATRIX: ReleaseLoaderDef = {"fn":"load_mlb_re24_matrix","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_game_state/mlb_re24_matrix_{season}.parquet","minSeason":2015};
@@ -113,7 +124,7 @@ const LOAD_MLB_WE_TABLE: ReleaseLoaderDef = {"fn":"load_mlb_we_table","url":"htt
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state
  *
- * Note: One row per observed state bucket (inning capped at 9, half, base state, outs, score difference clipped to +-6); a bucket no plate appearance reached has no row (2026: 4,970 of 5,616). sdv-py's WE lookup (mlb_win_expectancy, leverage_index) scores a bucket missing from the table it is given with a logistic prior in the score difference, not null.
+ * Note: One row per observed state bucket (inning, half, base state, outs, score difference clipped to +-6, scheduled innings); a bucket no plate appearance reached has no row (2026: 5,194 of 6,240). inning_capped 10 holds every inning past the scheduled ones, and the seven-inning doubleheader games of 2020 and 2021 have rows of their own. In files from before the December 2026 rebuild inning_capped stops at 9, which mixes the 9th with extra innings, and there is no scheduled_innings: download them again. sdv-py's WE lookup (mlb_win_expectancy, leverage_index) scores a bucket missing from the table it is given with a logistic prior in the score difference, not null.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -137,7 +148,7 @@ const LOAD_MLB_WPA: ReleaseLoaderDef = {"fn":"load_mlb_wpa","url":"https://githu
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state
  *
- * Note: One row per plate appearance, each value on its own play. Files downloaded before December 23, 2026 were wrong: each value sat one plate appearance late, with an extra closing row per game, so download them again (a cached copy too). game_id is text here and is the game_pk of the other MLB tables: cast it to Int64 before joining them.
+ * Note: One row per plate appearance, each value on its own play, for the regular season and the postseason: join load_mlb_pbp's game_type to tell them apart. Files downloaded before December 27, 2026 hold the regular season only. Files downloaded before December 23, 2026 were wrong: each value sat one plate appearance late, with an extra closing row per game, so download them again (a cached copy too). game_id is text here and is the game_pk of the other MLB tables: cast it to Int64 before joining them.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -161,7 +172,7 @@ const LOAD_MLB_LEVERAGE_INDEX: ReleaseLoaderDef = {"fn":"load_mlb_leverage_index
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_game_state
  *
- * Note: Published 2015-2026, one row per load_mlb_we_table state bucket; extra half-innings open with the automatic runner on 2nd. Each PA's swing is the WE change it causes, with WE read from one table pooled over the 2015-2026 regular seasons and averaged over the season's own PAs (rebuilt 2026-11-27).
+ * Note: Published 2015-2026, one row per load_mlb_we_table state bucket; from 2020 on extra half-innings open with the automatic runner on 2nd. Each PA's swing is the WE change it causes, with WE read from one table pooled over the 2015-2026 regular seasons (extra innings over the seasons with the same rule for them) and averaged over the season's own PAs. A seven-inning game is read as the nine-inning one with as many innings left.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -449,7 +460,7 @@ const LOAD_MLB_CATCHER_FRAMING: ReleaseLoaderDef = {"fn":"load_mlb_catcher_frami
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_fielding_models
  *
- * Note: Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. catcher_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables.
+ * Note: Regular-season games by default; season_type='postseason' loads the wild-card round to the World Series from its own file. Spring training, exhibition and All-Star games are in neither. catcher_id is the MLB person id as text: cast it to Int64 before joining load_mlb_pbp or the other id tables. Files built before the runs were centered (December 2026) add up to about -250 to -375 runs a season: subtract the season's framing_runs per take, times each catcher's takes, to center them.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2015); one with no published asset is skipped with a warning.
  * @param opts.seasonType - one of `"regular"`, `"postseason"`. `"regular"` (default) reads `mlb_catcher_framing_{season}.parquet`; `"postseason"` reads `mlb_catcher_framing_postseason_{season}.parquet`. A season whose asset for that type is not published yet is skipped with a warning, like any other missing season.
@@ -986,7 +997,7 @@ const LOAD_MLB_PARK_DIMENSIONS: ReleaseLoaderDef = {"fn":"load_mlb_park_dimensio
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_parks
  *
- * Note: One season-less file, seasons 2001 on: one row per MLB venue per season (regular-season, spring-training, neutral and international sites) from the MLB Stats API venues endpoint, with fence distances in feet at MLB's seven markers, capacity, turf, roof, azimuth, elevation and coordinates as of that season. venue_id is the MLB Stats API venue id (venue.id in game feeds), a whole number as in load_mlb_schedule; venue_name is the name in use that season. The API lags or misses some fence moves: cited corrections (Camden Yards, Petco Park, T-Mobile Park, Comerica Park, 2022 Rate Field and Progressive Field) are applied and described in notes, which is null on uncorrected rows.
+ * Note: One season-less file, seasons 2001 on: one row per MLB venue per season (regular-season, spring-training, neutral and international sites) from the MLB Stats API venues endpoint, with fence distances in feet at MLB's seven markers, capacity, turf, roof, azimuth, elevation and coordinates as of that season. venue_id is the MLB Stats API venue id (venue.id in game feeds), a whole number as in load_mlb_schedule; venue_name is the name in use that season. The API lags or misses some fence moves: cited corrections (such as Camden Yards, Kauffman Stadium, Petco Park, T-Mobile Park, Comerica Park and Citizens Bank Park), and lidar readings of which way Target Field and Truist Park face and of where Sutter Health Park is, are applied and described in notes, which is null on uncorrected rows.
  *
  * @param opts - optional `columns` / `timeoutMs`.
  * @param opts.columns - read only these columns (default: all).
@@ -1001,6 +1012,29 @@ const LOAD_MLB_PARK_DIMENSIONS: ReleaseLoaderDef = {"fn":"load_mlb_park_dimensio
 export const loadMlbParkDimensions = assetLoader<LoadMlbParkDimensionsRow>(LOAD_MLB_PARK_DIMENSIONS);
 /** snake_case alias of {@link loadMlbParkDimensions} (py/R parity). */
 export const load_mlb_park_dimensions = loadMlbParkDimensions;
+
+const LOAD_MLB_PARK_OUTLINES: ReleaseLoaderDef = {"fn":"load_mlb_park_outlines","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_parks/mlb_park_outlines.parquet"};
+
+/**
+ * Load `mlb_parks` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mlb_parks
+ *
+ * Note: One season-less file: the shape of the outfield wall in fair territory at 21 MLB parks, one row per half degree from the left-field line (-45) to the right-field line (45), measured in USGS 3DEP airborne lidar (public domain). An outline is one survey, and holds for the seasons around it in which the park's posted distances did not change, valid_from to valid_to; a park whose wall moved can have two (Camden Yards, Oracle Park), and parks or seasons with no usable survey are absent. To pick one, filter venue_id and valid_from <= season <= valid_to. Good to about 3 ft; no wall heights, no foul territory. x_ft and y_ft are feet from home plate, y toward second base, ready to draw under a spray chart. venue_id joins load_mlb_park_dimensions and load_mlb_schedule.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbParkOutlines();
+ */
+export const loadMlbParkOutlines = assetLoader<LoadMlbParkOutlinesRow>(LOAD_MLB_PARK_OUTLINES);
+/** snake_case alias of {@link loadMlbParkOutlines} (py/R parity). */
+export const load_mlb_park_outlines = loadMlbParkOutlines;
 
 const LOAD_MLB_DEPTH_CHARTS: ReleaseLoaderDef = {"fn":"load_mlb_depth_charts","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mlb_depthcharts/depthcharts_{season}.parquet","minSeason":2026};
 
@@ -1692,3 +1726,238 @@ const LOAD_MLB_LAHMAN_SALARIES: ReleaseLoaderDef = {"fn":"load_mlb_lahman_salari
 export const loadMlbLahmanSalaries = assetLoader<LoadMlbLahmanSalariesRow>(LOAD_MLB_LAHMAN_SALARIES);
 /** snake_case alias of {@link loadMlbLahmanSalaries} (py/R parity). */
 export const load_mlb_lahman_salaries = loadMlbLahmanSalaries;
+
+const LOAD_NCAA_SOFTBALL_GROUPS: ReleaseLoaderDef = {"fn":"load_ncaa_softball_groups","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_softball_groups/ncaa_softball_groups.parquet"};
+
+/**
+ * Load `ncaa_softball_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_softball_groups
+ *
+ * Note: One season-less file: one row per group lineage (the league, subdivisions, conferences, divisions) with the first and last season it had members. group_id is SDV's own id (e.g. ncaa_softball:acc) and names a lineage: a rename that keeps continuity keeps the id, a new body gets a new one, and notes records each call. Seasons are the calendar year.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadNcaaSoftballGroups();
+ */
+export const loadNcaaSoftballGroups = assetLoader<LoadNcaaSoftballGroupsRow>(LOAD_NCAA_SOFTBALL_GROUPS);
+/** snake_case alias of {@link loadNcaaSoftballGroups} (py/R parity). */
+export const load_ncaa_softball_groups = loadNcaaSoftballGroups;
+
+const LOAD_NCAA_SOFTBALL_GROUP_SEASONS: ReleaseLoaderDef = {"fn":"load_ncaa_softball_group_seasons","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_softball_groups/ncaa_softball_group_seasons.parquet"};
+
+/**
+ * Load `ncaa_softball_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_softball_groups
+ *
+ * Note: One season-less file: one row per group per season it existed, with its name, short name, abbreviation and parent group AS OF that season (never today's label applied to the past) and its member count. season is the calendar year.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadNcaaSoftballGroupSeasons();
+ */
+export const loadNcaaSoftballGroupSeasons = assetLoader<LoadNcaaSoftballGroupSeasonsRow>(LOAD_NCAA_SOFTBALL_GROUP_SEASONS);
+/** snake_case alias of {@link loadNcaaSoftballGroupSeasons} (py/R parity). */
+export const load_ncaa_softball_group_seasons = loadNcaaSoftballGroupSeasons;
+
+const LOAD_NCAA_SOFTBALL_GROUP_ALIASES: ReleaseLoaderDef = {"fn":"load_ncaa_softball_group_aliases","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_softball_groups/ncaa_softball_group_aliases.parquet"};
+
+/**
+ * Load `ncaa_softball_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_softball_groups
+ *
+ * Note: One season-less file: every name, abbreviation, slug and source id that a source (ncaa, sdv) uses for a group, each with the seasons it is valid for (valid_from / valid_to, inclusive; null = unbounded). Match a source's conference or division label here to reach group_id.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadNcaaSoftballGroupAliases();
+ */
+export const loadNcaaSoftballGroupAliases = assetLoader<LoadNcaaSoftballGroupAliasesRow>(LOAD_NCAA_SOFTBALL_GROUP_ALIASES);
+/** snake_case alias of {@link loadNcaaSoftballGroupAliases} (py/R parity). */
+export const load_ncaa_softball_group_aliases = loadNcaaSoftballGroupAliases;
+
+const LOAD_NCAA_SOFTBALL_TEAM_GROUP_SEASONS: ReleaseLoaderDef = {"fn":"load_ncaa_softball_team_group_seasons","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_softball_groups/ncaa_softball_team_group_seasons_{season}.parquet","minSeason":1982};
+
+/**
+ * Load `ncaa_softball_groups` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_softball_groups
+ *
+ * Note: One row per team, id space and season: the SDV subdivision, conference and division group ids the team belonged to that season (null where a level does not apply), the team name as of that season, where the membership came from, and whether a second source agreed. team_id is a string in the id space team_id_source names: every team has an ncaa_org row (the stats.ncaa.org org id) and, where the ncaa_softball_crosswalk maps the school, a copy under its ESPN college-softball team id (team_id_source espn, notes ncaa_org_id=N). The two id spaces overlap (an ESPN id can be another school's NCAA org id), so filter on team_id_source before joining on team_id. The source gives no conference for most teams in the earliest seasons, and the 2026 memberships are carried from stats.ncaa.org's 2026 baseball lists. season is the calendar year; seasons 1982-2026.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 1982); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 1982.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadNcaaSoftballTeamGroupSeasons({ seasons: 2026 });
+ */
+export const loadNcaaSoftballTeamGroupSeasons = seasonLoader<LoadNcaaSoftballTeamGroupSeasonsRow>(LOAD_NCAA_SOFTBALL_TEAM_GROUP_SEASONS);
+/** snake_case alias of {@link loadNcaaSoftballTeamGroupSeasons} (py/R parity). */
+export const load_ncaa_softball_team_group_seasons = loadNcaaSoftballTeamGroupSeasons;
+
+const LOAD_MLB_COACHES: ReleaseLoaderDef = {"fn":"load_mlb_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mlb_coaches/coaches_{season}.parquet","minSeason":2026};
+
+/**
+ * Load `espn_mlb_coaches` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mlb_coaches
+ *
+ * Note: ESPN's MLB managers as captured daily: one row per (snapshot day, manager), 30 a day. ESPN names no team for one manager a day so far, so team_id is null there. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. season is the calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbCoaches({ seasons: 2026 });
+ */
+export const loadMlbCoaches = seasonLoader<LoadMlbCoachesRow>(LOAD_MLB_COACHES);
+/** snake_case alias of {@link loadMlbCoaches} (py/R parity). */
+export const load_mlb_coaches = loadMlbCoaches;
+
+const LOAD_MLB_FUTURES: ReleaseLoaderDef = {"fn":"load_mlb_futures","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mlb_futures/futures_{season}.parquet","minSeason":2026};
+
+/**
+ * Load `espn_mlb_futures` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mlb_futures
+ *
+ * Note: ESPN's MLB futures board as captured daily: one row per (snapshot day, market, sportsbook, player or team). Every market so far is a team market, priced by ESPN BET. A market still open repeats on every as_of_date, so filter to one snapshot before counting. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. season is the calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbFutures({ seasons: 2026 });
+ */
+export const loadMlbFutures = seasonLoader<LoadMlbFuturesRow>(LOAD_MLB_FUTURES);
+/** snake_case alias of {@link loadMlbFutures} (py/R parity). */
+export const load_mlb_futures = loadMlbFutures;
+
+const LOAD_MLB_INJURIES: ReleaseLoaderDef = {"fn":"load_mlb_injuries","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mlb_injuries/injuries_{season}.parquet","minSeason":2026};
+
+/**
+ * Load `espn_mlb_injuries` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mlb_injuries
+ *
+ * Note: ESPN's MLB injury list as captured daily: one row per (snapshot day, athlete). A player still listed repeats on every as_of_date, so filter to one snapshot for the current list. Snapshots start on September 8, 2026 and are only added to: ESPN lists the present, not the past. season is the calendar year.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbInjuries({ seasons: 2026 });
+ */
+export const loadMlbInjuries = seasonLoader<LoadMlbInjuriesRow>(LOAD_MLB_INJURIES);
+/** snake_case alias of {@link loadMlbInjuries} (py/R parity). */
+export const load_mlb_injuries = loadMlbInjuries;
+
+const LOAD_MLB_TRANSACTIONS: ReleaseLoaderDef = {"fn":"load_mlb_transactions","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mlb_transactions/transactions_{season}.parquet","minSeason":2026};
+
+/**
+ * Load `espn_mlb_transactions` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mlb_transactions
+ *
+ * Note: ESPN's MLB transactions feed as captured daily since December 16, 2026: one row per team and day of moves, each kept once (unique transaction_key). ESPN's feed reached back to the start of January 2026 at the first capture, so moves of the season before are in the file too: go by transaction_date.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2026); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2026.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadMlbTransactions({ seasons: 2026 });
+ */
+export const loadMlbTransactions = seasonLoader<LoadMlbTransactionsRow>(LOAD_MLB_TRANSACTIONS);
+/** snake_case alias of {@link loadMlbTransactions} (py/R parity). */
+export const load_mlb_transactions = loadMlbTransactions;
+
+const LOAD_NCAA_BASEBALL_ESPN_TEAM_CROSSWALK: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_espn_team_crosswalk","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_crosswalk/ncaa_baseball_espn_team_crosswalk.parquet","idInt64":["espn_team_id"]};
+
+/**
+ * Load `ncaa_baseball_crosswalk` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_crosswalk
+ *
+ * Note: One season-less file: one row per stats.ncaa.org D-I baseball team-season (unique season, ncaa_team_id), 2010-2026, each mapped to ESPN's college-baseball team id, a separate ESPN id system (Alabama: 148 in baseball, 560 in softball, 333 in football and basketball). espn_team_id is published as a numeric string and cast to Int64.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadNcaaBaseballEspnTeamCrosswalk();
+ */
+export const loadNcaaBaseballEspnTeamCrosswalk = assetLoader<LoadNcaaBaseballEspnTeamCrosswalkRow>(LOAD_NCAA_BASEBALL_ESPN_TEAM_CROSSWALK);
+/** snake_case alias of {@link loadNcaaBaseballEspnTeamCrosswalk} (py/R parity). */
+export const load_ncaa_baseball_espn_team_crosswalk = loadNcaaBaseballEspnTeamCrosswalk;
+
+const LOAD_NCAA_BASEBALL_ESPN_SCHOOLS: ReleaseLoaderDef = {"fn":"load_ncaa_baseball_espn_schools","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_baseball_crosswalk/ncaa_baseball_espn_schools.parquet","idInt64":["espn_team_id"]};
+
+/**
+ * Load `ncaa_baseball_crosswalk` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_baseball_crosswalk
+ *
+ * Note: One row per NCAA school (ncaa_team_id) that played D-I baseball in 2010-2026 (323 schools): its latest stats.ncaa.org name, first and last D-I season, and its one ESPN college-baseball team id, the school-level roll-up of load_ncaa_baseball_espn_team_crosswalk. espn_team_id is published as a numeric string and cast to Int64.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mlb.loadNcaaBaseballEspnSchools();
+ */
+export const loadNcaaBaseballEspnSchools = assetLoader<LoadNcaaBaseballEspnSchoolsRow>(LOAD_NCAA_BASEBALL_ESPN_SCHOOLS);
+/** snake_case alias of {@link loadNcaaBaseballEspnSchools} (py/R parity). */
+export const load_ncaa_baseball_espn_schools = loadNcaaBaseballEspnSchools;

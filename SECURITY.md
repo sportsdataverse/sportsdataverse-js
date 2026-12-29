@@ -8,7 +8,7 @@ asking for a private contact and include **no** vulnerability details in it.
 
 ## Supported versions
 
-Only the latest release line (currently 4.x) receives security fixes.
+Only the latest release line (currently 5.x) receives security fixes.
 
 ## What ships
 
@@ -62,6 +62,21 @@ the KenPom parser imports `cheerio/slim`, which does not load `undici` at all.
 
 Revisit when `braces` publishes a fixed release or Docusaurus stops depending on
 `chokidar@3` / `micromatch`.
+
+### `parse5`, `domutils` and `css-what` (via `cheerio`)
+
+- **Advisories:** [GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84),
+  [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) and
+  [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr) (high), and seven moderate ones.
+- **Issue:** a crafted page, or a crafted CSS selector, takes very long to process or overflows the stack.
+- **Installed:** `cheerio` 1.2.0, the latest release (2026-12-29). The fixes are in `parse5` 8.1.1,
+  `domutils` 4.1.x and `css-what` 8.1.0, a major version past what cheerio accepts. An `overrides` block
+  here would change only this repository's own install, not a user's.
+- **How far it reaches:** every selector is fixed text in `src/`. The pages come from the sites the wrappers
+  name (KenPom, 247Sports, stats.ncaa.org), so only a hostile answer from one of them, or HTML a caller
+  hands to `parse_kenpom_page`, could slow or stop the calling process. No data is exposed.
+
+Revisit when `cheerio` releases on the fixed versions.
 
 ## HTML / CSV parsing dependencies
 

@@ -252,7 +252,7 @@ pinned sdv-py commit:
 - CBS and Yahoo schemas (`schemas/native/{cbs,yahoo}/`) stay JS-owned (their parsers
   aren't py ports), so `_enrich_cbs_napi_schemas.mjs` / `gen-yahoo-schemas.mjs` still
   apply there.
-- A flat endpoint may carry its own `host` (Yahoo's editorial routes): `generate.mjs`
+- A flat endpoint may carry its own `host` (MLS's `sportapi` / `dapi` routes): `generate.mjs`
   uses `ep.host ?? doc.host`, and `flatHosts` stays the family host.
 
 ### ESPN cross-league surface

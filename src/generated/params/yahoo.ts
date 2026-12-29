@@ -48,12 +48,6 @@ export type YahooDriverResultsParams = OptionalParams<{ player_id: number | stri
 /** Params of `yahoo_driver_splits` (`GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/driverSplits`). */
 export type YahooDriverSplitsParams = OptionalParams<{ player_id: number | string }> & YahooControls;
 
-/** Params of `yahoo_editorial_boxscore` (`GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/{game_id}`). */
-export type YahooEditorialBoxscoreParams = RequiredParam<"game_id", number | string> & OptionalParams<{ v: number | string; polling: number | string }> & YahooControls;
-
-/** Params of `yahoo_editorial_scoreboard` (`GET https://api-secure.sports.yahoo.com/v1/editorial/s/scoreboard`). */
-export type YahooEditorialScoreboardParams = OptionalParams<{ leagues: number | string; week: number | string; season: number | string; conferences: number | string; count: number | string; v: number | string }> & YahooControls;
-
 /** Params of `yahoo_featured_game_ids` (`GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/featuredGameIds`). */
 export type YahooFeaturedGameIdsParams = NoParams & YahooControls;
 

@@ -39,16 +39,16 @@ export const loadEspnVenues = assetLoader<LoadEspnVenuesRow>(LOAD_ESPN_VENUES);
 /** snake_case alias of {@link loadEspnVenues} (py/R parity). */
 export const load_espn_venues = loadEspnVenues;
 
-const LOAD_GAME_LOCATIONS: ReleaseLoaderDef = {"fn":"load_game_locations","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/game_locations/{league}_game_locations_{season}.parquet","minSeason":2001,"leagues":{"nba":2002,"wnba":2002,"mbb":2002,"wbb":2012,"cfb":2001,"nfl":2006,"nhl":2011,"mlb":2001}};
+const LOAD_GAME_LOCATIONS: ReleaseLoaderDef = {"fn":"load_game_locations","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/game_locations/{league}_game_locations_{season}.parquet","minSeason":2001,"leagues":{"nba":2002,"wnba":2002,"mbb":2002,"wbb":2012,"cfb":2001,"nfl":2006,"nhl":2011,"mlb":2001,"pwhl":2024}};
 
 /**
  * Load `game_locations` (sportsdataverse-data releases).
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/game_locations
  *
- * Note: One file per league (nba, wnba, mbb, wbb, cfb, nfl, nhl, mlb) and season: team_game_locations over the league's whole schedule, one row per team and game, built by `tools/build_game_locations.py`; the season being played is rebuilt daily. First seasons: 2001 cfb and mlb, 2002 nba, wnba and mbb, 2006 nfl, 2011 nhl, 2012 wbb. Hand-written loader: `venues/venues_loaders.py`.
+ * Note: One file per league (nba, wnba, mbb, wbb, cfb, nfl, nhl, mlb, pwhl) and season: team_game_locations over the league's whole schedule, one row per team and game, built by `tools/build_game_locations.py`; the season being played is rebuilt daily. First seasons: 2001 cfb and mlb, 2002 nba, wnba and mbb, 2006 nfl, 2011 nhl, 2012 wbb, 2024 pwhl. Hand-written loader: `venues/venues_loaders.py`.
  *
- * @param opts.league - required: one of `"nba"` (from 2002), `"wnba"` (from 2002), `"mbb"` (from 2002), `"wbb"` (from 2012), `"cfb"` (from 2001), `"nfl"` (from 2006), `"nhl"` (from 2011), `"mlb"` (from 2001).
+ * @param opts.league - required: one of `"nba"` (from 2002), `"wnba"` (from 2002), `"mbb"` (from 2002), `"wbb"` (from 2012), `"cfb"` (from 2001), `"nfl"` (from 2006), `"nhl"` (from 2011), `"mlb"` (from 2001), `"pwhl"` (from 2024).
  * @param opts.seasons - a season or a list of seasons (>= 2001); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
  * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).

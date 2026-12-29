@@ -13,6 +13,7 @@
 // extra unrolling (schedule dates[].games[], standings records[].teamRecords[],
 // stats[].splits[], the boxscore players-by-id dict, etc.).
 
+import { parse_mlb_pbp } from "./mlb_pbp.js";
 import { normalize } from "./_normalize.js";
 import type { ParserRow } from "../core/types.js";
 
@@ -234,6 +235,55 @@ export function parse_mlb_draft_latest(raw: any): ParserRow[] {
   return normalize([row]);
 }
 
+/** The plain objects of an array; `[]` for anything else. */
+const objects = (v: unknown): Record<string, any>[] => (Array.isArray(v) ? v.filter(isPlainObject) : []);
+
+/**
+ * Parse `mlb_draft()` into one row per pick, in the order made.
+ *
+ * The draft is `{drafts: {draftYear, rounds: [{round, picks: [...]}]}}`. Each pick carries its own
+ * round (`pick_round`), so the rounds are only unrolled.
+ */
+export function parse_mlb_draft(raw: unknown): ParserRow[] {
+  const drafts = isPlainObject(raw) ? (raw as Record<string, any>).drafts : undefined;
+  return normalize(objects(drafts?.rounds).flatMap((round) => objects(round.picks)));
+}
+
+/**
+ * Parse `mlb_game_content()` into one row per broadcast of the game.
+ *
+ * Reads `media.epg`, the guide to the game's television, radio and streaming feeds. `epg_title` is the
+ * group a broadcast is listed under. The articles, highlights and notes are in the raw payload.
+ */
+export function parse_mlb_game_content(raw: unknown): ParserRow[] {
+  const media = isPlainObject(raw) ? (raw as Record<string, any>).media : undefined;
+  return normalize(
+    objects(media?.epg).flatMap((group) => objects(group.items).map((item) => ({ epg_title: group.title ?? null, ...item })))
+  );
+}
+
+/**
+ * Parse `mlb_game_context_metrics()` into one row: the game, and each team's chance to win it now.
+ *
+ * A sacrifice-fly probability is a column only while MLB gives one (a runner on third, fewer than two outs).
+ */
+export function parse_mlb_game_context_metrics(raw: unknown): ParserRow[] {
+  if (!isPlainObject(raw)) return [];
+  const { copyright, game, ...rest } = raw as Record<string, any>;
+  const chances = Object.entries(rest).filter(([, v]) => !(isPlainObject(v) && Object.keys(v).length === 0));
+  const row = { ...(isPlainObject(game) ? game : {}), ...Object.fromEntries(chances) };
+  return Object.keys(row).length ? normalize([row]) : [];
+}
+
+/**
+ * Parse `mlb_meta()` into one row per entry of the list asked for (game types, pitch codes, positions ...).
+ *
+ * The endpoint answers with a bare JSON list, whose fields depend on the list.
+ */
+export function parse_mlb_meta(raw: unknown): ParserRow[] {
+  return normalize(objects(raw));
+}
+
 /**
  * Parse a bare list of GUMBO / color timecodes into a one-column frame.
  *
@@ -266,4 +316,9 @@ export const MLB_PARSERS = {
   parse_mlb_win_probability,
   parse_mlb_draft_latest,
   parse_mlb_timecodes,
+  parse_mlb_pbp,
+  parse_mlb_draft,
+  parse_mlb_game_content,
+  parse_mlb_game_context_metrics,
+  parse_mlb_meta,
 };

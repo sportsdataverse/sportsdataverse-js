@@ -7,6 +7,150 @@
 // optional and nullable (tools/codegen/row-types.mjs has the rule).
 
 /**
+ * One row of `sdv.yahoo.yahoo_playbook_league_odds({ parsed: true })` (returns schema `native/yahoo/playbook_league_odds`, verified on a real sdv-py capture).
+ */
+export interface YahooPlaybookLeagueOddsRow {
+  /** Schema `character` (an id). */
+  game_id?: string | null;
+  /** Schema `character`. */
+  status?: string | null;
+  /** Short game or event status as shown on the scoreboard (e.g., "Final", "12:00 pm ET"). Schema `character`. */
+  status_display_name?: string | null;
+  /** Schema `character`. */
+  display_name?: string | null;
+  /** Schema `character`. */
+  start_date?: string | null;
+  /** Schema `character`. */
+  start_time?: string | null;
+  /** Schema `character` (an id). */
+  away_team_id?: string | null;
+  /** Schema `character` (an id). */
+  home_team_id?: string | null;
+  /** Schema `integer`. */
+  away_score?: number | null;
+  /** Schema `integer`. */
+  home_score?: number | null;
+  /** Schema `character`. */
+  game_notes?: string | null;
+  /** Schema `integer`. */
+  season?: number | null;
+  /** Phase of the season the game falls in (e.g., "season.phase.season"). Schema `character`. */
+  season_phase?: string | null;
+  /** Schema `character` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  tournament_id?: unknown;
+  /** Composite Yahoo team id of the side that won the game (e.g., "ncaaf.t.29"). Schema `character` (an id). */
+  winning_team_id?: string | null;
+  /** JSON-encoded list of the channels broadcasting the event. Schema `character`. */
+  broadcast_channels?: string | null;
+  /** JSON-encoded list of the betting markets offered on the event (spread, moneyline and total). Schema `character`. */
+  bets?: string | null;
+  /** Schema `character`. */
+  league_name?: string | null;
+  /** Yahoo's key for the league, such as `mlb`, `golf.l.euro` or `motorsports.l.f1`. Schema `character`. */
+  league_full_name?: string | null;
+  /** Short league label used in navigation and compact UI (e.g., "NCAA FB"). Schema `character`. */
+  league_display_short?: string | null;
+  /** Schema `character`. */
+  league_short_name?: string | null;
+  /** Sport the league plays, such as `Baseball`. Schema `character`. */
+  league_sport_name?: string | null;
+  /** Absolute sports.yahoo.com URL of the entity's page (e.g., "https://sports.yahoo.com/ncaaf/players/464024/"). Schema `character`. */
+  alias_url?: string | null;
+  /** Schema `character`. */
+  away_team_full_name?: string | null;
+  /** Yahoo composite team id of the away team (e.g., "ncaaf.t.29"). Schema `character` (an id). */
+  away_team_team_id?: string | null;
+  /** Primary brand color of the away team, as a hex RGB string without the leading hash. Schema `character`. */
+  away_team_primary_color?: string | null;
+  /** Secondary brand color of the away team, as a hex RGB string without the leading hash. Schema `character`. */
+  away_team_secondary_color?: string | null;
+  /** Short name of the away team, such as `Chi Cubs`. Schema `character`. */
+  away_team_display_name?: string | null;
+  /** Schema `character`. */
+  away_team_abbreviation?: string | null;
+  /** Schema `character`. */
+  away_team_location?: string | null;
+  /** Image URL of the away team's white logo, for dark backgrounds. Schema `character`. */
+  away_team_team_logo_white_url?: string | null;
+  /** Image URL of the away team's standard logo. Schema `character`. */
+  away_team_team_logo_url?: string | null;
+  /** Wins in the away team's standings record. Schema `integer`. */
+  away_team_team_standings_team_record_wins?: number | null;
+  /** Games the away team has played in the standings' season. Schema `integer`. */
+  away_team_team_standings_team_record_games_played?: number | null;
+  /** Ties in the away team's standings record; null in a sport without ties. Schema `integer`. */
+  away_team_team_standings_team_record_ties?: number | null;
+  /** The away team's record in the standings, such as `93-69`. Schema `character`. */
+  away_team_team_standings_team_record_display_name?: string | null;
+  /** Yahoo's number for the league of the away team's standings record, such as 5. Schema `character` (an id). */
+  away_team_team_standings_team_record_league_id?: string | null;
+  /** Yahoo team id the away team's standings record belongs to. Schema `character` (an id). */
+  away_team_team_standings_team_record_team_id?: string | null;
+  /** Season the away team's standings record covers. Schema `integer`. */
+  away_team_team_standings_team_record_season?: number | null;
+  /** Losses in the away team's standings record. Schema `integer`. */
+  away_team_team_standings_team_record_losses?: number | null;
+  /** Games the away team has played in the standings' season; Yahoo sends the count under this name too. Schema `integer`. */
+  away_team_team_standings_team_record_played?: number | null;
+  /** Winning percentage of the away team's standings record, such as .574. Schema `character`. */
+  away_team_team_standings_team_record_win_pct?: string | null;
+  /** JSON-encoded list of the poll rankings the away team currently holds. Schema `character`. */
+  away_team_rank_polls?: string | null;
+  /** JSON-encoded list of the away team's playoff-seed entries for the season. Schema `character`. */
+  away_team_playoff_seeds?: string | null;
+  /** Schema `character`. */
+  home_team_full_name?: string | null;
+  /** Yahoo composite team id of the home team (e.g., "ncaaf.t.29"). Schema `character` (an id). */
+  home_team_team_id?: string | null;
+  /** Primary brand color of the home team, as a hex RGB string without the leading hash. Schema `character`. */
+  home_team_primary_color?: string | null;
+  /** Secondary brand color of the home team, as a hex RGB string without the leading hash. Schema `character`. */
+  home_team_secondary_color?: string | null;
+  /** Short name of the home team, such as `Chi Cubs`. Schema `character`. */
+  home_team_display_name?: string | null;
+  /** Schema `character`. */
+  home_team_abbreviation?: string | null;
+  /** Schema `character`. */
+  home_team_location?: string | null;
+  /** Image URL of the home team's white logo, for dark backgrounds. Schema `character`. */
+  home_team_team_logo_white_url?: string | null;
+  /** Image URL of the home team's standard logo. Schema `character`. */
+  home_team_team_logo_url?: string | null;
+  /** Wins in the home team's standings record. Schema `integer`. */
+  home_team_team_standings_team_record_wins?: number | null;
+  /** Games the home team has played in the standings' season. Schema `integer`. */
+  home_team_team_standings_team_record_games_played?: number | null;
+  /** Ties in the home team's standings record; null in a sport without ties. Schema `integer`. */
+  home_team_team_standings_team_record_ties?: number | null;
+  /** The home team's record in the standings, such as `93-69`. Schema `character`. */
+  home_team_team_standings_team_record_display_name?: string | null;
+  /** Yahoo's number for the league of the home team's standings record, such as 5. Schema `character` (an id). */
+  home_team_team_standings_team_record_league_id?: string | null;
+  /** Yahoo team id the home team's standings record belongs to. Schema `character` (an id). */
+  home_team_team_standings_team_record_team_id?: string | null;
+  /** Season the home team's standings record covers. Schema `integer`. */
+  home_team_team_standings_team_record_season?: number | null;
+  /** Losses in the home team's standings record. Schema `integer`. */
+  home_team_team_standings_team_record_losses?: number | null;
+  /** Games the home team has played in the standings' season; Yahoo sends the count under this name too. Schema `integer`. */
+  home_team_team_standings_team_record_played?: number | null;
+  /** Winning percentage of the home team's standings record, such as .574. Schema `character`. */
+  home_team_team_standings_team_record_win_pct?: string | null;
+  /** JSON-encoded list of the poll rankings the home team currently holds. Schema `character`. */
+  home_team_rank_polls?: string | null;
+  /** JSON-encoded list of the home team's playoff-seed entries for the season. Schema `character`. */
+  home_team_playoff_seeds?: string | null;
+  /** Pregame line formatted for display (e.g., "MICH -6.5"). Schema `character`. */
+  game_odds_summary_pregame_odds_display?: string | null;
+  /** Yahoo composite team id of the pregame betting favorite. Schema `character` (an id). */
+  game_odds_summary_favorite_id?: string | null;
+  /** Projected final score for the betting underdog implied by the pregame line. Schema `numeric`. */
+  game_odds_summary_underdog_team_predicted_score?: number | null;
+  /** Projected final score for the betting favorite implied by the pregame line. Schema `numeric`. */
+  game_odds_summary_favorite_team_predicted_score?: number | null;
+}
+
+/**
  * One row of `sdv.yahoo.yahoo_tennis_matches_by_date({ parsed: true })` (returns schema `native/yahoo/tennis_matches`, verified on a real sdv-py capture).
  */
 export interface YahooTennisMatchesByDateRow {

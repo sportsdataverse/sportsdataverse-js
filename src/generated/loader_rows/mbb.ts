@@ -7,13 +7,13 @@
 
 /** One row of `sdv.mbb.loadMbbPbp` (`espn_mens_college_basketball_pbp`; sdv-py loader schema `load_mbb_pbp`). */
 export interface LoadMbbPbpRow {
-  /** Sequential play number within the game. `Int32` */
+  /** ESPN's play number within the game, starting at 1. Some plays are numbered out of step with the score. Season files carry the corrected order in order_index and in their row order: sort by order_index when the column is there, else by game_play_number. `Int32` */
   game_play_number?: number | null;
   /** Id. `Int64` (an id) */
   id?: string | null;
   /** ESPN play id, the same value as id as an Int64, under the name the game-story and win-probability frames use; sdv-py adds it at load when the release does not ship it. `Int64` (an id) */
   play_id?: string | null;
-  /** Sequence number representing a shot-possession (V3 PBP). `Int32` */
+  /** ESPN's sequence number for the play. Don't sort by it: in most games some plays would move out of time order. Season files carry the corrected order in order_index; without that column, use game_play_number. `Int32` */
   sequence_number?: number | null;
   /** Type identifier (numeric). `Int32` (an id) */
   type_id?: string | null;
@@ -21,9 +21,9 @@ export interface LoadMbbPbpRow {
   type_text?: string | null;
   /** Text description of the play / record. `String` */
   text?: string | null;
-  /** Away team's score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). Seasons published before the repair carry ESPN's per-play value. `Int32` */
+  /** Away team's score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). Seasons published before the repair carry ESPN's per-play value. `Int32` */
   away_score?: number | null;
-  /** Home team's score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt'), otherwise ESPN's per-play value (score_source 'espn'). Seasons published before the repair carry ESPN's per-play value. `Int32` */
+  /** Home team's score after the play. Rebuilt from the scoring plays in feed order when that reaches the official final (score_source 'rebuilt', or 'patched' where points the feed is missing were filled in from ESPN's scores), otherwise ESPN's per-play value (score_source 'espn'). Seasons published before the repair carry ESPN's per-play value. `Int32` */
   home_score?: number | null;
   /** Numeric period (1-4 for quarters; 5+ for OT). `Int32` */
   period_number?: number | null;
@@ -59,7 +59,7 @@ export interface LoadMbbPbpRow {
   home_team_id?: string | null;
   /** Home team name. `String` */
   home_team_name?: string | null;
-  /** Home team mascot. `String` */
+  /** Nickname of the home team, for example "Blue Devils". `String` */
   home_team_mascot?: string | null;
   /** Home team three-letter abbreviation. `String` */
   home_team_abbrev?: string | null;
@@ -69,7 +69,7 @@ export interface LoadMbbPbpRow {
   away_team_id?: string | null;
   /** Away team name. `String` */
   away_team_name?: string | null;
-  /** Away team mascot. `String` */
+  /** Nickname of the away team, for example "Tar Heels". `String` */
   away_team_mascot?: string | null;
   /** Away team three-letter abbreviation. `String` */
   away_team_abbrev?: string | null;
@@ -99,17 +99,17 @@ export interface LoadMbbPbpRow {
   lag_period?: number | null;
   /** Period number of the next play in the same game (period_number shifted back one row within game_id), and null on each game's final play. `Int32` */
   lead_period?: number | null;
-  /** A lag column on the half `Int32` */
+  /** Half of the previous play. `Int32` */
   lag_half?: number | null;
-  /** A lead column on the half `Int32` */
+  /** Half of the next play. `Int32` */
   lead_half?: number | null;
   /** Seconds left in the current period when the play started, computed as 60 times the game clock minutes plus the seconds, so 1200 at the tip of each 20-minute half and 300 at the start of an overtime. `Int32` */
   start_period_seconds_remaining?: number | null;
-  /** Seconds remaining in the game at the start of the play. `Int32` */
+  /** Seconds remaining in the game at the start of the play. Season files for 2022 and earlier downloaded before December 22, 2026 ran 1,200 too high in the second half and 600 in the first; download them again. `Int32` */
   start_game_seconds_remaining?: number | null;
   /** Seconds left in the period when the play ended. `Int32` */
   end_period_seconds_remaining?: number | null;
-  /** Seconds remaining in the game at the end of the play. `Int32` */
+  /** Seconds remaining in the game at the end of the play. Season files for 2022 and earlier downloaded before December 22, 2026 ran 1,200 too high in the second half and 600 in the first; download them again. `Int32` */
   end_game_seconds_remaining?: number | null;
   /** Game date (YYYY-MM-DD). `Date` */
   game_date?: Date | null;
@@ -129,11 +129,11 @@ export interface LoadMbbPbpRow {
   athlete_name_2?: string | null;
   /** Display name of the third athlete in the ESPN play participants, when present. `String` */
   athlete_name_3?: string | null;
-  /** Media identifier (video / image). `String` (an id) */
+  /** ESPN id of the video clip attached to the play; null when there is none. `String` (an id) */
   media_id?: string | null;
-  /** Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play) or 'espn' (ESPN's per-play values, kept when the rebuild misses the final or the game has no final). Absent from seasons published before the repair. Select it by name: it is the play-by-play builder's last column, but a release can carry columns after it. `String` */
+  /** Where this game's home_score/away_score come from: 'rebuilt' (summed from the scoring plays and equal to the official final on the last play), 'patched' (the feed is missing scoring plays and ESPN's scores fall somewhere: the same sum plus the missing points, placed where ESPN's scores show them, so it never falls) or 'espn' (ESPN's per-play values, kept for every other game). Absent from seasons published before the repair. Select it by name: it is the play-by-play builder's last column, but a release can carry columns after it. `String` */
   score_source?: string | null;
-  /** Model's pre-game win probability for the home team (0-1), constant within a game. Present only on assets published with the WP model (2003, 2006-07 to 2019-20 and the 2021+ republishes); absent on other seasons (rules/mbb.yaml#mbb-2003-pbp-wp-columns). `Float64` */
+  /** Pregame probability (0-1) that the home team wins, constant within a game: teams are rated on the season's games before that day, with last season's rating blended in. A game with an unrated team, usually from outside Division I, carries a fixed home-court number, as do all 18 games of 2003. Season files for 2006 on downloaded before December 29, 2026 carry an older number without that blend, less accurate early in a season; download them again. `Float64` */
   pregame_home_prob?: number | null;
   /** Estimated probability that the home team wins the game, given at each play, on a 0 to 1 scale where higher favors the home team. `Float64` */
   home_win_prob?: number | null;
@@ -275,7 +275,7 @@ export interface LoadMbbPbpRow {
   turnover_type_std?: string | null;
   /** True on a turnover the other team stole: its text names the stealer (NBA / WNBA), or the next row in the game's play order is a college steal row. False otherwise. The 2003-08 seasons log no turnover rows, so their steals link to none. `Boolean` */
   is_live_ball_turnover?: boolean | null;
-  /** True on a turnover charged to the team: no athlete_id_1 in a game whose plays name athletes, or text that starts ``Team``; False otherwise. `Boolean` */
+  /** True on a turnover charged to the team: no athlete_id_1, nor a player in rebound_player_name or turnover_player_name, in a game whose plays name athletes, o, or a player id ESPN uses for the team, or text that starts ``Team``; False otherwise. `Boolean` */
   is_team_turnover?: boolean | null;
   /** Violation kind, from the text first, then from ``type_text``: kicked_ball, delay_of_game, defensive_goaltending, illegal_defense, jump_ball, lane, double_lane or no_violation; null on any other row, a violation scored as a turnover included. `String` */
   violation_type?: string | null;
@@ -291,15 +291,17 @@ export interface LoadMbbPbpRow {
   is_offensive_rebound?: boolean | null;
   /** True on a rebound whose type or text says dead ball; False otherwise. `Boolean` */
   is_deadball_rebound?: boolean | null;
-  /** True on a rebound or turnover credited to the team (no athlete_id_1, in a game whose plays name athletes), or a rebound, turnover, field goal or free throw whose text says team (``team rebound``, a text starting ``Team``); False otherwise. `Boolean` */
+  /** True on a rebound or turnover credited to the team (no athlete_id_1, nor a player in rebound_player_name or turnover_player_name, in a game whose plays name athletes, or a player id ESPN uses for the team), or a rebound, turnover, field goal or free throw whose text says team (``team rebound``, a text starting ``Team``); False otherwise. `Boolean` */
   is_team_play?: boolean | null;
-  /** How the row's possession began: period_start for a period's first possession; otherwise the last hand-over since the previous possession began: after_made_fg, after_made_ft (not a technical or flagrant free throw, after which the ball stays), after_live_ball_turnover, after_dead_ball_turnover, after_jump_ball, or after_def_rebound for a missed shot or free throw that a player's rebound won (ESPN keys that rebound on the new possession); after_other_dead_ball when a team rebound won the miss (out of bounds, an inbound) or no hand-over came, unless a held ball opens the possession at the team rebound's clock (a tie-up on the rebound) or after no hand-over (after_jump_ball). Null on a row in no possession. `String` */
+  /** Point value of the field-goal attempt, 2 or 3; null on other plays. In files from 2027 on. `Int32` */
+  shot_value?: number | null;
+  /** How the row's possession began: period_start for a period's first possession; otherwise the last hand-over since the previous possession began: after_made_fg, after_made_ft (not a technical or flagrant free throw, after which the ball stays), after_live_ball_turnover (or a steal by this side, listed with no turnover within two rows), after_dead_ball_turnover, after_jump_ball, or after_def_rebound for a missed shot or free throw that a player's rebound won (ESPN keys that rebound on the new possession); after_other_dead_ball when a team rebound won the miss (out of bounds, an inbound) or no hand-over came, unless a held ball opens the possession at the team rebound's clock (a tie-up on the rebound) or after no hand-over (after_jump_ball). Null on a row in no possession. `String` */
   possession_start_type?: string | null;
   /** True on every row of a possession that begins after a team timeout (not an official one) called between the hand-over (or the possession's first-row rebound, or a held ball that opens it as after_jump_ball) and its first field-goal attempt, free throw or turnover; False otherwise; null on a row in no possession. `Boolean` */
   is_ato?: boolean | null;
   /** Period-clock seconds since the possession began, Float64: since the hand-over, the period's start for period_start (12:00 for an NBA quarter, 10:00 for a WNBA or women's college quarter, 20:00 for a half, 5:00 for an overtime), the rebound when the possession's first row is a rebound that won a miss, or the held ball that opens an after_jump_ball possession; never negative. Null on a row in no possession. `Float64` */
   seconds_into_possession?: number | null;
-  /** True on an unassisted field-goal attempt whose previous attempt, rebound, free throw or timeout is a live (not dead-ball) offensive rebound in the same possession at most 3 seconds earlier (a dead ball since means an inbound came first); False otherwise. `Boolean` */
+  /** True on an unassisted field-goal attempt whose previous attempt, rebound, free throw, timeout, held ball or foul (other than one at the shot's own clock) is a player's live (not dead-ball) offensive rebound in the same possession at most 3 seconds earlier (a dead ball since means an inbound came first); False otherwise. `Boolean` */
   is_putback?: boolean | null;
   /** True on a made field goal with a foul by the other team at its clock whose team then shoots the next free throw alone and regular (1 of 1) within 5 seconds, or listed that lone free throw just before the make at the same clock; False when that free throw is a technical or flagrant one, and on other rows; null where the next free throw names no n of m (older ESPN college finals: ``missed Free Throw.``). `Boolean` */
   is_and_one?: boolean | null;
@@ -321,7 +323,7 @@ export interface LoadMbbPbpRow {
   is_intentional_foul?: boolean | null;
   /** Pro quarters games only, on every row of the possession: the 2-for-1 choice when the change clock (the previous possession's last row in the period; a period's first possession, its own first row) falls in (33, 46] seconds: went when the first field-goal attempt leaves at least 27 seconds, held when not and the possession ends with 24 or fewer left, other otherwise. Null outside the window, on a row in no possession, and in college and halves games (so always null here). `String` */
   two_for_one?: string | null;
-  /** On every row of the possession: True when it starts after a made field goal or free throw, a defensive rebound or a live-ball turnover, has no team timeout before its first shot (is_ato), and gets that first field-goal attempt within 8 seconds (pro) or 10 (college) of the change clock; False otherwise; null on a row in no possession. `Boolean` */
+  /** On every row of the possession: True when it starts after a made field goal or free throw, a defensive rebound or a live-ball turnover, has no team timeout before its first shot (is_ato), and gets that first field-goal attempt within 8 seconds (pro) or 10 (college) of the previous possession's last play (a substitution, timeout, foul or technical free throw logged after it does not count), or of its last row when the possession opens on the defensive rebound; False otherwise; null on a row in no possession. `Boolean` */
   is_transition?: boolean | null;
   /** On every row of the possession: True when some row of it, in regulation's last period, has a margin of 25 or more with 10:00 or less left, 20 with 5:00, or 15 with 2:00 (bigballR's bands), or comes in an overtime with a margin of 15 or more. ESPN names no on-floor players, so bigballR's starters clause is not applied. False otherwise; null on a row in no possession. `Boolean` */
   is_garbage_time?: boolean | null;
@@ -333,9 +335,9 @@ export interface LoadMbbPbpRow {
   chance_number?: number | bigint | null;
   /** The play's possession has an offensive rebound (true on every play of it, before the rebound too). Null where possession_number is null. `Boolean` */
   is_second_chance_possession?: boolean | null;
-  /** The play is after the possession's first offensive rebound, to the end of the possession (chance_number >= 2); the rebound itself is not. Defensive plays in the window are flagged but count nothing. Null where possession_number is null. `Boolean` */
+  /** The play is after the possession's first offensive rebound, to the end of the possession (chance_number >= 2); the rebound itself is not, nor are the free throws of a technical called after the side's own basket. Defensive plays in the window are flagged but count nothing. Null where possession_number is null. `Boolean` */
   is_second_chance_play?: boolean | null;
-  /** Points the offense scored on this play as a counted second-chance make: 2, 3 or 1 (a free throw), else 0. `Int64` */
+  /** Points the offense scored on this play as a counted second-chance make: 2, 3 or 1 (a free throw), else 0. A free throw's row whose text tells other baskets too counts each: at least 1, less what the other team's score rose on the row, at most what the offense's rose. `Int64` */
   sc_play_pts?: number | bigint | null;
   /** True on every play of a game whose pregame_home_prob comes from ratings built at the league's usual pace, because the season's box carries no turnovers (WBB 2004-2008); False otherwise. `Boolean` */
   wp_pace_prior?: boolean | null;
@@ -463,7 +465,7 @@ export interface LoadMbbPlayerBoxscoreRow {
   starter?: boolean | null;
   /** TRUE if the player was ejected from the game. `Boolean` */
   ejected?: boolean | null;
-  /** TRUE if the player did not appear in the game. `Boolean` */
+  /** True when ESPN lists the player and they did not play; such a row has no minutes. To find who played, check minutes too: 700 to 1,400 rows in most seasons are false with no minutes. `Boolean` */
   did_not_play?: boolean | null;
   /** Athlete jersey number. `String` */
   athlete_jersey?: string | null;
@@ -513,15 +515,37 @@ export interface LoadMbbPlayerBoxscoreRow {
   opponent_team_alternate_color?: string | null;
   /** Opponent team's score. `Int32` */
   opponent_team_score?: number | null;
-  /** TRUE if the row represents an active record (player / team / season). `Boolean` */
+  /** From 2026, true for the players ESPN has on the floor when the game ended, normally five a team; a player who finished on the bench is false. It does not mean active for the game. Not usable before 2026: only part of the games are marked before 2014, 2014 to 2024 are false on every row and 2025 is almost all null. `Boolean` */
   active?: boolean | null;
+  /** Second-chance field-goal attempts: the offense's attempts after its first offensive rebound of the possession (a missed end-of-period heave left out, as the box leaves it out). `Int64` */
+  sc_fga?: number | bigint | null;
+  /** Second-chance field goals made. `Int64` */
+  sc_fgm?: number | bigint | null;
+  /** Second-chance three-point attempts. `Int64` */
+  sc_fg3a?: number | bigint | null;
+  /** Second-chance threes made. `Int64` */
+  sc_fg3m?: number | bigint | null;
+  /** Second-chance free-throw attempts (the offense's technical free throws in the window included). `Int64` */
+  sc_fta?: number | bigint | null;
+  /** Second-chance free throws made. `Int64` */
+  sc_ftm?: number | bigint | null;
+  /** Second-chance field-goal points: 2 * sc_fgm + sc_fg3m. `Int64` */
+  sc_fg_pts?: number | bigint | null;
+  /** Second-chance free-throw points: sc_ftm. `Int64` */
+  sc_ft_pts?: number | bigint | null;
+  /** The player's second-chance points: sc_fg_pts + sc_ft_pts. `Int64` */
+  sc_pts?: number | bigint | null;
+  /** Second-chance field goals the player assisted (the make's play text names them as the passer). `Int64` */
+  sc_ast?: number | bigint | null;
+  /** sc_fgm / sc_fga; null without an attempt. `Float64` */
+  sc_fg_pct?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
 
 /** One row of `sdv.mbb.loadMbbSchedule` (`espn_mens_college_basketball_schedules`; sdv-py loader schema `load_mbb_schedule`). */
 export interface LoadMbbScheduleRow {
-  /** Id. `Int32` (an id) */
+  /** ESPN game id, the same value as game_id. `Int32` (an id) */
   id?: string | null;
   /** ESPN UID string. `String` */
   uid?: string | null;
@@ -529,7 +553,7 @@ export interface LoadMbbScheduleRow {
   date?: string | null;
   /** Reported attendance. `Float64` */
   attendance?: number | null;
-  /** Time valid. `Boolean` */
+  /** True when ESPN lists a confirmed start time; false when the time is still to be announced. `Boolean` */
   time_valid?: boolean | null;
   /** Neutral site. `Boolean` */
   neutral_site?: boolean | null;
@@ -537,25 +561,25 @@ export interface LoadMbbScheduleRow {
   conference_competition?: boolean | null;
   /** ESPN's flag for whether play-by-play data is available for the game, passed through from the schedule feed. `Boolean` */
   play_by_play_available?: boolean | null;
-  /** Recent. `Boolean` */
+  /** ESPN's flag for a recently played game. `Boolean` */
   recent?: boolean | null;
   /** Start date (YYYY-MM-DD). `String` */
   start_date?: string | null;
-  /** Broadcast information string. `String` */
+  /** Networks and streams showing the game, separated by slashes. `String` */
   broadcast?: string | null;
   /** ESPN highlight clips for the game, stored as a stringified list of dictionaries with fields such as `cerebroId` and `ad`; `[]` when the list is empty. `String` */
   highlights?: string | null;
-  /** Notes type. `String` */
+  /** Type of ESPN's note on the game ("event" for a named event or round); empty when there is none. `String` */
   notes_type?: string | null;
-  /** Notes headline. `String` */
+  /** ESPN's headline for the game, such as the tournament and round; empty when there is none. `String` */
   notes_headline?: string | null;
-  /** Broadcast market label (e.g. 'national', 'home'). `String` */
+  /** Market of the listed broadcast ("national", "home" or "away"); empty when none is listed. `String` */
   broadcast_market?: string | null;
-  /** Broadcast name. `String` */
+  /** Network or stream of the listed broadcast; empty when none is listed. `String` */
   broadcast_name?: string | null;
-  /** Type identifier (numeric). `Int32` (an id) */
+  /** ESPN code for the kind of game; type_abbreviation spells it out. `Int32` (an id) */
   type_id?: string | null;
-  /** Type abbreviation. `String` */
+  /** ESPN's kind of game, for example "STD" (standard), "TRNMNT" (tournament) or "EXH" (exhibition). Often missing or "N/A" in older seasons, and a conference tournament game can also be marked "STD". `String` */
   type_abbreviation?: string | null;
   /** Unique venue identifier. `Int32` (an id) */
   venue_id?: string | null;
@@ -567,11 +591,11 @@ export interface LoadMbbScheduleRow {
   venue_address_state?: string | null;
   /** TRUE if the venue is indoors. `Boolean` */
   venue_indoor?: boolean | null;
-  /** Status clock. `Float64` */
+  /** Seconds left on the game clock when the schedule was read. `Float64` */
   status_clock?: number | null;
-  /** Status display clock. `String` */
+  /** Game clock as text when the schedule was read, for example "0:00". `String` */
   status_display_clock?: string | null;
-  /** Status period. `Float64` */
+  /** Period the game had reached when the schedule was read; for a finished game, the last period played. `Float64` */
   status_period?: number | null;
   /** ESPN's numeric game-status code, passed through unchanged. ESPN publishes no reference for these codes, so read status_type_name rather than hard-coding numbers. `Int32` (an id) */
   status_type_id?: string | null;
@@ -587,37 +611,37 @@ export interface LoadMbbScheduleRow {
   status_type_detail?: string | null;
   /** ESPN's short status text for scoreboards, passed through unchanged. `String` */
   status_type_short_detail?: string | null;
-  /** Format regulation periods. `Float64` */
+  /** Periods in regulation: 2 for halves, 4 for quarters. `Float64` */
   format_regulation_periods?: number | null;
-  /** Unique identifier for home. `Int32` (an id) */
+  /** ESPN team id of the home team. `Int32` (an id) */
   home_id?: string | null;
-  /** Home team's uid. `String` */
+  /** ESPN universal id string of the home team. `String` */
   home_uid?: string | null;
   /** Home team's location. `String` */
   home_location?: string | null;
-  /** Home name. `String` */
+  /** Nickname of the home team, for example "Blue Devils". `String` */
   home_name?: string | null;
   /** Home team's abbreviation. `String` */
   home_abbreviation?: string | null;
-  /** Home display name. `String` */
+  /** Full name of the home team, for example "Duke Blue Devils". `String` */
   home_display_name?: string | null;
-  /** Home short display name. `String` */
+  /** Short name of the home team, for example "Duke". `String` */
   home_short_display_name?: string | null;
-  /** Color code (hex) for home. `String` */
+  /** Primary color of the home team as a hex string without the leading "#". `String` */
   home_color?: string | null;
-  /** Color code (hex) for home alternate. `String` */
+  /** Secondary color of the home team as a hex string without the leading "#". `String` */
   home_alternate_color?: string | null;
-  /** Home team's is active. `Boolean` */
+  /** ESPN's flag for whether the home team is an active program or franchise. `Boolean` */
   home_is_active?: boolean | null;
-  /** Unique identifier for home venue. `Int32` (an id) */
+  /** ESPN venue id of the home team's usual arena, not always where this game was played. `Int32` (an id) */
   home_venue_id?: string | null;
   /** Home team logo URL. `String` */
   home_logo?: string | null;
-  /** Unique identifier for home conference. `Int32` (an id) */
+  /** ESPN conference id of the home team. `Int32` (an id) */
   home_conference_id?: string | null;
   /** Home team's points as ESPN reports them: once the game is final, the full-game total including every overtime period. ESPN corrects a score in place, so this is the value ESPN showed when the release was last built. Not a final score until status_type_completed is true. `Int32` */
   home_score?: number | null;
-  /** Home team's winner. `Boolean` */
+  /** True when the home team won. `Boolean` */
   home_winner?: boolean | null;
   /** Poll ranking ESPN listed for the home team at game time (unranked teams carry a sentinel value). `Float64` */
   home_current_rank?: number | null;
@@ -625,35 +649,35 @@ export interface LoadMbbScheduleRow {
   home_linescores?: string | null;
   /** Record strings (overall and split records) for the home team from ESPN's schedule feed. `String` */
   home_records?: string | null;
-  /** Unique identifier for away. `Int32` (an id) */
+  /** ESPN team id of the away team. `Int32` (an id) */
   away_id?: string | null;
-  /** Away team's uid. `String` */
+  /** ESPN universal id string of the away team. `String` */
   away_uid?: string | null;
   /** Away team's location. `String` */
   away_location?: string | null;
-  /** Away name. `String` */
+  /** Nickname of the away team, for example "Tar Heels". `String` */
   away_name?: string | null;
   /** Away team's abbreviation. `String` */
   away_abbreviation?: string | null;
-  /** Away display name. `String` */
+  /** Full name of the away team, for example "North Carolina Tar Heels". `String` */
   away_display_name?: string | null;
-  /** Away short display name. `String` */
+  /** Short name of the away team, for example "North Carolina". `String` */
   away_short_display_name?: string | null;
-  /** Color code (hex) for away. `String` */
+  /** Primary color of the away team as a hex string without the leading "#". `String` */
   away_color?: string | null;
-  /** Color code (hex) for away alternate. `String` */
+  /** Secondary color of the away team as a hex string without the leading "#". `String` */
   away_alternate_color?: string | null;
-  /** Away team's is active. `Boolean` */
+  /** ESPN's flag for whether the away team is an active program or franchise. `Boolean` */
   away_is_active?: boolean | null;
-  /** Unique identifier for away venue. `Int32` (an id) */
+  /** ESPN venue id of the away team's usual arena. `Int32` (an id) */
   away_venue_id?: string | null;
   /** Away team logo URL. `String` */
   away_logo?: string | null;
-  /** Unique identifier for away conference. `Int32` (an id) */
+  /** ESPN conference id of the away team. `Int32` (an id) */
   away_conference_id?: string | null;
   /** Away team's points as ESPN reports them: once the game is final, the full-game total including every overtime period. ESPN corrects a score in place, so this is the value ESPN showed when the release was last built. Not a final score until status_type_completed is true. `Int32` */
   away_score?: number | null;
-  /** Away team's winner. `Boolean` */
+  /** True when the away team won. `Boolean` */
   away_winner?: boolean | null;
   /** Poll ranking ESPN listed for the away team at game time (unranked teams carry a sentinel value). `Float64` */
   away_current_rank?: number | null;
@@ -665,21 +689,25 @@ export interface LoadMbbScheduleRow {
   game_id?: string | null;
   /** Season year. `Int32` */
   season?: number | null;
-  /** Season type (1=pre-season, 2=regular season, 3=postseason, 4=off-season for ESPN; or string label for WNBA Stats). `Int32` */
+  /** ESPN season phase: 2 for the regular season, 3 for the postseason. `Int32` */
   season_type?: number | null;
+  /** URL of the home team's logo image variant for dark backgrounds, hosted on ESPN's CDN. `String` */
+  home_logo_dark?: string | null;
+  /** URL of the away team's logo image variant for dark backgrounds, hosted on ESPN's CDN. `String` */
+  away_logo_dark?: string | null;
   /** ESPN's non-Division I flag for the away team: True when the away team is not a Division I program (a lower-division or exhibition opponent, which also carries no away_conference_id); null, not False, for every Division I team. Sparse -- a handful of games per season. `Boolean` */
   away_non_div1_team?: boolean | null;
-  /** Status type alt detail. `String` */
+  /** Overtime label for a game that went past regulation ("OT", "2OT"); null otherwise. `String` */
   status_type_alt_detail?: string | null;
   /** ESPN tournament identifier. `Int32` (an id) */
   tournament_id?: string | null;
-  /** Unique identifier for groups. `Int32` (an id) */
+  /** ESPN conference id for a conference game; null for other games. `Int32` (an id) */
   groups_id?: string | null;
-  /** Groups name. `String` */
+  /** Conference name for a conference game; null for other games. `String` */
   groups_name?: string | null;
-  /** Groups short name. `String` */
+  /** Conference abbreviation or short name for a conference game; null for other games. `String` */
   groups_short_name?: string | null;
-  /** Groups is conference. `Boolean` */
+  /** True when the group is a conference; null for non-conference games. `Boolean` */
   groups_is_conference?: boolean | null;
   /** True when the hoopR-mbb-raw repository holds the processed (final) game JSON file for this game, the file game_json_url points to. `Boolean` */
   game_json?: boolean | null;
@@ -691,9 +719,9 @@ export interface LoadMbbScheduleRow {
   game_date?: Date | null;
   /** True when play-by-play data for the game was published in the hoopR-mbb-data release. `Boolean` */
   PBP?: boolean | null;
-  /** Team box. `Boolean` */
+  /** True when a team box score is available for the game. `Boolean` */
   team_box?: boolean | null;
-  /** Player box. `Boolean` */
+  /** True when a player box score is available for the game. `Boolean` */
   player_box?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -733,7 +761,7 @@ export interface LoadMbbTeamBoxscoreRow {
   team_alternate_color?: string | null;
   /** Team logo image URL. `String` */
   team_logo?: string | null;
-  /** Team home away. `String` */
+  /** Whether the row's team was "home" or "away". `String` */
   team_home_away?: string | null;
   /** Team's score / final score. `Int32` */
   team_score?: number | null;
@@ -781,21 +809,21 @@ export interface LoadMbbTeamBoxscoreRow {
   three_point_field_goals_made?: number | null;
   /** Three-point field goal attempts. `Int32` */
   three_point_field_goals_attempted?: number | null;
-  /** Total rebounds. `Int32` */
+  /** Offensive plus defensive rebounds. `Int32` */
   total_rebounds?: number | null;
   /** Total technical fouls (player + team). `Int32` */
   total_technical_fouls?: number | null;
   /** Total turnovers (player + team). `Int32` */
   total_turnovers?: number | null;
-  /** Turnover points. `String` */
+  /** Points scored off the opponent's turnovers. `String` */
   turnover_points?: string | null;
   /** Total turnovers. `Int32` */
   turnovers?: number | null;
   /** Unique identifier for the opponent team. `Int32` (an id) */
   opponent_team_id?: string | null;
-  /** Opponent team uid. `String` */
+  /** ESPN universal id string of the opponent. `String` */
   opponent_team_uid?: string | null;
-  /** Opponent team slug. `String` */
+  /** URL slug of the opponent. `String` */
   opponent_team_slug?: string | null;
   /** Opponent team city / location. `String` */
   opponent_team_location?: string | null;
@@ -805,7 +833,7 @@ export interface LoadMbbTeamBoxscoreRow {
   opponent_team_abbreviation?: string | null;
   /** Opponent team full display name. `String` */
   opponent_team_display_name?: string | null;
-  /** Opponent team short display name. `String` */
+  /** Short name of the opponent. `String` */
   opponent_team_short_display_name?: string | null;
   /** Opponent team primary color (hex). `String` */
   opponent_team_color?: string | null;
@@ -815,10 +843,68 @@ export interface LoadMbbTeamBoxscoreRow {
   opponent_team_logo?: string | null;
   /** Opponent team's score. `Int32` */
   opponent_team_score?: number | null;
-  /** Lead changes. `String` */
+  /** Times the lead changed hands in the game. `String` */
   lead_changes?: string | null;
   /** Share of game time the team held the lead, as reported in ESPN's team boxscore. `String` */
   lead_percentage?: string | null;
+  /** Possessions with an offensive rebound. `Int64` */
+  sc_poss?: number | bigint | null;
+  /** Second-chance field-goal attempts: the offense's attempts after its first offensive rebound of the possession (a missed end-of-period heave left out, as the box leaves it out). `Int64` */
+  sc_fga?: number | bigint | null;
+  /** Second-chance field goals made. `Int64` */
+  sc_fgm?: number | bigint | null;
+  /** Second-chance three-point attempts. `Int64` */
+  sc_fg3a?: number | bigint | null;
+  /** Second-chance threes made. `Int64` */
+  sc_fg3m?: number | bigint | null;
+  /** Second-chance free-throw attempts (the offense's technical free throws in the window included). `Int64` */
+  sc_fta?: number | bigint | null;
+  /** Second-chance free throws made. `Int64` */
+  sc_ftm?: number | bigint | null;
+  /** Second-chance field-goal points: 2 * sc_fgm + sc_fg3m. `Int64` */
+  sc_fg_pts?: number | bigint | null;
+  /** Second-chance free-throw points: sc_ftm. `Int64` */
+  sc_ft_pts?: number | bigint | null;
+  /** Second-chance points from the running score: the rise of the offense's highest score so far on each play after its first offensive rebound, to the end of the possession. The game story's second_chance_points. `Int64` */
+  sc_pts?: number | bigint | null;
+  /** Assisted second-chance field goals: makes whose play text credits an assist and names the passer. `Int64` */
+  sc_ast?: number | bigint | null;
+  /** sc_pts - sc_fg_pts - sc_ft_pts: 0 unless the feed's running score and its plays disagree (a stale or corrected score row). `Int64` */
+  sc_pts_unattributed?: number | bigint | null;
+  /** sc_fgm / sc_fga; null without an attempt. `Float64` */
+  sc_fg_pct?: number | null;
+  /** sc_fg3m / sc_fg3a; null without an attempt. `Float64` */
+  sc_fg3_pct?: number | null;
+  /** sc_ftm / sc_fta; null without an attempt. `Float64` */
+  sc_ft_pct?: number | null;
+  /** Second-chance points per second-chance possession, sc_pts / sc_poss; null without one. `Float64` */
+  sc_ppp?: number | null;
+  /** The opponent's sc_poss. `Int64` */
+  opp_sc_poss?: number | bigint | null;
+  /** The opponent's sc_fga. `Int64` */
+  opp_sc_fga?: number | bigint | null;
+  /** The opponent's sc_fgm. `Int64` */
+  opp_sc_fgm?: number | bigint | null;
+  /** The opponent's sc_fg3a. `Int64` */
+  opp_sc_fg3a?: number | bigint | null;
+  /** The opponent's sc_fg3m. `Int64` */
+  opp_sc_fg3m?: number | bigint | null;
+  /** The opponent's sc_fta. `Int64` */
+  opp_sc_fta?: number | bigint | null;
+  /** The opponent's sc_ftm. `Int64` */
+  opp_sc_ftm?: number | bigint | null;
+  /** The opponent's sc_fg_pts. `Int64` */
+  opp_sc_fg_pts?: number | bigint | null;
+  /** The opponent's sc_ft_pts. `Int64` */
+  opp_sc_ft_pts?: number | bigint | null;
+  /** The opponent's sc_pts. `Int64` */
+  opp_sc_pts?: number | bigint | null;
+  /** The opponent's sc_ast. `Int64` */
+  opp_sc_ast?: number | bigint | null;
+  /** The opponent's sc_fg_pct. `Float64` */
+  opp_sc_fg_pct?: number | null;
+  /** The opponent's sc_ppp. `Float64` */
+  opp_sc_ppp?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -829,21 +915,21 @@ export interface LoadMbbRatingsRow {
   season?: number | bigint | null;
   /** Unique team identifier. `String` (an id) */
   team_id?: string | null;
-  /** Adj o. `Float64` */
+  /** Points scored per 100 possessions, adjusted for opponent. `Float64` */
   adj_o?: number | null;
-  /** Adj d. `Float64` */
+  /** Points allowed per 100 possessions, adjusted for opponent. Lower is better. `Float64` */
   adj_d?: number | null;
-  /** Adj em. `Float64` */
+  /** Adjusted efficiency margin: adj_o - adj_d. `Float64` */
   adj_em?: number | null;
   /** Opponent-adjusted possessions per 40 minutes, solved by the same fixed point as the efficiency ratings under the additive model that a game's pace is the two teams' tempos less the season's mean. A season asset built before December 2026 counts overtime in full and reads about 0.5 possessions high. `Float64` */
   adj_tempo?: number | null;
-  /** Raw o. `Float64` */
+  /** Points scored per 100 possessions before any opponent adjustment. `Float64` */
   raw_o?: number | null;
-  /** Raw d. `Float64` */
+  /** Points allowed per 100 possessions before any opponent adjustment. `Float64` */
   raw_d?: number | null;
   /** Games played. `Int64` */
   games?: number | bigint | null;
-  /** Rank. `Int64` */
+  /** Rank by adjusted efficiency margin; 1 is best. `Int64` */
   rank?: number | bigint | null;
   /** Within-season z-score of adj_em, computed as adj_em minus the season mean divided by the season standard deviation, so each season is centered at zero with unit spread. `Float64` */
   adj_em_z?: number | null;
@@ -921,6 +1007,122 @@ export interface LoadMbbTeamAdjustmentLedgerRow {
   team?: string | null;
   /** The opponent's display name, from the schedule. `String` */
   opponent?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadMbbAdjustedBreakdowns` (`mbb_adjusted_breakdowns`; sdv-py loader schema `load_mbb_adjusted_breakdowns`). */
+export interface LoadMbbAdjustedBreakdownsRow {
+  /** Season, named by the year it ends (2025 = 2024-25). `Int32` */
+  season?: number | null;
+  /** The team's ESPN id, a whole number (150 is Duke). `Int64` (an id) */
+  team_id?: string | null;
+  /** ESPN display name (null where the schedule has none). `String` */
+  team?: string | null;
+  /** Mean effective field-goal percentage per game, in percent, before any adjustment. `Float64` */
+  efg_off_raw?: number | null;
+  /** Opponent-adjusted effective field-goal percentage, in percent: the mean of its games, each less how far the opponent's level is from the season average and less the effect of playing at home or away. `Float64` */
+  efg_off_adj?: number | null;
+  /** The display value: efg_off_adj pulled toward the season's mean team by games / (games + k), k frozen. `Float64` */
+  efg_off_shrunk?: number | null;
+  /** Rated games behind the efg_off columns. `Int64` */
+  efg_off_n?: number | bigint | null;
+  /** Rank on efg_off_shrunk within the season, highest first. `Int64` */
+  efg_off_rank?: number | bigint | null;
+  /** Mean effective field-goal percentage allowed per game, in percent, before any adjustment. `Float64` */
+  efg_def_raw?: number | null;
+  /** Opponent-adjusted effective field-goal percentage allowed, in percent: the mean of its games, each less how far the opponent's level is from the season average and less the effect of playing at home or away. `Float64` */
+  efg_def_adj?: number | null;
+  /** The display value: efg_def_adj pulled toward the season's mean team by games / (games + k), k frozen. `Float64` */
+  efg_def_shrunk?: number | null;
+  /** Rated games behind the efg_def columns. `Int64` */
+  efg_def_n?: number | bigint | null;
+  /** Rank on efg_def_shrunk within the season, lowest first. `Int64` */
+  efg_def_rank?: number | bigint | null;
+  /** Mean offensive rebound percentage allowed per game, in percent, before any adjustment. `Float64` */
+  orb_def_raw?: number | null;
+  /** Opponent-adjusted offensive rebound percentage allowed, in percent: the mean of its games, each less how far the opponent's level is from the season average and less the effect of playing at home or away. `Float64` */
+  orb_def_adj?: number | null;
+  /** The display value: orb_def_adj pulled toward the season's mean team by games / (games + k), k frozen. `Float64` */
+  orb_def_shrunk?: number | null;
+  /** Rated games behind the orb_def columns. `Int64` */
+  orb_def_n?: number | bigint | null;
+  /** Rank on orb_def_shrunk within the season, lowest first. `Int64` */
+  orb_def_rank?: number | bigint | null;
+  /** Mean three-point share of the field-goal attempts allowed per game, in percent, before any adjustment. `Float64` */
+  three_share_def_raw?: number | null;
+  /** Opponent-adjusted three-point share of the field-goal attempts allowed, in percent: the mean of its games, each less how far the opponent's level is from the season average and less the effect of playing at home or away. `Float64` */
+  three_share_def_adj?: number | null;
+  /** The display value: three_share_def_adj pulled toward the season's mean team by games / (games + k), k frozen. `Float64` */
+  three_share_def_shrunk?: number | null;
+  /** Rated games behind the three_share_def columns. `Int64` */
+  three_share_def_n?: number | bigint | null;
+  /** Rank on three_share_def_shrunk within the season, lowest first. `Int64` */
+  three_share_def_rank?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadMbbHeadCoaches` (`mbb_head_coaches`; sdv-py loader schema `load_mbb_head_coaches`). */
+export interface LoadMbbHeadCoachesRow {
+  /** Season, named by the year it ends (2025 = 2024-25). `Int32` */
+  season?: number | null;
+  /** The team's ESPN id, a whole number (150 is Duke). `Int64` (an id) */
+  team_id?: string | null;
+  /** The team's name as ESPN displays it ("Duke Blue Devils"). `String` */
+  team?: string | null;
+  /** The coach's stats.ncaa.org person id, as text, or the coach's name when stats.ncaa.org has no page for them. `String` (an id) */
+  coach_id?: string | null;
+  /** The coach's name. `String` */
+  coach_name?: string | null;
+  /** 1 for the season's first coach, 2 for the next, and so on. `Int64` */
+  stint_order?: number | bigint | null;
+  /** True where a source calls the coach an interim, false for a coach who also had the job the season before or after, null when not known. `Boolean` */
+  is_interim?: boolean | null;
+  /** How the games were assigned: season_only (one coach all season), dated_change (a source dates the change), record_split (the coaches' own records fit the results), or co_head / unresolved (the row is the coach's official season record). `String` */
+  basis?: string | null;
+  /** Date of the coach's first game of the spell; null for co_head and unresolved rows. `Date` */
+  start_date?: Date | null;
+  /** Date of the coach's last game of the spell; null for co_head and unresolved rows. `Date` */
+  end_date?: Date | null;
+  /** Games the coach is credited with in the spell. `Int64` */
+  games?: number | bigint | null;
+  /** Wins in those games. `Int64` */
+  wins?: number | bigint | null;
+  /** Losses in those games. `Int64` */
+  losses?: number | bigint | null;
+  /** ESPN id of the spell's first game; null for co_head and unresolved rows. `Int64` (an id) */
+  first_game_id?: string | null;
+  /** ESPN id of the spell's last game; null for co_head and unresolved rows. `Int64` (an id) */
+  last_game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadMbbAssistantCoaches` (`mbb_assistant_coaches`; sdv-py loader schema `load_mbb_assistant_coaches`). */
+export interface LoadMbbAssistantCoachesRow {
+  /** Season, named by the year it ends (2025 = 2024-25). `Int32` */
+  season?: number | null;
+  /** The team's ESPN id, a whole number (150 is Duke). `Int64` (an id) */
+  team_id?: string | null;
+  /** The team's name as ESPN displays it ("Duke Blue Devils"). `String` */
+  team?: string | null;
+  /** Position in the article's list, from 1. `Int64` */
+  coach_order?: number | bigint | null;
+  /** The coach's name, as the article prints it. `String` */
+  coach_name?: string | null;
+  /** `associate head coach` where the article marks one, otherwise `assistant coach`. `String` */
+  title?: string | null;
+  /** What the article says in brackets after the name, such as `5th season`; null when nothing. `String` */
+  note?: string | null;
+  /** Title of the coach's own Wikipedia article, when the name links to one; null otherwise. `String` */
+  coach_article?: string | null;
+  /** Title of the Wikipedia season article the row was read from. `String` */
+  source_article?: string | null;
+  /** Link to the exact revision of that article. `String` */
+  source_url?: string | null;
+  /** License of the row: CC BY-SA 4.0. `String` */
+  license?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -1129,6 +1331,8 @@ export interface LoadMbbPlayerSeasonStatsRow {
   display_value?: string | null;
   /** Numeric or string value field. `Float64` */
   value?: number | null;
+  /** Where the value came from: "espn" (ESPN's season statistics) or "player_box" (computed from the player box scores, for a statistic ESPN's feed leaves out). `String` */
+  stat_source?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -1263,19 +1467,19 @@ export interface LoadMbbGameRostersRow {
   athlete_last_name?: string | null;
   /** Athlete jersey number. `String` */
   athlete_jersey?: string | null;
-  /** Athlete position. `String` */
+  /** Listed position of the player. `String` */
   athlete_position?: string | null;
   /** URL of the player's ESPN headshot image, whose filename is the athlete_id (verified equal for all 190,365 non-null rows in 2025); null when ESPN publishes no photo for that player. `String` */
   athlete_headshot?: string | null;
   /** TRUE if the player was in the starting lineup; FALSE otherwise. `Boolean` */
   starter?: boolean | null;
-  /** TRUE if the player did not appear in the game. `Boolean` */
+  /** True when ESPN lists the player and they did not play. Some rows are false for a player with no minutes; the player box score has the minutes. Not usable in 2002 to 2004, when it is true on nearly every row; in later seasons it is also true for many players in games ESPN has no box score for. `Boolean` */
   did_not_play?: boolean | null;
-  /** TRUE if the row represents an active record (player / team / season). `Boolean` */
+  /** From 2026, true for the players ESPN has on the floor when the game ended, normally five a team; a player who finished on the bench is false. It does not mean active for the game. Not usable before 2026: only part of the games are marked before 2014, 2014 to 2024 are false on every row and 2025 is almost all null. `Boolean` */
   active?: boolean | null;
   /** TRUE if the player was ejected from the game. `Boolean` */
   ejected?: boolean | null;
-  /** Reason. `String` */
+  /** Empty in every season: ESPN gives no reason in men's college games. `String` */
   reason?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -1519,6 +1723,18 @@ export interface LoadMbbTeamCrosswalkRow {
   kp_team?: string | null;
   /** KenPom conference abbreviation (NA if unmatched). `String` */
   kp_conf?: string | null;
+  /** NCAA (stats.ncaa.org) team name, from the bundled mbb_team_names table (hoopR's data-raw/dict_hoopR.csv, as that 2023 source recorded them, so some predate a rename); the same for every season, null where unknown. `String` */
+  ncaa_team?: string | null;
+  /** Team name as ESPN play-by-play prints it, from the bundled mbb_team_names table; the same for every season, null where unknown. `String` */
+  espn_pbp_name?: string | null;
+  /** Warren Nolan team name, from the bundled mbb_team_names table; the same for every season, null where unknown. `String` */
+  warren_nolan_team?: string | null;
+  /** 247Sports team name, from the bundled mbb_team_names table; the same for every season, null where unknown. `String` */
+  team_247?: string | null;
+  /** Sports-Reference school URL slug (the last part of the /cbb/schools/ address), from the bundled mbb_team_names table; the same for every season, null where unknown. `String` */
+  sref_slug?: string | null;
+  /** Sports-Reference school name, from the bundled mbb_team_names table; the same for every season, null where unknown. `String` */
+  sref_team?: string | null;
   /** Dotted Yahoo Sports team id (e.g. 'ncaab.t.173'), filled when built with yahoo=True from Yahoo's team listing joined on full name, short name, then nickname; null otherwise and where no Yahoo team matched. `String` (an id) */
   yahoo_team_id?: string | null;
   /** Yahoo Sports full team name for yahoo_team_id; null when yahoo_team_id is. `String` */
@@ -1683,6 +1899,40 @@ export interface LoadNcaaMbbPbpRow {
   is_garbage_time?: boolean | null;
   /** Per-game count of substitution-tracking deviations found while walking lineups forward; nonzero flags imperfect substitution data. `Int64` */
   sub_deviate?: number | bigint | null;
+  /** 1 when the event's stats.ncaa.org (LiveStats) description carries the pointsinthepaint qualifier, else 0; null on a pre-LiveStats (V1) page, which has no qualifiers. Same flag as the NBA / WNBA CDN qualifier of that name. `Int64` */
+  points_in_paint?: number | bigint | null;
+  /** 1 when the description carries the fromturnover qualifier (the shot or free throw came off a turnover), else 0; null on a V1 page. `Int64` */
+  from_turnover?: number | bigint | null;
+  /** 1 when the description carries the 2ndchance qualifier (the shot or free throw came after an offensive rebound), else 0; null on a V1 page. `Int64` */
+  second_chance?: number | bigint | null;
+  /** 1 when the description carries the fastbreak qualifier, else 0; null on a V1 page. The vendor's own tag, independent of is_transition, which bigballR derives from the possession's timing. `Int64` */
+  fast_break?: number | bigint | null;
+  /** On a foul row, 1 when the fouling team's team_fouls_period has reached the bonus (the 7th team foul of a half, the one-and-one; the 5th of a quarter), else 0; null on other rows and on every row of an unsplit 2009-10 page. stats.ncaa.org prints no penalty token, so this is counted, not read. `Int8` */
+  in_penalty?: number | null;
+  /** The LiveStats foul type on a foul row, the lower-case token after "foul" (e.g., "personal", "offensive", "technical", "flagrant1"); null on every other row and on V1 pages. `String` */
+  foul_subtype?: string | null;
+  /** The LiveStats qualifiers after the foul type, lower-case and ';'-joined in vendor order (e.g., "shooting", "oneandone", "looseball", "flagrant1", "classa", "looseball;oneandone"), without the free-throw count (free_throws_awarded) and the "Technical" repeated on coach / bench / admin fouls; null when the foul carries none, on other rows and on V1 pages. `String` */
+  foul_descriptor?: string | null;
+  /** The LiveStats turnover type on a turnover row, the lower-case token after "turnover" (e.g., "badpass", "lostball", "travel", "offensive", "shotclock"); null on every other row and on V1 pages. `String` */
+  turnover_subtype?: string | null;
+  /** Free throws a foul awards, read from its 1freethrow / 2freethrow / 3freethrow token; null when the foul row carries none (a one-and-one, or a foul with no free throws) and on non-foul rows. `Int64` */
+  free_throws_awarded?: number | bigint | null;
+  /** Number of the row within its game, 1 for the first, in the published order. `Int64` */
+  game_play_number?: number | bigint | null;
+  /** Name of the order repair that moved the row: "oreb_after_missed_last_ft", an offensive rebound posted ahead of the missed last free throw it followed. Null on every other row. `String` */
+  order_repair?: string | null;
+  /** Home score after the row: home_score_rebuilt when score_source is "rebuilt", otherwise the score stats.ncaa.org posts. `Int64` */
+  home_running_score?: number | bigint | null;
+  /** Away score after the row: away_score_rebuilt when score_source is "rebuilt", otherwise the score stats.ncaa.org posts. `Int64` */
+  away_running_score?: number | bigint | null;
+  /** Which score the game's running score uses: "rebuilt" when the score summed from the made shots ends on the line score, otherwise "ncaa", the posted score. One value per game. `String` */
+  score_source?: string | null;
+  /** Home score after the row, summed from the made shots in the published order, so it never drops. It is not adjusted to the line score; score_source says whether it reaches it. Null in a game whose page parses no shot. `Int64` */
+  home_score_rebuilt?: number | bigint | null;
+  /** Away score after the row, summed from the made shots in the published order, so it never drops. It is not adjusted to the line score; score_source says whether it reaches it. Null in a game whose page parses no shot. `Int64` */
+  away_score_rebuilt?: number | bigint | null;
+  /** True where the rebuilt home and away score differs from the posted one; null in a game whose page parses no shot. `Boolean` */
+  score_rebuilt_flag?: boolean | null;
   /** Game identifier issued by stats.ncaa.org. `String` (an id) */
   contest_id?: string | null;
   /** stats.ncaa.org team identifier for the home team. `String` (an id) */
@@ -1751,42 +2001,134 @@ export interface LoadNcaaMbbPbpRow {
   away_5_clean_name?: string | null;
   /** ESPN game id (NA for bart-only rows). `Int32` (an id) */
   espn_game_id?: string | null;
-  /** Flag marking the shot as a fast-break attempt, from the stats.ncaa.org play text. `Boolean` */
-  is_fastbreak?: boolean | null;
-  /** Flag marking an attempt generated off an opponent turnover. `Boolean` */
-  is_from_turnover?: boolean | null;
-  /** Flag marking the shot as attempted in the paint. `Boolean` */
-  is_paint?: boolean | null;
-  /** Flag marking a second-chance attempt following an offensive rebound. `Boolean` */
-  is_second_chance?: boolean | null;
-  /** Name of the player credited with the assist on a made shot, when present. `String` */
-  assist_player?: string | null;
+  /** True on a field-goal attempt, made or missed; False otherwise. `Boolean` */
+  is_field_goal?: boolean | null;
+  /** True on a made field goal (event_result 'made'). `Boolean` */
+  is_made_shot?: boolean | null;
+  /** True on a missed field goal (event_result 'missed'). `Boolean` */
+  is_missed_shot?: boolean | null;
+  /** True on a free-throw attempt. `Boolean` */
+  is_free_throw?: boolean | null;
+  /** True on a rebound row (offensive, defensive or deadball). `Boolean` */
+  is_rebound?: boolean | null;
+  /** True on a turnover row. `Boolean` */
+  is_turnover?: boolean | null;
+  /** True on a committed foul; False on the 'Draw Foul' row of the player fouled and on a head coach's challenge of a foul call, which bigballR also types 'Commits Foul'. `Boolean` */
+  is_foul?: boolean | null;
+  /** True on an 'Enters Game' or 'Leaves Game' row. `Boolean` */
+  is_substitution?: boolean | null;
+  /** True on a jump-ball row, including a block that ends in a held ball ('Team, jumpball blocktieup', typed 'Blocked Shot'). `Boolean` */
+  is_jump_ball?: boolean | null;
+  /** True on a timeout row (V1 pages: '30 Second', 'Media', 'Team' timeouts). `Boolean` */
+  is_timeout?: boolean | null;
+  /** True on a steal row; the turnover it ends, when the page logs one, is flagged is_live_ball_turnover. `Boolean` */
+  is_steal?: boolean | null;
+  /** True on a block row, but not the held ball after a block; the shot it stops is flagged is_blocked. `Boolean` */
+  is_block?: boolean | null;
+  /** Family of the field goal: jump_shot, layup, dunk, hook or tip (a tip-in layup; a tip-in dunk stays a dunk with is_tip); null off field goals. The same values as the ESPN play-by-play. `String` */
+  shot_family?: string | null;
+  /** True when the field goal is a driving layup (LiveStats shot token drivinglayup); False off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_driving?: boolean | null;
+  /** True when the field goal is a pull-up jumper (LiveStats shot token pullupjumpshot); False off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_pullup?: boolean | null;
+  /** True when the field goal is a step-back jumper (LiveStats shot token stepbackjumpshot); False off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_step_back?: boolean | null;
+  /** True when the field goal is a floater (LiveStats shot token floatingjumpshot); False off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_floater?: boolean | null;
+  /** True when the field goal is a turnaround jumper (LiveStats shot token turnaroundjumpshot); False off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_turnaround?: boolean | null;
+  /** ESPN descriptor kept for a shared column set: stats.ncaa.org has no fadeaway token, so False on a field goal of a LiveStats page and off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_fadeaway?: boolean | null;
+  /** ESPN descriptor kept for a shared column set: stats.ncaa.org has no running-shot token, so False on a field goal of a LiveStats page and off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_running?: boolean | null;
+  /** ESPN descriptor kept for a shared column set: stats.ncaa.org has no cutting-shot token, so False on a field goal of a LiveStats page and off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_cutting?: boolean | null;
+  /** True when the field goal is an alley-oop (LiveStats shot token alleyoop); False off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_alley_oop?: boolean | null;
+  /** ESPN descriptor kept for a shared column set: stats.ncaa.org has no putback token, so False on a field goal of a LiveStats page and off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_putback_type?: boolean | null;
+  /** True when the field goal is a tip-in (LiveStats shot token tipinlayup / tipindunk); False off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_tip?: boolean | null;
+  /** ESPN descriptor kept for a shared column set: stats.ncaa.org has no bank-shot token, so False on a field goal of a LiveStats page and off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_bank?: boolean | null;
+  /** ESPN descriptor kept for a shared column set: stats.ncaa.org has no reverse-layup token, so False on a field goal of a LiveStats page and off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_reverse?: boolean | null;
+  /** ESPN descriptor kept for a shared column set: stats.ncaa.org has no finger-roll token, so False on a field goal of a LiveStats page and off field goals; null on a pre-LiveStats (V1) page, which carries no tokens. `Boolean` */
+  is_finger_roll?: boolean | null;
+  /** True on a made field goal with an assister (player_2); False otherwise. `Boolean` */
+  is_assisted?: boolean | null;
+  /** True on a missed field goal that was blocked: a LiveStats shot carries the blocked token; on a V1 page the block is the next shot-or-block row, the other team's, in the same period and within 24 seconds. `Boolean` */
+  is_blocked?: boolean | null;
   /** Which free throw of the trip this attempt is (1 of 2, 2 of 2, etc.). `Int64` */
   ft_number?: number | bigint | null;
   /** Total free throws in the trip this attempt belongs to. `Int64` */
   ft_attempts?: number | bigint | null;
+  /** Kind of free throw: 'technical' or 'flagrant' when a technical or flagrant foul shares its clock reading, else 'regular'; null off free throws and on a V1 page's regular free throws. `String` */
+  ft_kind?: string | null;
   /** Parsed category of the foul event (e.g. personal, offensive). `String` */
   foul_class?: string | null;
   /** Flag marking the foul as a shooting foul. `Boolean` */
   is_shooting_foul?: boolean | null;
+  /** True on an offensive foul; False on other fouls and off fouls; null on a V1 page's fouls. `Boolean` */
+  is_offensive_foul?: boolean | null;
   /** Flag marking the foul as a loose-ball foul. `Boolean` */
   is_looseball_foul?: boolean | null;
+  /** Canonical turnover type (the ESPN values): bad_pass, lost_ball, offensive_foul, traveling, out_of_bounds, shot_clock, ten_seconds, five_seconds, three_seconds, offensive_goaltending, lane_violation, dribbling (NCAA only: the vendor does not split double dribble, discontinued dribble and palming) or unspecified (the vendor's other, or no token); null off turnovers and on a V1 page's turnovers, which name no type. `String` */
+  turnover_type_std?: string | null;
+  /** True on a turnover the other team's steal ends: the next steal-or-turnover row is that steal (same period, within 24 seconds), or the previous one is that steal at most 3 seconds earlier (a V1 page sometimes logs the steal first) and no earlier turnover took it. A steal pairs with at most one turnover. `Boolean` */
+  is_live_ball_turnover?: boolean | null;
   /** Flag marking a bonus one-and-one free-throw trip. `Boolean` */
   is_one_and_one?: boolean | null;
   /** Flag marking the foul as flagrant. `Boolean` */
   is_flagrant?: boolean | null;
+  /** True on a technical foul (player, coach, bench or administrative); False otherwise; null on a V1 page's fouls. `Boolean` */
+  is_technical?: boolean | null;
+  /** ESPN descriptor kept for a shared column set: stats.ncaa.org has no take foul, so False on a LiveStats foul and off fouls; null on a V1 page's fouls. `Boolean` */
+  is_take_foul?: boolean | null;
   /** Parsed technical-foul class for technical foul events, when present. `String` */
   foul_tech_class?: string | null;
-  /** Number of free throws awarded by the foul. `Int64` */
-  ft_awarded?: number | bigint | null;
-  /** Parsed turnover subtype (e.g. lost ball, bad pass, travel). `String` */
-  turnover_type?: string | null;
+  /** How the row's possession began: period_start, or the last hand-over before its first row (after_made_fg, after_made_ft, after_live_ball_turnover, after_dead_ball_turnover, after_jump_ball, or after_def_rebound for a miss a player's rebound won, after_other_dead_ball when only a team rebound won it (out of bounds, an inbound); a technical or flagrant free throw hands nothing over, unless the other team's shooting or bonus foul shares its clock, since stats.ncaa.org labels by clock); after_other_dead_ball when none came since the previous possession began. A held ball opening the possession at a team rebound's clock (a tie-up on the rebound), or after no hand-over, is after_jump_ball. Null on a row in no possession, and on every row of an unsplit 2009-10 page. `String` */
+  possession_start_type?: string | null;
+  /** True on every row of a possession that begins after a team timeout (not an official one) called between the hand-over and the possession's first field-goal attempt, free throw or turnover. Null on every row of an unsplit 2009-10 page. `Boolean` */
+  is_ato?: boolean | null;
+  /** Period-clock seconds since the possession began: since the hand-over (the period's start for period_start, from 20:00 for a half, 10:00 for a quarter, 5:00 for an overtime; the rebound when the possession's first row is a rebound that won a miss; the held ball that opened it). stats.ncaa.org keeps the winning rebound on the old possession, so after a miss this counts from the miss. Null on every row of an unsplit 2009-10 page. `Float64` */
+  seconds_into_possession?: number | null;
+  /** True on an unassisted field-goal attempt whose previous attempt, rebound, free throw or timeout is a live offensive rebound in the same possession at most 3 seconds earlier (a dead ball since means an inbound came first). Null on every row of an unsplit 2009-10 page. `Boolean` */
+  is_putback?: boolean | null;
+  /** True on a made field goal with a foul by the other team at its clock whose team shoots the next free throw alone (1 of 1, regular) within 5 seconds; False when that free throw is a technical or flagrant; null where it names no n of m (a V1 text page). Null on every row of an unsplit 2009-10 page. `Boolean` */
+  is_and_one?: boolean | null;
+  /** The free-throw trip, numbered 1, 2, ... in the game by its first row, on free-throw rows: one team's free throws each within 5 seconds of the last (the clock can run between them), the j-th 1 of m, 2 of m, ... of one kind and length making that trip j. Null off free throws. Null on every row of an unsplit 2009-10 page. `Int32` (an id) */
+  ft_trip_id?: string | null;
+  /** The trip's kind: technical or flagrant (the free throw, or the last foul within 5 seconds, says so), and_one, away_from_play, shooting (the other team's foul at that clock is a shooting foul) or bonus (a classed non-shooting foul); null when the foul's class is unknown. Null on every row of an unsplit 2009-10 page. `String` */
+  ft_trip_kind?: string | null;
+  /** Never True on stats.ncaa.org rows: the flag needs a shot typed a heave or a shot distance (ESPN), and stats.ncaa.org names no heave shot type and carries no distance. False on other attempts and off field goals; null on an attempt in the last 4 seconds with no shot type (a V1 text page). Null on every row of an unsplit 2009-10 page. `Boolean` */
+  is_end_period_heave?: boolean | null;
+  /** True in the last 5:00 of regulation's last period (the second half, or the fourth quarter for women's quarters) or of an overtime, with the score within 5 points before the play. Null on every row of an unsplit 2009-10 page. `Boolean` */
+  is_clutch?: boolean | null;
+  /** On a foul row, the fouling team's team fouls in the half so far, this one included (the quarter in a women's quarters game; an overtime continues the second half's or fourth quarter's count). Every foul counts but a technical that is not a player's (Class A and contact dead-ball technicals count). Null on other rows and on every row of an unsplit 2009-10 page. `Int32` */
+  team_fouls_period?: number | null;
+  /** True on a non-shooting defensive foul (personal, take, loose ball, blocking, inbound; not a transition take or a clear path, which give free throws and the ball at any count) that leaves the fouling team short of the bonus, with a shot clock (30 seconds; 35 in a men's game from 1993-94 through 2014-15 when the page was parsed as men's, mens=True as the men's scrapers set it, and has a game_date; the 2015 NIT, CBI and CIT read 35 though they tried 30) or less left in the period. Null on every row of an unsplit 2009-10 page. `Boolean` */
+  is_foul_to_give?: boolean | null;
+  /** True on a non-shooting defensive foul by the trailing team, down 1 to 10 points before the play, in the last 60 seconds of regulation's last period or of an overtime (the foul to stop the clock; the officials' intentional foul is foul_class 'intentional'). Null on every row of an unsplit 2009-10 page. `Boolean` */
+  is_intentional_foul?: boolean | null;
   /** Flag marking a turnover charged to the team rather than an individual player. `Boolean` */
   is_team_turnover?: boolean | null;
+  /** ESPN descriptor kept for a shared column set: always null, stats.ncaa.org logs violations as turnovers (turnover_type_std). `String` */
+  violation_type?: string | null;
   /** Type of timeout called (e.g. full, 30-second, media). `String` */
   timeout_type?: string | null;
   /** Outcome of a coach's challenge or video-review event, when present. `String` */
   challenge_outcome?: string | null;
+  /** ESPN descriptor kept for a shared column set: stats.ncaa.org logs no referee-initiated review, so always False. `Boolean` */
+  is_ref_review?: boolean | null;
+  /** False off challenges; null on a challenge, since stats.ncaa.org does not say whether the challenger kept its timeout. `Boolean` */
+  challenge_timeout_retained?: boolean | null;
+  /** True on an offensive rebound, including a deadball rebound whose LiveStats token says offensivedeadball; False on defensive rebounds and off rebounds; null on a V1 page's deadball rebounds, whose side is unrecorded. `Boolean` */
+  is_offensive_rebound?: boolean | null;
+  /** True on a deadball rebound row. `Boolean` */
+  is_deadball_rebound?: boolean | null;
+  /** True on a rebound, turnover, field goal or free throw credited to the team (player_1 TEAM, or the LiveStats team token). `Boolean` */
+  is_team_play?: boolean | null;
   /** Season year. `Int64` */
   season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
@@ -2421,6 +2763,128 @@ export interface LoadNcaaMbbPossessionsRow {
   [column: string]: unknown;
 }
 
+/** One row of `sdv.mbb.loadNcaaMbbBlendedRating` (`ncaa_mbb_blended_rating`; sdv-py loader schema `load_ncaa_mbb_blended_rating`). */
+export interface LoadNcaaMbbBlendedRatingRow {
+  /** Season as its 4-digit ending year (2026 = 2025-26). `Int32` */
+  season?: number | null;
+  /** Id that follows a player from season to season and team to team, linked by name, height and class on the rosters of consecutive seasons. A few links are missed (a skipped season, a namesake, a changed name), so about 2 in 100 returning players have a new id. A player no roster lists has an id made from the season, team and name instead ('name:2013:Brown:...'), good for that season only. `String` (an id) */
+  person_id?: string | null;
+  /** stats.ncaa.org player id. The site gives a player a new one every season; null when there is no roster entry for the player. `String` (an id) */
+  player_id?: string | null;
+  /** Player name, from the season's roster where it lists the player. `String` */
+  player?: string | null;
+  /** stats.ncaa.org team id, which is new every season. It is not an ESPN team id. `String` (an id) */
+  team_id?: string | null;
+  /** Team name on stats.ncaa.org. `String` */
+  team?: string | null;
+  /** Class that season as the roster lists it, for example 'Fr.' or 'Sr.'; '---' where the roster leaves it out, null when there is no roster entry. `String` */
+  class?: string | null;
+  /** Position that season as the roster lists it, for example 'G' or 'F'; empty text where the roster leaves it out, null when there is no roster entry. `String` */
+  position?: string | null;
+  /** Minutes played in the season. `Float64` */
+  minutes?: number | null;
+  /** Offensive possessions the player was on the court for. `Int64` */
+  off_poss?: number | bigint | null;
+  /** Defensive possessions the player was on the court for. `Int64` */
+  def_poss?: number | bigint | null;
+  /** True when the player has a rating: at least 1,000 possessions, offense and defense together. `Boolean` */
+  has_rating?: boolean | null;
+  /** Points per 100 possessions the player adds on offense, against an average Division I player; higher is better. Null when has_rating is false. `Float64` */
+  offense?: number | null;
+  /** Points per 100 possessions the player prevents on defense, against an average Division I player; higher is better here too. Null when has_rating is false. `Float64` */
+  defense?: number | null;
+  /** offense plus defense: points per 100 possessions against an average Division I player, from the box score and on-court results together. A different rating from rapm_net in load_ncaa_mbb_rapm, which reads on-court results only. Null when has_rating is false. `Float64` */
+  rating?: number | null;
+  /** Low end of the 80 percent range for where the rating will stand at the end of the season in progress. Filled only in files built from February 1 to the end of March of that season; null in every file published in December 2026. `Float64` */
+  low_80?: number | null;
+  /** High end of the same 80 percent range as low_80, null whenever low_80 is. `Float64` */
+  high_80?: number | null;
+  /** The team's own rating that season, in points per 100 possessions on the same scale; the same for every player on the team. `Float64` */
+  team_rating?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadNcaaMbbLinescore` (`ncaa_mbb_linescore`; sdv-py loader schema `load_ncaa_mbb_linescore`). */
+export interface LoadNcaaMbbLinescoreRow {
+  /** stats.ncaa.org contest (game) id, stored as text (e.g., "6607169"). `String` (an id) */
+  contest_id?: string | null;
+  /** Team name, as stats.ncaa.org writes it. `String` */
+  team?: string | null;
+  /** "home" or "away"; at a neutral site, the side the stats.ncaa.org page lists. `String` */
+  home_away?: string | null;
+  /** Period of play, as text: 1 and 2 are the halves, then `1OT`, `2OT` and so on. `String` */
+  period?: string | null;
+  /** Points the team scored in the period; null when the page leaves it blank. `Int64` */
+  points?: number | bigint | null;
+  /** Team's final score, repeated on each of its rows. `Int64` */
+  final?: number | bigint | null;
+  /** Date and start time as the page prints them, as text ("MM/DD/YYYY HH:MM AM"). `String` */
+  game_date?: string | null;
+  /** Arena and city, as the page prints them. `String` */
+  venue?: string | null;
+  /** Attendance as the page prints it; 0 where the page prints 0. `Int64` */
+  attendance?: number | bigint | null;
+  /** stats.ncaa.org team id, new every season; null for a team outside Division I. `String` (an id) */
+  team_ncaa_team_id?: string | null;
+  /** ESPN team id, cast to Int32; null when the team has no match. `Int32` (an id) */
+  team_espn_team_id?: string | null;
+  /** ESPN game id matched to the contest, cast to Int32; null when no ESPN game was matched. `Int32` (an id) */
+  espn_game_id?: string | null;
+  /** Season, as the year it ends in (2027 is 2026-27). `Int64` */
+  season?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadNcaaMbbOfficials` (`ncaa_mbb_officials`; sdv-py loader schema `load_ncaa_mbb_officials`). */
+export interface LoadNcaaMbbOfficialsRow {
+  /** stats.ncaa.org contest (game) id, stored as text (e.g., "6607169"). `String` (an id) */
+  contest_id?: string | null;
+  /** The official's role in the crew; null on every row of the first season, because the page gives none. `String` */
+  role?: string | null;
+  /** Official's name, as the page prints it. `String` */
+  official?: string | null;
+  /** ESPN game id matched to the contest, cast to Int32; null when no ESPN game was matched. `Int32` (an id) */
+  espn_game_id?: string | null;
+  /** Season, as the year it ends in (2027 is 2026-27). `Int64` */
+  season?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadNcaaMbbTeamStats` (`ncaa_mbb_team_stats`; sdv-py loader schema `load_ncaa_mbb_team_stats`). */
+export interface LoadNcaaMbbTeamStatsRow {
+  /** stats.ncaa.org contest (game) id, stored as text (e.g., "6607169"). `String` (an id) */
+  contest_id?: string | null;
+  /** Name of the statistic as the page prints it; two pages can name the same one differently ("Fouls" and "PF", "FB pts" and "Fastbreak Pts"). `String` */
+  stat?: string | null;
+  /** Period the values cover: "total" for the whole game, "1st Half" and "2nd Half", then "1stOT", "2ndOT" and so on. `String` */
+  period?: string | null;
+  /** Away team's name. `String` */
+  away_team?: string | null;
+  /** Away team's value as printed, as text: a count, a percentage ("52.83") or minutes ("200:00"). `String` */
+  away_value?: string | null;
+  /** Home team's name. `String` */
+  home_team?: string | null;
+  /** Home team's value as printed, as text; see away_value. `String` */
+  home_value?: string | null;
+  /** stats.ncaa.org team id of the away team, new every season; null for a team outside Division I. `String` (an id) */
+  away_team_ncaa_team_id?: string | null;
+  /** ESPN team id of the away team, cast to Int32; null when the team has no match. `Int32` (an id) */
+  away_team_espn_team_id?: string | null;
+  /** stats.ncaa.org team id of the home team, new every season; null for a team outside Division I. `String` (an id) */
+  home_team_ncaa_team_id?: string | null;
+  /** ESPN team id of the home team, cast to Int32; null when the team has no match. `Int32` (an id) */
+  home_team_espn_team_id?: string | null;
+  /** ESPN game id matched to the contest, cast to Int32; null when no ESPN game was matched. `Int32` (an id) */
+  espn_game_id?: string | null;
+  /** Season, as the year it ends in (2027 is 2026-27). `Int64` */
+  season?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
 /** One row of `sdv.mbb.loadNcaaMbbLineups` (`ncaa_mbb_lineups`; sdv-py loader schema `load_ncaa_mbb_lineups`). */
 export interface LoadNcaaMbbLineupsRow {
   /** Sorted player-code key identifying the five-player unit on the floor (hoop-explorer convention). `String` */
@@ -2783,6 +3247,12 @@ export interface LoadNcaaMbbRapmRow {
   def_poss?: number | bigint | null;
   /** Fit-scope tag for the RAPM model that produced this row (observed value: 'league', a Division I-wide fit) -- one row per player-season, not per estimand. `String` */
   estimand?: string | null;
+  /** Posterior standard error of orapm (per 100 possessions) from the ridge fit. `Float64` */
+  orapm_se?: number | null;
+  /** Posterior standard error of drapm (per 100 possessions) from the ridge fit. `Float64` */
+  drapm_se?: number | null;
+  /** Posterior standard error of rapm_net (per 100 possessions) from the ridge fit. `Float64` */
+  rapm_net_se?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -2935,6 +3405,468 @@ export interface LoadMbbPlayerAliasesRow {
   match_confidence?: number | null;
   /** The release asset or sportsdataverse/sdv-reference-data file the row came from. `String` */
   evidence?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadMbbNcaaTournamentGames` (`ncaa_tournament_games`; sdv-py loader schema `load_mbb_ncaa_tournament_games`). */
+export interface LoadMbbNcaaTournamentGamesRow {
+  /** Season of the tournament (Int64), keyed by its END year (2026 for the 2025-26 season). `Int64` */
+  season?: number | bigint | null;
+  /** Teams left when the game was played, which names the round (Int64): 64 first round, 32 second round, 16 regional semifinal, 8 regional final, 4 national semifinal, 2 championship. `Int64` */
+  teams_left?: number | bigint | null;
+  /** ESPN team id of the winner (Int64). `Int64` (an id) */
+  winner_id?: string | null;
+  /** School name of the team that won the game, such as St. John's. `String` */
+  winner?: string | null;
+  /** Winner's seed in its region, 1 to 16 (Int64). `Int64` */
+  winner_seed?: number | bigint | null;
+  /** ESPN team id of the loser (Int64). `Int64` (an id) */
+  loser_id?: string | null;
+  /** School name of the team that lost the game, such as Penn State. `String` */
+  loser?: string | null;
+  /** Loser's seed in its region, 1 to 16 (Int64). `Int64` */
+  loser_seed?: number | bigint | null;
+  /** Points the winner scored (Int64). Null for the one no-contest. `Int64` */
+  winner_score?: number | bigint | null;
+  /** Points the loser scored (Int64). Null for the one no-contest. `Int64` */
+  loser_score?: number | bigint | null;
+  /** Where the game came from: "ncaa" (1985-2022) or "espn" (2023 on). `String` */
+  source?: string | null;
+  /** Name of the region that year; in some years regions carried the name of their host city. Null in the national semifinals and the championship. `String` */
+  region?: string | null;
+  /** Order of the region on the bracket, 1 to 4 (Int64): the winners of 1 and 2 meet in a national semifinal, as do those of 3 and 4. Null in the national semifinals and the championship. `Int64` */
+  region_order?: number | bigint | null;
+  /** Place of the game within its round, counted down the bracket from 1 (Int64). The winner of slot n plays next in slot ceil(n / 2), so the column rebuilds the bracket. `Int64` */
+  bracket_slot?: number | bigint | null;
+  /** Overtime periods played (Int64); 0 for a game that ended in regulation. `Int64` */
+  overtimes?: number | bigint | null;
+  /** True for a game that was not played and advanced the winner: only VCU against Oregon in 2021 (Boolean). `Boolean` */
+  no_contest?: boolean | null;
+  /** ESPN game id (Int64), from 2003 on; null in earlier seasons and for the one no-contest. `Int64` (an id) */
+  game_id?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadMbbOfficialSeasons` (`espn_mens_college_basketball_official_seasons`; sdv-py loader schema `load_mbb_official_seasons`). */
+export interface LoadMbbOfficialSeasonsRow {
+  /** Season, named by the year it ends (the WNBA season is its calendar year). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN official id where the officials release carries one (WNBA, WBB); null where it has names only (NBA, MBB). `Int64` (an id) */
+  official_id?: string | null;
+  /** Official's name, whitespace-normalized; the key when official_id is null. `String` */
+  official_name?: string | null;
+  /** Completed games of the season type the officials table lists the official on. `Int64` */
+  games?: number | bigint | null;
+  /** Both teams' fouls per game (ESPN team box fouls), over fouls_per_game_n games. `Float64` */
+  fouls_per_game?: number | null;
+  /** Games with a two-team box behind fouls_per_game. `Int64` */
+  fouls_per_game_n?: number | bigint | null;
+  /** Both teams' free-throw attempts per game, over fta_per_game_n games. `Float64` */
+  fta_per_game?: number | null;
+  /** Games with a two-team box behind fta_per_game. `Int64` */
+  fta_per_game_n?: number | bigint | null;
+  /** Possessions (FGA - ORB + TOV + 0.44 FTA, averaged over the two teams) per regulation length (48 minutes NBA, 40 otherwise), over the games' minutes including overtime. `Float64` */
+  pace?: number | null;
+  /** Games with a box possession estimate and a known last period behind pace. `Int64` */
+  pace_n?: number | bigint | null;
+  /** Share of the official's non-neutral-site games with a recorded winner that the home team won. `Float64` */
+  home_win_pct?: number | null;
+  /** Non-neutral-site games with a recorded home winner behind home_win_pct. `Int64` */
+  home_win_pct_n?: number | bigint | null;
+  /** Home team's fouls minus the away team's, per non-neutral-site game. `Float64` */
+  home_minus_away_fouls?: number | null;
+  /** Non-neutral-site games with a two-team box behind home_minus_away_fouls. `Int64` */
+  home_minus_away_fouls_n?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadMbbGameTeamSplits` (`espn_mens_college_basketball_game_team_splits`; sdv-py loader schema `load_mbb_game_team_splits`). */
+export interface LoadMbbGameTeamSplitsRow {
+  /** ESPN game id, the join key to the play-by-play and box-score frames. `Int32` (an id) */
+  game_id?: string | null;
+  /** Season, named by the year it ends (the WNBA season is its calendar year). `Int32` */
+  season?: number | null;
+  /** ESPN team id, the join key to the team box score. `Int32` (an id) */
+  team_id?: string | null;
+  /** Every point the team scored, from the play-by-play's running score (the score so far in a live game). `Int64` */
+  points?: number | bigint | null;
+  /** Counted possessions: runs of one offense in the play-by-play (a field-goal attempt, a non-technical free throw, a turnover or a rebound names the offense); about 3% below the box estimate in the pros. `Int64` */
+  possessions?: number | bigint | null;
+  /** Points per possession, points / possessions (ORtg / 100); null with no possessions. `Float64` */
+  ppp?: number | null;
+  /** Points scored while the opponent had the ball (technical free throws), so the split families add up to points minus this. `Int64` */
+  non_possession_points?: number | bigint | null;
+  /** Mean game clock from the change of possession to the possession's last event. `Float64` */
+  avg_possession_seconds?: number | null;
+  /** Count of transition possessions: a live start (after a made shot, a defensive rebound or a steal; not a period's first) with the first field-goal attempt within 8 seconds (pros) or 10 (college) of the change of possession and no timeout between. `Int64` */
+  transition_poss?: number | bigint | null;
+  /** Points scored on the transition possessions. `Int64` */
+  transition_pts?: number | bigint | null;
+  /** Points per transition possession; null with none. `Float64` */
+  transition_ppp?: number | null;
+  /** Count of half-court possessions: every possession that is not transition. `Int64` */
+  half_court_poss?: number | bigint | null;
+  /** Points scored on the half-court possessions. `Int64` */
+  half_court_pts?: number | bigint | null;
+  /** Points per half-court possession; null with none. `Float64` */
+  half_court_ppp?: number | null;
+  /** Count of second-chance possessions: those with an offensive rebound (not the dead-ball one between two free throws of a trip, after a technical free throw, or with no time left). `Int64` */
+  second_chance_poss?: number | bigint | null;
+  /** Points scored on the second-chance possessions. `Int64` */
+  second_chance_pts?: number | bigint | null;
+  /** Points per second-chance possession; null with none. `Float64` */
+  second_chance_ppp?: number | null;
+  /** Count of first-chance possessions: those with no offensive rebound. `Int64` */
+  first_chance_poss?: number | bigint | null;
+  /** Points scored on the first-chance possessions. `Int64` */
+  first_chance_pts?: number | bigint | null;
+  /** Points per first-chance possession; null with none. `Float64` */
+  first_chance_ppp?: number | null;
+  /** Turnovers counted from the plays (team turnovers included). `Int64` */
+  tov?: number | bigint | null;
+  /** Live-ball turnovers: those with a steal credited (the steal in the turnover text, or college's own Steal play next to it). `Int64` */
+  live_tov?: number | bigint | null;
+  /** Dead-ball turnovers: tov - live_tov. `Int64` */
+  dead_tov?: number | bigint | null;
+  /** Turnovers per counted possession; null with no possessions. `Float64` */
+  tov_pct?: number | null;
+  /** Points the team scored on possessions that started from the opponent's live-ball turnovers. `Int64` */
+  pts_off_live_tov?: number | bigint | null;
+  /** Points the team scored on possessions that started from the opponent's dead-ball turnovers. `Int64` */
+  pts_off_dead_tov?: number | bigint | null;
+  /** Field-goal attempts on the plays. `Int64` */
+  fga?: number | bigint | null;
+  /** Field goals made on the plays. `Int64` */
+  fgm?: number | bigint | null;
+  /** Attempts: twos under 4 feet from the rim (play coordinates). `Int64` */
+  rim_fga?: number | bigint | null;
+  /** Makes: twos under 4 feet from the rim (play coordinates). `Int64` */
+  rim_fgm?: number | bigint | null;
+  /** Field-goal percentage: twos under 4 feet from the rim (play coordinates); null with no attempts. `Float64` */
+  rim_fg_pct?: number | null;
+  /** Attempts: located twos 4 feet or more from the rim. `Int64` */
+  mid_fga?: number | bigint | null;
+  /** Makes: located twos 4 feet or more from the rim. `Int64` */
+  mid_fgm?: number | bigint | null;
+  /** Field-goal percentage: located twos 4 feet or more from the rim; null with no attempts. `Float64` */
+  mid_fg_pct?: number | null;
+  /** Attempts: twos without a play location. `Int64` */
+  fg2_unlocated_fga?: number | bigint | null;
+  /** Makes: twos without a play location. `Int64` */
+  fg2_unlocated_fgm?: number | bigint | null;
+  /** Field-goal percentage: twos without a play location; null with no attempts. `Float64` */
+  fg2_unlocated_fg_pct?: number | null;
+  /** Attempts: threes. `Int64` */
+  fg3_fga?: number | bigint | null;
+  /** Makes: threes (three-point field goals made). `Int64` */
+  fg3_fgm?: number | bigint | null;
+  /** Field-goal percentage: threes; null with no attempts. `Float64` */
+  fg3_fg_pct?: number | null;
+  /** Attempts: located threes at or below 8.75 feet above the rim line (y_legacy 87.5). `Int64` */
+  corner3_fga?: number | bigint | null;
+  /** Makes: located threes at or below 8.75 feet above the rim line (y_legacy 87.5). `Int64` */
+  corner3_fgm?: number | bigint | null;
+  /** Field-goal percentage: located threes at or below 8.75 feet above the rim line (y_legacy 87.5); null with no attempts. `Float64` */
+  corner3_fg_pct?: number | null;
+  /** Attempts: located threes above the break. `Int64` */
+  above_break3_fga?: number | bigint | null;
+  /** Makes: located threes above the break. `Int64` */
+  above_break3_fgm?: number | bigint | null;
+  /** Field-goal percentage: located threes above the break; null with no attempts. `Float64` */
+  above_break3_fg_pct?: number | null;
+  /** Attempts: threes without a play location. `Int64` */
+  fg3_unlocated_fga?: number | bigint | null;
+  /** Makes: threes without a play location. `Int64` */
+  fg3_unlocated_fgm?: number | bigint | null;
+  /** Field-goal percentage: threes without a play location; null with no attempts. `Float64` */
+  fg3_unlocated_fg_pct?: number | null;
+  /** Attempts: shots whose play type names a layup or a dunk. `Int64` */
+  layup_dunk_fga?: number | bigint | null;
+  /** Makes: shots whose play type names a layup or a dunk. `Int64` */
+  layup_dunk_fgm?: number | bigint | null;
+  /** Field-goal percentage: shots whose play type names a layup or a dunk; null with no attempts. `Float64` */
+  layup_dunk_fg_pct?: number | null;
+  /** Share of field-goal attempts at the rim, rim_fga / fga. `Float64` */
+  rim_rate?: number | null;
+  /** Share of field-goal attempts from three, fg3_fga / fga. `Float64` */
+  fg3a_rate?: number | null;
+  /** Mean distance in feet of the located two-point attempts. `Float64` */
+  avg_fg2_distance?: number | null;
+  /** Made field goals whose play text credits an assist. `Int64` */
+  assisted_fgm?: number | bigint | null;
+  /** Share of made field goals that were assisted, assisted_fgm / fgm. `Float64` */
+  assisted_share?: number | null;
+  /** Free-throw attempts on the plays (technicals included). `Int64` */
+  fta?: number | bigint | null;
+  /** Free throws made on the plays. `Int64` */
+  ftm?: number | bigint | null;
+  /** Free-throw rate, fta / fga. `Float64` */
+  ft_rate?: number | null;
+  /** Points by players the box does not mark as starters; null without a starter flag. `Int64` */
+  bench_points?: number | bigint | null;
+  /** The team's biggest lead in points (0 if never ahead). `Int64` */
+  largest_lead?: number | bigint | null;
+  /** The team's biggest unanswered scoring run in points. `Int64` */
+  max_run?: number | bigint | null;
+  /** Possessions with an offensive rebound (equals team_game_splits' second_chance_poss). `Int64` */
+  sc_poss?: number | bigint | null;
+  /** Second-chance field-goal attempts: the offense's attempts after its first offensive rebound of the possession (a missed end-of-period heave left out, as the box leaves it out). `Int64` */
+  sc_fga?: number | bigint | null;
+  /** Second-chance field goals made. `Int64` */
+  sc_fgm?: number | bigint | null;
+  /** Second-chance three-point attempts. `Int64` */
+  sc_fg3a?: number | bigint | null;
+  /** Second-chance threes made. `Int64` */
+  sc_fg3m?: number | bigint | null;
+  /** Second-chance free-throw attempts (the offense's technical free throws in the window included). `Int64` */
+  sc_fta?: number | bigint | null;
+  /** Second-chance free throws made. `Int64` */
+  sc_ftm?: number | bigint | null;
+  /** Second-chance field-goal points: 2 * sc_fgm + sc_fg3m. `Int64` */
+  sc_fg_pts?: number | bigint | null;
+  /** Second-chance free-throw points: sc_ftm. `Int64` */
+  sc_ft_pts?: number | bigint | null;
+  /** Second-chance points from the running score: the rise of the offense's highest score so far on each play after its first offensive rebound, to the end of the possession. The basketball game story's second_chance_points. `Int64` */
+  sc_pts?: number | bigint | null;
+  /** Assisted second-chance field goals (the make's text credits an assist and names the passer, athlete_id_2); a player's are the passes the player made. `Int64` */
+  sc_ast?: number | bigint | null;
+  /** sc_pts - sc_fg_pts - sc_ft_pts: 0 unless the feed's running score and its plays disagree (a stale or corrected score row). `Int64` */
+  sc_pts_unattributed?: number | bigint | null;
+  /** sc_fgm / sc_fga; null without an attempt. `Float64` */
+  sc_fg_pct?: number | null;
+  /** sc_fg3m / sc_fg3a; null without an attempt. `Float64` */
+  sc_fg3_pct?: number | null;
+  /** sc_ftm / sc_fta; null without an attempt. `Float64` */
+  sc_ft_pct?: number | null;
+  /** Second-chance points per second-chance possession, sc_pts / sc_poss; null without one. `Float64` */
+  sc_ppp?: number | null;
+  /** The opponent's sc_poss. `Int64` */
+  opp_sc_poss?: number | bigint | null;
+  /** The opponent's sc_fga. `Int64` */
+  opp_sc_fga?: number | bigint | null;
+  /** The opponent's sc_fgm. `Int64` */
+  opp_sc_fgm?: number | bigint | null;
+  /** The opponent's sc_fg3a. `Int64` */
+  opp_sc_fg3a?: number | bigint | null;
+  /** The opponent's sc_fg3m. `Int64` */
+  opp_sc_fg3m?: number | bigint | null;
+  /** The opponent's sc_fta. `Int64` */
+  opp_sc_fta?: number | bigint | null;
+  /** The opponent's sc_ftm. `Int64` */
+  opp_sc_ftm?: number | bigint | null;
+  /** The opponent's sc_fg_pts. `Int64` */
+  opp_sc_fg_pts?: number | bigint | null;
+  /** The opponent's sc_ft_pts. `Int64` */
+  opp_sc_ft_pts?: number | bigint | null;
+  /** The opponent's sc_pts. `Int64` */
+  opp_sc_pts?: number | bigint | null;
+  /** The opponent's sc_ast. `Int64` */
+  opp_sc_ast?: number | bigint | null;
+  /** The opponent's sc_fg_pct. `Float64` */
+  opp_sc_fg_pct?: number | null;
+  /** The opponent's sc_ppp. `Float64` */
+  opp_sc_ppp?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadMbbGamePlayerSplits` (`espn_mens_college_basketball_game_player_splits`; sdv-py loader schema `load_mbb_game_player_splits`). */
+export interface LoadMbbGamePlayerSplitsRow {
+  /** ESPN game id, the join key to the play-by-play and box-score frames. `Int32` (an id) */
+  game_id?: string | null;
+  /** Season, named by the year it ends (the WNBA season is its calendar year). `Int32` */
+  season?: number | null;
+  /** ESPN athlete id, the join key to the player box score. `Int32` (an id) */
+  athlete_id?: string | null;
+  /** ESPN team id, the join key to the team box score. `Int32` (an id) */
+  team_id?: string | null;
+  /** Minutes from the player box (null without a box). `Float64` */
+  minutes?: number | null;
+  /** Estimated possessions on the floor: the team's counted possessions times the player's share of the team's minutes (minutes / (team minutes / 5)); not an on-court count. `Float64` */
+  est_possessions?: number | null;
+  /** Points from the player's made shots and free throws on the plays. `Int64` */
+  points?: number | bigint | null;
+  /** Field-goal attempts. `Int64` */
+  fga?: number | bigint | null;
+  /** Field goals made. `Int64` */
+  fgm?: number | bigint | null;
+  /** Made field goals whose play text credits an assist. `Int64` */
+  assisted_fgm?: number | bigint | null;
+  /** Share of the player's makes that were assisted. `Float64` */
+  assisted_share?: number | null;
+  /** Attempts at the rim (twos under 4 feet). `Int64` */
+  rim_fga?: number | bigint | null;
+  /** Makes at the rim. `Int64` */
+  rim_fgm?: number | bigint | null;
+  /** Assisted makes at the rim. `Int64` */
+  rim_assisted_fgm?: number | bigint | null;
+  /** Share of makes at the rim that were assisted; null with none. `Float64` */
+  rim_assisted_share?: number | null;
+  /** Three-point attempts. `Int64` */
+  fg3a?: number | bigint | null;
+  /** Threes made (three-point field goals). `Int64` */
+  fg3m?: number | bigint | null;
+  /** Assisted threes. `Int64` */
+  fg3_assisted_fgm?: number | bigint | null;
+  /** Share of made threes that were assisted; null with none. `Float64` */
+  fg3_assisted_share?: number | null;
+  /** Made field goals crediting the player as the passer. `Int64` */
+  assists?: number | bigint | null;
+  /** Rebounds credited to the player on the plays (team rebounds excluded). `Int64` */
+  rebounds?: number | bigint | null;
+  /** Turnovers credited to the player. `Int64` */
+  tov?: number | bigint | null;
+  /** The player's turnovers with a steal credited. `Int64` */
+  live_tov?: number | bigint | null;
+  /** Points per 100 estimated possessions; null without minutes or with no counted team possessions yet. `Float64` */
+  pts_per100?: number | null;
+  /** Assists per 100 estimated possessions; null without minutes or with no counted team possessions yet. `Float64` */
+  ast_per100?: number | null;
+  /** Rebounds per 100 estimated possessions; null without minutes or with no counted team possessions yet. `Float64` */
+  reb_per100?: number | null;
+  /** Turnovers per 100 estimated possessions; null without minutes or with no counted team possessions yet. `Float64` */
+  tov_per100?: number | null;
+  /** Second-chance field-goal attempts: the offense's attempts after its first offensive rebound of the possession (a missed end-of-period heave left out, as the box leaves it out). `Int64` */
+  sc_fga?: number | bigint | null;
+  /** Second-chance field goals made. `Int64` */
+  sc_fgm?: number | bigint | null;
+  /** Second-chance three-point attempts. `Int64` */
+  sc_fg3a?: number | bigint | null;
+  /** Second-chance threes made. `Int64` */
+  sc_fg3m?: number | bigint | null;
+  /** Second-chance free-throw attempts (the offense's technical free throws in the window included). `Int64` */
+  sc_fta?: number | bigint | null;
+  /** Second-chance free throws made. `Int64` */
+  sc_ftm?: number | bigint | null;
+  /** Second-chance field-goal points: 2 * sc_fgm + sc_fg3m. `Int64` */
+  sc_fg_pts?: number | bigint | null;
+  /** Second-chance free-throw points: sc_ftm. `Int64` */
+  sc_ft_pts?: number | bigint | null;
+  /** The player's second-chance points: sc_fg_pts + sc_ft_pts. `Int64` */
+  sc_pts?: number | bigint | null;
+  /** Assisted second-chance field goals (the make's text credits an assist and names the passer, athlete_id_2); a player's are the passes the player made. `Int64` */
+  sc_ast?: number | bigint | null;
+  /** sc_fgm / sc_fga; null without an attempt. `Float64` */
+  sc_fg_pct?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadMbbCoaches` (`espn_mbb_coaches`; sdv-py loader schema `load_mbb_coaches`). */
+export interface LoadMbbCoachesRow {
+  /** Day of the snapshot (Date, UTC). Every coach repeats on every snapshot, so filter to one as_of_date for the current list. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("mbb" on every row). `String` */
+  league?: string | null;
+  /** Season of the snapshot (Int64), keyed by its END year (2027 for the 2026-27 season). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN coach id (Int64). `Int64` (an id) */
+  coach_id?: string | null;
+  /** Coach's first name. `String` */
+  first_name?: string | null;
+  /** Coach's last name. `String` */
+  last_name?: string | null;
+  /** ESPN team id of the team they coach (Int64); joins to the ESPN men's college basketball teams and schedule datasets. `Int64` (an id) */
+  team_id?: string | null;
+  /** Years of head-coaching experience as ESPN lists it (Int64); null on most rows. `Int64` */
+  experience?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadMbbFutures` (`espn_mbb_futures`; sdv-py loader schema `load_mbb_futures`). */
+export interface LoadMbbFuturesRow {
+  /** Day of the snapshot (Date, UTC). A market still open repeats on every snapshot, so filter to one as_of_date before counting rows. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("mbb" on every row). `String` */
+  league?: string | null;
+  /** Season the market belongs to (Int64), keyed by its END year (2027 for the 2026-27 season). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN id of the futures market (Int64); with as_of_date, provider_id and the athlete or team id it keys the row. `Int64` (an id) */
+  future_id?: string | null;
+  /** Name of the futures market as ESPN writes it. `String` */
+  future_name?: string | null;
+  /** ESPN id of the sportsbook that set the price (Int64; 100 = DraftKings). `Int64` (an id) */
+  provider_id?: string | null;
+  /** Name of the sportsbook that set the price. `String` */
+  provider_name?: string | null;
+  /** ESPN athlete id of the player the price is for (Int64); null in a team market. `Int64` (an id) */
+  athlete_id?: string | null;
+  /** ESPN team id the price is for (Int64); null in a player market. `Int64` (an id) */
+  team_id?: string | null;
+  /** American price as ESPN writes it, a signed string ("+50000", "-150"). `String` */
+  value?: string | null;
+  /** value as a number (Int64): the profit on a 100 stake when positive, the stake that wins 100 when negative. `Int64` */
+  odds_american?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.mbb.loadMbbEventOdds` (`espn_mbb_event_odds`; sdv-py loader schema `load_mbb_event_odds`). */
+export interface LoadMbbEventOddsRow {
+  /** Day of the snapshot (Date, UTC). A game still to be played repeats on every snapshot, so filter to one as_of_date, or keep the last one per event_id, before counting games. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("mbb" on every row). `String` */
+  league?: string | null;
+  /** ESPN event (game) id (Int64). `Int64` (an id) */
+  event_id?: string | null;
+  /** Scheduled start of the game (UTC). `Datetime(time_unit='us', time_zone='UTC')` */
+  event_date?: Date | null;
+  /** State of the game at the snapshot; "pre" (not started) on every row so far. `String` */
+  status_state?: string | null;
+  /** ESPN id of the sportsbook (Int64; 100 = DraftKings). `Int64` (an id) */
+  provider_id?: string | null;
+  /** Name of the sportsbook; ESPN writes the same book as both "DraftKings" and "Draft Kings", so group on provider_id. `String` */
+  provider_name?: string | null;
+  /** ESPN's short text of the line, naming the favorite (e.g. "UVA -10.5"). `String` */
+  details?: string | null;
+  /** Current spread from the home team's side, in points: negative when the home team is favored. `Float64` */
+  spread?: number | null;
+  /** Current over/under line for the total points. `Float64` */
+  over_under?: number | null;
+  /** ESPN team id of the home team (Int64). `Int64` (an id) */
+  home_team_id?: string | null;
+  /** ESPN team id of the away team (Int64). `Int64` (an id) */
+  away_team_id?: string | null;
+  /** ESPN's flag that the home team is the favorite. `Boolean` */
+  home_favorite?: boolean | null;
+  /** ESPN's flag that the away team is the favorite. `Boolean` */
+  away_favorite?: boolean | null;
+  /** American moneyline price on the home team when the book opened the game (Int64). Null when the book posted no moneyline. `Int64` */
+  home_moneyline_open?: number | bigint | null;
+  /** American moneyline price on the home team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. Null when the book posted no moneyline. `Int64` */
+  home_moneyline_close?: number | bigint | null;
+  /** American moneyline price on the away team when the book opened the game (Int64). Null when the book posted no moneyline. `Int64` */
+  away_moneyline_open?: number | bigint | null;
+  /** American moneyline price on the away team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. Null when the book posted no moneyline. `Int64` */
+  away_moneyline_close?: number | bigint | null;
+  /** Opening spread from the home team's side, in points; negative when the home team was favored. `Float64` */
+  home_spread_open?: number | null;
+  /** Spread at the snapshot from the home team's side, in points; negative when the home team is favored. `Float64` */
+  home_spread_close?: number | null;
+  /** American price on the home team's side of the opening spread (Int64). `Int64` */
+  home_spread_odds_open?: number | bigint | null;
+  /** American price on the home team's side of the spread at the snapshot (Int64). `Int64` */
+  home_spread_odds_close?: number | bigint | null;
+  /** American price on the away team's side of the opening spread (Int64). `Int64` */
+  away_spread_odds_open?: number | bigint | null;
+  /** American price on the away team's side of the spread at the snapshot (Int64). `Int64` */
+  away_spread_odds_close?: number | bigint | null;
+  /** Opening over/under line for the total points. `Float64` */
+  total_open?: number | null;
+  /** Over/under line for the total points at the snapshot. `Float64` */
+  total_close?: number | null;
+  /** American price on the over of the opening total (Int64). `Int64` */
+  over_odds_open?: number | bigint | null;
+  /** American price on the over of the total at the snapshot (Int64). `Int64` */
+  over_odds_close?: number | bigint | null;
+  /** American price on the under of the opening total (Int64). `Int64` */
+  under_odds_open?: number | bigint | null;
+  /** American price on the under of the total at the snapshot (Int64). `Int64` */
+  under_odds_close?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

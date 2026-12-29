@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import should from 'should';
 import {
+  parse_yahoo_league_odds,
   parse_yahoo_list,
   parse_yahoo_stats,
 } from '../../dist/parsers/yahoo.js';
@@ -8,7 +9,6 @@ import { parserFor, PARSERS } from '../../dist/parsers/_registry.js';
 import { isIdColumn } from '../../dist/core/int64.js';
 import sdv, { FLAT_WRAPPERS } from '../../dist/index.js';
 import { FLAT_HOSTS } from '../../dist/core/client.js';
-import { resolveFlat } from '../../dist/core/flat.js';
 
 const toCamel = (s) => s.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase());
 
@@ -118,6 +118,22 @@ describe('parsers/yahoo: parse_yahoo_list (generic, real capture)', () => {
   });
 });
 
+describe('parsers/yahoo: parse_yahoo_league_odds (real captures)', () => {
+  it('college football: one row per game, though a `conferences` list sits beside them', () => {
+    const raw = fixture('playbook_league_odds_ncaaf.json');
+    parse_yahoo_list(raw).length.should.equal(1); // the generic parser stops at the league
+    const games = raw.data.leagues[0].ncaafGames;
+    const rows = parse_yahoo_league_odds(raw);
+    rows.map((r) => r.game_id).should.eql(games.map((g) => g.gameId));
+    assertTidy(rows);
+  });
+  it('no games: []', () => {
+    for (const bad of [null, {}, { data: null }, { data: { leagues: [null, {}, { nflGames: null }] } }]) {
+      parse_yahoo_league_odds(bad).should.eql([]);
+    }
+  });
+});
+
 describe('parsers/yahoo (synthetic edge cases)', () => {
   it('parse_yahoo_list returns [] for empty / malformed payloads', () => {
     parse_yahoo_list({ data: {} }).should.eql([]);
@@ -186,25 +202,11 @@ describe('parsers/yahoo: registry wiring', () => {
 describe('yahoo flat-API family metadata (flat-contract style)', () => {
   const family = () => FLAT_WRAPPERS.filter((w) => w.api === 'yahoo');
 
-  it('registers the yahoo family (107 endpoints) on https://graphite-secure.sports.yahoo.com/v1/query/shangrila', () => {
+  it('registers the yahoo family (105 endpoints) on https://graphite-secure.sports.yahoo.com/v1/query/shangrila', () => {
     const rows = family();
-    rows.length.should.equal(107);
+    rows.length.should.equal(105);
     FLAT_HOSTS.yahoo.should.equal('https://graphite-secure.sports.yahoo.com/v1/query/shangrila');
-    // The two editorial routes carry a per-endpoint host (vendored from sdv-py).
-    for (const w of rows) {
-      w.host.should.equal(
-        w.short.startsWith('editorial_')
-          ? 'https://api-secure.sports.yahoo.com/v1/editorial/s'
-          : 'https://graphite-secure.sports.yahoo.com/v1/query/shangrila'
-      );
-    }
-  });
-
-  it('resolves an editorial route against its per-endpoint host', () => {
-    const def = family().find((w) => w.short === 'editorial_boxscore');
-    resolveFlat(def, { game_id: 'nfl.g.123' }).url.should.equal(
-      'https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/nfl.g.123'
-    );
+    for (const w of rows) w.host.should.equal(FLAT_HOSTS.yahoo);
   });
 
   it('every yahoo wrapper names a registered parser, none auth', () => {

@@ -2759,6 +2759,14 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "hydrate",
         "queryKey": "hydrate"
+      },
+      {
+        "name": "game_types",
+        "queryKey": "gameTypes"
+      },
+      {
+        "name": "series_number",
+        "queryKey": "seriesNumber"
       }
     ],
     "parser": "parse_mlb_schedule",
@@ -2794,7 +2802,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "queryKey": "fields"
       }
     ],
-    "parser": "parse_mlb_list",
+    "parser": "parse_mlb_pbp",
     "returnsSchema": "native/mlb/pbp"
   },
   {
@@ -2888,9 +2896,13 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "fields",
         "queryKey": "fields"
+      },
+      {
+        "name": "timecode",
+        "queryKey": "timecode"
       }
     ],
-    "parser": "parse_mlb_list",
+    "parser": "parse_mlb_game_context_metrics",
     "returnsSchema": "native/mlb/game_context_metrics"
   },
   {
@@ -2909,6 +2921,10 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "fields",
         "queryKey": "fields"
+      },
+      {
+        "name": "timecode",
+        "queryKey": "timecode"
       }
     ],
     "parser": "parse_mlb_win_probability",
@@ -2927,7 +2943,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "queryParams": [],
-    "parser": "parse_mlb_list",
+    "parser": "parse_mlb_game_content",
     "returnsSchema": "native/mlb/game_content"
   },
   {
@@ -3256,6 +3272,10 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "hydrate",
         "queryKey": "hydrate"
+      },
+      {
+        "name": "venue_ids",
+        "queryKey": "venueIds"
       }
     ],
     "parser": "parse_mlb_list",
@@ -3299,7 +3319,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "queryParams": [],
-    "parser": "parse_mlb_list",
+    "parser": "parse_mlb_meta",
     "returnsSchema": "native/mlb/meta"
   },
   {
@@ -3380,7 +3400,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "default": 100
       }
     ],
-    "parser": "parse_mlb_list",
+    "parser": "parse_mlb_draft",
     "returnsSchema": "native/mlb/draft"
   },
   {
@@ -3391,7 +3411,16 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "scope": "universal",
     "path": "/api/v1/jobs/umpires",
     "pathParams": [],
-    "queryParams": [],
+    "queryParams": [
+      {
+        "name": "sport_id",
+        "queryKey": "sportId"
+      },
+      {
+        "name": "date",
+        "queryKey": "date"
+      }
+    ],
     "parser": "parse_mlb_list",
     "returnsSchema": "native/mlb/umpires"
   },
@@ -4453,6 +4482,10 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "fields",
         "queryKey": "fields"
+      },
+      {
+        "name": "sit_codes",
+        "queryKey": "sitCodes"
       }
     ],
     "parser": "parse_mlb_person_stats",
@@ -14692,7 +14725,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_yahoo_list",
-    "returnsSchema": "native/yahoo/common_pills"
+    "returnsSchema": "native/yahoo/common_pills",
+    "deprecated": "Yahoo answers HTTP 404 for ``common/pills`` (2026-12-23 and 2026-12-26)."
   },
   {
     "short": "consensus_rankings_php",
@@ -14729,7 +14763,8 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       }
     ],
     "parser": "parse_yahoo_list",
-    "returnsSchema": "native/yahoo/consensus_rankings_php"
+    "returnsSchema": "native/yahoo/consensus_rankings_php",
+    "deprecated": "Yahoo answers HTTP 400, ``Unknown Query: consensus-rankings.php`` (2026-12-23 and 2026-12-26)."
   },
   {
     "short": "draft",
@@ -16574,7 +16609,7 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "queryKey": "rangeEndDate"
       }
     ],
-    "parser": "parse_yahoo_list",
+    "parser": "parse_yahoo_league_odds",
     "returnsSchema": "native/yahoo/playbook_league_odds"
   },
   {
@@ -18075,70 +18110,6 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     ],
     "parser": "parse_yahoo_list",
     "returnsSchema": "native/yahoo/trending_game_ids"
-  },
-  {
-    "short": "editorial_boxscore",
-    "flat": true,
-    "api": "yahoo",
-    "host": "https://api-secure.sports.yahoo.com/v1/editorial/s",
-    "scope": "universal",
-    "path": "/boxscore/{game_id}",
-    "pathParams": [
-      {
-        "name": "game_id"
-      }
-    ],
-    "queryParams": [
-      {
-        "name": "v",
-        "queryKey": "v"
-      },
-      {
-        "name": "polling",
-        "queryKey": "polling"
-      }
-    ],
-    "parser": "parse_yahoo_scores_boxscore",
-    "returnsSchema": "native/yahoo_scores/boxscore",
-    "deprecated": "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0."
-  },
-  {
-    "short": "editorial_scoreboard",
-    "flat": true,
-    "api": "yahoo",
-    "host": "https://api-secure.sports.yahoo.com/v1/editorial/s",
-    "scope": "universal",
-    "path": "/scoreboard",
-    "pathParams": [],
-    "queryParams": [
-      {
-        "name": "leagues",
-        "queryKey": "leagues"
-      },
-      {
-        "name": "week",
-        "queryKey": "week"
-      },
-      {
-        "name": "season",
-        "queryKey": "season"
-      },
-      {
-        "name": "conferences",
-        "queryKey": "conferences"
-      },
-      {
-        "name": "count",
-        "queryKey": "count"
-      },
-      {
-        "name": "v",
-        "queryKey": "v"
-      }
-    ],
-    "parser": "parse_yahoo_scores_scoreboard",
-    "returnsSchema": "native/yahoo_scores/scoreboard",
-    "deprecated": "Yahoo switched the editorial API off on 2026-11-20, so every call fails; kept only so no 4.x name disappears, removed in 5.0."
   },
   {
     "short": "seasons",
@@ -22783,6 +22754,10 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "year",
         "queryKey": "year"
+      },
+      {
+        "name": "sport_key",
+        "queryKey": "sportKey"
       }
     ],
     "parser": "parse_on3_rdb",
@@ -22970,6 +22945,10 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "state_key",
         "queryKey": "stateKey"
+      },
+      {
+        "name": "abr",
+        "queryKey": "abr"
       }
     ],
     "parser": "parse_on3_rdb",
@@ -23032,6 +23011,14 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "page_size",
         "queryKey": "pageSize"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "sport_key",
+        "queryKey": "sportKey"
       }
     ],
     "parser": "parse_on3_rdb",
@@ -23057,6 +23044,14 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "page_size",
         "queryKey": "pageSize"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "sport_key",
+        "queryKey": "sportKey"
       }
     ],
     "parser": "parse_on3_rdb",
@@ -23074,7 +23069,16 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
         "name": "organization_key"
       }
     ],
-    "queryParams": [],
+    "queryParams": [
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "sport_key",
+        "queryKey": "sportKey"
+      }
+    ],
     "parser": "parse_on3_rdb",
     "returnsSchema": "native/on3/organizations_draft_count_by_stars"
   },
@@ -23098,6 +23102,14 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "page_size",
         "queryKey": "pageSize"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "sport_key",
+        "queryKey": "sportKey"
       }
     ],
     "parser": "parse_on3_rdb",
@@ -23119,6 +23131,10 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "year",
         "queryKey": "year"
+      },
+      {
+        "name": "sport_key",
+        "queryKey": "sportKey"
       }
     ],
     "parser": "parse_on3_rdb",
@@ -23144,6 +23160,14 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
       {
         "name": "page_size",
         "queryKey": "pageSize"
+      },
+      {
+        "name": "year",
+        "queryKey": "year"
+      },
+      {
+        "name": "sport_key",
+        "queryKey": "sportKey"
       }
     ],
     "parser": "parse_on3_rdb",
@@ -24830,6 +24854,60 @@ export const FLAT_WRAPPERS: WrapperDef[] = [
     "queryParams": [],
     "parser": "parse_mls_match",
     "returnsSchema": "native/mls_api/match"
+  },
+  {
+    "short": "match_commentary",
+    "publicName": "mls_match_commentary",
+    "flat": true,
+    "api": "mls_api",
+    "host": "https://stats-api.mlssoccer.com",
+    "scope": "universal",
+    "path": "/matches/{match_id}/commentary",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "per_page",
+        "queryKey": "per_page",
+        "default": 1000
+      },
+      {
+        "name": "page_token",
+        "queryKey": "page_token"
+      }
+    ],
+    "parser": "parse_mls_match_commentary",
+    "returnsSchema": "native/mls_api/match_commentary"
+  },
+  {
+    "short": "match_events",
+    "publicName": "mls_match_events",
+    "flat": true,
+    "api": "mls_api",
+    "host": "https://stats-api.mlssoccer.com",
+    "scope": "universal",
+    "path": "/matches/{match_id}/key_events",
+    "pathParams": [
+      {
+        "name": "match_id"
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "per_page",
+        "queryKey": "per_page",
+        "default": 1000
+      },
+      {
+        "name": "page_token",
+        "queryKey": "page_token"
+      }
+    ],
+    "parser": "parse_mls_match_events",
+    "returnsSchema": "native/mls_api/match_events"
   },
   {
     "short": "season_matches",

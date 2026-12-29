@@ -94,7 +94,7 @@ Three kinds of callables:
   standalone `sdv.<provider>.*` namespaces. `npm run codegen` prints the current
   counts.
 
-- **Release loaders** — **495 `load*` functions**, one per entry of sdv-py's
+- **Release loaders** — **612 `load*` functions**, one per entry of sdv-py's
   `releases.yaml` (see [Release dataset loaders](#release-dataset-loaders)).
 
 Every wrapper returns raw JSON by default; `{ parsed: true }` runs it through a
@@ -260,7 +260,7 @@ npm run codegen                 # then regenerate as usual
 
 ## Release dataset loaders
 
-The 495 `load*` functions read the published SportsDataverse / nflverse release
+The 612 `load*` functions read the published SportsDataverse / nflverse release
 parquet. They are generated, not hand-written:
 
 - **Source of truth:** sdv-py's `releases.yaml` (vendored verbatim to
@@ -472,7 +472,7 @@ for the wire cases the tests replay.
   `guides/live-blocks.md`).
 - **Open in StackBlitz:** `docs/src/components/OpenInStackBlitz` opens a snippet (`code=`)
   or a tutorial script (`src=`) as a Node project; the generated `package.json` pins
-  `sportsdataverse: "latest"` until 4.x is published (`// TODO(release)`).
+  the major version of `sportsdataverse` (`^<version>`, moved at each major release).
 - Every page Docusaurus compiles is MDX: `test/docs-mdx.test.js` flags bare `{`, `<`
   and unknown tags (file:line) before the build does.
 

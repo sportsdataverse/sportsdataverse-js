@@ -5,10 +5,11 @@ sidebar_position: 6
 toc_max_heading_level: 2
 ---
 
-:::danger Breaking in Unreleased
+:::danger Breaking in 5.0.0
 
 - **An error body or bare scalar on a 2xx rejects, and ESPN's "not supported" 400 is `NoDataError`** — A 2xx body of exactly `{ code, message }` with a 4xx / 5xx `code` rejects as that status would, and a bare `null`, number, string or boolean rejects with `AssetFetchError`. An error body came back as data (except ESPN's `code: 404`), as did a bare `null`, number or boolean outside ESPN. An ESPN 400 saying the resource is "not supported" is `NoDataError` (it was `InvalidParameterError`). ([changelog](/CHANGELOG#an-error-body-or-bare-scalar-on-a-2xx-rejects-and-espns-not-supported-400-is-nodataerror))
 - **Five row types of ASA, MLS and NWSL are renamed after their table** — TypeScript only; the rows do not change. `AsaPlayersGoalsAddedRow` and `AsaTeamsGoalsAddedRow` end in `SummaryRow`, `MlsApiMatchRow` is `MlsApiMatchMatchInformationRow`, `MlsApiStandingsRow` is `MlsApiStandingsEntriesRow` and `NwslApiMatchLineupsRow` is `NwslApiMatchLineupsPlayersRow`. ([changelog](/CHANGELOG#five-row-types-of-asa-mls-and-nwsl-are-renamed-after-their-table))
+- **Boolean query params read text: `"false"` is false, and other text rejects** — `{ active: "false" }` sends `false` (any non-empty text sent `true`), and text other than true, false, 1 or 0 rejects the call. ([changelog](/CHANGELOG#boolean-query-params-read-text-false-is-false-and-other-text-rejects))
 
 :::
 
@@ -39,6 +40,8 @@ Flat (non-ESPN) wrappers for the official mlssoccer.com data APIs. Host: `https:
 | `mls_content_season` / `mlsContentSeason` | `https://dapi.mlssoccer.com/v2/content/en-us/seasons/{slug}` | `slug`\* | — | `parse_mls_entity` | — |
 | `mls_content_seasons` / `mlsContentSeasons` | `https://dapi.mlssoccer.com/v2/content/en-us/seasons` | — | `competition_sportec_id` → `fields.competitionSportecId`, `sportec_id` → `fields.sportecId` | `parse_mls_api` | — |
 | `mls_match` / `mlsMatch` | `https://stats-api.mlssoccer.com/matches/{match_id}` | `match_id`\* | — | `parse_mls_match` — multi-table: `section` = `match_information` (default), `environment`, `teams`, `players`, `staff`, `referees`, `last_matches` | — |
+| `mls_match_commentary` / `mlsMatchCommentary` | `https://stats-api.mlssoccer.com/matches/{match_id}/commentary` | `match_id`\* | `per_page`, `page_token` | `parse_mls_match_commentary` — multi-table: `section` = `match_info`, `commentary` (default) | — |
+| `mls_match_events` / `mlsMatchEvents` | `https://stats-api.mlssoccer.com/matches/{match_id}/key_events` | `match_id`\* | `per_page`, `page_token` | `parse_mls_match_events` — multi-table: `section` = `match_info`, `shots`, `events` (default) | — |
 | `mls_season_matches` / `mlsSeasonMatches` | `https://stats-api.mlssoccer.com/matches/seasons/{season_id}` | `season_id`\* | `match_date_gte` → `match_date[gte]`, `match_date_lte` → `match_date[lte]`, `competition_id`, `per_page`, `sort`, `series_name` | `parse_mls_api` | — |
 | `mls_sportapi_club_players` / `mlsSportapiClubPlayers` | `https://sportapi.mlssoccer.com/api/players/byClub/{club_id}` | `club_id`\* | `culture` | `parse_mls_api` | — |
 | `mls_sportapi_clubs_by_sportec_ids` / `mlsSportapiClubsBySportecIds` | `https://sportapi.mlssoccer.com/api/clubs/bySportecIds/{ids}` | `ids`\* | — | `parse_mls_api` | — |
@@ -330,6 +333,146 @@ With `{ parsed: true }`: an object of tables, one per key below.
 | `competition_id` | character | Sportec competition id |
 
 **Row type:** `MlsApiMatchTables`, `MlsApiMatchMatchInformationRow`, `MlsApiMatchEnvironmentRow`, `MlsApiMatchTeamsRow`, `MlsApiMatchPlayersRow`, `MlsApiMatchStaffRow`, `MlsApiMatchRefereesRow`, `MlsApiMatchLastMatchesRow` (exported from the package root).
+
+### Returns — `mls_match_commentary` / `mlsMatchCommentary`
+
+With `{ parsed: true }`: an object of tables, one per key below.
+
+**`match_info`**
+
+| col_name | type | description |
+|---|---|---|
+| `competition_name` | character | Name of the competition. |
+| `competition_id` | character | Sportec competition id |
+| `match_day` | integer | Match day number within the season. |
+| `match_day_id` | character | Sportec id of the match day (MLS-DAY-...). |
+| `season` | integer | Season year |
+| `season_id` | character | Sportec season id |
+| `created` | character | When the feed last wrote this record (UTC). |
+| `match_id` | character | Sportec match id (MLS-MAT-*) |
+| `match_title` | character | Home and away team names, joined by a colon. |
+| `match_status` | character | State of the match, e.g. finalWhistle. |
+| `data_status` | character | State of the data, e.g. postmatch. |
+| `kickoff_time` | character | Actual kick-off time (UTC). |
+| `planned_kickoff_time` | character | Scheduled kick-off time (UTC). |
+| `minute_of_play` | character | Last minute played, e.g. 90+9. |
+| `result` | character | Score, home first, e.g. 3:2. |
+
+**`commentary`**
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | Id of the event in the feed, the same as in the events of mls_match_events. |
+| `event_type` | character | Kind of item, e.g. Goal, ShotAtGoal, Foul, Caution, Substitution or Lineups. |
+| `sub_type` | character | The feed's finer kind, e.g. SavedShot, OwnGoal or Yellow; null for most kinds. |
+| `game_section` | character | Period of the item: firstHalf or secondHalf in the matches read. |
+| `minute` | integer | Match minute; 45 or 90 in stoppage time, 0 before the kick-off. |
+| `stoppage_minute` | integer | Minute of stoppage time, 2 for 45+2; null outside it. |
+| `clock_seconds` | integer | Seconds on the running clock, 2700 at the start of the second half. |
+| `event_time` | character | Time of day of the item (UTC). |
+| `team_id` | character | Sportec id of the item's team: the fouling team of a foul, the conceding one of an own goal. |
+| `team_name` | character | Short name of the item's team, e.g. Miami. |
+| `team_abbreviation` | character | Three-letter code of the item's team, e.g. MIA. |
+| `player_id` | character | Sportec id of the main player: shooter, fouler, booked player, player coming on. |
+| `other_player_id` | character | Sportec id of the second player: fouled player or player going off. |
+| `commentary` | character | The sentence MLS shows for the item, in English. |
+
+**Row type:** `MlsApiMatchCommentaryTables`, `MlsApiMatchCommentaryMatchInfoRow`, `MlsApiMatchCommentaryCommentaryRow` (exported from the package root).
+
+### Returns — `mls_match_events` / `mlsMatchEvents`
+
+With `{ parsed: true }`: an object of tables, one per key below.
+
+**`match_info`**
+
+| col_name | type | description |
+|---|---|---|
+| `match_id` | character | Sportec match id (MLS-MAT-*) |
+| `game_title` | character | Home and away team names, joined by a colon. |
+| `planned_kick_off` | character | Scheduled kick-off time (UTC). |
+| `kick_off` | character | Actual kick-off time (UTC). |
+| `competition` | character | Name of the competition. |
+| `competition_id` | character | Sportec competition id |
+| `match_day` | integer | Match day number within the season. |
+| `match_day_id` | character | Sportec id of the match day (MLS-DAY-...). |
+| `season` | integer | Season year |
+| `season_id` | character | Sportec season id |
+| `creation_date` | character | When the feed last wrote this record (UTC). |
+| `match_status` | character | State of the match, e.g. finalWhistle. |
+| `data_status` | character | State of the data, e.g. postmatch. |
+| `minute_of_play` | character | Last minute played, e.g. 90+9. |
+| `result` | character | Score, home first, e.g. 3:2; a shootout's kicks are added to it. |
+| `home_team_goals` | integer | Goals of the home team, with its shootout kicks when there was one. |
+| `away_team_goals` | integer | Goals of the away team, with its shootout kicks when there was one. |
+| `home_team_id` | character | Home Sportec club id |
+| `home_team_name` | character | Home club name |
+| `away_team_id` | character | Away Sportec club id |
+| `away_team_name` | character | Away club name |
+| `game_section` | character | JSON list of the periods, each with its score, kick-off and final whistle. |
+
+**`shots`**
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | Id of the event in the feed. |
+| `game_section` | character | Period: firstHalf, secondHalf, penalty (the shootout), half or afterMatch. |
+| `minute` | integer | Match minute; 45 or 90 in stoppage time. Null in the shootout. |
+| `stoppage_minute` | integer | Minute of stoppage time, 2 for 45+2; null outside it. |
+| `event_time` | character | Time of day of the event (UTC). |
+| `side` | character | home or away: the shooting team. |
+| `team_id` | character | Sportec id of the shooting team (MLS-CLU-...). |
+| `team_name` | character | Name of the shooting team. |
+| `player_id` | character | Sportec id of the shooter (MLS-OBJ-...). |
+| `player_name` | character | Name of the shooter. |
+| `assist_player_id` | character | Sportec id of the player who set up the shot; the shot need not score. |
+| `assist_player_name` | character | Name of the player who set up the shot; the shot need not score. |
+| `second_assist_player_id` | character | Sportec id of the player who passed to the assister. |
+| `second_assist_player_name` | character | Name of the player who passed to the assister. |
+| `assist_type` | character | How the shot was set up: direct, indirect, freekick or others. |
+| `shot_type` | character | Part of the body: leftLeg, rightLeg, head or noHeader. |
+| `origin` | character | What the shot came from: Other (open play), FreeKick or Penalty. |
+| `chance_evaluation` | character | Quality of the chance: none, chance or sitter. |
+| `shot_result` | character | SuccessfulShot (a goal), SavedShot, BlockedShot, ShotWide, ShotWoodWork or OtherShot. |
+| `is_goal` | logical | Whether the shot scored. |
+| `is_penalty` | logical | Whether the shot was a penalty kick, shootout kicks included. |
+| `is_shootout` | logical | Whether the shot was a kick of the penalty shootout, which no goal total counts. |
+| `xg` | numeric | Expected goals of the shot, from the feed; null outside the MLS regular season. |
+| `x` | numeric | Meters toward the goal the team attacks: 0 is its own goal line, 105 the opponent's. |
+| `y` | numeric | Meters across the pitch, 0 to 68; higher is the attacking team's left, 34 the middle. |
+| `distance_to_goal` | numeric | Distance to the goal in meters, as the feed gives it; it can differ from x and y by a few meters. |
+| `inside_box` | logical | Whether the shot was taken inside the penalty area. |
+| `goal_mouth_y` | numeric | Meters from the middle of the goal where the ball crossed the goal line, positive to the shooter's right; null when it never got there. |
+| `goal_mouth_z` | numeric | Height in meters where the ball crossed the goal line; null when it never got there. |
+| `woodwork_location` | character | Part of the frame the ball hit: leftPost, rightPost or crossBar. |
+| `shot_speed` | numeric | Speed of the shot as the feed gives it, about 70 to 130 (it reads as km/h); mostly null. |
+| `position_x` | numeric | The feed's own x in meters, 0 to 105, on the pitch as it lies. |
+| `position_y` | numeric | The feed's own y in meters, 0 to 68, on the pitch as it lies. |
+| `result` | character | Score after a goal or at a period's end, home first, e.g. 1:0; null otherwise. |
+
+**`events`**
+
+| col_name | type | description |
+|---|---|---|
+| `event_id` | character | Id of the event in the feed. |
+| `event_type` | character | Kind of event, e.g. shot_at_goals, fouls, cards. penalties_not_successful repeats a miss already listed under penalties. |
+| `sub_type` | character | The feed's finer kind, e.g. goals on a shot that scored. |
+| `game_section` | character | Period: firstHalf, secondHalf, penalty (the shootout), half or afterMatch. |
+| `minute` | integer | Match minute; 45 or 90 in stoppage time. Null in the shootout. |
+| `stoppage_minute` | integer | Minute of stoppage time, 2 for 45+2; null outside it. |
+| `event_time` | character | Time of day of the event (UTC). |
+| `side` | character | home or away: the event's team. |
+| `team_id` | character | Sportec id of the event's team: the fouling team of a foul, the conceding one of an own goal. |
+| `team_name` | character | Name of the event's team. |
+| `player_id` | character | Sportec id of the main person: shooter, fouler, booked player or coach, player coming on. |
+| `player_name` | character | Name of the main person: shooter, fouler, booked player or coach, player coming on. |
+| `other_player_id` | character | Sportec id of the second person: assister, fouled player, player going off. |
+| `other_player_name` | character | Name of the second person: assister, fouled player, player going off. |
+| `card_color` | character | Color of a card: yellow, red or yellowRed (a second yellow). |
+| `foul_type` | character | Kind of foul: foul, handBall, lackOfSportsmanship or other. |
+| `corner_side` | character | Side of the pitch a corner was taken from: left or right. |
+| `result` | character | Score after a goal or at a period's end, home first, e.g. 1:0; null otherwise. |
+
+**Row type:** `MlsApiMatchEventsTables`, `MlsApiMatchEventsMatchInfoRow`, `MlsApiMatchEventsShotsRow`, `MlsApiMatchEventsEventsRow` (exported from the package root).
 
 ### Returns — `mls_season_matches` / `mlsSeasonMatches`
 

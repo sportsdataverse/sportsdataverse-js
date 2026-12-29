@@ -32,6 +32,19 @@ export function parse_kenpom_page(raw: any, section?: string): Record<string, Pa
 export function parse_kenpom_win_probability(raw: any, section?: string): Record<string, ParserRow[]> | ParserRow[];
 
 // @public
+export function parse_mls_match_commentary_tables(raw: unknown): {
+    match_info: ParserRow[];
+    commentary: ParserRow[];
+};
+
+// @public
+export function parse_mls_match_events_tables(raw: unknown): {
+    match_info: ParserRow[];
+    shots: ParserRow[];
+    events: ParserRow[];
+};
+
+// @public
 export function parse_mls_match_tables(raw: any): MatchTables;
 
 // @public

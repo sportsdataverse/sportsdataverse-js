@@ -742,7 +742,7 @@ function loadFlatWrappers() {
         ...(ep.legacy_short ? { legacyShort: ep.legacy_short } : {}),
         flat: true,
         api: doc.api,
-        host: ep.host ?? doc.host, // per-endpoint host override (e.g. Yahoo editorial)
+        host: ep.host ?? doc.host, // per-endpoint host override (e.g. MLS sportapi)
         scope: "universal",
         path: ep.path,
         // sdv-py `now_variant`/`now_toggle`: alternate path used when the

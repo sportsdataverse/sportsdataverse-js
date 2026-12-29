@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 41 dataset loaders for `sdv.mbb`: each reads a published
+// 55 dataset loaders for `sdv.mbb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -18,6 +18,9 @@ import type {
   LoadMbbTeamBoxscoreRow,
   LoadMbbRatingsRow,
   LoadMbbTeamAdjustmentLedgerRow,
+  LoadMbbAdjustedBreakdownsRow,
+  LoadMbbHeadCoachesRow,
+  LoadMbbAssistantCoachesRow,
   LoadMbbPlayerValueRow,
   LoadMbbRollingWindowsRow,
   LoadMbbShotsRow,
@@ -40,6 +43,10 @@ import type {
   LoadNcaaMbbTeamRostersRow,
   LoadNcaaMbbTeamIdsRow,
   LoadNcaaMbbPossessionsRow,
+  LoadNcaaMbbBlendedRatingRow,
+  LoadNcaaMbbLinescoreRow,
+  LoadNcaaMbbOfficialsRow,
+  LoadNcaaMbbTeamStatsRow,
   LoadNcaaMbbLineupsRow,
   LoadNcaaMbbMatchupStintsRow,
   LoadNcaaMbbMetricCurvesRow,
@@ -52,6 +59,13 @@ import type {
   LoadMbbTeamGroupSeasonsRow,
   LoadMbbTeamAliasesRow,
   LoadMbbPlayerAliasesRow,
+  LoadMbbNcaaTournamentGamesRow,
+  LoadMbbOfficialSeasonsRow,
+  LoadMbbGameTeamSplitsRow,
+  LoadMbbGamePlayerSplitsRow,
+  LoadMbbCoachesRow,
+  LoadMbbFuturesRow,
+  LoadMbbEventOddsRow,
 } from "../loader_rows/mbb.js";
 
 const LOAD_MBB_PBP: ReleaseLoaderDef = {"fn":"load_mbb_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_pbp/play_by_play_{season}.parquet","minSeason":2003};
@@ -213,6 +227,76 @@ const LOAD_MBB_TEAM_ADJUSTMENT_LEDGER: ReleaseLoaderDef = {"fn":"load_mbb_team_a
 export const loadMbbTeamAdjustmentLedger = seasonLoader<LoadMbbTeamAdjustmentLedgerRow>(LOAD_MBB_TEAM_ADJUSTMENT_LEDGER);
 /** snake_case alias of {@link loadMbbTeamAdjustmentLedger} (py/R parity). */
 export const load_mbb_team_adjustment_ledger = loadMbbTeamAdjustmentLedger;
+
+const LOAD_MBB_ADJUSTED_BREAKDOWNS: ReleaseLoaderDef = {"fn":"load_mbb_adjusted_breakdowns","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_adjusted_breakdowns/mbb_adjusted_breakdowns_{season}.parquet","minSeason":2005};
+
+/**
+ * Load `mbb_adjusted_breakdowns` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_adjusted_breakdowns
+ *
+ * Note: Effective field-goal percentage on both sides, offensive rebounds allowed and the share of opponents' shots that were threes, adjusted for the opponents each men's Division I team played: one row per team and season, the table mbb_adjusted_breakdowns builds. Compare teams on the _shrunk columns. A team needs 10 rated games, so finished seasons only. The rates describe a season; they are not a forecast. Season is the ending year, so 2025 is 2024-25.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2005); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2005.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadMbbAdjustedBreakdowns({ seasons: 2025 });
+ */
+export const loadMbbAdjustedBreakdowns = seasonLoader<LoadMbbAdjustedBreakdownsRow>(LOAD_MBB_ADJUSTED_BREAKDOWNS);
+/** snake_case alias of {@link loadMbbAdjustedBreakdowns} (py/R parity). */
+export const load_mbb_adjusted_breakdowns = loadMbbAdjustedBreakdowns;
+
+const LOAD_MBB_HEAD_COACHES: ReleaseLoaderDef = {"fn":"load_mbb_head_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_head_coaches/mbb_head_coaches.parquet"};
+
+/**
+ * Load `mbb_head_coaches` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_head_coaches
+ *
+ * Note: One season-less file: the head coach or coaches of every men's Division I team, 2010 to 2026, one row per coach and spell. A team that changed coaches has a row for each. For the few team seasons two people shared or no source divides (basis co_head or unresolved), the rows are official season records and can add up to more games than the team played. Some change dates, interims and names come from Wikipedia. The table is shared under CC BY-SA 4.0: credit Wikipedia and SportsDataverse, and share anything built from it under the same license. load_mbb_coaches reads ESPN's daily list instead. Season is the ending year, so 2025 is 2024-25.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadMbbHeadCoaches();
+ */
+export const loadMbbHeadCoaches = assetLoader<LoadMbbHeadCoachesRow>(LOAD_MBB_HEAD_COACHES);
+/** snake_case alias of {@link loadMbbHeadCoaches} (py/R parity). */
+export const load_mbb_head_coaches = loadMbbHeadCoaches;
+
+const LOAD_MBB_ASSISTANT_COACHES: ReleaseLoaderDef = {"fn":"load_mbb_assistant_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_assistant_coaches/mbb_assistant_coaches.parquet"};
+
+/**
+ * Load `mbb_assistant_coaches` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/mbb_assistant_coaches
+ *
+ * Note: One season-less file: assistant coaches of men's Division I teams, 2013 to 2026, as Wikipedia's team season articles list them, one row per coach, team and season. Names are as the article prints them, there is no person id, and a coach who left during the season may or may not be listed. Every row links to the exact revision it was read from. The table is shared under CC BY-SA 4.0: credit Wikipedia and SportsDataverse, and share anything built from it under the same license. Season is the ending year, so 2025 is 2024-25.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadMbbAssistantCoaches();
+ */
+export const loadMbbAssistantCoaches = assetLoader<LoadMbbAssistantCoachesRow>(LOAD_MBB_ASSISTANT_COACHES);
+/** snake_case alias of {@link loadMbbAssistantCoaches} (py/R parity). */
+export const load_mbb_assistant_coaches = loadMbbAssistantCoaches;
 
 const LOAD_MBB_PLAYER_VALUE: ReleaseLoaderDef = {"fn":"load_mbb_player_value","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mbb_player_value/mbb_player_value_{season}.parquet","minSeason":2006};
 
@@ -537,7 +621,7 @@ const LOAD_NCAA_MBB_PBP: ReleaseLoaderDef = {"fn":"load_ncaa_mbb_pbp","url":"htt
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_pbp
  *
- * Note: stats.ncaa.org did not number free throws ("1 of 2") before 2018-19: none are numbered through 2018, about 31% in 2019 and 61% to 68% since. In the 2010 file event_type holds the whole sentence on most rows and poss_num is wrong, because it was built by an older parser; leave that season out until it is rebuilt.
+ * Note: stats.ncaa.org did not number free throws ("1 of 2") before 2018-19: none are numbered through 2018, about 31% in 2019 and 61% to 68% since. In the 2010 file event_type holds the whole sentence on most rows and poss_num is wrong, because it was built by an older parser; leave that season out until it is rebuilt. Older files being rebuilt one season at a time still lack the newer columns and name five of them is_fastbreak, is_from_turnover, is_paint, is_second_chance and ft_awarded instead of fast_break, from_turnover, points_in_paint, second_chance and free_throws_awarded.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -707,6 +791,102 @@ const LOAD_NCAA_MBB_POSSESSIONS: ReleaseLoaderDef = {"fn":"load_ncaa_mbb_possess
 export const loadNcaaMbbPossessions = seasonLoader<LoadNcaaMbbPossessionsRow>(LOAD_NCAA_MBB_POSSESSIONS);
 /** snake_case alias of {@link loadNcaaMbbPossessions} (py/R parity). */
 export const load_ncaa_mbb_possessions = loadNcaaMbbPossessions;
+
+const LOAD_NCAA_MBB_BLENDED_RATING: ReleaseLoaderDef = {"fn":"load_ncaa_mbb_blended_rating","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mbb_blended_rating/ncaa_mbb_blended_rating_{season}.parquet","minSeason":2013};
+
+/**
+ * Load `ncaa_mbb_blended_rating` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_blended_rating
+ *
+ * Note: One blended rating for every men's college basketball player by season: points per 100 possessions against an average Division I player, from the box score and on-court results together, for offense, defense and both (higher is better in all three). One row per person per season, with or without a rating: has_rating is true from 1,000 possessions. person_id follows a player from season to season, with about 2 in 100 links missed; player_id and team_id are stats.ncaa.org ids, kept as text, and new every season. load_ncaa_mbb_rapm is a different rating that reads on-court results only, so don't rank the two together. Season is the ending year, so 2026 is 2025-26. The 2027 file is a snapshot of games through December 23, 2026 and is not updated daily.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2013); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2013.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadNcaaMbbBlendedRating({ seasons: 2026 });
+ */
+export const loadNcaaMbbBlendedRating = seasonLoader<LoadNcaaMbbBlendedRatingRow>(LOAD_NCAA_MBB_BLENDED_RATING);
+/** snake_case alias of {@link loadNcaaMbbBlendedRating} (py/R parity). */
+export const load_ncaa_mbb_blended_rating = loadNcaaMbbBlendedRating;
+
+const LOAD_NCAA_MBB_LINESCORE: ReleaseLoaderDef = {"fn":"load_ncaa_mbb_linescore","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mbb_linescore/ncaa_mbb_linescore_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `ncaa_mbb_linescore` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_linescore
+ *
+ * Note: Points by period from the stats.ncaa.org box score of each men's college basketball game: one row per game, team and period. final repeats on every period of a team's game, and game_date, venue and attendance on every row of the game: take one row per game and team before adding up final, and one row per game for attendance. Only games whose page tab has been captured are in the file. Season is the ending year, so 2027 is 2026-27, the first season published. The ESPN ids are cast to Int32, as in load_ncaa_mbb_team_box.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadNcaaMbbLinescore({ seasons: 2027 });
+ */
+export const loadNcaaMbbLinescore = seasonLoader<LoadNcaaMbbLinescoreRow>(LOAD_NCAA_MBB_LINESCORE);
+/** snake_case alias of {@link loadNcaaMbbLinescore} (py/R parity). */
+export const load_ncaa_mbb_linescore = loadNcaaMbbLinescore;
+
+const LOAD_NCAA_MBB_OFFICIALS: ReleaseLoaderDef = {"fn":"load_ncaa_mbb_officials","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mbb_officials/ncaa_mbb_officials_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `ncaa_mbb_officials` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_officials
+ *
+ * Note: The officials who worked each men's college basketball game, from the stats.ncaa.org officials page: one row per game and official. load_mbb_officials reads ESPN's list, which goes back further and has ESPN's own official ids. Only games whose page tab has been captured are in the file. Season is the ending year, so 2027 is 2026-27, the first season published. The ESPN ids are cast to Int32, as in load_ncaa_mbb_team_box.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadNcaaMbbOfficials({ seasons: 2027 });
+ */
+export const loadNcaaMbbOfficials = seasonLoader<LoadNcaaMbbOfficialsRow>(LOAD_NCAA_MBB_OFFICIALS);
+/** snake_case alias of {@link loadNcaaMbbOfficials} (py/R parity). */
+export const load_ncaa_mbb_officials = loadNcaaMbbOfficials;
+
+const LOAD_NCAA_MBB_TEAM_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_mbb_team_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mbb_team_stats/ncaa_mbb_team_stats_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `ncaa_mbb_team_stats` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_mbb_team_stats
+ *
+ * Note: Team statistics from the stats.ncaa.org team stats page of each men's college basketball game: one row per game, statistic and period, with both teams' values as text. The period "total" is the whole game, so filter period before adding up. Games parsed before December 26, 2026 carry their overtime rows with the overtime label ("1stOT") in stat and "total" in period, so the stat name is missing there: drop rows whose stat ends in OT until the file is rebuilt. Only games whose page tab has been captured are in the file. Season is the ending year, so 2027 is 2026-27, the first season published. The ESPN ids are cast to Int32, as in load_ncaa_mbb_team_box.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadNcaaMbbTeamStats({ seasons: 2027 });
+ */
+export const loadNcaaMbbTeamStats = seasonLoader<LoadNcaaMbbTeamStatsRow>(LOAD_NCAA_MBB_TEAM_STATS);
+/** snake_case alias of {@link loadNcaaMbbTeamStats} (py/R parity). */
+export const load_ncaa_mbb_team_stats = loadNcaaMbbTeamStats;
 
 const LOAD_NCAA_MBB_LINEUPS: ReleaseLoaderDef = {"fn":"load_ncaa_mbb_lineups","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_mbb_lineups/ncaa_mbb_lineups_{season}.parquet","minSeason":2010};
 
@@ -980,3 +1160,170 @@ const LOAD_MBB_PLAYER_ALIASES: ReleaseLoaderDef = {"fn":"load_mbb_player_aliases
 export const loadMbbPlayerAliases = assetLoader<LoadMbbPlayerAliasesRow>(LOAD_MBB_PLAYER_ALIASES);
 /** snake_case alias of {@link loadMbbPlayerAliases} (py/R parity). */
 export const load_mbb_player_aliases = loadMbbPlayerAliases;
+
+const LOAD_MBB_NCAA_TOURNAMENT_GAMES: ReleaseLoaderDef = {"fn":"load_mbb_ncaa_tournament_games","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_tournament_games/mbb_ncaa_tournament_games.parquet","idInt64":["winner_id","loser_id"]};
+
+/**
+ * Load `ncaa_tournament_games` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_tournament_games
+ *
+ * Note: One season-less file: one row per NCAA tournament game from the round of 64 on, with teams, seeds, scores and the place in the bracket. The First Four and earlier play-in games are left out. 1985 to 2026, 63 games a season; 2020 was not played.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadMbbNcaaTournamentGames();
+ */
+export const loadMbbNcaaTournamentGames = assetLoader<LoadMbbNcaaTournamentGamesRow>(LOAD_MBB_NCAA_TOURNAMENT_GAMES);
+/** snake_case alias of {@link loadMbbNcaaTournamentGames} (py/R parity). */
+export const load_mbb_ncaa_tournament_games = loadMbbNcaaTournamentGames;
+
+const LOAD_MBB_OFFICIAL_SEASONS: ReleaseLoaderDef = {"fn":"load_mbb_official_seasons","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_official_seasons/official_seasons_{season}.parquet","minSeason":2005};
+
+/**
+ * Load `espn_mens_college_basketball_official_seasons` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_official_seasons
+ *
+ * Note: One row per official and men's college season: how the regular-season games they worked were played (fouls, free throws, pace, home results), built by sportsdataverse.mbb.mbb_official_seasons. It describes the games, not the official's calls, and the officials of a game share its numbers. ESPN names the officials without an id, so official_id is null: match seasons on official_name. 2009, 2010 and the seasons before 2005 are not published: ESPN has the officials or the fouls of too few games. Season is the ending year, so 2026 is 2025-26.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2005); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2005.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadMbbOfficialSeasons({ seasons: 2026 });
+ */
+export const loadMbbOfficialSeasons = seasonLoader<LoadMbbOfficialSeasonsRow>(LOAD_MBB_OFFICIAL_SEASONS);
+/** snake_case alias of {@link loadMbbOfficialSeasons} (py/R parity). */
+export const load_mbb_official_seasons = loadMbbOfficialSeasons;
+
+const LOAD_MBB_GAME_TEAM_SPLITS: ReleaseLoaderDef = {"fn":"load_mbb_game_team_splits","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_game_team_splits/game_team_splits_{season}.parquet","minSeason":2011};
+
+/**
+ * Load `espn_mens_college_basketball_game_team_splits` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_game_team_splits
+ *
+ * Note: One row per team and men's college game, built from ESPN's play-by-play by sportsdataverse.nba.team_game_splits: transition and half court, second chances, points off turnovers, shot zones and scoring runs. A game ESPN has no plays for has no row, and seasons before 2011 are not published because their plays miss too much of the scoring. Season is the ending year, so 2026 is 2025-26.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2011); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2011.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadMbbGameTeamSplits({ seasons: 2026 });
+ */
+export const loadMbbGameTeamSplits = seasonLoader<LoadMbbGameTeamSplitsRow>(LOAD_MBB_GAME_TEAM_SPLITS);
+/** snake_case alias of {@link loadMbbGameTeamSplits} (py/R parity). */
+export const load_mbb_game_team_splits = loadMbbGameTeamSplits;
+
+const LOAD_MBB_GAME_PLAYER_SPLITS: ReleaseLoaderDef = {"fn":"load_mbb_game_player_splits","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_game_player_splits/game_player_splits_{season}.parquet","minSeason":2011};
+
+/**
+ * Load `espn_mens_college_basketball_game_player_splits` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mens_college_basketball_game_player_splits
+ *
+ * Note: One row per player and men's college game, built from ESPN's play-by-play by sportsdataverse.nba.player_game_splits: shots by zone, how many were assisted, second-chance and transition scoring, and rates per 100 possessions. A game without plays or without a box score has no row, and seasons before 2011 are not published because their plays miss too much of the scoring. Season is the ending year, so 2026 is 2025-26.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2011); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2011.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadMbbGamePlayerSplits({ seasons: 2026 });
+ */
+export const loadMbbGamePlayerSplits = seasonLoader<LoadMbbGamePlayerSplitsRow>(LOAD_MBB_GAME_PLAYER_SPLITS);
+/** snake_case alias of {@link loadMbbGamePlayerSplits} (py/R parity). */
+export const load_mbb_game_player_splits = loadMbbGamePlayerSplits;
+
+const LOAD_MBB_COACHES: ReleaseLoaderDef = {"fn":"load_mbb_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mbb_coaches/coaches_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `espn_mbb_coaches` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mbb_coaches
+ *
+ * Note: ESPN's men's college basketball head coaches as captured daily: one row per (snapshot day, coach), about 380 a day. A school can have more than one row on a day, and ESPN repeats a coach now and then, so count teams on team_id. Published from the December 21, 2026 snapshot on. Snapshots are only added to; ESPN serves no history. season is the END year like the other MBB loaders, so 2027 is the 2026-27 season and the first one published.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadMbbCoaches({ seasons: 2027 });
+ */
+export const loadMbbCoaches = seasonLoader<LoadMbbCoachesRow>(LOAD_MBB_COACHES);
+/** snake_case alias of {@link loadMbbCoaches} (py/R parity). */
+export const load_mbb_coaches = loadMbbCoaches;
+
+const LOAD_MBB_FUTURES: ReleaseLoaderDef = {"fn":"load_mbb_futures","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mbb_futures/futures_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `espn_mbb_futures` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mbb_futures
+ *
+ * Note: ESPN's men's college basketball futures board as captured daily: one row per (snapshot day, market, sportsbook, player or team). Team markets and player awards, priced by DraftKings. A market still open repeats on every as_of_date, so filter to one snapshot before counting. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. season is the END year like the other MBB loaders, so 2027 is the 2026-27 season and the first one published.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadMbbFutures({ seasons: 2027 });
+ */
+export const loadMbbFutures = seasonLoader<LoadMbbFuturesRow>(LOAD_MBB_FUTURES);
+/** snake_case alias of {@link loadMbbFutures} (py/R parity). */
+export const load_mbb_futures = loadMbbFutures;
+
+const LOAD_MBB_EVENT_ODDS: ReleaseLoaderDef = {"fn":"load_mbb_event_odds","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mbb_event_odds/event_odds_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `espn_mbb_event_odds` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_mbb_event_odds
+ *
+ * Note: ESPN's men's college basketball pregame betting lines as captured daily: one row per (snapshot day, game, sportsbook) with the moneyline, spread and total, each as opened and as it stood at the snapshot. Every line so far is DraftKings'. A game still to be played repeats on every as_of_date. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. seasons is the END year, so 2027 is the 2026-27 season and the first one published; the file has no season column.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.mbb.loadMbbEventOdds({ seasons: 2027 });
+ */
+export const loadMbbEventOdds = seasonLoader<LoadMbbEventOddsRow>(LOAD_MBB_EVENT_ODDS);
+/** snake_case alias of {@link loadMbbEventOdds} (py/R parity). */
+export const load_mbb_event_odds = loadMbbEventOdds;

@@ -45,15 +45,17 @@ export interface LoadEspnVenuesRow {
   n_neutral_games?: number | null;
   /** Null unless a curated placement needs an explanation. `String` */
   notes?: string | null;
+  /** nflverse's code for the stadium ("DEN00"), its stadium_id; null for a venue it has no code for. Two venues can share one, as ESPN has two ids for some stadiums. `String` (an id) */
+  nfl_stadium_id?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
 
 /** One row of `sdv.venues.loadGameLocations` (`game_locations`; sdv-py loader schema `load_game_locations`). */
 export interface LoadGameLocationsRow {
-  /** Game id, as the league's schedule gives it (ESPN's, or the NHL's or MLB's own). `Int64` (an id) */
+  /** Game id, as the league's schedule gives it (ESPN's, or the NHL's, MLB's or PWHL's own). `Int64` (an id) */
   game_id?: string | null;
-  /** Season, as the league's schedule numbers it (ending year for the NBA, NHL and college basketball). `Int64` */
+  /** Season, as the league's schedule numbers it (ending year for the NBA, NHL, PWHL and college basketball). `Int64` */
   season?: number | bigint | null;
   /** Season type (2 regular season, 3 postseason). `Int64` */
   season_type?: number | bigint | null;
@@ -61,15 +63,15 @@ export interface LoadGameLocationsRow {
   game_date?: Date | null;
   /** Scheduled start in UTC; null when the schedule has no date. `Datetime(time_unit='us', time_zone='UTC')` */
   start_utc?: Date | null;
-  /** Id of the team the row describes (ESPN's, or the NHL's or MLB's own). `Int64` (an id) */
+  /** Id of the team the row describes (ESPN's, or the NHL's, MLB's or PWHL's own). `Int64` (an id) */
   team_id?: string | null;
   /** The opponent's id, from the same source as team_id. `Int64` (an id) */
   opponent_id?: string | null;
   /** Whether the team is listed as the home team. `Boolean` */
   is_home?: boolean | null;
-  /** Whether the site is neutral; includes the 2020 bubbles, which ESPN lists as home games. `Boolean` */
+  /** Whether the site is neutral; includes the 2020 bubbles, which ESPN lists as home games, and the PWHL's Takeover Tour. `Boolean` */
   neutral_site?: boolean | null;
-  /** Venue of the game, a row of load_espn_venues (for MLB, the Stats API's venue id); null when unknown. `Int64` (an id) */
+  /** Venue of the game, a row of load_espn_venues (for MLB, the Stats API's venue id; for the PWHL, HockeyTech's); null when unknown. `Int64` (an id) */
   venue_id?: string | null;
   /** "schedule", or "home_venue" when the schedule named no venue. `String` */
   venue_source?: string | null;

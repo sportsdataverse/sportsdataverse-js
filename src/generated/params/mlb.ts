@@ -76,7 +76,7 @@ export type MlbGameColorTimestampsParams = RequiredParam<"game_pk", number | str
 export type MlbGameContentParams = RequiredParam<"game_pk", number | string> & MlbControls;
 
 /** Params of `mlb_game_context_metrics` (`GET https://statsapi.mlb.com/api/v1/game/{game_pk}/contextMetrics`). */
-export type MlbGameContextMetricsParams = RequiredParam<"game_pk", number | string> & OptionalParams<{ fields: number | string }> & MlbControls;
+export type MlbGameContextMetricsParams = RequiredParam<"game_pk", number | string> & OptionalParams<{ fields: number | string; timecode: number | string }> & MlbControls;
 
 /** Params of `mlb_game_guids` (`GET https://statsapi.mlb.com/api/v1/game/{game_pk}/guids`). */
 export type MlbGameGuidsParams = RequiredParam<"game_pk", number | string> & OptionalParams<{ game_mode_id: number | string; updated_since: number | string; is_pitch: number | string; is_hit: number | string; is_pickoff: number | string; hydrate: number | string; parsed_raw: number | string; fields: number | string }> & MlbControls;
@@ -145,7 +145,7 @@ export type MlbPlayContextMetricsAveragesParams = RequiredParam<"game_pk", numbe
 export type MlbScheduleParams = OptionalParams<{ sport_id: number | string; date: number | string; season: number | string; team_id: number | string; start_date: number | string; end_date: number | string; game_type: number | string; hydrate: number | string; fields: number | string }> & MlbControls;
 
 /** Params of `mlb_schedule_postseason` (`GET https://statsapi.mlb.com/api/v1/schedule/postseason`). */
-export type MlbSchedulePostseasonParams = OptionalParams<{ season: number | string; sport_id: number | string; hydrate: number | string }> & MlbControls;
+export type MlbSchedulePostseasonParams = OptionalParams<{ season: number | string; sport_id: number | string; hydrate: number | string; game_types: number | string; series_number: number | string }> & MlbControls;
 
 /** Params of `mlb_schedule_postseason_series` (`GET https://statsapi.mlb.com/api/v1/schedule/postseason/series`). */
 export type MlbSchedulePostseasonSeriesParams = OptionalParams<{ game_types: number | string; series_number: number | string; team_id: number | string; sport_id: number | string; season: number | string; fields: number | string }> & MlbControls;
@@ -223,7 +223,7 @@ export type MlbTeamsParams = OptionalParams<{ sport_id: number | string; season:
 export type MlbTeamsHistoryParams = OptionalParams<{ team_ids: number | string; start_season: number | string; end_season: number | string; fields: number | string }> & MlbControls;
 
 /** Params of `mlb_teams_stats` (`GET https://statsapi.mlb.com/api/v1/teams/stats`). */
-export type MlbTeamsStatsParams = OptionalParams<{ season: number | string; sport_ids: number | string; stat_group: number | string; game_type: number | string; stats: number | string; order: number | string; sort_stat: number | string; fields: number | string }> & MlbControls;
+export type MlbTeamsStatsParams = OptionalParams<{ season: number | string; sport_ids: number | string; stat_group: number | string; game_type: number | string; stats: number | string; order: number | string; sort_stat: number | string; fields: number | string; sit_codes: number | string }> & MlbControls;
 
 /** Params of `mlb_teams_stats_leaders` (`GET https://statsapi.mlb.com/api/v1/teams/stats/leaders`). */
 export type MlbTeamsStatsLeadersParams = OptionalParams<{ leader_categories: number | string; sit_codes: number | string; game_types: number | string; stat_group: number | string; season: number | string; league_ids: number | string; start_date: number | string; end_date: number | string; sport_id: number | string; hydrate: number | string; limit: number | string; fields: number | string }> & MlbControls;
@@ -232,13 +232,13 @@ export type MlbTeamsStatsLeadersParams = OptionalParams<{ leader_categories: num
 export type MlbUmpireGamesParams = RequiredParam<"umpire_id", number | string> & OptionalParams<{ season: number | string; hydrate: number | string; fields: number | string }> & MlbControls;
 
 /** Params of `mlb_umpires` (`GET https://statsapi.mlb.com/api/v1/jobs/umpires`). */
-export type MlbUmpiresParams = NoParams & MlbControls;
+export type MlbUmpiresParams = OptionalParams<{ sport_id: number | string; date: number | string }> & MlbControls;
 
 /** Params of `mlb_venue` (`GET https://statsapi.mlb.com/api/v1/venues/{venue_id}`). */
 export type MlbVenueParams = RequiredParam<"venue_id", number | string> & OptionalParams<{ season: number | string; hydrate: number | string }> & MlbControls;
 
 /** Params of `mlb_venues` (`GET https://statsapi.mlb.com/api/v1/venues`). */
-export type MlbVenuesParams = OptionalParams<{ season: number | string; sport_ids: number | string | ReadonlyArray<number | string>; hydrate: number | string }> & MlbControls;
+export type MlbVenuesParams = OptionalParams<{ season: number | string; sport_ids: number | string | ReadonlyArray<number | string>; hydrate: number | string; venue_ids: number | string | ReadonlyArray<number | string> }> & MlbControls;
 
 /** Params of `mlb_win_probability` (`GET https://statsapi.mlb.com/api/v1/game/{game_pk}/winProbability`). */
-export type MlbWinProbabilityParams = RequiredParam<"game_pk", number | string> & OptionalParams<{ fields: number | string }> & MlbControls;
+export type MlbWinProbabilityParams = RequiredParam<"game_pk", number | string> & OptionalParams<{ fields: number | string; timecode: number | string }> & MlbControls;
