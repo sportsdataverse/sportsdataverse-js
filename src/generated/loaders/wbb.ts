@@ -2,7 +2,7 @@
 // Run `npm run codegen` to regenerate from tools/codegen/endpoints/releases.yaml
 // (vendored verbatim from sportsdataverse-py).
 //
-// 40 dataset loaders for `sdv.wbb`: each reads a published
+// 53 dataset loaders for `sdv.wbb`: each reads a published
 // SportsDataverse release asset (parquet) through src/core/releases.ts.
 
 import {
@@ -18,6 +18,9 @@ import type {
   LoadWbbTeamBoxscoreRow,
   LoadWbbRatingsRow,
   LoadWbbTeamAdjustmentLedgerRow,
+  LoadWbbAdjustedBreakdownsRow,
+  LoadWbbHeadCoachesRow,
+  LoadWbbAssistantCoachesRow,
   LoadWbbPlayerValueRow,
   LoadWbbRollingWindowsRow,
   LoadWbbGameRostersRow,
@@ -40,6 +43,10 @@ import type {
   LoadNcaaWbbTeamRostersRow,
   LoadNcaaWbbTeamIdsRow,
   LoadNcaaWbbPossessionsRow,
+  LoadNcaaWbbBlendedRatingRow,
+  LoadNcaaWbbLinescoreRow,
+  LoadNcaaWbbOfficialsRow,
+  LoadNcaaWbbTeamStatsRow,
   LoadNcaaWbbLineupsRow,
   LoadNcaaWbbMatchupStintsRow,
   LoadNcaaWbbMetricCurvesRow,
@@ -51,6 +58,12 @@ import type {
   LoadWbbTeamGroupSeasonsRow,
   LoadWbbTeamAliasesRow,
   LoadWbbPlayerAliasesRow,
+  LoadWbbNcaaTournamentGamesRow,
+  LoadWbbOfficialSeasonsRow,
+  LoadWbbGameTeamSplitsRow,
+  LoadWbbGamePlayerSplitsRow,
+  LoadWbbCoachesRow,
+  LoadWbbEventOddsRow,
 } from "../loader_rows/wbb.js";
 
 const LOAD_WBB_PBP: ReleaseLoaderDef = {"fn":"load_wbb_pbp","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_pbp/play_by_play_{season}.parquet","minSeason":2004};
@@ -216,6 +229,76 @@ const LOAD_WBB_TEAM_ADJUSTMENT_LEDGER: ReleaseLoaderDef = {"fn":"load_wbb_team_a
 export const loadWbbTeamAdjustmentLedger = seasonLoader<LoadWbbTeamAdjustmentLedgerRow>(LOAD_WBB_TEAM_ADJUSTMENT_LEDGER);
 /** snake_case alias of {@link loadWbbTeamAdjustmentLedger} (py/R parity). */
 export const load_wbb_team_adjustment_ledger = loadWbbTeamAdjustmentLedger;
+
+const LOAD_WBB_ADJUSTED_BREAKDOWNS: ReleaseLoaderDef = {"fn":"load_wbb_adjusted_breakdowns","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wbb_adjusted_breakdowns/wbb_adjusted_breakdowns_{season}.parquet","minSeason":2017};
+
+/**
+ * Load `wbb_adjusted_breakdowns` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wbb_adjusted_breakdowns
+ *
+ * Note: Effective field-goal and offensive rebound percentage on both sides, and the share of opponents' shots that were threes, adjusted for the opponents each women's Division I team played: one row per team and season, the table wbb_adjusted_breakdowns builds. Compare teams on the _shrunk columns. A team needs 10 rated games, so finished seasons only. The rates describe a season; they are not a forecast. Season is the ending year, so 2025 is 2024-25. Seasons before 2017 are left out, because ESPN has a team box for only a third of the games or fewer.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2017); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2017.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadWbbAdjustedBreakdowns({ seasons: 2025 });
+ */
+export const loadWbbAdjustedBreakdowns = seasonLoader<LoadWbbAdjustedBreakdownsRow>(LOAD_WBB_ADJUSTED_BREAKDOWNS);
+/** snake_case alias of {@link loadWbbAdjustedBreakdowns} (py/R parity). */
+export const load_wbb_adjusted_breakdowns = loadWbbAdjustedBreakdowns;
+
+const LOAD_WBB_HEAD_COACHES: ReleaseLoaderDef = {"fn":"load_wbb_head_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wbb_head_coaches/wbb_head_coaches.parquet"};
+
+/**
+ * Load `wbb_head_coaches` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wbb_head_coaches
+ *
+ * Note: One season-less file: the head coach or coaches of every women's Division I team, 2011 to 2026, one row per coach and spell. A team that changed coaches has a row for each. For the few team seasons two people shared or no source divides (basis co_head or unresolved), the rows are official season records and can add up to more games than the team played. Some change dates, interims and names come from Wikipedia. The table is shared under CC BY-SA 4.0: credit Wikipedia and SportsDataverse, and share anything built from it under the same license. load_wbb_coaches reads ESPN's daily list instead. Season is the ending year, so 2025 is 2024-25.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadWbbHeadCoaches();
+ */
+export const loadWbbHeadCoaches = assetLoader<LoadWbbHeadCoachesRow>(LOAD_WBB_HEAD_COACHES);
+/** snake_case alias of {@link loadWbbHeadCoaches} (py/R parity). */
+export const load_wbb_head_coaches = loadWbbHeadCoaches;
+
+const LOAD_WBB_ASSISTANT_COACHES: ReleaseLoaderDef = {"fn":"load_wbb_assistant_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wbb_assistant_coaches/wbb_assistant_coaches.parquet"};
+
+/**
+ * Load `wbb_assistant_coaches` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/wbb_assistant_coaches
+ *
+ * Note: One season-less file: assistant coaches of women's Division I teams, 2024 to 2026, as Wikipedia's team season articles list them, one row per coach, team and season. 2026 has 314 of 363 teams, because the others have no article for that season. Names are as the article prints them, there is no person id, and a coach who left during the season may or may not be listed. Every row links to the exact revision it was read from. The table is shared under CC BY-SA 4.0: credit Wikipedia and SportsDataverse, and share anything built from it under the same license. Season is the ending year, so 2025 is 2024-25.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadWbbAssistantCoaches();
+ */
+export const loadWbbAssistantCoaches = assetLoader<LoadWbbAssistantCoachesRow>(LOAD_WBB_ASSISTANT_COACHES);
+/** snake_case alias of {@link loadWbbAssistantCoaches} (py/R parity). */
+export const load_wbb_assistant_coaches = loadWbbAssistantCoaches;
 
 const LOAD_WBB_PLAYER_VALUE: ReleaseLoaderDef = {"fn":"load_wbb_player_value","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/wbb_player_value/wbb_player_value_{season}.parquet","minSeason":2014};
 
@@ -536,7 +619,7 @@ const LOAD_NCAA_WBB_PBP: ReleaseLoaderDef = {"fn":"load_ncaa_wbb_pbp","url":"htt
  *
  * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_wbb_pbp
  *
- * Note: stats.ncaa.org did not number free throws ("1 of 2") before 2018-19: none are numbered through 2018, about 29% in 2019 and 57% to 65% since. In the 2010 file event_type holds the whole sentence on most rows and poss_num is wrong, because it was built by an older parser; leave that season out until it is rebuilt.
+ * Note: stats.ncaa.org did not number free throws ("1 of 2") before 2018-19: none are numbered through 2018, about 29% in 2019 and 57% to 65% since. In the 2010 file event_type holds the whole sentence on most rows and poss_num is wrong, because it was built by an older parser; leave that season out until it is rebuilt. Older files being rebuilt one season at a time still lack the newer columns and name five of them is_fastbreak, is_from_turnover, is_paint, is_second_chance and ft_awarded instead of fast_break, from_turnover, points_in_paint, second_chance and free_throws_awarded.
  *
  * @param opts.seasons - a season or a list of seasons (>= 2010); one with no published asset is skipped with a warning.
  * @param opts.columns - read only these columns (default: all).
@@ -706,6 +789,102 @@ const LOAD_NCAA_WBB_POSSESSIONS: ReleaseLoaderDef = {"fn":"load_ncaa_wbb_possess
 export const loadNcaaWbbPossessions = seasonLoader<LoadNcaaWbbPossessionsRow>(LOAD_NCAA_WBB_POSSESSIONS);
 /** snake_case alias of {@link loadNcaaWbbPossessions} (py/R parity). */
 export const load_ncaa_wbb_possessions = loadNcaaWbbPossessions;
+
+const LOAD_NCAA_WBB_BLENDED_RATING: ReleaseLoaderDef = {"fn":"load_ncaa_wbb_blended_rating","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_blended_rating/ncaa_wbb_blended_rating_{season}.parquet","minSeason":2013};
+
+/**
+ * Load `ncaa_wbb_blended_rating` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_wbb_blended_rating
+ *
+ * Note: One blended rating for every women's college basketball player by season: points per 100 possessions against an average Division I player, from the box score and on-court results together, for offense, defense and both (higher is better in all three). One row per person per season, with or without a rating: has_rating is true from 1,000 possessions. person_id follows a player from season to season, with about 2 in 100 links missed; player_id and team_id are stats.ncaa.org ids, kept as text, and new every season. load_ncaa_wbb_rapm is a different rating that reads on-court results only, so don't rank the two together. Season is the ending year, so 2026 is 2025-26. The 2027 file is a snapshot of games through December 23, 2026 and is not updated daily.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2013); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2013.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadNcaaWbbBlendedRating({ seasons: 2026 });
+ */
+export const loadNcaaWbbBlendedRating = seasonLoader<LoadNcaaWbbBlendedRatingRow>(LOAD_NCAA_WBB_BLENDED_RATING);
+/** snake_case alias of {@link loadNcaaWbbBlendedRating} (py/R parity). */
+export const load_ncaa_wbb_blended_rating = loadNcaaWbbBlendedRating;
+
+const LOAD_NCAA_WBB_LINESCORE: ReleaseLoaderDef = {"fn":"load_ncaa_wbb_linescore","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_linescore/ncaa_wbb_linescore_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `ncaa_wbb_linescore` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_wbb_linescore
+ *
+ * Note: Points by period from the stats.ncaa.org box score of each women's college basketball game: one row per game, team and period. final repeats on every period of a team's game, and game_date, venue and attendance on every row of the game: take one row per game and team before adding up final, and one row per game for attendance. Only games whose page tab has been captured are in the file. Season is the ending year, so 2027 is 2026-27, the first season published. The ESPN ids are cast to Int32, as in load_ncaa_wbb_team_box.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadNcaaWbbLinescore({ seasons: 2027 });
+ */
+export const loadNcaaWbbLinescore = seasonLoader<LoadNcaaWbbLinescoreRow>(LOAD_NCAA_WBB_LINESCORE);
+/** snake_case alias of {@link loadNcaaWbbLinescore} (py/R parity). */
+export const load_ncaa_wbb_linescore = loadNcaaWbbLinescore;
+
+const LOAD_NCAA_WBB_OFFICIALS: ReleaseLoaderDef = {"fn":"load_ncaa_wbb_officials","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_officials/ncaa_wbb_officials_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `ncaa_wbb_officials` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_wbb_officials
+ *
+ * Note: The officials who worked each women's college basketball game, from the stats.ncaa.org officials page: one row per game and official. load_wbb_officials reads ESPN's list, which goes back further and has ESPN's own official ids. Only games whose page tab has been captured are in the file. Season is the ending year, so 2027 is 2026-27, the first season published. The ESPN ids are cast to Int32, as in load_ncaa_wbb_team_box.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadNcaaWbbOfficials({ seasons: 2027 });
+ */
+export const loadNcaaWbbOfficials = seasonLoader<LoadNcaaWbbOfficialsRow>(LOAD_NCAA_WBB_OFFICIALS);
+/** snake_case alias of {@link loadNcaaWbbOfficials} (py/R parity). */
+export const load_ncaa_wbb_officials = loadNcaaWbbOfficials;
+
+const LOAD_NCAA_WBB_TEAM_STATS: ReleaseLoaderDef = {"fn":"load_ncaa_wbb_team_stats","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_team_stats/ncaa_wbb_team_stats_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `ncaa_wbb_team_stats` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_wbb_team_stats
+ *
+ * Note: Team statistics from the stats.ncaa.org team stats page of each women's college basketball game: one row per game, statistic and period, with both teams' values as text. The period "total" is the whole game, so filter period before adding up. Games parsed before December 26, 2026 carry their overtime rows with the overtime label ("1stOT") in stat and "total" in period, so the stat name is missing there: drop rows whose stat ends in OT until the file is rebuilt. Only games whose page tab has been captured are in the file. Season is the ending year, so 2027 is 2026-27, the first season published. The ESPN ids are cast to Int32, as in load_ncaa_wbb_team_box.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadNcaaWbbTeamStats({ seasons: 2027 });
+ */
+export const loadNcaaWbbTeamStats = seasonLoader<LoadNcaaWbbTeamStatsRow>(LOAD_NCAA_WBB_TEAM_STATS);
+/** snake_case alias of {@link loadNcaaWbbTeamStats} (py/R parity). */
+export const load_ncaa_wbb_team_stats = loadNcaaWbbTeamStats;
 
 const LOAD_NCAA_WBB_LINEUPS: ReleaseLoaderDef = {"fn":"load_ncaa_wbb_lineups","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_wbb_lineups/ncaa_wbb_lineups_{season}.parquet","minSeason":2010};
 
@@ -957,3 +1136,146 @@ const LOAD_WBB_PLAYER_ALIASES: ReleaseLoaderDef = {"fn":"load_wbb_player_aliases
 export const loadWbbPlayerAliases = assetLoader<LoadWbbPlayerAliasesRow>(LOAD_WBB_PLAYER_ALIASES);
 /** snake_case alias of {@link loadWbbPlayerAliases} (py/R parity). */
 export const load_wbb_player_aliases = loadWbbPlayerAliases;
+
+const LOAD_WBB_NCAA_TOURNAMENT_GAMES: ReleaseLoaderDef = {"fn":"load_wbb_ncaa_tournament_games","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/ncaa_tournament_games/wbb_ncaa_tournament_games.parquet","idInt64":["winner_id","loser_id"]};
+
+/**
+ * Load `ncaa_tournament_games` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/ncaa_tournament_games
+ *
+ * Note: One season-less file: one row per NCAA tournament game from the first full round on, with teams, seeds, scores and the place in the bracket. The First Four and earlier play-in games are left out. 1982 to 2026; 2020 was not played. The field grew from 32 teams (1982) to 40 (1986), 48 (1989) and 64 (1994), so earlier seasons hold fewer games: 31, 39 and 47 against 63. The 1983 opening round is left out too.
+ *
+ * @param opts - optional `columns` / `timeoutMs`.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process). An absent asset returns no rows with a warning.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadWbbNcaaTournamentGames();
+ */
+export const loadWbbNcaaTournamentGames = assetLoader<LoadWbbNcaaTournamentGamesRow>(LOAD_WBB_NCAA_TOURNAMENT_GAMES);
+/** snake_case alias of {@link loadWbbNcaaTournamentGames} (py/R parity). */
+export const load_wbb_ncaa_tournament_games = loadWbbNcaaTournamentGames;
+
+const LOAD_WBB_OFFICIAL_SEASONS: ReleaseLoaderDef = {"fn":"load_wbb_official_seasons","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_official_seasons/official_seasons_{season}.parquet","minSeason":2020};
+
+/**
+ * Load `espn_womens_college_basketball_official_seasons` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_womens_college_basketball_official_seasons
+ *
+ * Note: One row per official and women's college season: how the regular-season games they worked were played (fouls, free throws, pace, home results), built by sportsdataverse.wbb.wbb_official_seasons. It describes the games, not the official's calls, and the officials of a game share its numbers. official_id is ESPN's; a few officials have two ids, so match seasons on official_name. Seasons before 2020 are not published: ESPN names the officials of too few games. Season is the ending year, so 2026 is 2025-26.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2020); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2020.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadWbbOfficialSeasons({ seasons: 2026 });
+ */
+export const loadWbbOfficialSeasons = seasonLoader<LoadWbbOfficialSeasonsRow>(LOAD_WBB_OFFICIAL_SEASONS);
+/** snake_case alias of {@link loadWbbOfficialSeasons} (py/R parity). */
+export const load_wbb_official_seasons = loadWbbOfficialSeasons;
+
+const LOAD_WBB_GAME_TEAM_SPLITS: ReleaseLoaderDef = {"fn":"load_wbb_game_team_splits","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_game_team_splits/game_team_splits_{season}.parquet","minSeason":2012};
+
+/**
+ * Load `espn_womens_college_basketball_game_team_splits` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_womens_college_basketball_game_team_splits
+ *
+ * Note: One row per team and women's college game, built from ESPN's play-by-play by sportsdataverse.nba.team_game_splits: transition and half court, second chances, points off turnovers, shot zones and scoring runs. A game ESPN has no plays for has no row, and seasons before 2012 are not published because their plays miss too much of the scoring. 2015 is left out too, for the same reason, and before 2020 ESPN has plays for under a third of the games. Season is the ending year, so 2026 is 2025-26.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2012); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2012.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadWbbGameTeamSplits({ seasons: 2026 });
+ */
+export const loadWbbGameTeamSplits = seasonLoader<LoadWbbGameTeamSplitsRow>(LOAD_WBB_GAME_TEAM_SPLITS);
+/** snake_case alias of {@link loadWbbGameTeamSplits} (py/R parity). */
+export const load_wbb_game_team_splits = loadWbbGameTeamSplits;
+
+const LOAD_WBB_GAME_PLAYER_SPLITS: ReleaseLoaderDef = {"fn":"load_wbb_game_player_splits","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_womens_college_basketball_game_player_splits/game_player_splits_{season}.parquet","minSeason":2012};
+
+/**
+ * Load `espn_womens_college_basketball_game_player_splits` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_womens_college_basketball_game_player_splits
+ *
+ * Note: One row per player and women's college game, built from ESPN's play-by-play by sportsdataverse.nba.player_game_splits: shots by zone, how many were assisted, second-chance and transition scoring, and rates per 100 possessions. A game without plays or without a box score has no row, and seasons before 2012 are not published because their plays miss too much of the scoring. 2015 is left out too, for the same reason, and before 2020 ESPN has plays for under a third of the games. Season is the ending year, so 2026 is 2025-26.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2012); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2012.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadWbbGamePlayerSplits({ seasons: 2026 });
+ */
+export const loadWbbGamePlayerSplits = seasonLoader<LoadWbbGamePlayerSplitsRow>(LOAD_WBB_GAME_PLAYER_SPLITS);
+/** snake_case alias of {@link loadWbbGamePlayerSplits} (py/R parity). */
+export const load_wbb_game_player_splits = loadWbbGamePlayerSplits;
+
+const LOAD_WBB_COACHES: ReleaseLoaderDef = {"fn":"load_wbb_coaches","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wbb_coaches/coaches_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `espn_wbb_coaches` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wbb_coaches
+ *
+ * Note: ESPN's women's college basketball head coaches as captured daily: one row per (snapshot day, coach), about 380 a day. A school can have more than one row on a day, and ESPN repeats a coach now and then, so count teams on team_id. Published from the December 21, 2026 snapshot on. Snapshots are only added to; ESPN serves no history. season is the END year like the other WBB loaders, so 2027 is the 2026-27 season and the first one published.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadWbbCoaches({ seasons: 2027 });
+ */
+export const loadWbbCoaches = seasonLoader<LoadWbbCoachesRow>(LOAD_WBB_COACHES);
+/** snake_case alias of {@link loadWbbCoaches} (py/R parity). */
+export const load_wbb_coaches = loadWbbCoaches;
+
+const LOAD_WBB_EVENT_ODDS: ReleaseLoaderDef = {"fn":"load_wbb_event_odds","url":"https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wbb_event_odds/event_odds_{season}.parquet","minSeason":2027};
+
+/**
+ * Load `espn_wbb_event_odds` (sportsdataverse-data releases).
+ *
+ * Source: https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_wbb_event_odds
+ *
+ * Note: ESPN's women's college basketball pregame betting lines as captured daily: one row per (snapshot day, game, sportsbook) with the moneyline, spread and total, each as opened and as it stood at the snapshot. Every line so far is DraftKings'. A game still to be played repeats on every as_of_date. Only 11 games are published so far, all on December 16. Snapshots start on December 16, 2026 and are only added to: ESPN serves no history. seasons is the END year, so 2027 is the 2026-27 season and the first one published; the file has no season column.
+ *
+ * @param opts.seasons - a season or a list of seasons (>= 2027); one with no published asset is skipped with a warning.
+ * @param opts.columns - read only these columns (default: all).
+ * @param opts.format - `"rows"` (default) or `"columns"` (`{ [column]: values[] }`, ~4x lighter).
+ * @param opts.maxCells - size guard (rows × leaf columns); default scales with the heap, `Infinity` disables.
+ * @param opts.timeoutMs - download timeout in ms (default 300000).
+ * @returns One plain object per row (or column arrays with `format: "columns"`). Id columns (`id`, `*_id`, `*_ids`, `game_pk`, `athlete_id_1`, `id_play`, `playerId`, `start.team.id`, …) of integers are exact decimal strings whatever their stored width (INT32, INT64 or DOUBLE); other INT64 columns are numbers when every value is a safe integer, else BigInt (one warning per column per process).
+ * @throws SeasonNotFoundError if a season is below 2027.
+ * @throws SdvError if the data is over `maxCells` (checked before decoding).
+ * @throws AssetFetchError if a download fails (never reported as an empty season).
+ * @example await sdv.wbb.loadWbbEventOdds({ seasons: 2027 });
+ */
+export const loadWbbEventOdds = seasonLoader<LoadWbbEventOddsRow>(LOAD_WBB_EVENT_ODDS);
+/** snake_case alias of {@link loadWbbEventOdds} (py/R parity). */
+export const load_wbb_event_odds = loadWbbEventOdds;

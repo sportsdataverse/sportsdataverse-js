@@ -133,6 +133,15 @@ _Mirrors sdv-py_
 - The `league` param of a `league_param` family (`soccer`, `cricket`, `lacrosse`, `golf`) documents where a valid slug comes from (sdv-py's new `slug_doc:` in `leagues.yaml`), in its `@param params.league` TSDoc and the reference-page param table. The param keeps its JS meaning: an override of the league's default slug.
 - `tools/codegen/see-also.mjs` ports sdv-py's checks: a `related` sibling must be another endpoint, carry a one-line note and list this endpoint back, and neither side may be deprecated; a `deprecated` block takes only `replacement` / `note`, and its replacement must be another endpoint that is not deprecated itself; `slug_doc` is required for, and only for, a `league_param` family. Each fails codegen with sdv-py's wording.
 
+#### Vendor sync to sportsdataverse-py `22e0d82e80` (fixes the weekly vendor sync, #170)
+
+- The vendored sdv-py codegen YAML, returns schemas and `releases.yaml` follow sportsdataverse-py@22e0d82e802a3c459563a4f01de827145c26b249 (was 4a8bc29cd5ca). No function, parameter or loader is removed.
+- 117 new release loaders with row types (612 in all): 22 nba, 19 nfl, 19 nhl, 14 mbb, 13 wbb, 12 wnba, 11 mlb and 7 cfb. Among them are ESPN's NFL play-by-play (`load_nfl_espn_pbp`, 2002 onward), game stints, lineup units, on/off and player and team splits for the NBA and WNBA, college adjusted breakdowns and coaches, NHL EDGE season tables, player props and futures, event odds, injuries, transactions and officials.
+- `mls_match_events` and `mls_match_commentary` / `mlsMatchEvents` and `mlsMatchCommentary`: one MLS match's key events (shots with location and xG, fouls, cards, substitutions) and its text commentary. With `{ parsed: true }` they return every event or commentary item; `section: 'shots'` and `section: 'match_info'` return the other tables. The `parse_mls_match_events_tables` and `parse_mls_match_commentary_tables` exports of `sportsdataverse/parsers` return them all. MLS's terms allow personal, noncommercial use and forbid building a database from it.
+- New optional parameters: `game_types` and `series_number` on `mlb_schedule_postseason`, `timecode` on `mlb_game_context_metrics` and `mlb_win_probability`, `venue_ids` on `mlb_venues`, `sport_id` and `date` on `mlb_umpires`, `sit_codes` on `mlb_teams_stats`, and `sport_key`, `year` or `abr` on eight On3 draft and NIL endpoints.
+- Loader row types follow the published files. `LoadNcaaMbbPbpRow` and `LoadNcaaWbbPbpRow` lose seven columns (`assist_player`, `ft_awarded`, `is_fastbreak`, `is_from_turnover`, `is_paint`, `is_second_chance`, `turnover_type`), and the air-yards columns of `LoadNflAdvPlayerUsageRow` and `LoadNflAdvPositionGroupUsageRow` are numbers (they were `unknown`). Other rows only gain columns.
+- `load_game_locations` takes `league: 'pwhl'` as well, the ninth league it publishes.
+
 #### Vendor sync to sportsdataverse-py `4a8bc29cd5` (sdv-py #1800, #1808, #1858, #1879, #1880, #1881, #1891, #1902, #1912, #1919)
 
 - The vendored sdv-py codegen YAML, returns schemas and `releases.yaml` follow sportsdataverse-py@4a8bc29cd5ca9ee38d16bfec758a5428505e203d (was 3fa88e8fe803). The JS-owned schemas for the three Yahoo tennis endpoints are gone: sdv-py's match the real responses.
@@ -238,6 +247,10 @@ _Mirrors sdv-py_
 
 ### Deprecated
 
+#### Two Yahoo queries that no longer answer (mirrors sdv-py)
+
+- `yahoo_common_pills` (HTTP 404) and `yahoo_consensus_rankings_php` (HTTP 400) are deprecated: each warns once. No replacement is known.
+
 #### The Yahoo scoreboard and box score on the retired feed
 
 - `yahoo_scores_scoreboard` and `yahoo_scores_boxscore` are marked deprecated, like `yahoo_editorial_*` on the same feed: Yahoo switched it off on 2026-11-20 and every league answers 404. Use `yahoo_scoreboard_game` for one game's score, with the ids from `yahoo_league_game_ids_by_date`. The raw `yahoo_playbook_boxscore` payload has up to 12 headline stats a player; Yahoo no longer serves the full box. The playground preset for the feed is gone, and the playground now shows a deprecated endpoint's notice above its call.
@@ -263,6 +276,8 @@ _Mirrors sdv-py_
 
 ### Fixed
 
+- **MLB:** `mlb_pbp`, `mlb_draft`, `mlb_game_content`, `mlb_game_context_metrics` and `mlb_meta` return rows with `{ parsed: true }`; they returned `[]`. `mlb_pbp` is one row per pitch, pickoff throw, substitution or other event, with the count, outs and runners before it, and the same columns for every level and season. The parsers are ports of sdv-py's.
+- **Yahoo:** `yahoo_playbook_league_odds({ league: 'ncaaf', parsed: true })` returns one row per game; it returned one row with every game in a single JSON cell.
 - **HockeyTech:** goalie-change rows name the goalie going out in the new columns `goalie_out_id`, `goalie_out_first` and `goalie_out_last` (mirrors sdv-py #1889).
 - **HockeyTech:** `HOCKEYTECH_LEAGUES[league].otPeriodLength` is right for three leagues (mirrors sdv-py): 300 seconds for `pwhl` (was 600), 420 for `echl` (was 300) and 600 for `bchl` (was 300). `stripJsonp` drops a trailing `;`.
 - **stats.nba.com / stats.wnba.com:** `playergamelogs` and `teamgamelogs` send the opponent filter as `OpponentTeamID`, the API's name for it (mirrors sdv-py #1919); they sent `OppTeamID`.

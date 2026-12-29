@@ -166,14 +166,14 @@ Output of `node examples/13_discover_and_utilities.mjs` (offline, against the co
 ## Largest namespaces (functionCount)
 | namespace | functions |
 | --------- | --------- |
-| sdv.mlb   | 448       |
-| sdv.nba   | 386       |
-| sdv.nhl   | 374       |
-| sdv.nfl   | 357       |
-| sdv.wnba  | 343       |
-| sdv.cfb   | 292       |
-| sdv.mbb   | 264       |
-| sdv.wbb   | 231       |
+| sdv.mlb   | 459       |
+| sdv.nba   | 408       |
+| sdv.nhl   | 393       |
+| sdv.nfl   | 376       |
+| sdv.wnba  | 355       |
+| sdv.cfb   | 299       |
+| sdv.mbb   | 278       |
+| sdv.wbb   | 244       |
 | sdv.yahoo | 214       |
 | sdv.cbs   | 180       |
 (64 rows, first 10 shown)
@@ -198,7 +198,7 @@ Output of `node examples/13_discover_and_utilities.mjs` (offline, against the co
 | -- | ------------ | -------------- | ------ | -------------- |
 | 2  | BOS          | Boston Celtics | 008348 | boston-celtics |
 (1 rows, all shown)
-PARSERS: 137 flat parsers registered; parseEndpoint('espn', 'scoreboard', raw) → 10 rows, 50 columns
+PARSERS: 145 flat parsers registered; parseEndpoint('espn', 'scoreboard', raw) → 10 rows, 50 columns
 
 ## parseEndpoint("espn", "scoreboard", raw) on a saved payload
 | game_id   | short_name | status_type_description | home_score | away_score |

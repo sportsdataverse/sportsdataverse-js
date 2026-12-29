@@ -19,23 +19,23 @@ export interface LoadCfbPbpRow {
   pos_team?: string | null;
   /** Team id of the defense on the play. `Int64` (an id) */
   def_pos_team_id?: string | null;
-  /** Team name on defense at the start of the play. `String` */
+  /** Name of the team on defense at the start of the play. `String` */
   def_pos_team?: string | null;
   /** Score for the team in possession at the start of the play. `Int64` */
   pos_team_score?: number | bigint | null;
   /** Score for the defensive team at the start of the play. `Int64` */
   def_pos_team_score?: number | bigint | null;
-  /** Half indicator (1 or 2). `Int64` */
+  /** Half of the game: 1 or 2. Overtime counts as 2. `Int64` */
   half?: number | bigint | null;
   /** Period (quarter) number. `Int64` */
   period?: number | bigint | null;
-  /** Down of the play (1-4). `Int64` */
+  /** Down of the play, 1 to 4; 0 or -1 on plays without a down, such as kickoffs. `Int64` */
   down?: number | bigint | null;
   /** Yards to gain for a first down (or to the goal line in goal-to-go situations). `Int64` */
   distance?: number | bigint | null;
   /** Expected Points Added on the play (cfbfastR EPA model output). `Float64` */
   EPA?: number | null;
-  /** Win Probability Added on the play (cfbfastR WP model output). `Float64` */
+  /** Win probability added on the play for the team in possession, from the SportsDataverse model. `Float64` */
   wpa?: number | null;
   /** Win probability for the possession team before the play (0-1). `Float64` */
   wp_before?: number | null;
@@ -63,9 +63,9 @@ export interface LoadCfbPbpRow {
   firstD_by_yards?: boolean | null;
   /** EPA for the defensive team on the play (sign-flipped offense EPA). `Float64` */
   def_EPA?: number | null;
-  /** Binary flag for a red-zone play (yards_to_goal <= 20). `Boolean` */
+  /** True when the play started 20 yards or fewer from the opponent's end zone. `Boolean` */
   rz_play?: boolean | null;
-  /** Binary flag for a scoring opportunity (yards_to_goal <= 40). `Boolean` */
+  /** True when the play started 40 yards or fewer from the opponent's end zone. `Boolean` */
   scoring_opp?: boolean | null;
   /** TRUE for plays in the middle-8 window (final 4 min of 1H, first 4 min of 2H). `Boolean` */
   middle_8?: boolean | null;
@@ -89,7 +89,7 @@ export interface LoadCfbPbpRow {
   away_wp_after?: number | null;
   /** Binary flag for the last play of a half. `Boolean` */
   end_of_half?: boolean | null;
-  /** Original CFBD play type label before cfbfastR cleaning. `String` */
+  /** ESPN's play type before SportsDataverse corrected it. `String` */
   orig_play_type?: string | null;
   /** Binary flag for an offensive scoring play. `Boolean` */
   offense_score_play?: boolean | null;
@@ -97,7 +97,7 @@ export interface LoadCfbPbpRow {
   defense_score_play?: boolean | null;
   /** Score differential from the possession team's perspective. `Int64` */
   pos_score_diff?: number | bigint | null;
-  /** Binary flag for change of possession on the play (CFBD offense field). `Boolean` */
+  /** True when the team in possession after the play differs from the one before it. `Boolean` */
   change_of_poss?: boolean | null;
   /** Name of the rusher on a rushing play. `String` */
   rusher_player_name?: string | null;
@@ -131,13 +131,13 @@ export interface LoadCfbPbpRow {
   fumble_recovered_player_name?: string | null;
   /** Yards gained on a fumble return. `Int64` */
   yds_fumble_return?: number | bigint | null;
-  /** Name of the punter. `String` */
+  /** Name of the player who punted. `String` */
   punter_player_name?: string | null;
   /** Yards the ball traveled on the punt. `Int64` */
   yds_punted?: number | bigint | null;
   /** Yards gained on the punt return. `Int64` */
   yds_punt_return?: number | bigint | null;
-  /** Net yards gained on the punt (punt distance minus return). `Int64` */
+  /** ESPN's yardage for the punt play (its `statYardage`). When the punt is returned this is the return yardage, so it is not the net punting distance. `Int64` */
   yds_punt_gained?: number | bigint | null;
   /** Name of the player credited with blocking the punt. `String` */
   punt_block_player_name?: string | null;
@@ -175,7 +175,7 @@ export interface LoadCfbPbpRow {
   sack?: boolean | null;
   /** Binary flag for an interception. `Boolean` */
   int?: boolean | null;
-  /** Binary flag for an interception returned for a touchdown. `Boolean` */
+  /** True when the play had both an interception and a touchdown. `Boolean` */
   int_td?: boolean | null;
   /** Binary flag for any play classified as a turnover. `Boolean` */
   turnover_vec?: boolean | null;
@@ -223,7 +223,7 @@ export interface LoadCfbPbpRow {
   penalty_safety?: boolean | null;
   /** TRUE when the field goal attempt was successful. `Boolean` */
   fg_made?: boolean | null;
-  /** Predicted probability of making the field goal (cfbfastR FG model, 0-1). `Float64` */
+  /** Modeled probability of making the field goal (0-1). `Float64` */
   fg_make_prob?: number | null;
   /** TRUE when a penalty was flagged on the play. `Boolean` */
   penalty_flag?: boolean | null;
@@ -233,7 +233,7 @@ export interface LoadCfbPbpRow {
   penalty_no_play?: boolean | null;
   /** TRUE when offsetting penalties were called. `Boolean` */
   penalty_offset?: boolean | null;
-  /** TRUE when penalty information is detectable in the play text. `String` */
+  /** The part of the play text that describes the penalty; null without one. `String` */
   penalty_text?: string | null;
   /** Value of wp_before 2 plays ahead, used for sequence-aware derivations. `Float64` */
   lead_wp_before2?: number | null;
@@ -241,7 +241,7 @@ export interface LoadCfbPbpRow {
   lead_wp_before?: number | null;
   /** Value of pos_team 2 plays ahead, used for sequence-aware derivations. `Int64` */
   lead_pos_team2?: number | bigint | null;
-  /** 247Sports referencing id for the recruit. `Int64` (an id) */
+  /** ESPN play id, unique to each play. `Int64` (an id) */
   id?: string | null;
   /** ESPN play id, the same value as id as an Int64, under the name the game-story and win-probability frames use; sdv-py adds it at load when the release does not ship it. `Int64` (an id) */
   play_id?: string | null;
@@ -255,7 +255,7 @@ export interface LoadCfbPbpRow {
   homeScore?: number | bigint | null;
   /** ESPN flag marking the play as a scoring play. `Boolean` */
   scoringPlay?: boolean | null;
-  /** `TRUE` if ESPN flags the play as a priority highlight. `Boolean` */
+  /** True when ESPN marks the play as a priority play. `Boolean` */
   priority?: boolean | null;
   /** ISO timestamp the play record was last modified. `String` */
   modified?: string | null;
@@ -511,7 +511,7 @@ export interface LoadCfbPbpRow {
   td_check?: boolean | null;
   /** True when the defense forced a fumble on the play. `Boolean` */
   forced_fumble?: boolean | null;
-  /** `Boolean` */
+  /** True when the team in possession is the home team. `Boolean` */
   is_home?: boolean | null;
   /** Value of HA_score_diff on the previous play, used for sequence-aware derivations. `Int64` */
   lag_HA_score_diff?: number | bigint | null;
@@ -773,11 +773,11 @@ export interface LoadCfbPbpRow {
   long_snapper_player_position?: string | null;
   /** True when the play was a field-goal attempt. `Boolean` */
   fg_attempt?: boolean | null;
-  /** Possession-team unit label (offense or special teams). `String` */
+  /** Unit on the field for the team in possession, for example "Offense" or "Punt Offense". `String` */
   pos_unit?: string | null;
-  /** Defensive possession-team unit label (defense or special teams). `String` */
+  /** Unit on the field for the other team, for example "Defense" or "Punt Return". `String` */
   def_pos_unit?: string | null;
-  /** `Boolean` */
+  /** True on a special teams play (kickoff, punt or field goal attempt). `Boolean` */
   sp?: boolean | null;
   /** Binary flag indicating the row is a counted play (excludes end markers/timeouts/penalties). `Boolean` */
   play?: boolean | null;
@@ -789,11 +789,11 @@ export interface LoadCfbPbpRow {
   scrimmage_play?: boolean | null;
   /** Score differential from the possessing team's perspective at the end of the play. `Int64` */
   pos_score_diff_end?: number | bigint | null;
-  /** `Boolean` */
+  /** True when the fumble was recovered by the other team. `Boolean` */
   fumble_lost?: boolean | null;
   /** True when a fumble on the play was recovered. `Boolean` */
   fumble_recovered?: boolean | null;
-  /** `String` */
+  /** Outcome of the field goal attempt: "made", "missed" or "blocked"; null on other plays. `String` */
   field_goal_result?: string | null;
   /** `String` */
   extra_point_result?: string | null;
@@ -811,9 +811,9 @@ export interface LoadCfbPbpRow {
   yds_punt_return_source?: string | null;
   /** Yards to the endzone at the catch spot, parsed from the 2025+ vendor catch-spot text; null before 2025 or when unresolvable. `Int64` */
   air_yardsToEndzone?: number | bigint | null;
-  /** `Int64` */
+  /** Yards from the line of scrimmage to the catch or thrown-to spot the play text names, negative behind the line; null when the text names none. `Int64` */
   air_yards?: number | bigint | null;
-  /** `Int64` */
+  /** Yards the receiver gained after the catch, negative when yardage was lost; null when the play text gives no catch spot. `Int64` */
   yards_after_catch?: number | bigint | null;
   /** Name of the player returning the kickoff, when the play was returned. `String` */
   kickoff_return_player_name?: string | null;
@@ -913,23 +913,23 @@ export interface LoadCfbPbpRow {
   is_blocked_punt_turnover?: boolean | null;
   /** Blocked-field-goal possession loss (blocked-FG TD, or the defense recovered); kept out of is_turnover to match ESPN's giveaway-only box. `Boolean` */
   is_blocked_fg_turnover?: boolean | null;
-  /** Team id credited with the sack (the defense). `Int64` */
+  /** ESPN team id of the defense, the side a sack is credited to. Filled on every play, not only sacks; filter on `sack`. `Int64` */
   sack_team?: number | bigint | null;
-  /** Team id credited with the interception (the defense). `Int64` */
+  /** ESPN team id of the defense, the side an interception is credited to. Filled on every play; filter on `int`. `Int64` */
   interception_team?: number | bigint | null;
-  /** Team id credited with the pass breakup (the defense). `Int64` */
+  /** ESPN team id of the defense, the side a pass breakup is credited to. Filled on every play, not only breakups. `Int64` */
   pass_breakup_team?: number | bigint | null;
-  /** Team id credited with forcing the fumble -- the side opposite the fumbling player (the covering team on returns). `Int64` */
+  /** ESPN team id of the side that would be credited with forcing a fumble. Filled on every play; filter on `fumble_vec`. `Int64` */
   forced_fumble_team?: number | bigint | null;
   /** Team id that recovered the fumble or muff, from parsed text with a giveaway / own-recovery fallback. `Int64` */
   fumble_recovery_team?: number | bigint | null;
-  /** Team id of the punt-returning side. `Int64` */
+  /** ESPN team id of the side receiving the kick. Filled on all kicking plays; filter on `punt`. `Int64` */
   punt_return_team?: number | bigint | null;
-  /** Team id of the kick-returning side. `Int64` */
+  /** ESPN team id of the side receiving the kick. Filled on all kicking plays; filter on `kickoff_play`. `Int64` */
   kick_return_team?: number | bigint | null;
-  /** Team id attempting the field goal (the kicking team). `Int64` */
+  /** ESPN team id of the kicking side. Filled on all kicking plays, not only field goal attempts. `Int64` */
   fg_team?: number | bigint | null;
-  /** Team id punting the ball (the kicking team). `Int64` */
+  /** ESPN team id of the kicking side. Filled on all kicking plays; filter on `punt`. `Int64` */
   punt_team?: number | bigint | null;
   /** Team id the penalty was assessed against, from the home/away text resolver with a foul-direction fallback. `Int64` */
   penalized_team?: number | bigint | null;
@@ -1155,9 +1155,9 @@ export interface LoadCfbPbpRow {
   cp_model?: string | null;
   /** `Float64` */
   cpoe?: number | null;
-  /** `Int64` */
+  /** Rule era used by the models: 0 through 2006, 1 for 2007-2013, 2 for 2014-2020, 3 from 2021. `Int64` */
   era?: number | bigint | null;
-  /** `Float64` */
+  /** Modeled probability of a pass given the game situation (0-1); null outside runs and passes. `Float64` */
   xpass?: number | null;
   /** `Float64` */
   pass_oe?: number | null;
@@ -1179,7 +1179,7 @@ export interface LoadCfbPbpRow {
   drive_total_yards?: number | bigint | null;
   /** EPA variant used as an input to the QBR calculation. `Float64` */
   qbr_epa?: number | null;
-  /** Listed weight (lbs). `Float64` */
+  /** Weight the play gets in the QBR average: 0.6 when the team's win probability before the play is below 0.1 or above 0.9, 0.9 when it is 0.1 to 0.2 or 0.8 to 0.9, and 1 otherwise. `Float64` */
   weight?: number | null;
   /** True when the play was a sack that did not produce a fumble. `Boolean` */
   non_fumble_sack?: boolean | null;
@@ -1201,7 +1201,7 @@ export interface LoadCfbPbpRow {
   pen_weight?: number | null;
   /** True when the play advanced the game state -- excludes timeouts, end-of-period markers and other non-action rows. `Boolean` */
   action_play?: boolean | null;
-  /** Player full name. `String` */
+  /** The passer on a pass play or the rusher on a run, spelled as in the play text, so it can differ from passer_player_name and rusher_player_name. `String` */
   athlete_name?: string | null;
   /** ESPN athlete id of the ball carrier: ESPN's participant from 2014, else the text's name matched on the game roster and box score. Null when unmatched, and when the text's first name is neither his, a form of it nor his initial, unless the box score's counts put the plays in his line (Selvin Young is not Vince Young). Every matched player id follows this rule, with two limits, both nearly all 2004-13. Where the text names one player and ESPN's box score credits a teammate, the id follows the box score (about 64 matches, 261 ids). Where nothing proves a nickname, the id stays null (about 178 correct ids, of the about 2,305 this rule leaves null). `Int64` (an id) */
   rusher_player_id?: string | null;
@@ -1311,7 +1311,7 @@ export interface LoadCfbRatingsRow {
   fei_def?: number | null;
   /** fei_off minus fei_def, the team's overall drive-efficiency rating; the average team sits at 0 (in releases built before the league-relative fix, a reference team does). `Float64` */
   fei_net?: number | null;
-  /** Number of games included in the ATS summary. `Int64` */
+  /** Number of games counted. `Int64` */
   games?: number | bigint | null;
   /** Tempo measure: scrimmage plays (pass plus rush) per game, centering near 65 and used as the pace input to the totals model. `Float64` */
   off_pace?: number | null;
@@ -1483,15 +1483,15 @@ export interface LoadCfbRecruitsRow {
   team_id_247?: string | null;
   /** Team name. `String` */
   team?: string | null;
-  /** ESPN recruit id. `String` (an id) */
+  /** 247Sports key of the recruit. `String` (an id) */
   recruit_id?: string | null;
   /** Full name of the recruit, including suffixes such as "Jr." when present (e.g., "Chris Durr Jr."). `String` */
   player_name?: string | null;
   /** Recruit star rating on the 247Sports scale (2-5). `Int64` */
   stars?: number | bigint | null;
-  /** ESPN recruit grade (0-100; `0` = not rated). `Float64` */
+  /** 247Sports rating of the recruit, on a scale that tops out at 100; null when unrated. `Float64` */
   grade?: number | null;
-  /** Athlete position. `String` */
+  /** Position the recruit is listed at. `String` */
   position?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -1693,6 +1693,8 @@ export interface LoadCfbRostersRow {
   cfbd_home_longitude?: string | null;
   /** Five-digit FIPS code of the hometown county from CollegeFootballData, the join key to United States census and county-level demographic tables. `String` */
   cfbd_home_county_fips?: string | null;
+  /** Season of the ESPN athlete record that supplied the row's biographical details. In past seasons it can be later than season: 2004 rows run from 2004 to 2016. `Int64` */
+  details_season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -1835,11 +1837,11 @@ export interface LoadCfbScheduleRow {
 export interface LoadCfbTeamInfoRow {
   /** ESPN team id. `Int64` (an id) */
   team_id?: string | null;
-  /** Team name. `String` */
+  /** School name, such as Alabama or Air Force. `String` */
   school?: string | null;
-  /** Team mascot. `String` */
+  /** Team nickname, for example "Crimson Tide". `String` */
   mascot?: string | null;
-  /** Metric abbreviation. `String` */
+  /** Team abbreviation, for example "ALA". `String` */
   abbreviation?: string | null;
   /** Team alternate name 1 (as it appears in `play_text`). `String` */
   alt_name1?: string | null;
@@ -1855,7 +1857,7 @@ export interface LoadCfbTeamInfoRow {
   classification?: string | null;
   /** Primary team color (hex, no `#`). `String` */
   color?: string | null;
-  /** Team color (alternate). `String` */
+  /** Secondary team color as a hex string. `String` */
   alt_color?: string | null;
   /** URL of the team's primary logo image hosted on the College Football Data CDN; null for some teams with no logo listed. `String` */
   logo?: string | null;
@@ -1909,7 +1911,7 @@ export interface LoadCfbTeamInfoRow {
   latitude?: number | null;
   /** Venue longitude in decimal degrees. `Float64` */
   longitude?: number | null;
-  /** Venue elevation above sea level. `String` */
+  /** Stadium elevation in meters. Carried as text on the source feed, so cast it before doing arithmetic. `String` */
   elevation?: string | null;
   /** Stadium capacity. `Int32` */
   capacity?: number | null;
@@ -2191,7 +2193,7 @@ export interface LoadCfbTeamBoxRow {
   turnovers?: string | null;
   /** Number of fumbles the team lost to the opponent, carried as a string. `String` */
   fumblesLost?: string | null;
-  /** Passing interceptions. `String` */
+  /** Interceptions thrown by the team. `String` */
   interceptions?: string | null;
   /** Time of possession as mm:ss; the two teams' values add up to 60 minutes in a regulation game. `String` */
   possessionTime?: string | null;
@@ -2199,7 +2201,7 @@ export interface LoadCfbTeamBoxRow {
   team_id?: string | null;
   /** Team abbreviation. `String` */
   team_abbreviation?: string | null;
-  /** Team nickname. `String` */
+  /** Full team name, such as "Indiana Hoosiers". `String` */
   team_name?: string | null;
   /** `home` or `away`. `String` */
   home_away?: string | null;
@@ -2229,11 +2231,11 @@ export interface LoadCfbPlayerBoxRow {
   stat_4?: string | null;
   /** Fifth value of ESPN's raw athlete stats array, written only on rows where the category keys did not line up and the named columns could not be filled. `String` */
   stat_5?: string | null;
-  /** CFBD stats category name (e.g. passing, rushing, defensive). `String` */
+  /** ESPN box-score category of the row, such as passing, rushing, receiving, defensive or fumbles. Columns of other categories are null. `String` */
   category?: string | null;
   /** ESPN athlete id. `Int64` (an id) */
   athlete_id?: string | null;
-  /** Player full name. `String` */
+  /** Full name of the player. `String` */
   athlete_name?: string | null;
   /** Jersey number. `String` */
   jersey?: string | null;
@@ -2273,7 +2275,7 @@ export interface LoadCfbPlayerBoxRow {
   hurries?: string | null;
   /** Touchdowns the player scored on defense (ESPN box score). `String` */
   defensiveTouchdowns?: string | null;
-  /** Passing interceptions. `String` */
+  /** Interceptions thrown on `passing` rows, and interceptions made on `interceptions` rows. `String` */
   interceptions?: string | null;
   /** Yards returned on interceptions. `String` */
   interceptionYards?: string | null;
@@ -2353,7 +2355,7 @@ export interface LoadCfbPlayerBoxRow {
 
 /** One row of `sdv.cfb.loadCfbDrives` (`espn_cfb_drives`; sdv-py loader schema `load_cfb_drives`). */
 export interface LoadCfbDrivesRow {
-  /** CFBD drive identifier the play belongs to. `String` (an id) */
+  /** ESPN drive id, unique within the season. `String` (an id) */
   drive_id?: string | null;
   /** ESPN team id. `Int64` (an id) */
   team_id?: string | null;
@@ -2363,7 +2365,7 @@ export interface LoadCfbDrivesRow {
   display_result?: string | null;
   /** Short drive-result label. `String` */
   short_display_result?: string | null;
-  /** ESPN's description of the stat. `String` */
+  /** Summary of the drive, for example "8 plays, 75 yards, 3:28". `String` */
   description?: string | null;
   /** Total yards gained on the drive. `Int64` */
   yards?: number | bigint | null;
@@ -2373,7 +2375,7 @@ export interface LoadCfbDrivesRow {
   is_score?: boolean | null;
   /** Period (quarter) in which the drive starts. `Int64` */
   start_period?: number | bigint | null;
-  /** Yard line at the start of the play. `Int64` */
+  /** Yard line where the drive started, measured from the home team's goal line (0-100). `Int64` */
   start_yard_line?: number | bigint | null;
   /** Game clock display value at the start of the drive. `String` */
   start_clock?: string | null;
@@ -2381,7 +2383,7 @@ export interface LoadCfbDrivesRow {
   start_text?: string | null;
   /** Period (quarter) in which the drive ends. `Int64` */
   end_period?: number | bigint | null;
-  /** Yard line at the end of the play. `Int64` */
+  /** Yard line where the drive ended, measured from the home team's goal line (0-100). `Int64` */
   end_yard_line?: number | bigint | null;
   /** Game clock display value at the end of the drive. `String` */
   end_clock?: string | null;
@@ -2549,6 +2551,16 @@ export interface LoadCfbPlayParticipantsRow {
   fumbler_player_ids?: string | null;
   /** List of the athlete ids of EVERY participant credited as the defender who forced the fumble on the play, so multi-entry roles such as split sacks or gang tackles are not collapsed to one. `String` (an id) */
   forced_by_player_ids?: string | null;
+  /** Display name of the player ESPN credits as the blocker -- the FIRST participant in that role on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. `String` */
+  blocker_player_name?: string | null;
+  /** ESPN athlete id of the player ESPN credits as the blocker -- the FIRST participant in that role on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. `Int64` (an id) */
+  blocker_player_id?: string | null;
+  /** ESPN position id of the player ESPN credits as the blocker -- the FIRST participant in that role on the play, as listed in the game's participants. ESPN almost never credits one: 2 plays in the whole 2026 file. `String` (an id) */
+  blocker_position_id?: string | null;
+  /** List of the display names of EVERY participant ESPN credits as the blocker on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. `String` */
+  blocker_player_names?: string | null;
+  /** List of the athlete ids of EVERY participant ESPN credits as the blocker on the play. ESPN almost never credits one: 2 plays in the whole 2026 file. `String` (an id) */
+  blocker_player_ids?: string | null;
   /** ESPN position id of the kicker -- the FIRST participant in that role on the play, as listed in the game's participants. `String` (an id) */
   kicker_position_id?: string | null;
   /** ESPN position id of the player returning the kick or punt -- the FIRST participant in that role on the play, as listed in the game's participants. `String` (an id) */
@@ -2601,11 +2613,11 @@ export interface LoadCfbGameRostersRow {
   first_name?: string | null;
   /** Athlete last name. `String` */
   last_name?: string | null;
-  /** Venue full name (e.g. `Tenney Stadium`). `String` */
+  /** Athlete's full name as ESPN lists it on the game roster. `String` */
   full_name?: string | null;
   /** Player display name. `String` */
   athlete_display_name?: string | null;
-  /** Ranking source short name (e.g. `AP Poll`). `String` */
+  /** Athlete short name, such as "J. Williams". `String` */
   short_name?: string | null;
   /** Listed weight (lbs). `Float64` */
   weight?: number | null;
@@ -2615,7 +2627,7 @@ export interface LoadCfbGameRostersRow {
   height?: number | null;
   /** Human-readable height (e.g. `6' 1"`). `String` */
   display_height?: string | null;
-  /** URL slug for the team. `String` */
+  /** URL slug of the player. `String` */
   slug?: string | null;
   /** Jersey number. `String` */
   jersey?: string | null;
@@ -2645,20 +2657,32 @@ export interface LoadCfbGameRostersRow {
   flag_alt?: string | null;
   /** Stringified relationship list ESPN ships with the flag image; the only non-null value observed is a single country-flag entry. `String` */
   flag_rel?: string | null;
-  /** Years of experience. `Float64` */
+  /** Class year of the athlete as a number, starting at 1 for a freshman. `Float64` */
   experience_years?: number | null;
   /** Class-year label for the athlete's eligibility (e.g., "Senior", "Freshman"). `String` */
   experience_display_value?: string | null;
   /** Abbreviated class year of the athlete (e.g., "SR", "FR"). `String` */
   experience_abbreviation?: string | null;
-  /** ESPN commitment status id. `String` (an id) */
+  /** ESPN athlete status id: 1 = active, 2 = inactive. `String` (an id) */
   status_id?: string | null;
-  /** Status-type key (e.g. `STATUS_FINAL`). `String` */
+  /** Athlete status: "Active" or "Inactive". `String` */
   status_name?: string | null;
-  /** Status type. `String` */
+  /** Athlete status in lower case: "active" or "inactive". `String` */
   status_type?: string | null;
   /** Status label ESPN ships in the abbreviation slot; despite the name it holds the full word (e.g., "Active", "Inactive"). `String` */
   status_abbreviation?: string | null;
+  /** ESPN position id. `Int64` (an id) */
+  position_id?: string | null;
+  /** Position name (e.g. `Quarterback`). `String` */
+  position_name?: string | null;
+  /** Human-readable position name. `String` */
+  position_display_name?: string | null;
+  /** Position abbreviation (e.g. `QB`). `String` */
+  position_abbreviation?: string | null;
+  /** `TRUE` for a most-specific (leaf) position. `Boolean` */
+  position_leaf?: boolean | null;
+  /** ESPN API URL of the broader position group above a leaf position; null for a grouping position. `String` */
+  position_parent_href?: string | null;
   /** Uppercase handedness code for the athlete (e.g., "LEFT", "RIGHT", "BOTH"); null for most players. `String` */
   hand_type?: string | null;
   /** One-letter handedness abbreviation (e.g., "L", "R", "B"); null for most players. `String` */
@@ -2673,7 +2697,7 @@ export interface LoadCfbGameRostersRow {
   valid?: boolean | null;
   /** `TRUE` if the athlete did not play. `Boolean` */
   did_not_play?: boolean | null;
-  /** Human-readable metric name. `String` */
+  /** Display name of the athlete. `String` */
   display_name?: string | null;
   /** ESPN Core v2 API reference URL for the athlete's season record, ending in the athlete id. `String` */
   athlete_href?: string | null;
@@ -2683,7 +2707,7 @@ export interface LoadCfbGameRostersRow {
   statistics_href?: string | null;
   /** ESPN team id. `Int64` (an id) */
   team_id?: string | null;
-  /** Team order within the competition (0 = first). `Int64` */
+  /** ESPN's order of the two teams in the game, 0 or 1. `Int64` */
   order?: number | bigint | null;
   /** `home` or `away`. `String` */
   home_away?: string | null;
@@ -2693,13 +2717,13 @@ export interface LoadCfbGameRostersRow {
   team_guid?: string | null;
   /** ESPN universal identifier for the team, a tilde-delimited string encoding sport, league and team id (e.g., "s:20~l:23~t:48"). `String` */
   team_uid?: string | null;
-  /** Team slug for the stat row. `String` */
+  /** URL slug of the team, such as "army-black-knights". `String` */
   team_slug?: string | null;
   /** Team location / school name. `String` */
   team_location?: string | null;
   /** Team nickname. `String` */
   team_name?: string | null;
-  /** Team nickname label. `String` */
+  /** Short name of the team, usually the school. `String` */
   team_nickname?: string | null;
   /** Team abbreviation. `String` */
   team_abbreviation?: string | null;
@@ -2707,11 +2731,11 @@ export interface LoadCfbGameRostersRow {
   team_display_name?: string | null;
   /** Short team display name. `String` */
   team_short_display_name?: string | null;
-  /** Primary team color. `String` */
+  /** Primary team color as a hex code without the leading #. `String` */
   team_color?: string | null;
-  /** Alternate team color. `String` */
+  /** Alternate team color as a hex code without the leading #. `String` */
   team_alternate_color?: string | null;
-  /** Whether the team is currently active. `Boolean` */
+  /** ESPN's active flag for the team. `Boolean` */
   is_active?: boolean | null;
   /** Whether the team is an all-star team. `Boolean` */
   is_all_star?: boolean | null;
@@ -2735,15 +2759,15 @@ export interface LoadCfbGameRostersRow {
   age?: number | null;
   /** Player date of birth (if published). `String` */
   date_of_birth?: string | null;
-  /** `String` */
+  /** ESPN's summary of the player's NFL draft pick, for example "Year 2021 Round 6 Pick 203"; null when there is none. `String` */
   draft_display_text?: string | null;
-  /** `Float64` */
+  /** NFL draft round; null for nearly every row. `Float64` */
   draft_round?: number | null;
-  /** `Float64` */
+  /** NFL draft year; null for nearly every row. `Float64` */
   draft_year?: number | null;
-  /** `Float64` */
+  /** Overall NFL draft pick number; null for nearly every row. `Float64` */
   draft_selection?: number | null;
-  /** Team nickname / location label. `String` */
+  /** Short name of the team, usually the school. `String` */
   nickname?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -2753,9 +2777,9 @@ export interface LoadCfbGameRostersRow {
 export interface LoadCfbLinescoresRow {
   /** ESPN team id. `Int64` (an id) */
   team_id?: string | null;
-  /** Period (quarter) number. `Int64` */
+  /** Period (quarter) number; 5 and up are overtime. `Int64` */
   period?: number | bigint | null;
-  /** Metric value. `String` */
+  /** Points the team scored in the period. `String` */
   value?: string | null;
   /** ESPN game identifier. `Int64` (an id) */
   game_id?: string | null;
@@ -2775,7 +2799,7 @@ export interface LoadCfbBettingRow {
   week?: number | bigint | null;
   /** Point spread for the game in points, signed from the home team's side, so a positive value means the home team is the underdog. `Float64` */
   game_spread?: number | null;
-  /** Pre-game over/under total from the selected provider. `Float64` */
+  /** Pregame over/under total. `Float64` */
   over_under?: number | null;
   /** `TRUE` if the home team is the favorite. `Boolean` */
   home_favorite?: boolean | null;
@@ -2927,7 +2951,7 @@ export interface LoadCfbPowerIndexRow {
 export interface LoadCfbAdvTeamRow {
   /** ESPN team id of the team on offense. Present for every season 2004+. `Int64` (an id) */
   pos_team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
   /** Highlight yards per rushing opportunity. `Float64` */
   rushing_highlight_yards_per_opp?: number | null;
@@ -2985,12 +3009,20 @@ export interface LoadCfbAdvTeamRow {
   EPA_non_explosive_rushing?: number | null;
   /** EPA per rush play with explosive plays excluded. `Float64` */
   EPA_non_explosive_rushing_per_play?: number | null;
+  /** Team rushing attempts. `Int64` */
+  rushing_attempts?: number | bigint | null;
+  /** Team rushing yards. `Float64` */
+  rushing_yards?: number | null;
   /** Number of pass plays the team ran. `Int64` */
   passes?: number | bigint | null;
   /** Total yards the team gained on pass plays. `Float64` */
   pass_yards?: number | null;
-  /** Team game yards per pass. `Float64` */
+  /** Receiving yards per dropback, with a sack counted as a play of 0 yards. `Float64` */
   yards_per_pass?: number | null;
+  /** Yards lost to sacks, as a negative number or 0. `Float64` */
+  sack_yards?: number | null;
+  /** Net yards per pass play: pass_yards_net / passes, sacks taken off the yards. `Float64` */
+  yards_per_dropback?: number | null;
   /** Pass plays that gave the team a first down, by yards or by penalty. `passing_first_downs` is the part by yards. `Int64` */
   passing_first_downs_created?: number | bigint | null;
   /** Share of pass plays counted in `passing_first_downs_created`. `Float64` */
@@ -3101,7 +3133,7 @@ export interface LoadCfbAdvTeamRow {
 export interface LoadCfbAdvPassingRow {
   /** ESPN team id of the team on offense. Present for every season 2004+. `Int64` (an id) */
   pos_team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
   /** Display name of the passer -- the FIRST participant in that role on the play. `String` */
   passer_player_name?: string | null;
@@ -3119,7 +3151,7 @@ export interface LoadCfbAdvPassingRow {
   Int?: number | bigint | null;
   /** Yards per pass attempt. `Float64` */
   YPA?: number | null;
-  /** Expected Points Added on the play (cfbfastR EPA model output). `Float64` */
+  /** Total expected points added on the passer's plays in the game. `Float64` */
   EPA?: number | null;
   /** EPA per play on the passer's plays. `Float64` */
   EPA_per_Play?: number | null;
@@ -3155,7 +3187,7 @@ export interface LoadCfbAdvPassingRow {
   rush_epa?: number | null;
   /** EPA attributable to penalties on the player's plays. `Float64` */
   pen_epa?: number | null;
-  /** Pre-game point spread from the selected provider. `Float64` */
+  /** Pregame point spread for the passer's team, an input to the QBR model. `Float64` */
   spread?: number | null;
   /** Rule-era indicator for the earliest modeled era. `Int64` */
   era0?: number | bigint | null;
@@ -3181,7 +3213,7 @@ export interface LoadCfbAdvPassingRow {
 export interface LoadCfbAdvRushingRow {
   /** ESPN team id of the team on offense. Present for every season 2004+. `Int64` (an id) */
   pos_team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
   /** Display name of the ball carrier on a rush -- the FIRST participant in that role on the play. `String` */
   rusher_player_name?: string | null;
@@ -3193,7 +3225,7 @@ export interface LoadCfbAdvRushingRow {
   Rush_TD?: number | bigint | null;
   /** Yards per carry, `Yds` over `Car`. `Float64` */
   YPC?: number | null;
-  /** Expected Points Added on the play (cfbfastR EPA model output). `Float64` */
+  /** Total expected points added on the player's rushes in the game. `Float64` */
   EPA?: number | null;
   /** EPA per play on the carrier's designed rushes (sacks and kneel-downs excluded). `Float64` */
   EPA_per_Play?: number | null;
@@ -3219,7 +3251,7 @@ export interface LoadCfbAdvRushingRow {
 export interface LoadCfbAdvReceivingRow {
   /** ESPN team id of the team on offense. Present for every season 2004+. `Int64` (an id) */
   pos_team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
   /** Display name of the targeted receiver -- the FIRST participant in that role on the play. `String` */
   receiver_player_name?: string | null;
@@ -3233,7 +3265,7 @@ export interface LoadCfbAdvReceivingRow {
   Rec_TD?: number | bigint | null;
   /** Receiving yards per target, the mean of receiving yardage over every target rather than over receptions only. `Float64` */
   YPT?: number | null;
-  /** Expected Points Added on the play (cfbfastR EPA model output). `Float64` */
+  /** Total expected points added on the plays where the player was the targeted receiver. `Float64` */
   EPA?: number | null;
   /** EPA per play on the passer's plays. `Float64` */
   EPA_per_Play?: number | null;
@@ -3269,7 +3301,7 @@ export interface LoadCfbAdvReceivingRow {
 export interface LoadCfbAdvDefensiveRow {
   /** ESPN team id of the team on defense. Present for every season 2004+. `Int64` (an id) */
   def_pos_team_id?: string | null;
-  /** Team name on defense at the start of the play. `String` */
+  /** Name of the team the row describes (the defense). `String` */
   def_pos_team?: string | null;
   /** Number of plays from scrimmage (rushes plus passes), excluding special teams. `Int64` */
   scrimmage_plays?: number | bigint | null;
@@ -3279,7 +3311,7 @@ export interface LoadCfbAdvDefensiveRow {
   TFL_pass?: number | bigint | null;
   /** The TFL count restricted to plays classified as rushes, that is rushing attempts the defense stopped for negative yardage. `Int64` */
   TFL_rush?: number | bigint | null;
-  /** Total havoc rate. `Int64` */
+  /** Havoc plays by the defense. `Int64` */
   havoc_total?: number | bigint | null;
   /** Share of the defense's scrimmage plays producing a havoc event, a 0-to-1 fraction equal to havoc_total divided by scrimmage_plays. `Float64` */
   havoc_total_rate?: number | null;
@@ -3295,7 +3327,7 @@ export interface LoadCfbAdvDefensiveRow {
   havoc_total_pass?: number | bigint | null;
   /** havoc_total_pass divided by num_pass_plays, the defense's havoc rate against the pass as a 0-to-1 fraction. `Float64` */
   havoc_total_pass_rate?: number | null;
-  /** Team sacks. `Int64` */
+  /** Sacks by the defense. `Int64` */
   sacks?: number | bigint | null;
   /** Sacks divided by pass plays faced, the defense's per-pass-play sack rate as a 0-to-1 fraction. `Float64` */
   sacks_rate?: number | null;
@@ -3353,7 +3385,7 @@ export interface LoadCfbAdvDefensivePlayersRow {
 export interface LoadCfbAdvDrivesRow {
   /** ESPN team id of the team on offense. Present for every season 2004+. `Int64` (an id) */
   pos_team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
   /** Sum over the team's drives of each drive's starting distance to the opponent end zone, one row per drive. A drive counts under ESPN's drive team (all its snaps when none are that team's), and a start of 0 counts as missing. `Float64` */
   drive_total_available_yards?: number | null;
@@ -3369,6 +3401,8 @@ export interface LoadCfbAdvDrivesRow {
   drives?: number | bigint | null;
   /** Available-yards conversion as a percentage from 0 to 100: each drive's yardage capped at its available yards, summed over the team's drives and divided by drive_total_available_yards. Null when no drive start is known. `Float64` */
   drive_total_gained_yards_rate?: number | null;
+  /** Mean expected points of the offense's drive starts on sportsdataverse-py's college field-position curve (sportsdataverse.cfb.cfb_field_position.load_fp_curve), each drive valued at its first scrimmage snap; a drive with no scrimmage snap is left out. `Float64` */
+  avg_start_ep?: number | null;
   /** ESPN game identifier. `Int64` (an id) */
   game_id?: string | null;
   /** Season (4-digit year). `Int64` */
@@ -3537,7 +3571,7 @@ export interface LoadCfbAdvSituationalRow {
 export interface LoadCfbAdvSpecialistsRow {
   /** ESPN team id of the team on offense. Present for every season 2004+. `Int64` (an id) */
   pos_team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
   /** Name of the special-teams player (kicker, punter, or kick/punt returner) that the row's per-game totals belong to. `String` */
   player_name?: string | null;
@@ -3571,9 +3605,9 @@ export interface LoadCfbAdvSpecialistsRow {
 export interface LoadCfbAdvTurnoverRow {
   /** ESPN team id of the team on offense. Present for every season 2004+. `Int64` (an id) */
   pos_team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
-  /** Turnovers total. `Int64` */
+  /** Turnovers committed by the team. `Int64` */
   turnovers?: number | bigint | null;
   /** Turnovers the team lost on special-teams plays. `Int64` */
   st_turnovers_lost?: number | bigint | null;
@@ -3627,7 +3661,7 @@ export interface LoadCfbAdvTurnoverRow {
 export interface LoadCfbModelPbpRow {
   /** ESPN game identifier. `Int64` (an id) */
   game_id?: string | null;
-  /** 247Sports referencing id for the recruit. `Int64` (an id) */
+  /** ESPN play id, unique to each play. `Int64` (an id) */
   id?: string | null;
   /** ESPN play id, the same value as id as an Int64, under the name the game-story and win-probability frames use; sdv-py adds it at load when the release does not ship it. `Int64` (an id) */
   play_id?: string | null;
@@ -3643,9 +3677,9 @@ export interface LoadCfbModelPbpRow {
   week?: number | bigint | null;
   /** Period (quarter) number. `Int64` */
   period?: number | bigint | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `Int64` */
+  /** ESPN team id of the team in possession at the start of the play. `Int64` */
   pos_team?: number | bigint | null;
-  /** Team name on defense at the start of the play. `Int64` */
+  /** ESPN team id of the team on defense at the start of the play. `Int64` */
   def_pos_team?: number | bigint | null;
   /** School name of the team with possession at the snap, taken from ESPN's team location field so it carries no mascot. `String` */
   "start.pos_team.name"?: string | null;
@@ -3737,21 +3771,21 @@ export interface LoadCfbModelPbpRow {
 export interface LoadCfbPassingRow {
   /** ESPN team id. `Int64` (an id) */
   team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
-  /** Division in the conference for the team. `String` */
+  /** Division of the team, such as "fbs". `String` */
   division?: string | null;
   /** Conference of the team. `String` */
   conference?: string | null;
   /** Season (4-digit year). `Int64` */
   season?: number | bigint | null;
-  /** ESPN player id from the roster entry. `Int64` (an id) */
+  /** ESPN athlete id of the player; negative when the plays are filed to the team. `Int64` (an id) */
   player_id?: string | null;
   /** Display name of the passer -- the FIRST participant in that role on the play. `String` */
   passer_player_name?: string | null;
-  /** Total qualifying passing plays included in the WEPA calculation. `UInt32` */
+  /** Passing plays counted in the season totals. `UInt32` */
   plays?: number | null;
-  /** Number of games included in the ATS summary. `UInt32` */
+  /** Number of games counted. `UInt32` */
   games?: number | null;
   /** Games the team played, used as the per-game denominator. `UInt32` */
   team_games?: number | null;
@@ -3759,7 +3793,7 @@ export interface LoadCfbPassingRow {
   TEPA?: number | null;
   /** EPA generated per play. `Float64` */
   EPAplay?: number | null;
-  /** Total yards gained on the drive. `Float64` */
+  /** Total passing yards for the season. `Float64` */
   yards?: number | null;
   /** Success rate over the passer's dropbacks (completions, incompletions, sacks and interceptions), like EPAplay. A sack keeps its own success value; an interception is never a success. `Float64` */
   success?: number | null;
@@ -3769,7 +3803,7 @@ export interface LoadCfbPassingRow {
   att?: number | null;
   /** Completion percentage. `Float64` */
   comppct?: number | null;
-  /** Passing touchdowns thrown. `Float64` */
+  /** Passing touchdowns. `Float64` */
   passing_td?: number | null;
   /** Plays per game. `Float64` */
   playsgame?: number | null;
@@ -4003,21 +4037,21 @@ export interface LoadCfbPercentilesRow {
 export interface LoadCfbReceivingRow {
   /** ESPN team id. `Int64` (an id) */
   team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
-  /** Division in the conference for the team. `String` */
+  /** Division of the team, such as "fbs". `String` */
   division?: string | null;
   /** Conference of the team. `String` */
   conference?: string | null;
   /** Season (4-digit year). `Int64` */
   season?: number | bigint | null;
-  /** ESPN player id from the roster entry. `Int64` (an id) */
+  /** ESPN athlete id of the player; negative when the plays are filed to the team. `Int64` (an id) */
   player_id?: string | null;
   /** Display name of the targeted receiver -- the FIRST participant in that role on the play. `String` */
   receiver_player_name?: string | null;
   /** Attributed targets: pass plays naming the receiver as the target or the catcher. `UInt32` */
   plays?: number | null;
-  /** Number of games included in the ATS summary. `UInt32` */
+  /** Number of games counted. `UInt32` */
   games?: number | null;
   /** Games the team played, used as the per-game denominator. `UInt32` */
   team_games?: number | null;
@@ -4025,7 +4059,7 @@ export interface LoadCfbReceivingRow {
   TEPA?: number | null;
   /** EPA per target. Null, with any _rank, _pct and _pos_pct, in seasons where more than 30% of incompletions name no receiver (2021-2024): those throws drop out of every receiver's targets, so per-target rates would read high. `Float64` */
   EPAplay?: number | null;
-  /** Total yards gained on the drive. `Int64` */
+  /** Total receiving yards for the season. `Int64` */
   yards?: number | bigint | null;
   /** Success rate over the receiver's targets. Null, with any _rank, _pct and _pos_pct, in seasons where more than 30% of incompletions name no receiver (2021-2024): those throws drop out of every receiver's targets, so per-target rates would read high. `Float64` */
   success?: number | null;
@@ -4033,7 +4067,7 @@ export interface LoadCfbReceivingRow {
   comp?: number | null;
   /** Attributed targets: passes ESPN charts to this receiver. An incompletion that names no receiver counts for nobody, so this undercounts real targets: 22-24% of incompletions name no receiver in 2014-2020, 42-77% in 2021-2024 and under 10% from 2025. `UInt32` */
   targets?: number | null;
-  /** Passing touchdowns thrown. `Float64` */
+  /** Receiving touchdowns. `Float64` */
   passing_td?: number | null;
   /** Count of the receiver's targeted pass plays across the season whose play text mentions a fumble by either team. `Float64` */
   fumbles?: number | null;
@@ -4163,21 +4197,21 @@ export interface LoadCfbReceivingRow {
 export interface LoadCfbRushingRow {
   /** ESPN team id. `Int64` (an id) */
   team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
-  /** Division in the conference for the team. `String` */
+  /** Division of the team, such as "fbs". `String` */
   division?: string | null;
   /** Conference of the team. `String` */
   conference?: string | null;
   /** Season (4-digit year). `Int64` */
   season?: number | bigint | null;
-  /** ESPN player id from the roster entry. `Int64` (an id) */
+  /** ESPN athlete id of the player; negative when the plays are filed to the team. `Int64` (an id) */
   player_id?: string | null;
   /** Display name of the ball carrier on a rush -- the FIRST participant in that role on the play. `String` */
   rusher_player_name?: string | null;
-  /** Total qualifying passing plays included in the WEPA calculation. `UInt32` */
+  /** Rushing plays counted in the season totals. `UInt32` */
   plays?: number | null;
-  /** Number of games included in the ATS summary. `UInt32` */
+  /** Number of games counted. `UInt32` */
   games?: number | null;
   /** Games the team played, used as the per-game denominator. `UInt32` */
   team_games?: number | null;
@@ -4185,7 +4219,7 @@ export interface LoadCfbRushingRow {
   TEPA?: number | null;
   /** EPA generated per play. `Float64` */
   EPAplay?: number | null;
-  /** Total yards gained on the drive. `Int64` */
+  /** Total rushing yards for the season. `Int64` */
   yards?: number | bigint | null;
   /** Success rate across the team plays. `Float64` */
   success?: number | null;
@@ -4325,9 +4359,9 @@ export interface LoadCfbRushingRow {
 export interface LoadCfbTeamSummariesRow {
   /** ESPN team id. `Int64` (an id) */
   team_id?: string | null;
-  /** Team name in possession at the start of the play (offense, kickoff-aware). `String` */
+  /** Name of the team the row describes. `String` */
   pos_team?: string | null;
-  /** Division in the conference for the team. `String` */
+  /** Division of the team, such as "fbs". `String` */
   division?: string | null;
   /** Conference of the team. `String` */
   conference?: string | null;
@@ -5945,7 +5979,7 @@ export interface LoadCfbAdvTeamGamelogRow {
   season_type?: number | null;
   /** ESPN game identifier. `Int64` (an id) */
   game_id?: string | null;
-  /** Season start timestamp (ISO 8601, UTC). `String` */
+  /** Kickoff date and time (ISO 8601, UTC). `String` */
   start_date?: string | null;
   /** ESPN team id. `Int64` (an id) */
   team_id?: string | null;
@@ -6023,12 +6057,20 @@ export interface LoadCfbAdvTeamGamelogRow {
   EPA_non_explosive_rushing?: number | null;
   /** EPA per rush play with explosive plays excluded. `Float64` */
   EPA_non_explosive_rushing_per_play?: number | null;
+  /** Team rushing attempts. `Int64` */
+  rushing_attempts?: number | bigint | null;
+  /** Team rushing yards. `Float64` */
+  rushing_yards?: number | null;
   /** Number of pass plays the team ran. `Int64` */
   passes?: number | bigint | null;
   /** Total yards the team gained on pass plays. `Float64` */
   pass_yards?: number | null;
-  /** Team game yards per pass. `Float64` */
+  /** Receiving yards per dropback, with a sack counted as a play of 0 yards. `Float64` */
   yards_per_pass?: number | null;
+  /** Yards lost to sacks, as a negative number or 0. `Float64` */
+  sack_yards?: number | null;
+  /** Net yards per pass play: pass_yards_net / passes, sacks taken off the yards. `Float64` */
+  yards_per_dropback?: number | null;
   /** Pass plays that gave the team a first down, by yards or by penalty. `passing_first_downs` is the part by yards. `Int64` */
   passing_first_downs_created?: number | bigint | null;
   /** Share of pass plays counted in `passing_first_downs_created`. `Float64` */
@@ -6149,7 +6191,7 @@ export interface LoadCfbRatingsWeeklyRow {
   fei_def?: number | null;
   /** fei_off minus fei_def at the snapshot week, the team's overall drive-efficiency rating. `Float64` */
   fei_net?: number | null;
-  /** Number of games included in the ATS summary. `Int64` */
+  /** Number of games counted, through the week of the row. `Int64` */
   games?: number | bigint | null;
   /** Scrimmage plays per game through the snapshot week, the tempo input consumed by the totals model. `Float64` */
   off_pace?: number | null;
@@ -8137,7 +8179,7 @@ export interface LoadCfbSpecialTeamsPhaseRow {
   punt_n?: number | bigint | null;
   /** Raw value: the punting team's EPA per punt, mean over its opportunities outside garbage time; null when none. `Float64` */
   punt_epa_raw?: number | null;
-  /** Display value: punt EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 63.1); null when none. `Float64` */
+  /** Display value: punt EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + k), k the phase's fixed penalty in ``cfb_special_teams_phase``; null when none. `Float64` */
   punt_epa_shrunk?: number | null;
   /** The shrunk punt EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. `Float64` */
   punt_epa_per_game?: number | null;
@@ -8147,7 +8189,7 @@ export interface LoadCfbSpecialTeamsPhaseRow {
   kickoff_n?: number | bigint | null;
   /** Raw value: the kicking team's EPA per kickoff (the negative of the receiving team's EPA on the play), mean over its opportunities outside garbage time; null when none. `Float64` */
   kickoff_epa_raw?: number | null;
-  /** Display value: kickoff EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 160.2); null when none. `Float64` */
+  /** Display value: kickoff EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + k), k the phase's fixed penalty in ``cfb_special_teams_phase``; null when none. `Float64` */
   kickoff_epa_shrunk?: number | null;
   /** The shrunk kickoff EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. `Float64` */
   kickoff_epa_per_game?: number | null;
@@ -8157,7 +8199,7 @@ export interface LoadCfbSpecialTeamsPhaseRow {
   punt_return_n?: number | bigint | null;
   /** Raw value: the receiving team's EPA per punt received (the negative of the punting team's EPA), mean over its opportunities outside garbage time; null when none. `Float64` */
   punt_return_epa_raw?: number | null;
-  /** Display value: punt return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 215.6); null when none. `Float64` */
+  /** Display value: punt return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + k), k the phase's fixed penalty in ``cfb_special_teams_phase``; null when none. `Float64` */
   punt_return_epa_shrunk?: number | null;
   /** The shrunk punt return EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. `Float64` */
   punt_return_epa_per_game?: number | null;
@@ -8167,7 +8209,7 @@ export interface LoadCfbSpecialTeamsPhaseRow {
   kick_return_n?: number | bigint | null;
   /** Raw value: the receiving team's EPA per kickoff received, mean over its opportunities outside garbage time; null when none. `Float64` */
   kick_return_epa_raw?: number | null;
-  /** Display value: kick return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + 119.5); null when none. Labeled noisier: kick returns are the one phase whose shrunk value was less reliable split-half than the raw value on 2014-2023 (.259 vs .267), so read it as a weak signal. `Float64` */
+  /** Display value: kick return EPA per opportunity shrunk toward the season's league mean of the phase by n / (n + k), k the phase's fixed penalty in ``cfb_special_teams_phase``; null when none. Labeled noisier: kick returns are the one phase whose shrunk value was less reliable split-half than the raw value on 2014-2023 (.251 vs .260), so read it as a weak signal. `Float64` */
   kick_return_epa_shrunk?: number | null;
   /** The shrunk kick return EPA per opportunity above the league mean, times the team's opportunities per game: EPA the phase adds per game; null when none. Noisier phase: see kick_return_epa_shrunk. `Float64` */
   kick_return_epa_per_game?: number | null;
@@ -8181,7 +8223,7 @@ export interface LoadCfbSpecialTeamsPhaseRow {
   fg_att?: number | bigint | null;
   /** Raw field-goal makes over expected per attempt: mean of fg_made minus fg_make_prob over the team's rated attempts; null when none. `Float64` */
   fg_moe_raw?: number | null;
-  /** Display value: each kicker's makes over expected per attempt shrunk toward the season's league mean with a beta-binomial prior of 118.6 attempts (n / (n + 118.6)), averaged over the team's kickers by attempts; null when none. `Float64` */
+  /** Display value: each kicker's makes over expected per attempt shrunk toward the season's league mean with the beta-binomial prior in ``cfb_special_teams_phase``, averaged over the team's kickers by attempts; null when none. `Float64` */
   fg_moe_shrunk?: number | null;
   /** Rank of fg_moe_shrunk (highest = 1, ties averaged); a team with no rated attempt gets a trailing rank with no meaning, so filter on fg_att not null. `Float64` */
   fg_rank?: number | null;
@@ -12767,7 +12809,7 @@ export interface LoadCfbPbpRRow {
   conference_game?: boolean | null;
   /** ESPN season type (2 = regular, 3 = postseason). `String` */
   season_type?: string | null;
-  /** Season start timestamp (ISO 8601, UTC). `String` */
+  /** Kickoff time of the game (ISO 8601, UTC). `String` */
   start_date?: string | null;
   /** `TRUE` if the game is complete. `Boolean` */
   completed?: boolean | null;
@@ -12913,7 +12955,7 @@ export interface LoadCfbPbpRRow {
   punt_returner_player_name?: string | null;
   /** Yards gained on the punt return. `Float64` */
   yds_punt_return?: number | null;
-  /** Net yards gained on the punt (punt distance minus return). `Float64` */
+  /** The play's `yards_gained` on punt plays; null otherwise. `Float64` */
   yds_punt_gained?: number | null;
   /** Name of the player credited with blocking the punt. `String` */
   punt_block_player_name?: string | null;
@@ -13277,17 +13319,17 @@ export interface LoadNcaaMfbPbpRow {
   distance?: number | bigint | null;
   /** Ball position at the snap, written as the abbreviation of the team whose side it is on plus the yard line, such as BSU42. `String` */
   yard_line?: string | null;
-  /** Which team's territory the ball was on at the snap ('OFF' own side, 'DEF' opponent side); pairs with yard_line_number for absolute field position. `String` */
+  /** Abbreviation of the team whose side of the field the ball is on at the snap, such as MSU. `String` */
   yard_line_side?: string | null;
   /** Yard line at the snap (0-50); pairs with yard_line_side for absolute field position. `Int64` */
   yard_line_number?: number | bigint | null;
-  /** CFBD play type label (e.g. "Rush", "Pass Reception", "Field Goal Good"). `String` */
+  /** Play type as a lower-case label, such as `rush`, `pass`, `kickoff`, `punt`, `extra_point` or `drive_start`. `String` */
   play_type?: string | null;
   /** Game clock display value at the play (`MM:SS`). `String` */
   clock?: string | null;
   /** Yards gained by the offense on the play, negative for a loss. `Int64` */
   yards_gained?: number | bigint | null;
-  /** Offensive formation or personnel grouping reported for the play (e.g. 'Shotgun', 'I-Formation'), when the source narrative names it. `String` */
+  /** Formation named in the play text: "Shotgun", "No Huddle" or "No Huddle-Shotgun". `String` */
   formation?: string | null;
   /** Name of the player who threw the pass on the play, usually in "Last,First" form (e.g., "Rourke,Kurtis"). `String` */
   passer?: string | null;
@@ -13301,7 +13343,7 @@ export interface LoadNcaaMfbPbpRow {
   punter?: string | null;
   /** Name of the player who fielded or returned the kickoff or punt on this play. `String` */
   returner?: string | null;
-  /** Hole or side the ball carrier ran through on a rush play (e.g. 'left end', 'right guard'), when the narrative reports it. `String` */
+  /** Direction of the run: "left", "middle" or "right"; null when the play text omits it. `String` */
   run_direction?: string | null;
   /** Whether the play was a quarterback scramble; null on plays where it does not apply. `Boolean` */
   qb_scramble?: boolean | null;
@@ -13323,10 +13365,48 @@ export interface LoadNcaaMfbPbpRow {
   broken_up_by?: string | null;
   /** Name of the defender the text says forced the fumble ("forced by Last,First"), as the page prints it. `String` */
   forced_by?: string | null;
+  /** Name of the player the play text says recovered the last fumble, as the page prints it; TEAM or null when the text names only the team. `String` */
+  fumble_recovered_by?: string | null;
+  /** Name of the team that recovered the last fumble; null when there was no recovery, or when the text calls the team by a name that can't be matched to either side. `String` */
+  fumble_recovery_team?: string | null;
   /** Name of the holder on a kick try or field goal, from the text's "(H: Last,First, LS: ...)" note. `String` */
   holder?: string | null;
   /** Name of the long snapper on a kick try or field goal, from the text's "(H: ..., LS: Last,First)" note. `String` */
   long_snapper?: string | null;
+  /** Yards from the line of scrimmage to the spot of the catch, or to the spot an incomplete pass was thrown to; negative behind the line. Null when the play text names no spot, or writes it in the wrong team's code. `Int64` */
+  air_yards?: number | bigint | null;
+  /** 1 when the play text says a defender broke up the pass ("broken up by"), else 0. Null in a game whose text never uses the newer wording. `Int8` */
+  pass_breakup?: number | null;
+  /** 1 when the play text says the quarterback was hurried ("QB hurried by"), else 0. `Int8` */
+  qb_hurry?: number | null;
+  /** 1 when the kickoff was an onside kick, else 0. `Int8` */
+  kickoff_onside?: number | null;
+  /** 1 when the play text calls a touchback, else 0. End-zone interceptions and fumbles count as well as kicks. `Int8` */
+  touchback?: number | null;
+  /** 1 when the play text says a kick was muffed, else 0. `Int8` */
+  muffed?: number | null;
+  /** Name of the player the play text says muffed the kick; null on other plays. `String` */
+  muffed_player_name?: string | null;
+  /** 1 when the play text says a punt, field goal or try was blocked, else 0. `Int8` */
+  kick_blocked?: number | null;
+  /** Name of the player the play text credits with blocking the kick; null when none is named and on other plays. `String` */
+  kick_block_player_name?: string | null;
+  /** 1 when the play text says a penalty was declined, else 0. `Int8` */
+  penalty_declined?: number | null;
+  /** 1 when the play text says penalties offset, else 0. `Int8` */
+  penalty_offset?: number | null;
+  /** 1 when the play text mentions a replay review or a coach's challenge, else 0. Null in a game whose text never uses the newer wording. `Int8` */
+  replay_or_challenge?: number | null;
+  /** Outcome of the review or challenge as the play text gives it, such as "upheld" or "reversed"; null on other plays. `String` */
+  replay_or_challenge_result?: string | null;
+  /** Team the play text charges the timeout to, without its ranking; null on an official's timeout and on other plays. `String` */
+  timeout_team?: string | null;
+  /** 1 when the quarterback spiked the ball to stop the clock, else 0. Null in a game whose text never uses the newer wording. `Int8` */
+  qb_spike?: number | null;
+  /** 1 when the ruling on the play includes a targeting foul, else 0; a review that only checks for targeting does not count. `Int8` */
+  targeting?: number | null;
+  /** 1 when the play text describes a lateral, else 0. `Int8` */
+  lateral?: number | null;
   /** Yards traveled on a kickoff. `Int64` */
   kick_yards?: number | bigint | null;
   /** Return yards on a kickoff or punt, parsed from the play text's "return N yards"; null on all other plays (interception and fumble returns are not captured) and on kicks with no return. `Int64` */
@@ -13345,9 +13425,9 @@ export interface LoadNcaaMfbPbpRow {
   is_safety?: boolean | null;
   /** Whether a fumble occurred on the play, regardless of which team recovered it. `Boolean` */
   is_fumble?: boolean | null;
-  /** True when the play resulted in a turnover. `Boolean` */
+  /** True when the play is a turnover; null on most other plays. `Boolean` */
   is_turnover?: boolean | null;
-  /** Kind of turnover on the play, if any (e.g. 'interception', 'fumble lost'); null when no turnover occurred. `String` */
+  /** Kind of turnover: `interception`, `fumble` or `downs`; null when there was none. `String` */
   turnover_type?: string | null;
   /** True when the play text mentions "out of bounds", false otherwise; null on non-play rows (drive starts, period markers, timeouts, coin tosses). `Boolean` */
   out_of_bounds?: boolean | null;
@@ -13367,11 +13447,11 @@ export interface LoadNcaaMfbPbpRow {
   penalty_yards?: number | bigint | null;
   /** Ball position at the end of the play, written as the abbreviation of the team whose side it is on plus the yard line, such as BSU34. `String` */
   end_yard_line?: string | null;
-  /** Free-form text description of the play from the CFBD feed. `String` */
+  /** Play description as written on stats.ncaa.org. `String` */
   play_text?: string | null;
-  /** `String` (an id) */
+  /** ESPN game id matched to the NCAA contest; null when no match was found. `String` (an id) */
   espn_game_id?: string | null;
-  /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
+  /** Season, as the year it starts in. `Int64` */
   season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -13379,7 +13459,7 @@ export interface LoadNcaaMfbPbpRow {
 
 /** One row of `sdv.cfb.loadNcaaMfbPbpCfbfastr` (`ncaa_mfb_pbp_cfbfastr`; sdv-py loader schema `load_ncaa_mfb_pbp_cfbfastr`). */
 export interface LoadNcaaMfbPbpCfbfastrRow {
-  /** ESPN game identifier. `Int64` (an id) */
+  /** stats.ncaa.org contest id of the game, as an integer. The ESPN id is in `espn_game_id`. `Int64` (an id) */
   game_id?: string | null;
   /** Unique play identifier, made of the `game_id` followed by the `game_play_number` padded to four digits. `Int64` (an id) */
   id_play?: string | null;
@@ -13393,15 +13473,15 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
   drive_play_number?: number | bigint | null;
   /** Sequential drive number within the game, counting both teams' drives. `Int64` */
   drive_number?: number | bigint | null;
-  /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
+  /** Season, as the year it starts in. `Int64` */
   season?: number | bigint | null;
-  /** Four-digit season year (e.g. 2019). `Int64` */
+  /** Season, as the year it starts in. `Int64` */
   year?: number | bigint | null;
   /** Game week of the season. `Int64` */
   week?: number | bigint | null;
   /** Period (quarter) number. `Int64` */
   period?: number | bigint | null;
-  /** Half indicator (1 or 2). `Int64` */
+  /** Half of the game: 1 or 2, and 3 for overtime. `Int64` */
   half?: number | bigint | null;
   /** Minutes remaining on the game clock at the start of the play (cfbfastR schema column). `Int64` */
   "clock.minutes"?: number | bigint | null;
@@ -13459,7 +13539,7 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
   play_type?: string | null;
   /** Play type as a lowercase category label, such as `rush`, `extra_point` or `period_marker`. `String` */
   orig_play_type?: string | null;
-  /** Free-form text description of the play from the CFBD feed. `String` */
+  /** Play description as written on stats.ncaa.org. `String` */
   play_text?: string | null;
   /** True when the play is a rush. `Boolean` */
   rush?: boolean | null;
@@ -13573,6 +13653,58 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
   formation?: string | null;
   /** Whether the play text says the ball carrier went out of bounds. `Boolean` */
   out_of_bounds?: boolean | null;
+  /** True when the play was a quarterback scramble, False on other runs; null on a play that was never a run. `Boolean` */
+  qb_scramble?: boolean | null;
+  /** Direction of the run: "left", "middle" or "right"; null when the play text omits it. `String` */
+  run_direction?: string | null;
+  /** Depth of the pass as the play text gives it, "short" or "deep"; null when the text omits it. `String` */
+  pass_depth?: string | null;
+  /** Side of the field the pass was thrown to, "left", "middle" or "right"; null when the play text omits it. `String` */
+  pass_direction?: string | null;
+  /** Yards from the line of scrimmage to the spot of the catch, or to the spot an incomplete pass was thrown to; negative behind the line. Null when the play text names no spot, or writes it in the wrong team's code. `Int64` */
+  air_yards?: number | bigint | null;
+  /** True when the play text says a defender broke up the pass ("broken up by"), else False. Null in a game whose text never uses the newer wording. `Boolean` */
+  pass_breakup?: boolean | null;
+  /** True when the play text says the quarterback was hurried ("QB hurried by"), else False. Null on the rows that only sum up an overtime drive. `Boolean` */
+  qb_hurry?: boolean | null;
+  /** True when the kickoff was an onside kick, else False. `Boolean` */
+  kickoff_onside?: boolean | null;
+  /** True when the play text calls a touchback, else False. End-zone interceptions and fumbles count as well as kicks. Null on the rows that only sum up an overtime drive. `Boolean` */
+  touchback?: boolean | null;
+  /** True on a kickoff ruled a touchback, and from 2018 on a kickoff caught by fair catch inside the 25, which the rules spot like a touchback; False on other rows. Null on the rows that only sum up an overtime drive. `Boolean` */
+  kickoff_tb?: boolean | null;
+  /** True on a punt ruled a touchback; False on other rows. Null on the rows that only sum up an overtime drive. `Boolean` */
+  punt_tb?: boolean | null;
+  /** True when the kickoff was caught by fair catch; False on other rows. Null on the rows that only sum up an overtime drive. `Boolean` */
+  kickoff_fair_catch?: boolean | null;
+  /** True when the text says the kickoff itself went out of bounds, not its returner; False on other rows. Null on the rows that only sum up an overtime drive. `Boolean` */
+  kickoff_oob?: boolean | null;
+  /** True when the text says the punt itself went out of bounds, not its returner; False on other rows. Null on the rows that only sum up an overtime drive. `Boolean` */
+  punt_oob?: boolean | null;
+  /** True when the text says the kickoff was downed; False when it states another outcome and on other rows; null on a kickoff with no stated outcome. `Boolean` */
+  kickoff_downed?: boolean | null;
+  /** True when the text says the punt was downed, which pages stopped saying about 2022; False when it states another outcome and on other rows; null on a punt with no stated outcome, which can be a downed one. `Boolean` */
+  punt_downed?: boolean | null;
+  /** True when the play text says a kick was muffed, else False. Null on the rows that only sum up an overtime drive. `Boolean` */
+  muffed?: boolean | null;
+  /** Name of the player the play text says muffed the kick; null on other plays. `String` */
+  muffed_player_name?: string | null;
+  /** True when the play text says a punt, field goal or try was blocked, else False. Null on the rows that only sum up an overtime drive. `Boolean` */
+  kick_blocked?: boolean | null;
+  /** Name of the player the play text credits with blocking the kick; null when none is named and on other plays. `String` */
+  kick_block_player_name?: string | null;
+  /** 1 when the play text mentions a replay review or a coach's challenge, else 0. Null in a game whose text never uses the newer wording. `Int64` */
+  replay_or_challenge?: number | bigint | null;
+  /** Outcome of the review or challenge as the play text gives it, such as "upheld" or "reversed"; null on other plays. `String` */
+  replay_or_challenge_result?: string | null;
+  /** Team the play text charges the timeout to, without its ranking; null on an official's timeout and on other plays. `String` */
+  timeout_team?: string | null;
+  /** True when the quarterback spiked the ball to stop the clock, else False. Null in a game whose text never uses the newer wording. `Boolean` */
+  qb_spike?: boolean | null;
+  /** True when the ruling on the play includes a targeting foul, else False; a review that only checks for targeting does not count. Null on the rows that only sum up an overtime drive. `Boolean` */
+  targeting?: boolean | null;
+  /** True when the play text describes a lateral, else False. Null on the rows that only sum up an overtime drive. `Boolean` */
+  lateral?: boolean | null;
   /** Yards gained on the rush, negative when the play lost yardage. `Int64` */
   yds_rushed?: number | bigint | null;
   /** Receiving yards gained on the play, negative when the catch lost yardage. `Int64` */
@@ -13617,8 +13749,32 @@ export interface LoadNcaaMfbPbpCfbfastrRow {
   play_after_turnover?: boolean | null;
   /** Total number of plays in the game this row belongs to, repeated on every row for convenience. `UInt32` */
   n_plays_in_game?: number | null;
-  /** `String` (an id) */
+  /** ESPN game id matched to the NCAA contest; null when no match was found. `String` (an id) */
   espn_game_id?: string | null;
+  /** Expected points of the offense at the snap (kickoff from the touchback spot; try 0.92). An overtime snap outside a two-point shootout takes the overtime drive model's P(touchdown) x 7 + P(field goal) x 3 at its down, distance and yards to goal (4.67 at 1st and 10 from the 25), as the ESPN path does. `Float64` */
+  ep_before?: number | null;
+  /** Expected points of the same offense after the play: the next live snap's EP (negated on a change of possession), the points on a scoring play or try, 0 at the end of a half and after an overtime possession that does not score; null on an unresolved transition (no later live play yet in a game not over), so a made field goal still carries 3. `Float64` */
+  ep_after?: number | null;
+  /** ep_after - ep_before; 0 on a timeout, period marker or other dead ball; null where ep_after is. `Float64` */
+  EPA?: number | null;
+  /** Offense win probability at the snap from wp_naive (no spread); timeouts counted from the page's "Timeout <team>" rows, starting at 3 per team per half and 1 per overtime window, each named timeout charging its team once (an adjacent repeat counts once, never below 0); a try holds the expected board at the ensuing kickoff. `Float64` */
+  wp_before?: number | null;
+  /** Offense win probability after the play (the next live snap's WP from this offense's view); 1 or 0 (0.5 on a tie) once the game is over and no live play follows; an overtime try in a game not over carries the overtime rules' value; null on any other unresolved transition (no later live play yet in a game not over). `Float64` */
+  wp_after?: number | null;
+  /** wp_after - wp_before; 0 on a timeout, period marker or other dead ball; null where wp_after is. `Float64` */
+  wpa?: number | null;
+  /** Defense win probability at the snap (1 - wp_before). `Float64` */
+  def_wp_before?: number | null;
+  /** Defense win probability after the play (1 - wp_after). `Float64` */
+  def_wp_after?: number | null;
+  /** Home team win probability at the snap. `Float64` */
+  home_wp_before?: number | null;
+  /** Away team win probability at the snap. `Float64` */
+  away_wp_before?: number | null;
+  /** Home team win probability after the play. `Float64` */
+  home_wp_after?: number | null;
+  /** Away team win probability after the play. `Float64` */
+  away_wp_after?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -13633,11 +13789,11 @@ export interface LoadNcaaMfbDrivesRow {
   quarter?: number | bigint | null;
   /** Period (quarter) number. `Int64` */
   period?: number | bigint | null;
-  /** Team name. `String` */
+  /** Name of the team in possession on the drive. `String` */
   team?: string | null;
   /** Period of the game in which the drive started, with 1-4 for the four quarters. `Int64` */
   start_period?: number | bigint | null;
-  /** How the drive began (e.g. 'Kickoff', 'Interception', 'Fumble', 'Downs', 'Punt'). `String` */
+  /** How the drive began: KO (kickoff), PUNT, DOWNS, INT (interception), FUMB (fumble), FGA (field goal attempt) or UNKNOWN. `String` */
   start_how?: string | null;
   /** Game clock when the drive started, as time remaining in the period in MM:SS format. `String` */
   start_clock?: string | null;
@@ -13645,7 +13801,7 @@ export interface LoadNcaaMfbDrivesRow {
   start_yard_line?: string | null;
   /** Period of the game in which the drive ended, with 1-4 for the four quarters. `Int64` */
   end_period?: number | bigint | null;
-  /** How the drive ended (e.g. 'Touchdown', 'Punt', 'Interception', 'Fumble', 'End of Half'). `String` */
+  /** How the drive ended, such as PUNT, TD, FG, DOWNS, INT, FUMB or HALF. `String` */
   end_how?: string | null;
   /** Game clock when the drive ended, as time remaining in the period in MM:SS format. `String` */
   end_clock?: string | null;
@@ -13655,9 +13811,9 @@ export interface LoadNcaaMfbDrivesRow {
   n_plays?: number | bigint | null;
   /** Net yards gained on the drive, negative when the team lost ground. `Int64` */
   yards?: number | bigint | null;
-  /** `String` (an id) */
+  /** ESPN game id matched to the NCAA contest; null when no match was found. `String` (an id) */
   espn_game_id?: string | null;
-  /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
+  /** Season, as the year it starts in. `Int64` */
   season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -13665,23 +13821,23 @@ export interface LoadNcaaMfbDrivesRow {
 
 /** One row of `sdv.cfb.loadNcaaMfbSchedule` (`ncaa_mfb_schedule`; sdv-py loader schema `load_ncaa_mfb_schedule`). */
 export interface LoadNcaaMfbScheduleRow {
-  /** ESPN team id. `String` (an id) */
+  /** stats.ncaa.org team id for the season; not the ESPN team id. `String` (an id) */
   team_id?: string | null;
-  /** Team nickname. `String` */
+  /** Team name as shown on its stats.ncaa.org page, which can include the record and a bowl note. `String` */
   team_name?: string | null;
-  /** Date of the poll release. `String` */
+  /** Game date (MM/DD/YYYY). `String` */
   date?: string | null;
-  /** ESPN team id of the opponent. `String` (an id) */
+  /** stats.ncaa.org team id of the opponent; not the ESPN team id. `String` (an id) */
   opponent_id?: string | null;
-  /** Opponent team name. `String` */
+  /** Opponent as listed on the schedule, with "@ " in front for road games. `String` */
   opponent?: string | null;
-  /** Drive result code (e.g. `PUNT`, `TD`). `String` */
+  /** Result as text, such as "L 21-24". `String` */
   result?: string | null;
-  /** Result of the game from the home team's perspective (e.g. 'W', 'L', 'T'). `String` */
+  /** W when the row's team won, L when it lost. `String` */
   outcome?: string | null;
-  /** Offense team score at the time of the play. `Int64` */
+  /** Final score of the row's team. `Int64` */
   team_score?: number | bigint | null;
-  /** Defense / opponent team score at the time of the play. `Int64` */
+  /** Final score of the opponent. `Int64` */
   opponent_score?: number | bigint | null;
   /** NCAA stats-site contest identifier for the game, stored as a numeric string (e.g., "5361965"); null for a few games. `String` (an id) */
   contest_id?: string | null;
@@ -13689,9 +13845,9 @@ export interface LoadNcaaMfbScheduleRow {
   attendance?: number | bigint | null;
   /** Academic year the game was played in (the ENDING year of the fall/spring split, e.g. 2025 for the 2024 fall season) -- distinct from `season`, which is the STARTING year. `Int32` */
   academic_year?: number | null;
-  /** `String` (an id) */
+  /** ESPN game id matched to the NCAA contest; null when no match was found. `String` (an id) */
   espn_game_id?: string | null;
-  /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
+  /** Season, as the year it starts in. `Int64` */
   season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -13699,23 +13855,23 @@ export interface LoadNcaaMfbScheduleRow {
 
 /** One row of `sdv.cfb.loadNcaaMfbRosters` (`ncaa_mfb_rosters`; sdv-py loader schema `load_ncaa_mfb_rosters`). */
 export interface LoadNcaaMfbRostersRow {
-  /** ESPN team id. `String` (an id) */
+  /** stats.ncaa.org team id for the season; not the ESPN team id. `String` (an id) */
   team_id?: string | null;
-  /** Team nickname. `String` */
+  /** Name of the team as stats.ncaa.org lists it. `String` */
   team_name?: string | null;
-  /** ESPN player id from the roster entry. `String` (an id) */
+  /** stats.ncaa.org player id. `String` (an id) */
   player_id?: string | null;
-  /** `String` */
+  /** Name of the player as listed on the roster. `String` */
   player_name?: string | null;
   /** Jersey number. `String` */
   jersey?: string | null;
   /** Jersey number as recorded in the NCAA StatCrew roster feed; can differ from the number a player actually wears on a given game day. `String` */
   statcrew_jersey?: string | null;
-  /** Player's academic/eligibility class (e.g. 'FR', 'SO', 'JR', 'SR', 'GR'). `String` */
+  /** Class year, such as "Fr.", "So.", "Jr." or "Sr."; "---" when not listed. `String` */
   player_class?: string | null;
-  /** Athlete position. `String` */
+  /** Position listed on the roster. `String` */
   position?: string | null;
-  /** Listed height (inches). `String` */
+  /** Height as feet and inches ("6-2"); "-" when not listed. `String` */
   height?: string | null;
   /** Listed weight (lbs). `Int64` */
   weight?: number | bigint | null;
@@ -13729,7 +13885,7 @@ export interface LoadNcaaMfbRostersRow {
   games_started?: number | bigint | null;
   /** Academic year the roster snapshot covers (the ENDING year of the fall/spring split) -- distinct from `season`, which is the STARTING year. `Int32` */
   academic_year?: number | null;
-  /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
+  /** Season, as the year it starts in. `Int64` */
   season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -13759,7 +13915,7 @@ export interface LoadNcaaMfbTeamStatsRow {
   category?: string | null;
   /** `String` */
   stat?: string | null;
-  /** Period (quarter) number. `String` */
+  /** Period the value covers: "total", a quarter such as "1st Quarter" or an overtime such as "1stOT". `String` */
   period?: string | null;
   /** Away team name. `String` */
   away_team?: string | null;
@@ -13769,9 +13925,9 @@ export interface LoadNcaaMfbTeamStatsRow {
   home_team?: string | null;
   /** Team-stat value for the home team; each row is one stat category for one game, wide by side. `String` */
   home_value?: string | null;
-  /** `String` (an id) */
+  /** ESPN game id matched to the NCAA contest; null when no match was found. `String` (an id) */
   espn_game_id?: string | null;
-  /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
+  /** Season, as the year it starts in. `Int64` */
   season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -13781,29 +13937,37 @@ export interface LoadNcaaMfbTeamStatsRow {
 export interface LoadNcaaMfbPlayerStatsRow {
   /** NCAA stats contest identifier for the game (e.g., "5336664"). `String` (an id) */
   contest_id?: string | null;
-  /** ESPN team id. `String` (an id) */
+  /** stats.ncaa.org team id, which changes every season; not the ESPN team id. `String` (an id) */
   team_id?: string | null;
+  /** Name of the player's team, as stats.ncaa.org lists it. `String` */
+  team?: string | null;
+  /** stats.ncaa.org player id, new every season; null on TEAM and team-name rows, which hold team totals. `String` (an id) */
+  player_id?: string | null;
   /** `String` */
   number?: string | null;
-  /** Position name (e.g. `Quarterback`). `String` */
+  /** Player name; "TEAM" and team-name rows hold team totals. `String` */
   name?: string | null;
-  /** Athlete position. `String` */
+  /** Position of the player as listed in the box score. `String` */
   position?: string | null;
+  /** Games played, as text: "1" in almost every row. Filled only on the 2020 rushing rows and the 2023 rows of category "other", null elsewhere. `String` */
+  g?: string | null;
   /** Rushing attempts (carries) for the game. Populated only on this player-game's 'rushing' category row and null otherwise. `String` */
   rush_attempts?: string | null;
+  /** Net rushing yards, rush_yds_gained minus rush_yds_lost. Filled only in 2020; in other seasons subtract the two. `String` */
+  rush_net_yards?: string | null;
   /** Total positive rushing yards gained on carries, before subtracting yards lost to tackles for loss. `String` */
   rush_yds_gained?: string | null;
   /** Total rushing yards lost to tackles for loss on carries. `String` */
   rush_yds_lost?: string | null;
-  /** Net rushing yards (rush_yds_gained minus rush_yds_lost). `String` */
+  /** Net rushing yards per carry (rush_yds_gained minus rush_yds_lost, divided by rush_attempts), not the rushing total. `String` */
   yds_rush?: string | null;
   /** Rushing touchdowns for the game. Populated only on this player-game's 'rushing' category row (null on the 'passing'/'receiving' rows for the same player-game) -- the loader returns one row per player-game-category. `String` */
   rush_tds?: string | null;
   /** Longest single rush of the game. `String` */
   rush_long?: string | null;
-  /** CFBD stats category name (e.g. passing, rushing, defensive). `String` */
+  /** stats.ncaa.org box-score section of the row, such as passing, rushing, receiving, defense, kicking or other. Columns of other sections are null. `String` */
   category?: string | null;
-  /** `String` (an id) */
+  /** ESPN game id matched to the NCAA contest; null when no match was found. `String` (an id) */
   espn_game_id?: string | null;
   /** Pass attempts for the game. Populated only on this player-game's 'passing' category row (null on the 'rushing'/'receiving' rows for the same player-game) -- the loader returns one row per player-game-category. `String` */
   pass_attempts?: string | null;
@@ -13811,7 +13975,7 @@ export interface LoadNcaaMfbPlayerStatsRow {
   completions?: string | null;
   /** Passing yards for the game. Populated only on this player-game's 'passing' category row and null otherwise. `String` */
   pass_yards?: string | null;
-  /** Passing interceptions. `String` */
+  /** Interceptions thrown. `String` */
   interceptions?: string | null;
   /** Passing touchdowns thrown for the game. Populated only on this player-game's 'passing' category row (null on the 'rushing'/'receiving' rows for the same player-game) -- the loader returns one row per player-game-category. `String` */
   pass_tds?: string | null;
@@ -13833,13 +13997,13 @@ export interface LoadNcaaMfbPlayerStatsRow {
   rec_td?: string | null;
   /** Longest reception of the game. `String` */
   long_rec?: string | null;
-  /** Yards recorded for the player in the stat category of the row (can be negative). `String` */
+  /** Total offense yards, rushing and passing together (can be negative). `String` */
   yds?: string | null;
-  /** Total qualifying passing plays included in the WEPA calculation. `String` */
+  /** Total offense plays. `String` */
   plays?: string | null;
   /** Passes broken up. `String` */
   pbu?: string | null;
-  /** Binary flag for an interception. `String` */
+  /** Interceptions made on defense. `String` */
   int?: string | null;
   /** Interception return yards (can be negative). `String` */
   intyds?: string | null;
@@ -13877,7 +14041,43 @@ export interface LoadNcaaMfbPlayerStatsRow {
   punt_ret_tds?: string | null;
   /** Longest punt return, in yards. `String` */
   long_pr?: string | null;
-  /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
+  /** Season, as the year it starts in. `Int64` */
+  season?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadNcaaMfbPlayerDefense` (`ncaa_mfb_player_defense`; sdv-py loader schema `load_ncaa_mfb_player_defense`). */
+export interface LoadNcaaMfbPlayerDefenseRow {
+  /** stats.ncaa.org contest id, as text. `String` (an id) */
+  contest_id?: string | null;
+  /** Team the player was defending for, as the page's drive titles name it. `String` */
+  team?: string | null;
+  /** Defender's name as the page prints it. TEAM holds the credits the text gives to nobody by name. `String` */
+  player?: string | null;
+  /** Tackles for loss the player made alone. `Int64` */
+  solo_tfl?: number | bigint | null;
+  /** Tackles for loss the player shared with one teammate. `Int64` */
+  assist_tfl?: number | bigint | null;
+  /** Tackles for loss, with a shared one counted as half. Sacks that lost yards are included. `Float64` */
+  tfl?: number | null;
+  /** Yards lost on the player's tackles for loss, halved when shared. It follows the play text, where a fumble rolling back can add dozens of yards. `Float64` */
+  tfl_yards?: number | null;
+  /** Sacks, with a shared one counted as half. A sack that lost no yards counts here but not in `tfl`. `Float64` */
+  sacks?: number | null;
+  /** Yards lost on the player's sacks, halved when shared. `Float64` */
+  sack_yards?: number | null;
+  /** Quarterback hurries the play text credits to the player. `Int64` */
+  qb_hurries?: number | bigint | null;
+  /** Passes the player broke up. `Int64` */
+  pass_breakups?: number | bigint | null;
+  /** Fumbles the play text credits to the player, or lost on a sack that names only the sacker. `Int64` */
+  forced_fumbles?: number | bigint | null;
+  /** Opponent fumbles the player recovered. A team falling on its own fumble does not count. `Int64` */
+  fumble_recoveries?: number | bigint | null;
+  /** ESPN game id matched to the NCAA contest, as text; null when no match was found. `String` (an id) */
+  espn_game_id?: string | null;
+  /** Season, as the year it starts in. `Int64` */
   season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -13889,11 +14089,11 @@ export interface LoadNcaaMfbOfficialsRow {
   contest_id?: string | null;
   /** `String` */
   role?: string | null;
-  /** Flag indicating that the media item comes from the official league feed rather than an editorial source. `String` */
+  /** Name of the official. `String` */
   official?: string | null;
-  /** `String` (an id) */
+  /** ESPN game id matched to the NCAA contest; null when no match was found. `String` (an id) */
   espn_game_id?: string | null;
-  /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
+  /** Season, as the year it starts in. `Int64` */
   season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -13907,21 +14107,21 @@ export interface LoadNcaaMfbLinescoreRow {
   team?: string | null;
   /** `home` or `away`. `String` */
   home_away?: string | null;
-  /** Period (quarter) number. `String` */
+  /** Period: 1 to 4 for the quarters, then `1OT`, `2OT` and so on. `String` */
   period?: string | null;
-  /** Total points accumulated by the school in the poll's weighted voting. `Int64` */
+  /** Points the team scored in the period. `Int64` */
   points?: number | bigint | null;
   /** Team's final score for the game, repeated on each period row of that team's linescore. `Int64` */
   final?: number | bigint | null;
-  /** Kickoff date-time (ISO 8601, UTC). `String` */
+  /** Scheduled kickoff as listed on stats.ncaa.org, as text ("MM/DD/YYYY HH:MM AM"). `String` */
   game_date?: string | null;
-  /** Venue name. `String` */
+  /** Stadium and city. `String` */
   venue?: string | null;
   /** Reported attendance at the game. `Int64` */
   attendance?: number | bigint | null;
-  /** `String` (an id) */
+  /** ESPN game id matched to the NCAA contest; null when no match was found. `String` (an id) */
   espn_game_id?: string | null;
-  /** Season as a 4-digit starting year (integer). A 'YYYY-YY' string is not accepted. `Int64` */
+  /** Season, as the year it starts in. `Int64` */
   season?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -15053,6 +15253,800 @@ export interface LoadCfbAdvTeamUsageRow {
   season?: number | bigint | null;
   /** ESPN week number of the game (Int64), stamped from the game payload; the table carries no season_type column. `Int64` */
   week?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbPaperIndexGames` (`cfb_paper_index_games`; sdv-py loader schema `load_cfb_paper_index_games`). */
+export interface LoadCfbPaperIndexGamesRow {
+  /** ESPN game id, typed as the released pbp's game_id (Int64 in espn_cfb_pbp and espn_nfl_pbp). `Int64` (an id) */
+  game_id?: string | null;
+  /** ESPN id of the team the row describes, typed as the released pbp's pos_team_id (Int64 in espn_cfb_pbp and espn_nfl_pbp). `Int64` (an id) */
+  team_id?: string | null;
+  /** Season of the game, as the pbp keys it (CFB and NFL starting year). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN season type of the game (seasonType): 2 regular season, 3 postseason. `Int64` */
+  season_type?: number | bigint | null;
+  /** ESPN week number of the game within its season type. `Int64` */
+  week?: number | bigint | null;
+  /** Whether the team outscored its opponent (final score from the game's last play). `Boolean` */
+  won?: boolean | null;
+  /** The team's Paper Index share in [0, 1]: its deserved-win probability from the eight margins through the league's fitted intercept-free logistic. `Float64` */
+  paper_share?: number | null;
+  /** The opponent's Paper Index share; paper_share + opp_share = 1. `Float64` */
+  opp_share?: number | null;
+  /** Team EPA success rate minus the opponent's, over scrimmage snaps. `Float64` */
+  success_margin?: number | null;
+  /** Team explosive-play rate (EPA_explosive) minus the opponent's, over scrimmage snaps. `Float64` */
+  explosive_margin?: number | null;
+  /** Team explosiveness (mean EPA per successful snap) minus the opponent's. `Float64` */
+  explosive_epa_margin?: number | null;
+  /** Team scoring-opportunity conversion (share of opportunity drives that scored; 0.5 with no opportunities) minus the opponent's. `Float64` */
+  opp_conversion_margin?: number | null;
+  /** Team points per scoring opportunity minus the opponent's (NFL counts made field goals; no opportunities takes the league's train-season average). `Float64` */
+  pts_per_opp_margin?: number | null;
+  /** Expected points of the team's average drive start on the league's bundled EP-by-yardline curve minus the opponent's. `Float64` */
+  field_position_margin?: number | null;
+  /** Havoc rate the team's defense created (havoc allowed on opponent snaps) minus the havoc rate its offense allowed. `Float64` */
+  havoc_margin?: number | null;
+  /** Turnovers the opponent's offense committed minus the team's. `Float64` */
+  turnovers_margin?: number | null;
+  /** How the season relates to the fit: "train" (2016-2023), "holdout" (2024-2025) or "out_of_span". `String` */
+  paper_index_span?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbMatchupFeatures` (`cfb_matchup_features`; sdv-py loader schema `load_cfb_matchup_features`). */
+export interface LoadCfbMatchupFeaturesRow {
+  /** Season of the game (Int64), the calendar year it started in. `Int64` */
+  season?: number | bigint | null;
+  /** Week of the game as CollegeFootballData numbers it (Int64). `Int64` */
+  week?: number | bigint | null;
+  /** "regular" or "postseason". `String` */
+  season_type?: string | null;
+  /** ESPN game id (Int64); with team_id it keys the row. `Int64` (an id) */
+  game_id?: string | null;
+  /** Kickoff as an ISO 8601 UTC timestamp (String). `String` */
+  start_date?: string | null;
+  /** ESPN team id (Int64). `Int64` (an id) */
+  team_id?: string | null;
+  /** School name as CollegeFootballData writes it. `String` */
+  team?: string | null;
+  /** Median plays the offense ran per game over the team's earlier games of the season. `Float64` */
+  off_plays_per_game?: number | null;
+  /** Median third-down plays per game over the team's earlier games of the season. `Float64` */
+  off_3d_per_game?: number | null;
+  /** Mean EPA per rush or pass over the team's earlier games of the season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). `Float64` */
+  off_epa?: number | null;
+  /** Mean EPA per pass over the team's earlier games of the season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  off_pass_epa?: number | null;
+  /** Mean EPA per rush over the team's earlier games of the season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  off_rush_epa?: number | null;
+  /** Rush rate over expected over the team's earlier games of the season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. `Float64` */
+  off_rroe?: number | null;
+  /** Share of first-down plays that were rushes over the team's earlier games of the season. `Float64` */
+  off_1st_down_rush_rate?: number | null;
+  /** Scoring-opportunity rate over expected over the team's earlier games of the season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. `Float64` */
+  off_scoring_opp_rate_oe?: number | null;
+  /** Mean points on the drives that became a scoring opportunity over the team's earlier games of the season. `Float64` */
+  off_pts_per_scoring_opp?: number | null;
+  /** Mean yards to the end zone at the start of drives that followed a punt over the team's earlier games of the season; lower is better field position for the offense. `Float64` */
+  off_starting_fp?: number | null;
+  /** Mean weighted EPA per play over the team's earlier games of the season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. `Float64` */
+  off_wepa?: number | null;
+  /** Share of plays that were successful over the team's earlier games of the season, 0 to 1. `Float64` */
+  off_success_rate?: number | null;
+  /** Success rate on first and second down over the team's earlier games of the season, 0 to 1. `Float64` */
+  off_early_success_rate?: number | null;
+  /** Success rate on third down over the team's earlier games of the season, 0 to 1. `Float64` */
+  off_late_success_rate?: number | null;
+  /** Success rate on passes over the team's earlier games of the season, 0 to 1. `Float64` */
+  off_pass_success_rate?: number | null;
+  /** Success rate on rushes over the team's earlier games of the season, 0 to 1. `Float64` */
+  off_rush_success_rate?: number | null;
+  /** Share of first-, second- and third-down plays that were third downs over the team's earlier games of the season; how often third down came up, not a conversion rate. `Float64` */
+  off_3rd_down_pct?: number | null;
+  /** Median plays the opponents ran per game by the opponents against the team over its earlier games of the season. `Float64` */
+  def_plays_per_game?: number | null;
+  /** Median third-down plays per game by the opponents against the team over its earlier games of the season. `Float64` */
+  def_3d_per_game?: number | null;
+  /** Mean EPA per rush or pass by the opponents against the team over its earlier games of the season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). `Float64` */
+  def_epa?: number | null;
+  /** Mean EPA per pass by the opponents against the team over its earlier games of the season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  def_pass_epa?: number | null;
+  /** Mean EPA per rush by the opponents against the team over its earlier games of the season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  def_rush_epa?: number | null;
+  /** Rush rate over expected by the opponents against the team over its earlier games of the season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. `Float64` */
+  def_rroe?: number | null;
+  /** Share of first-down plays that were rushes by the opponents against the team over its earlier games of the season. `Float64` */
+  def_1st_down_rush_rate?: number | null;
+  /** Scoring-opportunity rate over expected by the opponents against the team over its earlier games of the season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. `Float64` */
+  def_scoring_opp_rate_oe?: number | null;
+  /** Mean points on the drives that became a scoring opportunity by the opponents against the team over its earlier games of the season. `Float64` */
+  def_pts_per_scoring_opp?: number | null;
+  /** Mean yards to the end zone at the start of drives that followed a punt by the opponents against the team over its earlier games of the season; lower is better field position for the offense. `Float64` */
+  def_starting_fp?: number | null;
+  /** Mean weighted EPA per play by the opponents against the team over its earlier games of the season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. `Float64` */
+  def_wepa?: number | null;
+  /** Share of plays that were successful by the opponents against the team over its earlier games of the season, 0 to 1. `Float64` */
+  def_success_rate?: number | null;
+  /** Success rate on first and second down by the opponents against the team over its earlier games of the season, 0 to 1. `Float64` */
+  def_early_success_rate?: number | null;
+  /** Success rate on third down by the opponents against the team over its earlier games of the season, 0 to 1. `Float64` */
+  def_late_success_rate?: number | null;
+  /** Success rate on passes by the opponents against the team over its earlier games of the season, 0 to 1. `Float64` */
+  def_pass_success_rate?: number | null;
+  /** Success rate on rushes by the opponents against the team over its earlier games of the season, 0 to 1. `Float64` */
+  def_rush_success_rate?: number | null;
+  /** Share of first-, second- and third-down plays that were third downs by the opponents against the team over its earlier games of the season; how often third down came up, not a conversion rate. `Float64` */
+  def_3rd_down_pct?: number | null;
+  /** Mean game-clock seconds between consecutive rush or pass plays of a drive over the team's earlier games of the season. `Float64` */
+  off_sec_per_play_mean?: number | null;
+  /** Median game-clock seconds between consecutive rush or pass plays of a drive over the team's earlier games of the season. `Float64` */
+  off_sec_per_play_median?: number | null;
+  /** Mean game-clock seconds between consecutive rush or pass plays of a drive by the opponents against the team over its earlier games of the season. `Float64` */
+  def_sec_per_play_mean?: number | null;
+  /** Median game-clock seconds between consecutive rush or pass plays of a drive by the opponents against the team over its earlier games of the season. `Float64` */
+  def_sec_per_play_median?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbMatchupLine` (`cfb_matchup_line`; sdv-py loader schema `load_cfb_matchup_line`). */
+export interface LoadCfbMatchupLineRow {
+  /** ESPN game id (Int64); the row's key. `Int64` (an id) */
+  game_id?: string | null;
+  /** Season of the game (Int64), the calendar year it started in. `Int64` */
+  season?: number | bigint | null;
+  /** Week of the game as CollegeFootballData numbers it (Int64). `Int64` */
+  week?: number | bigint | null;
+  /** "regular" or "postseason". `String` */
+  season_type?: string | null;
+  /** Day of the game (Date). `Date` */
+  start_date?: Date | null;
+  /** ESPN venue id where the game was played (Int64). `Int64` (an id) */
+  venue_id?: string | null;
+  /** Whether the game was at a neutral site. `Boolean` */
+  neutral_site?: boolean | null;
+  /** Whether it was a conference game. `Boolean` */
+  conference_game?: boolean | null;
+  /** Name or note of the game, such as a bowl or kickoff game; null for most. `String` */
+  notes?: string | null;
+  /** ESPN id of the home team (Int64). `Int64` (an id) */
+  home_team_id?: string | null;
+  /** School name of the home team. `String` */
+  home_team?: string | null;
+  /** ESPN id of the away team (Int64). `Int64` (an id) */
+  away_team_id?: string | null;
+  /** School name of the away team. `String` */
+  away_team?: string | null;
+  /** Conference of the home team that season. `String` */
+  home_conference?: string | null;
+  /** Conference of the away team that season. `String` */
+  away_conference?: string | null;
+  /** Subdivision of the home team ("fbs"). `String` */
+  home_division?: string | null;
+  /** Subdivision of the away team ("fbs"). `String` */
+  away_division?: string | null;
+  /** CollegeFootballData Elo rating of the home team before the game. `Float64` */
+  home_pregame_elo?: number | null;
+  /** CollegeFootballData Elo rating of the away team before the game. `Float64` */
+  away_pregame_elo?: number | null;
+  /** Final score of the home team; null until the game is played. `Int64` */
+  home_points?: number | bigint | null;
+  /** Final score of the away team; null until the game is played. `Int64` */
+  away_points?: number | bigint | null;
+  /** Margin for the home team: home_points minus away_points; null until the game is played. `Int64` */
+  home_mov?: number | bigint | null;
+  /** Name of the home team as the joins between sources use it. `String` */
+  home_join_name?: string | null;
+  /** Recruiting talent of the home team's roster: a sum of player ratings that counts the best players most. A roster still being filled sums low. `Float64` */
+  home_team_talent_weighted?: number | null;
+  /** CollegeFootballData talent composite of the home team for the season; 0 for the service academies, which it does not rate. `Float64` */
+  home_talent?: number | null;
+  /** Share of the home team's offensive production that returned from last season, 0 to 1. `Float64` */
+  home_off_rtprod?: number | null;
+  /** Share of the home team's defensive production that returned from last season, 0 to 1. `Float64` */
+  home_def_rtprod?: number | null;
+  /** Share of the home team's production that returned from last season, both sides of the ball, 0 to 1. `Float64` */
+  home_ovr_rtprod?: number | null;
+  /** Head coach of the home team at the start of the season. `String` */
+  home_head_coach?: string | null;
+  /** Seasons that coach had led the home team before this one; 0 in the first. `Int64` */
+  home_hc_tenure?: number | bigint | null;
+  /** 1 when the home team's offensive coordinator was the same as last season, else 0. `Int64` */
+  home_oc_cont?: number | bigint | null;
+  /** 1 when the home team's defensive coordinator was the same as last season, else 0. `Int64` */
+  home_dc_cont?: number | bigint | null;
+  /** ESPN athlete id of the home team's main quarterback over the season (Int64). Known only after the season, so leave it out of a pregame model. `Int64` (an id) */
+  home_athlete_id?: string | null;
+  /** Name of the home team's main quarterback over the season. Known only after the season, so leave it out of a pregame model. `String` */
+  home_qb_name?: string | null;
+  /** 1 when the home team's main quarterback also started for it last season (the opener, or the most games), else 0; null for all of 2026. Known only after the season, so leave it out of a pregame model. `Int64` */
+  home_returning_qb?: number | bigint | null;
+  /** Earlier seasons in which the home team's main quarterback was a starter. Known only after the season, so leave it out of a pregame model. `Int64` */
+  home_qb_starter_years?: number | bigint | null;
+  /** College games in which the home team's main quarterback had thrown a pass before the season began. Known only after the season, so leave it out of a pregame model. `Int64` */
+  home_qb_games?: number | bigint | null;
+  /** Name of the away team as the joins between sources use it. `String` */
+  away_join_name?: string | null;
+  /** Recruiting talent of the away team's roster: a sum of player ratings that counts the best players most. A roster still being filled sums low. `Float64` */
+  away_team_talent_weighted?: number | null;
+  /** CollegeFootballData talent composite of the away team for the season; 0 for the service academies, which it does not rate. `Float64` */
+  away_talent?: number | null;
+  /** Share of the away team's offensive production that returned from last season, 0 to 1. `Float64` */
+  away_off_rtprod?: number | null;
+  /** Share of the away team's defensive production that returned from last season, 0 to 1. `Float64` */
+  away_def_rtprod?: number | null;
+  /** Share of the away team's production that returned from last season, both sides of the ball, 0 to 1. `Float64` */
+  away_ovr_rtprod?: number | null;
+  /** Head coach of the away team at the start of the season. `String` */
+  away_head_coach?: string | null;
+  /** Seasons that coach had led the away team before this one; 0 in the first. `Int64` */
+  away_hc_tenure?: number | bigint | null;
+  /** 1 when the away team's offensive coordinator was the same as last season, else 0. `Int64` */
+  away_oc_cont?: number | bigint | null;
+  /** 1 when the away team's defensive coordinator was the same as last season, else 0. `Int64` */
+  away_dc_cont?: number | bigint | null;
+  /** ESPN athlete id of the away team's main quarterback over the season (Int64). Known only after the season, so leave it out of a pregame model. `Int64` (an id) */
+  away_athlete_id?: string | null;
+  /** Name of the away team's main quarterback over the season. Known only after the season, so leave it out of a pregame model. `String` */
+  away_qb_name?: string | null;
+  /** 1 when the away team's main quarterback also started for it last season (the opener, or the most games), else 0; null for all of 2026. Known only after the season, so leave it out of a pregame model. `Int64` */
+  away_returning_qb?: number | bigint | null;
+  /** Earlier seasons in which the away team's main quarterback was a starter. Known only after the season, so leave it out of a pregame model. `Int64` */
+  away_qb_starter_years?: number | bigint | null;
+  /** College games in which the away team's main quarterback had thrown a pass before the season began. Known only after the season, so leave it out of a pregame model. `Int64` */
+  away_qb_games?: number | bigint | null;
+  /** Median plays the offense ran per game for the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_off_plays_per_game?: number | null;
+  /** Median third-down plays per game for the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_off_3d_per_game?: number | null;
+  /** Mean EPA per rush or pass for the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model (one model for every season). `Float64` */
+  home_off_epa?: number | null;
+  /** Mean EPA per pass for the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  home_off_pass_epa?: number | null;
+  /** Mean EPA per rush for the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  home_off_rush_epa?: number | null;
+  /** Rush rate over expected for the home team over its earlier games of the season (last season's figure in its opener): the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. `Float64` */
+  home_off_rroe?: number | null;
+  /** Share of first-down plays that were rushes for the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_off_1st_down_rush_rate?: number | null;
+  /** Scoring-opportunity rate over expected for the home team over its earlier games of the season (last season's figure in its opener): the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. `Float64` */
+  home_off_scoring_opp_rate_oe?: number | null;
+  /** Mean points on the drives that became a scoring opportunity for the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_off_pts_per_scoring_opp?: number | null;
+  /** Mean yards to the end zone at the start of drives that followed a punt for the home team over its earlier games of the season (last season's figure in its opener); lower is better field position for the offense. `Float64` */
+  home_off_starting_fp?: number | null;
+  /** Mean weighted EPA per play for the home team over its earlier games of the season (last season's figure in its opener): play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. `Float64` */
+  home_off_wepa?: number | null;
+  /** Share of plays that were successful for the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  home_off_success_rate?: number | null;
+  /** Success rate on first and second down for the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  home_off_early_success_rate?: number | null;
+  /** Success rate on third down for the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  home_off_late_success_rate?: number | null;
+  /** Success rate on passes for the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  home_off_pass_success_rate?: number | null;
+  /** Success rate on rushes for the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  home_off_rush_success_rate?: number | null;
+  /** Share of first-, second- and third-down plays that were third downs for the home team over its earlier games of the season (last season's figure in its opener); how often third down came up, not a conversion rate. `Float64` */
+  home_off_3rd_down_pct?: number | null;
+  /** Median plays the opponents ran per game by opponents of the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_def_plays_per_game?: number | null;
+  /** Median third-down plays per game by opponents of the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_def_3d_per_game?: number | null;
+  /** Mean EPA per rush or pass by opponents of the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model (one model for every season). `Float64` */
+  home_def_epa?: number | null;
+  /** Mean EPA per pass by opponents of the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  home_def_pass_epa?: number | null;
+  /** Mean EPA per rush by opponents of the home team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  home_def_rush_epa?: number | null;
+  /** Rush rate over expected by opponents of the home team over its earlier games of the season (last season's figure in its opener): the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. `Float64` */
+  home_def_rroe?: number | null;
+  /** Share of first-down plays that were rushes by opponents of the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_def_1st_down_rush_rate?: number | null;
+  /** Scoring-opportunity rate over expected by opponents of the home team over its earlier games of the season (last season's figure in its opener): the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. `Float64` */
+  home_def_scoring_opp_rate_oe?: number | null;
+  /** Mean points on the drives that became a scoring opportunity by opponents of the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_def_pts_per_scoring_opp?: number | null;
+  /** Mean yards to the end zone at the start of drives that followed a punt by opponents of the home team over its earlier games of the season (last season's figure in its opener); lower is better field position for the offense. `Float64` */
+  home_def_starting_fp?: number | null;
+  /** Mean weighted EPA per play by opponents of the home team over its earlier games of the season (last season's figure in its opener): play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. `Float64` */
+  home_def_wepa?: number | null;
+  /** Share of plays that were successful by opponents of the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  home_def_success_rate?: number | null;
+  /** Success rate on first and second down by opponents of the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  home_def_early_success_rate?: number | null;
+  /** Success rate on third down by opponents of the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  home_def_late_success_rate?: number | null;
+  /** Success rate on passes by opponents of the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  home_def_pass_success_rate?: number | null;
+  /** Success rate on rushes by opponents of the home team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  home_def_rush_success_rate?: number | null;
+  /** Share of first-, second- and third-down plays that were third downs by opponents of the home team over its earlier games of the season (last season's figure in its opener); how often third down came up, not a conversion rate. `Float64` */
+  home_def_3rd_down_pct?: number | null;
+  /** Median plays the offense ran per game for the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_off_plays_per_game?: number | null;
+  /** Median third-down plays per game for the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_off_3d_per_game?: number | null;
+  /** Mean EPA per rush or pass for the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model (one model for every season). `Float64` */
+  away_off_epa?: number | null;
+  /** Mean EPA per pass for the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  away_off_pass_epa?: number | null;
+  /** Mean EPA per rush for the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  away_off_rush_epa?: number | null;
+  /** Rush rate over expected for the away team over its earlier games of the season (last season's figure in its opener): the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. `Float64` */
+  away_off_rroe?: number | null;
+  /** Share of first-down plays that were rushes for the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_off_1st_down_rush_rate?: number | null;
+  /** Scoring-opportunity rate over expected for the away team over its earlier games of the season (last season's figure in its opener): the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. `Float64` */
+  away_off_scoring_opp_rate_oe?: number | null;
+  /** Mean points on the drives that became a scoring opportunity for the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_off_pts_per_scoring_opp?: number | null;
+  /** Mean yards to the end zone at the start of drives that followed a punt for the away team over its earlier games of the season (last season's figure in its opener); lower is better field position for the offense. `Float64` */
+  away_off_starting_fp?: number | null;
+  /** Mean weighted EPA per play for the away team over its earlier games of the season (last season's figure in its opener): play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. `Float64` */
+  away_off_wepa?: number | null;
+  /** Share of plays that were successful for the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  away_off_success_rate?: number | null;
+  /** Success rate on first and second down for the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  away_off_early_success_rate?: number | null;
+  /** Success rate on third down for the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  away_off_late_success_rate?: number | null;
+  /** Success rate on passes for the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  away_off_pass_success_rate?: number | null;
+  /** Success rate on rushes for the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  away_off_rush_success_rate?: number | null;
+  /** Share of first-, second- and third-down plays that were third downs for the away team over its earlier games of the season (last season's figure in its opener); how often third down came up, not a conversion rate. `Float64` */
+  away_off_3rd_down_pct?: number | null;
+  /** Median plays the opponents ran per game by opponents of the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_def_plays_per_game?: number | null;
+  /** Median third-down plays per game by opponents of the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_def_3d_per_game?: number | null;
+  /** Mean EPA per rush or pass by opponents of the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model (one model for every season). `Float64` */
+  away_def_epa?: number | null;
+  /** Mean EPA per pass by opponents of the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  away_def_pass_epa?: number | null;
+  /** Mean EPA per rush by opponents of the away team over its earlier games of the season (last season's figure in its opener), from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  away_def_rush_epa?: number | null;
+  /** Rush rate over expected by opponents of the away team over its earlier games of the season (last season's figure in its opener): the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. `Float64` */
+  away_def_rroe?: number | null;
+  /** Share of first-down plays that were rushes by opponents of the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_def_1st_down_rush_rate?: number | null;
+  /** Scoring-opportunity rate over expected by opponents of the away team over its earlier games of the season (last season's figure in its opener): the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. `Float64` */
+  away_def_scoring_opp_rate_oe?: number | null;
+  /** Mean points on the drives that became a scoring opportunity by opponents of the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_def_pts_per_scoring_opp?: number | null;
+  /** Mean yards to the end zone at the start of drives that followed a punt by opponents of the away team over its earlier games of the season (last season's figure in its opener); lower is better field position for the offense. `Float64` */
+  away_def_starting_fp?: number | null;
+  /** Mean weighted EPA per play by opponents of the away team over its earlier games of the season (last season's figure in its opener): play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. `Float64` */
+  away_def_wepa?: number | null;
+  /** Share of plays that were successful by opponents of the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  away_def_success_rate?: number | null;
+  /** Success rate on first and second down by opponents of the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  away_def_early_success_rate?: number | null;
+  /** Success rate on third down by opponents of the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  away_def_late_success_rate?: number | null;
+  /** Success rate on passes by opponents of the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  away_def_pass_success_rate?: number | null;
+  /** Success rate on rushes by opponents of the away team over its earlier games of the season (last season's figure in its opener), 0 to 1. `Float64` */
+  away_def_rush_success_rate?: number | null;
+  /** Share of first-, second- and third-down plays that were third downs by opponents of the away team over its earlier games of the season (last season's figure in its opener); how often third down came up, not a conversion rate. `Float64` */
+  away_def_3rd_down_pct?: number | null;
+  /** Median plays the offense ran per game for the home team over all of last season. `Float64` */
+  prev_home_off_plays_per_game?: number | null;
+  /** Median third-down plays per game for the home team over all of last season. `Float64` */
+  prev_home_off_3d_per_game?: number | null;
+  /** Mean EPA per rush or pass for the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). `Float64` */
+  prev_home_off_epa?: number | null;
+  /** Mean EPA per pass for the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  prev_home_off_pass_epa?: number | null;
+  /** Mean EPA per rush for the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  prev_home_off_rush_epa?: number | null;
+  /** Rush rate over expected for the home team over all of last season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. `Float64` */
+  prev_home_off_rroe?: number | null;
+  /** Share of first-down plays that were rushes for the home team over all of last season. `Float64` */
+  prev_home_off_1st_down_rush_rate?: number | null;
+  /** Scoring-opportunity rate over expected for the home team over all of last season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. `Float64` */
+  prev_home_off_scoring_opp_rate_oe?: number | null;
+  /** Mean points on the drives that became a scoring opportunity for the home team over all of last season. `Float64` */
+  prev_home_off_pts_per_scoring_opp?: number | null;
+  /** Mean yards to the end zone at the start of drives that followed a punt for the home team over all of last season; lower is better field position for the offense. `Float64` */
+  prev_home_off_starting_fp?: number | null;
+  /** Mean weighted EPA per play for the home team over all of last season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. `Float64` */
+  prev_home_off_wepa?: number | null;
+  /** Share of plays that were successful for the home team over all of last season, 0 to 1. `Float64` */
+  prev_home_off_success_rate?: number | null;
+  /** Success rate on first and second down for the home team over all of last season, 0 to 1. `Float64` */
+  prev_home_off_early_success_rate?: number | null;
+  /** Success rate on third down for the home team over all of last season, 0 to 1. `Float64` */
+  prev_home_off_late_success_rate?: number | null;
+  /** Success rate on passes for the home team over all of last season, 0 to 1. `Float64` */
+  prev_home_off_pass_success_rate?: number | null;
+  /** Success rate on rushes for the home team over all of last season, 0 to 1. `Float64` */
+  prev_home_off_rush_success_rate?: number | null;
+  /** Share of first-, second- and third-down plays that were third downs for the home team over all of last season; how often third down came up, not a conversion rate. `Float64` */
+  prev_home_off_3rd_down_pct?: number | null;
+  /** Median plays the opponents ran per game by opponents of the home team over all of last season. `Float64` */
+  prev_home_def_plays_per_game?: number | null;
+  /** Median third-down plays per game by opponents of the home team over all of last season. `Float64` */
+  prev_home_def_3d_per_game?: number | null;
+  /** Mean EPA per rush or pass by opponents of the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). `Float64` */
+  prev_home_def_epa?: number | null;
+  /** Mean EPA per pass by opponents of the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  prev_home_def_pass_epa?: number | null;
+  /** Mean EPA per rush by opponents of the home team over all of last season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  prev_home_def_rush_epa?: number | null;
+  /** Rush rate over expected by opponents of the home team over all of last season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. `Float64` */
+  prev_home_def_rroe?: number | null;
+  /** Share of first-down plays that were rushes by opponents of the home team over all of last season. `Float64` */
+  prev_home_def_1st_down_rush_rate?: number | null;
+  /** Scoring-opportunity rate over expected by opponents of the home team over all of last season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. `Float64` */
+  prev_home_def_scoring_opp_rate_oe?: number | null;
+  /** Mean points on the drives that became a scoring opportunity by opponents of the home team over all of last season. `Float64` */
+  prev_home_def_pts_per_scoring_opp?: number | null;
+  /** Mean yards to the end zone at the start of drives that followed a punt by opponents of the home team over all of last season; lower is better field position for the offense. `Float64` */
+  prev_home_def_starting_fp?: number | null;
+  /** Mean weighted EPA per play by opponents of the home team over all of last season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. `Float64` */
+  prev_home_def_wepa?: number | null;
+  /** Share of plays that were successful by opponents of the home team over all of last season, 0 to 1. `Float64` */
+  prev_home_def_success_rate?: number | null;
+  /** Success rate on first and second down by opponents of the home team over all of last season, 0 to 1. `Float64` */
+  prev_home_def_early_success_rate?: number | null;
+  /** Success rate on third down by opponents of the home team over all of last season, 0 to 1. `Float64` */
+  prev_home_def_late_success_rate?: number | null;
+  /** Success rate on passes by opponents of the home team over all of last season, 0 to 1. `Float64` */
+  prev_home_def_pass_success_rate?: number | null;
+  /** Success rate on rushes by opponents of the home team over all of last season, 0 to 1. `Float64` */
+  prev_home_def_rush_success_rate?: number | null;
+  /** Share of first-, second- and third-down plays that were third downs by opponents of the home team over all of last season; how often third down came up, not a conversion rate. `Float64` */
+  prev_home_def_3rd_down_pct?: number | null;
+  /** Median plays the offense ran per game for the away team over all of last season. `Float64` */
+  prev_away_off_plays_per_game?: number | null;
+  /** Median third-down plays per game for the away team over all of last season. `Float64` */
+  prev_away_off_3d_per_game?: number | null;
+  /** Mean EPA per rush or pass for the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). `Float64` */
+  prev_away_off_epa?: number | null;
+  /** Mean EPA per pass for the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  prev_away_off_pass_epa?: number | null;
+  /** Mean EPA per rush for the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  prev_away_off_rush_epa?: number | null;
+  /** Rush rate over expected for the away team over all of last season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. `Float64` */
+  prev_away_off_rroe?: number | null;
+  /** Share of first-down plays that were rushes for the away team over all of last season. `Float64` */
+  prev_away_off_1st_down_rush_rate?: number | null;
+  /** Scoring-opportunity rate over expected for the away team over all of last season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. `Float64` */
+  prev_away_off_scoring_opp_rate_oe?: number | null;
+  /** Mean points on the drives that became a scoring opportunity for the away team over all of last season. `Float64` */
+  prev_away_off_pts_per_scoring_opp?: number | null;
+  /** Mean yards to the end zone at the start of drives that followed a punt for the away team over all of last season; lower is better field position for the offense. `Float64` */
+  prev_away_off_starting_fp?: number | null;
+  /** Mean weighted EPA per play for the away team over all of last season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. `Float64` */
+  prev_away_off_wepa?: number | null;
+  /** Share of plays that were successful for the away team over all of last season, 0 to 1. `Float64` */
+  prev_away_off_success_rate?: number | null;
+  /** Success rate on first and second down for the away team over all of last season, 0 to 1. `Float64` */
+  prev_away_off_early_success_rate?: number | null;
+  /** Success rate on third down for the away team over all of last season, 0 to 1. `Float64` */
+  prev_away_off_late_success_rate?: number | null;
+  /** Success rate on passes for the away team over all of last season, 0 to 1. `Float64` */
+  prev_away_off_pass_success_rate?: number | null;
+  /** Success rate on rushes for the away team over all of last season, 0 to 1. `Float64` */
+  prev_away_off_rush_success_rate?: number | null;
+  /** Share of first-, second- and third-down plays that were third downs for the away team over all of last season; how often third down came up, not a conversion rate. `Float64` */
+  prev_away_off_3rd_down_pct?: number | null;
+  /** Median plays the opponents ran per game by opponents of the away team over all of last season. `Float64` */
+  prev_away_def_plays_per_game?: number | null;
+  /** Median third-down plays per game by opponents of the away team over all of last season. `Float64` */
+  prev_away_def_3d_per_game?: number | null;
+  /** Mean EPA per rush or pass by opponents of the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model (one model for every season). `Float64` */
+  prev_away_def_epa?: number | null;
+  /** Mean EPA per pass by opponents of the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  prev_away_def_pass_epa?: number | null;
+  /** Mean EPA per rush by opponents of the away team over all of last season, from load_cfb_adv_team_gamelog's EPA model. `Float64` */
+  prev_away_def_rush_epa?: number | null;
+  /** Rush rate over expected by opponents of the away team over all of last season: the mean of rush (1 or 0) minus the modeled chance of a rush in that situation. `Float64` */
+  prev_away_def_rroe?: number | null;
+  /** Share of first-down plays that were rushes by opponents of the away team over all of last season. `Float64` */
+  prev_away_def_1st_down_rush_rate?: number | null;
+  /** Scoring-opportunity rate over expected by opponents of the away team over all of last season: the mean over drives started more than 40 yards out of reaching a first down inside the 40 (or scoring a touchdown) minus the modeled chance of it. `Float64` */
+  prev_away_def_scoring_opp_rate_oe?: number | null;
+  /** Mean points on the drives that became a scoring opportunity by opponents of the away team over all of last season. `Float64` */
+  prev_away_def_pts_per_scoring_opp?: number | null;
+  /** Mean yards to the end zone at the start of drives that followed a punt by opponents of the away team over all of last season; lower is better field position for the offense. `Float64` */
+  prev_away_def_starting_fp?: number | null;
+  /** Mean weighted EPA per play by opponents of the away team over all of last season: play-by-play EPA scaled by 120 fitted situational weights. Its 2026 values come from a newer expected-points model and run higher than earlier seasons. `Float64` */
+  prev_away_def_wepa?: number | null;
+  /** Share of plays that were successful by opponents of the away team over all of last season, 0 to 1. `Float64` */
+  prev_away_def_success_rate?: number | null;
+  /** Success rate on first and second down by opponents of the away team over all of last season, 0 to 1. `Float64` */
+  prev_away_def_early_success_rate?: number | null;
+  /** Success rate on third down by opponents of the away team over all of last season, 0 to 1. `Float64` */
+  prev_away_def_late_success_rate?: number | null;
+  /** Success rate on passes by opponents of the away team over all of last season, 0 to 1. `Float64` */
+  prev_away_def_pass_success_rate?: number | null;
+  /** Success rate on rushes by opponents of the away team over all of last season, 0 to 1. `Float64` */
+  prev_away_def_rush_success_rate?: number | null;
+  /** Share of first-, second- and third-down plays that were third downs by opponents of the away team over all of last season; how often third down came up, not a conversion rate. `Float64` */
+  prev_away_def_3rd_down_pct?: number | null;
+  /** Mean game-clock seconds between consecutive rush or pass plays of a drive for the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_off_sec_per_play_mean?: number | null;
+  /** Median game-clock seconds between consecutive rush or pass plays of a drive for the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_off_sec_per_play_median?: number | null;
+  /** Mean game-clock seconds between consecutive rush or pass plays of a drive by opponents of the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_def_sec_per_play_mean?: number | null;
+  /** Median game-clock seconds between consecutive rush or pass plays of a drive by opponents of the home team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  home_def_sec_per_play_median?: number | null;
+  /** Mean game-clock seconds between consecutive rush or pass plays of a drive for the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_off_sec_per_play_mean?: number | null;
+  /** Median game-clock seconds between consecutive rush or pass plays of a drive for the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_off_sec_per_play_median?: number | null;
+  /** Mean game-clock seconds between consecutive rush or pass plays of a drive by opponents of the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_def_sec_per_play_mean?: number | null;
+  /** Median game-clock seconds between consecutive rush or pass plays of a drive by opponents of the away team over its earlier games of the season (last season's figure in its opener). `Float64` */
+  away_def_sec_per_play_median?: number | null;
+  /** Opening point spread, home team's side (negative = home team favored): mean over the sportsbooks CollegeFootballData lists. `Float64` */
+  spread_open?: number | null;
+  /** Latest point spread, home team's side (negative = home team favored): mean over the sportsbooks CollegeFootballData lists. `Float64` */
+  spread?: number | null;
+  /** Latest total points line: mean over the sportsbooks CollegeFootballData lists. `Float64` */
+  over_under?: number | null;
+  /** Opening total points line: mean over the sportsbooks CollegeFootballData lists. `Float64` */
+  over_under_open?: number | null;
+  /** Temperature at the game, in degrees Fahrenheit. `Float64` */
+  temperature?: number | null;
+  /** Dew point at the game, in degrees Fahrenheit. `Float64` */
+  dew_point?: number | null;
+  /** Relative humidity, 0 to 100. `Float64` */
+  humidity?: number | null;
+  /** Precipitation, in inches. `Float64` */
+  precipitation?: number | null;
+  /** Snowfall, in inches. `Int64` */
+  snowfall?: number | bigint | null;
+  /** Direction the wind came from, in degrees. `Int64` */
+  wind_direction?: number | bigint | null;
+  /** Wind speed, in miles per hour. `Float64` */
+  wind_speed?: number | null;
+  /** Air pressure, in millibars. The source writes 0 where it has none, so read 0 as missing. `Float64` */
+  pressure?: number | null;
+  /** Weather condition code of the source (Int64). `Int64` */
+  weather_condition_code?: number | bigint | null;
+  /** Weather condition in words ("Clear", "Fog"). `String` */
+  weather_condition?: string | null;
+  /** The season before: season minus 1 (Int64). `Int64` */
+  prev_season?: number | bigint | null;
+  /** Mascot of the home team. `String` */
+  home_mascot?: string | null;
+  /** Abbreviation of the home team. `String` */
+  home_abbreviation?: string | null;
+  /** First alternate name of the home team. `String` */
+  home_alt_name1?: string | null;
+  /** Second alternate name of the home team. `String` */
+  home_alt_name2?: string | null;
+  /** Third alternate name of the home team. `String` */
+  home_alt_name3?: string | null;
+  /** Classification of the home team ("fbs"). `String` */
+  home_classification?: string | null;
+  /** Primary color of the home team, as a hex code. `String` */
+  home_color?: string | null;
+  /** Secondary color of the home team, as a hex code. `String` */
+  home_alt_color?: string | null;
+  /** Address of the home team's logo. `String` */
+  home_logo?: string | null;
+  /** Address of the home team's logo for dark backgrounds. `String` */
+  home_logo_2?: string | null;
+  /** Twitter handle of the home team. `String` */
+  home_twitter?: string | null;
+  /** ESPN id of the home team's home venue (even when the game is elsewhere) (Int64). `Int64` (an id) */
+  home_venue_id?: string | null;
+  /** Name of the home team's home venue (even when the game is elsewhere). `String` */
+  home_venue_name?: string | null;
+  /** City of the home team's home venue (even when the game is elsewhere). `String` */
+  home_city?: string | null;
+  /** State of the home team's home venue (even when the game is elsewhere). `String` */
+  home_state?: string | null;
+  /** ZIP code of the home team's home venue (even when the game is elsewhere). `String` */
+  home_zip?: string | null;
+  /** Country code of the home team's home venue (even when the game is elsewhere). `String` */
+  home_country_code?: string | null;
+  /** Time zone of the home team's home venue (even when the game is elsewhere). `String` */
+  home_timezone?: string | null;
+  /** Latitude of the home team's home venue (even when the game is elsewhere). `Float64` */
+  home_latitude?: number | null;
+  /** Longitude of the home team's home venue (even when the game is elsewhere). `Float64` */
+  home_longitude?: number | null;
+  /** Elevation of the home team's home venue (even when the game is elsewhere), in meters. `Float64` */
+  home_elevation?: number | null;
+  /** Capacity of the home team's home venue (even when the game is elsewhere). `Int64` */
+  home_capacity?: number | bigint | null;
+  /** Year the home team's home venue (even when the game is elsewhere) was built. `Int64` */
+  home_year_constructed?: number | bigint | null;
+  /** Whether the home team's home venue (even when the game is elsewhere) has natural grass. `Boolean` */
+  home_grass?: boolean | null;
+  /** Whether the home team's home venue (even when the game is elsewhere) has a dome. `Boolean` */
+  home_dome?: boolean | null;
+  /** Mascot of the away team. `String` */
+  away_mascot?: string | null;
+  /** Abbreviation of the away team. `String` */
+  away_abbreviation?: string | null;
+  /** First alternate name of the away team. `String` */
+  away_alt_name1?: string | null;
+  /** Second alternate name of the away team. `String` */
+  away_alt_name2?: string | null;
+  /** Third alternate name of the away team. `String` */
+  away_alt_name3?: string | null;
+  /** Classification of the away team ("fbs"). `String` */
+  away_classification?: string | null;
+  /** Primary color of the away team, as a hex code. `String` */
+  away_color?: string | null;
+  /** Secondary color of the away team, as a hex code. `String` */
+  away_alt_color?: string | null;
+  /** Address of the away team's logo. `String` */
+  away_logo?: string | null;
+  /** Address of the away team's logo for dark backgrounds. `String` */
+  away_logo_2?: string | null;
+  /** Twitter handle of the away team. `String` */
+  away_twitter?: string | null;
+  /** ESPN id of the away team's home venue (even when the game is elsewhere) (Int64). `Int64` (an id) */
+  away_venue_id?: string | null;
+  /** Name of the away team's home venue (even when the game is elsewhere). `String` */
+  away_venue_name?: string | null;
+  /** City of the away team's home venue (even when the game is elsewhere). `String` */
+  away_city?: string | null;
+  /** State of the away team's home venue (even when the game is elsewhere). `String` */
+  away_state?: string | null;
+  /** ZIP code of the away team's home venue (even when the game is elsewhere). `String` */
+  away_zip?: string | null;
+  /** Country code of the away team's home venue (even when the game is elsewhere). `String` */
+  away_country_code?: string | null;
+  /** Time zone of the away team's home venue (even when the game is elsewhere). `String` */
+  away_timezone?: string | null;
+  /** Latitude of the away team's home venue (even when the game is elsewhere). `Float64` */
+  away_latitude?: number | null;
+  /** Longitude of the away team's home venue (even when the game is elsewhere). `Float64` */
+  away_longitude?: number | null;
+  /** Elevation of the away team's home venue (even when the game is elsewhere), in meters. `Float64` */
+  away_elevation?: number | null;
+  /** Capacity of the away team's home venue (even when the game is elsewhere). `Int64` */
+  away_capacity?: number | bigint | null;
+  /** Year the away team's home venue (even when the game is elsewhere) was built. `Int64` */
+  away_year_constructed?: number | bigint | null;
+  /** Whether the away team's home venue (even when the game is elsewhere) has natural grass. `Boolean` */
+  away_grass?: boolean | null;
+  /** Whether the away team's home venue (even when the game is elsewhere) has a dome. `Boolean` */
+  away_dome?: boolean | null;
+  /** Mean of the pregame Elo ratings of the FBS opponents the home team had faced before the game; last season's final figure in week 1. `Float64` */
+  home_opp_elo_roll_avg?: number | null;
+  /** Median of the pregame Elo ratings of the FBS opponents the home team had faced before the game; last season's final figure in week 1. `Float64` */
+  home_opp_elo_roll_median?: number | null;
+  /** Sum of the pregame Elo ratings of the FBS opponents the home team had faced before the game; last season's final figure in week 1. `Float64` */
+  home_opp_elo_roll_sum?: number | null;
+  /** Mean of the pregame Elo ratings of the FBS opponents the away team had faced before the game; last season's final figure in week 1. `Float64` */
+  away_opp_elo_roll_avg?: number | null;
+  /** Median of the pregame Elo ratings of the FBS opponents the away team had faced before the game; last season's final figure in week 1. `Float64` */
+  away_opp_elo_roll_median?: number | null;
+  /** Sum of the pregame Elo ratings of the FBS opponents the away team had faced before the game; last season's final figure in week 1. `Float64` */
+  away_opp_elo_roll_sum?: number | null;
+  /** "regular", or "playoff" for a College Football Playoff game. `String` */
+  game_type?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbCoaches` (`espn_cfb_coaches`; sdv-py loader schema `load_cfb_coaches`). */
+export interface LoadCfbCoachesRow {
+  /** Day of the snapshot (Date, UTC). Every coach repeats on every snapshot, so filter to one as_of_date for the current list. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("cfb" on every row). `String` */
+  league?: string | null;
+  /** Season of the snapshot (Int64), keyed by its starting calendar year (2026 for the season that ends in January 2027). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN coach id (Int64). `Int64` (an id) */
+  coach_id?: string | null;
+  /** Coach's first name. `String` */
+  first_name?: string | null;
+  /** Coach's last name. `String` */
+  last_name?: string | null;
+  /** ESPN team id of the team they coach (Int64); joins to the ESPN college football teams and schedule datasets. `Int64` (an id) */
+  team_id?: string | null;
+  /** Years of head-coaching experience as ESPN lists it (Int64); null on most rows. `Int64` */
+  experience?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbFutures` (`espn_cfb_futures`; sdv-py loader schema `load_cfb_futures`). */
+export interface LoadCfbFuturesRow {
+  /** Day of the snapshot (Date, UTC). A market still open repeats on every snapshot, so filter to one as_of_date before counting rows. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("cfb" on every row). `String` */
+  league?: string | null;
+  /** Season the market belongs to (Int64), keyed by its starting calendar year (2026 for the season that ends in January 2027). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN id of the futures market (Int64); with as_of_date, provider_id and the athlete or team id it keys the row. `Int64` (an id) */
+  future_id?: string | null;
+  /** Name of the futures market as ESPN writes it. `String` */
+  future_name?: string | null;
+  /** ESPN id of the sportsbook that set the price (Int64; 100 = DraftKings). `Int64` (an id) */
+  provider_id?: string | null;
+  /** Name of the sportsbook that set the price. `String` */
+  provider_name?: string | null;
+  /** ESPN athlete id of the player the price is for (Int64); null on every row so far, as all markets are team markets. `Int64` (an id) */
+  athlete_id?: string | null;
+  /** ESPN team id the price is for (Int64). `Int64` (an id) */
+  team_id?: string | null;
+  /** American price as ESPN writes it, a signed string ("+50000", "-150"). `String` */
+  value?: string | null;
+  /** value as a number (Int64): the profit on a 100 stake when positive, the stake that wins 100 when negative. `Int64` */
+  odds_american?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.cfb.loadCfbEventOdds` (`espn_cfb_event_odds`; sdv-py loader schema `load_cfb_event_odds`). */
+export interface LoadCfbEventOddsRow {
+  /** Day of the snapshot (Date, UTC). A game still to be played repeats on every snapshot, so filter to one as_of_date, or keep the last one per event_id, before counting games. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("cfb" on every row). `String` */
+  league?: string | null;
+  /** ESPN event (game) id (Int64). `Int64` (an id) */
+  event_id?: string | null;
+  /** Scheduled start of the game (UTC). `Datetime(time_unit='us', time_zone='UTC')` */
+  event_date?: Date | null;
+  /** State of the game at the snapshot; "pre" (not started) on every row so far. `String` */
+  status_state?: string | null;
+  /** ESPN id of the sportsbook (Int64; 100 = DraftKings). `Int64` (an id) */
+  provider_id?: string | null;
+  /** Name of the sportsbook; ESPN writes the same book as both "DraftKings" and "Draft Kings", so group on provider_id. `String` */
+  provider_name?: string | null;
+  /** ESPN's short text of the line, naming the favorite (e.g. "UNC -7.5"). `String` */
+  details?: string | null;
+  /** Current spread from the home team's side, in points: negative when the home team is favored. `Float64` */
+  spread?: number | null;
+  /** Current over/under line for the total points. `Float64` */
+  over_under?: number | null;
+  /** ESPN team id of the home team (Int64). `Int64` (an id) */
+  home_team_id?: string | null;
+  /** ESPN team id of the away team (Int64). `Int64` (an id) */
+  away_team_id?: string | null;
+  /** ESPN's flag that the home team is the favorite. `Boolean` */
+  home_favorite?: boolean | null;
+  /** ESPN's flag that the away team is the favorite. `Boolean` */
+  away_favorite?: boolean | null;
+  /** American moneyline price on the home team when the book opened the game (Int64). `Int64` */
+  home_moneyline_open?: number | bigint | null;
+  /** American moneyline price on the home team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. `Int64` */
+  home_moneyline_close?: number | bigint | null;
+  /** American moneyline price on the away team when the book opened the game (Int64). `Int64` */
+  away_moneyline_open?: number | bigint | null;
+  /** American moneyline price on the away team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. `Int64` */
+  away_moneyline_close?: number | bigint | null;
+  /** Opening spread from the home team's side, in points; negative when the home team was favored. `Float64` */
+  home_spread_open?: number | null;
+  /** Spread at the snapshot from the home team's side, in points; negative when the home team is favored. `Float64` */
+  home_spread_close?: number | null;
+  /** American price on the home team's side of the opening spread (Int64). `Int64` */
+  home_spread_odds_open?: number | bigint | null;
+  /** American price on the home team's side of the spread at the snapshot (Int64). `Int64` */
+  home_spread_odds_close?: number | bigint | null;
+  /** American price on the away team's side of the opening spread (Int64). `Int64` */
+  away_spread_odds_open?: number | bigint | null;
+  /** American price on the away team's side of the spread at the snapshot (Int64). `Int64` */
+  away_spread_odds_close?: number | bigint | null;
+  /** Opening over/under line for the total points. `Float64` */
+  total_open?: number | null;
+  /** Over/under line for the total points at the snapshot. `Float64` */
+  total_close?: number | null;
+  /** American price on the over of the opening total (Int64). `Int64` */
+  over_odds_open?: number | bigint | null;
+  /** American price on the over of the total at the snapshot (Int64). `Int64` */
+  over_odds_close?: number | bigint | null;
+  /** American price on the under of the opening total (Int64). `Int64` */
+  under_odds_open?: number | bigint | null;
+  /** American price on the under of the total at the snapshot (Int64). `Int64` */
+  under_odds_close?: number | bigint | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

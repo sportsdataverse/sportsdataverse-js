@@ -18,6 +18,10 @@ The first four files are sdv-py@2cfc90c9e7 `tests/fixtures/yahoo/*.json`, copied
 
 `GET https://api-secure.sports.yahoo.com/v1/editorial/s/boxscore/ncaaf.g.202609120069?v=4` (Alabama 45 at Kentucky 17, 2026-09-12, final; the URL `sportsdataverse.cfb.cfb_yahoo_ext.yahoo_cfb_boxscore` builds), captured by sdv-py between 2026-09-12 and 2026-09-17 and trimmed to 4 `player_stats` entries (two per side) plus both `team_stats` blocks, `games`, `gamelineups` and the untrimmed stat dictionaries. Used by `test/parsers/yahoo_editorial.test.js` (`parse_yahoo_scores_boxscore`).
 
+## playbook_league_odds_nfl.json and playbook_league_odds_ncaaf.json
+
+Copied verbatim from sdv-py@22e0d82e80 `tests/fixtures/yahoo_shangrila/` (there `playbook_league_odds.json` and `playbook_league_odds_ncaaf.json`). REAL captures of 2026-12-26: `yahoo_playbook_league_odds(league='nfl')` and `(league='ncaaf')`. Only college football carries a `conferences` list beside the games.
+
 ## playbook_golf_tournament.json and tennis_*.json
 
 Copied verbatim from sdv-py@2de673f61b `tests/fixtures/yahoo_shangrila/` (the tennis files from its `tennis/` folder, there without the `tennis_` prefix). REAL captures by sdv-py of 2026-12-23 from `https://graphite-secure.sports.yahoo.com/v1/query/shangrila/`; its READMEs say what was trimmed.

@@ -29,8 +29,11 @@ import type {
   MlbConferencesRow,
   MlbDatacastersRow,
   MlbDraftLatestRow,
+  MlbDraftRow,
   MlbFreeAgentsRow,
   MlbGameChangesRow,
+  MlbGameContentRow,
+  MlbGameContextMetricsRow,
   MlbGamePaceRow,
   MlbGameTimestampsRow,
   MlbHighLowRow,
@@ -40,7 +43,9 @@ import type {
   MlbJobsRow,
   MlbLeaguesRow,
   MlbLinescoreRow,
+  MlbMetaRow,
   MlbOfficialScorersRow,
+  MlbPbpRow,
   MlbPeopleRow,
   MlbPersonGameStatsRow,
   MlbPersonRow,
@@ -72,7 +77,14 @@ import type {
   MlsApiCompetitionSeasonsRow,
   MlsApiCompetitionsRow,
   MlsApiContentSeasonsRow,
+  MlsApiMatchCommentaryCommentaryRow,
+  MlsApiMatchCommentaryMatchInfoRow,
+  MlsApiMatchCommentaryTables,
   MlsApiMatchEnvironmentRow,
+  MlsApiMatchEventsEventsRow,
+  MlsApiMatchEventsMatchInfoRow,
+  MlsApiMatchEventsShotsRow,
+  MlsApiMatchEventsTables,
   MlsApiMatchLastMatchesRow,
   MlsApiMatchMatchInformationRow,
   MlsApiMatchPlayersRow,
@@ -1091,6 +1103,7 @@ import type {
   WnbaStatsTeamvsplayerVsPlayerOverallRow,
   WnbaStatsTeamyearbyyearstatsRow,
   WnbaStatsVideostatusRow,
+  YahooPlaybookLeagueOddsRow,
   YahooTennisMatchesByDateRow,
   YahooTennisTournamentRow,
   YahooTennisTournamentsByDateRow,
@@ -1558,6 +1571,8 @@ import type {
   MlsCompetitionsParams,
   MlsContentSeasonParams,
   MlsContentSeasonsParams,
+  MlsMatchCommentaryParams,
+  MlsMatchEventsParams,
   MlsMatchParams,
   MlsSeasonMatchesParams,
   MlsSportapiClubPlayersParams,
@@ -13492,7 +13507,7 @@ export interface MlbWrappers {
   /** Pre-v4 name of `mlb_divisions`: forwards to it and warns once per process. @deprecated Renamed `mlb_divisions` in v4. */
   mlb_api_divisions: Wrapper<Row[], MlbDivisionsParams>;
   /** Pre-v4 name of `mlb_draft`: forwards to it and warns once per process. @deprecated Renamed `mlb_draft` in v4. */
-  mlb_api_draft: Wrapper<Row[], MlbDraftParams>;
+  mlb_api_draft: Wrapper<MlbDraftRow[], MlbDraftParams>;
   /** Pre-v4 name of `mlb_draft_latest`: forwards to it and warns once per process. @deprecated Renamed `mlb_draft_latest` in v4. */
   mlb_api_draft_latest: Wrapper<MlbDraftLatestRow[], MlbDraftLatestParams>;
   /** Pre-v4 name of `mlb_draft_prospects`: forwards to it and warns once per process. @deprecated Renamed `mlb_draft_prospects` in v4. */
@@ -13508,9 +13523,9 @@ export interface MlbWrappers {
   /** Pre-v4 name of `mlb_game_color_timestamps`: forwards to it and warns once per process. @deprecated Renamed `mlb_game_color_timestamps` in v4. */
   mlb_api_game_color_timestamps: Wrapper<Row[], MlbGameColorTimestampsParams>;
   /** Pre-v4 name of `mlb_game_content`: forwards to it and warns once per process. @deprecated Renamed `mlb_game_content` in v4. */
-  mlb_api_game_content: Wrapper<Row[], MlbGameContentParams>;
+  mlb_api_game_content: Wrapper<MlbGameContentRow[], MlbGameContentParams>;
   /** Pre-v4 name of `mlb_game_context_metrics`: forwards to it and warns once per process. @deprecated Renamed `mlb_game_context_metrics` in v4. */
-  mlb_api_game_context_metrics: Wrapper<Row[], MlbGameContextMetricsParams>;
+  mlb_api_game_context_metrics: Wrapper<MlbGameContextMetricsRow[], MlbGameContextMetricsParams>;
   /** Pre-v4 name of `mlb_game_guids`: forwards to it and warns once per process. @deprecated Renamed `mlb_game_guids` in v4. */
   mlb_api_game_guids: Wrapper<Row[], MlbGameGuidsParams>;
   /** Pre-v4 name of `mlb_game_pace`: forwards to it and warns once per process. @deprecated Renamed `mlb_game_pace` in v4. */
@@ -13532,11 +13547,11 @@ export interface MlbWrappers {
   /** Pre-v4 name of `mlb_linescore`: forwards to it and warns once per process. @deprecated Renamed `mlb_linescore` in v4. */
   mlb_api_linescore: Wrapper<MlbLinescoreRow[], MlbLinescoreParams>;
   /** Pre-v4 name of `mlb_meta`: forwards to it and warns once per process. @deprecated Renamed `mlb_meta` in v4. */
-  mlb_api_meta: Wrapper<Row[], MlbMetaParams>;
+  mlb_api_meta: Wrapper<MlbMetaRow[], MlbMetaParams>;
   /** Pre-v4 name of `mlb_official_scorers`: forwards to it and warns once per process. @deprecated Renamed `mlb_official_scorers` in v4. */
   mlb_api_official_scorers: Wrapper<MlbOfficialScorersRow[], MlbOfficialScorersParams>;
   /** Pre-v4 name of `mlb_pbp`: forwards to it and warns once per process. @deprecated Renamed `mlb_pbp` in v4. */
-  mlb_api_pbp: Wrapper<Row[], MlbPbpParams>;
+  mlb_api_pbp: Wrapper<MlbPbpRow[], MlbPbpParams>;
   /** Pre-v4 name of `mlb_pbp_diff`: forwards to it and warns once per process. @deprecated Renamed `mlb_pbp_diff` in v4. */
   mlb_api_pbp_diff: Wrapper<Row[], MlbPbpDiffParams>;
   /** Pre-v4 name of `mlb_people`: forwards to it and warns once per process. @deprecated Renamed `mlb_people` in v4. */
@@ -13638,7 +13653,7 @@ export interface MlbWrappers {
   /** MLB Stats API — divisions. `GET https://statsapi.mlb.com/api/v1/divisions` */
   mlb_divisions: Wrapper<Row[], MlbDivisionsParams>;
   /** MLB Stats API — draft. `GET https://statsapi.mlb.com/api/v1/draft/{year}` */
-  mlb_draft: Wrapper<Row[], MlbDraftParams>;
+  mlb_draft: Wrapper<MlbDraftRow[], MlbDraftParams>;
   /** MLB Stats API — draft latest. `GET https://statsapi.mlb.com/api/v1/draft/{year}/latest` */
   mlb_draft_latest: Wrapper<MlbDraftLatestRow[], MlbDraftLatestParams>;
   /** MLB Stats API — draft prospects. `GET https://statsapi.mlb.com/api/v1/draft/prospects/{year}` */
@@ -13654,9 +13669,9 @@ export interface MlbWrappers {
   /** MLB Stats API — game color timestamps. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/timestamps` @deprecated use mlb_game_timestamps() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/timestamps` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). */
   mlb_game_color_timestamps: Wrapper<Row[], MlbGameColorTimestampsParams>;
   /** MLB Stats API — game content. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/content` */
-  mlb_game_content: Wrapper<Row[], MlbGameContentParams>;
+  mlb_game_content: Wrapper<MlbGameContentRow[], MlbGameContentParams>;
   /** MLB Stats API — game context metrics. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/contextMetrics` */
-  mlb_game_context_metrics: Wrapper<Row[], MlbGameContextMetricsParams>;
+  mlb_game_context_metrics: Wrapper<MlbGameContextMetricsRow[], MlbGameContextMetricsParams>;
   /** MLB Stats API — game guids. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/guids` @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/guids` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data. */
   mlb_game_guids: Wrapper<Row[], MlbGameGuidsParams>;
   /** MLB Stats API — game pace. `GET https://statsapi.mlb.com/api/v1/gamePace` */
@@ -13678,11 +13693,11 @@ export interface MlbWrappers {
   /** MLB Stats API — linescore. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/linescore` */
   mlb_linescore: Wrapper<MlbLinescoreRow[], MlbLinescoreParams>;
   /** MLB Stats API — meta. `GET https://statsapi.mlb.com/api/v1/{meta_type}` */
-  mlb_meta: Wrapper<Row[], MlbMetaParams>;
+  mlb_meta: Wrapper<MlbMetaRow[], MlbMetaParams>;
   /** MLB Stats API — official scorers. `GET https://statsapi.mlb.com/api/v1/jobs/officialScorers` */
   mlb_official_scorers: Wrapper<MlbOfficialScorersRow[], MlbOfficialScorersParams>;
   /** MLB Stats API — pbp. `GET https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live` */
-  mlb_pbp: Wrapper<Row[], MlbPbpParams>;
+  mlb_pbp: Wrapper<MlbPbpRow[], MlbPbpParams>;
   /** MLB Stats API — pbp diff. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/live/diffPatch` */
   mlb_pbp_diff: Wrapper<Row[], MlbPbpDiffParams>;
   /** MLB Stats API — people. `GET https://statsapi.mlb.com/api/v1/people` */
@@ -13882,7 +13897,7 @@ export interface MlbWrappers {
   /** Pre-v4 name of `mlbDivisions`: forwards to it and warns once per process. @deprecated Renamed `mlbDivisions` in v4. */
   mlbApiDivisions: Wrapper<Row[], MlbDivisionsParams>;
   /** Pre-v4 name of `mlbDraft`: forwards to it and warns once per process. @deprecated Renamed `mlbDraft` in v4. */
-  mlbApiDraft: Wrapper<Row[], MlbDraftParams>;
+  mlbApiDraft: Wrapper<MlbDraftRow[], MlbDraftParams>;
   /** Pre-v4 name of `mlbDraftLatest`: forwards to it and warns once per process. @deprecated Renamed `mlbDraftLatest` in v4. */
   mlbApiDraftLatest: Wrapper<MlbDraftLatestRow[], MlbDraftLatestParams>;
   /** Pre-v4 name of `mlbDraftProspects`: forwards to it and warns once per process. @deprecated Renamed `mlbDraftProspects` in v4. */
@@ -13898,9 +13913,9 @@ export interface MlbWrappers {
   /** Pre-v4 name of `mlbGameColorTimestamps`: forwards to it and warns once per process. @deprecated Renamed `mlbGameColorTimestamps` in v4. */
   mlbApiGameColorTimestamps: Wrapper<Row[], MlbGameColorTimestampsParams>;
   /** Pre-v4 name of `mlbGameContent`: forwards to it and warns once per process. @deprecated Renamed `mlbGameContent` in v4. */
-  mlbApiGameContent: Wrapper<Row[], MlbGameContentParams>;
+  mlbApiGameContent: Wrapper<MlbGameContentRow[], MlbGameContentParams>;
   /** Pre-v4 name of `mlbGameContextMetrics`: forwards to it and warns once per process. @deprecated Renamed `mlbGameContextMetrics` in v4. */
-  mlbApiGameContextMetrics: Wrapper<Row[], MlbGameContextMetricsParams>;
+  mlbApiGameContextMetrics: Wrapper<MlbGameContextMetricsRow[], MlbGameContextMetricsParams>;
   /** Pre-v4 name of `mlbGameGuids`: forwards to it and warns once per process. @deprecated Renamed `mlbGameGuids` in v4. */
   mlbApiGameGuids: Wrapper<Row[], MlbGameGuidsParams>;
   /** Pre-v4 name of `mlbGamePace`: forwards to it and warns once per process. @deprecated Renamed `mlbGamePace` in v4. */
@@ -13922,11 +13937,11 @@ export interface MlbWrappers {
   /** Pre-v4 name of `mlbLinescore`: forwards to it and warns once per process. @deprecated Renamed `mlbLinescore` in v4. */
   mlbApiLinescore: Wrapper<MlbLinescoreRow[], MlbLinescoreParams>;
   /** Pre-v4 name of `mlbMeta`: forwards to it and warns once per process. @deprecated Renamed `mlbMeta` in v4. */
-  mlbApiMeta: Wrapper<Row[], MlbMetaParams>;
+  mlbApiMeta: Wrapper<MlbMetaRow[], MlbMetaParams>;
   /** Pre-v4 name of `mlbOfficialScorers`: forwards to it and warns once per process. @deprecated Renamed `mlbOfficialScorers` in v4. */
   mlbApiOfficialScorers: Wrapper<MlbOfficialScorersRow[], MlbOfficialScorersParams>;
   /** Pre-v4 name of `mlbPbp`: forwards to it and warns once per process. @deprecated Renamed `mlbPbp` in v4. */
-  mlbApiPbp: Wrapper<Row[], MlbPbpParams>;
+  mlbApiPbp: Wrapper<MlbPbpRow[], MlbPbpParams>;
   /** Pre-v4 name of `mlbPbpDiff`: forwards to it and warns once per process. @deprecated Renamed `mlbPbpDiff` in v4. */
   mlbApiPbpDiff: Wrapper<Row[], MlbPbpDiffParams>;
   /** Pre-v4 name of `mlbPeople`: forwards to it and warns once per process. @deprecated Renamed `mlbPeople` in v4. */
@@ -14028,7 +14043,7 @@ export interface MlbWrappers {
   /** MLB Stats API — divisions. `GET https://statsapi.mlb.com/api/v1/divisions` */
   mlbDivisions: Wrapper<Row[], MlbDivisionsParams>;
   /** MLB Stats API — draft. `GET https://statsapi.mlb.com/api/v1/draft/{year}` */
-  mlbDraft: Wrapper<Row[], MlbDraftParams>;
+  mlbDraft: Wrapper<MlbDraftRow[], MlbDraftParams>;
   /** MLB Stats API — draft latest. `GET https://statsapi.mlb.com/api/v1/draft/{year}/latest` */
   mlbDraftLatest: Wrapper<MlbDraftLatestRow[], MlbDraftLatestParams>;
   /** MLB Stats API — draft prospects. `GET https://statsapi.mlb.com/api/v1/draft/prospects/{year}` */
@@ -14044,9 +14059,9 @@ export interface MlbWrappers {
   /** MLB Stats API — game color timestamps. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/timestamps` @deprecated use mlb_game_timestamps() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/timestamps` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). */
   mlbGameColorTimestamps: Wrapper<Row[], MlbGameColorTimestampsParams>;
   /** MLB Stats API — game content. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/content` */
-  mlbGameContent: Wrapper<Row[], MlbGameContentParams>;
+  mlbGameContent: Wrapper<MlbGameContentRow[], MlbGameContentParams>;
   /** MLB Stats API — game context metrics. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/contextMetrics` */
-  mlbGameContextMetrics: Wrapper<Row[], MlbGameContextMetricsParams>;
+  mlbGameContextMetrics: Wrapper<MlbGameContextMetricsRow[], MlbGameContextMetricsParams>;
   /** MLB Stats API — game guids. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/guids` @deprecated use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/guids` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data. */
   mlbGameGuids: Wrapper<Row[], MlbGameGuidsParams>;
   /** MLB Stats API — game pace. `GET https://statsapi.mlb.com/api/v1/gamePace` */
@@ -14068,11 +14083,11 @@ export interface MlbWrappers {
   /** MLB Stats API — linescore. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/linescore` */
   mlbLinescore: Wrapper<MlbLinescoreRow[], MlbLinescoreParams>;
   /** MLB Stats API — meta. `GET https://statsapi.mlb.com/api/v1/{meta_type}` */
-  mlbMeta: Wrapper<Row[], MlbMetaParams>;
+  mlbMeta: Wrapper<MlbMetaRow[], MlbMetaParams>;
   /** MLB Stats API — official scorers. `GET https://statsapi.mlb.com/api/v1/jobs/officialScorers` */
   mlbOfficialScorers: Wrapper<MlbOfficialScorersRow[], MlbOfficialScorersParams>;
   /** MLB Stats API — pbp. `GET https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live` */
-  mlbPbp: Wrapper<Row[], MlbPbpParams>;
+  mlbPbp: Wrapper<MlbPbpRow[], MlbPbpParams>;
   /** MLB Stats API — pbp diff. `GET https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/live/diffPatch` */
   mlbPbpDiff: Wrapper<Row[], MlbPbpDiffParams>;
   /** MLB Stats API — people. `GET https://statsapi.mlb.com/api/v1/people` */
@@ -14887,6 +14902,10 @@ export interface MlsWrappers {
   mls_content_seasons: Wrapper<MlsApiContentSeasonsRow[], MlsContentSeasonsParams>;
   /** MLS web API — match. `GET https://stats-api.mlssoccer.com/matches/{match_id}` */
   mls_match: SectionedWrapper<MlsApiMatchMatchInformationRow[], MlsApiMatchTables, MlsMatchParams>;
+  /** MLS web API — match commentary. `GET https://stats-api.mlssoccer.com/matches/{match_id}/commentary` */
+  mls_match_commentary: SectionedWrapper<MlsApiMatchCommentaryCommentaryRow[], MlsApiMatchCommentaryTables, MlsMatchCommentaryParams>;
+  /** MLS web API — match events. `GET https://stats-api.mlssoccer.com/matches/{match_id}/key_events` */
+  mls_match_events: SectionedWrapper<MlsApiMatchEventsEventsRow[], MlsApiMatchEventsTables, MlsMatchEventsParams>;
   /** MLS web API — season matches. `GET https://stats-api.mlssoccer.com/matches/seasons/{season_id}` */
   mls_season_matches: Wrapper<MlsApiSeasonMatchesRow[], MlsSeasonMatchesParams>;
   /** MLS web API — sportapi club players. `GET https://sportapi.mlssoccer.com/api/players/byClub/{club_id}` */
@@ -14911,6 +14930,10 @@ export interface MlsWrappers {
   mlsContentSeasons: Wrapper<MlsApiContentSeasonsRow[], MlsContentSeasonsParams>;
   /** MLS web API — match. `GET https://stats-api.mlssoccer.com/matches/{match_id}` */
   mlsMatch: SectionedWrapper<MlsApiMatchMatchInformationRow[], MlsApiMatchTables, MlsMatchParams>;
+  /** MLS web API — match commentary. `GET https://stats-api.mlssoccer.com/matches/{match_id}/commentary` */
+  mlsMatchCommentary: SectionedWrapper<MlsApiMatchCommentaryCommentaryRow[], MlsApiMatchCommentaryTables, MlsMatchCommentaryParams>;
+  /** MLS web API — match events. `GET https://stats-api.mlssoccer.com/matches/{match_id}/key_events` */
+  mlsMatchEvents: SectionedWrapper<MlsApiMatchEventsEventsRow[], MlsApiMatchEventsTables, MlsMatchEventsParams>;
   /** MLS web API — season matches. `GET https://stats-api.mlssoccer.com/matches/seasons/{season_id}` */
   mlsSeasonMatches: Wrapper<MlsApiSeasonMatchesRow[], MlsSeasonMatchesParams>;
   /** MLS web API — sportapi club players. `GET https://sportapi.mlssoccer.com/api/players/byClub/{club_id}` */
@@ -33313,9 +33336,9 @@ export interface YahooWrappers {
   yahoo_combat_event_fights: Wrapper<Row[], YahooCombatEventFightsParams>;
   /** Yahoo Sports — combat schedule. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/combatSchedule` */
   yahoo_combat_schedule: Wrapper<Row[], YahooCombatScheduleParams>;
-  /** Yahoo Sports — common pills. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/common/pills` */
+  /** Yahoo Sports — common pills. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/common/pills` @deprecated Yahoo answers HTTP 404 for ``common/pills`` (2026-12-23 and 2026-12-26). */
   yahoo_common_pills: Wrapper<Row[], YahooCommonPillsParams>;
-  /** Yahoo Sports — consensus rankings php. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/consensus-rankings.php` */
+  /** Yahoo Sports — consensus rankings php. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/consensus-rankings.php` @deprecated Yahoo answers HTTP 400, ``Unknown Query: consensus-rankings.php`` (2026-12-23 and 2026-12-26). */
   yahoo_consensus_rankings_php: Wrapper<Row[], YahooConsensusRankingsPhpParams>;
   /** Yahoo Sports — draft. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/draft` */
   yahoo_draft: Wrapper<Row[], YahooDraftParams>;
@@ -33410,7 +33433,7 @@ export interface YahooWrappers {
   /** Yahoo Sports — playbook golf tournament. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGolfTournament` */
   yahoo_playbook_golf_tournament: Wrapper<Row[], YahooPlaybookGolfTournamentParams>;
   /** Yahoo Sports — playbook league odds. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookLeagueOdds` */
-  yahoo_playbook_league_odds: Wrapper<Row[], YahooPlaybookLeagueOddsParams>;
+  yahoo_playbook_league_odds: Wrapper<YahooPlaybookLeagueOddsRow[], YahooPlaybookLeagueOddsParams>;
   /** Yahoo Sports — playbook player. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookPlayer` */
   yahoo_playbook_player: Wrapper<Row[], YahooPlaybookPlayerParams>;
   /** Yahoo Sports — playbook player social share. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookPlayerSocialShare` */
@@ -33596,7 +33619,7 @@ export interface YahooWrappers {
   /** Pre-v4 name of `yahoo_playbook_golf_tournament`: forwards to it and warns once per process. @deprecated Renamed `yahoo_playbook_golf_tournament` in v4. */
   yahoo_shangrila_playbook_golf_tournament: Wrapper<Row[], YahooPlaybookGolfTournamentParams>;
   /** Pre-v4 name of `yahoo_playbook_league_odds`: forwards to it and warns once per process. @deprecated Renamed `yahoo_playbook_league_odds` in v4. */
-  yahoo_shangrila_playbook_league_odds: Wrapper<Row[], YahooPlaybookLeagueOddsParams>;
+  yahoo_shangrila_playbook_league_odds: Wrapper<YahooPlaybookLeagueOddsRow[], YahooPlaybookLeagueOddsParams>;
   /** Pre-v4 name of `yahoo_playbook_player`: forwards to it and warns once per process. @deprecated Renamed `yahoo_playbook_player` in v4. */
   yahoo_shangrila_playbook_player: Wrapper<Row[], YahooPlaybookPlayerParams>;
   /** Pre-v4 name of `yahoo_playbook_player_social_share`: forwards to it and warns once per process. @deprecated Renamed `yahoo_playbook_player_social_share` in v4. */
@@ -33741,9 +33764,9 @@ export interface YahooWrappers {
   yahooCombatEventFights: Wrapper<Row[], YahooCombatEventFightsParams>;
   /** Yahoo Sports — combat schedule. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/combatSchedule` */
   yahooCombatSchedule: Wrapper<Row[], YahooCombatScheduleParams>;
-  /** Yahoo Sports — common pills. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/common/pills` */
+  /** Yahoo Sports — common pills. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/common/pills` @deprecated Yahoo answers HTTP 404 for ``common/pills`` (2026-12-23 and 2026-12-26). */
   yahooCommonPills: Wrapper<Row[], YahooCommonPillsParams>;
-  /** Yahoo Sports — consensus rankings php. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/consensus-rankings.php` */
+  /** Yahoo Sports — consensus rankings php. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/consensus-rankings.php` @deprecated Yahoo answers HTTP 400, ``Unknown Query: consensus-rankings.php`` (2026-12-23 and 2026-12-26). */
   yahooConsensusRankingsPhp: Wrapper<Row[], YahooConsensusRankingsPhpParams>;
   /** Yahoo Sports — draft. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/draft` */
   yahooDraft: Wrapper<Row[], YahooDraftParams>;
@@ -33838,7 +33861,7 @@ export interface YahooWrappers {
   /** Yahoo Sports — playbook golf tournament. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookGolfTournament` */
   yahooPlaybookGolfTournament: Wrapper<Row[], YahooPlaybookGolfTournamentParams>;
   /** Yahoo Sports — playbook league odds. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookLeagueOdds` */
-  yahooPlaybookLeagueOdds: Wrapper<Row[], YahooPlaybookLeagueOddsParams>;
+  yahooPlaybookLeagueOdds: Wrapper<YahooPlaybookLeagueOddsRow[], YahooPlaybookLeagueOddsParams>;
   /** Yahoo Sports — playbook player. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookPlayer` */
   yahooPlaybookPlayer: Wrapper<Row[], YahooPlaybookPlayerParams>;
   /** Yahoo Sports — playbook player social share. `GET https://graphite-secure.sports.yahoo.com/v1/query/shangrila/playbookPlayerSocialShare` */
@@ -34024,7 +34047,7 @@ export interface YahooWrappers {
   /** Pre-v4 name of `yahooPlaybookGolfTournament`: forwards to it and warns once per process. @deprecated Renamed `yahooPlaybookGolfTournament` in v4. */
   yahooShangrilaPlaybookGolfTournament: Wrapper<Row[], YahooPlaybookGolfTournamentParams>;
   /** Pre-v4 name of `yahooPlaybookLeagueOdds`: forwards to it and warns once per process. @deprecated Renamed `yahooPlaybookLeagueOdds` in v4. */
-  yahooShangrilaPlaybookLeagueOdds: Wrapper<Row[], YahooPlaybookLeagueOddsParams>;
+  yahooShangrilaPlaybookLeagueOdds: Wrapper<YahooPlaybookLeagueOddsRow[], YahooPlaybookLeagueOddsParams>;
   /** Pre-v4 name of `yahooPlaybookPlayer`: forwards to it and warns once per process. @deprecated Renamed `yahooPlaybookPlayer` in v4. */
   yahooShangrilaPlaybookPlayer: Wrapper<Row[], YahooPlaybookPlayerParams>;
   /** Pre-v4 name of `yahooPlaybookPlayerSocialShare`: forwards to it and warns once per process. @deprecated Renamed `yahooPlaybookPlayerSocialShare` in v4. */

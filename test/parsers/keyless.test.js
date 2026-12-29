@@ -13,6 +13,12 @@ import {
   parse_mls_match_tables,
 } from '../../dist/parsers/mls_api.js';
 import {
+  parse_mls_match_commentary,
+  parse_mls_match_commentary_tables,
+  parse_mls_match_events,
+  parse_mls_match_events_tables,
+} from '../../dist/parsers/mls_match_feed.js';
+import {
   parse_nwsl_sdp,
   parse_nwsl_standings,
   parse_nwsl_stats,
@@ -145,11 +151,30 @@ describe('single-frame parsers return the sub-frame the returns schema documents
     const l = fx('nwsl_api', 'sdp_match_lineups.json');
     parse_nwsl_lineups(l).should.eql(parse_nwsl_lineups_tables(l).players);
   });
+  it('mls match feeds: events and commentary by default, shots all turned to one goal', () => {
+    const ev = fx('mls_api', 'match_events.json');
+    parse_mls_match_events(ev).should.eql(parse_mls_match_events_tables(ev).events);
+    parse_mls_match_events(ev).length.should.equal(ev.events.length);
+    const shots = parse_mls_match_events(ev, 'shots');
+    shots.length.should.equal(29);
+    // every shot is in the half of the goal it is turned to, which the feed's own positions are not
+    shots.every((s) => s.x > 52.5).should.be.true();
+    shots.some((s) => s.position_x < 52.5).should.be.true();
+    const co = fx('mls_api', 'match_commentary.json');
+    const items = parse_mls_match_commentary(co);
+    items.should.eql(parse_mls_match_commentary_tables(co).commentary);
+    items.at(-1).event_type.should.equal('MatchEnd');
+    // the commentary joins the shots by event id
+    const ids = new Set(items.map((r) => r.event_id));
+    shots.filter((s) => ids.has(s.event_id)).length.should.be.above(20);
+  });
   it('an unknown section throws, naming the valid ones', () => {
     const cases = [
       [parse_asa_goals_added, fx('asa', 'players_goals-added.json')],
       [parse_mls_standings, fx('mls_api', 'statsapi_standings_conference.json')],
       [parse_mls_match, fx('mls_api', 'statsapi_match_single.json')],
+      [parse_mls_match_events, fx('mls_api', 'match_events.json')],
+      [parse_mls_match_commentary, fx('mls_api', 'match_commentary.json')],
       [parse_nwsl_lineups, fx('nwsl_api', 'sdp_match_lineups.json')],
     ];
     for (const [fn, body] of cases) {
@@ -168,6 +193,8 @@ describe('single-frame parsers return the sub-frame the returns schema documents
       parse_asa_goals_added: parse_asa_goals_added_tables(fx('asa', 'players_goals-added.json')),
       parse_mls_standings: parse_mls_standings_tables(fx('mls_api', 'statsapi_standings_conference.json')),
       parse_mls_match: parse_mls_match_tables(fx('mls_api', 'statsapi_match_single.json')),
+      parse_mls_match_events: parse_mls_match_events_tables(fx('mls_api', 'match_events.json')),
+      parse_mls_match_commentary: parse_mls_match_commentary_tables(fx('mls_api', 'match_commentary.json')),
       parse_nwsl_lineups: parse_nwsl_lineups_tables(fx('nwsl_api', 'sdp_match_lineups.json')),
     };
     // the fixed-name entries of these keyless parsers (the PFF / KenPom entries
@@ -180,7 +207,8 @@ describe('single-frame parsers return the sub-frame the returns schema documents
   });
   it('the parse_*_tables functions are importable from the built package entry (sportsdataverse/parsers)', async () => {
     const pkg = await import('sportsdataverse/parsers');
-    for (const n of ['parse_asa_goals_added_tables', 'parse_mls_standings_tables', 'parse_mls_match_tables', 'parse_nwsl_lineups_tables']) {
+    for (const n of ['parse_asa_goals_added_tables', 'parse_mls_standings_tables', 'parse_mls_match_tables', 'parse_mls_match_events_tables', 'parse_mls_match_commentary_tables',
+      'parse_nwsl_lineups_tables']) {
       (typeof pkg[n]).should.equal('function', n);
     }
     Object.keys(pkg.parse_mls_match_tables(fx('mls_api', 'statsapi_match_single.json'))).should.have.length(7);
@@ -192,7 +220,7 @@ describe('single-frame parsers return the sub-frame the returns schema documents
   });
   it('empty / malformed bodies give []', () => {
     const fns = [parse_on3_rdb, parse_asa, parse_asa_goals_added, parse_mls_api, parse_mls_entity,
-      parse_mls_standings, parse_mls_match, parse_nwsl_sdp, parse_nwsl_standings, parse_nwsl_stats,
+      parse_mls_standings, parse_mls_match, parse_mls_match_events, parse_mls_match_commentary, parse_nwsl_sdp, parse_nwsl_standings, parse_nwsl_stats,
       parse_nwsl_lineups, parse_fpi];
     for (const fn of fns) for (const bad of [null, undefined, {}, [], 'x', 5]) fn(bad).should.eql([]);
   });
@@ -251,7 +279,7 @@ describe('keyless families: counts, hosts, URLs, parser registry', () => {
   it('endpoint counts match sdv-py at the pin', () => {
     n('on3').should.equal(78);
     n('asa').should.equal(16);
-    n('mls_api').should.equal(12);
+    n('mls_api').should.equal(14);
     n('nwsl_api').should.equal(9);
     n('bart_wbb').should.equal(1);
   });

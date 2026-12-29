@@ -16,7 +16,12 @@ import {
   parse_mlb_win_probability,
   parse_mlb_draft_latest,
   parse_mlb_timecodes,
+  parse_mlb_draft,
+  parse_mlb_game_content,
+  parse_mlb_game_context_metrics,
+  parse_mlb_meta,
 } from '../../dist/parsers/mlb.js';
+import { parse_mlb_pbp } from '../../dist/parsers/mlb_pbp.js';
 import { isIdColumn } from '../../dist/core/int64.js';
 import { parserFor, PARSERS } from '../../dist/parsers/_registry.js';
 
@@ -465,5 +470,64 @@ describe('parsers/_registry', () => {
   it('returns undefined for an unknown or missing parser name', () => {
     should(parserFor('nope')).be.undefined();
     should(parserFor()).be.undefined();
+  });
+});
+
+describe('parse_mlb_pbp: one row per event of the live feed', () => {
+  it('a tenth inning opens with a runner placed on second, whom a pinch runner replaces', () => {
+    const rows = parse_mlb_pbp(capture('feed_half_innings_578943.json.gz'));
+    rows.length.should.equal(18);
+    rows[1].details_event_type.should.equal('runner_placed');
+    should(rows[1].pre_on_2b).be.null();
+    rows[2].pre_on_2b.should.equal(669898);
+    rows[2].should.containEql({ details_event_type: 'offensive_substitution', player_id: '668789', replaced_player_id: '669898' });
+    rows[3].pre_on_2b.should.equal(668789);
+  });
+
+  it('counts the balls, strikes and outs before each pitch, and marks the last one of a plate appearance', () => {
+    const rows = parse_mlb_pbp(capture('feed_half_innings_816933.json.gz'));
+    rows.length.should.equal(32);
+    rows.slice(0, 3).map((r) => [r.at_bat_index, r.count_strikes_start, r.last_pitch_of_ab]).should.eql([
+      [33, 0, false],
+      [33, 1, true],
+      [34, 0, false],
+    ]);
+    rows[0].should.containEql({ game_pk: '816933', batting_team: 'Buffalo Bisons', home_level_name: 'Triple-A' });
+  });
+
+  it('every game has the same columns, tracked or not, and no plays give []', () => {
+    const names = ['feed_plays_716390', 'feed_half_innings_816933', 'feed_half_innings_137101'];
+    const columns = names.map((n) => Object.keys(parse_mlb_pbp(capture(`${n}.json.gz`))[0]));
+    columns[1].should.eql(columns[0]);
+    columns[2].should.eql(columns[0]);
+    for (const bad of [null, undefined, [], 'x', {}, { allPlays: null }, { liveData: { plays: { allPlays: [null, 3] } } }]) {
+      parse_mlb_pbp(bad).should.eql([]);
+    }
+    parse_mlb_pbp({ allPlays: [{ atBatIndex: 4 }] }).should.have.length(1); // a play without events is one row
+  });
+});
+
+describe('MLB draft, broadcasts, context metrics and metadata lists', () => {
+  it('reads each real capture', () => {
+    const picks = parse_mlb_draft(capture('draft_2024.json.gz'));
+    picks.length.should.equal(5);
+    picks[0].should.containEql({ pick_number: 1, person_full_name: 'Travis Bazzana', pick_round: '1' });
+    const feeds = parse_mlb_game_content(capture('game_content_716390.json.gz'));
+    feeds.map((r) => r.epg_title).should.eql(['MLBTV', 'MLBTV', 'MLBTV-Audio', 'MLBTV-Audio', 'Audio', 'Audio', 'Audio']);
+    const metrics = parse_mlb_game_context_metrics(capture('game_context_metrics_716390.json'));
+    metrics.should.have.length(1);
+    metrics[0].should.containEql({ game_pk: '716390', home_win_probability: 0 });
+    const types = parse_mlb_meta(capture('meta_game_types.json'));
+    types.length.should.equal(12);
+    types[0].should.eql({ id: 'S', description: 'Spring Training' });
+  });
+
+  it('an empty or malformed body gives []', () => {
+    for (const fn of [parse_mlb_draft, parse_mlb_game_content, parse_mlb_game_context_metrics, parse_mlb_meta]) {
+      for (const bad of [null, undefined, {}, [], 'x', 5, { drafts: 1, media: 1 }]) {
+        if (fn === parse_mlb_game_context_metrics && bad?.drafts) continue; // any scalar is a column there
+        fn(bad).should.eql([]);
+      }
+    }
   });
 });

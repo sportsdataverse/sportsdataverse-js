@@ -85,26 +85,26 @@ const rows = await sdv.pwhl.loadPhfPbp({ seasons: 2023, columns: ['game_id', 'pe
 | `home_location` | `string` | Home team city. |
 | `home_nickname` | `string` | Nickname of the home team. |
 | `home_abbreviation` | `string` | Home team abbreviation. |
-| `home_score_total` | `number` | Home team's cumulative score after the play. |
+| `home_score_total` | `number` | Home team's final score, repeated on every play of the game; `home_goals` holds the running score. |
 | `away_team` | `string` | Away team name. |
 | `away_location` | `string` | Away team city. |
 | `away_nickname` | `string` | Nickname of the away team. |
 | `away_abbreviation` | `string` | Away team abbreviation. |
-| `away_score_total` | `number` | Away team's cumulative score after the play. |
+| `away_score_total` | `number` | Away team's final score, repeated on every play of the game; `away_goals` holds the running score. |
 | `away_goalie` | `string` | Name of the away goalie on the ice. |
 | `away_goalie_jersey` | `string` | Jersey number of the away goaltender on the ice. |
-| `goalie_change` | `string` | True when the play records a goaltender change. |
+| `goalie_change` | `string` | Goaltender change on the play: "Starting", "Pulled" or "Returned"; null on other plays. |
 | `penalty` | `number` | Indicator equal to 1 when the play is a penalty and 0 otherwise. |
 | `on_ice_situation` | `string` | Strength situation on the ice for the play (e.g. even strength, power play). |
-| `score` | `string` | Final score string. |
+| `score` | `string` | Score after the play with the leading team's abbreviation, for example "2 - 1 MET". |
 | `minute_start` | `number` | Minute mark of the period when the event started. |
 | `second_start` | `number` | Second mark of the period when the event started. |
 | `clock` | `string` | Game clock time remaining (MM:SS). |
-| `leader` | `string` | Team leading the game at this point in the play sequence. |
-| `away_goals` | `string` | Away goals in the period. |
-| `home_goals` | `string` | Home goals in the period. |
+| `leader` | `string` | Abbreviation of the team in the lead after the play; "T" when the score is tied. |
+| `away_goals` | `string` | Goals the away team has at this point in the game, as text. |
+| `home_goals` | `string` | Goals the home team has at this point in the game, as text. |
 | `sec_from_start` | `number` | Seconds elapsed since the start of the game. |
-| `power_play_seconds` | `number` | Elapsed seconds of the power play at this play. |
+| `power_play_seconds` | `number` | Length in seconds of the penalty called on the play (for example 120 for a minor); 0 on other plays. |
 | `time_elapsed` | `string` | Game-clock time elapsed in the period at the play, as an "MM:SS" string (e.g., "00:27"). |
 | `time_remaining` | `string` | Game-clock time remaining in the period at the play, as an "MM:SS" string (e.g., "19:33"). |
 | `player_name_1` | `string` | Name of the player in slot 1 of the play's participant list. |
@@ -119,9 +119,9 @@ const rows = await sdv.pwhl.loadPhfPbp({ seasons: 2023, columns: ['game_id', 'pe
 | `goalie_involved` | `string` | Name of the goaltender involved in the play. |
 | `penalty_type` | `string` | Infraction called on a penalty play (e.g., "Hooking", "Tripping"); null on plays that are not penalties. |
 | `penalty_level` | `string` | Severity classification of the penalty (e.g. minor, major). |
-| `penalty_length` | `string` | Penalty length in minutes. |
-| `start_power_play` | `number` | True on the play where a power play begins. |
-| `end_power_play` | `number` | True on the play where a power play ends. |
+| `penalty_length` | `string` | Length of the penalty as text, for example "2 mins". |
+| `start_power_play` | `number` | Seconds from the start of the game to the latest penalty called; null before the first one. |
+| `end_power_play` | `number` | Seconds from the start of the game to the end of the latest penalty (`start_power_play` plus the penalty's length); null before the first one. |
 | `player_name_3` | `string` | Name of the player in slot 3 of the play's participant list. |
 | `player_jersey_3` | `string` | Jersey number of the player in slot 3 of the play's participant list. |
 | `scoring_team_abbrev` | `string` | Abbreviation of the team credited with the goal. |
@@ -185,23 +185,23 @@ const rows = await sdv.pwhl.loadPhfPlayerBoxscores({ seasons: 2023 });
 | `points` | `number` | Total points (goals + assists). |
 | `penalty_minutes` | `number` | Penalty minutes. |
 | `plus_minus` | `number` | Plus/minus rating. |
-| `shots_on_goal` | `number` | Shots on goal. |
+| `shots_on_goal` | `number` | Shots that were saved or scored. |
 | `blocks` | `number` | Blocks credited to the skater in the game (the box score's skater-table "Blk" column, separate from shots_blocked); null on goalie rows, which come from the goalie table. |
 | `giveaways` | `number` | Giveaways. |
 | `takeaways` | `number` | Takeaways. |
 | `faceoffs_won_lost` | `string` | Faceoffs won and lost, as the league's combined won-lost string. |
 | `faceoffs_win_pct` | `number` | Share of the player's faceoffs won. |
 | `powerplay_goals` | `number` | Goals the player scored on the power play. |
-| `shorthanded_goals` | `number` | Shorthanded goals. |
+| `shorthanded_goals` | `number` | Goals the player scored while the team was shorthanded. |
 | `shots` | `number` | Shots on goal. |
 | `shots_blocked` | `number` | Shots the player blocked. |
-| `faceoffs_won` | `number` | Faceoffs won in the season. |
-| `faceoffs_lost` | `number` | Faceoffs lost in the season. |
+| `faceoffs_won` | `number` | Faceoffs the player won in the game. |
+| `faceoffs_lost` | `number` | Faceoffs the player lost in the game. |
 | `team` | `string` | Team name. |
 | `skaters_href` | `string` | Relative link to the league's skater table for this game. |
 | `player_id` | `string` | Unique player identifier. |
 | `game_id` | `string` | Unique game identifier. |
-| `minutes_played` | `string` | Minutes played. |
+| `minutes_played` | `string` | Time the goalie played as minutes and seconds, for example "58:40"; null for skaters. |
 | `shots_against` | `number` | Shots faced. |
 | `goals_against` | `number` | Goals against. |
 | `saves` | `number` | Saves made. |
@@ -232,13 +232,13 @@ const rows = await sdv.pwhl.loadPhfSchedules({ seasons: 2023 });
 
 | col_name | type | description |
 |---|---|---|
-| `type` | `string` | Competitor type (e.g. "team"). |
+| `type` | `string` | Kind of record the league lists; "game" for every row. |
 | `id` | `string` | Unique player identifier. |
-| `league_id` | `string` | League identifier of the team. |
-| `season_id` | `string` | Season identifier. |
-| `tournament_id` | `boolean` | ESPN tournament id parsed from the `$ref` URL. |
+| `league_id` | `string` | The league's own id in its schedule feed. |
+| `season_id` | `string` | The league's own id for the season; use `season` for the year. |
+| `tournament_id` | `boolean` | The league's id for a tournament; null when the game belongs to none. |
 | `game_id` | `string` | Unique game identifier. |
-| `number` | `number` | Week number as returned by the API. |
+| `number` | `number` | The league's number for the game within the season. |
 | `datetime` | `Date` | Scheduled start of the game as a timestamp. |
 | `datetime_tz` | `Date` | Scheduled start of the game including its time-zone offset. |
 | `time_zone` | `string` | Time zone in which the game is played. |
@@ -266,13 +266,13 @@ const rows = await sdv.pwhl.loadPhfSchedules({ seasons: 2023 });
 | `away_team_logo_url_100` | `string` | URL of the away team's logo at the 100px rendition. |
 | `away_team_logo_url_200` | `string` | URL of the away team's logo at the 200px rendition. |
 | `home_division_id` | `string` | League identifier for the home team's division. |
-| `home_division` | `string` | Home team division. |
+| `home_division` | `string` | Division of the home team as the league labels it. |
 | `away_division_id` | `string` | League identifier for the away team's division. |
 | `away_division` | `string` | Name of the away team's division as the league's schedule feed labels it; in the 2023 release every game reads "PHF", the league name. |
 | `home_score` | `number` | Home team final score. |
 | `away_score` | `number` | Away team final score. |
-| `home_shots` | `number` | Home team shots in the period. |
-| `away_shots` | `number` | Away team shots in the period. |
+| `home_shots` | `number` | Shots by the home team in the game. |
+| `away_shots` | `number` | Shots by the away team in the game. |
 | `home_penalty_minutes` | `number` | Penalty minutes assessed to the home team. |
 | `away_penalty_minutes` | `number` | Penalty minutes assessed to the away team. |
 | `home_roster_count` | `number` | Number of players dressed for the home team. |
@@ -282,11 +282,11 @@ const rows = await sdv.pwhl.loadPhfSchedules({ seasons: 2023 });
 | `facility_address` | `string` | Street address of the hosting facility. |
 | `rink_id` | `boolean` | League identifier for the rink. |
 | `rink` | `boolean` | Name of the rink within the facility. |
-| `game_type` | `string` | Game type the row belongs to. |
-| `notes` | `string` | Notes flag for the pick. |
-| `status` | `string` | Status string (e.g. captain markers). |
+| `game_type` | `string` | Season phase: Exhibition, Regular Season or Playoffs. |
+| `notes` | `string` | The league's note on the game, for example "Championship Game"; empty when there is none. |
+| `status` | `string` | Status of the game, "Final" once it is over. |
 | `overtime` | `boolean` | True when the game went to overtime. |
-| `shootout` | `boolean` | Whether shootout data is available. |
+| `shootout` | `boolean` | True when the game went to a shootout. |
 | `allow_players` | `boolean` | League flag for whether player-level detail is published for the game. |
 | `tickets_url` | `string` | Link to purchase tickets for the game. |
 | `watch_live_url` | `string` | Link to the live broadcast of the game. |
@@ -329,7 +329,7 @@ const rows = await sdv.pwhl.loadPhfTeamBoxscores({ seasons: 2023 });
 | `winner` | `boolean` | Whether this competitor won the game. |
 | `total_scoring` | `number` | Goals the team scored in the game. |
 | `successful_power_play` | `number` | Number of power plays on which the team scored. |
-| `power_play_opportunities` | `number` | Power play opportunities. |
+| `power_play_opportunities` | `number` | Power plays the team had in the game. |
 | `power_play_percent` | `number` | Share of the team's power plays that produced a goal. |
 | `penalty_minutes` | `number` | Penalty minutes. |
 | `faceoff_percent` | `number` | Faceoff win percentage. |
@@ -506,7 +506,7 @@ const rows = await sdv.pwhl.loadPwhlGoalieBoxscores({ seasons: 2024 });
 | `game_id` | `string` | Unique game identifier. |
 | `league` | `string` | League code. |
 | `toi` | `string` | Time on ice. |
-| `time_on_ice` | `number` | Time on ice in seconds. |
+| `time_on_ice` | `number` | Time on ice in minutes, as a decimal. |
 | `saves` | `number \| bigint` | Saves made. |
 | `goals_against` | `number \| bigint` | Goals against. |
 | `shots_against` | `number \| bigint` | Shots faced. |
@@ -514,10 +514,10 @@ const rows = await sdv.pwhl.loadPwhlGoalieBoxscores({ seasons: 2024 });
 | `assists` | `number \| bigint` | Assists. |
 | `points` | `number \| bigint` | Total points (goals + assists). |
 | `penalty_minutes` | `number \| bigint` | Penalty minutes. |
-| `faceoff_attempts` | `number \| bigint` | Faceoff attempts. |
-| `faceoff_wins` | `number \| bigint` | Faceoff wins. |
-| `faceoff_losses` | `number \| bigint` | Faceoff losses. |
-| `faceoff_pct` | `unknown` | Faceoff win percentage. |
+| `faceoff_attempts` | `number \| bigint` | Faceoffs taken. |
+| `faceoff_wins` | `number \| bigint` | Faceoffs credited to the goalie as won in the game, normally 0. |
+| `faceoff_losses` | `number \| bigint` | Faceoffs credited to the goalie as lost in the game, normally 0. |
+| `faceoff_pct` | `unknown` | Share of faceoffs won (0-1); null without a faceoff. |
 | `starting` | `number \| bigint` | Whether the player started the game. |
 
 ## `loadPwhlOfficials`
@@ -578,8 +578,8 @@ const rows = await sdv.pwhl.loadPwhlPbp({ seasons: 2024, columns: ['game_id', 'p
 | `team_id` | `string` | Unique team identifier. |
 | `period_of_game` | `string` | Period in which the event occurred. |
 | `time_of_period` | `string` | Elapsed time within the period (MM:SS). |
-| `x_coord` | `number` | Transformed x-coordinate of the event (feet scale). |
-| `y_coord` | `number` | Transformed y-coordinate of the event (feet scale). |
+| `x_coord` | `number` | Horizontal rink coordinate in feet, -100 to 100, center ice at 0. |
+| `y_coord` | `number` | Vertical rink coordinate in feet, -42.5 to 42.5, center ice at 0. |
 | `player_id` | `string` | Unique player identifier. |
 | `player_name_first` | `string` | Primary player first name. |
 | `player_name_last` | `string` | Primary player last name. |
@@ -588,7 +588,7 @@ const rows = await sdv.pwhl.loadPwhlPbp({ seasons: 2024, columns: ['game_id', 'p
 | `goalie_id` | `string` | Goalie identifier on the play. |
 | `goalie_first` | `string` | Goalie first name. |
 | `goalie_last` | `string` | Goalie last name. |
-| `home_win` | `string` | Whether the home player won the faceoff. |
+| `home_win` | `string` | "1" when the home player won the faceoff, "0" when not; null on other events. |
 | `player_team_id` | `string` | Unique team identifier of the primary player. |
 | `event_type` | `string` | Standardized event type code. |
 | `shot_quality` | `string` | Shot quality descriptor. |
@@ -654,10 +654,10 @@ const rows = await sdv.pwhl.loadPwhlPbp({ seasons: 2024, columns: ['game_id', 'p
 | `home_team_id` | `string` | Home team identifier. |
 | `away_team` | `string` | Away team name. |
 | `away_team_id` | `string` | Away team identifier. |
-| `x_coord_original` | `number \| bigint` | Original raw x-coordinate from the feed. |
-| `y_coord_original` | `number \| bigint` | Original raw y-coordinate from the feed. |
-| `x_coord_neutral` | `number \| bigint` | Neutral-zone-centered x-coordinate. |
-| `y_coord_neutral` | `number \| bigint` | Neutral-zone-centered y-coordinate. |
+| `x_coord_original` | `number \| bigint` | Horizontal coordinate in the feed's own units, 0 to 600. |
+| `y_coord_original` | `number \| bigint` | Vertical coordinate in the feed's own units, 0 to 300, measured from the top. |
+| `x_coord_neutral` | `number \| bigint` | Horizontal coordinate in the feed's own units, moved so center ice is 0. |
+| `y_coord_neutral` | `number \| bigint` | Vertical coordinate in the feed's own units, moved so center ice is 0. |
 | `x_coord_fixed` | `number` | Fixed-orientation x-coordinate. |
 | `y_coord_fixed` | `number` | Fixed-orientation y-coordinate. |
 | `x_coord_right` | `number` | Right-orientation x-coordinate. |
@@ -677,6 +677,9 @@ const rows = await sdv.pwhl.loadPwhlPbp({ seasons: 2024, columns: ['game_id', 'p
 | `skaters_away` | `number \| bigint` | Number of away skaters on the ice for the event, derived from HockeyTech shift data. |
 | `strength_state` | `string` | Skater-strength state formatted home-first as skaters_home v skaters_away (5v4 = home has the extra skater), derived from shift data. |
 | `strength_state_valid` | `boolean` | True when both shift-derived skater counts are between 3 and 6 inclusive; false when a count falls outside that range; null when a count is unavailable. |
+| `goalie_out_id` | `string` | Identifier of the goalie leaving the ice on a goalie change; the goalie coming in is `goalie_id`. |
+| `goalie_out_first` | `string` | First name of the goalie leaving the ice on a goalie change. |
+| `goalie_out_last` | `string` | Last name of the goalie leaving the ice on a goalie change. |
 
 ## `loadPwhlXgPbp`
 
@@ -710,8 +713,8 @@ const rows = await sdv.pwhl.loadPwhlXgPbp({ seasons: 2025, columns: ['game_id', 
 | `period_of_game` | `string` | Period in which the event occurred. |
 | `sec_from_start` | `number` | Seconds elapsed since the start of the game. |
 | `clock` | `string` | Game clock time remaining (MM:SS). |
-| `x_coord` | `number` | Transformed x-coordinate of the event (feet scale). |
-| `y_coord` | `number` | Transformed y-coordinate of the event (feet scale). |
+| `x_coord` | `number` | Horizontal rink coordinate in feet, -100 to 100, center ice at 0. |
+| `y_coord` | `number` | Vertical rink coordinate in feet, -42.5 to 42.5, center ice at 0. |
 | `shot_distance` | `number` | Distance of the shot from the net. |
 | `shot_angle` | `number` | Angle of the shot relative to the net. |
 | `event_type` | `string` | Standardized event type code. |
@@ -798,19 +801,19 @@ const rows = await sdv.pwhl.loadPwhlPlayerBoxscores({ seasons: 2024 });
 | `game_id` | `string` | Unique game identifier. |
 | `league` | `string` | League code. |
 | `toi` | `string` | Time on ice. |
-| `time_on_ice` | `number` | Time on ice in seconds. |
+| `time_on_ice` | `number` | Time on ice in minutes, as a decimal. |
 | `goals` | `number \| bigint` | Goals scored. |
 | `assists` | `number \| bigint` | Assists. |
 | `points` | `number \| bigint` | Total points (goals + assists). |
 | `shots` | `number \| bigint` | Shots on goal. |
 | `hits` | `number \| bigint` | Hits. |
-| `blocked_shots` | `number \| bigint` | Blocked shots. |
+| `blocked_shots` | `number \| bigint` | Opponents' shot attempts blocked by the player. |
 | `penalty_minutes` | `number \| bigint` | Penalty minutes. |
 | `plus_minus` | `number \| bigint` | Plus/minus rating. |
-| `faceoff_attempts` | `number \| bigint` | Faceoff attempts. |
-| `faceoff_wins` | `number \| bigint` | Faceoff wins. |
-| `faceoff_losses` | `number \| bigint` | Faceoff losses. |
-| `faceoff_pct` | `number` | Faceoff win percentage. |
+| `faceoff_attempts` | `number \| bigint` | Faceoffs taken. |
+| `faceoff_wins` | `number \| bigint` | Faceoffs the player won in the game. |
+| `faceoff_losses` | `number \| bigint` | Faceoffs the player lost in the game. |
+| `faceoff_pct` | `number` | Share of faceoffs won (0-1); null without a faceoff. |
 | `starting` | `number \| bigint` | Whether the player started the game. |
 | `player_type` | `string` | Player type (skater or goalie). |
 | `saves` | `number \| bigint` | Saves made. |
@@ -848,7 +851,7 @@ const rows = await sdv.pwhl.loadPwhlRosters({ seasons: 2024 });
 | `player_id` | `string` | Unique player identifier. |
 | `first_name` | `string` | Player first name. |
 | `last_name` | `string` | Player last name. |
-| `jersey_number` | `number \| bigint` | Jersey number. |
+| `jersey_number` | `number \| bigint` | Number the player wears. |
 | `position` | `string` | Player position. |
 | `birth_date` | `string` | Player birth date. |
 | `season` | `number` | Season year (echoed from arg). |
@@ -888,7 +891,7 @@ const rows = await sdv.pwhl.loadPwhlSchedules({ seasons: 2024 });
 | `away_score` | `string` | Away team final score. |
 | `winner` | `string` | Whether this competitor won the game. |
 | `venue` | `string` | Venue where the game was played. |
-| `venue_url` | `string` | URL for the venue. |
+| `venue_url` | `string` | Web address of the arena. |
 | `game_type` | `string` | Game type the row belongs to. |
 | `game_json` | `boolean` | Whether processed game JSON is available. |
 | `game_json_url` | `string` | URL to the processed game JSON. |
@@ -904,7 +907,7 @@ const rows = await sdv.pwhl.loadPwhlSchedules({ seasons: 2024 });
 | `three_stars` | `boolean` | CONSTANT true: marks that the source game record carried a three-stars block. |
 | `officials` | `boolean` | Whether officials data is available. |
 | `shots_by_period` | `boolean` | Whether shots-by-period data is available. |
-| `shootout` | `boolean` | Whether shootout data is available. |
+| `shootout` | `boolean` | True when shootout data is available for the game. |
 
 ## `loadPwhlScoringSummary`
 
@@ -941,7 +944,7 @@ const rows = await sdv.pwhl.loadPwhlScoringSummary({ seasons: 2024 });
 | `scorer_id` | `string` | Identifier of the goal scorer. |
 | `scorer_first` | `string` | Scorer first name. |
 | `scorer_last` | `string` | Scorer last name. |
-| `scorer_position` | `string` | Scorer position. |
+| `scorer_position` | `string` | Playing position of the goal scorer. |
 | `assist_1_id` | `string` | Primary assist player identifier. |
 | `assist_1_first` | `string` | Primary assist first name. |
 | `assist_1_last` | `string` | Primary assist last name. |
@@ -1053,19 +1056,19 @@ const rows = await sdv.pwhl.loadPwhlSkaterBoxscores({ seasons: 2024 });
 | `game_id` | `string` | Unique game identifier. |
 | `league` | `string` | League code. |
 | `toi` | `string` | Time on ice. |
-| `time_on_ice` | `number` | Time on ice in seconds. |
+| `time_on_ice` | `number` | Time on ice in minutes, as a decimal. |
 | `goals` | `number \| bigint` | Goals scored. |
 | `assists` | `number \| bigint` | Assists. |
 | `points` | `number \| bigint` | Total points (goals + assists). |
 | `shots` | `number \| bigint` | Shots on goal. |
 | `hits` | `number \| bigint` | Hits. |
-| `blocked_shots` | `number \| bigint` | Blocked shots. |
+| `blocked_shots` | `number \| bigint` | Opponents' shot attempts blocked by the player. |
 | `penalty_minutes` | `number \| bigint` | Penalty minutes. |
 | `plus_minus` | `number \| bigint` | Plus/minus rating. |
-| `faceoff_attempts` | `number \| bigint` | Faceoff attempts. |
-| `faceoff_wins` | `number \| bigint` | Faceoff wins. |
-| `faceoff_losses` | `number \| bigint` | Faceoff losses. |
-| `faceoff_pct` | `number` | Faceoff win percentage. |
+| `faceoff_attempts` | `number \| bigint` | Faceoffs taken. |
+| `faceoff_wins` | `number \| bigint` | Faceoffs the player won in the game. |
+| `faceoff_losses` | `number \| bigint` | Faceoffs the player lost in the game. |
+| `faceoff_pct` | `number` | Share of faceoffs won (0-1); null without a faceoff. |
 | `starting` | `number \| bigint` | Whether the player started the game. |
 
 ## `loadPwhlTeamBoxscores`
@@ -1101,13 +1104,13 @@ const rows = await sdv.pwhl.loadPwhlTeamBoxscores({ seasons: 2024 });
 | `hits` | `number \| bigint` | Hits. |
 | `pp_goals` | `number \| bigint` | Power-play goals. |
 | `pp_opportunities` | `number \| bigint` | Power-play opportunities. |
-| `goal_count` | `number \| bigint` | Total goals recorded. |
-| `assist_count` | `number \| bigint` | Total assists recorded. |
+| `goal_count` | `number \| bigint` | Goals scored by the team. |
+| `assist_count` | `number \| bigint` | Assists credited to the team. |
 | `penalty_minutes` | `number \| bigint` | Penalty minutes. |
-| `infraction_count` | `number \| bigint` | Number of infractions. |
-| `faceoff_attempts` | `number \| bigint` | Faceoff attempts. |
-| `faceoff_wins` | `number \| bigint` | Faceoff wins. |
-| `faceoff_win_pct` | `number` | Faceoff win percentage. |
+| `infraction_count` | `number \| bigint` | Penalties called on the team. |
+| `faceoff_attempts` | `number \| bigint` | Faceoffs taken. |
+| `faceoff_wins` | `number \| bigint` | Faceoffs the team won in the game. |
+| `faceoff_win_pct` | `number` | Percentage of faceoffs won, on a 0-100 scale. |
 | `season_wins` | `number \| bigint` | Season wins entering/after the game. |
 | `season_losses` | `number \| bigint` | Season losses entering/after the game. |
 | `season_ot_wins` | `number \| bigint` | Season overtime wins. |

@@ -65,6 +65,7 @@ const EXAMPLE_COLUMNS = {
   load_pwhl_xg_pbp: ["game_id", "period_of_game", "sec_from_start", "event_type"],
   load_nfl_pbp: ["game_id", "play_id", "desc", "epa", "wp"],
   load_nfl_model_pbp: ["game_id", "play_id", "desc", "epa", "wp"],
+  load_nfl_espn_pbp: ["game_id", "period", "text", "EPA", "wpa"], // 29.3M
   load_nfl_pbp_participation: ["nflverse_game_id", "play_id", "offense_formation", "defenders_in_box"],
   load_ncaa_mbb_pbp: ["game_date", "home", "away", "period", "event_type", "shot_value"], // 259.4M
   load_ncaa_wbb_pbp: ["game_date", "home", "away", "period", "event_type", "shot_value"], // 249.8M

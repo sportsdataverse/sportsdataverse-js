@@ -46,7 +46,7 @@
 # A family with an overlay/<family>.yaml gets it merged on top.
 source:
   repo: sportsdataverse/sportsdataverse-py
-  ref: 4a8bc29cd5ca9ee38d16bfec758a5428505e203d
+  ref: 22e0d82e802a3c459563a4f01de827145c26b249
 
 # Copied verbatim (no transform, not generated here).
 # espn_rename_map.yaml: sdv-py's curated ESPN renames, read by generate.mjs.
@@ -233,6 +233,11 @@ families:
       parse_mlb_api_team_roster: {js: parse_mlb_team_roster, schema_compatible: true}
       parse_mlb_api_draft_latest: {js: parse_mlb_draft_latest, schema_compatible: true}
       parse_mlb_api_timecodes: {js: parse_mlb_timecodes, schema_compatible: true}
+      parse_mlb_api_pbp: {js: parse_mlb_pbp, schema_compatible: true}
+      parse_mlb_api_draft: {js: parse_mlb_draft, schema_compatible: true}
+      parse_mlb_api_game_content: {js: parse_mlb_game_content, schema_compatible: true}
+      parse_mlb_api_game_context_metrics: {js: parse_mlb_game_context_metrics, schema_compatible: true}
+      parse_mlb_api_meta: {js: parse_mlb_meta, schema_compatible: true}
     parser_overrides:
       teams_stats: parse_mlb_person_stats
       team_roster_type: parse_mlb_team_roster
@@ -317,7 +322,8 @@ families:
     parsers:
       parse_yahoo_shangrila: {js: parse_yahoo_list, schema_compatible: false}
       parse_yahoo_shangrila_tables: {js: parse_yahoo_stats, schema_compatible: false}
-      # a faithful port: sdv-py's returns schema describes its rows
+      # faithful ports: sdv-py's returns schema describes their rows
+      parse_yahoo_league_odds: {js: parse_yahoo_league_odds, schema_compatible: true}
       parse_yahoo_tennis_matches: {js: parse_yahoo_tennis_matches, schema_compatible: true}
     parser_overrides:
       game_stats_leaders: parse_yahoo_stats

@@ -11,7 +11,7 @@ export interface LoadNhlPbpRow {
   event_type?: string | null;
   /** Event description label. `String` */
   event?: string | null;
-  /** Secondary event type (e.g. shot type). `String` */
+  /** Shot type on shots, or the infraction on penalties. `String` */
   secondary_type?: string | null;
   /** Abbreviation of the team credited with the event. `String` */
   event_team_abbr?: string | null;
@@ -27,7 +27,7 @@ export interface LoadNhlPbpRow {
   period_time?: string | null;
   /** Elapsed seconds in the period. `Int64` */
   period_seconds?: number | bigint | null;
-  /** Seconds remaining in the period. `Int64` */
+  /** Seconds left in the period at the time of the event. `Int64` */
   period_seconds_remaining?: number | bigint | null;
   /** Time remaining in the period (MM:SS). `String` */
   period_time_remaining?: string | null;
@@ -57,11 +57,11 @@ export interface LoadNhlPbpRow {
   event_player_3_type?: string | null;
   /** Player ID of the tertiary event player. `Int64` (an id) */
   event_player_3_id?: string | null;
-  /** Name of the goalie on the event. `String` */
+  /** Name of the goalie facing the shot. `String` */
   event_goalie_name?: string | null;
   /** Player id of the goalie on the event. `Int64` (an id) */
   event_goalie_id?: string | null;
-  /** Severity of the penalty. `String` */
+  /** Class of the penalty, for example "Minor" or "Major". `String` */
   penalty_severity?: string | null;
   /** Penalty minutes. `Int64` */
   penalty_minutes?: number | bigint | null;
@@ -75,9 +75,9 @@ export interface LoadNhlPbpRow {
   empty_net?: boolean | null;
   /** Whether an extra attacker was on the ice. `Boolean` */
   extra_attacker?: boolean | null;
-  /** Raw x-coordinate of the event. `Int64` */
+  /** Horizontal rink coordinate in feet, -99 to 99, center ice at 0. `Int64` */
   x?: number | bigint | null;
-  /** Raw y-coordinate of the event. `Int64` */
+  /** Vertical rink coordinate in feet, -42 to 42, center ice at 0. `Int64` */
   y?: number | bigint | null;
   /** Normalized x coordinate (home shoots right). `Int64` */
   x_fixed?: number | bigint | null;
@@ -103,7 +103,7 @@ export interface LoadNhlPbpRow {
   home_on_5?: string | null;
   /** Name of home skater 6 on the ice. `String` */
   home_on_6?: string | null;
-  /** Name of home skater 7 on the ice. `String` */
+  /** Name of a seventh home skater listed on the ice; almost always null. `String` */
   home_on_7?: string | null;
   /** Name of away skater 1 on the ice. `String` */
   away_on_1?: string | null;
@@ -117,7 +117,7 @@ export interface LoadNhlPbpRow {
   away_on_5?: string | null;
   /** Name of away skater 6 on the ice. `String` */
   away_on_6?: string | null;
-  /** Name of away skater 7 on the ice. `String` */
+  /** Name of a seventh away skater listed on the ice; almost always null. `String` */
   away_on_7?: string | null;
   /** Name of the home goalie on the ice. `String` */
   home_goalie?: string | null;
@@ -135,7 +135,7 @@ export interface LoadNhlPbpRow {
   game_id?: string | null;
   /** Season year (echoed from arg). `String` */
   season?: string | null;
-  /** Season type code (echoed from arg). `String` */
+  /** Season phase: R for regular season, P for playoffs. `String` */
   season_type?: string | null;
   /** Home team abbreviation. `String` */
   home_abbr?: string | null;
@@ -143,7 +143,7 @@ export interface LoadNhlPbpRow {
   away_abbr?: string | null;
   /** Sequential event index within the game. `Int64` */
   event_idx?: number | bigint | null;
-  /** ESPN event id (echoed from arg). `Int64` (an id) */
+  /** Event number within the game; the same value as event_idx. `Int64` (an id) */
   event_id?: string | null;
   /** URL to the play replay, if available. `String` */
   pptReplayUrl?: string | null;
@@ -151,7 +151,7 @@ export interface LoadNhlPbpRow {
   away_goalie_in?: number | bigint | null;
   /** Whether the home goalie is on the ice (1/0). `Int64` */
   home_goalie_in?: number | bigint | null;
-  /** Reason for the event (e.g. stoppage reason). `String` */
+  /** Reason for a stoppage, miss or other event, as the NHL codes it. `String` */
   reason?: string | null;
   /** Secondary reason for a stoppage. `String` */
   secondaryReason?: string | null;
@@ -195,6 +195,10 @@ export interface LoadNhlPbpRow {
   xg?: number | null;
   /** Game date. `String` */
   game_date?: string | null;
+  /** Live probability (0 to 1) that the home team wins, as of this play, from the score and the regulation time left. Every game starts from the same home-ice value, about 0.54, not from the two teams' strength. It settles to 1 or 0 once no regulation clock is left and a side is ahead. Shootout rows are scored as tied, even-strength overtime. `Float64` */
+  home_win_prob?: number | null;
+  /** Live probability (0 to 1) that the away team wins, as of this play: 1 - home_win_prob. `Float64` */
+  away_win_prob?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -227,15 +231,15 @@ export interface LoadNhlPlayerBoxscoreRow {
   pim?: number | bigint | null;
   /** Hits. `Int64` */
   hits?: number | bigint | null;
-  /** Power-play goals. `Int64` */
+  /** Goals scored on the power play. `Int64` */
   power_play_goals?: number | bigint | null;
-  /** Shots on goal. `Int64` */
+  /** Shots that were saved or scored. `Int64` */
   shots_on_goal?: number | bigint | null;
   /** Faceoff win percentage. `Float64` */
   faceoff_winning_pctg?: number | null;
   /** Time on ice. `String` */
   toi?: string | null;
-  /** Blocked shots. `Int64` */
+  /** Opponents' shot attempts blocked by the player. `Int64` */
   blocked_shots?: number | bigint | null;
   /** CONSTANT false in every published row: the shift-chart block is not carried on this asset. An availability flag, not a shift count. `Int64` */
   shifts?: number | bigint | null;
@@ -259,11 +263,11 @@ export interface LoadNhlPlayerBoxscoreRow {
   save_shots_against?: string | null;
   /** Save percentage. `Float64` */
   save_pctg?: number | null;
-  /** Even-strength goals against. `Int64` */
+  /** Goals the goalie allowed at even strength. `Int64` */
   even_strength_goals_against?: number | bigint | null;
-  /** Power-play goals against. `Int64` */
+  /** Goals the goalie allowed while the other team was on the power play. `Int64` */
   power_play_goals_against?: number | bigint | null;
-  /** Shorthanded goals against. `Int64` */
+  /** Goals the goalie allowed while the other team was shorthanded. `Int64` */
   shorthanded_goals_against?: number | bigint | null;
   /** Goals against. `Int64` */
   goals_against?: number | bigint | null;
@@ -283,13 +287,13 @@ export interface LoadNhlPlayerBoxscoreRow {
 export interface LoadNhlScheduleRow {
   /** Unique game identifier. `Int32` (an id) */
   game_id?: string | null;
-  /** Full season label (e.g. 20212022). `String` */
+  /** Both years of the season run together, for example "20252026". `String` */
   season_full?: string | null;
-  /** Game type the row belongs to. `String` */
+  /** Season phase: R for regular season, P for playoffs. `String` */
   game_type?: string | null;
   /** Game date. `String` */
   game_date?: string | null;
-  /** Scheduled start time of the game. `String` */
+  /** Scheduled start in UTC. `String` */
   game_time?: string | null;
   /** Home team abbreviation. `String` */
   home_team_abbr?: string | null;
@@ -303,13 +307,13 @@ export interface LoadNhlScheduleRow {
   home_score?: number | null;
   /** Away team final score. `Int32` */
   away_score?: number | null;
-  /** Game state (e.g., FINAL, LIVE). `String` */
+  /** NHL status code of the game, for example "OFF" once the result is official. `String` */
   game_state?: string | null;
   /** Venue where the game was played. `String` */
   venue?: string | null;
   /** Playoff series identifier letter, populated only for postseason games (88 of 1,400 rows in 2024) and null for the regular season. `String` */
   series_letter?: string | null;
-  /** Playoff round identifier. `Int32` */
+  /** Playoff round, 1 to 4; null in the regular season. `Int32` */
   playoff_round?: number | null;
   /** Game number within the playoff series (e.g., 7 for a Game 7), populated only for postseason games and null for all other games. `Int32` */
   series_game_number?: number | null;
@@ -349,7 +353,7 @@ export interface LoadNhlScheduleRow {
   officials?: boolean | null;
   /** Whether shots-by-period data is available. `Boolean` */
   shots_by_period?: boolean | null;
-  /** Whether shootout data is available. `Boolean` */
+  /** True when shootout data is available for the game. `Boolean` */
   shootout?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -367,19 +371,19 @@ export interface LoadNhlTeamBoxscoreRow {
   team_name?: string | null;
   /** Goals scored. `Int64` */
   goals?: number | bigint | null;
-  /** Shots on goal. `Int64` */
+  /** Shots that were saved or scored. `Int64` */
   shots_on_goal?: number | bigint | null;
   /** Penalty minutes. `Int64` */
   pim?: number | bigint | null;
   /** Hits. `Int64` */
   hits?: number | bigint | null;
-  /** Blocked shots. `Int64` */
+  /** Opponents' shot attempts blocked by the team. `Int64` */
   blocked_shots?: number | bigint | null;
   /** Giveaways. `Int64` */
   giveaways?: number | bigint | null;
   /** Takeaways. `Int64` */
   takeaways?: number | bigint | null;
-  /** Power-play goals. `Int64` */
+  /** Goals scored on the power play. `Int64` */
   power_play_goals?: number | bigint | null;
   /** Faceoff win percentage. `Float64` */
   faceoff_win_pctg?: number | null;
@@ -447,7 +451,7 @@ export interface LoadNhlGameInfoRow {
   game_id?: string | null;
   /** Season year (echoed from arg). `Int64` */
   season?: number | bigint | null;
-  /** Game type the row belongs to. `String` */
+  /** Season phase: R for regular season, P for playoffs. `String` */
   game_type?: string | null;
   /** Game date. `String` */
   game_date?: string | null;
@@ -461,7 +465,7 @@ export interface LoadNhlGameInfoRow {
   home_score?: number | bigint | null;
   /** Away team final score. `Int64` */
   away_score?: number | bigint | null;
-  /** Game state (e.g., FINAL, LIVE). `String` */
+  /** NHL status code of the game, for example "OFF" once the result is official. `String` */
   game_state?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -521,11 +525,11 @@ export interface LoadNhlGoalieBoxscoresRow {
   save_shots_against?: string | null;
   /** Save percentage. `Float64` */
   save_pctg?: number | null;
-  /** Even-strength goals against. `Int64` */
+  /** Goals the goalie allowed at even strength. `Int64` */
   even_strength_goals_against?: number | bigint | null;
-  /** Power-play goals against. `Int64` */
+  /** Goals the goalie allowed while the other team was on the power play. `Int64` */
   power_play_goals_against?: number | bigint | null;
-  /** Shorthanded goals against. `Int64` */
+  /** Goals the goalie allowed while the other team was shorthanded. `Int64` */
   shorthanded_goals_against?: number | bigint | null;
   /** Penalty minutes. `Int64` */
   pim?: number | bigint | null;
@@ -559,19 +563,19 @@ export interface LoadNhlLinescoreRow {
   home_team_id?: string | null;
   /** Home team abbreviation. `String` */
   home_team_abbr?: string | null;
-  /** Home goals in the period. `Int64` */
+  /** Goals by the home team in the game. `Int64` */
   home_goals?: number | bigint | null;
-  /** Home team shots in the period. `Int64` */
+  /** Shots on goal by the home team in the game. `Int64` */
   home_shots?: number | bigint | null;
   /** Away team identifier. `Int64` (an id) */
   away_team_id?: string | null;
   /** Away team abbreviation. `String` */
   away_team_abbr?: string | null;
-  /** Away goals in the period. `Int64` */
+  /** Goals by the away team in the game. `Int64` */
   away_goals?: number | bigint | null;
-  /** Away team shots in the period. `Int64` */
+  /** Shots on goal by the away team in the game. `Int64` */
   away_shots?: number | bigint | null;
-  /** Flag for whether the game went to shootout. `Boolean` */
+  /** True when the game went to a shootout. `Boolean` */
   has_shootout?: boolean | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
@@ -783,6 +787,10 @@ export interface LoadNhlPbpFullRow {
   xg?: number | null;
   /** Game date. `String` */
   game_date?: string | null;
+  /** Live probability (0 to 1) that the home team wins, as of this play, from the score and the regulation time left. Every game starts from the same home-ice value, about 0.54, not from the two teams' strength. It settles to 1 or 0 once no regulation clock is left and a side is ahead. Shootout rows are scored as tied, even-strength overtime. `Float64` */
+  home_win_prob?: number | null;
+  /** Live probability (0 to 1) that the away team wins, as of this play: 1 - home_win_prob. `Float64` */
+  away_win_prob?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -975,6 +983,12 @@ export interface LoadNhlPbpLiteRow {
   away_goalie_id?: string | null;
   /** Expected goals value for the shot event. `Float64` */
   xg?: number | null;
+  /** Game date. `String` */
+  game_date?: string | null;
+  /** Live probability (0 to 1) that the home team wins, as of this play, from the score and the regulation time left. Every game starts from the same home-ice value, about 0.54, not from the two teams' strength. It settles to 1 or 0 once no regulation clock is left and a side is ahead. Shootout rows are scored as tied, even-strength overtime. `Float64` */
+  home_win_prob?: number | null;
+  /** Live probability (0 to 1) that the away team wins, as of this play: 1 - home_win_prob. `Float64` */
+  away_win_prob?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -983,7 +997,7 @@ export interface LoadNhlPbpLiteRow {
 export interface LoadNhlPenaltiesRow {
   /** Time within the period the penalty occurred. `String` */
   timeInPeriod?: string | null;
-  /** Competitor type (e.g. "team"). `String` */
+  /** Class of penalty: MIN (minor), MAJ (major), BEN (bench), MIS (misconduct), GAM (game misconduct), MAT (match) or PS (penalty shot). `String` */
   type?: string | null;
   /** Penalty duration in minutes. `Int64` */
   duration?: number | bigint | null;
@@ -1057,7 +1071,7 @@ export interface LoadNhlPenaltiesRow {
   "drawnBy.lastName.fr"?: string | null;
   /** Jersey number of the opposing player credited with drawing the infraction; null whenever no victim is credited, as on all bench and game-misconduct penalties. `Int64` */
   "drawnBy.sweaterNumber"?: number | bigint | null;
-  /** Penalty description key. `String` */
+  /** Infraction as the NHL codes it, for example "tripping". `String` */
   descKey?: string | null;
   /** Unique game identifier. `Int64` (an id) */
   game_id?: string | null;
@@ -1111,15 +1125,15 @@ export interface LoadNhlPlayerBoxscoresRow {
   pim?: number | bigint | null;
   /** Hits. `Int64` */
   hits?: number | bigint | null;
-  /** Power-play goals. `Int64` */
+  /** Goals scored on the power play. `Int64` */
   power_play_goals?: number | bigint | null;
-  /** Shots on goal. `Int64` */
+  /** Shots that were saved or scored. `Int64` */
   shots_on_goal?: number | bigint | null;
   /** Faceoff win percentage. `Float64` */
   faceoff_winning_pctg?: number | null;
   /** Time on ice. `String` */
   toi?: string | null;
-  /** Blocked shots. `Int64` */
+  /** Opponents' shot attempts blocked by the player. `Int64` */
   blocked_shots?: number | bigint | null;
   /** CONSTANT false in every published row: the shift-chart block is not carried on this asset. An availability flag, not a shift count. `Int64` */
   shifts?: number | bigint | null;
@@ -1143,11 +1157,11 @@ export interface LoadNhlPlayerBoxscoresRow {
   save_shots_against?: string | null;
   /** Save percentage. `Float64` */
   save_pctg?: number | null;
-  /** Even-strength goals against. `Int64` */
+  /** Goals the goalie allowed at even strength. `Int64` */
   even_strength_goals_against?: number | bigint | null;
-  /** Power-play goals against. `Int64` */
+  /** Goals the goalie allowed while the other team was on the power play. `Int64` */
   power_play_goals_against?: number | bigint | null;
-  /** Shorthanded goals against. `Int64` */
+  /** Goals the goalie allowed while the other team was shorthanded. `Int64` */
   shorthanded_goals_against?: number | bigint | null;
   /** Goals against. `Int64` */
   goals_against?: number | bigint | null;
@@ -1221,6 +1235,8 @@ export interface LoadNhlRostersRow {
   season?: number | null;
   /** Game date. `String` */
   game_date?: string | null;
+  /** Handedness (shoots/catches). `String` */
+  shoots_catches?: string | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }
@@ -1303,13 +1319,13 @@ export interface LoadNhlSchedulesRow {
 
 /** One row of `sdv.nhl.loadNhlScoring` (`nhl_scoring`; sdv-py loader schema `load_nhl_scoring`). */
 export interface LoadNhlScoringRow {
-  /** Strength/situation code for the goal. `String` */
+  /** Four digits for the players on the ice: away goalie, away skaters, home skaters, home goalie. `String` */
   situationCode?: string | null;
   /** Event identifier within the game. `Int64` (an id) */
   eventId?: string | null;
-  /** Strength label (Even, Power Play, Shorthanded). `String` */
+  /** Strength of the scoring team: ev (even), pp (power play) or sh (shorthanded). `String` */
   strength?: string | null;
-  /** Player identifier involved in the event. `Int64` (an id) */
+  /** NHL player id of the scorer. `Int64` (an id) */
   playerId?: string | null;
   /** Given name of the goal scorer as rendered in the NHL feed's default English locale. `String` */
   "firstName.default"?: string | null;
@@ -1369,7 +1385,7 @@ export interface LoadNhlScoringRow {
   highlightClip?: number | bigint | null;
   /** Discrete clip identifier. `Int64` */
   discreteClip?: number | bigint | null;
-  /** Scorer goal total to date in the season. `Int64` */
+  /** Goals the scorer has this season, this one included. `Int64` */
   goalsToDate?: number | bigint | null;
   /** Away team score after the goal. `Int64` */
   awayScore?: number | bigint | null;
@@ -1377,11 +1393,11 @@ export interface LoadNhlScoringRow {
   homeScore?: number | bigint | null;
   /** Three-letter code of the team ahead on the scoreboard immediately after this goal, null exactly when the goal tied the game and not always the scoring team. `String` */
   "leadingTeamAbbrev.default"?: string | null;
-  /** Time within the period the penalty occurred. `String` */
+  /** Time elapsed in the period when the goal was scored (MM:SS). `String` */
   timeInPeriod?: string | null;
   /** Type of shot on the goal. `String` */
   shotType?: string | null;
-  /** Goal modifier (e.g. empty-net, power-play). `String` */
+  /** Special kind of goal, for example "empty-net" or "own-goal"; "none" otherwise. `String` */
   goalModifier?: string | null;
   /** Assists. `String` */
   assists?: string | null;
@@ -1585,15 +1601,15 @@ export interface LoadNhlSkaterBoxscoresRow {
   pim?: number | bigint | null;
   /** Hits. `Int64` */
   hits?: number | bigint | null;
-  /** Power-play goals. `Int64` */
+  /** Goals scored on the power play. `Int64` */
   power_play_goals?: number | bigint | null;
-  /** Shots on goal. `Int64` */
+  /** Shots that were saved or scored. `Int64` */
   shots_on_goal?: number | bigint | null;
   /** Faceoff win percentage. `Float64` */
   faceoff_winning_pctg?: number | null;
   /** Time on ice. `String` */
   toi?: string | null;
-  /** Blocked shots. `Int64` */
+  /** Opponents' shot attempts blocked by the player. `Int64` */
   blocked_shots?: number | bigint | null;
   /** CONSTANT false in every published row: the shift-chart block is not carried on this asset. An availability flag, not a shift count. `Int64` */
   shifts?: number | bigint | null;
@@ -1623,19 +1639,19 @@ export interface LoadNhlTeamBoxscoresRow {
   team_name?: string | null;
   /** Goals scored. `Int64` */
   goals?: number | bigint | null;
-  /** Shots on goal. `Int64` */
+  /** Shots that were saved or scored. `Int64` */
   shots_on_goal?: number | bigint | null;
   /** Penalty minutes. `Int64` */
   pim?: number | bigint | null;
   /** Hits. `Int64` */
   hits?: number | bigint | null;
-  /** Blocked shots. `Int64` */
+  /** Opponents' shot attempts blocked by the team. `Int64` */
   blocked_shots?: number | bigint | null;
   /** Giveaways. `Int64` */
   giveaways?: number | bigint | null;
   /** Takeaways. `Int64` */
   takeaways?: number | bigint | null;
-  /** Power-play goals. `Int64` */
+  /** Goals scored on the power play. `Int64` */
   power_play_goals?: number | bigint | null;
   /** Faceoff win percentage. `Float64` */
   faceoff_win_pctg?: number | null;
@@ -1659,9 +1675,9 @@ export interface LoadNhlTeamBoxscoresRow {
 export interface LoadNhlThreeStarsRow {
   /** Star ranking (1, 2, or 3). `Int64` */
   star?: number | bigint | null;
-  /** Player identifier involved in the event. `Int64` (an id) */
+  /** NHL player id of the star. `Int64` (an id) */
   playerId?: string | null;
-  /** Penalized team abbreviation (localized list). `String` */
+  /** Team abbreviation of the star. `String` */
   teamAbbrev?: string | null;
   /** URL to the player headshot image. `String` */
   headshot?: string | null;
@@ -1697,11 +1713,11 @@ export interface LoadNhlThreeStarsRow {
   savePctg?: number | null;
   /** Unique game identifier. `Int64` (an id) */
   game_id?: string | null;
-  /** Player id of the winning goalie. `Int64` (an id) */
+  /** NHL player id of the winning goalie. `Int64` (an id) */
   winner_id?: string | null;
   /** Name of the winning goalie. `String` */
   winner_name?: string | null;
-  /** Player id of the losing goalie. `Int64` (an id) */
+  /** NHL player id of the losing goalie. `Int64` (an id) */
   loser_id?: string | null;
   /** Name of the losing goalie. `String` */
   loser_name?: string | null;
@@ -2011,6 +2027,968 @@ export interface LoadNcaaWhockeyTeamGroupSeasonsRow {
   sources_agree?: boolean | null;
   /** Builder notes: 'uscho=<USCHO team slug>', then '; independent' for a team with no conference. `String` */
   notes?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlFutures` (`espn_nhl_futures`; sdv-py loader schema `load_nhl_futures`). */
+export interface LoadNhlFuturesRow {
+  /** Day of the snapshot (Date, UTC). A market still open repeats on every snapshot, so filter to one as_of_date before counting rows. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("nhl" on every row). `String` */
+  league?: string | null;
+  /** Season the market belongs to (Int64), keyed by its END year (2027 for the 2026-27 season). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN id of the futures market (Int64); with as_of_date, provider_id and the athlete or team id it keys the row. `Int64` (an id) */
+  future_id?: string | null;
+  /** Name of the futures market as ESPN writes it. `String` */
+  future_name?: string | null;
+  /** ESPN id of the sportsbook that set the price (Int64; 100 = DraftKings). `Int64` (an id) */
+  provider_id?: string | null;
+  /** Name of the sportsbook that set the price. `String` */
+  provider_name?: string | null;
+  /** ESPN athlete id of the player the price is for (Int64); null in a team market. `Int64` (an id) */
+  athlete_id?: string | null;
+  /** ESPN team id the price is for (Int64); null in a player market. `Int64` (an id) */
+  team_id?: string | null;
+  /** American price as ESPN writes it, a signed string ("+50000", "-150"). `String` */
+  value?: string | null;
+  /** value as a number (Int64): the profit on a 100 stake when positive, the stake that wins 100 when negative. `Int64` */
+  odds_american?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlEdgeSkaterSeason` (`nhl_edge_skater_season`; sdv-py loader schema `load_nhl_edge_skater_season`). */
+export interface LoadNhlEdgeSkaterSeasonRow {
+  /** Season's end year (2024 for 2023-24). `Int64` */
+  season?: number | bigint | null;
+  /** 2 for the regular season, 3 for the playoffs. `Int64` */
+  game_type?: number | bigint | null;
+  /** NHL player id of the skater (Int64). `Int64` (an id) */
+  player_id?: string | null;
+  /** Player's first and last name. `String` */
+  player_name?: string | null;
+  /** The player's current or last club as EDGE lists it today, not the season's club. `String` */
+  current_team_abbrev?: string | null;
+  /** Skater's position: C, L, R or D. `String` */
+  position?: string | null;
+  /** Hand the skater shoots with, L or R. `String` */
+  shoots?: string | null;
+  /** Games played, over every club the player was with that season. `Int64` */
+  games_played?: number | bigint | null;
+  /** Assists by the skater. `Int64` */
+  assists?: number | bigint | null;
+  /** Points: goals plus assists. `Int64` */
+  points?: number | bigint | null;
+  /** Top skating speed in km/h. `Float64` */
+  top_speed?: number | null;
+  /** EDGE percentile of top_speed among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  top_speed_percentile?: number | null;
+  /** Skating bursts from 18 to 20 mph. `Int64` */
+  speed_bursts_18?: number | bigint | null;
+  /** EDGE percentile of speed_bursts_18 among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  speed_bursts_18_percentile?: number | null;
+  /** Skating bursts from 20 to 22 mph. `Int64` */
+  speed_bursts_20?: number | bigint | null;
+  /** EDGE percentile of speed_bursts_20 among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  speed_bursts_20_percentile?: number | null;
+  /** Skating bursts over 22 mph. `Int64` */
+  speed_bursts_22?: number | bigint | null;
+  /** EDGE percentile of speed_bursts_22 among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  speed_bursts_22_percentile?: number | null;
+  /** Kilometers skated. `Float64` */
+  distance_km?: number | null;
+  /** EDGE percentile of distance_km among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  distance_km_percentile?: number | null;
+  /** Kilometers skated per 60 minutes. `Float64` */
+  distance_km_per_60?: number | null;
+  /** EDGE percentile of distance_km_per_60 among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  distance_km_per_60_percentile?: number | null;
+  /** Kilometers skated at even strength. `Float64` */
+  distance_km_es?: number | null;
+  /** Kilometers skated per 60 minutes at even strength. `Float64` */
+  distance_km_per_60_es?: number | null;
+  /** Kilometers skated on the power play. `Float64` */
+  distance_km_pp?: number | null;
+  /** Kilometers skated per 60 minutes on the power play. `Float64` */
+  distance_km_per_60_pp?: number | null;
+  /** Kilometers skated on the penalty kill. `Float64` */
+  distance_km_pk?: number | null;
+  /** Kilometers skated per 60 minutes on the penalty kill. `Float64` */
+  distance_km_per_60_pk?: number | null;
+  /** Most kilometers skated in one game. `Float64` */
+  distance_km_max_game?: number | null;
+  /** EDGE percentile of distance_km_max_game among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  distance_km_max_game_percentile?: number | null;
+  /** Most kilometers skated in one period. `Float64` */
+  distance_km_max_period?: number | null;
+  /** EDGE percentile of distance_km_max_period among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  distance_km_max_period_percentile?: number | null;
+  /** Hardest shot in km/h. `Float64` */
+  top_shot_speed?: number | null;
+  /** EDGE percentile of top_shot_speed among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  top_shot_speed_percentile?: number | null;
+  /** Average shot speed in km/h. `Float64` */
+  avg_shot_speed?: number | null;
+  /** EDGE percentile of avg_shot_speed among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  avg_shot_speed_percentile?: number | null;
+  /** Shot attempts at 70 to 80 mph. `Int64` */
+  shots_70_to_80_mph?: number | bigint | null;
+  /** EDGE percentile of shots_70_to_80_mph among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  shots_70_to_80_mph_percentile?: number | null;
+  /** Shot attempts at 80 to 90 mph. `Int64` */
+  shots_80_to_90_mph?: number | bigint | null;
+  /** EDGE percentile of shots_80_to_90_mph among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  shots_80_to_90_mph_percentile?: number | null;
+  /** Shot attempts at 90 to 100 mph. `Int64` */
+  shots_90_to_100_mph?: number | bigint | null;
+  /** EDGE percentile of shots_90_to_100_mph among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  shots_90_to_100_mph_percentile?: number | null;
+  /** Shot attempts over 100 mph. `Int64` */
+  shots_over_100_mph?: number | bigint | null;
+  /** EDGE percentile of shots_over_100_mph among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  shots_over_100_mph_percentile?: number | null;
+  /** Share of time with the puck in the offensive zone, 0 to 1. `Float64` */
+  oz_time_pct?: number | null;
+  /** EDGE percentile of oz_time_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  oz_time_pct_percentile?: number | null;
+  /** Share of time with the puck in the neutral zone, 0 to 1. `Float64` */
+  nz_time_pct?: number | null;
+  /** EDGE percentile of nz_time_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  nz_time_pct_percentile?: number | null;
+  /** Share of time with the puck in the defensive zone, 0 to 1. `Float64` */
+  dz_time_pct?: number | null;
+  /** EDGE percentile of dz_time_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1; a lower value gets a higher percentile. `Float64` */
+  dz_time_pct_percentile?: number | null;
+  /** Share of time with the puck in the offensive zone at even strength, 0 to 1. `Float64` */
+  oz_time_pct_es?: number | null;
+  /** Share of time with the puck in the neutral zone at even strength, 0 to 1. `Float64` */
+  nz_time_pct_es?: number | null;
+  /** Share of time with the puck in the defensive zone at even strength, 0 to 1. `Float64` */
+  dz_time_pct_es?: number | null;
+  /** Share of time with the puck in the offensive zone on the power play, 0 to 1. `Float64` */
+  oz_time_pct_pp?: number | null;
+  /** Share of time with the puck in the neutral zone on the power play, 0 to 1. `Float64` */
+  nz_time_pct_pp?: number | null;
+  /** Share of time with the puck in the defensive zone on the power play, 0 to 1. `Float64` */
+  dz_time_pct_pp?: number | null;
+  /** Share of time with the puck in the offensive zone on the penalty kill, 0 to 1. `Float64` */
+  oz_time_pct_pk?: number | null;
+  /** Share of time with the puck in the neutral zone on the penalty kill, 0 to 1. `Float64` */
+  nz_time_pct_pk?: number | null;
+  /** Share of time with the puck in the defensive zone on the penalty kill, 0 to 1. `Float64` */
+  dz_time_pct_pk?: number | null;
+  /** Share of the skater's zone starts that were in the offensive zone, 0 to 1. `Float64` */
+  oz_start_pct?: number | null;
+  /** EDGE percentile of oz_start_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  oz_start_pct_percentile?: number | null;
+  /** Share of the skater's zone starts that were in the neutral zone, 0 to 1. `Float64` */
+  nz_start_pct?: number | null;
+  /** EDGE percentile of nz_start_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  nz_start_pct_percentile?: number | null;
+  /** Share of the skater's zone starts that were in the defensive zone, 0 to 1. `Float64` */
+  dz_start_pct?: number | null;
+  /** EDGE percentile of dz_start_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1; a lower value gets a higher percentile. `Float64` */
+  dz_start_pct_percentile?: number | null;
+  /** Shots on goal in the season's games of that type. `Int64` */
+  sog?: number | bigint | null;
+  /** EDGE percentile of sog among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  sog_percentile?: number | null;
+  /** Goals scored in the season's games of that type. `Int64` */
+  goals?: number | bigint | null;
+  /** EDGE percentile of goals among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  goals_percentile?: number | null;
+  /** Goals per shot on goal, 0 to 1. `Float64` */
+  shooting_pct?: number | null;
+  /** EDGE percentile of shooting_pct among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  shooting_pct_percentile?: number | null;
+  /** Shots on goal from the high-danger area. `Int64` */
+  sog_high?: number | bigint | null;
+  /** EDGE percentile of sog_high among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  sog_high_percentile?: number | null;
+  /** Goals scored from the high-danger area. `Int64` */
+  goals_high?: number | bigint | null;
+  /** EDGE percentile of goals_high among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  goals_high_percentile?: number | null;
+  /** Goals per shot on goal from the high-danger area, 0 to 1. `Float64` */
+  shooting_pct_high?: number | null;
+  /** EDGE percentile of shooting_pct_high among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  shooting_pct_high_percentile?: number | null;
+  /** Shots on goal from mid-range. `Int64` */
+  sog_mid?: number | bigint | null;
+  /** EDGE percentile of sog_mid among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  sog_mid_percentile?: number | null;
+  /** Goals scored from mid-range. `Int64` */
+  goals_mid?: number | bigint | null;
+  /** EDGE percentile of goals_mid among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  goals_mid_percentile?: number | null;
+  /** Goals per shot on goal from mid-range, 0 to 1. `Float64` */
+  shooting_pct_mid?: number | null;
+  /** EDGE percentile of shooting_pct_mid among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  shooting_pct_mid_percentile?: number | null;
+  /** Shots on goal from long range. `Int64` */
+  sog_long?: number | bigint | null;
+  /** EDGE percentile of sog_long among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  sog_long_percentile?: number | null;
+  /** Goals scored from long range. `Int64` */
+  goals_long?: number | bigint | null;
+  /** EDGE percentile of goals_long among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  goals_long_percentile?: number | null;
+  /** Goals per shot on goal from long range, 0 to 1. `Float64` */
+  shooting_pct_long?: number | null;
+  /** EDGE percentile of shooting_pct_long among the season's forwards or defensemen, whichever the skater is, 0 to 1. `Float64` */
+  shooting_pct_long_percentile?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlEdgeGoalieSeason` (`nhl_edge_goalie_season`; sdv-py loader schema `load_nhl_edge_goalie_season`). */
+export interface LoadNhlEdgeGoalieSeasonRow {
+  /** Season's end year (2024 for 2023-24). `Int64` */
+  season?: number | bigint | null;
+  /** 2 for the regular season, 3 for the playoffs. `Int64` */
+  game_type?: number | bigint | null;
+  /** NHL player id of the goalie (Int64). `Int64` (an id) */
+  player_id?: string | null;
+  /** Player's first and last name. `String` */
+  player_name?: string | null;
+  /** The player's current or last club as EDGE lists it today, not the season's club. `String` */
+  current_team_abbrev?: string | null;
+  /** Hand the goalie catches with, L or R. `String` */
+  catches?: string | null;
+  /** Games played, over every club the player was with that season. `Int64` */
+  games_played?: number | bigint | null;
+  /** Games won by the goalie. `Int64` */
+  wins?: number | bigint | null;
+  /** Regulation losses by the goalie. `Int64` */
+  losses?: number | bigint | null;
+  /** Overtime and shootout losses by the goalie. `Int64` */
+  ot_losses?: number | bigint | null;
+  /** Goals the goalie allowed per 60 minutes. `Float64` */
+  goals_against_avg?: number | null;
+  /** EDGE percentile of goals_against_avg among the season's goalies, 0 to 1; a lower value gets a higher percentile. `Float64` */
+  goals_against_avg_percentile?: number | null;
+  /** Goals for minus goals against with the goalie in net, per 60 minutes. `Float64` */
+  goal_differential_per_60?: number | null;
+  /** EDGE percentile of goal_differential_per_60 among the season's goalies, 0 to 1. `Float64` */
+  goal_differential_per_60_percentile?: number | null;
+  /** Goals the goalie's team scored with the goalie in net, per 60 minutes. `Float64` */
+  goal_support_avg?: number | null;
+  /** EDGE percentile of goal_support_avg among the season's goalies, 0 to 1. `Float64` */
+  goal_support_avg_percentile?: number | null;
+  /** Share of possible standings points won in the goalie's games, 0 to 1. `Float64` */
+  point_pct?: number | null;
+  /** EDGE percentile of point_pct among the season's goalies, 0 to 1. `Float64` */
+  point_pct_percentile?: number | null;
+  /** Starts in which the goalie's save percentage was above .900. `Int64` */
+  games_above_900?: number | bigint | null;
+  /** EDGE percentile of games_above_900 among the season's goalies, 0 to 1. `Float64` */
+  games_above_900_percentile?: number | null;
+  /** Share of the goalie's starts with a save percentage above .900, 0 to 1. `Float64` */
+  games_above_900_pct?: number | null;
+  /** EDGE percentile of games_above_900_pct among the season's goalies, 0 to 1. `Float64` */
+  games_above_900_pct_percentile?: number | null;
+  /** Goalie's save percentage at five on five, 0 to 1. `Float64` */
+  save_pct_5v5?: number | null;
+  /** EDGE percentile of save_pct_5v5 among the season's goalies, 0 to 1. `Float64` */
+  save_pct_5v5_percentile?: number | null;
+  /** Goalie's save percentage at five on five with the score close, 0 to 1. `Float64` */
+  save_pct_5v5_close?: number | null;
+  /** EDGE percentile of save_pct_5v5_close among the season's goalies, 0 to 1. `Float64` */
+  save_pct_5v5_close_percentile?: number | null;
+  /** Shots on goal the goalie faced at five on five. `Int64` */
+  shots_against_5v5?: number | bigint | null;
+  /** EDGE percentile of shots_against_5v5 among the season's goalies, 0 to 1. `Float64` */
+  shots_against_5v5_percentile?: number | null;
+  /** Shots on goal the goalie faced per 60 minutes at five on five. `Float64` */
+  shots_against_5v5_per_60?: number | null;
+  /** EDGE percentile of shots_against_5v5_per_60 among the season's goalies, 0 to 1. `Float64` */
+  shots_against_5v5_per_60_percentile?: number | null;
+  /** Shots on goal the goalie faced. `Int64` */
+  shots_against?: number | bigint | null;
+  /** EDGE percentile of shots_against among the season's goalies, 0 to 1. `Float64` */
+  shots_against_percentile?: number | null;
+  /** Saves by the goalie. `Int64` */
+  saves?: number | bigint | null;
+  /** EDGE percentile of saves among the season's goalies, 0 to 1. `Float64` */
+  saves_percentile?: number | null;
+  /** Goals the goalie allowed. `Int64` */
+  goals_against?: number | bigint | null;
+  /** EDGE percentile of goals_against among the season's goalies, 0 to 1; a lower value gets a higher percentile. `Float64` */
+  goals_against_percentile?: number | null;
+  /** Goalie's saves per shot faced, 0 to 1. `Float64` */
+  save_pct?: number | null;
+  /** EDGE percentile of save_pct among the season's goalies, 0 to 1. `Float64` */
+  save_pct_percentile?: number | null;
+  /** Shots on goal the goalie faced from the high-danger area. `Int64` */
+  shots_against_high?: number | bigint | null;
+  /** EDGE percentile of shots_against_high among the season's goalies, 0 to 1. `Float64` */
+  shots_against_high_percentile?: number | null;
+  /** Saves by the goalie on shots from the high-danger area. `Int64` */
+  saves_high?: number | bigint | null;
+  /** EDGE percentile of saves_high among the season's goalies, 0 to 1. `Float64` */
+  saves_high_percentile?: number | null;
+  /** Goals the goalie allowed from the high-danger area. `Int64` */
+  goals_against_high?: number | bigint | null;
+  /** EDGE percentile of goals_against_high among the season's goalies, 0 to 1; a lower value gets a higher percentile. `Float64` */
+  goals_against_high_percentile?: number | null;
+  /** Goalie's saves per shot faced from the high-danger area, 0 to 1. `Float64` */
+  save_pct_high?: number | null;
+  /** EDGE percentile of save_pct_high among the season's goalies, 0 to 1. `Float64` */
+  save_pct_high_percentile?: number | null;
+  /** Shots on goal the goalie faced from mid-range. `Int64` */
+  shots_against_mid?: number | bigint | null;
+  /** EDGE percentile of shots_against_mid among the season's goalies, 0 to 1. `Float64` */
+  shots_against_mid_percentile?: number | null;
+  /** Saves by the goalie on shots from mid-range. `Int64` */
+  saves_mid?: number | bigint | null;
+  /** EDGE percentile of saves_mid among the season's goalies, 0 to 1. `Float64` */
+  saves_mid_percentile?: number | null;
+  /** Goals the goalie allowed from mid-range. `Int64` */
+  goals_against_mid?: number | bigint | null;
+  /** EDGE percentile of goals_against_mid among the season's goalies, 0 to 1; a lower value gets a higher percentile. `Float64` */
+  goals_against_mid_percentile?: number | null;
+  /** Goalie's saves per shot faced from mid-range, 0 to 1. `Float64` */
+  save_pct_mid?: number | null;
+  /** EDGE percentile of save_pct_mid among the season's goalies, 0 to 1. `Float64` */
+  save_pct_mid_percentile?: number | null;
+  /** Shots on goal the goalie faced from long range. `Int64` */
+  shots_against_long?: number | bigint | null;
+  /** EDGE percentile of shots_against_long among the season's goalies, 0 to 1. `Float64` */
+  shots_against_long_percentile?: number | null;
+  /** Saves by the goalie on shots from long range. `Int64` */
+  saves_long?: number | bigint | null;
+  /** EDGE percentile of saves_long among the season's goalies, 0 to 1. `Float64` */
+  saves_long_percentile?: number | null;
+  /** Goals the goalie allowed from long range. `Int64` */
+  goals_against_long?: number | bigint | null;
+  /** EDGE percentile of goals_against_long among the season's goalies, 0 to 1; a lower value gets a higher percentile. `Float64` */
+  goals_against_long_percentile?: number | null;
+  /** Goalie's saves per shot faced from long range, 0 to 1. `Float64` */
+  save_pct_long?: number | null;
+  /** EDGE percentile of save_pct_long among the season's goalies, 0 to 1. `Float64` */
+  save_pct_long_percentile?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlEdgeTeamSeason` (`nhl_edge_team_season`; sdv-py loader schema `load_nhl_edge_team_season`). */
+export interface LoadNhlEdgeTeamSeasonRow {
+  /** Season's end year (2024 for 2023-24). `Int64` */
+  season?: number | bigint | null;
+  /** 2 for the regular season, 3 for the playoffs. `Int64` */
+  game_type?: number | bigint | null;
+  /** NHL id of the team (Int64). `Int64` (an id) */
+  team_id?: string | null;
+  /** Team abbreviation, e.g. "TOR". `String` */
+  team_abbrev?: string | null;
+  /** Team nickname, e.g. "Maple Leafs". `String` */
+  team_name?: string | null;
+  /** Name of the team's conference, e.g. "Eastern". `String` */
+  conference?: string | null;
+  /** Name of the team's division, e.g. "Atlantic". `String` */
+  division?: string | null;
+  /** Games the team played, of that game type. `Int64` */
+  games_played?: number | bigint | null;
+  /** Games the team won, of that game type. `Int64` */
+  wins?: number | bigint | null;
+  /** Games the team lost in regulation. `Int64` */
+  losses?: number | bigint | null;
+  /** Games the team lost in overtime or a shootout. `Int64` */
+  ot_losses?: number | bigint | null;
+  /** Standings points the team earned. `Int64` */
+  points?: number | bigint | null;
+  /** Top skating speed in km/h of the team's fastest skater. `Float64` */
+  top_speed?: number | null;
+  /** Team's EDGE rank in top_speed, 1 is best. `Int64` */
+  top_speed_rank?: number | bigint | null;
+  /** Skating bursts from 18 to 20 mph. `Int64` */
+  speed_bursts_18?: number | bigint | null;
+  /** Team's EDGE rank in speed_bursts_18, 1 is best. `Int64` */
+  speed_bursts_18_rank?: number | bigint | null;
+  /** Skating bursts from 20 to 22 mph. `Int64` */
+  speed_bursts_20?: number | bigint | null;
+  /** Team's EDGE rank in speed_bursts_20, 1 is best. `Int64` */
+  speed_bursts_20_rank?: number | bigint | null;
+  /** Skating bursts over 22 mph. `Int64` */
+  speed_bursts_22?: number | bigint | null;
+  /** Team's EDGE rank in speed_bursts_22, 1 is best. `Int64` */
+  speed_bursts_22_rank?: number | bigint | null;
+  /** Kilometers skated. `Float64` */
+  distance_km?: number | null;
+  /** Team's EDGE rank in distance_km, 1 is best. `Int64` */
+  distance_km_rank?: number | bigint | null;
+  /** Kilometers skated per 60 minutes. `Float64` */
+  distance_km_per_60?: number | null;
+  /** Team's EDGE rank in distance_km_per_60, 1 is best. `Int64` */
+  distance_km_per_60_rank?: number | bigint | null;
+  /** Kilometers skated at even strength. `Float64` */
+  distance_km_es?: number | null;
+  /** Kilometers skated per 60 minutes at even strength. `Float64` */
+  distance_km_per_60_es?: number | null;
+  /** Kilometers skated on the power play. `Float64` */
+  distance_km_pp?: number | null;
+  /** Kilometers skated per 60 minutes on the power play. `Float64` */
+  distance_km_per_60_pp?: number | null;
+  /** Kilometers skated on the penalty kill. `Float64` */
+  distance_km_pk?: number | null;
+  /** Kilometers skated per 60 minutes on the penalty kill. `Float64` */
+  distance_km_per_60_pk?: number | null;
+  /** Most kilometers skated in one game. `Float64` */
+  distance_km_max_game?: number | null;
+  /** Team's EDGE rank in distance_km_max_game, 1 is best. `Int64` */
+  distance_km_max_game_rank?: number | bigint | null;
+  /** Most kilometers skated in one period. `Float64` */
+  distance_km_max_period?: number | null;
+  /** Team's EDGE rank in distance_km_max_period, 1 is best. `Int64` */
+  distance_km_max_period_rank?: number | bigint | null;
+  /** Hardest shot in km/h. `Float64` */
+  top_shot_speed?: number | null;
+  /** Team's EDGE rank in top_shot_speed, 1 is best. `Int64` */
+  top_shot_speed_rank?: number | bigint | null;
+  /** Average shot speed in km/h. `Float64` */
+  avg_shot_speed?: number | null;
+  /** Team's EDGE rank in avg_shot_speed, 1 is best. `Int64` */
+  avg_shot_speed_rank?: number | bigint | null;
+  /** Shot attempts at 70 to 80 mph. `Int64` */
+  shots_70_to_80_mph?: number | bigint | null;
+  /** Shot attempts at 80 to 90 mph. `Int64` */
+  shots_80_to_90_mph?: number | bigint | null;
+  /** Shot attempts at 90 to 100 mph. `Int64` */
+  shots_90_to_100_mph?: number | bigint | null;
+  /** Team's EDGE rank in shots_90_to_100_mph, 1 is best. `Int64` */
+  shots_90_to_100_mph_rank?: number | bigint | null;
+  /** Shot attempts over 100 mph. `Int64` */
+  shots_over_100_mph?: number | bigint | null;
+  /** Team's EDGE rank in shots_over_100_mph, 1 is best. `Int64` */
+  shots_over_100_mph_rank?: number | bigint | null;
+  /** Share of time with the puck in the offensive zone, 0 to 1. `Float64` */
+  oz_time_pct?: number | null;
+  /** Team's EDGE rank in oz_time_pct, 1 is best. `Int64` */
+  oz_time_pct_rank?: number | bigint | null;
+  /** Share of time with the puck in the neutral zone, 0 to 1. `Float64` */
+  nz_time_pct?: number | null;
+  /** Team's EDGE rank in nz_time_pct, 1 is best. `Int64` */
+  nz_time_pct_rank?: number | bigint | null;
+  /** Share of time with the puck in the defensive zone, 0 to 1. `Float64` */
+  dz_time_pct?: number | null;
+  /** Team's EDGE rank in dz_time_pct, 1 is best (lowest first). `Int64` */
+  dz_time_pct_rank?: number | bigint | null;
+  /** Share of time with the puck in the offensive zone at even strength, 0 to 1. `Float64` */
+  oz_time_pct_es?: number | null;
+  /** Share of time with the puck in the neutral zone at even strength, 0 to 1. `Float64` */
+  nz_time_pct_es?: number | null;
+  /** Share of time with the puck in the defensive zone at even strength, 0 to 1. `Float64` */
+  dz_time_pct_es?: number | null;
+  /** Share of time with the puck in the offensive zone on the power play, 0 to 1. `Float64` */
+  oz_time_pct_pp?: number | null;
+  /** Share of time with the puck in the neutral zone on the power play, 0 to 1. `Float64` */
+  nz_time_pct_pp?: number | null;
+  /** Share of time with the puck in the defensive zone on the power play, 0 to 1. `Float64` */
+  dz_time_pct_pp?: number | null;
+  /** Share of time with the puck in the offensive zone on the penalty kill, 0 to 1. `Float64` */
+  oz_time_pct_pk?: number | null;
+  /** Share of time with the puck in the neutral zone on the penalty kill, 0 to 1. `Float64` */
+  nz_time_pct_pk?: number | null;
+  /** Share of time with the puck in the defensive zone on the penalty kill, 0 to 1. `Float64` */
+  dz_time_pct_pk?: number | null;
+  /** Team shot attempts for minus against, per game. `Float64` */
+  shot_attempt_differential?: number | null;
+  /** Team's EDGE rank in shot_attempt_differential, 1 is best. `Int64` */
+  shot_attempt_differential_rank?: number | bigint | null;
+  /** Team shots on goal for minus against, per game. `Float64` */
+  sog_differential?: number | null;
+  /** Team's EDGE rank in sog_differential, 1 is best. `Int64` */
+  sog_differential_rank?: number | bigint | null;
+  /** Shots on goal in the season's games of that type. `Int64` */
+  sog?: number | bigint | null;
+  /** Team's EDGE rank in sog, 1 is best. `Int64` */
+  sog_rank?: number | bigint | null;
+  /** Goals scored in the season's games of that type. `Int64` */
+  goals?: number | bigint | null;
+  /** Team's EDGE rank in goals, 1 is best. `Int64` */
+  goals_rank?: number | bigint | null;
+  /** Goals per shot on goal, 0 to 1. `Float64` */
+  shooting_pct?: number | null;
+  /** Team's EDGE rank in shooting_pct, 1 is best. `Int64` */
+  shooting_pct_rank?: number | bigint | null;
+  /** Shots on goal from the high-danger area. `Int64` */
+  sog_high?: number | bigint | null;
+  /** Team's EDGE rank in sog_high, 1 is best. `Int64` */
+  sog_high_rank?: number | bigint | null;
+  /** Goals scored from the high-danger area. `Int64` */
+  goals_high?: number | bigint | null;
+  /** Team's EDGE rank in goals_high, 1 is best. `Int64` */
+  goals_high_rank?: number | bigint | null;
+  /** Goals per shot on goal from the high-danger area, 0 to 1. `Float64` */
+  shooting_pct_high?: number | null;
+  /** Team's EDGE rank in shooting_pct_high, 1 is best. `Int64` */
+  shooting_pct_high_rank?: number | bigint | null;
+  /** Shots on goal from mid-range. `Int64` */
+  sog_mid?: number | bigint | null;
+  /** Team's EDGE rank in sog_mid, 1 is best. `Int64` */
+  sog_mid_rank?: number | bigint | null;
+  /** Goals scored from mid-range. `Int64` */
+  goals_mid?: number | bigint | null;
+  /** Team's EDGE rank in goals_mid, 1 is best. `Int64` */
+  goals_mid_rank?: number | bigint | null;
+  /** Goals per shot on goal from mid-range, 0 to 1. `Float64` */
+  shooting_pct_mid?: number | null;
+  /** Team's EDGE rank in shooting_pct_mid, 1 is best. `Int64` */
+  shooting_pct_mid_rank?: number | bigint | null;
+  /** Shots on goal from long range. `Int64` */
+  sog_long?: number | bigint | null;
+  /** Team's EDGE rank in sog_long, 1 is best. `Int64` */
+  sog_long_rank?: number | bigint | null;
+  /** Goals scored from long range. `Int64` */
+  goals_long?: number | bigint | null;
+  /** Team's EDGE rank in goals_long, 1 is best. `Int64` */
+  goals_long_rank?: number | bigint | null;
+  /** Goals per shot on goal from long range, 0 to 1. `Float64` */
+  shooting_pct_long?: number | null;
+  /** Team's EDGE rank in shooting_pct_long, 1 is best. `Int64` */
+  shooting_pct_long_rank?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlEdgeSkatingValue` (`nhl_edge_skating_value`; sdv-py loader schema `load_nhl_edge_skating_value`). */
+export interface LoadNhlEdgeSkatingValueRow {
+  /** NHL player id of the skater (Int64). `Int64` (an id) */
+  player_id?: string | null;
+  /** Season's end year (2024 for 2023-24). `Int64` */
+  season?: number | bigint | null;
+  /** Skater's top skating speed from the EDGE data, used as a component of `skating_value`. `Float64` */
+  top_speed?: number | null;
+  /** Distance the skater covered on the ice, in kilometers, used as a component of `skating_value`. `Float64` */
+  distance_km?: number | null;
+  /** Skating bursts from 20 to 22 mph, used as a component of `skating_value`. `Float64` */
+  speed_bursts_20?: number | null;
+  /** Share of time spent in the offensive zone, as a fraction from 0 to 1, used as a component of `skating_value`. `Float64` */
+  oz_time_pct?: number | null;
+  /** Weighted mean z-score of top_speed, distance_km, speed_bursts_20 and oz_time_pct across the season's skaters. `Float64` */
+  skating_value?: number | null;
+  /** Rank of skating_value in the season, 1 = highest. `Int64` */
+  skating_value_rank?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlCoaches` (`espn_nhl_coaches`; sdv-py loader schema `load_nhl_coaches`). */
+export interface LoadNhlCoachesRow {
+  /** Day of the snapshot (Date, UTC). Every coach repeats on every snapshot, so filter to one as_of_date for the current list. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("nhl" on every row). `String` */
+  league?: string | null;
+  /** Season of the snapshot (Int64), keyed by its END year (2027 for the 2026-27 season). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN coach id (Int64). `Int64` (an id) */
+  coach_id?: string | null;
+  /** Coach's first name. `String` */
+  first_name?: string | null;
+  /** Coach's last name. `String` */
+  last_name?: string | null;
+  /** ESPN team id of the team they coach (Int64); null on every row so far, because ESPN's coach record for this league names no team. Use coach_id. `Int64` (an id) */
+  team_id?: string | null;
+  /** Years of head-coaching experience as ESPN lists it (Int64); null on most rows. `Int64` */
+  experience?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlEventOdds` (`espn_nhl_event_odds`; sdv-py loader schema `load_nhl_event_odds`). */
+export interface LoadNhlEventOddsRow {
+  /** Day of the snapshot (Date, UTC). A game still to be played repeats on every snapshot, so filter to one as_of_date, or keep the last one per event_id, before counting games. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("nhl" on every row). `String` */
+  league?: string | null;
+  /** ESPN event (game) id (Int64). `Int64` (an id) */
+  event_id?: string | null;
+  /** Scheduled start of the game (UTC). `Datetime(time_unit='us', time_zone='UTC')` */
+  event_date?: Date | null;
+  /** State of the game at the snapshot; "pre" (not started) on every row so far. `String` */
+  status_state?: string | null;
+  /** ESPN id of the sportsbook (Int64; 100 = DraftKings). `Int64` (an id) */
+  provider_id?: string | null;
+  /** Name of the sportsbook; ESPN writes the same book as both "DraftKings" and "Draft Kings", so group on provider_id. `String` */
+  provider_name?: string | null;
+  /** ESPN's short text of the line, naming the favorite (e.g. "FLA -125"). `String` */
+  details?: string | null;
+  /** Current puck line from the home team's side, in goals: negative when the home team is favored. `Float64` */
+  spread?: number | null;
+  /** Current over/under line for the total goals. `Float64` */
+  over_under?: number | null;
+  /** ESPN team id of the home team (Int64). `Int64` (an id) */
+  home_team_id?: string | null;
+  /** ESPN team id of the away team (Int64). `Int64` (an id) */
+  away_team_id?: string | null;
+  /** ESPN's flag that the home team is the favorite. `Boolean` */
+  home_favorite?: boolean | null;
+  /** ESPN's flag that the away team is the favorite. `Boolean` */
+  away_favorite?: boolean | null;
+  /** American moneyline price on the home team when the book opened the game (Int64). `Int64` */
+  home_moneyline_open?: number | bigint | null;
+  /** American moneyline price on the home team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. `Int64` */
+  home_moneyline_close?: number | bigint | null;
+  /** American moneyline price on the away team when the book opened the game (Int64). `Int64` */
+  away_moneyline_open?: number | bigint | null;
+  /** American moneyline price on the away team at the snapshot (Int64). ESPN calls the latest price the close, also before the game starts. `Int64` */
+  away_moneyline_close?: number | bigint | null;
+  /** Opening puck line from the home team's side, in goals; negative when the home team was favored. `Float64` */
+  home_spread_open?: number | null;
+  /** Puck line at the snapshot from the home team's side, in goals; negative when the home team is favored. `Float64` */
+  home_spread_close?: number | null;
+  /** American price on the home team's side of the opening puck line (Int64). `Int64` */
+  home_spread_odds_open?: number | bigint | null;
+  /** American price on the home team's side of the puck line at the snapshot (Int64). `Int64` */
+  home_spread_odds_close?: number | bigint | null;
+  /** American price on the away team's side of the opening puck line (Int64). `Int64` */
+  away_spread_odds_open?: number | bigint | null;
+  /** American price on the away team's side of the puck line at the snapshot (Int64). `Int64` */
+  away_spread_odds_close?: number | bigint | null;
+  /** Opening over/under line for the total goals. `Float64` */
+  total_open?: number | null;
+  /** Over/under line for the total goals at the snapshot. `Float64` */
+  total_close?: number | null;
+  /** American price on the over of the opening total (Int64). `Int64` */
+  over_odds_open?: number | bigint | null;
+  /** American price on the over of the total at the snapshot (Int64). `Int64` */
+  over_odds_close?: number | bigint | null;
+  /** American price on the under of the opening total (Int64). `Int64` */
+  under_odds_open?: number | bigint | null;
+  /** American price on the under of the total at the snapshot (Int64). `Int64` */
+  under_odds_close?: number | bigint | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlInjuries` (`espn_nhl_injuries`; sdv-py loader schema `load_nhl_injuries`). */
+export interface LoadNhlInjuriesRow {
+  /** UTC date the snapshot was taken. ESPN reports current state only, so the file stacks one snapshot per day (a rerun replaces that day's rows). `Date` */
+  as_of_date?: Date | null;
+  /** League code ("nhl" on every row). `String` */
+  league?: string | null;
+  /** Season ESPN's injuries payload reports (Int64), keyed by its END year (2027 for the 2026-27 season). `Int64` */
+  season?: number | bigint | null;
+  /** ESPN team id (Int64; joins to the ESPN roster and schedule assets). `Int64` (an id) */
+  team_id?: string | null;
+  /** Team's full display name on ESPN (e.g. Edmonton Oilers). `String` */
+  team_display_name?: string | null;
+  /** ESPN identifier of the injury record. Several players can share one, so key rows on as_of_date and athlete_id. `Int64` (an id) */
+  injury_id?: string | null;
+  /** ESPN athlete id (Int64), recovered from the player-card link (or the headshot URL) because ESPN omits athlete.id on this endpoint. `Int64` (an id) */
+  athlete_id?: string | null;
+  /** Athlete's full name on ESPN. `String` */
+  athlete_display_name?: string | null;
+  /** Athlete's short name on ESPN (e.g. A. Thompson). `String` */
+  athlete_short_name?: string | null;
+  /** Position abbreviation (e.g. D, LW). `String` */
+  athlete_position?: string | null;
+  /** Position name (e.g. Left Wing). `String` */
+  athlete_position_name?: string | null;
+  /** Injury status as displayed (e.g. Injured Reserve, Day-To-Day). `String` */
+  status?: string | null;
+  /** Date and time ESPN gives the injury record, ISO 8601 in UTC (e.g. 2026-09-08T20:42Z); can be long before as_of_date. `String` */
+  injury_date?: string | null;
+  /** ESPN identifier of the injury status type. `Int64` (an id) */
+  type_id?: string | null;
+  /** ESPN constant naming the injury status (e.g. INJURY_STATUS_OUT). `String` */
+  type_name?: string | null;
+  /** Injury status abbreviation (e.g. IR, DD). `String` */
+  type_abbreviation?: string | null;
+  /** Injury status in words, mostly lower case (e.g. out, day-to-day). `String` */
+  type_description?: string | null;
+  /** Body part or kind of injury from ESPN's details object (e.g. Lower Body, Undisclosed). `String` */
+  detail_type?: string | null;
+  /** Body region of the injury; null in every NHL row published so far. `String` */
+  detail_location?: string | null;
+  /** Finer detail of the injury (e.g. Surgery, Fracture); null on most rows. `String` */
+  detail_detail?: string | null;
+  /** Side of the body injured (Left, Right or Not Specified); null when not given. `String` */
+  detail_side?: string | null;
+  /** Expected return date as ESPN lists it, a YYYY-MM-DD string. `String` */
+  detail_return_date?: string | null;
+  /** Fantasy-game status label (e.g. IR, OUT, IR-LT). `String` */
+  detail_fantasy_status?: string | null;
+  /** Short news note on the injury; often only the status word. `String` */
+  short_comment?: string | null;
+  /** Longer news note on the injury; often only the status word. `String` */
+  long_comment?: string | null;
+  /** ESPN identifier of the injury record's source. `Int64` (an id) */
+  source_id?: string | null;
+  /** Where ESPN's injury record came from (e.g. basic/manual). `String` */
+  source_description?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlTransactions` (`espn_nhl_transactions`; sdv-py loader schema `load_nhl_transactions`). */
+export interface LoadNhlTransactionsRow {
+  /** Day the transaction was first captured (Date, UTC), not the day it happened; see transaction_date. `Date` */
+  as_of_date?: Date | null;
+  /** League code ("nhl" on every row). `String` */
+  league?: string | null;
+  /** Season ESPN's transactions feed reported at capture (Int64), keyed by its END year (2027 for the 2026-27 season). It is the same on every row of the file, so moves made before that season began carry it too. `Int64` */
+  season?: number | bigint | null;
+  /** Day ESPN dates the transaction, stored as midnight Pacific time in UTC (07:00 or 08:00 UTC). `Datetime(time_unit='us', time_zone='UTC')` */
+  transaction_date?: Date | null;
+  /** ESPN team id of the team that made the move (Int64); joins to the ESPN NHL teams and schedule datasets. `Int64` (an id) */
+  team_id?: string | null;
+  /** ESPN abbreviation of the team that made the move. `String` */
+  team_abbreviation?: string | null;
+  /** Team's full display name on ESPN (e.g. Edmonton Oilers). `String` */
+  team_display_name?: string | null;
+  /** ESPN's text of the team's moves that day; one row can describe several moves and several players. `String` */
+  description?: string | null;
+  /** SHA-1 key of the row, unique in the file: it is how a move already captured is not added twice. `String` */
+  transaction_key?: string | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlUnitRatings` (`nhl_unit_ratings`; sdv-py loader schema `load_nhl_unit_ratings`). */
+export interface LoadNhlUnitRatingsRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** "forward_line" (three forwards) or "defense_pair" (two defensemen). `String` */
+  unit_type?: string | null;
+  /** Abbreviation of the team the unit played for. `String` */
+  team?: string | null;
+  /** Player ids of the skaters in the unit, sorted ascending and joined with hyphens in "id-id-id" form; three ids for forward lines, two for defense pairs. `String` (an id) */
+  unit_ids?: string | null;
+  /** Last names of the unit's players in the order of unit_ids, joined with hyphens. `String` */
+  unit_players?: string | null;
+  /** Minutes the unit was on the ice together at 5v5. `Float64` */
+  toi_minutes?: number | null;
+  /** Expected goals for while the unit was on the ice together at 5v5. `Float64` */
+  on_ice_xgf?: number | null;
+  /** Expected goals against while the unit was on the ice together at 5v5. `Float64` */
+  on_ice_xga?: number | null;
+  /** Share of on-ice expected goals in the unit's favor, as a 0-1 fraction: on_ice_xgf / (on_ice_xgf + on_ice_xga). It is 0.5 when both are zero. `Float64` */
+  on_ice_xgf_pct?: number | null;
+  /** Sum of the unit members' individual 5v5 RAPM ratings in expected goals per 60 minutes (the season's load_nhl_skater_rapm). Players without a rating count as 0. `Float64` */
+  summed_rapm?: number | null;
+  /** Shrinkage-blended unit rating that weights summed_rapm by toi_minutes / (toi_minutes + K) and the team's mean summed_rapm by the remainder, so units with little ice time are pulled toward the team average. `Float64` */
+  unit_value?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlTotalGoalsDistribution` (`nhl_total_goals_distribution`; sdv-py loader schema `load_nhl_total_goals_distribution`). */
+export interface LoadNhlTotalGoalsDistributionRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** NHL game id (Int64, e.g. 2025020004): the year the season starts, the game type (02 regular season, 03 playoffs) and the game number. `Int64` (an id) */
+  game_id?: string | null;
+  /** Total goals in the final score, both teams (0 to 32; an overtime or shootout win adds one). `Int64` */
+  total_goals?: number | bigint | null;
+  /** Probability the final score totals exactly total_goals; a game's rows sum to 1, and their prob-weighted mean of total_goals is exp_total in load_nhl_game_predictions. `Float64` */
+  prob?: number | null;
+  /** Probability the total is above total_goals, the over price for a line of total_goals + 0.5. `Float64` */
+  prob_over?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlTeamRatings` (`nhl_team_ratings`; sdv-py loader schema `load_nhl_team_ratings`). */
+export interface LoadNhlTeamRatingsRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** Date the rating is for (Date): it uses only games played before that day. `Date` */
+  as_of_date?: Date | null;
+  /** Team abbreviation. `String` */
+  team?: string | null;
+  /** Opponent-adjusted, shrunk even-strength expected-goals-for rate of the team. It is the primary offensive rating, where higher is better. `Float64` */
+  adj_xgf?: number | null;
+  /** Opponent-adjusted, shrunk even-strength expected-goals-against rate of the team. It is the primary defensive rating, where lower is better. `Float64` */
+  adj_xga?: number | null;
+  /** Net opponent-adjusted, shrunk even-strength expected-goals rating of the team, combining the for and against xG rates. Higher is better. `Float64` */
+  adj_xg_net?: number | null;
+  /** Opponent-adjusted, shrunk even-strength rate of actual goals scored. It is computed alongside the xG rating as a realized-goal sanity check. `Float64` */
+  adj_gf?: number | null;
+  /** Opponent-adjusted, shrunk even-strength rate of actual goals allowed. It is computed alongside the xG rating as a realized-goal sanity check, where lower is better. `Float64` */
+  adj_ga?: number | null;
+  /** Regular-season games of the team behind the rating. `Int64` */
+  games?: number | bigint | null;
+  /** Ordinal rank of the team's adj_xgf among the rated teams, where 1 is the highest adjusted xG-for rate. Ties get distinct ranks. `Int64` */
+  off_rank?: number | bigint | null;
+  /** Ordinal rank of the team's adj_xga among the rated teams, where 1 is the lowest adjusted xG-against rate. Ties get distinct ranks. `Int64` */
+  def_rank?: number | bigint | null;
+  /** Ordinal rank of the team's adj_xg_net among the rated teams, where 1 is the best net xG rating. Ties get distinct ranks. `Int64` */
+  net_rank?: number | bigint | null;
+  /** Z-score of the team's adj_xg_net relative to the mean and standard deviation across the rated teams. It is 0.0 when that spread is zero or undefined. `Float64` */
+  net_z?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlSpecialTeamsValue` (`nhl_special_teams_value`; sdv-py loader schema `load_nhl_special_teams_value`). */
+export interface LoadNhlSpecialTeamsValueRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** NHL player id (Int64), as in the NHL play-by-play and roster datasets. `Int64` (an id) */
+  player_id?: string | null;
+  /** Minutes the skater spent on the ice on the power-play side of special-teams stints (any unequal skater count, including a pulled-goalie 6v5 for the trailing team). `Float64` */
+  pp_toi_minutes?: number | null;
+  /** Minutes the skater spent on the ice on the shorthanded (penalty-kill) side of special-teams stints with unequal skater counts. `Float64` */
+  pk_toi_minutes?: number | null;
+  /** Power-play value in goals: the skater's equal share of the unit's expected goals for minus the league power-play xG rate applied to that share of ice time, so a unit's skaters sum to its value. `Float64` */
+  pp_value?: number | null;
+  /** Penalty-kill value in goals: the league penalty-kill xG-against rate applied to the skater's equal share of shorthanded ice time minus their share of the unit's expected goals against; positive means fewer chances allowed than the league rate. `Float64` */
+  pk_value?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlSkaterWar` (`nhl_skater_war`; sdv-py loader schema `load_nhl_skater_war`). */
+export interface LoadNhlSkaterWarRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** NHL player id (Int64), as in the NHL play-by-play and roster datasets. `Int64` (an id) */
+  player_id?: string | null;
+  /** Goals above replacement from even-strength offense: the 5v5 offensive rating less the replacement rate, times even-strength ice time. Read it together with ev_def, as the split between the two is less certain than their sum. `Float64` */
+  ev_off?: number | null;
+  /** Goals above replacement from even-strength defense: the 5v5 defensive rating less the replacement rate, times even-strength ice time. Read it together with ev_off. `Float64` */
+  ev_def?: number | null;
+  /** Goals above replacement on the power play. `Float64` */
+  pp?: number | null;
+  /** Goals above replacement on the penalty kill. `Float64` */
+  pk?: number | null;
+  /** Goals above replacement from penalties drawn less penalties taken. `Float64` */
+  pens?: number | null;
+  /** Goals above replacement from faceoffs. `Float64` */
+  faceoffs?: number | null;
+  /** Goals above replacement: ev_off + ev_def + pp + pk + pens + faceoffs. `Float64` */
+  gar?: number | null;
+  /** Wins above replacement: gar divided by goals per win, one value for every season (6.596 in the tables published before December 27, 2026). `Float64` */
+  war?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlSkaterRapm` (`nhl_skater_rapm`; sdv-py loader schema `load_nhl_skater_rapm`). */
+export interface LoadNhlSkaterRapmRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** NHL player id (Int64), as in the NHL play-by-play and roster datasets. `Int64` (an id) */
+  player_id?: string | null;
+  /** The skater's ridge-regression coefficient on their team's 5v5 expected goals per 60 minutes, with teammates and opponents held fixed; higher is better. `Float64` */
+  xg_rapm_off?: number | null;
+  /** The skater's coefficient on the opponent's 5v5 expected goals per 60 minutes, with the sign turned round: positive means fewer expected goals allowed. `Float64` */
+  xg_rapm_def?: number | null;
+  /** xg_rapm_off + xg_rapm_def, in expected goals per 60 minutes of 5v5. `Float64` */
+  xg_rapm?: number | null;
+  /** The skater's 5v5 minutes in the season. `Float64` */
+  toi_minutes?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlScoreDistribution` (`nhl_score_distribution`; sdv-py loader schema `load_nhl_score_distribution`). */
+export interface LoadNhlScoreDistributionRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** NHL game id (Int64, e.g. 2025020004): the year the season starts, the game type (02 regular season, 03 playoffs) and the game number. `Int64` (an id) */
+  game_id?: string | null;
+  /** Scoreline's rank within the game, 1 for the most likely final score. `Int64` */
+  rank?: number | bigint | null;
+  /** Home team's goals in this final score (an overtime or shootout win counts as one goal). `Int64` */
+  home_goals?: number | bigint | null;
+  /** Away team's goals in this final score (an overtime or shootout win counts as one goal). `Int64` */
+  away_goals?: number | bigint | null;
+  /** Probability the game ends with exactly this score. Only the ten most likely scores of a game are published, so a game's rows sum to less than 1. `Float64` */
+  prob?: number | null;
+  /** Part of prob from games tied after 60 minutes and settled in overtime or a shootout; zero unless the score is a one-goal margin. `Float64` */
+  prob_beyond_regulation?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlPlayerProps` (`nhl_player_props`; sdv-py loader schema `load_nhl_player_props`). */
+export interface LoadNhlPlayerPropsRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** NHL game id (Int64, e.g. 2025020004): the year the season starts, the game type (02 regular season, 03 playoffs) and the game number. `Int64` (an id) */
+  game_id?: string | null;
+  /** NHL player id (Int64), as in the NHL play-by-play and roster datasets. `Int64` (an id) */
+  player_id?: string | null;
+  /** Abbreviation of the player's team in the game. `String` */
+  team?: string | null;
+  /** Abbreviation of the opposing team in the game, taken as the other team abbreviation in the same game's skater box scores. Null when no opponent rows are present. `String` */
+  opp_team?: string | null;
+  /** Stat family being projected: "shots" (shots on goal) or "points". `String` */
+  stat?: string | null;
+  /** Projected count of the stat for this player-game. It starts from the player's per-game average over strictly prior games, shrunk toward a forward or defense position prior. That rate is multiplied by an opponent matchup factor (the opponent's adj_xga divided by the league average) and a team game-script volume factor. `Float64` */
+  proj_mean?: number | null;
+  /** Standard deviation of the projection, assuming a Poisson distribution, so it equals the square root of proj_mean. `Float64` */
+  proj_sd?: number | null;
+  /** Probability that the stat goes over the prop line. Always null in this output because no market line is attached. `Float64` */
+  p_over?: number | null;
+  /** Prop betting line for the stat. Always null in this output because the projections never use a market line. `Float64` */
+  line?: number | null;
+  /** Date of the game (Date). `Date` */
+  game_date?: Date | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlGoalieGsax` (`nhl_goalie_gsax`; sdv-py loader schema `load_nhl_goalie_gsax`). */
+export interface LoadNhlGoalieGsaxRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** Goalie's NHL player id (Int64). `Int64` (an id) */
+  player_id?: string | null;
+  /** Full name of the goalie the shots were credited to (the defending side's goalie on each shot). `String` */
+  goalie?: string | null;
+  /** Unblocked shots faced, excluding empty-net shots. `Int64` */
+  shots?: number | bigint | null;
+  /** Expected goals against, the sum of xg over the shots faced. `Float64` */
+  xga?: number | null;
+  /** Goals allowed on those shots. `Int64` */
+  ga?: number | bigint | null;
+  /** Goals saved above expected, xga minus ga. `Float64` */
+  gsax?: number | null;
+  /** gsax per 60 minutes of the event-span time-on-ice proxy. `Float64` */
+  gsax_per_60?: number | null;
+  /** A column the loader schema does not list (a release adds columns over the seasons). */
+  [column: string]: unknown;
+}
+
+/** One row of `sdv.nhl.loadNhlGamePredictions` (`nhl_game_predictions`; sdv-py loader schema `load_nhl_game_predictions`). */
+export interface LoadNhlGamePredictionsRow {
+  /** Season (Int64), keyed by its END year (2026 for 2025-26). `Int64` */
+  season?: number | bigint | null;
+  /** NHL game id (Int64, e.g. 2025020004): the year the season starts, the game type (02 regular season, 03 playoffs) and the game number. `Int64` (an id) */
+  game_id?: string | null;
+  /** Date of the game (Date). `Date` */
+  game_date?: Date | null;
+  /** Date the prediction is made for (Date): it uses only games played before that day. `Date` */
+  as_of_date?: Date | null;
+  /** Home team abbreviation. `String` */
+  home_team?: string | null;
+  /** Away team abbreviation. `String` */
+  away_team?: string | null;
+  /** Whether the game counts as neutral-site, where no home-ice edge is applied. False on every row so far, the games played abroad included. `Boolean` */
+  neutral_site?: boolean | null;
+  /** Expected home margin in goals from the two teams' ratings on that day. Null, like every projection column, on the season's first games, when a team has no rating yet. `Float64` */
+  exp_margin?: number | null;
+  /** Probability the home team wins, overtime and shootout included. `Float64` */
+  home_win_prob?: number | null;
+  /** Expected total goals in the final score. `Float64` */
+  exp_total?: number | null;
+  /** exp_margin less the closing puck line; null when no closing line is attached. `Float64` */
+  market_edge?: number | null;
+  /** Probability the home team leads after 60 minutes. `Float64` */
+  home_reg_win_prob?: number | null;
+  /** Probability the game is tied after 60 minutes. `Float64` */
+  reg_tie_prob?: number | null;
+  /** Probability the away team leads after 60 minutes. `Float64` */
+  away_reg_win_prob?: number | null;
+  /** Expected home goals in the first 60 minutes. `Float64` */
+  exp_home_reg_goals?: number | null;
+  /** Expected away goals in the first 60 minutes. `Float64` */
+  exp_away_reg_goals?: number | null;
   /** A column the loader schema does not list (a release adds columns over the seasons). */
   [column: string]: unknown;
 }

@@ -4,9 +4,9 @@
     "sources": 23,
     "espnShorts": 148,
     "espnLeagues": 52,
-    "flatWrappers": 1081,
+    "flatWrappers": 1083,
     "flatFamilies": 27,
-    "loaders": 495
+    "loaders": 612
   },
   "sources": [
     {
@@ -207,12 +207,12 @@
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 46,
-        "total": 46
+        "verified": 51,
+        "total": 51
       },
       "descriptionFill": {
-        "filled": 1615,
-        "total": 1615
+        "filled": 1812,
+        "total": 1945
       },
       "docsPath": "/docs/mlb/reference/native"
     },
@@ -523,7 +523,7 @@
         "total": 47
       },
       "descriptionFill": {
-        "filled": 537,
+        "filled": 540,
         "total": 589
       },
       "docsPath": "/docs/reference/sports247",
@@ -611,12 +611,12 @@
       "auth": "none",
       "ownership": "mixed",
       "parity": {
-        "verified": 3,
-        "total": 3
+        "verified": 4,
+        "total": 4
       },
       "descriptionFill": {
-        "filled": 765,
-        "total": 1102
+        "filled": 774,
+        "total": 1169
       },
       "docsPath": "/docs/reference/yahoo",
       "note": "Stats graph + scores."
@@ -715,7 +715,7 @@
           "api": "mls_api",
           "label": "MLS web API",
           "host": "stats-api.mlssoccer.com",
-          "count": 12,
+          "count": 14,
           "ownership": "vendored"
         }
       ],
@@ -725,16 +725,16 @@
       "namespaces": [
         "mls"
       ],
-      "wrapperCount": 12,
+      "wrapperCount": 14,
       "auth": "none",
       "ownership": "vendored",
       "parity": {
-        "verified": 9,
-        "total": 12
+        "verified": 11,
+        "total": 14
       },
       "descriptionFill": {
-        "filled": 479,
-        "total": 480
+        "filled": 582,
+        "total": 583
       },
       "docsPath": "/docs/mls/reference/native"
     },
@@ -808,42 +808,42 @@
           "api": "loaders:cfb",
           "label": "sdv.cfb loaders",
           "host": "github.com",
-          "count": 97,
+          "count": 104,
           "ownership": "loaders"
         },
         {
           "api": "loaders:mbb",
           "label": "sdv.mbb loaders",
           "host": "github.com",
-          "count": 41,
+          "count": 55,
           "ownership": "loaders"
         },
         {
           "api": "loaders:mlb",
           "label": "sdv.mlb loaders",
           "host": "github.com",
-          "count": 69,
+          "count": 80,
           "ownership": "loaders"
         },
         {
           "api": "loaders:nba",
           "label": "sdv.nba loaders",
           "host": "github.com",
-          "count": 68,
+          "count": 90,
           "ownership": "loaders"
         },
         {
           "api": "loaders:nfl",
           "label": "sdv.nfl loaders",
           "host": "github.com",
-          "count": 65,
+          "count": 84,
           "ownership": "loaders"
         },
         {
           "api": "loaders:nhl",
           "label": "sdv.nhl loaders",
           "host": "github.com",
-          "count": 38,
+          "count": 57,
           "ownership": "loaders"
         },
         {
@@ -871,14 +871,14 @@
           "api": "loaders:wbb",
           "label": "sdv.wbb loaders",
           "host": "github.com",
-          "count": 40,
+          "count": 53,
           "ownership": "loaders"
         },
         {
           "api": "loaders:wnba",
           "label": "sdv.wnba loaders",
           "host": "github.com",
-          "count": 46,
+          "count": 58,
           "ownership": "loaders"
         }
       ],
@@ -908,13 +908,13 @@
         "wbb",
         "wnba"
       ],
-      "wrapperCount": 495,
+      "wrapperCount": 612,
       "auth": "none",
       "ownership": "loaders",
       "parity": null,
       "descriptionFill": {
-        "filled": 20712,
-        "total": 20804
+        "filled": 26182,
+        "total": 26248
       },
       "docsPath": "/docs/reference/#dataset-loaders",
       "note": "Pre-built parquet datasets (`load*`) published as GitHub release assets."

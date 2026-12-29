@@ -444,6 +444,266 @@ export interface MlsApiMatchTables {
 }
 
 /**
+ * One row of the `match_info` table of `sdv.mls.mls_match_commentary({ parsed: true })` (returns schema `native/mls_api/match_commentary`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchCommentaryMatchInfoRow {
+  /** Name of the competition. Schema `character`. */
+  competition_name?: string | null;
+  /** Sportec competition id Schema `character` (an id). */
+  competition_id?: string | null;
+  /** Match day number within the season. Schema `integer`. */
+  match_day?: number | null;
+  /** Sportec id of the match day (MLS-DAY-...). Schema `character` (an id). */
+  match_day_id?: string | null;
+  /** Season year Schema `integer`. */
+  season?: number | null;
+  /** Sportec season id Schema `character` (an id). */
+  season_id?: string | null;
+  /** When the feed last wrote this record (UTC). Schema `character`. */
+  created?: string | null;
+  /** Sportec match id (MLS-MAT-*) Schema `character` (an id). */
+  match_id?: string | null;
+  /** Home and away team names, joined by a colon. Schema `character`. */
+  match_title?: string | null;
+  /** State of the match, e.g. finalWhistle. Schema `character`. */
+  match_status?: string | null;
+  /** State of the data, e.g. postmatch. Schema `character`. */
+  data_status?: string | null;
+  /** Actual kick-off time (UTC). Schema `character`. */
+  kickoff_time?: string | null;
+  /** Scheduled kick-off time (UTC). Schema `character`. */
+  planned_kickoff_time?: string | null;
+  /** Last minute played, e.g. 90+9. Schema `character`. */
+  minute_of_play?: string | null;
+  /** Score, home first, e.g. 3:2. Schema `character`. */
+  result?: string | null;
+}
+
+/**
+ * One row of the `commentary` table of `sdv.mls.mls_match_commentary({ parsed: true })` (returns schema `native/mls_api/match_commentary`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchCommentaryCommentaryRow {
+  /** Id of the event in the feed, the same as in the events of mls_match_events. Schema `character` (an id). */
+  event_id?: string | null;
+  /** Kind of item, e.g. Goal, ShotAtGoal, Foul, Caution, Substitution or Lineups. Schema `character`. */
+  event_type?: string | null;
+  /** The feed's finer kind, e.g. SavedShot, OwnGoal or Yellow; null for most kinds. Schema `character`. */
+  sub_type?: string | null;
+  /** Period of the item: firstHalf or secondHalf in the matches read. Schema `character`. */
+  game_section?: string | null;
+  /** Match minute; 45 or 90 in stoppage time, 0 before the kick-off. Schema `integer`. */
+  minute?: number | null;
+  /** Minute of stoppage time, 2 for 45+2; null outside it. Schema `integer`. */
+  stoppage_minute?: number | null;
+  /** Seconds on the running clock, 2700 at the start of the second half. Schema `integer`. */
+  clock_seconds?: number | null;
+  /** Time of day of the item (UTC). Schema `character`. */
+  event_time?: string | null;
+  /** Sportec id of the item's team: the fouling team of a foul, the conceding one of an own goal. Schema `character` (an id). */
+  team_id?: string | null;
+  /** Short name of the item's team, e.g. Miami. Schema `character`. */
+  team_name?: string | null;
+  /** Three-letter code of the item's team, e.g. MIA. Schema `character`. */
+  team_abbreviation?: string | null;
+  /** Sportec id of the main player: shooter, fouler, booked player, player coming on. Schema `character` (an id). */
+  player_id?: string | null;
+  /** Sportec id of the second player: fouled player or player going off. Schema `character` (an id). */
+  other_player_id?: string | null;
+  /** The sentence MLS shows for the item, in English. Schema `character`. */
+  commentary?: string | null;
+}
+
+/**
+ * The tables of `sdv.mls.mls_match_commentary({ parsed: true })`, keyed by section (returns schema `native/mls_api/match_commentary`, verified on a real sdv-py capture). Without `section` it returns the
+ * `commentary` table; `section` picks one table.
+ */
+export interface MlsApiMatchCommentaryTables {
+  /** The `match_info` table. */
+  match_info: MlsApiMatchCommentaryMatchInfoRow[];
+  /** The `commentary` table. */
+  commentary: MlsApiMatchCommentaryCommentaryRow[];
+}
+
+/**
+ * One row of the `match_info` table of `sdv.mls.mls_match_events({ parsed: true })` (returns schema `native/mls_api/match_events`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchEventsMatchInfoRow {
+  /** Sportec match id (MLS-MAT-*) Schema `character` (an id). */
+  match_id?: string | null;
+  /** Home and away team names, joined by a colon. Schema `character`. */
+  game_title?: string | null;
+  /** Scheduled kick-off time (UTC). Schema `character`. */
+  planned_kick_off?: string | null;
+  /** Actual kick-off time (UTC). Schema `character`. */
+  kick_off?: string | null;
+  /** Name of the competition. Schema `character`. */
+  competition?: string | null;
+  /** Sportec competition id Schema `character` (an id). */
+  competition_id?: string | null;
+  /** Match day number within the season. Schema `integer`. */
+  match_day?: number | null;
+  /** Sportec id of the match day (MLS-DAY-...). Schema `character` (an id). */
+  match_day_id?: string | null;
+  /** Season year Schema `integer`. */
+  season?: number | null;
+  /** Sportec season id Schema `character` (an id). */
+  season_id?: string | null;
+  /** When the feed last wrote this record (UTC). Schema `character`. */
+  creation_date?: string | null;
+  /** State of the match, e.g. finalWhistle. Schema `character`. */
+  match_status?: string | null;
+  /** State of the data, e.g. postmatch. Schema `character`. */
+  data_status?: string | null;
+  /** Last minute played, e.g. 90+9. Schema `character`. */
+  minute_of_play?: string | null;
+  /** Score, home first, e.g. 3:2; a shootout's kicks are added to it. Schema `character`. */
+  result?: string | null;
+  /** Goals of the home team, with its shootout kicks when there was one. Schema `integer`. */
+  home_team_goals?: number | null;
+  /** Goals of the away team, with its shootout kicks when there was one. Schema `integer`. */
+  away_team_goals?: number | null;
+  /** Home Sportec club id Schema `character` (an id). */
+  home_team_id?: string | null;
+  /** Home club name Schema `character`. */
+  home_team_name?: string | null;
+  /** Away Sportec club id Schema `character` (an id). */
+  away_team_id?: string | null;
+  /** Away club name Schema `character`. */
+  away_team_name?: string | null;
+  /** JSON list of the periods, each with its score, kick-off and final whistle. Schema `character`. */
+  game_section?: string | null;
+}
+
+/**
+ * One row of the `shots` table of `sdv.mls.mls_match_events({ parsed: true })` (returns schema `native/mls_api/match_events`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchEventsShotsRow {
+  /** Id of the event in the feed. Schema `character` (an id). */
+  event_id?: string | null;
+  /** Period: firstHalf, secondHalf, penalty (the shootout), half or afterMatch. Schema `character`. */
+  game_section?: string | null;
+  /** Match minute; 45 or 90 in stoppage time. Null in the shootout. Schema `integer`. */
+  minute?: number | null;
+  /** Minute of stoppage time, 2 for 45+2; null outside it. Schema `integer`. */
+  stoppage_minute?: number | null;
+  /** Time of day of the event (UTC). Schema `character`. */
+  event_time?: string | null;
+  /** home or away: the shooting team. Schema `character`. */
+  side?: string | null;
+  /** Sportec id of the shooting team (MLS-CLU-...). Schema `character` (an id). */
+  team_id?: string | null;
+  /** Name of the shooting team. Schema `character`. */
+  team_name?: string | null;
+  /** Sportec id of the shooter (MLS-OBJ-...). Schema `character` (an id). */
+  player_id?: string | null;
+  /** Name of the shooter. Schema `character`. */
+  player_name?: string | null;
+  /** Sportec id of the player who set up the shot; the shot need not score. Schema `character` (an id). */
+  assist_player_id?: string | null;
+  /** Name of the player who set up the shot; the shot need not score. Schema `character`. */
+  assist_player_name?: string | null;
+  /** Sportec id of the player who passed to the assister. Schema `character` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  second_assist_player_id?: unknown;
+  /** Name of the player who passed to the assister. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  second_assist_player_name?: unknown;
+  /** How the shot was set up: direct, indirect, freekick or others. Schema `character`. */
+  assist_type?: string | null;
+  /** Part of the body: leftLeg, rightLeg, head or noHeader. Schema `character`. */
+  shot_type?: string | null;
+  /** What the shot came from: Other (open play), FreeKick or Penalty. Schema `character`. */
+  origin?: string | null;
+  /** Quality of the chance: none, chance or sitter. Schema `character`. */
+  chance_evaluation?: string | null;
+  /** SuccessfulShot (a goal), SavedShot, BlockedShot, ShotWide, ShotWoodWork or OtherShot. Schema `character`. */
+  shot_result?: string | null;
+  /** Whether the shot scored. Schema `logical`. */
+  is_goal?: boolean | null;
+  /** Whether the shot was a penalty kick, shootout kicks included. Schema `logical`. */
+  is_penalty?: boolean | null;
+  /** Whether the shot was a kick of the penalty shootout, which no goal total counts. Schema `logical`. */
+  is_shootout?: boolean | null;
+  /** Expected goals of the shot, from the feed; null outside the MLS regular season. Schema `numeric`. */
+  xg?: number | null;
+  /** Meters toward the goal the team attacks: 0 is its own goal line, 105 the opponent's. Schema `numeric`. */
+  x?: number | null;
+  /** Meters across the pitch, 0 to 68; higher is the attacking team's left, 34 the middle. Schema `numeric`. */
+  y?: number | null;
+  /** Distance to the goal in meters, as the feed gives it; it can differ from x and y by a few meters. Schema `numeric`. */
+  distance_to_goal?: number | null;
+  /** Whether the shot was taken inside the penalty area. Schema `logical`. */
+  inside_box?: boolean | null;
+  /** Meters from the middle of the goal where the ball crossed the goal line, positive to the shooter's right; null when it never got there. Schema `numeric`. */
+  goal_mouth_y?: number | null;
+  /** Height in meters where the ball crossed the goal line; null when it never got there. Schema `numeric`. */
+  goal_mouth_z?: number | null;
+  /** Part of the frame the ball hit: leftPost, rightPost or crossBar. Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  woodwork_location?: unknown;
+  /** Speed of the shot as the feed gives it, about 70 to 130 (it reads as km/h); mostly null. Schema `numeric`. */
+  shot_speed?: number | null;
+  /** The feed's own x in meters, 0 to 105, on the pitch as it lies. Schema `numeric`. */
+  position_x?: number | null;
+  /** The feed's own y in meters, 0 to 68, on the pitch as it lies. Schema `numeric`. */
+  position_y?: number | null;
+  /** Score after a goal or at a period's end, home first, e.g. 1:0; null otherwise. Schema `character`. */
+  result?: string | null;
+}
+
+/**
+ * One row of the `events` table of `sdv.mls.mls_match_events({ parsed: true })` (returns schema `native/mls_api/match_events`, verified on a real sdv-py capture).
+ */
+export interface MlsApiMatchEventsEventsRow {
+  /** Id of the event in the feed. Schema `character` (an id). */
+  event_id?: string | null;
+  /** Kind of event, e.g. shot_at_goals, fouls, cards. penalties_not_successful repeats a miss already listed under penalties. Schema `character`. */
+  event_type?: string | null;
+  /** The feed's finer kind, e.g. goals on a shot that scored. Schema `character`. */
+  sub_type?: string | null;
+  /** Period: firstHalf, secondHalf, penalty (the shootout), half or afterMatch. Schema `character`. */
+  game_section?: string | null;
+  /** Match minute; 45 or 90 in stoppage time. Null in the shootout. Schema `integer`. */
+  minute?: number | null;
+  /** Minute of stoppage time, 2 for 45+2; null outside it. Schema `integer`. */
+  stoppage_minute?: number | null;
+  /** Time of day of the event (UTC). Schema `character`. */
+  event_time?: string | null;
+  /** home or away: the event's team. Schema `character`. */
+  side?: string | null;
+  /** Sportec id of the event's team: the fouling team of a foul, the conceding one of an own goal. Schema `character` (an id). */
+  team_id?: string | null;
+  /** Name of the event's team. Schema `character`. */
+  team_name?: string | null;
+  /** Sportec id of the main person: shooter, fouler, booked player or coach, player coming on. Schema `character` (an id). */
+  player_id?: string | null;
+  /** Name of the main person: shooter, fouler, booked player or coach, player coming on. Schema `character`. */
+  player_name?: string | null;
+  /** Sportec id of the second person: assister, fouled player, player going off. Schema `character` (an id). */
+  other_player_id?: string | null;
+  /** Name of the second person: assister, fouled player, player going off. Schema `character`. */
+  other_player_name?: string | null;
+  /** Color of a card: yellow, red or yellowRed (a second yellow). Schema `character`. */
+  card_color?: string | null;
+  /** Kind of foul: foul, handBall, lackOfSportsmanship or other. Schema `character`. */
+  foul_type?: string | null;
+  /** Side of the pitch a corner was taken from: left or right. Schema `character`. */
+  corner_side?: string | null;
+  /** Score after a goal or at a period's end, home first, e.g. 1:0; null otherwise. Schema `character`. */
+  result?: string | null;
+}
+
+/**
+ * The tables of `sdv.mls.mls_match_events({ parsed: true })`, keyed by section (returns schema `native/mls_api/match_events`, verified on a real sdv-py capture). Without `section` it returns the
+ * `events` table; `section` picks one table.
+ */
+export interface MlsApiMatchEventsTables {
+  /** The `match_info` table. */
+  match_info: MlsApiMatchEventsMatchInfoRow[];
+  /** The `shots` table. */
+  shots: MlsApiMatchEventsShotsRow[];
+  /** The `events` table. */
+  events: MlsApiMatchEventsEventsRow[];
+}
+
+/**
  * One row of `sdv.mls.mls_season_matches({ parsed: true })` (returns schema `native/mls_api/season_matches`, verified on a real sdv-py capture).
  */
 export interface MlsApiSeasonMatchesRow {

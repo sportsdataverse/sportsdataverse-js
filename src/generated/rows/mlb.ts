@@ -899,6 +899,158 @@ export interface MlbDatacastersRow {
 }
 
 /**
+ * One row of `sdv.mlb.mlb_draft({ parsed: true })` (returns schema `native/mlb/draft`, verified on a real sdv-py capture).
+ */
+export interface MlbDraftRow {
+  /** BIS (Baseball Info Solutions) player ID. Schema `integer` (an id). */
+  bis_player_id?: string | null;
+  /** Draft round. Schema `character`. */
+  pick_round?: string | null;
+  /** Overall pick number. Schema `integer`. */
+  pick_number?: number | null;
+  /** Pick number as displayed. Schema `integer`. */
+  display_pick_number?: number | null;
+  /** Pick number within the round. Schema `integer`. */
+  round_pick_number?: number | null;
+  /** Rank within the team leaderboard. Schema `integer`. */
+  rank?: number | null;
+  /** Assigned slot/pick value (dollars). Schema `character`. */
+  pick_value?: string | null;
+  /** Signing bonus (dollars). Schema `character`. */
+  signing_bonus?: string | null;
+  /** Link to the scouting report. Schema `character`. */
+  scouting_report?: string | null;
+  /** Prospect scouting blurb. Schema `character`. */
+  blurb?: string | null;
+  /** URL to the player's headshot image. Schema `character`. */
+  headshot_link?: string | null;
+  /** Whether the prospect was drafted. Schema `logical`. */
+  is_drafted?: boolean | null;
+  /** Whether the pick was a pass. Schema `logical`. */
+  is_pass?: boolean | null;
+  /** Year of the draft (e.g., 2024). Schema `character`. */
+  year?: string | null;
+  /** Prospect home city. Schema `character`. */
+  home_city?: string | null;
+  /** Prospect home country. Schema `character`. */
+  home_country?: string | null;
+  /** School name. Schema `character`. */
+  school_name?: string | null;
+  /** School class (e.g. 4YR JR, HS SR). Schema `character`. */
+  school_school_class?: string | null;
+  /** Schema `character`. */
+  school_city?: string | null;
+  /** School country. Schema `character`. */
+  school_country?: string | null;
+  /** School state. Schema `character`. */
+  school_state?: string | null;
+  /** MLB player ID. Schema `integer` (an id). */
+  person_id?: string | null;
+  /** Player full name. Schema `character`. */
+  person_full_name?: string | null;
+  /** API relative link to the person. Schema `character`. */
+  person_link?: string | null;
+  /** Player first name. Schema `character`. */
+  person_first_name?: string | null;
+  /** Player last name. Schema `character`. */
+  person_last_name?: string | null;
+  /** Player uniform number. Schema `character`. */
+  person_primary_number?: string | null;
+  /** Birth date (YYYY-MM-DD). Schema `character`. */
+  person_birth_date?: string | null;
+  /** Current age in years. Schema `integer`. */
+  person_current_age?: number | null;
+  /** City of birth. Schema `character`. */
+  person_birth_city?: string | null;
+  /** State or province of birth. Schema `character`. */
+  person_birth_state_province?: string | null;
+  /** Country of birth. Schema `character`. */
+  person_birth_country?: string | null;
+  /** Height (feet and inches). Schema `character`. */
+  person_height?: string | null;
+  /** Weight in pounds. Schema `integer`. */
+  person_weight?: number | null;
+  /** Whether the player is currently active. Schema `logical`. */
+  person_active?: boolean | null;
+  /** Primary fielding position code. Schema `character`. */
+  person_primary_position_code?: string | null;
+  /** Primary fielding position name. Schema `character`. */
+  person_primary_position_name?: string | null;
+  /** Primary position type (e.g. Infielder). Schema `character`. */
+  person_primary_position_type?: string | null;
+  /** Primary position abbreviation. Schema `character`. */
+  person_primary_position_abbreviation?: string | null;
+  /** Preferred first name. Schema `character`. */
+  person_use_name?: string | null;
+  /** Preferred last name. Schema `character`. */
+  person_use_last_name?: string | null;
+  /** Player middle name. Schema `character`. */
+  person_middle_name?: string | null;
+  /** Name as shown in box scores. Schema `character`. */
+  person_boxscore_name?: string | null;
+  /** Player gender. Schema `character`. */
+  person_gender?: string | null;
+  /** Whether the person is a player. Schema `logical`. */
+  person_is_player?: boolean | null;
+  /** Whether the player profile is verified. Schema `logical`. */
+  person_is_verified?: boolean | null;
+  /** Year the player was drafted. Schema `integer`. */
+  person_draft_year?: number | null;
+  /** MLB debut date (YYYY-MM-DD). Schema `character`. */
+  person_mlb_debut_date?: string | null;
+  /** Batting side code (L/R/S). Schema `character`. */
+  person_bat_side_code?: string | null;
+  /** Batting side description. Schema `character`. */
+  person_bat_side_description?: string | null;
+  /** Throwing hand code (L/R). Schema `character`. */
+  person_pitch_hand_code?: string | null;
+  /** Throwing hand description. Schema `character`. */
+  person_pitch_hand_description?: string | null;
+  /** Name in first-last order. Schema `character`. */
+  person_name_first_last?: string | null;
+  /** URL-friendly name slug. Schema `character`. */
+  person_name_slug?: string | null;
+  /** First and last name. Schema `character`. */
+  person_first_last_name?: string | null;
+  /** Name in last, first order. Schema `character`. */
+  person_last_first_name?: string | null;
+  /** Last name with first initial. Schema `character`. */
+  person_last_init_name?: string | null;
+  /** First initial with last name. Schema `character`. */
+  person_init_last_name?: string | null;
+  /** Full name (first-middle-last). Schema `character`. */
+  person_full_fml_name?: string | null;
+  /** Full name (last-first-middle). Schema `character`. */
+  person_full_lfm_name?: string | null;
+  /** Top of the player's strike zone (feet). Schema `double`. */
+  person_strike_zone_top?: number | null;
+  /** Bottom of the player's strike zone (feet). Schema `double`. */
+  person_strike_zone_bottom?: number | null;
+  /** Spring training league ID. Schema `integer` (an id). */
+  team_spring_league_id?: string | null;
+  /** Spring training league name. Schema `character`. */
+  team_spring_league_name?: string | null;
+  /** MLB Stats API relative spring league link. Schema `character`. */
+  team_spring_league_link?: string | null;
+  /** Spring training league abbreviation. Schema `character`. */
+  team_spring_league_abbreviation?: string | null;
+  /** Team all-star status flag. Schema `character`. */
+  team_all_star_status?: string | null;
+  /** ESPN team id of the team holding the pick. Schema `integer` (an id). */
+  team_id?: string | null;
+  /** Team name. Schema `character`. */
+  team_name?: string | null;
+  /** API link to the team. Schema `character`. */
+  team_link?: string | null;
+  /** Draft type code. Schema `character`. */
+  draft_type_code?: string | null;
+  /** Draft type description. Schema `character`. */
+  draft_type_description?: string | null;
+  /** Prospect home state. Schema `character`. */
+  home_state?: string | null;
+}
+
+/**
  * One row of `sdv.mlb.mlb_draft_latest({ parsed: true })` (returns schema `native/mlb/draft_latest`, verified on a real sdv-py capture).
  */
 export interface MlbDraftLatestRow {
@@ -1264,6 +1416,192 @@ export interface MlbGameChangesRow {
   resumed_from?: string | null;
   /** Original date if the game was resumed. Schema `character`. */
   resumed_from_date?: string | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_game_content({ parsed: true })` (returns schema `native/mlb/game_content`, verified on a real sdv-py capture).
+ */
+export interface MlbGameContentRow {
+  /** Section of the broadcast guide the entry is from: MLBTV, Audio and the like. Schema `character`. */
+  epg_title?: string | null;
+  /** Broadcaster call letters. Schema `character`. */
+  call_letters?: string | null;
+  /** Whether ESPN authentication is required. Schema `logical`. */
+  espn_auth_required?: boolean | null;
+  /** Whether TBS authentication is required. Schema `logical`. */
+  tbs_auth_required?: boolean | null;
+  /** Whether ESPN2 asks for a TV sign-in. Schema `logical`. */
+  espn2_auth_required?: boolean | null;
+  /** Game date (YYYY-MM-DD). Schema `character`. */
+  game_date?: string | null;
+  /** Content identifier. Schema `character` (an id). */
+  content_id?: string | null;
+  /** Whether FS1 asks for a TV sign-in. Schema `logical`. */
+  fs1_auth_required?: boolean | null;
+  /** Media identifier. Schema `character` (an id). */
+  media_id?: string | null;
+  /** Media feed type (HOME/AWAY/NATIONAL). Schema `character`. */
+  media_feed_type?: string | null;
+  /** Whether MLB Network authentication is required. Schema `logical`. */
+  mlbn_auth_required?: boolean | null;
+  /** Whether FOX authentication is required. Schema `logical`. */
+  fox_auth_required?: boolean | null;
+  /** Media feed sub-type code. Schema `character`. */
+  media_feed_sub_type?: string | null;
+  /** Whether the broadcast is a free game. Schema `logical`. */
+  free_game?: boolean | null;
+  /** Id. Schema `integer` (an id). */
+  id?: string | null;
+  /** Media state (e.g. MEDIA_ARCHIVE). Schema `character`. */
+  media_state?: string | null;
+  /** Whether ABC authentication is required. Schema `logical`. */
+  abc_auth_required?: boolean | null;
+  /** Media rendition name. Schema `character`. */
+  rendition_name?: string | null;
+  /** Long-form description text. Schema `character`. */
+  description?: string | null;
+  /** Broadcast language. Schema `character`. */
+  language?: string | null;
+  /** Record type / category. Schema `character`. */
+  type?: string | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_game_context_metrics({ parsed: true })` (returns schema `native/mlb/game_context_metrics`, verified on a real sdv-py capture).
+ */
+export interface MlbGameContextMetricsRow {
+  /** Unique game identifier. Schema `integer` (an id). */
+  game_pk?: string | null;
+  /** Globally unique game identifier (GUID). Schema `character`. */
+  game_guid?: string | null;
+  /** API link to the game feed. Schema `character`. */
+  link?: string | null;
+  /** Game type code (R, P, etc.). Schema `character`. */
+  game_type?: string | null;
+  /** Season year. Schema `character`. */
+  season?: string | null;
+  /** Game date (YYYY-MM-DD). Schema `character`. */
+  game_date?: string | null;
+  /** Official game date (YYYY-MM-DD). Schema `character`. */
+  official_date?: string | null;
+  /** Whether the game ended in a tie. Schema `logical`. */
+  is_tie?: boolean | null;
+  /** Game number within a doubleheader. Schema `integer`. */
+  game_number?: number | null;
+  /** Whether the game is public-facing. Schema `logical`. */
+  public_facing?: boolean | null;
+  /** Doubleheader indicator ('N', 'S', 'Y'). Schema `character`. */
+  double_header?: string | null;
+  /** Gameday data feed type. Schema `character`. */
+  gameday_type?: string | null;
+  /** Whether the game is a tiebreaker. Schema `character`. */
+  tiebreaker?: string | null;
+  /** Calendar event identifier. Schema `character` (an id). */
+  calendar_event_id?: string | null;
+  /** Display string for the season. Schema `character`. */
+  season_display?: string | null;
+  /** Day or night game indicator. Schema `character`. */
+  day_night?: string | null;
+  /** Scheduled number of innings. Schema `integer`. */
+  scheduled_innings?: number | null;
+  /** Whether home/away teams are reversed. Schema `logical`. */
+  reverse_home_away_status?: boolean | null;
+  /** Length of inning breaks in seconds. Schema `integer`. */
+  inning_break_length?: number | null;
+  /** Number of games in the series. Schema `integer`. */
+  games_in_series?: number | null;
+  /** Game number within the series. Schema `integer`. */
+  series_game_number?: number | null;
+  /** Description of the series. Schema `character`. */
+  series_description?: string | null;
+  /** Source of the schedule record. Schema `character`. */
+  record_source?: string | null;
+  /** Whether the game is played only if necessary. Schema `character`. */
+  if_necessary?: string | null;
+  /** Description of the if-necessary status. Schema `character`. */
+  if_necessary_description?: string | null;
+  /** Unique ESPN game/event identifier. Schema `character` (an id). */
+  game_id?: string | null;
+  /** Away team win probability (percent). Schema `double`. */
+  away_win_probability?: number | null;
+  /** Home team win probability (percent). Schema `double`. */
+  home_win_probability?: number | null;
+  /** Abstract game state (e.g. 'Final'). Schema `character`. */
+  status_abstract_game_state?: string | null;
+  /** Coded game state. Schema `character`. */
+  status_coded_game_state?: string | null;
+  /** Detailed game state. Schema `character`. */
+  status_detailed_state?: string | null;
+  /** Status code for the game. Schema `character`. */
+  status_status_code?: string | null;
+  /** Whether the start time is TBD. Schema `logical`. */
+  status_start_time_tbd?: boolean | null;
+  /** Abstract game state code. Schema `character`. */
+  status_abstract_game_code?: string | null;
+  /** Away team MLBAM ID. Schema `integer` (an id). */
+  teams_away_team_id?: string | null;
+  /** Away team name. Schema `character`. */
+  teams_away_team_name?: string | null;
+  /** API link to the away team. Schema `character`. */
+  teams_away_team_link?: string | null;
+  /** Away team league-record wins. Schema `integer`. */
+  teams_away_league_record_wins?: number | null;
+  /** Away team league-record losses. Schema `integer`. */
+  teams_away_league_record_losses?: number | null;
+  /** Away team league-record ties. Schema `integer`. */
+  teams_away_league_record_ties?: number | null;
+  /** Away team winning percentage. Schema `character`. */
+  teams_away_league_record_pct?: string | null;
+  /** Away team score. Schema `integer`. */
+  teams_away_score?: number | null;
+  /** Whether the away team won. Schema `logical`. */
+  teams_away_is_winner?: boolean | null;
+  /** Away probable pitcher MLB ID. Schema `integer` (an id). */
+  teams_away_probable_pitcher_id?: string | null;
+  /** Away probable pitcher name. Schema `character`. */
+  teams_away_probable_pitcher_full_name?: string | null;
+  /** MLB Stats API relative away pitcher link. Schema `character`. */
+  teams_away_probable_pitcher_link?: string | null;
+  /** Whether the away team is a split squad. Schema `logical`. */
+  teams_away_split_squad?: boolean | null;
+  /** Away team's series number. Schema `integer`. */
+  teams_away_series_number?: number | null;
+  /** Home team MLBAM ID. Schema `integer` (an id). */
+  teams_home_team_id?: string | null;
+  /** Home team name. Schema `character`. */
+  teams_home_team_name?: string | null;
+  /** API link to the home team. Schema `character`. */
+  teams_home_team_link?: string | null;
+  /** Home team league-record wins. Schema `integer`. */
+  teams_home_league_record_wins?: number | null;
+  /** Home team league-record losses. Schema `integer`. */
+  teams_home_league_record_losses?: number | null;
+  /** Home team league-record ties. Schema `integer`. */
+  teams_home_league_record_ties?: number | null;
+  /** Home team winning percentage. Schema `character`. */
+  teams_home_league_record_pct?: string | null;
+  /** Home team score. Schema `integer`. */
+  teams_home_score?: number | null;
+  /** Whether the home team won. Schema `logical`. */
+  teams_home_is_winner?: boolean | null;
+  /** Home probable pitcher MLB ID. Schema `integer` (an id). */
+  teams_home_probable_pitcher_id?: string | null;
+  /** Home probable pitcher name. Schema `character`. */
+  teams_home_probable_pitcher_full_name?: string | null;
+  /** MLB Stats API relative home pitcher link. Schema `character`. */
+  teams_home_probable_pitcher_link?: string | null;
+  /** Whether the home team is a split squad. Schema `logical`. */
+  teams_home_split_squad?: boolean | null;
+  /** Home team's series number. Schema `integer`. */
+  teams_home_series_number?: number | null;
+  /** MLBAM venue ID. Schema `integer` (an id). */
+  venue_id?: string | null;
+  /** Venue name. Schema `character`. */
+  venue_name?: string | null;
+  /** API link to the venue. Schema `character`. */
+  venue_link?: string | null;
+  /** API link to the game content. Schema `character`. */
+  content_link?: string | null;
 }
 
 /**
@@ -2057,6 +2395,16 @@ export interface MlbLinescoreRow {
 }
 
 /**
+ * One row of `sdv.mlb.mlb_meta({ parsed: true })` (returns schema `native/mlb/meta`, verified on a real sdv-py capture).
+ */
+export interface MlbMetaRow {
+  /** Id. Schema `character` (an id). */
+  id?: string | null;
+  /** Long-form description text. Schema `character`. */
+  description?: string | null;
+}
+
+/**
  * One row of `sdv.mlb.mlb_official_scorers({ parsed: true })` (returns schema `native/mlb/official_scorers`, verified on a real sdv-py capture).
  */
 export interface MlbOfficialScorersRow {
@@ -2074,6 +2422,348 @@ export interface MlbOfficialScorersRow {
   person_full_name?: string | null;
   /** API relative link to the person. Schema `character`. */
   person_link?: string | null;
+}
+
+/**
+ * One row of `sdv.mlb.mlb_pbp({ parsed: true })` (returns schema `native/mlb/pbp`, verified on a real sdv-py capture).
+ */
+export interface MlbPbpRow {
+  /** Unique game identifier. Schema `integer` (an id). */
+  game_pk?: string | null;
+  /** Game date (YYYY-MM-DD). Schema `character`. */
+  game_date?: string | null;
+  /** Zero-based index of the at-bat within the game. Schema `integer`. */
+  at_bat_index?: number | null;
+  /** Index of the play event within the at-bat. Schema `integer`. */
+  index?: number | null;
+  /** Pitch number within the plate appearance. Schema `integer`. */
+  pitch_number?: number | null;
+  /** stats.ncaa.org player identifier. Schema `integer` (an id). */
+  player_id?: string | null;
+  /** Cumulative away-team score at the moment of the play event in the NHL api-web play-by-play feed. Schema `integer`. */
+  details_away_score?: number | null;
+  /** Cumulative home-team score at the moment of the play event in the NHL api-web play-by-play feed. Schema `integer`. */
+  details_home_score?: number | null;
+  /** Schema `integer`. */
+  details_disengagement_num?: number | null;
+  /** Schema `integer`. */
+  base?: number | null;
+  /** Schema `integer`. */
+  count_balls?: number | null;
+  /** Schema `integer`. */
+  count_strikes?: number | null;
+  /** Schema `integer`. */
+  count_outs?: number | null;
+  /** Schema `integer`. */
+  pitch_data_zone?: number | null;
+  /** Schema `integer`. */
+  pitch_data_breaks_spin_rate?: number | null;
+  /** Schema `integer`. */
+  pitch_data_breaks_spin_direction?: number | null;
+  /** Schema `integer` (an id). */
+  replaced_player_id?: string | null;
+  /** Schema `integer` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  umpire_id?: unknown;
+  /** Schema `integer` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  details_violation_player_id?: unknown;
+  /** Schema `integer` (an id). */
+  review_details_challenge_team_id?: string | null;
+  /** Schema `integer` (an id). */
+  review_details_player_id?: string | null;
+  /** First-pitch local start time. Schema `character`. */
+  start_time?: string | null;
+  /** Schema `character`. */
+  end_time?: string | null;
+  /** Record type / category. Schema `character`. */
+  type?: string | null;
+  /** Unique play identifier within the game. Schema `character` (an id). */
+  play_id?: string | null;
+  /** Schema `character` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  pfx_id?: unknown;
+  /** Schema `character` (an id). */
+  action_play_id?: string | null;
+  /** Spot in the batting order (box-score row order). Schema `character`. */
+  batting_order?: string | null;
+  /** Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  injury_type?: unknown;
+  /** Schema `character`. */
+  details_description?: string | null;
+  /** Schema `character`. */
+  details_event?: string | null;
+  /** Schema `character`. */
+  details_event_type?: string | null;
+  /** Schema `character`. */
+  details_code?: string | null;
+  /** Schema `character`. */
+  details_call_code?: string | null;
+  /** Schema `character`. */
+  details_call_description?: string | null;
+  /** Structured sub-type code providing additional classification within the play event category in the NHL api-web play-by-play feed. Schema `character`. */
+  details_type_code?: string | null;
+  /** Schema `character`. */
+  details_type_description?: string | null;
+  /** Schema `character`. */
+  details_ball_color?: string | null;
+  /** Schema `character`. */
+  details_trail_color?: string | null;
+  /** Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  details_violation_type?: unknown;
+  /** Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  details_violation_description?: unknown;
+  /** Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  details_violation_player_full_name?: unknown;
+  /** Schema `character`. */
+  hit_data_trajectory?: string | null;
+  /** Schema `character`. */
+  hit_data_hardness?: string | null;
+  /** Schema `character`. */
+  hit_data_location?: string | null;
+  /** Numeric scorekeeping position code. Schema `character`. */
+  position_code?: string | null;
+  /** Position name. Schema `character`. */
+  position_name?: string | null;
+  /** Position category (e.g. 'Pitcher', 'Infielder'). Schema `character`. */
+  position_type?: string | null;
+  /** Position abbreviation. Schema `character`. */
+  position_abbreviation?: string | null;
+  /** Schema `character`. */
+  review_details_review_type?: string | null;
+  /** Schema `character`. */
+  review_details_player_full_name?: string | null;
+  /** Schema `logical`. */
+  is_pitch?: boolean | null;
+  /** Schema `logical`. */
+  is_base_running_play?: boolean | null;
+  /** Schema `logical`. */
+  is_substitution?: boolean | null;
+  /** Schema `logical`. */
+  details_is_in_play?: boolean | null;
+  /** Schema `logical`. */
+  details_is_strike?: boolean | null;
+  /** Schema `logical`. */
+  details_is_ball?: boolean | null;
+  /** Schema `logical`. */
+  details_is_out?: boolean | null;
+  /** Schema `logical`. */
+  details_is_scoring_play?: boolean | null;
+  /** Schema `logical`. */
+  details_has_review?: boolean | null;
+  /** Schema `logical`. */
+  details_from_catcher?: boolean | null;
+  /** Schema `logical`. */
+  details_runner_going?: boolean | null;
+  /** Schema `logical`. */
+  review_details_is_overturned?: boolean | null;
+  /** Schema `logical`. */
+  review_details_in_progress?: boolean | null;
+  /** Schema `double`. */
+  pitch_data_start_speed?: number | null;
+  /** Schema `double`. */
+  pitch_data_end_speed?: number | null;
+  /** Schema `double`. */
+  pitch_data_strike_zone_top?: number | null;
+  /** Schema `double`. */
+  pitch_data_strike_zone_bottom?: number | null;
+  /** Schema `double`. */
+  pitch_data_strike_zone_width?: number | null;
+  /** Schema `double`. */
+  pitch_data_strike_zone_depth?: number | null;
+  /** Schema `double`. */
+  pitch_data_type_confidence?: number | null;
+  /** Schema `double`. */
+  pitch_data_plate_time?: number | null;
+  /** Schema `double`. */
+  pitch_data_extension?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_a_x?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_a_y?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_a_z?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_pfx_x?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_pfx_z?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_p_x?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_p_z?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_v_x0?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_v_y0?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_v_z0?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_x?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_y?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_x0?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_y0?: number | null;
+  /** Schema `double`. */
+  pitch_data_coordinates_z0?: number | null;
+  /** Schema `double`. */
+  pitch_data_breaks_break_angle?: number | null;
+  /** Schema `double`. */
+  pitch_data_breaks_break_length?: number | null;
+  /** Schema `double`. */
+  pitch_data_breaks_break_y?: number | null;
+  /** Schema `double`. */
+  pitch_data_breaks_break_vertical?: number | null;
+  /** Schema `double`. */
+  pitch_data_breaks_break_vertical_induced?: number | null;
+  /** Schema `double`. */
+  pitch_data_breaks_break_horizontal?: number | null;
+  /** Exit velocity of the home run swing (mph). Schema `double`. */
+  hit_data_launch_speed?: number | null;
+  /** Launch angle of the batted ball (degrees). Schema `double`. */
+  hit_data_launch_angle?: number | null;
+  /** Projected total distance of the batted ball (feet). Schema `double`. */
+  hit_data_total_distance?: number | null;
+  /** Hit location x-coordinate on the field overlay. Schema `double`. */
+  hit_data_coordinates_coord_x?: number | null;
+  /** Hit location y-coordinate on the field overlay. Schema `double`. */
+  hit_data_coordinates_coord_y?: number | null;
+  /** Schema `integer`. */
+  count_balls_start?: number | null;
+  /** Schema `integer`. */
+  count_strikes_start?: number | null;
+  /** Schema `integer`. */
+  count_outs_start?: number | null;
+  /** Schema `integer`. */
+  count_balls_end?: number | null;
+  /** Schema `integer`. */
+  count_strikes_end?: number | null;
+  /** Schema `integer`. */
+  count_outs_end?: number | null;
+  /** Schema `integer`. */
+  pre_on_1b?: number | null;
+  /** Schema `integer`. */
+  pre_on_2b?: number | null;
+  /** Schema `integer`. */
+  pre_on_3b?: number | null;
+  /** Schema `logical`. */
+  last_pitch_of_ab?: boolean | null;
+  /** Schema `integer`. */
+  result_rbi?: number | null;
+  /** Schema `integer`. */
+  result_away_score?: number | null;
+  /** Schema `integer`. */
+  result_home_score?: number | null;
+  /** Schema `integer`. */
+  about_inning?: number | null;
+  /** Schema `integer`. */
+  about_captivating_index?: number | null;
+  /** Schema `integer` (an id). */
+  matchup_batter_id?: string | null;
+  /** Schema `integer` (an id). */
+  matchup_pitcher_id?: string | null;
+  /** Schema `integer` (an id). */
+  matchup_post_on_first_id?: string | null;
+  /** Schema `integer` (an id). */
+  matchup_post_on_second_id?: string | null;
+  /** Schema `integer` (an id). */
+  matchup_post_on_third_id?: string | null;
+  /** Schema `character`. */
+  result_type?: string | null;
+  /** Schema `character`. */
+  result_event?: string | null;
+  /** Schema `character`. */
+  result_event_type?: string | null;
+  /** Schema `character`. */
+  result_description?: string | null;
+  /** Schema `character`. */
+  about_half_inning?: string | null;
+  /** Schema `character`. */
+  about_start_time?: string | null;
+  /** Schema `character`. */
+  about_end_time?: string | null;
+  /** Schema `character`. */
+  matchup_batter_full_name?: string | null;
+  /** Schema `character`. */
+  matchup_bat_side_code?: string | null;
+  /** Schema `character`. */
+  matchup_bat_side_description?: string | null;
+  /** Schema `character`. */
+  matchup_pitcher_full_name?: string | null;
+  /** Schema `character`. */
+  matchup_pitch_hand_code?: string | null;
+  /** Schema `character`. */
+  matchup_pitch_hand_description?: string | null;
+  /** Schema `character`. */
+  matchup_splits_batter?: string | null;
+  /** Schema `character`. */
+  matchup_splits_pitcher?: string | null;
+  /** Schema `character`. */
+  matchup_splits_men_on_base?: string | null;
+  /** Schema `character`. */
+  matchup_post_on_first_full_name?: string | null;
+  /** Schema `character`. */
+  matchup_post_on_second_full_name?: string | null;
+  /** Schema `character`. */
+  matchup_post_on_third_full_name?: string | null;
+  /** Schema `logical`. */
+  result_is_out?: boolean | null;
+  /** Schema `logical`. */
+  about_is_top_inning?: boolean | null;
+  /** Schema `logical`. */
+  about_is_complete?: boolean | null;
+  /** Schema `logical`. */
+  about_is_scoring_play?: boolean | null;
+  /** Schema `logical`. */
+  about_has_review?: boolean | null;
+  /** Schema `logical`. */
+  about_has_out?: boolean | null;
+  /** Schema `integer` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  play_review_details_challenge_team_id?: unknown;
+  /** Schema `integer` (an id). Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  play_review_details_player_id?: unknown;
+  /** Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  play_review_details_review_type?: unknown;
+  /** Schema `character`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  play_review_details_player_full_name?: unknown;
+  /** Schema `logical`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  play_review_details_is_overturned?: unknown;
+  /** Schema `logical`. Unexercised: null in every sdv-py capture, so its type is unchecked. */
+  play_review_details_in_progress?: unknown;
+  /** Team batting on the play (factor). Schema `character`. */
+  batting_team?: string | null;
+  /** Team fielding on the play (factor). Schema `character`. */
+  fielding_team?: string | null;
+  /** Home team name. Schema `character`. */
+  home_team?: string | null;
+  /** Home team id. Schema `integer` (an id). */
+  home_team_id?: string | null;
+  /** Home team level/sport id (1 for MLB). Schema `integer` (an id). */
+  home_level_id?: string | null;
+  /** Home team level/sport name. Schema `character`. */
+  home_level_name?: string | null;
+  /** Schema `integer` (an id). */
+  home_parent_org_id?: string | null;
+  /** Schema `character`. */
+  home_parent_org_name?: string | null;
+  /** Home team league id. Schema `integer` (an id). */
+  home_league_id?: string | null;
+  /** Home team league name. Schema `character`. */
+  home_league_name?: string | null;
+  /** Away team name. Schema `character`. */
+  away_team?: string | null;
+  /** Away team id. Schema `integer` (an id). */
+  away_team_id?: string | null;
+  /** Away team level/sport id (1 for MLB). Schema `integer` (an id). */
+  away_level_id?: string | null;
+  /** Away team level/sport name. Schema `character`. */
+  away_level_name?: string | null;
+  /** Schema `integer` (an id). */
+  away_parent_org_id?: string | null;
+  /** Schema `character`. */
+  away_parent_org_name?: string | null;
+  /** Away team league id. Schema `integer` (an id). */
+  away_league_id?: string | null;
+  /** Away team league name. Schema `character`. */
+  away_league_name?: string | null;
 }
 
 /**
@@ -2280,9 +2970,9 @@ export interface MlbPlayByPlayRow {
   action_index?: string | null;
   /** A serialized list of indices identifying baserunner movement events that occurred during or after this play. Schema `character`. */
   runner_index?: string | null;
-  /** A serialized representation of baserunner movement records for this play, including starting base, ending base, and relevant event types. Schema `character`. */
+  /** The runner movements of this play (starting base, ending base, event), as JSON text (`json.loads`). `parse_mlb_api_runners` gives them as a table from the raw payload. Schema `character`. */
   runners?: string | null;
-  /** A serialized representation of the sequence of individual pitch and action events comprising this at-bat. Schema `character`. */
+  /** The pitches and other events of this at-bat, as JSON text (`json.loads`). `parse_mlb_api_pitches` gives the pitches as a table from the raw payload. Schema `character`. */
   play_events?: string | null;
   /** The ISO 8601 timestamp marking the conclusion of the entire play (as distinct from a single pitch event) within the game feed. Schema `character`. */
   play_end_time?: string | null;
@@ -3354,9 +4044,9 @@ export interface MlbWinProbabilityRow {
   action_index?: string | null;
   /** A serialized list of indices identifying baserunner movement events during the play in this win-probability row. Schema `character`. */
   runner_index?: string | null;
-  /** A serialized representation of baserunner movement records for this play in the win-probability feed, capturing start/end base positions and event types. Schema `character`. */
+  /** The runner movements of this play in the win-probability feed (starting base, ending base, event), as JSON text (`json.loads`). Schema `character`. */
   runners?: string | null;
-  /** A serialized representation of the sequence of pitch and action events comprising the at-bat for this win-probability row. Schema `character`. */
+  /** The pitches and other events of the at-bat for this win-probability row, as JSON text (`json.loads`). Schema `character`. */
   play_events?: string | null;
   /** A serialized list of player credit records for this play, linking fielding, pitching, or batting achievements to specific player identifiers. Schema `character`. */
   credits?: string | null;

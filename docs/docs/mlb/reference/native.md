@@ -51,7 +51,7 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `mlb_conferences` / `mlbConferences` *(was `mlb_api_conferences`)* | `https://statsapi.mlb.com/api/v1/conferences` | — | `conference_id` → `conferenceId`, `season`, `fields` | `parse_mlb_list` | — |
 | `mlb_datacasters` / `mlbDatacasters` *(was `mlb_api_datacasters`)* | `https://statsapi.mlb.com/api/v1/jobs/datacasters` | — | `sport_id` → `sportId`, `date`, `hydrate`, `fields` | `parse_mlb_list` | — |
 | `mlb_divisions` / `mlbDivisions` *(was `mlb_api_divisions`)* | `https://statsapi.mlb.com/api/v1/divisions` | — | `sport_id` → `sportId`, `league_id` → `leagueId`, `division_id` → `divisionId` | `parse_mlb_list` | — |
-| `mlb_draft` / `mlbDraft` *(was `mlb_api_draft`)* | `https://statsapi.mlb.com/api/v1/draft/{year}` | `year`\* | `round_` → `round`, `team_id` → `teamId`, `player_id` → `playerId`, `limit` | `parse_mlb_list` | — |
+| `mlb_draft` / `mlbDraft` *(was `mlb_api_draft`)* | `https://statsapi.mlb.com/api/v1/draft/{year}` | `year`\* | `round_` → `round`, `team_id` → `teamId`, `player_id` → `playerId`, `limit` | `parse_mlb_draft` | — |
 | `mlb_draft_latest` / `mlbDraftLatest` *(was `mlb_api_draft_latest`)* | `https://statsapi.mlb.com/api/v1/draft/{year}/latest` | `year`\* | — | `parse_mlb_draft_latest` | — |
 | `mlb_draft_prospects` / `mlbDraftProspects` *(was `mlb_api_draft_prospects`)* | `https://statsapi.mlb.com/api/v1/draft/prospects/{year}` | `year`\* | `scouting_report` → `scoutingReport`, `limit` | `parse_mlb_list` | — |
 | `mlb_free_agents` / `mlbFreeAgents` *(was `mlb_api_free_agents`)* | `https://statsapi.mlb.com/api/v1/people/freeAgents` | — | `season`, `order`, `hydrate`, `fields` | `parse_mlb_list` | — |
@@ -59,8 +59,8 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `mlb_game_color` / `mlbGameColor` *(was `mlb_api_game_color`)* — **deprecated:** use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed carries the game's plays. | `https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color` | `game_pk`\* | `timecode`, `fields` | `parse_mlb_list` | — |
 | `mlb_game_color_diff` / `mlbGameColorDiff` *(was `mlb_api_game_color_diff`)* — **deprecated:** use mlb_pbp() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/diffPatch` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). The live feed's own diffPatch (`/api/v1.1/game/{gamePk}/feed/live/diffPatch`) still answers. | `https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/diffPatch` | `game_pk`\* | `start_timecode` → `startTimecode`, `end_timecode` → `endTimecode` | `parse_mlb_list` | — |
 | `mlb_game_color_timestamps` / `mlbGameColorTimestamps` *(was `mlb_api_game_color_timestamps`)* — **deprecated:** use mlb_game_timestamps() instead. statsapi.mlb.com answers HTTP 404 for `/api/v1/game/{gamePk}/feed/color/timestamps` direct from a residential IP (2026-12-15, gamePk 823570; also the v1.1 path). | `https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/color/timestamps` | `game_pk`\* | — | `parse_mlb_timecodes` | — |
-| `mlb_game_content` / `mlbGameContent` *(was `mlb_api_game_content`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/content` | `game_pk`\* | — | `parse_mlb_list` | — |
-| `mlb_game_context_metrics` / `mlbGameContextMetrics` *(was `mlb_api_game_context_metrics`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/contextMetrics` | `game_pk`\* | `fields` | `parse_mlb_list` | — |
+| `mlb_game_content` / `mlbGameContent` *(was `mlb_api_game_content`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/content` | `game_pk`\* | — | `parse_mlb_game_content` | — |
+| `mlb_game_context_metrics` / `mlbGameContextMetrics` *(was `mlb_api_game_context_metrics`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/contextMetrics` | `game_pk`\* | `fields`, `timecode` | `parse_mlb_game_context_metrics` | — |
 | `mlb_game_guids` / `mlbGameGuids` *(was `mlb_api_game_guids`)* — **deprecated:** use mlb_pbp() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/guids` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The live feed carries each pitch's Statcast data. | `https://statsapi.mlb.com/api/v1/game/{game_pk}/guids` | `game_pk`\* | `game_mode_id` → `gameModeId`, `updated_since` → `updatedSince`, `is_pitch` → `isPitch`, `is_hit` → `isHit`, `is_pickoff` → `isPickoff`, `hydrate`, `parsed_raw` → `parsed/raw`, `fields` | `parse_mlb_list` | — |
 | `mlb_game_pace` / `mlbGamePace` *(was `mlb_api_game_pace`)* | `https://statsapi.mlb.com/api/v1/gamePace` | — | `season`, `team_ids` → `teamIds`, `league_ids` → `leagueIds`, `league_list_id` → `leagueListId`, `sport_id` → `sportId`, `game_type` → `gameType`, `start_date` → `startDate`, `end_date` → `endDate`, `venue_ids` → `venueIds`, `org_type` → `orgType`, `include_children` → `includeChildren`, `fields` | `parse_mlb_list` | — |
 | `mlb_game_timestamps` / `mlbGameTimestamps` *(was `mlb_api_game_timestamps`)* | `https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live/timestamps` | `game_pk`\* | — | `parse_mlb_timecodes` | — |
@@ -71,9 +71,9 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `mlb_jobs` / `mlbJobs` *(was `mlb_api_jobs`)* | `https://statsapi.mlb.com/api/v1/jobs` | — | `job_type` → `jobType`, `sport_id` → `sportId`, `date`, `fields` | `parse_mlb_list` | — |
 | `mlb_leagues` / `mlbLeagues` *(was `mlb_api_leagues`)* | `https://statsapi.mlb.com/api/v1/leagues` | — | `sport_id` → `sportId`, `season`, `league_ids` → `leagueIds` | `parse_mlb_list` | — |
 | `mlb_linescore` / `mlbLinescore` *(was `mlb_api_linescore`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/linescore` | `game_pk`\* | `timecode`, `fields` | `parse_mlb_linescore` | — |
-| `mlb_meta` / `mlbMeta` *(was `mlb_api_meta`)* | `https://statsapi.mlb.com/api/v1/{meta_type}` | `meta_type`\* | — | `parse_mlb_list` | — |
+| `mlb_meta` / `mlbMeta` *(was `mlb_api_meta`)* | `https://statsapi.mlb.com/api/v1/{meta_type}` | `meta_type`\* | — | `parse_mlb_meta` | — |
 | `mlb_official_scorers` / `mlbOfficialScorers` *(was `mlb_api_official_scorers`)* | `https://statsapi.mlb.com/api/v1/jobs/officialScorers` | — | `sport_id` → `sportId`, `date`, `hydrate`, `fields` | `parse_mlb_list` | — |
-| `mlb_pbp` / `mlbPbp` *(was `mlb_api_pbp`)* | `https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live` | `game_pk`\* | `language`, `timecode`, `hydrate`, `fields` | `parse_mlb_list` | — |
+| `mlb_pbp` / `mlbPbp` *(was `mlb_api_pbp`)* | `https://statsapi.mlb.com/api/v1.1/game/{game_pk}/feed/live` | `game_pk`\* | `language`, `timecode`, `hydrate`, `fields` | `parse_mlb_pbp` | — |
 | `mlb_pbp_diff` / `mlbPbpDiff` *(was `mlb_api_pbp_diff`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/feed/live/diffPatch` | `game_pk`\* | `start_timecode` → `startTimecode`, `end_timecode` → `endTimecode` | `parse_mlb_list` | — |
 | `mlb_people` / `mlbPeople` *(was `mlb_api_people`)* | `https://statsapi.mlb.com/api/v1/people` | — | `person_ids` → `personIds`, `hydrate`, `fields` | `parse_mlb_list` | — |
 | `mlb_person` / `mlbPerson` *(was `mlb_api_person`)* | `https://statsapi.mlb.com/api/v1/people/{person_id}` | `person_id`\* | `season`, `hydrate`, `fields` | `parse_mlb_list` | — |
@@ -83,7 +83,7 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `mlb_play_by_play` / `mlbPlayByPlay` *(was `mlb_api_play_by_play`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/playByPlay` | `game_pk`\* | `timecode`, `fields` | `parse_mlb_play_by_play` | — |
 | `mlb_play_context_metrics_averages` / `mlbPlayContextMetricsAverages` *(was `mlb_api_play_context_metrics_averages`)* — **deprecated:** use mlb_game_context_metrics() instead. statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/game/{gamePk}/{guid}/contextMetricsAverages` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. The game-level contextMetrics route still answers. | `https://statsapi.mlb.com/api/v1/game/{game_pk}/{guid}/contextMetricsAverages` | `game_pk`\*, `guid`\* | `fields` | `parse_mlb_list` | — |
 | `mlb_schedule` / `mlbSchedule` *(was `mlb_api_schedule`)* | `https://statsapi.mlb.com/api/v1/schedule` | — | `sport_id` → `sportId`, `date`, `season`, `team_id` → `teamId`, `start_date` → `startDate`, `end_date` → `endDate`, `game_type` → `gameType`, `hydrate`, `fields` | `parse_mlb_schedule` | — |
-| `mlb_schedule_postseason` / `mlbSchedulePostseason` *(was `mlb_api_schedule_postseason`)* | `https://statsapi.mlb.com/api/v1/schedule/postseason` | — | `season`, `sport_id` → `sportId`, `hydrate` | `parse_mlb_schedule` | — |
+| `mlb_schedule_postseason` / `mlbSchedulePostseason` *(was `mlb_api_schedule_postseason`)* | `https://statsapi.mlb.com/api/v1/schedule/postseason` | — | `season`, `sport_id` → `sportId`, `hydrate`, `game_types` → `gameTypes`, `series_number` → `seriesNumber` | `parse_mlb_schedule` | — |
 | `mlb_schedule_postseason_series` / `mlbSchedulePostseasonSeries` *(was `mlb_api_schedule_postseason_series`)* | `https://statsapi.mlb.com/api/v1/schedule/postseason/series` | — | `game_types` → `gameTypes`, `series_number` → `seriesNumber`, `team_id` → `teamId`, `sport_id` → `sportId`, `season`, `fields` | `parse_mlb_list` | — |
 | `mlb_schedule_postseason_tunein` / `mlbSchedulePostseasonTunein` *(was `mlb_api_schedule_postseason_tunein`)* | `https://statsapi.mlb.com/api/v1/schedule/postseason/tuneIn` | — | `team_id` → `teamId`, `sport_id` → `sportId`, `season`, `hydrate`, `fields` | `parse_mlb_schedule` | — |
 | `mlb_schedule_tied` / `mlbScheduleTied` *(was `mlb_api_schedule_tied`)* | `https://statsapi.mlb.com/api/v1/schedule/games/tied` | — | `game_types` → `gameTypes`, `season`, `hydrate`, `fields` | `parse_mlb_schedule` | — |
@@ -109,13 +109,13 @@ Flat (non-ESPN) wrappers for the official MLB Stats API. Host: `https://statsapi
 | `mlb_team_stats` / `mlbTeamStats` *(was `mlb_api_team_stats`)* | `https://statsapi.mlb.com/api/v1/teams/{team_id}/stats` | `team_id`\* | `season`, `stats`, `group`, `sport_ids` → `sportIds`, `game_type` → `gameType`, `fields` | `parse_mlb_person_stats` | — |
 | `mlb_teams` / `mlbTeams` *(was `mlb_api_teams`)* | `https://statsapi.mlb.com/api/v1/teams` | — | `sport_id` → `sportId`, `season`, `league_ids` → `leagueIds`, `active_status` → `activeStatus`, `hydrate`, `fields` | `parse_mlb_teams` | — |
 | `mlb_teams_history` / `mlbTeamsHistory` *(was `mlb_api_teams_history`)* | `https://statsapi.mlb.com/api/v1/teams/history` | — | `team_ids` → `teamIds`, `start_season` → `startSeason`, `end_season` → `endSeason`, `fields` | `parse_mlb_list` | — |
-| `mlb_teams_stats` / `mlbTeamsStats` *(was `mlb_api_teams_stats`)* | `https://statsapi.mlb.com/api/v1/teams/stats` | — | `season`, `sport_ids` → `sportIds`, `stat_group` → `group`, `game_type` → `gameType`, `stats`, `order`, `sort_stat` → `sortStat`, `fields` | `parse_mlb_person_stats` | — |
+| `mlb_teams_stats` / `mlbTeamsStats` *(was `mlb_api_teams_stats`)* | `https://statsapi.mlb.com/api/v1/teams/stats` | — | `season`, `sport_ids` → `sportIds`, `stat_group` → `group`, `game_type` → `gameType`, `stats`, `order`, `sort_stat` → `sortStat`, `fields`, `sit_codes` → `sitCodes` | `parse_mlb_person_stats` | — |
 | `mlb_teams_stats_leaders` / `mlbTeamsStatsLeaders` *(was `mlb_api_teams_stats_leaders`)* | `https://statsapi.mlb.com/api/v1/teams/stats/leaders` | — | `leader_categories` → `leaderCategories`, `sit_codes` → `sitCodes`, `game_types` → `gameTypes`, `stat_group` → `statGroup`, `season`, `league_ids` → `leagueIds`, `start_date` → `startDate`, `end_date` → `endDate`, `sport_id` → `sportId`, `hydrate`, `limit`, `fields` | `parse_mlb_list` | — |
 | `mlb_umpire_games` / `mlbUmpireGames` *(was `mlb_api_umpire_games`)* — **deprecated:** statsapi.mlb.com answers HTTP 401 with its 'Please Login' page for `/api/v1/jobs/umpires/games/{umpireId}` direct from a residential IP (2026-12-15, gamePk 823570, play b4cd98e8-cca9-3bc9-9429-b0cbd1d40d28, umpire 668915): the route needs an MLB login session the package does not hold. | `https://statsapi.mlb.com/api/v1/jobs/umpires/games/{umpire_id}` | `umpire_id`\* | `season`, `hydrate`, `fields` | `parse_mlb_list` | — |
-| `mlb_umpires` / `mlbUmpires` *(was `mlb_api_umpires`)* | `https://statsapi.mlb.com/api/v1/jobs/umpires` | — | — | `parse_mlb_list` | — |
+| `mlb_umpires` / `mlbUmpires` *(was `mlb_api_umpires`)* | `https://statsapi.mlb.com/api/v1/jobs/umpires` | — | `sport_id` → `sportId`, `date` | `parse_mlb_list` | — |
 | `mlb_venue` / `mlbVenue` *(was `mlb_api_venue`)* | `https://statsapi.mlb.com/api/v1/venues/{venue_id}` | `venue_id`\* | `season`, `hydrate` | `parse_mlb_list` | — |
-| `mlb_venues` / `mlbVenues` *(was `mlb_api_venues`)* | `https://statsapi.mlb.com/api/v1/venues` | — | `season`, `sport_ids` → `sportIds`, `hydrate` | `parse_mlb_list` | — |
-| `mlb_win_probability` / `mlbWinProbability` *(was `mlb_api_win_probability`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/winProbability` | `game_pk`\* | `fields` | `parse_mlb_win_probability` | — |
+| `mlb_venues` / `mlbVenues` *(was `mlb_api_venues`)* | `https://statsapi.mlb.com/api/v1/venues` | — | `season`, `sport_ids` → `sportIds`, `hydrate`, `venue_ids` → `venueIds` | `parse_mlb_list` | — |
+| `mlb_win_probability` / `mlbWinProbability` *(was `mlb_api_win_probability`)* | `https://statsapi.mlb.com/api/v1/game/{game_pk}/winProbability` | `game_pk`\* | `fields`, `timecode` | `parse_mlb_win_probability` | — |
 
 ### Returns — `mlb_all_star_ballot` / `mlbAllStarBallot`
 
@@ -611,6 +611,86 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 **Row type:** `MlbDatacastersRow` (exported from the package root).
 
+### Returns — `mlb_draft` / `mlbDraft`
+
+| col_name | type | description |
+|---|---|---|
+| `bis_player_id` | integer | BIS (Baseball Info Solutions) player ID. |
+| `pick_round` | character | Draft round. |
+| `pick_number` | integer | Overall pick number. |
+| `display_pick_number` | integer | Pick number as displayed. |
+| `round_pick_number` | integer | Pick number within the round. |
+| `rank` | integer | Rank within the team leaderboard. |
+| `pick_value` | character | Assigned slot/pick value (dollars). |
+| `signing_bonus` | character | Signing bonus (dollars). |
+| `scouting_report` | character | Link to the scouting report. |
+| `blurb` | character | Prospect scouting blurb. |
+| `headshot_link` | character | URL to the player's headshot image. |
+| `is_drafted` | logical | Whether the prospect was drafted. |
+| `is_pass` | logical | Whether the pick was a pass. |
+| `year` | character | Year of the draft (e.g., 2024). |
+| `home_city` | character | Prospect home city. |
+| `home_country` | character | Prospect home country. |
+| `school_name` | character | School name. |
+| `school_school_class` | character | School class (e.g. 4YR JR, HS SR). |
+| `school_city` | character |  |
+| `school_country` | character | School country. |
+| `school_state` | character | School state. |
+| `person_id` | integer | MLB player ID. |
+| `person_full_name` | character | Player full name. |
+| `person_link` | character | API relative link to the person. |
+| `person_first_name` | character | Player first name. |
+| `person_last_name` | character | Player last name. |
+| `person_primary_number` | character | Player uniform number. |
+| `person_birth_date` | character | Birth date (YYYY-MM-DD). |
+| `person_current_age` | integer | Current age in years. |
+| `person_birth_city` | character | City of birth. |
+| `person_birth_state_province` | character | State or province of birth. |
+| `person_birth_country` | character | Country of birth. |
+| `person_height` | character | Height (feet and inches). |
+| `person_weight` | integer | Weight in pounds. |
+| `person_active` | logical | Whether the player is currently active. |
+| `person_primary_position_code` | character | Primary fielding position code. |
+| `person_primary_position_name` | character | Primary fielding position name. |
+| `person_primary_position_type` | character | Primary position type (e.g. Infielder). |
+| `person_primary_position_abbreviation` | character | Primary position abbreviation. |
+| `person_use_name` | character | Preferred first name. |
+| `person_use_last_name` | character | Preferred last name. |
+| `person_middle_name` | character | Player middle name. |
+| `person_boxscore_name` | character | Name as shown in box scores. |
+| `person_gender` | character | Player gender. |
+| `person_is_player` | logical | Whether the person is a player. |
+| `person_is_verified` | logical | Whether the player profile is verified. |
+| `person_draft_year` | integer | Year the player was drafted. |
+| `person_mlb_debut_date` | character | MLB debut date (YYYY-MM-DD). |
+| `person_bat_side_code` | character | Batting side code (L/R/S). |
+| `person_bat_side_description` | character | Batting side description. |
+| `person_pitch_hand_code` | character | Throwing hand code (L/R). |
+| `person_pitch_hand_description` | character | Throwing hand description. |
+| `person_name_first_last` | character | Name in first-last order. |
+| `person_name_slug` | character | URL-friendly name slug. |
+| `person_first_last_name` | character | First and last name. |
+| `person_last_first_name` | character | Name in last, first order. |
+| `person_last_init_name` | character | Last name with first initial. |
+| `person_init_last_name` | character | First initial with last name. |
+| `person_full_fml_name` | character | Full name (first-middle-last). |
+| `person_full_lfm_name` | character | Full name (last-first-middle). |
+| `person_strike_zone_top` | double | Top of the player's strike zone (feet). |
+| `person_strike_zone_bottom` | double | Bottom of the player's strike zone (feet). |
+| `team_spring_league_id` | integer | Spring training league ID. |
+| `team_spring_league_name` | character | Spring training league name. |
+| `team_spring_league_link` | character | MLB Stats API relative spring league link. |
+| `team_spring_league_abbreviation` | character | Spring training league abbreviation. |
+| `team_all_star_status` | character | Team all-star status flag. |
+| `team_id` | integer | ESPN team id of the team holding the pick. |
+| `team_name` | character | Team name. |
+| `team_link` | character | API link to the team. |
+| `draft_type_code` | character | Draft type code. |
+| `draft_type_description` | character | Draft type description. |
+| `home_state` | character | Prospect home state. |
+
+**Row type:** `MlbDraftRow` (exported from the package root).
+
 ### Returns — `mlb_draft_latest` / `mlbDraftLatest`
 
 | col_name | type | description |
@@ -824,6 +904,107 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 No returns table is published for this endpoint: deprecated: statsapi.mlb.com answers 404 direct from a residential IP (2026-12-15); the wrapper warns and names mlb_game_timestamps
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
+
+### Returns — `mlb_game_content` / `mlbGameContent`
+
+| col_name | type | description |
+|---|---|---|
+| `epg_title` | character | Section of the broadcast guide the entry is from: MLBTV, Audio and the like. |
+| `call_letters` | character | Broadcaster call letters. |
+| `espn_auth_required` | logical | Whether ESPN authentication is required. |
+| `tbs_auth_required` | logical | Whether TBS authentication is required. |
+| `espn2_auth_required` | logical | Whether ESPN2 asks for a TV sign-in. |
+| `game_date` | character | Game date (YYYY-MM-DD). |
+| `content_id` | character | Content identifier. |
+| `fs1_auth_required` | logical | Whether FS1 asks for a TV sign-in. |
+| `media_id` | character | Media identifier. |
+| `media_feed_type` | character | Media feed type (HOME/AWAY/NATIONAL). |
+| `mlbn_auth_required` | logical | Whether MLB Network authentication is required. |
+| `fox_auth_required` | logical | Whether FOX authentication is required. |
+| `media_feed_sub_type` | character | Media feed sub-type code. |
+| `free_game` | logical | Whether the broadcast is a free game. |
+| `id` | integer | Id. |
+| `media_state` | character | Media state (e.g. MEDIA_ARCHIVE). |
+| `abc_auth_required` | logical | Whether ABC authentication is required. |
+| `rendition_name` | character | Media rendition name. |
+| `description` | character | Long-form description text. |
+| `language` | character | Broadcast language. |
+| `type` | character | Record type / category. |
+
+**Row type:** `MlbGameContentRow` (exported from the package root).
+
+### Returns — `mlb_game_context_metrics` / `mlbGameContextMetrics`
+
+| col_name | type | description |
+|---|---|---|
+| `game_pk` | integer | Unique game identifier. |
+| `game_guid` | character | Globally unique game identifier (GUID). |
+| `link` | character | API link to the game feed. |
+| `game_type` | character | Game type code (R, P, etc.). |
+| `season` | character | Season year. |
+| `game_date` | character | Game date (YYYY-MM-DD). |
+| `official_date` | character | Official game date (YYYY-MM-DD). |
+| `is_tie` | logical | Whether the game ended in a tie. |
+| `game_number` | integer | Game number within a doubleheader. |
+| `public_facing` | logical | Whether the game is public-facing. |
+| `double_header` | character | Doubleheader indicator ('N', 'S', 'Y'). |
+| `gameday_type` | character | Gameday data feed type. |
+| `tiebreaker` | character | Whether the game is a tiebreaker. |
+| `calendar_event_id` | character | Calendar event identifier. |
+| `season_display` | character | Display string for the season. |
+| `day_night` | character | Day or night game indicator. |
+| `scheduled_innings` | integer | Scheduled number of innings. |
+| `reverse_home_away_status` | logical | Whether home/away teams are reversed. |
+| `inning_break_length` | integer | Length of inning breaks in seconds. |
+| `games_in_series` | integer | Number of games in the series. |
+| `series_game_number` | integer | Game number within the series. |
+| `series_description` | character | Description of the series. |
+| `record_source` | character | Source of the schedule record. |
+| `if_necessary` | character | Whether the game is played only if necessary. |
+| `if_necessary_description` | character | Description of the if-necessary status. |
+| `game_id` | character | Unique ESPN game/event identifier. |
+| `away_win_probability` | double | Away team win probability (percent). |
+| `home_win_probability` | double | Home team win probability (percent). |
+| `status_abstract_game_state` | character | Abstract game state (e.g. 'Final'). |
+| `status_coded_game_state` | character | Coded game state. |
+| `status_detailed_state` | character | Detailed game state. |
+| `status_status_code` | character | Status code for the game. |
+| `status_start_time_tbd` | logical | Whether the start time is TBD. |
+| `status_abstract_game_code` | character | Abstract game state code. |
+| `teams_away_team_id` | integer | Away team MLBAM ID. |
+| `teams_away_team_name` | character | Away team name. |
+| `teams_away_team_link` | character | API link to the away team. |
+| `teams_away_league_record_wins` | integer | Away team league-record wins. |
+| `teams_away_league_record_losses` | integer | Away team league-record losses. |
+| `teams_away_league_record_ties` | integer | Away team league-record ties. |
+| `teams_away_league_record_pct` | character | Away team winning percentage. |
+| `teams_away_score` | integer | Away team score. |
+| `teams_away_is_winner` | logical | Whether the away team won. |
+| `teams_away_probable_pitcher_id` | integer | Away probable pitcher MLB ID. |
+| `teams_away_probable_pitcher_full_name` | character | Away probable pitcher name. |
+| `teams_away_probable_pitcher_link` | character | MLB Stats API relative away pitcher link. |
+| `teams_away_split_squad` | logical | Whether the away team is a split squad. |
+| `teams_away_series_number` | integer | Away team's series number. |
+| `teams_home_team_id` | integer | Home team MLBAM ID. |
+| `teams_home_team_name` | character | Home team name. |
+| `teams_home_team_link` | character | API link to the home team. |
+| `teams_home_league_record_wins` | integer | Home team league-record wins. |
+| `teams_home_league_record_losses` | integer | Home team league-record losses. |
+| `teams_home_league_record_ties` | integer | Home team league-record ties. |
+| `teams_home_league_record_pct` | character | Home team winning percentage. |
+| `teams_home_score` | integer | Home team score. |
+| `teams_home_is_winner` | logical | Whether the home team won. |
+| `teams_home_probable_pitcher_id` | integer | Home probable pitcher MLB ID. |
+| `teams_home_probable_pitcher_full_name` | character | Home probable pitcher name. |
+| `teams_home_probable_pitcher_link` | character | MLB Stats API relative home pitcher link. |
+| `teams_home_split_squad` | logical | Whether the home team is a split squad. |
+| `teams_home_series_number` | integer | Home team's series number. |
+| `venue_id` | integer | MLBAM venue ID. |
+| `venue_name` | character | Venue name. |
+| `venue_link` | character | API link to the venue. |
+| `content_link` | character | API link to the game content. |
+
+**Row type:** `MlbGameContextMetricsRow` (exported from the package root).
 
 ### Returns — `mlb_game_guids` / `mlbGameGuids`
 
@@ -1262,6 +1443,15 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 
 **Row type:** `MlbLinescoreRow` (exported from the package root).
 
+### Returns — `mlb_meta` / `mlbMeta`
+
+| col_name | type | description |
+|---|---|---|
+| `id` | character | Id. |
+| `description` | character | Long-form description text. |
+
+**Row type:** `MlbMetaRow` (exported from the package root).
+
 ### Returns — `mlb_official_scorers` / `mlbOfficialScorers`
 
 | col_name | type | description |
@@ -1275,6 +1465,181 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `person_link` | character | API relative link to the person. |
 
 **Row type:** `MlbOfficialScorersRow` (exported from the package root).
+
+### Returns — `mlb_pbp` / `mlbPbp`
+
+| col_name | type | description |
+|---|---|---|
+| `game_pk` | integer | Unique game identifier. |
+| `game_date` | character | Game date (YYYY-MM-DD). |
+| `at_bat_index` | integer | Zero-based index of the at-bat within the game. |
+| `index` | integer | Index of the play event within the at-bat. |
+| `pitch_number` | integer | Pitch number within the plate appearance. |
+| `player_id` | integer | stats.ncaa.org player identifier. |
+| `details_away_score` | integer | Cumulative away-team score at the moment of the play event in the NHL api-web play-by-play feed. |
+| `details_home_score` | integer | Cumulative home-team score at the moment of the play event in the NHL api-web play-by-play feed. |
+| `details_disengagement_num` | integer |  |
+| `base` | integer |  |
+| `count_balls` | integer |  |
+| `count_strikes` | integer |  |
+| `count_outs` | integer |  |
+| `pitch_data_zone` | integer |  |
+| `pitch_data_breaks_spin_rate` | integer |  |
+| `pitch_data_breaks_spin_direction` | integer |  |
+| `replaced_player_id` | integer |  |
+| `umpire_id` | integer |  |
+| `details_violation_player_id` | integer |  |
+| `review_details_challenge_team_id` | integer |  |
+| `review_details_player_id` | integer |  |
+| `start_time` | character | First-pitch local start time. |
+| `end_time` | character |  |
+| `type` | character | Record type / category. |
+| `play_id` | character | Unique play identifier within the game. |
+| `pfx_id` | character |  |
+| `action_play_id` | character |  |
+| `batting_order` | character | Spot in the batting order (box-score row order). |
+| `injury_type` | character |  |
+| `details_description` | character |  |
+| `details_event` | character |  |
+| `details_event_type` | character |  |
+| `details_code` | character |  |
+| `details_call_code` | character |  |
+| `details_call_description` | character |  |
+| `details_type_code` | character | Structured sub-type code providing additional classification within the play event category in the NHL api-web play-by-play feed. |
+| `details_type_description` | character |  |
+| `details_ball_color` | character |  |
+| `details_trail_color` | character |  |
+| `details_violation_type` | character |  |
+| `details_violation_description` | character |  |
+| `details_violation_player_full_name` | character |  |
+| `hit_data_trajectory` | character |  |
+| `hit_data_hardness` | character |  |
+| `hit_data_location` | character |  |
+| `position_code` | character | Numeric scorekeeping position code. |
+| `position_name` | character | Position name. |
+| `position_type` | character | Position category (e.g. 'Pitcher', 'Infielder'). |
+| `position_abbreviation` | character | Position abbreviation. |
+| `review_details_review_type` | character |  |
+| `review_details_player_full_name` | character |  |
+| `is_pitch` | logical |  |
+| `is_base_running_play` | logical |  |
+| `is_substitution` | logical |  |
+| `details_is_in_play` | logical |  |
+| `details_is_strike` | logical |  |
+| `details_is_ball` | logical |  |
+| `details_is_out` | logical |  |
+| `details_is_scoring_play` | logical |  |
+| `details_has_review` | logical |  |
+| `details_from_catcher` | logical |  |
+| `details_runner_going` | logical |  |
+| `review_details_is_overturned` | logical |  |
+| `review_details_in_progress` | logical |  |
+| `pitch_data_start_speed` | double |  |
+| `pitch_data_end_speed` | double |  |
+| `pitch_data_strike_zone_top` | double |  |
+| `pitch_data_strike_zone_bottom` | double |  |
+| `pitch_data_strike_zone_width` | double |  |
+| `pitch_data_strike_zone_depth` | double |  |
+| `pitch_data_type_confidence` | double |  |
+| `pitch_data_plate_time` | double |  |
+| `pitch_data_extension` | double |  |
+| `pitch_data_coordinates_a_x` | double |  |
+| `pitch_data_coordinates_a_y` | double |  |
+| `pitch_data_coordinates_a_z` | double |  |
+| `pitch_data_coordinates_pfx_x` | double |  |
+| `pitch_data_coordinates_pfx_z` | double |  |
+| `pitch_data_coordinates_p_x` | double |  |
+| `pitch_data_coordinates_p_z` | double |  |
+| `pitch_data_coordinates_v_x0` | double |  |
+| `pitch_data_coordinates_v_y0` | double |  |
+| `pitch_data_coordinates_v_z0` | double |  |
+| `pitch_data_coordinates_x` | double |  |
+| `pitch_data_coordinates_y` | double |  |
+| `pitch_data_coordinates_x0` | double |  |
+| `pitch_data_coordinates_y0` | double |  |
+| `pitch_data_coordinates_z0` | double |  |
+| `pitch_data_breaks_break_angle` | double |  |
+| `pitch_data_breaks_break_length` | double |  |
+| `pitch_data_breaks_break_y` | double |  |
+| `pitch_data_breaks_break_vertical` | double |  |
+| `pitch_data_breaks_break_vertical_induced` | double |  |
+| `pitch_data_breaks_break_horizontal` | double |  |
+| `hit_data_launch_speed` | double | Exit velocity of the home run swing (mph). |
+| `hit_data_launch_angle` | double | Launch angle of the batted ball (degrees). |
+| `hit_data_total_distance` | double | Projected total distance of the batted ball (feet). |
+| `hit_data_coordinates_coord_x` | double | Hit location x-coordinate on the field overlay. |
+| `hit_data_coordinates_coord_y` | double | Hit location y-coordinate on the field overlay. |
+| `count_balls_start` | integer |  |
+| `count_strikes_start` | integer |  |
+| `count_outs_start` | integer |  |
+| `count_balls_end` | integer |  |
+| `count_strikes_end` | integer |  |
+| `count_outs_end` | integer |  |
+| `pre_on_1b` | integer |  |
+| `pre_on_2b` | integer |  |
+| `pre_on_3b` | integer |  |
+| `last_pitch_of_ab` | logical |  |
+| `result_rbi` | integer |  |
+| `result_away_score` | integer |  |
+| `result_home_score` | integer |  |
+| `about_inning` | integer |  |
+| `about_captivating_index` | integer |  |
+| `matchup_batter_id` | integer |  |
+| `matchup_pitcher_id` | integer |  |
+| `matchup_post_on_first_id` | integer |  |
+| `matchup_post_on_second_id` | integer |  |
+| `matchup_post_on_third_id` | integer |  |
+| `result_type` | character |  |
+| `result_event` | character |  |
+| `result_event_type` | character |  |
+| `result_description` | character |  |
+| `about_half_inning` | character |  |
+| `about_start_time` | character |  |
+| `about_end_time` | character |  |
+| `matchup_batter_full_name` | character |  |
+| `matchup_bat_side_code` | character |  |
+| `matchup_bat_side_description` | character |  |
+| `matchup_pitcher_full_name` | character |  |
+| `matchup_pitch_hand_code` | character |  |
+| `matchup_pitch_hand_description` | character |  |
+| `matchup_splits_batter` | character |  |
+| `matchup_splits_pitcher` | character |  |
+| `matchup_splits_men_on_base` | character |  |
+| `matchup_post_on_first_full_name` | character |  |
+| `matchup_post_on_second_full_name` | character |  |
+| `matchup_post_on_third_full_name` | character |  |
+| `result_is_out` | logical |  |
+| `about_is_top_inning` | logical |  |
+| `about_is_complete` | logical |  |
+| `about_is_scoring_play` | logical |  |
+| `about_has_review` | logical |  |
+| `about_has_out` | logical |  |
+| `play_review_details_challenge_team_id` | integer |  |
+| `play_review_details_player_id` | integer |  |
+| `play_review_details_review_type` | character |  |
+| `play_review_details_player_full_name` | character |  |
+| `play_review_details_is_overturned` | logical |  |
+| `play_review_details_in_progress` | logical |  |
+| `batting_team` | character | Team batting on the play (factor). |
+| `fielding_team` | character | Team fielding on the play (factor). |
+| `home_team` | character | Home team name. |
+| `home_team_id` | integer | Home team id. |
+| `home_level_id` | integer | Home team level/sport id (1 for MLB). |
+| `home_level_name` | character | Home team level/sport name. |
+| `home_parent_org_id` | integer |  |
+| `home_parent_org_name` | character |  |
+| `home_league_id` | integer | Home team league id. |
+| `home_league_name` | character | Home team league name. |
+| `away_team` | character | Away team name. |
+| `away_team_id` | integer | Away team id. |
+| `away_level_id` | integer | Away team level/sport id (1 for MLB). |
+| `away_level_name` | character | Away team level/sport name. |
+| `away_parent_org_id` | integer |  |
+| `away_parent_org_name` | character |  |
+| `away_league_id` | integer | Away team league id. |
+| `away_league_name` | character | Away team league name. |
+
+**Row type:** `MlbPbpRow` (exported from the package root).
 
 ### Returns — `mlb_people` / `mlbPeople`
 
@@ -1398,8 +1763,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pitch_index` | character | A serialized list of indices identifying individual pitch events that occurred within this at-bat. |
 | `action_index` | character | A serialized list of indices identifying action-type events (e.g., stolen bases, pickoffs) that occurred within the at-bat. |
 | `runner_index` | character | A serialized list of indices identifying baserunner movement events that occurred during or after this play. |
-| `runners` | character | A serialized representation of baserunner movement records for this play, including starting base, ending base, and relevant event types. |
-| `play_events` | character | A serialized representation of the sequence of individual pitch and action events comprising this at-bat. |
+| `runners` | character | The runner movements of this play (starting base, ending base, event), as JSON text (`json.loads`). `parse_mlb_api_runners` gives them as a table from the raw payload. |
+| `play_events` | character | The pitches and other events of this at-bat, as JSON text (`json.loads`). `parse_mlb_api_pitches` gives the pitches as a table from the raw payload. |
 | `play_end_time` | character | The ISO 8601 timestamp marking the conclusion of the entire play (as distinct from a single pitch event) within the game feed. |
 | `at_bat_index` | integer | Zero-based index of the at-bat within the game. |
 | `result_type` | character | The high-level category of the play result as classified by the MLB Stats API (e.g., 'atBat', 'action'). |
@@ -2064,8 +2429,8 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `pitch_index` | character | A serialized list of indices identifying individual pitch events within the at-bat for this win-probability row. |
 | `action_index` | character | A serialized list of indices identifying action-type events (stolen bases, pickoffs, etc.) within the at-bat for this win-probability row. |
 | `runner_index` | character | A serialized list of indices identifying baserunner movement events during the play in this win-probability row. |
-| `runners` | character | A serialized representation of baserunner movement records for this play in the win-probability feed, capturing start/end base positions and event types. |
-| `play_events` | character | A serialized representation of the sequence of pitch and action events comprising the at-bat for this win-probability row. |
+| `runners` | character | The runner movements of this play in the win-probability feed (starting base, ending base, event), as JSON text (`json.loads`). |
+| `play_events` | character | The pitches and other events of the at-bat for this win-probability row, as JSON text (`json.loads`). |
 | `credits` | character | A serialized list of player credit records for this play, linking fielding, pitching, or batting achievements to specific player identifiers. |
 | `flags` | character | A serialized representation of situational boolean flags associated with this play (e.g., whether it was a big lead situation or a save opportunity). |
 | `home_team_win_probability` | double | Home team win probability (percent) entering the at-bat. |
@@ -2510,7 +2875,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `gb` | numeric | Gb. |
 | `max_distance` | integer | Max distance. |
 | `avg_distance` | integer | Avg distance. |
-| `avg_hr_distance` | numeric | Avg hr distance. |
+| `avg_hr_distance` | integer | Avg hr distance. |
 | `ev95plus` | integer | Ev95plus. |
 | `ev95percent` | numeric | Ev95percent. |
 | `barrels` | integer | Barrels. |
@@ -2699,26 +3064,26 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `player_name` | character | Player name. |
 | `player_id` | integer | MLBAM player id. |
 | `year` | integer | Season year. |
-| `xwoba` | integer | Expected wOBA. |
-| `xba` | integer | Expected batting average. |
-| `xslg` | integer | Expected slugging. |
-| `xiso` | integer | Expected isolated power. |
-| `xobp` | integer | Expected on-base percentage. |
-| `brl` | integer | Barrels. |
-| `brl_percent` | integer | Barrel rate (% of batted balls). |
-| `exit_velocity` | integer | Exit velocity (mph). |
-| `max_ev` | integer | Max ev. |
-| `hard_hit_percent` | integer | Hard-hit rate (95+ mph EV). |
-| `k_percent` | integer | Strikeout rate. |
-| `bb_percent` | integer | Walk rate. |
-| `whiff_percent` | integer | Whiff rate (swings and misses / swings). |
-| `chase_percent` | integer | Chase rate. |
-| `arm_strength` | double | Arm strength (mph, top throws). |
-| `sprint_speed` | integer | Sprint speed (ft/sec, top 50% of competitive runs). |
-| `oaa` | double | Outs Above Average. |
-| `bat_speed` | double | Bat speed (mph). |
-| `squared_up_rate` | double | Squared up rate. |
-| `swing_length` | double | Swing length (ft, head travel). |
+| `xwoba` | integer | Percentile rank, 0 to 100, for expected wOBA. |
+| `xba` | integer | Percentile rank, 0 to 100, for expected batting average. |
+| `xslg` | integer | Percentile rank, 0 to 100, for expected slugging. |
+| `xiso` | integer | Percentile rank, 0 to 100, for expected isolated power. |
+| `xobp` | integer | Percentile rank, 0 to 100, for expected on-base percentage. |
+| `brl` | integer | Percentile rank, 0 to 100, for barrels. |
+| `brl_percent` | integer | Percentile rank, 0 to 100, for barrel rate (% of batted balls). |
+| `exit_velocity` | integer | Percentile rank, 0 to 100, for exit velocity. |
+| `max_ev` | integer | Percentile rank, 0 to 100, for maximum exit velocity. |
+| `hard_hit_percent` | integer | Percentile rank, 0 to 100, for hard-hit rate (95+ mph EV). |
+| `k_percent` | integer | Percentile rank, 0 to 100, for strikeout rate. |
+| `bb_percent` | integer | Percentile rank, 0 to 100, for walk rate. |
+| `whiff_percent` | integer | Percentile rank, 0 to 100, for whiff rate. |
+| `chase_percent` | integer | Percentile rank, 0 to 100, for chase rate. |
+| `arm_strength` | integer | Percentile rank, 0 to 100, for arm strength. |
+| `sprint_speed` | integer | Percentile rank, 0 to 100, for sprint speed. |
+| `oaa` | integer | Percentile rank, 0 to 100, for Outs Above Average. |
+| `bat_speed` | integer | Percentile rank, 0 to 100, for bat speed. |
+| `squared_up_rate` | integer | Percentile rank, 0 to 100, for squared up rate. |
+| `swing_length` | integer | Percentile rank, 0 to 100, for swing length. |
 
 _Rows are untyped `Row[]` (not parity-verified yet)._
 
@@ -2952,7 +3317,7 @@ _Rows are untyped `Row[]` (not parity-verified yet)._
 | `position` | character | Position. |
 | `age` | integer | Player age. |
 | `competitive_runs` | integer | Competitive runs (qualifying sprint-speed runs). |
-| `bolts` | numeric | Bolts. |
+| `bolts` | integer | Bolts. |
 | `hp_to_1b` | numeric | Home-to-first time (s). |
 | `sprint_speed` | numeric | Sprint speed (ft/sec, top 50% of competitive runs). |
 

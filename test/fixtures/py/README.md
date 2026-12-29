@@ -49,6 +49,15 @@ and `mlb_statcast/leaderboard_xstats.csv` (a hand-written one-row stub, not a ca
 | `mlb/sports.json` | `tests/fixtures/mlb_api/sports.json` | |
 | `mlb/conferences.json` | `tests/fixtures/mlb_api/conferences.json` | |
 | `mlb/conference.json` | `tests/fixtures/mlb_api/conference.json` | |
+| `mlb/pbp_716390.json.gz` | `tests/fixtures/mlb_api/pbp_716390.json` | gzipped; sdv-py@22e0d82e80 |
+| `mlb/feed_plays_716390.json.gz` | `tests/fixtures/mlb_api/feed_plays_716390.json` | gzipped; sdv-py@22e0d82e80 |
+| `mlb/feed_half_innings_578943.json.gz` | `tests/fixtures/mlb_api/feed_half_innings_578943.json` | gzipped; sdv-py@22e0d82e80 |
+| `mlb/feed_half_innings_816933.json.gz` | `tests/fixtures/mlb_api/feed_half_innings_816933.json` | gzipped; sdv-py@22e0d82e80 |
+| `mlb/feed_half_innings_137101.json.gz` | `tests/fixtures/mlb_api/feed_half_innings_137101.json` | gzipped; sdv-py@22e0d82e80 |
+| `mlb/draft_2024.json.gz` | `tests/fixtures/mlb_api/draft_2024.json` | gzipped; sdv-py@22e0d82e80 |
+| `mlb/game_content_716390.json.gz` | `tests/fixtures/mlb_api/game_content_716390.json` | gzipped; sdv-py@22e0d82e80 |
+| `mlb/game_context_metrics_716390.json` | `tests/fixtures/mlb_api/game_context_metrics_716390.json` | sdv-py@22e0d82e80 |
+| `mlb/meta_game_types.json` | `tests/fixtures/mlb_api/meta_game_types.json` | sdv-py@22e0d82e80 |
 | `mlb/draft_latest.json` | `tests/fixtures/mlb_api/draft_latest.json` | |
 | `mlb/game_timestamps.json` | `tests/fixtures/mlb_api/game_timestamps.json` | |
 | `mlb/game_changes.json.gz` | `tests/fixtures/mlb_api/game_changes.json` | gzipped |

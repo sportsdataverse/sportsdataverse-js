@@ -77,7 +77,7 @@ describe('release loaders', () => {
 
   describe('release loaders: surface', () => {
     it('generates one loader per releases.yaml entry on its league namespace (camel + snake)', () => {
-      MANIFEST.loaders.length.should.equal(495);
+      MANIFEST.loaders.length.should.equal(612);
       for (const ld of MANIFEST.loaders) {
         const camel = ld.fn.replace(/_([a-z0-9])/g, (_m, c) => c.toUpperCase());
         should(sdv[ld.league]).be.ok();
@@ -255,7 +255,7 @@ describe('release loaders', () => {
 
     it('on_missing: the generated defs raise exactly where releases.yaml says (others skip)', () => {
       const raise = MANIFEST.loaders.filter((ld) => ld.on_missing === 'raise').map((ld) => ld.fn).sort();
-      raise.length.should.equal(59);
+      raise.length.should.equal(78);
       raise.should.containEql('load_nfl_team_power_index');
       raise.should.containEql('load_nfl_usage_players');
       raise.should.containEql('load_nfl_coach_tendencies');
@@ -322,7 +322,7 @@ describe('release loaders', () => {
       for (const league of [undefined, null, '', 'NBA', 'xfl', 'constructor', '../nba', 3]) {
         const err = await sdv.venues.loadGameLocations({ league, seasons: 2025 }).catch((e) => e);
         err.should.be.instanceOf(SdvError);
-        err.message.should.startWith('load_game_locations: league must be one of "nba", "wnba", "mbb", "wbb", "cfb", "nfl", "nhl", "mlb", got');
+        err.message.should.startWith('load_game_locations: league must be one of "nba", "wnba", "mbb", "wbb", "cfb", "nfl", "nhl", "mlb", "pwhl", got');
       }
       // each league has its own first season (sdv-py FIRST_SEASONS); the loader's 2001 is only the earliest
       const early = await sdv.venues.loadGameLocations({ league: 'wbb', seasons: [2012, 2011] }).catch((e) => e);
