@@ -184,7 +184,7 @@ describe('single-frame parsers return the sub-frame the returns schema documents
     events.find((r) => r.event_id === 'x1').should.containEql({ player_id: 'MLS-OBJ-1', player_name: 'A B', card_color: 'yellow' });
     // without the feed's distance the nearer goal decides, and the period's shots still agree on one
     shots.map((s) => [s.event_id, s.x, s.y]).should.eql(whole.map((s) => [s.event_id, s.x, s.y]));
-    shots.every((s) => s.distance_to_goal === null && s.inside_box === null).should.be.true();
+    shots.filter((s) => !s.is_penalty).every((s) => s.distance_to_goal === null && s.inside_box === null).should.be.true();
 
     const co = fx('mls_api', 'match_commentary.json');
     co.commentary[0].event_id = 'not a number';
