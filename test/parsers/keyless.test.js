@@ -168,6 +168,31 @@ describe('single-frame parsers return the sub-frame the returns schema documents
     const ids = new Set(items.map((r) => r.event_id));
     shots.filter((s) => ids.has(s.event_id)).length.should.be.above(20);
   });
+  it('mls match feeds with gaps: the real captures with fields taken out, checked against sdv-py on the same bodies', () => {
+    const ev = fx('mls_api', 'match_events.json');
+    const whole = parse_mls_match_events(ev, 'shots');
+    for (const r of ev.events) if (r.type === 'shot_at_goals') for (const k of ['distance_to_goal', 'inside_box']) delete r.event[k];
+    const first = ev.events[0].event;
+    first.minute_of_play = '';
+    delete first.event_time;
+    const shot = ev.events.find((r) => r.type === 'shot_at_goals').event;
+    const booking = { ...shot, event_id: 'x1', person_id: 'MLS-OBJ-1', first_name: 'A', last_name: 'B', card_color: 'yellow' };
+    ev.events.push({ type: 'fouls', event: null }, { type: 'card_coaches', event: booking });
+    const { events, shots } = parse_mls_match_events_tables(ev);
+    events.length.should.equal(ev.events.length - 1); // the foul without an event is no row
+    events[0].should.containEql({ event_id: String(first.event_id), minute: null, event_time: null }); // no time sorts first
+    events.find((r) => r.event_id === 'x1').should.containEql({ player_id: 'MLS-OBJ-1', player_name: 'A B', card_color: 'yellow' });
+    // without the feed's distance the nearer goal decides, and the period's shots still agree on one
+    shots.map((s) => [s.event_id, s.x, s.y]).should.eql(whole.map((s) => [s.event_id, s.x, s.y]));
+    shots.every((s) => s.distance_to_goal === null && s.inside_box === null).should.be.true();
+
+    const co = fx('mls_api', 'match_commentary.json');
+    co.commentary[0].event_id = 'not a number';
+    delete co.commentary[0].minute;
+    const items = parse_mls_match_commentary(co);
+    items.length.should.equal(co.commentary.length);
+    items.find((r) => r.event_id === 'not a number').should.containEql({ clock_seconds: null });
+  });
   it('an unknown section throws, naming the valid ones', () => {
     const cases = [
       [parse_asa_goals_added, fx('asa', 'players_goals-added.json')],

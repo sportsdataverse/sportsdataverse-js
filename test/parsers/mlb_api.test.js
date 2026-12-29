@@ -495,6 +495,27 @@ describe('parse_mlb_pbp: one row per event of the live feed', () => {
     rows[0].should.containEql({ game_pk: '816933', batting_team: 'Buffalo Bisons', home_level_name: 'Triple-A' });
   });
 
+  it('a placed runner whose text names no base is on second, and a runner without an event index does not move', () => {
+    // the real capture with two fields taken out, checked against sdv-py on the same body
+    const feed = capture('feed_half_innings_578943.json.gz');
+    const plays = feed.liveData.plays.allPlays;
+    plays.flatMap((p) => p.playEvents).find((e) => e.details?.eventType === 'runner_placed').details.description = 'Runner starts inning.';
+    plays.flatMap((p) => p.runners)[0].details.playIndex = null;
+    const rows = parse_mlb_pbp(feed);
+    rows.length.should.equal(18);
+    rows[2].pre_on_2b.should.equal(669898);
+  });
+
+  it('a field of the wrong type is null, and the rest of its row stays', () => {
+    const feed = capture('feed_half_innings_578943.json.gz');
+    const event = feed.liveData.plays.allPlays[0].playEvents[0];
+    event.details.description = { text: 'moved' };
+    Object.assign(event.details, { awayScore: '3', homeScore: 'x', isInPlay: 'no' });
+    parse_mlb_pbp(feed)[0].should.containEql({
+      details_description: null, details_away_score: 3, details_home_score: null, details_is_in_play: null, game_pk: '578943',
+    });
+  });
+
   it('every game has the same columns, tracked or not, and no plays give []', () => {
     const names = ['feed_plays_716390', 'feed_half_innings_816933', 'feed_half_innings_137101'];
     const columns = names.map((n) => Object.keys(parse_mlb_pbp(capture(`${n}.json.gz`))[0]));
@@ -529,5 +550,11 @@ describe('MLB draft, broadcasts, context metrics and metadata lists', () => {
         fn(bad).should.eql([]);
       }
     }
+  });
+
+  it('a broadcast listed under a group without a title has a null epg_title', () => {
+    const content = capture('game_content_716390.json.gz');
+    delete content.media.epg.find((g) => g.items?.length).title;
+    should(parse_mlb_game_content(content)[0].epg_title).be.null();
   });
 });
